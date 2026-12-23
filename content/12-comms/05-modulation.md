@@ -2,7 +2,7 @@
 id: modulation
 title: "Modulation: Putting Bits on a Wave"
 summary: Varying the amplitude, frequency or phase of a carrier to send bits, the constellation diagrams that show how many bits each symbol carries, and what packing in more of them costs.
-minutes: 38
+minutes: 95
 prereqs:
   - channel-capacity
   - complex-numbers
@@ -10,10 +10,19 @@ exercises:
   - complex-numbers
   - channel-capacity
 objectives:
-  - Describe AM, FM and PM and their digital counterparts
-  - Read I/Q constellation diagrams for BPSK, QPSK and QAM
-  - Relate symbol rate, bits per symbol and bit rate
-  - Explain the trade between spectral efficiency and required $E_b/N_0$
+  - Write a symbol as a complex number $I + jQ$, and show how a receiver separates $I$ from $Q$ and what a phase error does to them
+  - Read I/Q constellation diagrams for BPSK, QPSK and QAM, and tell a fault from its picture
+  - Relate bandwidth, symbol rate, bits per symbol and bit rate
+  - Go from $E_b/N_0$ to a bit-error rate and back
+  - Work out what a denser constellation costs in $E_b/N_0$ and in power, and choose one for the link at hand
+practice:
+  - finish-the-bench-test
+  - transponder-rate
+  - what-moved-the-dots
+  - reference-out-of-step
+  - after-the-rain
+  - same-channel-more-bits
+  - bpsk-is-safer
 terms:
   - modulation
   - binary-phase-shift-keying
@@ -44,11 +53,32 @@ To get the second form, call the angle $\theta = 2\pi f_c t$ and multiply out $(
 
 So the transmitter never has to think about amplitude or phase. It takes two ordinary real numbers, multiplies one by a cosine and the other by a sine, and adds. $I$ stands for "in-phase" and $Q$ for "quadrature", the engineer's word for a quarter cycle out of step. The complex number $I + jQ$ is the symbol: its magnitude $\sqrt{I^2+Q^2}$ is the carrier's amplitude and its angle is the phase.
 
-Can the receiver pull the two apart again? They go out at the same frequency, at the same moment, added into one wave. They can be separated because the cosine and the sine are *orthogonal*: their product, $\cos\theta\sin\theta = \tfrac12\sin 2\theta$, swings positive and negative equally and averages to zero over the many carrier cycles in one symbol. So the receiver multiplies what arrives by its own $\cos\theta$ and averages:
+Can the receiver pull the two apart again? They go out at the same frequency, at the same moment, added into one wave, so it doesn't look promising. But try this. The receiver makes a cosine of its own, in step with the transmitter's, multiplies whatever arrives by it, and averages the product over the many carrier cycles in one symbol.
+
+:::think
+What arrives is $I\cos\theta - Q\sin\theta$, with $\theta = 2\pi f_c t$. Multiply it by $\cos\theta$ and average over many cycles. What comes out?
+
+```formula
+lhs: \text{average}
+answer: I / 2
+vars: [I, Q]
+catch:
+  - answer: I
+    say: Close. What does the square of a cosine average to over a full cycle?
+  - answer: (I - Q) / 2
+    say: Look again at the product of a sine and a cosine. How much of a cycle does it spend above zero, and how much below?
+```
+
+---
+
+Multiply out:
 
 $$(I\cos\theta - Q\sin\theta)\cos\theta = I\cos^2\theta - Q\sin\theta\cos\theta$$
 
-Since $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$, the first term averages to $I/2$, and the second averages to zero, so out comes $I/2$ with no trace of $Q$. Multiply by $-\sin\theta$ instead and you get $-I\cos\theta\sin\theta + Q\sin^2\theta$, which averages to $Q/2$ with no trace of $I$. That's [[iq-modulation]]: two independent real numbers sent in the same band at the same time, and separated perfectly.
+In the second term, $\sin\theta\cos\theta = \tfrac12\sin 2\theta$ swings positive and negative equally, so it averages to zero. In the first, $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$. The $\cos 2\theta$ averages away too, and the ½ stays. So out comes $I/2$, with no trace of $Q$.
+:::
+
+The cosine and the sine are *orthogonal*, which is the name for two waves whose product averages to zero, and that's why the receiver can tell them apart. Multiply by $-\sin\theta$ instead and you get $-I\cos\theta\sin\theta + Q\sin^2\theta$, which averages to $Q/2$ with no trace of $I$. That's [[iq-modulation]]: two independent real numbers sent in the same band at the same time, and separated perfectly.
 
 Plot each symbol on the complex plane, $I$ across and $Q$ up, and every symbol the transmitter is allowed to send is a dot. The whole picture is the scheme's [[constellation-diagram]].
 
@@ -184,6 +214,64 @@ solution: |
   $$R_b = {{Rs}}\times{{k}}\times{{r}} = {{Rb:3}}\,\text{Mbit/s}$$
 ```
 
+```problem
+id: what-moved-the-dots
+level: 2
+cases:
+  - {sgn: 1, turn: 1, verdict: "So the receiver's phase reference is off, and its carrier recovery loop is where I'd look."}
+  - {sgn: -1, turn: 1, verdict: "So the receiver's phase reference is off, and its carrier recovery loop is where I'd look."}
+  - {sgn: 1, turn: 0, verdict: "Nothing has turned, so the phase reference is fine. The farther out a dot belongs, the more it has been pulled in, and that's what an amplifier does when it's driven too hard and can't follow the big symbols."}
+params:
+  p: {range: [4, 14], step: 1}
+  s: {range: [0.14, 0.26], step: 0.02}
+derived:
+  phi: turn * sgn * p
+  sq: (1 - turn) * s
+  ga: 1 - sq * 2 / 18
+  gb: 1 - sq * 10 / 18
+  gc: 1 - sq
+  ax: ga * (cosd(phi) - sind(phi))
+  ay: ga * (cosd(phi) + sind(phi))
+  bx: gb * (3 * cosd(phi) - sind(phi))
+  by: gb * (3 * sind(phi) + cosd(phi))
+  cx: gc * 3 * (cosd(phi) - sind(phi))
+  cy: gc * 3 * (cosd(phi) + sind(phi))
+  aa: deg(atan2(ay, ax))
+  ba: deg(atan2(by, bx))
+  ca: deg(atan2(cy, cx))
+  am: hypot(ax, ay)
+  bm: hypot(bx, by)
+  cm: hypot(cx, cy)
+prompt: |
+  A 16-QAM link that worked last week is now making errors all the time, although the signal is as strong as it ever was. Every so often the satellite sends symbols that the ground knows in advance. You collect a few thousand of each and average them, so that the noise drops out.
+
+  | Sent | $I$ received, average | $Q$ received, average |
+  |:--:|:--:|:--:|
+  | $1 + 1j$ | ${{ax:.2f}}$ | ${{ay:.2f}}$ |
+  | $3 + 1j$ | ${{bx:.2f}}$ | ${{by:.2f}}$ |
+  | $3 + 3j$ | ${{cx:.2f}}$ | ${{cy:.2f}}$ |
+
+  A colleague suspects the receiver's phase reference has slipped. By how many degrees has the constellation been turned? Count counterclockwise as positive, and answer 0 if it hasn't been turned and something else is wrong.
+answer: phi
+unit: deg
+abs: 0.6
+hints:
+  - A phase error does the same thing to every symbol. What would it leave unchanged, and what would it change?
+  - Each symbol is a complex number, with a length and an angle. Find both for what was sent and for what arrived.
+solution: |
+  A wrong phase reference turns every dot through the same angle and leaves its distance from the center alone, so what we need is each symbol's angle and length, before and after.
+
+  | Sent | Angle sent | Angle received | Length sent | Length received |
+  |:--:|:--:|:--:|:--:|:--:|
+  | $1 + 1j$ | $45.0^\circ$ | ${{aa:.1f}}^\circ$ | $1.41$ | ${{am:.2f}}$ |
+  | $3 + 1j$ | $18.4^\circ$ | ${{ba:.1f}}^\circ$ | $3.16$ | ${{bm:.2f}}$ |
+  | $3 + 3j$ | $45.0^\circ$ | ${{ca:.1f}}^\circ$ | $4.24$ | ${{cm:.2f}}$ |
+
+  The angles have changed by ${{phi}}^\circ$, the same for all three. {{verdict}}
+
+  One symbol wouldn't have been enough to say so. It takes a near one and a far one to tell a turn from a squeeze.
+```
+
 ## The price: spacing, noise and $E_b/N_0$
 
 Then why not put 1,024 points on every link? Ten bits per symbol would be five times what QPSK carries in the same bandwidth.
@@ -196,9 +284,33 @@ BPSK sends one bit per symbol, so each symbol's energy is the energy per bit, $E
 
 ::figure[BPSK along the $I$ axis. Noise spreads each symbol into a bell; when $+\sqrt{E_b}$ is sent, the shaded part of its bell that lies beyond the boundary at zero is the probability of a wrong bit.]{src="figures/modulation-bpsk-tail.svg" alt="BPSK seen along the I axis. The two allowed symbols sit at minus and plus the square root of the energy per bit, and the receiver's noise spreads each into a bell-shaped distribution whose standard deviation is the square root of half the noise density. The decision boundary is at zero. When the plus symbol is sent, an error happens if the noise carries the received value across zero; the shaded tail of its bell, the part beyond the boundary, is the bit-error probability."}
 
-How likely is that? For a Gaussian it depends only on how many standard deviations away the boundary is, and here that's
+How likely is that? For a Gaussian it depends on one thing only, how many standard deviations away the boundary is.
 
-$$\frac{\sqrt{E_b}}{\sqrt{N_0/2}} = \sqrt{\frac{2E_b}{N_0}}$$
+:::think
+How many is it here, in terms of $E_b$ and $N_0$?
+
+```formula
+lhs: x
+answer: sqrt(2 * Eb / N0)
+vars: [Eb, N0]
+symbols: {Eb: E_b, N0: N_0}
+catch:
+  - answer: sqrt(Eb / N0)
+    say: That takes the variance to be the whole of N₀. How much of it falls on one axis?
+  - answer: sqrt(Eb / (2 * N0))
+    say: Watch the fraction under the fraction. The standard deviation is small, so there should be more of them, not fewer.
+  - answer: 2 * Eb / N0
+    say: That's energy over variance. You want a distance over a standard deviation.
+```
+
+---
+
+The boundary is a distance $\sqrt{E_b}$ away and one standard deviation is $\sqrt{N_0/2}$, so
+
+$$x = \frac{\sqrt{E_b}}{\sqrt{N_0/2}} = \sqrt{\frac{2E_b}{N_0}}$$
+
+Put more energy into each bit and the boundary moves out, but only as the square root. Four times the energy doubles the distance.
+:::
 
 Write $Q(x)$ for the Gaussian tail probability, the probability that a standard normal variable comes out larger than $x$. (The letter clashes with the $Q$ axis, but the context always says which is meant.) Then the [[bit-error-rate]], the fraction of bits received wrong, is
 
@@ -244,6 +356,71 @@ solution: |
   Because the BER curve is so steep, each further factor of ten in BER costs only about a decibel more: about 1.6 dB going from $10^{-3}$ to $10^{-4}$, and under 0.8 dB going from $10^{-6}$ to $10^{-7}$.
 ```
 
+```problem
+id: finish-the-bench-test
+level: 1
+cases:
+  - {ex: 4, x: 3.719}
+  - {ex: 5, x: 4.265}
+  - {ex: 6, x: 4.753}
+params:
+  Rb: {choice: [5, 10, 20, 25]}
+  t: {choice: [20, 40, 60]}
+  loss: {range: [0.6, 2.6], step: 0.1}
+derived:
+  sent: Rb * t
+  n: round(Rb * 1e6 * t * 10 ^ (-ex))
+  eb: x ^ 2 / 2
+  ideal: 10 * log10(eb)
+  meas: round(ideal + loss, 1)
+  ans: meas - ideal
+prompt: |
+  This one is half done, and you finish it.
+
+  A new QPSK receiver is on the bench. A test set feeds it known bits at ${{Rb}}\,\text{Mbit/s}$ with a known amount of noise added, so that $E_b/N_0$ is ${{meas:.1f}}\,\text{dB}$, and counts the bits that come out wrong: ${{n}}$ of them in ${{t}}$ seconds. No real receiver is perfect. How many decibels is this one losing, compared with an ideal one?
+
+  **First,** the count gives the error rate. In ${{t}}$ seconds ${{sent}}$ million bits went by, so
+
+  $$\text{BER} = \frac{ {{n}} }{ {{sent}} \times 10^6 } = 10^{-{{ex}}}$$
+
+  **Second,** a table of the Gaussian tail says that $Q(x) = 10^{-{{ex}}}$ at $x = {{x}}$.
+
+  **Third,** find the $E_b/N_0$ at which an ideal receiver would make this many errors, and compare it with what this one was given.
+answer: ans
+unit: dB
+abs: 0.12
+hints:
+  - For QPSK, as for BPSK, the $x$ inside $Q$ is $\sqrt{2E_b/N_0}$.
+solution: |
+  For QPSK $x = \sqrt{2E_b/N_0}$, the same as for BPSK. Undo the root, and an ideal receiver makes this many errors at
+
+  $$\frac{E_b}{N_0} = \frac{x^2}{2} = \frac{ {{x}}^2 }{2} \approx {{eb}} \quad\Rightarrow\quad 10\log_{10}({{eb}}) \approx {{ideal:.2f}}\,\text{dB}$$
+
+  Ours was given ${{meas:.1f}}\,\text{dB}$ and did no better than that, so it's wasting ${{meas:.1f}} - {{ideal:.2f}} \approx {{ans:.2f}}\,\text{dB}$. This is called implementation loss, and a decibel or two of it is ordinary. It gets a line of its own when we draw up a link budget.
+```
+
+```problem
+id: bpsk-is-safer
+type: self
+level: 2
+prompt: |
+  A probe sends QPSK at a fixed bit rate, and its transmitter is already at full power. At the ground $E_b/N_0$ is $6.8\,\text{dB}$, which is a bit-error rate of about $10^{-3}$. The team needs $10^{-5}$, which takes $9.6\,\text{dB}$.
+
+  A colleague writes: "Let's switch to BPSK. With only two dots instead of four, they're farther apart for the same power, so there will be fewer errors. We have bandwidth to spare."
+
+  Write the reply you'd send. Say what the switch would really do to the error rate and why the argument about the dots goes wrong, and then say what you'd change, by how much.
+rubric:
+  - At the same power and bit rate the energy per bit is the same, so BPSK gives the same bit-error rate, about $10^{-3}$
+  - The BPSK dots are farther apart for the same energy per symbol, but QPSK symbols come at half the rate and so have twice the energy each, which makes up the difference
+  - The link is 2.8 dB short, a factor of about 1.9, so the bit rate has to come down to a little over half (or a code, a bigger dish or a colder receiver has to supply the 2.8 dB)
+solution: |
+  Switching wouldn't change the error rate. The power and the bit rate stay the same, so each bit still gets $E_b = P/R_b$, and BPSK and QPSK both have a bit-error rate of $Q(\sqrt{2E_b/N_0})$. It would stay at about $10^{-3}$, in twice the bandwidth.
+
+  You're right that two dots are farther apart than four if every symbol has the same energy. But to keep the bit rate, BPSK has to send twice as many symbols a second. Each one gets half the energy, and that brings its dots in to exactly the distance that QPSK has along each axis.
+
+  What we're short of is energy per bit: $9.6 - 6.8 = 2.8\,\text{dB}$, a factor of $10^{0.28} \approx 1.9$. With the transmitter at its limit, we could send the bits about 1.9 times slower, a little over half the present rate. I'd rather put an error-correcting code on it. We have the bandwidth for the extra bits, and an ordinary code is worth several decibels, as [the next lesson](lesson:error-correction) shows.
+```
+
 ## Denser constellations
 
 Now crowd the points together. The figure puts QPSK and 16-QAM side by side, at the same average power and with the same noise.
@@ -254,9 +431,29 @@ To say how much worse 16-QAM is, we need the spacing of a square grid with a giv
 
 $$\left(\frac d2\right)^2\frac{L^2-1}{3} = \frac{d^2(L^2-1)}{12}$$
 
-A symbol's energy is $I^2 + Q^2$, and the two axes are alike, so the average symbol energy $E_s$ is twice that. Put in $L^2 = M$ and turn it around for the spacing:
+That's for one axis, in terms of the number of levels. What we want is the whole grid, in terms of the number of points.
 
-$$E_s = \frac{d^2(M-1)}{6} \qquad\Longrightarrow\qquad d = \sqrt{\frac{6E_s}{M-1}}$$
+:::think
+A symbol's energy is $I^2 + Q^2$. Call its average over the grid $E_s$, and find the spacing $d$ from $E_s$ and the number of points $M$.
+
+```formula
+lhs: d
+answer: sqrt(6 * Es / (M - 1))
+vars: [Es, M]
+symbols: {Es: E_s}
+catch:
+  - answer: sqrt(12 * Es / (M - 1))
+    say: That gives one axis all of the energy. There are two of them.
+  - answer: sqrt(6 * Es / (M ^ 2 - 1))
+    say: L is the number of levels along one side of the grid. How many points does a grid of side L have?
+```
+
+---
+
+The two axes are alike, so $E_s$ is twice the mean square of one of them. A grid of side $L$ has $L^2$ points, so put in $L^2 = M$ as well, and turn it around for the spacing:
+
+$$E_s = 2 \times \frac{d^2(L^2-1)}{12} = \frac{d^2(M-1)}{6} \qquad\Longrightarrow\qquad d = \sqrt{\frac{6E_s}{M-1}}$$
+:::
 
 Check it on QPSK: $M = 4$ gives $d = \sqrt{2E_s}$, and the points at $(\pm\sqrt{E_s/2}, \pm\sqrt{E_s/2})$ are indeed $\sqrt{2E_s}$ apart.
 
@@ -272,11 +469,35 @@ The receiver's margin against the noise is the distance from a point to its boun
 Per *bit* the loss is smaller, because 16-QAM carries four bits per symbol where QPSK carries two, so at the same energy per bit its symbols have twice the energy. That gives back 3.0 dB, and the net cost is $7.0 - 3.0 = 4.0\,\text{dB}$ in $E_b/N_0$.
 :::
 
-Now we can write down the error rate of any square QAM, and every piece comes from the BPSK argument, where what sat inside $Q$ was the distance from a point to its boundary over the noise's standard deviation. On a grid that distance is half the spacing, $d/2$, so the argument is
+Now we can write down the error rate of any square QAM, and every piece comes from the BPSK argument, where what sat inside $Q$ was the distance from a point to its boundary over the noise's standard deviation, $\sqrt{N_0/2}$.
 
-$$\frac{d/2}{\sqrt{N_0/2}} = \sqrt{\frac{d^2}{2N_0}} = \sqrt{\frac{3E_s}{(M-1)N_0}}$$
+:::think
+Work out what sits inside $Q$ for a grid of $M$ points with the spacing $d = \sqrt{6E_s/(M-1)}$. We'll want it per bit, so write it with $E_b$, and call the bits per symbol $k$, short for $\log_2 M$.
 
-using $d^2 = 6E_s/(M-1)$. Each symbol carries $\log_2 M$ bits, so $E_s = E_b\log_2 M$, which puts $3\log_2 M/(M-1)$ times $E_b/N_0$ under the root.
+```formula
+lhs: x
+answer: sqrt(3 * k * Eb / ((M - 1) * N0))
+vars: [k, M, Eb, N0]
+symbols: {Eb: E_b, N0: N_0}
+catch:
+  - answer: sqrt(12 * k * Eb / ((M - 1) * N0))
+    say: You've used the whole spacing. Where does the boundary between two neighbors lie?
+  - answer: sqrt(3 * Eb / ((M - 1) * N0))
+    say: That treats a symbol as if it had the energy of one bit. How many bits does it carry?
+  - answer: sqrt(3 * Eb / (k * (M - 1) * N0))
+    say: Which is bigger, the energy of a symbol or the energy of a bit?
+```
+
+---
+
+The boundary lies halfway to the neighbor, at $d/2$, so with $d^2 = 6E_s/(M-1)$ we get
+
+$$x = \frac{d/2}{\sqrt{N_0/2}} = \sqrt{\frac{d^2}{2N_0}} = \sqrt{\frac{3E_s}{(M-1)N_0}}$$
+
+Each symbol carries $k$ bits and so has $k$ bits' worth of energy, $E_s = kE_b$:
+
+$$x = \sqrt{\frac{3k}{M-1}\,\frac{E_b}{N_0}}$$
+:::
 
 Two factors go in front. A point inside the grid has four neighbors whose boundaries it can cross, a point on an edge has three and a corner two, and averaged over the grid that's $4(1 - 1/\sqrt M)$. And with Gray coding a symbol error usually spoils just one of its $\log_2 M$ bits, so we divide by $\log_2 M$. For square QAM with Gray coding, then,
 
@@ -306,6 +527,118 @@ solution: |
   $$10\log_{10}\frac{ {{M}}-1 }{3} = {{dB:3}}\,\text{dB}$$
 
   Per bit the loss is smaller, by $10\log_{10}(k/2)$ with $k = \log_2 {{M}}$ bits per symbol, because the symbol's energy is shared among $k$ bits where QPSK's is shared between two.
+```
+
+```problem
+id: reference-out-of-step
+level: 3
+params:
+  dg: {range: [5, 20], step: 1}
+  L: {choice: [4, 8]}
+derived:
+  M: L ^ 2
+  top: L - 1
+  bound: L - 2
+  keep: cosd(dg) - sind(dg)
+  lossdb: -20 * log10(keep)
+  want: bound / top
+  arg: want / sqrt(2)
+  ac: deg(acos(arg))
+  dmax: ac - 45
+prompt: |
+  A receiver separates $I$ from $Q$ with a cosine and a sine of its own, and they have to be in step with the transmitter's. No oscillator is perfect, so let's see how much a phase error costs, and how much of one we can stand.
+steps:
+  - ask: |
+      What arrives is $I\cos\theta - Q\sin\theta$. The receiver should multiply it by $\cos\theta$, but its oscillator runs ahead by an angle $\delta$, so it multiplies by $\cos(\theta + \delta)$. Then it averages over many cycles and doubles the result, so that with $\delta = 0$ it would get $I$ exactly. What does it get?
+    lhs: I'
+    answer: I * cos(delta) + Q * sin(delta)
+    vars: {I: [0.5, 3], Q: [0.5, 3], delta: [0.1, 0.7]}
+    symbols: {delta: \delta}
+    catch:
+      - {answer: I * cos(delta), say: "That's the part that belongs there. Does the sine still average to zero against a cosine that's out of step?"}
+      - {answer: I * cos(delta) - Q * sin(delta), say: "Two minus signs meet in the Q term. Go through it once more."}
+      - {answer: (I * cos(delta) + Q * sin(delta)) / 2, say: "That's the average. The receiver doubles it."}
+    hints:
+      - Write $\cos(\theta + \delta) = \cos\theta\cos\delta - \sin\theta\sin\delta$ and multiply out.
+      - Over many cycles $\cos^2\theta$ and $\sin^2\theta$ each average to ½, and $\sin\theta\cos\theta$ to zero.
+    solution: |
+      Expand the receiver's cosine, $\cos(\theta + \delta) = \cos\theta\cos\delta - \sin\theta\sin\delta$, and multiply. Of the four products only the ones with $\cos^2\theta$ and $\sin^2\theta$ survive the averaging, at ½ each. The second comes from $-Q\sin\theta$ times $-\sin\theta\sin\delta$, so it's positive:
+
+      $$I' = 2\left(\tfrac12 I\cos\delta + \tfrac12 Q\sin\delta\right) = I\cos\delta + Q\sin\delta$$
+
+      So $I$ shrinks a little and some of $Q$ leaks in. In the same way the other arm gives $Q' = Q\cos\delta - I\sin\delta$, and the two together say that the constellation has turned through $-\delta$.
+  - ask: |
+      The link runs QPSK, with $I$ and $Q$ each $+a$ or $-a$, and the receiver goes by their signs. The phase error is ${{dg}}^\circ$. By how many decibels has the margin against noise shrunk for the worst-placed bits?
+    answer: lossdb
+    unit: dB
+    tolerance: 0.03
+    hints:
+      - The leak helps when $I$ and $Q$ have the same sign. When does it hurt?
+      - The margin is the distance to the boundary at zero, and power goes as distance squared.
+    solution: |
+      The boundary is at zero, and the distance to it used to be $a$. When $I = +a$ and $Q = -a$ the leak works against us, and the distance comes down to
+
+      $$I' = a(\cos\delta - \sin\delta) = a(\cos {{dg}}^\circ - \sin {{dg}}^\circ) \approx {{keep}}\,a$$
+
+      Power goes as the square of a distance, so that's a loss of $-20\log_{10}({{keep}}) \approx {{lossdb:.2f}}\,\text{dB}$. The bits on the other arm of the same symbol gain a little, but the errors come from the weak ones.
+  - ask: |
+      Now the link switches to {{M}}-QAM, with levels at the odd numbers from $-{{top}}$ to $+{{top}}$ on each axis and the boundaries halfway between them. Leave the noise out altogether. How large can the phase error get, in degrees, before some symbol is read wrong?
+    answer: dmax
+    unit: deg
+    tolerance: 0.025
+    hints:
+      - A turn moves a dot by an amount proportional to its distance from the center. Which dots move most?
+      - For the corner dot, $\cos\delta - \sin\delta = \sqrt2\cos(\delta + 45^\circ)$ turns this into one cosine.
+    solution: |
+      A turn moves the outermost dots farthest, so look at a corner, $I = Q = {{top}}$. One of its two coordinates shrinks to ${{top}}(\cos\delta - \sin\delta)$, and the symbol is misread once that falls below the last boundary, at ${{bound}}$:
+
+      $$\cos\delta - \sin\delta = \sqrt2\,\cos(\delta + 45^\circ) = \frac{ {{bound}} }{ {{top}} }$$
+
+      So $\cos(\delta + 45^\circ) \approx {{arg}}$, which gives $\delta + 45^\circ \approx {{ac}}^\circ$ and $\delta \approx {{dmax:.1f}}^\circ$. (Try the dots next to the corner and you'll find they last slightly longer.)
+
+      QPSK could be turned by $45^\circ$ before that happened to it. A dense constellation asks for a steadier oscillator as well as more power.
+```
+
+```problem
+id: same-channel-more-bits
+level: 3
+cases:
+  - {f: 2, times: "twice", M: 16, k: 4, req: 13.4}
+  - {f: 3, times: "three times", M: 64, k: 6, req: 17.8}
+  - {f: 4, times: "four times", M: 256, k: 8, req: 22.5}
+params:
+  m: {range: [8, 26], step: 1}
+  b: {choice: [2, 2.5, 3]}
+  Rb: {choice: [40, 60, 80, 120]}
+derived:
+  new: f * Rb
+  rate: 10 * log10(f)
+  up: req - 9.6
+  left: m - b - rate - up
+  space: 10 * log10((M - 1) / 3)
+require: [abs(left) > 1.2, abs(left) < 8]
+prompt: |
+  An imaging satellite sends ${{Rb}}\,\text{Mbit/s}$ in uncoded QPSK, which just fills the channel it's licensed to use. The ground station gets $E_b/N_0$ to spare: ${{m}}\,\text{dB}$ more than it needs for a bit-error rate of $10^{-5}$. The customer now wants {{times}} the data, ${{new}}\,\text{Mbit/s}$, through the same channel, and offers no money for a new transmitter or a bigger dish.
+
+  The transmitter's amplifier runs flat out today. Give it a signal whose amplitude changes from symbol to symbol, and its output has to be turned down by ${{b}}\,\text{dB}$ so that it stays faithful.
+
+  How many decibels would the ground station have to spare after the change? If the link would fail, answer with a negative number.
+answer: left
+unit: dB
+abs: 0.6
+hints:
+  - The channel fixes the number of symbols a second. So how many bits does each one have to carry now?
+  - The same power is now shared among more bits, and the denser constellation asks for more energy in each.
+solution: |
+  The channel is full, so the symbol rate can't go up, and {{times}} the data means {{times}} the bits in each symbol: from 2 to ${{k}}$, which is ${{M}}$-QAM.
+
+  That costs us in three places. The amplifier is turned down by ${{b}}\,\text{dB}$. The power that's left is shared among ${{f}}$ times as many bits, so each gets $10\log_{10}{{f}} \approx {{rate:.1f}}\,\text{dB}$ less. And each bit now needs more: ${{req}}\,\text{dB}$ by the table under "How far from Shannon?", against $9.6$ for QPSK, which is ${{up:.1f}}\,\text{dB}$ more.
+
+  $$ {{m}} - {{b}} - {{rate:.1f}} - {{up:.1f}} \approx {{left:.1f}}\,\text{dB}$$
+
+  You can check it without the table. The symbol rate and the energy per symbol haven't changed, so the last two terms together are what the closer spacing costs, $10\log_{10}\frac{ {{M}}-1 }{3} \approx {{space:.1f}}\,\text{dB}$, and they do come to about that.
+
+  If the answer is negative, I'd tell the customer that an error-correcting code would win back several decibels, but its check bits would need room in a channel that's already full.
 ```
 
 ## How far from Shannon?
@@ -384,6 +717,67 @@ solution: |
   **If you were asked about the thunderstorm.** With 10 dB less SNR, 64-QAM would fail: its points are too close together for that much noise. The ACM system sees the drop in the receiver's SNR reports and steps down to a lower-order constellation, a lower code rate or both. The link stays up, but each symbol carries fewer bits (perhaps 2 or 3 instead of 6), so the user's data rate falls to what the remaining SNR can support, and climbs back when the storm has passed.
 
   **If you were asked about Neptune and the broadband terminal.** A probe at Neptune is power-limited. Almost no signal arrives, there's essentially no SNR to spend, and more bandwidth wouldn't help, so the best use of what does arrive is a low-order constellation with a strong code that works close to the Shannon limit. A broadband satellite terminal is bandwidth-limited. It has SNR to spare, and it turns that into data rate by putting more bits in every symbol.
+```
+
+```problem
+id: after-the-rain
+level: 3
+params:
+  B: {choice: [36, 72]}
+  pn: {range: [89, 93], step: 0.5}
+  fade: {range: [1, 14], step: 0.5}
+derived:
+  Rs: B / 1.2
+  rs: 10 * log10(Rs * 1e6)
+  now: pn - fade
+  es: now - rs
+  r1: Rs
+  r2: 2 * Rs
+  r3: 3 * Rs
+  r4: 4 * Rs
+  e1: es
+  e2: es - 10 * log10(2)
+  e3: es - 10 * log10(3)
+  e4: es - 10 * log10(4)
+  m1: e1 - 1.0
+  m2: e2 - 3.6
+  m3: e3 - 5.4
+  m4: e4 - 7.6
+  n: if(m4 > 2, 4, if(m3 > 2, 3, if(m2 > 2, 2, if(m1 > 2, 1, 0))))
+  ans: n * Rs
+require: [abs(m1 - 2) > 0.25, abs(m2 - 2) > 0.25, abs(m3 - 2) > 0.25, abs(m4 - 2) > 0.25]
+prompt: |
+  A satellite sends data to a ground terminal through a channel ${{B}}\,\text{MHz}$ wide. The pulses have a roll-off of $0.2$ and the symbols always come as fast as the channel lets them. The link can run in any of four modes:
+
+  | Mode | Bits per symbol | Code rate | Needs $E_b/N_0$ |
+  |:--|:--:|:--:|:--:|
+  | QPSK | 2 | 1/2 | $1.0\,\text{dB}$ |
+  | 8-PSK | 3 | 2/3 | $3.6\,\text{dB}$ |
+  | 16-APSK | 4 | 3/4 | $5.4\,\text{dB}$ |
+  | 32-APSK | 5 | 4/5 | $7.6\,\text{dB}$ |
+
+  ($E_b$ is the energy per bit of user data. The code rate is the fraction of the transmitted bits that are user data.)
+
+  Under a clear sky the terminal receives $P/N_0 = {{pn}}\,\text{dB-Hz}$. Now a storm has moved in and taken ${{fade}}\,\text{dB}$ off it. The operator insists on at least $2\,\text{dB}$ more than a mode needs. What's the fastest user data rate the terminal can have, in Mbit/s? Answer 0 if no mode will do.
+answer: ans
+unit: Mbit/s
+abs: 0.6
+hints:
+  - Start with the symbol rate, which is the same for every mode, and get the user data rate of each.
+  - You have $P/N_0$ and the table wants $E_b/N_0$. [The capacity lesson](lesson:channel-capacity) connects them through the bit rate, $E_b/N_0 = (P/N_0)/R_b$, and each mode has its own bit rate.
+solution: |
+  The table wants energy per bit, and what we have is a power, $P/N_0 = {{pn}} - {{fade}} = {{now}}\,\text{dB-Hz}$. From [the capacity lesson](lesson:channel-capacity) $E_b/N_0 = (P/N_0)/R_b$, so we need the bit rate of each mode first.
+
+  The symbol rate is $R_s = B/(1+\alpha) = {{B}}/1.2 = {{Rs}}\,\text{Msym/s}$ in all of them. The user bits per symbol are the bits per symbol times the code rate, which comes to 1, 2, 3 and 4. Then in decibels $E_b/N_0 = {{now}} - 10\log_{10}R_b$, with $R_b$ in bit/s:
+
+  | Mode | User rate, Mbit/s | $E_b/N_0$ it gets | Needed, with 2 dB to spare |
+  |:--|:--:|:--:|:--:|
+  | QPSK | ${{r1}}$ | ${{e1:.1f}}\,\text{dB}$ | $3.0\,\text{dB}$ |
+  | 8-PSK | ${{r2}}$ | ${{e2:.1f}}\,\text{dB}$ | $5.6\,\text{dB}$ |
+  | 16-APSK | ${{r3}}$ | ${{e3:.1f}}\,\text{dB}$ | $7.4\,\text{dB}$ |
+  | 32-APSK | ${{r4}}$ | ${{e4:.1f}}\,\text{dB}$ | $9.6\,\text{dB}$ |
+
+  Going down the table each bit gets less and needs more. The last mode that still gets what it needs gives ${{ans}}\,\text{Mbit/s}$ (0 if even QPSK falls short), and that's where an adaptive link would settle until the storm has passed.
 ```
 
 :::recap

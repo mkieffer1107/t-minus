@@ -2,18 +2,28 @@
 id: thrust
 title: Where Thrust Comes From
 summary: What a rocket pushes against, and the thrust equation that says so, worked out from a box drawn around the engine, as momentum thrust plus a pressure term.
-minutes: 34
+minutes: 90
 prereqs:
   - momentum-impulse
   - fluids
   - anatomy-of-a-rocket
 exercises:
   - momentum-impulse
+  - fluids
+  - newtons-laws
 objectives:
-  - Derive the thrust equation from momentum conservation on a control volume
+  - Draw a control volume, derive the thrust equation from it, and use the same bookkeeping on other hardware
   - Separate momentum thrust from pressure thrust and compute each
-  - Explain why an engine's thrust rises as it climbs out of the atmosphere
-  - Define effective exhaust velocity and use $F = \dot m\,v_e$
+  - Explain why an engine's thrust rises as it climbs out of the atmosphere, and predict by how much
+  - Define effective exhaust velocity and use $F = \dot m\,v_e$ to size a burn or a set of engines
+practice:
+  - stand-in-the-desert
+  - feedline-elbow
+  - burn-duration
+  - short-or-long-bell
+  - how-many-engines
+  - load-cell-zero
+  - thrust-is-up
 terms:
   - thrust
   - momentum-thrust
@@ -37,7 +47,7 @@ It's easy to laugh at now, but the question behind it is a fair one. A swimmer p
 | Merlin 1D | 845 kN | 914 kN |
 | RS-25 | 1.9 MN | 2.3 MN |
 
-Take the air away and the thrust goes up. So the editorial had the physics backward: whatever the engine is pushing on, it isn't the air, and the air seems if anything to be in the way. Both columns of that table come out of one short formula for the thrust. We can get it from the conservation of momentum and the pressure of a gas, and once we have it we'll be able to say exactly what a rocket pushes against.
+Take the air away and the thrust goes up. So the editorial had the physics backward: whatever the engine is pushing on, it isn't the air, and the air seems if anything to be in the way. Both columns of that table come out of one short expression for the thrust. We can get it from the conservation of momentum and the pressure of a gas, and once we have it we'll be able to say exactly what a rocket pushes against.
 
 ## The momentum of the exhaust
 
@@ -114,7 +124,21 @@ The second is pressure. The surrounding air presses inward on the box with the a
 Everything we need is in that figure. Whatever happens inside the dashed line, the combustion included, stays out of the bookkeeping, and only the arrows that cross the line or press on it count. The stand's arrow is simple. The pressure arrows look like a nuisance, because there's one on every face, and adding them up is the one step in this derivation that takes some thought.
 
 :::think
-A closed surface with the same pressure on every face feels no net force. (If it did, a sealed box sitting in still air would accelerate away by itself.) Our box has $p_a$ on every face except the exit plane, where the pressure is $p_e$. What's the net pressure force on the box, and which way does it point?
+A closed surface with the same pressure on every face feels no net force. (If it did, a sealed box sitting in still air would accelerate away by itself.) Our box has $p_a$ on every face except the exit plane, where the pressure is $p_e$. Find the net pressure force on the box, and give it the sign that goes with counting backward as positive.
+
+```formula
+lhs: \text{net pressure force}
+answer: -(pe - pa) * Ae
+vars: [pe, pa, Ae]
+symbols: {pe: p_e, pa: p_a, Ae: A_e}
+catch:
+  - answer: (pe - pa) * Ae
+    say: The size is right. Pressure pushes inward, and this is the back face. Which way is inward there, and which way did we call positive?
+  - answer: -pe * Ae
+    say: That's the push of the exhaust alone. If the exhaust had exactly the pressure of the air, the box would feel nothing, and this says it would.
+  - answer: pa * Ae
+    say: That would be right if there were a vacuum at the exit plane. The exhaust has a pressure too.
+```
 
 ---
 
@@ -131,13 +155,106 @@ The drawing below shows the same split.
 
 ::figure[Splitting the pressure in two. The uniform ambient layer cancels itself on a closed surface, so only the excess $p_e - p_a$ on the exit plane is left to push the box.]{src="figures/thrust-pressure-split.svg" alt="The pressure on the control volume split into two layers. The actual pressures, ambient on every face and exhaust pressure on the exit face, equal a uniform ambient pressure on every face, which gives no net force, plus an extra exhaust-minus-ambient pressure on the exit face alone, which pushes the box forward."}
 
+```problem
+id: feedline-elbow
+level: 2
+params:
+  d: {range: [160, 240], step: 10}
+  mdot: {range: [120, 300], step: 10}
+  p: {range: [250, 500], step: 25}
+derived:
+  A: pi * (d / 1000)^2 / 4
+  v: mdot / (1141 * A)
+  pA: p * A
+  mv: mdot * v / 1000
+  leg: pA + mv
+  tot: sqrt(2) * leg
+  pct: 100 * pA / leg
+require: [v > 4, v < 10]
+prompt: |
+  A control volume works on more than engines. Just above an engine, the liquid oxygen line turns through a right angle, and brackets hold the bend in place. The flexible joints on either side of it pass no force along the pipe, so the brackets have to do all the holding.
+
+  The pipe has the same cross-section $A$ before and after the bend. The liquid has density $\rho$, moves at speed $v$, and is at a pressure $p$ above the air outside. Leave out its weight and the friction, so that $v$ and $p$ are the same on both sides of the bend.
+steps:
+  - ask: |
+      Look only along the direction the liquid comes in. How hard must the brackets push back against it in that direction?
+    lhs: F_\text{in}
+    answer: p * A + rho * A * v^2
+    vars: [p, A, rho, v]
+    symbols: {rho: \rho}
+    catch:
+      - {answer: rho * A * v^2, say: "That stops the liquid's motion in this direction. Something else presses on the box where it cuts the pipe."}
+      - {answer: p * A, say: "That holds the bend when the liquid is standing still. What happens to the momentum it brings in once it's moving?"}
+      - {answer: rho * A * v^2 - p * A, say: "The liquid outside your box presses on the cut. Does that push the bend the same way as the arriving momentum does, or the opposite way?"}
+      - {answer: p * A - rho * A * v^2, say: "Stopping the incoming liquid takes a push against the flow. Is the pressure on the cut making that easier, or harder?"}
+      - {answer: p * A + rho * A * v, say: "Check the units of the second term. It's a mass flow so far, and you want the momentum it carries."}
+    hints:
+      - Draw the box around the bend, cutting the pipe squarely before it and after it. What crosses the first cut, and what presses on it?
+      - The liquid leaves sideways, so it carries no momentum out in this direction.
+    solution: |
+      Put the box around the bend, cutting the pipe before it and after it. In the incoming direction, momentum arrives at the rate $\dot m\,v = \rho A v^2$ and none leaves, because the liquid goes out sideways. So the net force on the box has to be $\rho A v^2$, pointing back against the flow.
+
+      The pressure doesn't help. The liquid upstream presses on the cut with $pA$, along the flow. (The air presses everywhere, and it cancels as it did for the engine, so only the excess $p$ counts.) The brackets have to hold that off as well:
+
+      $$F_\text{in} = pA + \rho A v^2$$
+  - ask: |
+      The line is ${{d}}\,\text{mm}$ across inside and carries ${{mdot}}\,\text{kg/s}$ of liquid oxygen ($1{,}141\,\text{kg/m}^3$) at ${{p}}\,\text{kPa}$ above the outside air. What's the size of the whole force on the brackets?
+    answer: tot
+    unit: kN
+    hints:
+      - The flow and the size of the line give the speed.
+      - What happens in the outgoing direction? Do the same bookkeeping there, and remember the two directions are at right angles.
+    solution: |
+      The cross-section is ${{A}}\,\text{m}^2$, so the liquid moves at $v = \dot m/(\rho A) = {{v}}\,\text{m/s}$. In the incoming direction the brackets hold
+
+      $$pA + \dot m\,v = {{pA}} + {{mv}} \approx {{leg}}\,\text{kN}$$
+
+      Going out, it's the same story turned around: momentum has to be given to the liquid at the same rate, and the pressure on the second cut presses back on the bend just as hard. So there's another ${{leg}}\,\text{kN}$ at right angles to the first, and the two together make $\sqrt2 \times {{leg}} \approx {{tot}}\,\text{kN}$, along the diagonal of the bend.
+  - ask: |
+      Before the engine starts, the valve below the bend is shut and the liquid stands still at the same pressure. What percentage of the running load are the brackets already carrying?
+    answer: pct
+    unit: "%"
+    hints:
+      - Which of the two terms has the speed in it?
+    solution: |
+      Only the momentum term needs a flow. The pressure is there from the moment the tank is pressurized:
+
+      $$\frac{pA}{pA + \dot m\,v} = \frac{ {{pA}} }{ {{leg}} } \approx {{pct:3}}\,\%$$
+
+      So most of the load is on the brackets before anything moves. In the high-pressure lines after a pump the share is larger still.
+```
+
 ## The thrust equation
 
-Now we put the pieces together. The net force on the box is the stand's force plus the pressure force, $F - (p_e - p_a)A_e$, and it has to equal the momentum leaving per second:
+Now we have all the pieces. The net force on the box is made of two parts, the stand's push and the pressure force you've just found, and together they have to equal the momentum that leaves each second.
+
+:::think
+Write that down as an equation, with backward positive as before, and solve it for the thrust $F$.
+
+```formula
+lhs: F
+answer: mdot * vx + (pe - pa) * Ae
+vars: [mdot, vx, pe, pa, Ae]
+symbols: {mdot: \dot m, vx: 'v_\text{exit}', pe: p_e, pa: p_a, Ae: A_e}
+catch:
+  - answer: mdot * vx - (pe - pa) * Ae
+    say: Check it on a case. If the exhaust leaves at a higher pressure than the air, should the engine push harder or less hard? The sign got lost on the way across the equals sign.
+  - answer: mdot * vx
+    say: That's the momentum alone, the estimate we started with. The pressure force belongs in the balance too.
+```
+
+---
+
+The stand pushes with $+F$ and the pressures with $-(p_e - p_a)A_e$, so
 
 $$F - (p_e - p_a)\,A_e = \dot m\,v_\text{exit}$$
 
-Add $(p_e - p_a)A_e$ to both sides to get the thrust by itself, and we have the result the whole lesson has been heading for.
+Add $(p_e - p_a)A_e$ to both sides to get the thrust by itself:
+
+$$F = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e$$
+:::
+
+That's what the whole lesson has been heading for.
 
 :::key[The thrust equation]
 $$F = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e$$
@@ -147,7 +264,7 @@ $\dot m$ is the propellant mass flow, $v_\text{exit}$ the speed of the gas at th
 
 Let's say it back a term at a time. The first term is the momentum thrust we estimated at the start. It grows with the mass thrown per second and with the speed it's thrown at. The second term is new, and it's called the [[pressure-thrust]]. The exhaust hasn't dropped to zero pressure by the time it leaves, and whatever pressure it has in excess of the surroundings pushes on the exit area the way a gas pushes on a piston.
 
-It's worth looking at what's missing from it too. The vehicle's speed isn't there. We derived this on a test stand, but nothing would change in flight, because a rocket carries everything it throws and nothing enters the box from outside. A jet engine takes in air, so its box does have momentum coming in, and it obeys a different equation.
+It's worth looking at what's missing from it too. The vehicle's speed isn't there. We derived this on a test stand, but nothing would change in flight, because a rocket carries everything it throws and nothing enters the box from outside. A jet engine takes in air, so its box does have momentum coming in, and that has to be subtracted.
 
 And the atmosphere shows up exactly once, as $p_a$ with a minus sign in front of it. So ambient pressure can take thrust away from a rocket and it can never add any. That's the editorial answered a second time, and now with the sign of the effect.
 
@@ -222,7 +339,37 @@ We started with two ratings for one engine and an estimate that fell between the
 
 $$F = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e$$
 
-so let's try it on the Merlin. We can do better than check it, in fact. With the two published numbers we can work out things about the engine that nobody has told us.
+so let's try it on the Merlin. We can do better than check it, in fact. With the two published numbers we can work out things about the engine that nobody has told us, and the first is the size of its nozzle.
+
+Both ratings belong to the same engine, burning the same propellant at the same rate, so what's different between them? Only the air outside. The ambient pressure $p_a$ is $101{,}325\,\text{Pa}$ at sea level and zero in vacuum.
+
+You might wonder whether the gas inside the nozzle notices the change and adjusts. It doesn't. The gas in the nozzle is supersonic, and a supersonic flow can't respond to conditions downstream of it (we'll see why in [the de Laval nozzle](lesson:nozzle-flow)). So $\dot m$, $v_\text{exit}$ and $p_e$ are the same in both ratings.
+
+:::think
+Call the two ratings $F_\text{vac}$ and $F_\text{SL}$, and let $p_a$ be the pressure at sea level. What's the area of the nozzle exit?
+
+```formula
+lhs: A_e
+answer: (Fvac - Fsl) / pa
+vars: [Fvac, Fsl, pa]
+symbols: {Fvac: 'F_\text{vac}', Fsl: 'F_\text{SL}', pa: p_a}
+catch:
+  - answer: (Fsl - Fvac) / pa
+    say: An area can't come out negative. Which of the two thrusts is the bigger?
+  - answer: Fvac / pa
+    say: Only part of the vacuum thrust has anything to do with the air. Write the thrust equation once for each rating and compare them.
+```
+
+---
+
+Write the thrust down twice, once for vacuum and once for sea level,
+
+$$F_\text{vac} = \dot m\,v_\text{exit} + p_e A_e, \qquad F_\text{SL} = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e$$
+
+and subtract the second from the first. Everything we don't know cancels, and only the ambient term is left:
+
+$$F_\text{vac} - F_\text{SL} = p_a A_e \qquad\Longrightarrow\qquad A_e = \frac{F_\text{vac} - F_\text{SL}}{p_a}$$
+:::
 
 :::example[Reverse-engineering a Merlin]
 A Merlin 1D is rated at $845\,\text{kN}$ at sea level and $914\,\text{kN}$ in vacuum, at the same propellant flow of about $300\,\text{kg/s}$.
@@ -232,15 +379,9 @@ A Merlin 1D is rated at $845\,\text{kN}$ at sea level and $914\,\text{kN}$ in va
 
 ---
 
-**Step 1: what changes between the two ratings.** It's the same engine burning the same propellant at the same rate, so what's different? Only the air outside. The ambient pressure $p_a$ is $101{,}325\,\text{Pa}$ at sea level and zero in vacuum.
+**Step 1: the exit area.** The two ratings differ only by what the air takes off, so their difference gives the area:
 
-You might wonder whether the gas inside the nozzle notices the change and adjusts. It doesn't. The gas in the nozzle is supersonic, and a supersonic flow can't respond to conditions downstream of it (we'll see why in [the de Laval nozzle](lesson:nozzle-flow)). So $\dot m$, $v_\text{exit}$ and $p_e$ are the same in both ratings. Write the thrust equation once for vacuum and once for sea level,
-
-$$F_\text{vac} = \dot m\,v_\text{exit} + p_e A_e, \qquad F_\text{SL} = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e$$
-
-and subtract the second from the first. Everything cancels except the ambient term, and we can solve it for the area:
-
-$$F_\text{vac} - F_\text{SL} = p_a A_e \qquad\Longrightarrow\qquad A_e = \frac{914{,}000 - 845{,}000}{101{,}325} = 0.68\,\text{m}^2$$
+$$A_e = \frac{F_\text{vac} - F_\text{SL}}{p_a} = \frac{914{,}000 - 845{,}000}{101{,}325} = 0.68\,\text{m}^2$$
 
 That's a circle $0.93\,\text{m}$ across, which is about the size of the real engine's bell. We've measured a nozzle from two lines of a data sheet.
 
@@ -259,7 +400,7 @@ Here is the same engine, with the same numbers, and a slider that takes it up fr
 
 ::widget{name="thrust-terms"}
 
-Nothing in Step 1 was special to the Merlin. It works for any engine whose nozzle flows full (the exhaust fills it all the way to the exit plane), and the argument is the same subtraction. Write the thrust equation once at an ambient pressure $p_a$ and once in vacuum, where $p_a = 0$. The terms $\dot m\,v_\text{exit}$ and $p_e A_e$ are the same in both, and the difference between the two thrusts is $p_a A_e$.
+Nothing in that subtraction was special to the Merlin, or to sea level. It works for any engine whose nozzle flows full (the exhaust fills it all the way to the exit plane), and at any ambient pressure $p_a$: the difference between the thrust in vacuum and the thrust in that air is $p_a A_e$.
 
 :::rule[From sea level to vacuum]
 $$F(p_a) = F_\text{vac} - p_a A_e$$
@@ -303,7 +444,12 @@ type: expression
 level: 2
 vars: {Fvac: [400000, 2000000], pa: [0, 100000], Ae: [0.3, 3]}
 prompt: |
-  An engine produces a thrust `Fvac` in vacuum and has a nozzle exit area `Ae`. Write its thrust when the ambient pressure is `pa`, assuming the flow inside the nozzle is unchanged.
+  An engine produces a thrust $F_\text{vac}$ in vacuum and has a nozzle exit area $A_e$. Write its thrust when the ambient pressure is $p_a$, assuming the flow inside the nozzle is unchanged.
+lhs: F
+symbols: {Fvac: 'F_\text{vac}', pa: p_a, Ae: A_e}
+catch:
+  - answer: Fvac + pa * Ae
+    say: That makes the engine stronger in thick air. Which way does the air push on it?
 answer: Fvac - pa * Ae
 answerTex: F_\text{vac} - p_a A_e
 solution: |
@@ -356,6 +502,176 @@ solution: |
   $$\frac{F_\text{throttled}}{F_\text{full}} = \frac{ {{Fthr}} }{ {{Ffull}} } \approx {{pct:3}}\,\%$$
 
   So the thrust falls further than the throttle setting. The reason is that the atmosphere's penalty $p_a A_e$ doesn't throttle down with the engine. That makes deep throttling near the ground expensive, which matters for landing burns.
+```
+
+```problem
+id: stand-in-the-desert
+level: 1
+params:
+  D: {range: [0.9, 1.4], step: 0.05}
+  Fc: {range: [700, 1200], step: 10}
+  ps: {range: [83, 87], step: 0.5}
+  m: {range: [-14, 14], step: 1}
+derived:
+  A: pi * D^2 / 4
+  dp: 101.3 - ps
+  corr: dp * A
+  Fs: round(Fc + m + corr)
+  Fsl: Fs - corr
+  margin: Fsl - Fc
+require: abs(margin) > 2.5
+prompt: |
+  This one is half done, and you finish it.
+
+  An engine is sold on a promise of at least ${{Fc}}\,\text{kN}$ at sea level. The stand it's tested on is in the New Mexico desert, about $1{,}500\,\text{m}$ up, where the air pressure on the day was ${{ps}}\,\text{kPa}$. It read ${{Fs}}\,\text{kN}$. The nozzle flowed full, and its exit is ${{D}}\,\text{m}$ across.
+
+  **First,** the exit area is $\pi D^2/4 = {{A}}\,\text{m}^2$.
+
+  **Second,** the engine itself behaves the same in both places. Only the air is different: at sea level its pressure is $101.3\,\text{kPa}$, which is ${{dp}}\,\text{kPa}$ more than at the stand.
+
+  **Third,** find the thrust the engine would give at sea level. By how much does it beat the promise? Make your answer negative if it falls short.
+answer: margin
+unit: kN
+abs: 1
+hints:
+  - Will the engine push harder at sea level than it did in the desert, or less hard?
+  - The extra pressure acts on the exit area. Kilopascals times square meters are kilonewtons.
+solution: |
+  Thicker air takes more off the thrust. The extra ${{dp}}\,\text{kPa}$ acts on an exit of ${{A}}\,\text{m}^2$, so at sea level the engine gives up another ${{dp}} \times {{A}} \approx {{corr}}\,\text{kN}$:
+
+  $$F_\text{SL} = {{Fs}} - {{corr}} \approx {{Fsl}}\,\text{kN}$$
+
+  Against the promised ${{Fc}}\,\text{kN}$ that's a margin of ${{margin:.1f}}\,\text{kN}$. Take the stand's reading as it is and you'd flatter the engine by the whole ${{corr}}\,\text{kN}$.
+```
+
+```problem
+id: short-or-long-bell
+level: 3
+cases:
+  - {v1: 2720, p1: 75, k1: 1.035, v2: 2869, p2: 35, k2: 1.388}
+  - {v1: 2720, p1: 75, k1: 1.035, v2: 2841, p2: 41, k2: 1.309}
+  - {v1: 2770, p1: 79, k1: 0.982, v2: 2892, p2: 41, k2: 1.268}
+  - {v1: 2809, p1: 81, k1: 0.949, v2: 2931, p2: 40, k2: 1.242}
+  - {v1: 2770, p1: 99, k1: 0.878, v2: 2931, p2: 40, k2: 1.242}
+params:
+  md: {range: [200, 400], step: 20}
+derived:
+  D1: round(k1 * sqrt(md / 300), 2)
+  D2: round(k2 * sqrt(md / 300), 2)
+  A1: pi * D1^2 / 4
+  A2: pi * D2^2 / 4
+  F1: md * v1 / 1000 + p1 * A1
+  F2: md * v2 / 1000 + p2 * A2
+  dF: F2 - F1
+  dA: A2 - A1
+  ps: dF / dA
+  n: ln(101.3 / ps) / ln(2)
+  h: 5.5 * n
+  pad: 101.3 * dA - dF
+prompt: |
+  A first-stage engine burns ${{md}}\,\text{kg/s}$ and can be fitted with either of two nozzles. The long bell lets the gas expand further, so it comes out faster and at a lower pressure.
+
+  | | Speed at the exit | Pressure at the exit | Exit diameter |
+  |:--|:--:|:--:|:--:|
+  | Short bell | ${{v1}}\,\text{m/s}$ | ${{p1}}\,\text{kPa}$ | ${{D1}}\,\text{m}$ |
+  | Long bell | ${{v2}}\,\text{m/s}$ | ${{p2}}\,\text{kPa}$ | ${{D2}}\,\text{m}$ |
+
+  Both flow full all the way up from sea level. Above what altitude would you rather have the long one? Take the air pressure as $101.3\,\text{kPa}$ at the ground, halving with every $5.5\,\text{km}$.
+answer: h
+unit: km
+tolerance: 0.07
+hints:
+  - Work out what each bell gives in vacuum. How does the thrust of each one change as the air gets thicker?
+  - There's one air pressure at which they give the same thrust. Find it, and then ask how high that is.
+  - Keep four figures in the thrusts, because you'll be subtracting two numbers that are nearly equal.
+solution: |
+  We want an altitude, and the only thing altitude changes is the air pressure. So find the pressure at which the two bells are level, and turn that into a height.
+
+  In vacuum each engine gives $\dot m\,v_\text{exit} + p_e A_e$. The exits are ${{A1}}$ and ${{A2}}\,\text{m}^2$, so that's ${{F1}}\,\text{kN}$ for the short bell and ${{F2}}\,\text{kN}$ for the long one. The long bell is ahead by ${{dF:3}}\,\text{kN}$ up there. But every kilopascal of air takes $A_e$ kilonewtons off, and the long bell has ${{dA:3}}\,\text{m}^2$ more exit for the air to push on. They're level where
+
+  $$p_a = \frac{F_2 - F_1}{A_2 - A_1} \approx \frac{ {{dF:3}} }{ {{dA:3}} } \approx {{ps:3}}\,\text{kPa}$$
+
+  The pressure has halved ${{n:3}}$ times by then, since $\log_2(101.3/{{ps:3}}) \approx {{n:3}}$, and at $5.5\,\text{km}$ each that's ${{h:2}}\,\text{km}$.
+
+  A first stage is through that height in about a minute and burns for two or three, so for most of the burn the long bell is ahead. On the pad it's behind by about ${{pad:2}}\,\text{kN}$, though, and I'd check that the rocket still gets off the ground smartly before I chose it.
+```
+
+```problem
+id: load-cell-zero
+level: 3
+cases:
+  - {z: 0, verdict: "That's zero to within the scatter of the readings, so the cell was sound and the record can be used as it is."}
+  - {z: -18, verdict: "So the cell was reading low before the engine ever lit, and every thrust in the table should go up by that much."}
+  - {z: -13, verdict: "So the cell was reading low before the engine ever lit, and every thrust in the table should go up by that much."}
+  - {z: 14, verdict: "So the cell was reading high before the engine ever lit, and every thrust in the table should come down by that much."}
+  - {z: 22, verdict: "So the cell was reading high before the engine ever lit, and every thrust in the table should come down by that much."}
+params:
+  D: {range: [0.8, 1.1], step: 0.05}
+  c: {range: [2980, 3120], step: 10}
+  m3: {range: [240, 320], step: 10}
+derived:
+  A: pi * D^2 / 4
+  air: 101.3 * A
+  m1: round(0.55 * m3)
+  m2: round(0.75 * m3)
+  F1: round(m1 * c / 1000 - air + z, 1)
+  F2: round(m2 * c / 1000 - air + z, 1)
+  F3: round(m3 * c / 1000 - air + z, 1)
+  s: (F3 - F1) / (m3 - m1)
+  sN: 1000 * s
+  b: F1 - s * m1
+prompt: |
+  An engine was run at three throttle settings on a stand at sea level ($101.3\,\text{kPa}$), and here is the record.
+
+  | Propellant flow | Thrust shown by the load cell |
+  |:--:|:--:|
+  | ${{m1}}\,\text{kg/s}$ | ${{F1:.1f}}\,\text{kN}$ |
+  | ${{m2}}\,\text{kg/s}$ | ${{F2:.1f}}\,\text{kN}$ |
+  | ${{m3}}\,\text{kg/s}$ | ${{F3:.1f}}\,\text{kN}$ |
+
+  The nozzle is ${{D}}\,\text{m}$ across at the exit and flowed full at every setting. Throttling hardly changes the speed of the gas at the exit, and the pressure there goes up and down in proportion to the flow.
+
+  Afterward somebody asks what the load cell was showing before the engine was lit, when it should have been showing zero. Nobody wrote it down. What was it showing? (Answer 0 if you think it was fine, and make it negative if it was reading low.)
+answer: z
+unit: kN
+abs: 3
+hints:
+  - Which parts of the thrust are proportional to the flow, and which part doesn't care about the flow at all?
+  - Plot thrust against flow. Where should the line meet the thrust axis, and where does it?
+solution: |
+  The cell was sound at zero or it wasn't, and an error in the zero is the same at every setting. So look for something in the record that doesn't change with the throttle.
+
+  In $F = \dot m\,v_\text{exit} + p_e A_e - p_a A_e$ the first two terms go up in proportion to the flow, because $v_\text{exit}$ stays put and $p_e$ follows $\dot m$. The last doesn't change. So thrust against flow is a straight line, and carried back to no flow at all it should arrive at $-p_a A_e$. For an exit of ${{A}}\,\text{m}^2$ that's $-{{air:3}}\,\text{kN}$.
+
+  The record's own line, from its first and last rows, climbs by
+
+  $$\frac{ {{F3:.1f}} - {{F1:.1f}} }{ {{m3}} - {{m1}} } \approx {{s}}\,\text{kN for each kg/s}$$
+
+  and going back from the first row by ${{m1}}\,\text{kg/s}$ brings it to ${{F1:.1f}} - {{m1}} \times {{s}} \approx {{b:3}}\,\text{kN}$.
+
+  The difference between that and $-{{air:3}}\,\text{kN}$ is what the cell was adding, about ${{z}}\,\text{kN}$. {{verdict}}
+```
+
+```problem
+id: thrust-is-up
+type: self
+level: 2
+prompt: |
+  A colleague is going through the record of a launch. The engine gave $845\,\text{kN}$ at liftoff and $905\,\text{kN}$ by the time the rocket was $15\,\text{km}$ up, with the throttle setting the same throughout.
+
+  "That's 7% more thrust than we asked for," they write. "It must be burning propellant 7% too fast. Next time let's throttle it back as it climbs, or it'll run dry early."
+
+  The nozzle exit has an area of $0.68\,\text{m}^2$, and the air pressure at $15\,\text{km}$ is about $12\,\text{kPa}$. Write the reply you'd send. Say how much thrust the engine should have gained, and name a reading that would settle it.
+rubric:
+  - The air has lost about 89 kPa, and on 0.68 m² that's worth about 60 kN, which accounts for the whole rise
+  - The flow hasn't changed. The engine makes the same gas at the same speed, and the air takes less off it
+  - Names a reading that depends on the engine and not on the air, such as the propellant flow, the chamber pressure or how fast the tanks are emptying
+solution: |
+  The engine is fine. At sea level the air presses back on the nozzle with $101.3 \times 0.68 \approx 69\,\text{kN}$, and at $15\,\text{km}$ with only $12 \times 0.68 \approx 8\,\text{kN}$. So it should have gained about $61\,\text{kN}$ on the way up, and 60 is what you've found. In vacuum it would reach 914.
+
+  None of that comes from burning more. The gas leaves at the same rate, the same speed and the same exit pressure as it did on the pad, and there's less air in the way.
+
+  If you'd like to be sure, look at the flow meters, or at the chamber pressure, which follows the flow. An engine burning 7% too fast would show 7% there. If those are level, leave the throttle alone, because the extra thrust is free.
 ```
 
 ## The effective exhaust velocity
@@ -457,4 +773,51 @@ solution: |
   $$t = \frac{m_p}{\dot m} = \frac{ {{mp}} \times 1{,}000 }{ {{mdot}} } \approx {{t:3}}\,\text{s}$$
 
   As a check, the [[total-impulse]] is $F\,t = m_p v_e = {{Itot}}\,\text{MN·s}$, and it comes out the same computed either way. Each kilogram of propellant is worth $v_e$ newton-seconds, however quickly it's spent.
+```
+
+```problem
+id: how-many-engines
+level: 3
+params:
+  m0: {range: [120, 430], step: 5}
+  md: {range: [220, 320], step: 10}
+  ve: {range: [2950, 3100], step: 50}
+  D: {range: [0.9, 1.1], step: 0.05}
+derived:
+  A: pi * D^2 / 4
+  Fv: md * ve / 1000
+  air: 101.3 * A
+  F: Fv - air
+  W: m0 * 9.81
+  x: W / F
+  xa: 1.3 * x
+  xb: 1.05 * x
+  na: ceil(xa)
+  nb: ceil(xb)
+  nc: nb + 1
+  n: max(na, nc)
+  nv: max(ceil(1.3 * W / Fv), ceil(1.05 * W / Fv) + 1)
+require: [na != nc, nv != n, abs(xa - round(xa)) > 0.07, abs(xb - round(xb)) > 0.07]
+prompt: |
+  You're choosing the number of engines for a first stage. The rocket will have a mass of ${{m0}}\,\text{t}$ on the pad. The engine you can buy burns ${{md}}\,\text{kg/s}$, its effective exhaust velocity in vacuum is ${{ve}}\,\text{m/s}$, and its nozzle is ${{D}}\,\text{m}$ across at the exit.
+
+  At liftoff, at sea level ($101.3\,\text{kPa}$), two things are required:
+
+  - with everything running, the thrust is at least 1.3 times the weight;
+  - if one engine quits just as the rocket leaves the pad, the others still give at least 1.05 times the weight.
+
+  What's the smallest number of engines that will do? Take $g = 9.81\,\text{m/s}^2$.
+answer: n
+abs: 0.01
+hints:
+  - What does one engine give at sea level? The exhaust velocity you have is for vacuum.
+  - Work out how many engines each requirement asks for by itself. In the second, how many are still running?
+solution: |
+  Both requirements compare thrust with weight, so we need one engine's thrust on the pad. In vacuum it gives $\dot m\,v_e = {{md}} \times {{ve}}/1{,}000 = {{Fv}}\,\text{kN}$. At sea level the air presses on an exit of ${{A}}\,\text{m}^2$ and takes off ${{air:3}}\,\text{kN}$, which leaves about ${{F}}\,\text{kN}$. The rocket weighs ${{m0}} \times 9.81 \approx {{W}}\,\text{kN}$.
+
+  **Everything running.** We need $1.3 \times {{W}}/{{F}} \approx {{xa:3}}$ engines, so ${{na}}$.
+
+  **One out.** The engines that are left must number at least $1.05 \times {{W}}/{{F}} \approx {{xb:3}}$, so ${{nb}}$ of them, and with the one that quit that's ${{nc}}$.
+
+  The larger answer wins, and it's ${{n}}$. On a rocket with few engines the second requirement is usually the one that decides, since losing one of three costs a third of the thrust and losing one of nine only a ninth.
 ```

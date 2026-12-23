@@ -3,7 +3,7 @@ id: kirchhoff-dividers
 title: Kirchhoff's Laws and Voltage Dividers
 summary: Conservation of charge and energy turned into two rules for circuits, then used on series and parallel
   resistors and on the voltage divider, the circuit behind most of a flight computer's inputs.
-minutes: 38
+minutes: 85
 prereqs:
   - charge-voltage-current
 exercises:
@@ -12,7 +12,15 @@ objectives:
   - Use Kirchhoff's current and voltage laws, and say which conservation law each one is
   - Reduce a network of series and parallel resistors to one equivalent resistance
   - Design a voltage divider, and predict what a load does to its output
-  - Read a resistive sensor (a thermistor, a potentiometer, an igniter on a continuity check) with a divider
+  - Read a resistive sensor (a thermistor, a platinum thermometer, an igniter on a continuity check) with a divider
+practice:
+  - finish-the-tank-reading
+  - network-req
+  - widest-swing
+  - missing-milliamps
+  - half-connected-igniter
+  - month-on-the-shelf
+  - volts-that-dont-add
 terms:
   - kirchhoffs-current-law
   - kirchhoffs-voltage-law
@@ -91,6 +99,51 @@ solution: |
   $$V_3 = {{Vs}} - {{V1:3}} - {{V2:3}} = {{V3:3}}\,\text{V}$$
 ```
 
+```problem
+id: missing-milliamps
+level: 2
+cases:
+  - {leak: 1, verdict: "Four readings, each good to 5 mA, can't be that far out between them. The rest of the current is going somewhere that isn't on the drawing, most likely where a wire has chafed through its insulation."}
+  - {leak: 0, verdict: "Four readings, each good to 5 mA, can disagree by that much with nothing wrong, so there's no sign of a leak, and the answer is 0."}
+params:
+  Vb: {choice: [8.1, 8.2, 8.3]}
+  dV: {choice: [0.2, 0.3]}
+  a: {range: [180, 260], step: 5}
+  b: {range: [90, 140], step: 5}
+  c: {range: [40, 80], step: 5}
+  x: {range: [60, 180], step: 5}
+  n: {int: [-9, 9]}
+derived:
+  Vj: Vb - dV
+  sum: a + b + c
+  tot: sum + if(leak == 1, x, n)
+  diff: tot - sum
+  heat: leak * diff * Vj / 1000
+prompt: |
+  A rocket's avionics hang from one junction block, fed by a cable from the battery. The battery has been running down faster than it should, so somebody has gone around with a clamp meter, which reads the current in a wire to within $5\,\text{mA}$.
+
+  | Where | Reading |
+  |:--|:--:|
+  | Battery terminals | ${{Vb:.1f}}\,\text{V}$ |
+  | Junction block | ${{Vj:.1f}}\,\text{V}$ |
+  | Current into the block, from the battery | ${{tot}}\,\text{mA}$ |
+  | Out to the flight computer | ${{a}}\,\text{mA}$ |
+  | Out to the radio | ${{b}}\,\text{mA}$ |
+  | Out to the GPS receiver | ${{c}}\,\text{mA}$ |
+
+  Nothing else is supposed to be connected to the block. Is something at the block making heat that it shouldn't? Give the heat in watts, or 0 if the readings can be explained by the meter.
+answer: heat
+unit: W
+tolerance: 0.03
+hints:
+  - Charge can't pile up in a junction block.
+  - If four readings can each be 5 mA out, how far apart can the total and the sum be before you worry?
+solution: |
+  A junction block can't store charge, so what goes in has to come out. The three boxes take ${{a}} + {{b}} + {{c}} = {{sum}}\,\text{mA}$, and ${{tot}}\,\text{mA}$ goes in, which is a difference of ${{diff}}\,\text{mA}$. {{verdict}}
+
+  Current that really has gone astray falls from the block's ${{Vj:.1f}}\,\text{V}$ to ground, and each coulomb gives up that many joules on the way. So the heat from a leak here is $P = VI = {{heat:3}}\,\text{W}$. The battery's ${{Vb:.1f}}\,\text{V}$ doesn't come into it: the difference is lost along the cable, and it would be with or without a leak.
+```
+
 ## Series and parallel
 
 There are two ways to connect a pair of resistors, and in each case we'd like to replace the pair by the single resistor that would behave the same, its [[equivalent-resistance]].
@@ -105,9 +158,32 @@ Two parts are in **parallel** when they connect between the same two nodes, so t
 
 $$I = \frac{V}{R_1} + \frac{V}{R_2}$$
 
-The equivalent resistance is whatever $R_{\text{p}}$ makes $I = V/R_{\text{p}}$. Divide through by $V$, and then, to get $R_{\text{p}}$ by itself, put the two fractions over the common denominator $R_1R_2$ and turn the result upside down:
+The equivalent resistance is whatever $R_{\text{p}}$ makes $I = V/R_{\text{p}}$.
 
-$$\frac{1}{R_{\text{p}}} = \frac{1}{R_1} + \frac{1}{R_2} \qquad\Longrightarrow\qquad R_{\text{p}} = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}$$
+:::think
+Get rid of $V$ and $I$, and write $R_{\text{p}}$ in terms of the two resistors.
+
+```formula
+lhs: R_{\text{p}}
+answer: R1 * R2 / (R1 + R2)
+vars: [R1, R2]
+catch:
+  - answer: 1 / R1 + 1 / R2
+    say: Check the units. That's one over an ohm, so there's a step left.
+  - answer: R1 + R2
+    say: That's the pair in series. Here each resistor has a current of its own.
+```
+
+---
+
+Divide through by $V$. Then, to get $R_{\text{p}}$ by itself, put the two fractions over the common denominator $R_1R_2$ and turn the result upside down:
+
+$$\frac{1}{R_{\text{p}}} = \frac{1}{R_1} + \frac{1}{R_2} \qquad\Longrightarrow\qquad R_{\text{p}} = \frac{R_1 R_2}{R_1 + R_2}$$
+:::
+
+People say "product over sum", and write
+
+$$R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}$$
 
 The two bars are shorthand for "in parallel with", and we'll use them a lot.
 
@@ -127,8 +203,12 @@ type: expression
 level: 1
 vars: {R1: [10, 100000], R2: [10, 100000]}
 prompt: |
-  Write the equivalent resistance of `R1` in parallel with `R2`, as an expression in `R1` and `R2`.
+  Write the equivalent resistance of $R_1$ in parallel with $R_2$.
+lhs: R_{\text{p}}
 answer: R1 * R2 / (R1 + R2)
+catch:
+  - {answer: 1 / R1 + 1 / R2, say: "That's the conductance of the pair. The resistance is one over it."}
+  - {answer: R1 + R2, say: "That's the two in series."}
 answerTex: \frac{R_1 R_2}{R_1 + R_2}
 solution: |
   Both resistors have the same voltage $V$ across them, and by KCL their currents add, so $I = V/R_1 + V/R_2$. The equivalent resistance is the voltage divided by that total current:
@@ -172,11 +252,31 @@ Put two resistors in series across a voltage $V_{\text{in}}$, with $R_1$ on top 
 
 You can say a good deal before doing any algebra. The potential falls as we go down through the resistors, from $V_{\text{in}}$ at the top to 0 at the bottom, so the junction has to sit somewhere in between. If the bottom resistor $R_2$ is much the larger of the two, most of the fall happens in it and the junction stays up near $V_{\text{in}}$. If $R_2$ is much the smaller, the junction sits down near ground. And suppose we doubled both resistors. Half the current would flow, but each resistor would still take the same share of the voltage, so the answer can't depend on how big the resistors are. It can only depend on their *ratio*.
 
-Now the steps, and there are only three. Nothing is connected to the junction, so by KCL the current that comes down through $R_1$ all goes on through $R_2$. Call it $I$. By KVL around the loop, the two drops share out the supply between them, and that gives us the current:
+Now get the fraction itself.
+
+:::think
+Nothing is connected to the junction, so there's one current, and it goes down through both resistors. Find it, and then find the voltage of the junction above ground.
+
+```formula
+lhs: V_{\text{out}}
+answer: Vin * R2 / (R1 + R2)
+vars: [Vin, R1, R2]
+symbols: {Vin: 'V_{\text{in}}'}
+catch:
+  - answer: Vin * R1 / (R1 + R2)
+    say: That's the voltage across the top resistor. The output is measured from ground.
+  - answer: Vin / (R1 + R2)
+    say: That's the current. What voltage does it make across the lower resistor?
+```
+
+---
+
+By KCL the current that comes down through $R_1$ all goes on through $R_2$. Call it $I$. By KVL around the loop, the two drops share out the supply between them, and that gives us the current:
 
 $$V_{\text{in}} = IR_1 + IR_2 \quad\Longrightarrow\quad I = \frac{V_{\text{in}}}{R_1 + R_2}$$
 
-The output is the voltage across $R_2$, which by Ohm's law is $IR_2$. Put the current in:
+The output is the voltage across $R_2$, which by Ohm's law is $IR_2$. Put the current in and you have $V_{\text{out}} = V_{\text{in}}R_2/(R_1 + R_2)$.
+:::
 
 :::key[The voltage divider]
 $$V_{\text{out}} = V_{\text{in}}\,\frac{R_2}{R_1 + R_2}$$
@@ -207,7 +307,7 @@ Here are two of the dividers from the opening, with real numbers. One term first
 
 ---
 
-**(a)** The divider formula, $V_{\text{out}}/V_{\text{in}} = R_2/(R_1 + R_2)$, tells us the fraction we need:
+**(a)** The ADC can't take the pack's voltage, so it has to be scaled down by a fixed fraction, and that's what a divider does. Its formula, $V_{\text{out}}/V_{\text{in}} = R_2/(R_1 + R_2)$, tells us the fraction we need:
 
 $$\frac{R_2}{R_1 + R_2} = \frac{3.0}{8.4} = 0.357$$
 
@@ -280,6 +380,161 @@ solution: |
   You usually can't buy exactly that value. Take the next E-series value *down* for $R_2$, so that a full pack reads a little under ${{Vadc}}\,\text{V}$ and not a little over it.
 ```
 
+```problem
+id: finish-the-tank-reading
+level: 1
+params:
+  T0: {range: [-35, 60], step: 1}
+derived:
+  Rt: 1000 + 3.85 * T0
+  V: round(3.3 * Rt / (1000 + Rt), 4)
+  VR: 3.3 - V
+  R: 1000 * V / VR
+  T: (R - 1000) / 3.85
+require: abs(T0) > 5
+prompt: |
+  This one is half done, and you finish it.
+
+  A platinum thermometer is glued to a propellant tank. It's a resistor of $1{,}000\,\Omega$ at $0\,^\circ\text{C}$, and it gains $3.85\,\Omega$ for every degree above that. It sits between the ADC input and ground, with a fixed $1.000\,\text{k}\Omega$ resistor from the input up to $3.300\,\text{V}$. The ADC reads ${{V:.4f}}\,\text{V}$, and we want the temperature of the tank.
+
+  **First,** the voltage across the fixed resistor is whatever the thermometer leaves: $3.3 - {{V:.4f}} = {{VR:.4f}}\,\text{V}$.
+
+  **Second,** the fixed resistor is $1\,\text{k}\Omega$, so the current through it is ${{VR:.4f}}\,\text{mA}$.
+
+  **Third,** that current has to go somewhere, and nothing flows into the ADC. Finish it, and give the temperature in °C. (Keep four figures as you go.)
+answer: T
+unit: °C
+abs: 0.7
+hints:
+  - The same current goes through the thermometer, and you know the voltage across that.
+  - Once you have its resistance, how far is it from 1,000 Ω?
+solution: |
+  With nothing flowing into the ADC, the same ${{VR:.4f}}\,\text{mA}$ goes on through the thermometer, which has the ADC's ${{V:.4f}}\,\text{V}$ across it. So its resistance is
+
+  $$R_T = \frac{ {{V:.4f}}\,\text{V} }{ {{VR:.4f}}\,\text{mA} } \approx {{R:5}}\,\Omega$$
+
+  counting volts over milliamps as kilohms. That's ${{R:5}} - 1{,}000$ away from its value at zero, and at $3.85\,\Omega$ a degree it means a tank at ${{T:3}}\,^\circ\text{C}$.
+
+  You didn't need the divider formula for any of this. Following the current does the same job, and it works for the top resistor as easily as for the bottom one.
+```
+
+```problem
+id: widest-swing
+level: 3
+cases:
+  - {Tc: -20, Rc: 97000, Th: 40, Rh: 5300}
+  - {Tc: -10, Rc: 55000, Th: 50, Rh: 3600}
+  - {Tc: 0, Rc: 32600, Th: 60, Rh: 2500}
+params:
+  Vin: {choice: [3, 3.3, 5]}
+derived:
+  R: sqrt(Rc * Rh)
+  hi: Vin * Rc / (R + Rc)
+  lo: Vin * Rh / (R + Rh)
+  best: hi - lo
+  hi1: Vin * Rc / (100000 + Rc)
+  lo1: Vin * Rh / (100000 + Rh)
+  now: hi1 - lo1
+  gain: best - now
+prompt: |
+  A thermistor watches the temperature of a battery bay. Its resistance falls as it warms, from $R_c$ at the coldest the bay ever gets to $R_h$ at the hottest. It's the bottom resistor of a divider on $V_{\text{in}}$, and you're choosing the fixed resistor $R$ on top. The more the output moves between cold and hot, the finer the steps in which the flight computer can tell the temperature.
+steps:
+  - ask: |
+      How far does the output move between the coldest and the hottest? Write it so that it comes out positive.
+    lhs: \Delta V
+    answer: Vin * (Rc / (R + Rc) - Rh / (R + Rh))
+    vars: {Vin: [3, 5], R: [5000, 50000], Rc: [30000, 100000], Rh: [2000, 5000]}
+    symbols: {Vin: 'V_{\text{in}}', Rc: R_c, Rh: R_h}
+    catch:
+      - {answer: Vin * (Rh / (R + Rh) - Rc / (R + Rc)), say: "That comes out negative. When does the thermistor take the bigger share of the voltage, cold or hot?"}
+      - {answer: Vin * (Rc - Rh) / (R + Rc - Rh), say: "Work out the output twice, once for each temperature, and then subtract. The divider doesn't take a difference of resistances."}
+    solution: |
+      The output is the thermistor's share of $V_{\text{in}}$, once when it's cold and once when it's hot. The cold share is the bigger, because $R_c$ is:
+
+      $$\Delta V = V_{\text{in}}\left(\frac{R_c}{R + R_c} - \frac{R_h}{R + R_h}\right)$$
+  - ask: |
+      With a very small $R$ the output sits near $V_{\text{in}}$ whatever the temperature is, and with a very large one it sits near 0. Somewhere in between it moves the most. What value of $R$ gives that?
+    lhs: R
+    answer: sqrt(Rc * Rh)
+    vars: {Rc: [30000, 100000], Rh: [2000, 5000]}
+    symbols: {Rc: R_c, Rh: R_h}
+    catch:
+      - {answer: (Rc + Rh) / 2, say: "That's halfway in ohms, which is far too close to the cold value. Set the derivative to zero and see."}
+      - {answer: Rc * Rh, say: "Check the units, and see whether you've left out a square root."}
+    hints:
+      - Differentiate with respect to $R$ and set the result to zero. You get two fractions that have to be equal.
+      - Take the square root of both sides before you multiply anything out.
+    solution: |
+      Differentiate with respect to $R$. The derivative of $1/(R + R_c)$ is $-1/(R + R_c)^2$, so the slope is zero when
+
+      $$\frac{R_c}{(R + R_c)^2} = \frac{R_h}{(R + R_h)^2}$$
+
+      Everything is positive, so take the square root of both sides, and then multiply across:
+
+      $$\sqrt{R_c}\,(R + R_h) = \sqrt{R_h}\,(R + R_c)$$
+
+      Collect $R$. On the other side $\sqrt{R_h}\,R_c - \sqrt{R_c}\,R_h$ has a factor $\sqrt{R_cR_h}$ in it:
+
+      $$R\,(\sqrt{R_c} - \sqrt{R_h}) = \sqrt{R_c R_h}\,(\sqrt{R_c} - \sqrt{R_h}) \quad\Longrightarrow\quad R = \sqrt{R_c R_h}$$
+
+      It's as many times smaller than $R_c$ as it is bigger than $R_h$.
+  - ask: |
+      The data sheet gives ${{Rc}}\,\Omega$ at ${{Tc}}\,^\circ\text{C}$ and ${{Rh}}\,\Omega$ at ${{Th}}\,^\circ\text{C}$, and $V_{\text{in}} = {{Vin}}\,\text{V}$. The board already has $100\,\text{k}\Omega$ on top, which somebody chose to save current. How many volts of swing would you gain by changing it to your value?
+    answer: gain
+    unit: V
+    tolerance: 0.03
+    hints:
+      - Put each of the two resistors into your first formula.
+    solution: |
+      The best value is $\sqrt{ {{Rc}} \times {{Rh}} } \approx {{R}}\,\Omega$. With that on top the output runs from ${{hi}}\,\text{V}$ cold to ${{lo}}\,\text{V}$ hot, a swing of ${{best}}\,\text{V}$.
+
+      With 100 kΩ it runs from ${{hi1}}$ to ${{lo1}}\,\text{V}$, a swing of ${{now}}\,\text{V}$. So the change gains
+
+      $$ {{best}} - {{now}} \approx {{gain:3}}\,\text{V}$$
+
+      It costs a few times the current, which is still well under a milliamp. If even that were too much, you could switch the divider on only while the ADC takes a reading.
+```
+
+```problem
+id: half-connected-igniter
+level: 3
+params:
+  Rx0: {range: [1000, 6000], step: 100}
+  Vp: {choice: [7.4, 8.4, 11.1, 12.6]}
+derived:
+  Rp0: Rx0 * 100000 / (Rx0 + 100000)
+  V: round(3.3 * Rp0 / (10000 + Rp0), 3)
+  VS: 3.3 - V
+  Rp: 10000 * V / VS
+  Rx: 1 / (1 / Rp - 1 / 100000)
+  I: 1000 * Vp / Rx
+prompt: |
+  An hour before launch, one igniter channel reads ${{V:.3f}}\,\text{V}$ on its continuity check. It's the circuit of the worked example: 3.3 V through $10\,\text{k}\Omega$ to the igniter channel, with $100\,\text{k}\Omega$ from the channel to ground beside the igniter. The other channels read less than a millivolt.
+
+  "An open channel reads three volts," says the technician, "and this doesn't, so the igniter's connected. We're good."
+
+  To fire, the computer puts the ${{Vp}}\,\text{V}$ pack straight across the igniter and its leads, and the igniter needs at least 1 A. How many milliamps would this one get? (Take whatever is in its path to be a plain resistance that doesn't change.)
+answer: I
+unit: mA
+hints:
+  - The channel is a divider with a known top resistor. What must the bottom one be to give this reading?
+  - The bottom is two things in parallel, and you know one of them.
+solution: |
+  The reading is neither "connected" nor "open", so find out what resistance would produce it. The $10\,\text{k}\Omega$ on top has $3.3 - {{V:.3f}} = {{VS:.3f}}\,\text{V}$ across it, and the same current goes on through whatever is between the channel and ground:
+
+  $$R_{\text{bottom}} = 10{,}000 \times \frac{ {{V:.3f}} }{ {{VS:.3f}} } \approx {{Rp}}\,\Omega$$
+
+  That's the $100\,\text{k}\Omega$ in parallel with the igniter's path. Conductances add in parallel, so take the known one away:
+
+  $$\frac{1}{R_x} = \frac{1}{ {{Rp}} } - \frac{1}{100{,}000} \quad\Longrightarrow\quad R_x \approx {{Rx}}\,\Omega$$
+
+  A good igniter is a couple of ohms. This path has thousands, probably a corroded clip or a wire hanging by a strand. The pack would push
+
+  $$\frac{ {{Vp}}\,\text{V} }{ {{Rx}}\,\Omega } \times 1{,}000 \approx {{I:3}}\,\text{mA}$$
+
+  through it, and the igniter needs more than 1,000. Read the check as three cases, then: near zero is good, near 3 V is open, and anything in between is a fault to be found before anybody launches.
+```
+
 ## Loading
 
 The divider formula, $V_{\text{out}} = V_{\text{in}}R_2/(R_1 + R_2)$, came with a condition: nothing draws current from the output. But we built the divider to connect something to it, so the condition is going to be broken, and we'd better find out by how much.
@@ -300,7 +555,21 @@ The divider here is 9 V into 10 kΩ over 10 kΩ, which gives 4.5 V with nothing 
 A big load resistance hardly disturbs the divider and a small one flattens it. Big or small compared with what, though?
 
 :::think
-How large must $R_L$ be, compared with the divider's resistors, for the sag to be small? Write $V_{\text{out}}$ with the load connected and look for the combination of $R_1$ and $R_2$ that appears.
+Write $V_{\text{out}}$ with the load connected, and divide it by the output without the load, $V_{\text{in}}R_2/(R_1 + R_2)$. What's left is the factor by which the load pulls the output down. Tidy it until you can see which combination of $R_1$ and $R_2$ the load is up against.
+
+```formula
+lhs: \frac{V_{\text{out}}}{V_{\text{unloaded}}}
+answer: RL / (RL + R1 * R2 / (R1 + R2))
+vars: [R1, R2, RL]
+symbols: {RL: R_L}
+catch:
+  - answer: (R2 * RL / (R2 + RL)) / (R1 + R2 * RL / (R2 + RL))
+    say: That's the loaded output as a fraction of the input. Now divide by the fraction you had without the load.
+  - answer: RL / (RL + R2)
+    say: Try it with a very small R1, straight to the supply. Could the load pull the output down then?
+  - answer: (R1 * R2 / (R1 + R2)) / (RL + R1 * R2 / (R1 + R2))
+    say: That's the part that's lost. How much is left?
+```
 
 ---
 
@@ -319,7 +588,7 @@ $$V_{\text{out}} = \underbrace{V_{\text{in}}\frac{R_2}{R_1 + R_2}}_{\text{unload
 The combination is $R_1 \parallel R_2$, the two divider resistors in parallel with each other, and the sag is small when $R_L \gg R_1 \parallel R_2$.
 :::
 
-I think that last line is more useful than the formula we started from, so let's read it slowly.
+I think this is the most useful line in the lesson, so let's read it slowly.
 
 $$V_{\text{out}} = V_{\text{in}}\frac{R_2}{R_1 + R_2} \cdot \frac{R_L}{R_L + R_1\parallel R_2}$$
 
@@ -355,6 +624,29 @@ solution: |
   $$V_{\text{out}} = {{Vin}} \times \frac{ {{Rp:4}} }{ {{R1}} + {{Rp:4}} } \approx {{VL:3}}\,\text{V}$$
 ```
 
+```problem
+id: volts-that-dont-add
+type: self
+level: 2
+prompt: |
+  Two $1\,\text{M}\Omega$ resistors are in series across a supply that reads $5.00\,\text{V}$. A colleague touches an old meter across the top resistor and reads $1.67\,\text{V}$, then across the bottom one and reads $1.67\,\text{V}$. The meter's own resistance is $1\,\text{M}\Omega$.
+
+  "There," they say. "One and two thirds volts are missing. Kirchhoff's voltage law is only for ideal circuits. In a real one, some of the energy turns to heat in the resistors, so the voltages can't add up."
+
+  Reply. Say which conservation law the voltage law is and whether heat gets around it, explain where the 1.67 V went, and predict what each reading would be with a modern $10\,\text{M}\Omega$ meter.
+rubric:
+  - KVL is conservation of energy, and the heat is already in it. The voltage across a resistor is the energy each coulomb turns into heat there
+  - The meter is a load in parallel with the resistor it's touching, which halves that resistance, so the two readings were taken on two different circuits
+  - With the meter on one resistor, that one has 1.67 V and the other has 3.33 V, and they do add up to 5 V
+  - A 10 MΩ meter would read about 2.38 V each time, against 2.50 V with no meter there
+solution: |
+  "The voltage law is conservation of energy, and heat doesn't get around it, because the heat is what's being counted. The volts across a resistor are the joules each coulomb leaves there as heat. They have to add up to what the supply gave it.
+
+  "What's wrong is that you measured two different circuits. Your meter is a $1\,\text{M}\Omega$ resistor. Put it across the bottom resistor and that half becomes $1\,\text{M}\Omega \parallel 1\,\text{M}\Omega = 0.5\,\text{M}\Omega$, under a full $1\,\text{M}\Omega$, so it shows $5 \times 0.5/1.5 = 1.67\,\text{V}$. At that moment the top one has the other $3.33\,\text{V}$. Then you move the meter up and it's the top one's turn to be pulled down.
+
+  "With a $10\,\text{M}\Omega$ meter the half you're touching is $1 \parallel 10 = 0.909\,\text{M}\Omega$, and it'll read $5 \times 0.909/1.909 \approx 2.38\,\text{V}$ each time. That's still 5% short of the true $2.50\,\text{V}$, because the pair's output resistance is $0.5\,\text{M}\Omega$ and 10 MΩ is only twenty times that."
+```
+
 ## What a divider is for
 
 The second factor, $R_L/(R_L + R_{\text{out}})$ with $R_{\text{out}} = R_1 \parallel R_2$, tells us how big a load has to be. With $R_L = 10\,R_{\text{out}}$ it's $10/11$, so the output is 9% low. Ten times is where engineers usually draw the line.
@@ -387,6 +679,53 @@ solution: |
   $$\frac{R_{\text{out}}}{R_{\text{in}} + R_{\text{out}}} = \frac{ {{Rout:4}} }{ {{Rin}} + {{Rout:4}} } = {{err:3}}\,\%$$
 
   So the two things we want pull against each other. Large divider resistors save battery, but they raise $R_{\text{out}}$, and the error goes up with it. A common way out is a capacitor across $R_2$ that supplies the ADC's brief sampling current, or a buffer [op-amp](lesson:opamps) between the divider and the ADC.
+```
+
+```problem
+id: month-on-the-shelf
+level: 3
+cases:
+  - {Vb: 8.4, S: 2}
+  - {Vb: 12.6, S: 3}
+params:
+  Rm: {choice: [0.5, 1, 1.5, 2]}
+  pct: {choice: [0.5, 1]}
+  Q: {range: [40, 200], step: 10}
+  D: {choice: [14, 21, 30, 45]}
+derived:
+  k: 3 / Vb
+  Rok: 1000 * Rm * pct / (100 - pct)
+  share: k * (1 - k)
+  Rt: Rok / share
+  I: Vb / Rt
+  days: Q / I / 24
+  spare: days - D
+require: [days < 90, abs(spare) > 4]
+prompt: |
+  A {{S}}-cell pack stays connected to its rocket from the day it's packed until launch. Everything is switched off except the battery monitor, a divider that turns the full pack's ${{Vb}}\,\text{V}$ into $3.0\,\text{V}$ for the flight computer. The computer's input behaves like a resistance of ${{Rm}}\,\text{M}\Omega$ to ground, and it mustn't make the reading more than ${{pct}}\,\%$ low.
+
+  The pack can spare ${{Q}}\,\text{mAh}$ while it waits. The launch is ${{D}}$ days away. Can one divider do both jobs? Answer with the number of days to spare for the best divider you could choose, and make it negative if it can't last. (Take the pack to stay at ${{Vb}}\,\text{V}$, and count only the current in the two resistors.)
+answer: spare
+unit: days
+abs: 1.5
+hints:
+  - Big resistors save the battery and small ones hold the reading up. Which of the two requirements tells you how big they may be?
+  - The reading falls short by $R_{\text{out}}/(R_{\text{in}} + R_{\text{out}})$, where $R_{\text{out}} = R_1 \parallel R_2$.
+  - With $R_1$ and $R_2$ in a fixed ratio, how is $R_1 \parallel R_2$ related to $R_1 + R_2$?
+solution: |
+  The battery wants large resistors and the reading wants small ones. So make them as large as the reading allows, and see how long the pack lasts.
+
+  The reading falls short by a fraction $R_{\text{out}}/(R_{\text{in}} + R_{\text{out}})$. Set that to ${{pct}}\,\%$ and the output resistance may be at most
+
+  $$R_{\text{out}} = \frac{ {{pct}} }{100 - {{pct}} } \times {{Rm}}\,\text{M}\Omega \approx {{Rok}}\,\text{k}\Omega$$
+
+  What drains the pack is the total, $R_1 + R_2$. The divider's fraction is fixed, $R_2/(R_1 + R_2) = 3.0/{{Vb}} \approx {{k}}$, and the top resistor is the remaining $1 - {{k}}$ of the total. The two in parallel are the product over the sum, so
+
+  $$R_{\text{out}} = {{k}} \times (1 - {{k}}) \times (R_1 + R_2) \quad\Longrightarrow\quad R_1 + R_2 \approx \frac{ {{Rok}} }{ {{share}} } \approx {{Rt}}\,\text{k}\Omega$$
+
+  That draws ${{Vb}}\,\text{V}/{{Rt}}\,\text{k}\Omega \approx {{I}}\,\text{mA}$. At that rate ${{Q}}\,\text{mAh}$ lasts ${{Q}}/{{I}}$ hours, which is about ${{days:3}}\,\text{days}$, against the ${{D}}$ needed: ${{spare:.1f}}\,\text{days}$ to spare.
+
+  If that's negative or too close for comfort, don't look for better resistors. Put a switch above the divider, or a buffer after it, and the two requirements stop fighting.
 ```
 
 ```problem

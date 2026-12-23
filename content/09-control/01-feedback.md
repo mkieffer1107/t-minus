@@ -2,16 +2,26 @@
 id: feedback
 title: "Feedback: the Core Idea"
 summary: How measuring the output, comparing it with the goal and acting on the difference makes a system tolerant of uncertainty, and how delay can make the same loop unstable.
-minutes: 37
+minutes: 105
 prereqs:
   - first-order-odes
+  - rotational-dynamics
 exercises:
   - first-order-odes
+  - rotational-dynamics
 objectives:
-  - Tell open-loop control from closed-loop control
-  - Draw a block diagram with reference, error, controller, plant and sensor
-  - Show how proportional feedback changes a first-order system's speed, steady-state error and sensitivity
-  - Explain how delay or too much gain makes negative feedback unstable
+  - Decide whether a planned command is enough or a loop is needed, and say which faults a loop can't correct
+  - Draw a loop as a block diagram and follow a signal around it, through the controller, the plant and the sensor
+  - Derive how proportional feedback changes a first-order system's speed, steady-state error and sensitivity, and choose a gain from the result
+  - Work out how much gain a loop can take for a given delay, and explain why more than that makes it unstable
+practice:
+  - finish-the-heater
+  - governor-step
+  - slow-table
+  - open-or-closed
+  - hold-the-roll
+  - averaged-gyro
+  - camera-balancer
 terms:
   - feedback-control
   - open-loop-control
@@ -86,7 +96,21 @@ and the constant $K_p$ is called the proportional gain. If the car is 5 km/h too
 What should we expect when we close the loop? The controller pulls $y$ back toward $r$, and it pulls harder the farther $y$ strays, which is how a spring behaves. So I'd guess the car settles faster than it would on its own. Let's see whether the algebra agrees, and what else it tells us.
 
 :::think
-Substitute the controller into the plant and collect the terms in $y$ on the left. Then divide through so that the coefficient of $y$ is 1, which puts the equation back in the standard first-order form. What's the new time constant? Where does $y$ settle for constant $r$ and $d$?
+Substitute the controller into the plant and collect the terms in $y$ on the left. Then divide through so that the coefficient of $y$ is 1, which puts the equation back in the standard first-order form. What's the new time constant? (And while the equation is in front of you, look at where $y$ settles for constant $r$ and $d$.)
+
+```formula
+lhs: \tau_{\text{cl}}
+answer: tau / (1 + K * Kp)
+vars: [tau, K, Kp]
+symbols: {tau: \tau, Kp: K_p}
+catch:
+  - answer: tau / (K * Kp)
+    say: There was already a y on the left before the controller's arrived. Did it get counted?
+  - answer: tau / (1 - K * Kp)
+    say: Check the sign of the term you moved across. With this one, more gain would make the car slower and then unstable.
+  - answer: tau * (1 + K * Kp)
+    say: Look at which way the division goes. What multiplies the derivative after you've divided through?
+```
 
 ---
 
@@ -144,14 +168,114 @@ id: closed-loop-tau-symbolic
 type: expression
 level: 1
 vars: {tau: [1, 60], K: [0.2, 5], Kp: [0.1, 20]}
+symbols: {tau: \tau, Kp: K_p}
+lhs: \tau_{\text{cl}}
+catch:
+  - {answer: tau / (K * Kp), say: "The plant has a y of its own on the left, and it needs counting too."}
 prompt: |
-  A plant $\tau\dot y + y = Ku$ is controlled by $u = K_p(r - y)$. Write the closed-loop time constant in terms of `tau`, `K` and `Kp`.
+  A plant $\tau\dot y + y = Ku$ is controlled by $u = K_p(r - y)$. Write the closed-loop time constant in terms of $\tau$, $K$ and $K_p$.
 answer: tau / (1 + K * Kp)
 answerTex: \frac{\tau}{1 + KK_p}
 solution: |
   Substituting the controller and moving the $y$ term to the left gives $\tau\dot y + (1 + KK_p)\,y = KK_p\,r$. Dividing through by $1 + KK_p$ puts it in standard form, and whatever multiplies $\dot y$ is the time constant:
 
   $$\tau_{\text{cl}} = \frac{\tau}{1 + KK_p}$$
+```
+
+```problem
+id: finish-the-heater
+level: 1
+params:
+  Tc: {range: [-45, -20], step: 5}
+  Tw: {range: [5, 20], step: 5}
+  K: {range: [2.5, 6], step: 0.5}
+  Kp: {choice: [0.5, 0.8, 1, 1.5, 2]}
+derived:
+  rise: Tw - Tc
+  P: rise / K
+  gap: P / Kp
+  Ts: Tw + gap
+require: [gap > 3, gap < 40]
+prompt: |
+  This one is half done, and you finish it.
+
+  A propellant valve on a satellite sits in the shade, and with its heater off it would settle at ${{Tc}}\,^\circ\text{C}$. Once things have settled, each watt from the heater raises it by ${{K}}\,^\circ\text{C}$. The controller is proportional, with a gain of ${{Kp}}$ watts per degree of error. You want the valve to stay at ${{Tw}}\,^\circ\text{C}$.
+
+  **First,** the valve's side of the bargain. With a steady power $P$ in the heater it settles at
+
+  $$T = {{Tc}} + {{K}}\,P$$
+
+  **Second,** the controller's side. For a setpoint $T_{\text{set}}$ it gives
+
+  $$P = {{Kp}}\,(T_{\text{set}} - T)$$
+
+  **Third,** both have to hold at once, and you know what $T$ you want. What setpoint do you send to the satellite?
+answer: Ts
+unit: °C
+abs: 0.4
+hints:
+  - Start with the valve. How many watts does it take to stay at ${{Tw}}\,^\circ\text{C}$?
+  - The controller gives those watts only while there's an error. How big an error?
+solution: |
+  Work backward from the temperature you want. Holding the valve ${{rise}}\,^\circ\text{C}$ above where it would settle by itself takes
+
+  $$P = \frac{ {{Tw}} - ({{Tc}}) }{ {{K}} } \approx {{P}}\,\text{W}$$
+
+  and the controller only gives that while the valve is colder than the setpoint by
+
+  $$T_{\text{set}} - T = \frac{ {{P}} }{ {{Kp}} } \approx {{gap:3}}\,^\circ\text{C}$$
+
+  So you ask for ${{Tw}} + {{gap:3}} \approx {{Ts:3}}\,^\circ\text{C}$ to get ${{Tw}}\,^\circ\text{C}$. The error is still there, and you've allowed for it. It works as long as the shade stays as cold as you assumed.
+```
+
+```problem
+id: slow-table
+level: 3
+cases:
+  - {g: 1, up: 0, verdict: "That's nothing, to within the accuracy of the readings. The table's inertia is what it always was, and the weak drive explains the slowness by itself."}
+  - {g: 1.3, up: 1, verdict: "So the weak drive is only part of it. The table has gained inertia, and I'd look for something heavy that's been bolted to it."}
+  - {g: 1.45, up: 1, verdict: "So the weak drive is only part of it. The table has gained inertia, and I'd look for something heavy that's been bolted to it."}
+params:
+  L0: {range: [7, 12], step: 1}
+  p: {range: [20, 45], step: 5}
+  tau0: {range: [12, 24], step: 1}
+derived:
+  La: L0 * (1 - p / 100)
+  y0: round(200 * L0 / (1 + L0), 1)
+  y1: round(200 * La / (1 + La), 1)
+  t1: round(ln(10) * tau0 * g / (1 + La), 2)
+  short: 200 - y1
+  fac: 200 / short
+  tcl: t1 / ln(10)
+  tau1: tcl * fac
+  raw: 100 * (tau1 / tau0 - 1)
+  rise: up * raw
+prompt: |
+  A rate table spins gyroscopes at a known speed so that they can be calibrated. A proportional controller drives it, and with the loop open the table obeys $\tau\dot y + y = Ku$. When the table was new, $\tau$ was measured at ${{tau0}}\,\text{s}$, and with the loop closed a command of $200^\circ/\text{s}$ settled at ${{y0:.1f}}^\circ/\text{s}$.
+
+  Lately it's been slow to come up to speed. Today, starting from rest with the same command, it settled at ${{y1:.1f}}^\circ/\text{s}$, and took ${{t1:.2f}}\,\text{s}$ to come within 10% of that. Nobody has touched the controller.
+
+  The electrician says the motor drive has weakened, and that this accounts for all of it. The mechanic thinks the table's moment of inertia has gone up as well, and $\tau$ itself with it. By what percentage has $\tau$ gone up? (If the weak drive accounts for everything, answer 0.)
+answer: rise
+unit: "%"
+abs: 3
+hints:
+  - The speed it settles at tells you today's loop gain.
+  - The time to come within 10% tells you the time constant of the closed loop. How is that related to $\tau$?
+solution: |
+  A weaker drive lowers $K$, and that makes the closed loop slower all by itself, because $\tau_{\text{cl}} = \tau/(1 + L_0)$. So both of them could be right, and we need today's loop gain and today's $\tau$ separately.
+
+  The settled speed has only the loop gain in it. The table stops short by $r/(1 + L_0)$, which today is $200 - {{y1:.1f}} = {{short:.1f}}^\circ/\text{s}$, so
+
+  $$1 + L_0 = \frac{200}{ {{short:.1f}} } \approx {{fac}}$$
+
+  The gap closes as $e^{-t/\tau_{\text{cl}}}$, and it's down to a tenth when $t = \tau_{\text{cl}}\ln 10$:
+
+  $$\tau_{\text{cl}} = \frac{ {{t1:.2f}} }{\ln 10} \approx {{tcl}}\,\text{s}$$
+
+  Together they give the table's own time constant, $\tau = {{tcl}} \times {{fac}} \approx {{tau1:3}}\,\text{s}$, against ${{tau0}}\,\text{s}$ when it was new. That's a rise of ${{rise:.0f}}\%$. {{verdict}}
+
+  The speed it used to settle at, ${{y0:.1f}}^\circ/\text{s}$, wasn't needed. It tells you how far the drive has weakened, which nobody was arguing about.
 ```
 
 ## Insensitive to the plant, at a price
@@ -164,11 +288,31 @@ and for a rocket it may be the most important. Suppose we have the plant gain $K
 
 $$f = \frac{L_0}{1 + L_0}$$
 
-and since $L_0 = KK_p$, an error of $\delta K/K$ in $K$ is the same fractional error in $L_0$: $\delta L_0/L_0 = \delta K/K$. How much does $f$ move? It's easiest to differentiate if we write it as $f = 1 - 1/(1+L_0)$, and then the derivative is $df/dL_0 = 1/(1+L_0)^2$, so $\delta f = \delta L_0/(1+L_0)^2$. We want the fractional change, so divide by $f$, which means multiplying by $(1+L_0)/L_0$:
+and since $L_0 = KK_p$, an error of $\delta K/K$ in $K$ is the same fractional error in $L_0$: $\delta L_0/L_0 = \delta K/K$. So how much does $f$ move?
 
-$$\frac{\delta f}{f} = \frac{1}{(1+L_0)^2}\cdot\frac{1+L_0}{L_0}\,\delta L_0 = \frac{1}{1+L_0}\,\frac{\delta K}{K}$$
+:::think
+Find the fractional change in $f$, in terms of $\delta K$, $K$ and $L_0$. It's easiest to differentiate if you write it as $f = 1 - 1/(1+L_0)$.
 
-The same factor again. A loop gain of 9 turns a 10% error in the plant into about a 1% error in the output. So feedback makes the result insensitive to the plant itself, and that's exactly what a vehicle whose mass keeps changing needs. As the test rocket burns propellant its moment of inertia falls, and the same gimbal angle produces more and more angular acceleration. A loop with high gain hardly notices.
+```formula
+lhs: \frac{\delta f}{f}
+answer: dK / (K * (1 + L0))
+vars: [dK, K, L0]
+symbols: {dK: \delta K, L0: L_0}
+catch:
+  - answer: L0 * dK / (K * (1 + L0)^2)
+    say: That's how far f moves. We want it as a fraction of f.
+  - answer: dK / (K * (1 + L0)^2)
+    say: The derivative is right, but it multiplies the change in the loop gain, and you've put in the fractional change.
+```
+
+---
+
+The derivative is $df/dL_0 = 1/(1+L_0)^2$, so $\delta f = \delta L_0/(1+L_0)^2$. We want the fractional change, so divide by $f$, which means multiplying by $(1+L_0)/L_0$:
+
+$$\frac{\delta f}{f} = \frac{1}{(1+L_0)^2}\cdot\frac{1+L_0}{L_0}\,\delta L_0 = \frac{1}{1+L_0}\,\frac{\delta L_0}{L_0} = \frac{1}{1+L_0}\,\frac{\delta K}{K}$$
+:::
+
+There's the same factor again. A loop gain of 9 turns a 10% error in the plant into about a 1% error in the output. So feedback makes the result insensitive to the plant itself, and that's exactly what a vehicle whose mass keeps changing needs. As the test rocket burns propellant its moment of inertia falls, and the same gimbal angle produces more and more angular acceleration. A loop with high gain hardly notices.
 
 Now the cost, which is in the same formula. Set $d = 0$ and look at $y_\infty = r\,L_0/(1+L_0)$. That's always less than $r$, if only a little when $L_0$ is large. With proportional control alone the output never quite gets there; it stops short by
 
@@ -249,6 +393,90 @@ solution: |
   Open loop the output would have fallen by the full ${{p}}\%$. The small-change rule, ${{p}}\%/(1 + L_0) \approx {{approx:2}}\%$, is about the right size but comes out low, because a change of ${{p}}\%$ isn't small.
 ```
 
+```problem
+id: governor-step
+level: 2
+params:
+  K: {range: [150, 300], step: 25}
+  D: {range: [3000, 6000], step: 500}
+  X: {range: [300, 600], step: 100}
+  U: {range: [40, 70], step: 5}
+  tau: {range: [2, 5], step: 0.5}
+derived:
+  F1: D / X
+  L0: F1 - 1
+  Kp: L0 / K
+  jump: U / Kp
+  whole: K * U
+prompt: |
+  A turbopump is idling on a test stand, and a proportional governor sets its speed by opening the valve that feeds gas to the turbine. Without the governor, each percent of valve opening is worth ${{K}}\,\text{rpm}$ in the end, and the pump takes several times ${{tau}}\,\text{s}$ to get there. When the neighboring test cell draws on the same gas supply, the pump would slow by ${{D:int}}\,\text{rpm}$ if it were left alone, and the governor is there to hold that to ${{X}}\,\text{rpm}$.
+
+  At idle the valve has ${{U}}$ percent of opening in hand before it hits its stop. The operators want to raise the commanded speed in a single jump. What's the biggest jump you can let them make without running the valve into its stop?
+answer: jump
+unit: rpm
+tolerance: 0.03
+hints:
+  - You haven't been given the governor's gain. What decides how small it can be?
+  - When, after the jump, does the governor ask for the most valve?
+solution: |
+  The governor's gain isn't given, so the first job is to find it. It has to cut a droop of ${{D:int}}\,\text{rpm}$ down to ${{X}}$, and feedback divides a disturbance by $1 + L_0$:
+
+  $$1 + L_0 = \frac{ {{D:int}} }{ {{X}} } = {{F1}} \qquad\Longrightarrow\qquad K_p = \frac{L_0}{K} = \frac{ {{L0}} }{ {{K}} } \approx {{Kp:4}}\,\%\text{ per rpm}$$
+
+  Any more gain than that would only make the valve's job harder, so we take the smallest that will do.
+
+  The governor asks for the most valve in the first instant, before the pump has begun to move, when the error is the whole jump. That demand is $K_p$ times the jump, and it has to fit in ${{U}}\%$:
+
+  $$\text{jump} = \frac{ {{U}} }{ {{Kp:4}} } \approx {{jump:3}}\,\text{rpm}$$
+
+  The pump could go a good deal faster than that, since ${{U}}\%$ of valve is worth ${{whole:int}}\,\text{rpm}$ in the end. For a bigger change you'd raise the command gradually.
+```
+
+```problem
+id: open-or-closed
+level: 3
+params:
+  r: {range: [2, 8], step: 0.5}
+  p: {range: [4, 16], step: 1}
+  q: {range: [3, 14], step: 1}
+  L0: {range: [6, 15], step: 1}
+derived:
+  yo: r * (1 - p / 100)
+  La: L0 * (1 - p / 100)
+  h: 1 + q / 100
+  cmd: r * (1 + L0) / L0
+  yc: cmd * La / (1 + h * La)
+  eo: r - yo
+  ec: r - yc
+  gain: eo - ec
+  rough: r * (p - q) / 100
+require: [abs(gain) > 0.06, abs(gain - rough) > 0.02]
+prompt: |
+  A small test engine needs an oxygen flow of ${{r}}\,\text{kg/s}$, and you can run its valve in either of two ways.
+
+  **Open loop.** The valve was calibrated once. You set the opening that gave ${{r}}\,\text{kg/s}$ then, and leave it.
+
+  **Closed loop.** A proportional controller compares a flow meter's reading with a commanded value. The loop gain is ${{L0}}$, and the command has been raised a little, so that with the valve as calibrated and a true meter the flow settles at exactly ${{r}}\,\text{kg/s}$.
+
+  The valve may have clogged since it was calibrated, and could now be passing ${{p}}\%$ less at any opening. The flow meter may read ${{q}}\%$ too high. Suppose both are as bad as that. How much closer to ${{r}}\,\text{kg/s}$ does closing the loop bring you? Make it negative if you'd be better off with the loop open. (Those changes aren't small, so work out the settled flows themselves.)
+answer: gain
+unit: kg/s
+abs: 0.015
+hints:
+  - Draw the loop, with the meter as a box of its own on the way back. What does the controller subtract from the command?
+  - For the closed loop, write down the settled flow twice, once from the valve's side and once from the controller's, and make them agree.
+solution: |
+  Open loop there's only the valve to go wrong. It passes ${{p}}\%$ less than it should, so the flow is ${{yo:4}}\,\text{kg/s}$, which is off by ${{eo:3}}$.
+
+  For the closed loop, draw it with the meter as a box on the return path. The controller sees ${{h}}\,y$ and not $y$. The clogged valve has lowered the loop gain from ${{L0}}$ to ${{La}}$. So the settled flow obeys
+
+  $$y = {{La}}\,(r_c - {{h}}\,y) \qquad\Longrightarrow\qquad y = \frac{ {{La}} }{1 + {{h}} \times {{La}} }\,r_c$$
+
+  The command $r_c$ was set for a healthy loop, where $y = \frac{ {{L0}} }{1 + {{L0}} }\,r_c$ had to come out at ${{r}}\,\text{kg/s}$, so $r_c = {{cmd:4}}\,\text{kg/s}$. Put it in and the flow is $y = {{yc:4}}\,\text{kg/s}$, which is off by ${{ec:3}}$.
+
+  So closing the loop gains you ${{eo:3}} - {{ec:3}} \approx {{gain:.2f}}\,\text{kg/s}$. The loop divides the valve's fault by about $1 + L_0$, but it passes the meter's fault almost straight through, because it can only make the *reading* right. Whether it's worth closing depends on which of the two you trust.
+```
+
 ## When feedback fails: delay
 
 So far it all looks too good. Without delay, the first-order loop above is stable for any positive gain at all. It has a single exponential, which dies away at the rate $(1+L_0)/\tau$, one over the closed-loop time constant, and more gain only makes it die faster. So why don't we just use an enormous gain? Partly because actuators saturate and sensors are noisy, and a huge gain asks for the impossible and amplifies the noise. But the main reason is that every real loop has delay. The sensor takes time to measure, the computer takes time to compute, and the actuator takes time to move.
@@ -266,7 +494,21 @@ The cleanest case is a plant that integrates its input, $\dot y = u$, controlled
 
 $$\dot y(t) = -K\,y(t - T_d)$$
 
-This $K$ is the gain of the whole loop, not the car's $K$ from before. It turns a value of $y$ into a rate of change of $y$, so its units are $\text{s}^{-1}$. Try $y = e^{st}$, as for any linear differential equation. At the edge of stability the solution neither grows nor decays, so $s = j\omega$, purely imaginary. Find the $K$ at which that happens.
+This $K$ is the gain of the whole loop, not the car's $K$ from before. It turns a value of $y$ into a rate of change of $y$, so its units are $\text{s}^{-1}$. Try $y = e^{st}$, as for any linear differential equation. At the edge of stability the solution neither grows nor decays, so $s = j\omega$, purely imaginary. Find the smallest $K$ at which that happens.
+
+```formula
+lhs: K_{\max}
+answer: pi / (2 * Td)
+vars: [Td]
+symbols: {Td: T_d}
+catch:
+  - answer: pi / Td
+    say: At that gain the delay takes up half a cycle. Go back to the real part of your equation. Which angle makes it vanish?
+  - answer: 2 * Td / pi
+    say: That's upside down. A longer delay should leave you less gain to play with.
+  - answer: 1 / Td
+    say: The imaginary part gives K = ω sin(ωT_d). You still need the angle ωT_d, and the real part has it.
+```
 
 ---
 
@@ -335,9 +577,113 @@ solution: |
   Every real loop has some delay, so each correction responds to where the system *was*, not where it is. A faster loop (higher gain) oscillates with a shorter period, so a fixed delay becomes a bigger fraction of that period. Once the correction arrives about half a period late it pushes with the error instead of against it, and the oscillation grows. In the simplest case, $\dot y = -Ky(t-T_d)$, that happens at $KT_d = \pi/2$. Quite apart from that, a large gain asks the actuator for more than it can deliver, and it multiplies the sensor noise and passes it straight to the actuator.
 ```
 
+```problem
+id: hold-the-roll
+level: 3
+params:
+  d: {range: [0.2, 1], step: 0.1}
+  Tms: {range: [60, 150], step: 10}
+  fr: {range: [0.4, 0.75], step: 0.05}
+derived:
+  Td: Tms / 1000
+  phi: 6 * Td * d / pi
+  X: sig(phi * fr, 2)
+  Tnews: pi * X / (6 * d)
+  Tnew: 1000 * Tnews
+  cut: Tms - Tnew
+require: [cut > 12, abs(cut - Tnew) > 6]
+prompt: |
+  A rocket's roll is held by two loops, one inside the other. The inner one turns the vehicle at whatever roll rate it's asked for. The outer one asks for a rate of $K$ times the measured roll error, and its measurement is $T_d$ old. But the gyro in the inner loop has a bias, so the vehicle really turns at the rate it's asked for plus a steady $d$:
+
+  $$\dot\phi(t) = -K\,\phi(t - T_d) + d$$
+
+  To stay well clear of instability we use only $1/n$ of the largest $K$ that the delay allows.
+steps:
+  - ask: |
+      Where does the roll angle settle? Give it in terms of $d$, $T_d$ and $n$.
+    lhs: \phi_\infty
+    answer: 2 * n * Td * d / pi
+    vars: [d, Td, n]
+    symbols: {Td: T_d}
+    catch:
+      - {answer: 2 * Td * d / pi, say: "That's with the gain right at the limit. We're using only a part of it."}
+      - {answer: 2 * Td * d / (pi * n), say: "This has a gain n times above the limit. We want to be below it."}
+      - {answer: pi * d / (2 * n * Td), say: "That's the gain times the drift. Once the roll has settled, what has to cancel what?"}
+    hints:
+      - Once the angle has stopped changing, the old measurement and the present one are the same.
+      - The largest gain for this loop is the one we found in this section, $\pi/(2T_d)$.
+    solution: |
+      Once the roll has settled $\dot\phi = 0$, and a measurement from $T_d$ ago is as good as one from now, so $K\phi_\infty = d$. The gain we're allowed is $K = \pi/(2nT_d)$, and so
+
+      $$\phi_\infty = \frac{d}{K} = \frac{2n\,T_d\,d}{\pi}$$
+
+      The delay doesn't enter the balance by itself. It costs us because it holds the gain down.
+  - ask: |
+      The bias is ${{d}}^\circ/\text{s}$, the delay is ${{Tms}}\,\text{ms}$, and we keep a factor $n = 3$ below the limit. How many degrees off does the vehicle sit?
+    answer: phi
+    unit: °
+    solution: |
+      $$\phi_\infty = \frac{2 \times 3 \times {{Td}} \times {{d}} }{\pi} \approx {{phi:3}}^\circ$$
+  - ask: |
+      An instrument on board needs the roll held to ${{X}}^\circ$. The gyro's bias is what it is, and nobody will let you use more than a third of the limit. By how many milliseconds must you shorten the delay?
+    answer: cut
+    unit: ms
+    tolerance: 0.03
+    hints:
+      - Which delay would give exactly ${{X}}^\circ$?
+    solution: |
+      Solve the formula for the delay that just meets the requirement:
+
+      $$T_d = \frac{\pi\,\phi_\infty}{2n\,d} = \frac{\pi \times {{X}} }{2 \times 3 \times {{d}} } \approx {{Tnews:3}}\,\text{s} = {{Tnew:3}}\,\text{ms}$$
+
+      We have ${{Tms}}\,\text{ms}$ now, so ${{cut:3}}\,\text{ms}$ has to go, out of the sensor, the computer or the actuator.
+```
+
+```problem
+id: averaged-gyro
+type: self
+level: 3
+prompt: |
+  A roll loop obeys $\dot\phi = -K\,\phi(t - T_d)$ with $K = 10\,\text{s}^{-1}$ and a total delay of $40\,\text{ms}$. It works well, but the roll measurement is noisy and the actuator chatters.
+
+  A colleague writes: "Let's feed the controller the average of the last $200\,\text{ms}$ of measurements instead of the latest one. That gets rid of the noise, and an average can't upset anything because it doesn't change the gain."
+
+  Write your reply. Say what the averaging does to this loop, with a number, and what you'd do about the noise instead.
+rubric:
+  - An average over the last 200 ms describes where the roll was about 100 ms ago, so it adds roughly 100 ms of delay
+  - The largest stable gain drops from about 39 per second to about 11 per second, so K = 10 goes from comfortable to close to the limit
+  - Offers something workable, such as a much shorter average, a lower gain (with its cost, a slower loop and larger errors) or a quieter sensor
+solution: |
+  I don't think we should fly that. An average of the last $200\,\text{ms}$ tells you where the roll was in the middle of that stretch, about $100\,\text{ms}$ ago. So as far as the loop is concerned the delay goes from 40 to about $140\,\text{ms}$.
+
+  The largest gain this loop can take is $\pi/(2T_d)$. Today that's $\pi/0.08 \approx 39\,\text{s}^{-1}$, and we're a factor of four below it. With the average in, it would be $\pi/0.28 \approx 11\,\text{s}^{-1}$. (Averaging also shrinks a fast swing, so the true limit is nearer 14.) At $K = 10$ we'd be much too close to it, and every gust would set the roll ringing.
+
+  To get the factor of four back we'd have to bring the gain down to about $3\,\text{s}^{-1}$, and then the loop is more than three times slower and holds a steady push more than three times less well. I'd try averaging over $20\,\text{ms}$ first. That adds only about $10\,\text{ms}$, leaves the limit at $31\,\text{s}^{-1}$, and may take out most of the chatter if the noise is fast. If it doesn't, I'd ask for a better sensor before I gave up gain.
+```
+
 ## Why the pencil wins
 
-Now we can settle the pencil. Treat the broom or the pencil as a uniform rod of length $L$ and mass $m$, pivoting on its bottom end and tilted by an angle $\theta$ from upright. (I'm ignoring the bristles. A broom balanced bristles up carries more of its weight near the top, and a top-heavy stick tips a little more slowly than a uniform one, so the real broom is, if anything, easier than our rod.) Its weight acts at the middle, half a length up, so gravity gives it a torque $mg\,(L/2)\sin\theta$ that tips it further over. Its moment of inertia about the end is $mL^2/3$ ([rotational dynamics](lesson:rotational-dynamics)). Torque divided by moment of inertia is angular acceleration:
+Now we can settle the pencil. Treat the broom or the pencil as a uniform rod of length $L$ and mass $m$, pivoting on its bottom end and tilted by an angle $\theta$ from upright. (I'm ignoring the bristles. A broom balanced bristles up carries more of its weight near the top, and a top-heavy stick tips a little more slowly than a uniform one, so the real broom is, if anything, easier than our rod.) Its weight acts at the middle, half a length up, so gravity gives it a torque $mg\,(L/2)\sin\theta$ that tips it further over. Its moment of inertia about the end is $mL^2/3$ ([rotational dynamics](lesson:rotational-dynamics)).
+
+:::think
+Write the equation of motion for a small lean, where $\sin\theta \approx \theta$, and look for a solution that grows as $e^{at}$. What's $a$?
+
+```formula
+lhs: a
+answer: sqrt(3 * g / (2 * L))
+vars: [g, L]
+catch:
+  - answer: 3 * g / (2 * L)
+    say: Check the units. A growth rate is in 1/s, and this is in 1/s². What did differentiating twice bring down?
+  - answer: sqrt(3 * g / L)
+    say: Look at the torque again. The weight acts halfway up.
+  - answer: sqrt(g / L)
+    say: That's a stick with all its mass at the top end. This one has its mass spread along it.
+```
+
+---
+
+Torque divided by moment of inertia is angular acceleration:
 
 $$\ddot\theta = \frac{mg\,(L/2)\sin\theta}{mL^2/3} = \frac{3g}{2L}\sin\theta \approx \frac{3g}{2L}\,\theta$$
 
@@ -346,8 +692,9 @@ where the last step is the small-angle approximation, $\sin\theta \approx \theta
 An equation that says the second derivative is a positive constant times the thing itself has a growing exponential for a solution. Try $\theta = e^{at}$. Differentiating twice brings down $a^2$, so the equation becomes $a^2 e^{at} = (3g/2L)\,e^{at}$, and it holds if $a^2 = 3g/2L$. Two exponents do that, one positive and one negative. The negative one gives a lean that dies away by itself and soon stops mattering, so the lean grows as $e^{at}$ with the positive one,
 
 $$a = \sqrt{\frac{3g}{2L}}$$
+:::
 
-and it doubles every $\ln 2 / a$, since that's when $e^{at}$ reaches 2. Put in the two lengths and compare them with how quickly a person can react:
+A lean that grows as $e^{at}$ doubles every $\ln 2 / a$, since that's when $e^{at}$ reaches 2. Put in the two lengths and compare them with how quickly a person can react:
 
 | | Length | $a$ | Lean doubles in |
 |---|:--:|:--:|:--:|
@@ -384,6 +731,51 @@ solution: |
   $$\frac{\ln 2}{a} = \frac{0.6931}{ {{a:4}}\,\text{s}^{-1} } = {{t2s:3}}\,\text{s} = {{t2:3}}\,\text{ms}$$
 
   Compare that with a human eye-to-hand delay of roughly 100 to 200 ms: a rod whose lean doubles much faster than that can't be balanced by hand. Shorter rods are harder, because $a \propto 1/\sqrt{L}$.
+```
+
+```problem
+id: camera-balancer
+level: 3
+params:
+  L: {range: [0.4, 1.2], step: 0.1}
+  m: {choice: [0.2, 0.3, 0.4]}
+  M: {range: [0.1, 0.5], step: 0.1}
+  T: {range: [60, 160], step: 10}
+derived:
+  tq: 9.81 * L * (m / 2 + M)
+  I: L^2 * (m / 3 + M)
+  a2: tq / I
+  a: sqrt(a2)
+  ts: ln(1.5) / a
+  t: 1000 * ts
+  spare: t - T
+require: abs(spare) > 6
+prompt: |
+  For an open house, somebody has built a motorized cart that balances a stick, hinged to the cart at its bottom end. The stick is uniform, ${{L}}\,\text{m}$ long, with a mass of ${{m}}\,\text{kg}$, and a small ${{M}}\,\text{kg}$ weight is fixed to its top. A camera watches the lean. From a change in the lean to the cart answering it takes ${{T}}\,\text{ms}$ in all.
+
+  The team wants to be sure that an uncorrected lean can't grow by more than half in the time the cart takes to answer. By how many milliseconds do they make it? Make it negative if the cart is too slow. (Take $g = 9.81\,\text{m/s}^2$, and count only the part of the lean that grows as $e^{at}$.)
+answer: spare
+unit: ms
+abs: 2.5
+hints:
+  - The stick with its weight isn't a uniform rod anymore. What are the torque and the moment of inertia about the hinge now?
+  - You want the time in which $e^{at}$ goes from 1 to 1.5.
+solution: |
+  What we need is how fast this stick falls, and the lesson's $\sqrt{3g/2L}$ is only for a bare rod. So go back to torque over moment of inertia ([rotational dynamics](lesson:rotational-dynamics)), and count the stick and the weight separately, both about the hinge.
+
+  For a small lean $\theta$ the stick's weight acts halfway up and the added one at the top:
+
+  $$\text{torque} = 9.81 \times \left(\frac{ {{m}} }{2} + {{M}}\right) \times {{L}} \times \theta \approx {{tq}}\,\theta\ \text{N·m}$$
+
+  and the moments of inertia are $mL^2/3$ for the stick and $ML^2$ for the weight:
+
+  $$I = \left(\frac{ {{m}} }{3} + {{M}}\right) \times {{L}}^2 \approx {{I}}\,\text{kg·m}^2$$
+
+  So $a^2 = {{tq}}/{{I}} \approx {{a2}}\,\text{s}^{-2}$ and $a \approx {{a}}\,\text{s}^{-1}$. A lean grows by half in
+
+  $$t = \frac{\ln 1.5}{a} \approx \frac{0.4055}{ {{a}} } \approx {{ts:3}}\,\text{s} = {{t:3}}\,\text{ms}$$
+
+  and the cart takes ${{T}}\,\text{ms}$, which leaves ${{spare:.0f}}\,\text{ms}$. The weight at the top helps a little: without it the stick would fall faster. A longer stick would help more.
 ```
 
 :::recap

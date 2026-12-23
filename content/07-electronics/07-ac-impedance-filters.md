@@ -2,19 +2,30 @@
 id: ac-impedance-filters
 title: AC, Impedance and Filters
 summary: How phasors reduce AC circuits to Ohm's law with complex numbers, and how that analysis gives RC filters and Bode plots.
-minutes: 45
+minutes: 95
 prereqs:
   - inductors-rlc
   - complex-numbers
   - forced-response
+  - circuit-analysis
+  - fourier
 exercises:
   - complex-numbers
-  - capacitors-rc
+  - circuit-analysis
+  - fourier
 objectives:
   - Compute the impedances of R, L and C and combine them like resistances
   - Analyze RC low-pass and high-pass filters as complex voltage dividers
   - Find a filter's cutoff frequency and work in decibels
   - Read a Bode magnitude and phase plot, and write the transfer function $H(j\omega)$
+practice:
+  - finish-the-long-cable
+  - pogo-on-the-recorder
+  - reads-low-on-the-board
+  - antialias-design
+  - supply-filter
+  - later-than-it-should-be
+  - filter-in-software
 terms:
   - impedance
   - low-pass-filter
@@ -49,7 +60,19 @@ $$\frac{dv}{dt} = \operatorname{Re}\!\left\{j\omega\,\tilde V e^{j\omega t}\righ
 That's another sinusoid at the same frequency, and its phasor is $j\omega\tilde V$. So **for phasors, $d/dt$ becomes multiplication by $j\omega$**, and the calculus turns into algebra.
 
 :::think
-Try that on the capacitor law $i = C\,dv/dt$. What's the ratio $\tilde V/\tilde I$ for a capacitor? Then do the same for an inductor, $v = L\,di/dt$.
+Try that on the capacitor law $i = C\,dv/dt$ and find the ratio $\tilde V/\tilde I$ for a capacitor. It has a $j$ in it, which the field below can't take, so keep that on paper and enter the size of the ratio. Then do the same on paper for an inductor, $v = L\,di/dt$.
+
+```formula
+lhs: \left|\frac{\tilde V}{\tilde I}\right|
+answer: 1 / (w * C)
+vars: [w, C]
+symbols: {w: \omega}
+catch:
+  - answer: w * C
+    say: That's the current over the voltage.
+  - answer: 1 / C
+    say: Where did the frequency go? The derivative brought one out in front.
+```
 
 ---
 
@@ -57,7 +80,7 @@ For the capacitor, swap the derivative for $j\omega$ and the law reads $\tilde I
 
 $$Z_C = \frac{\tilde V}{\tilde I} = \frac{1}{j\omega C}$$
 
-For the inductor the same swap gives $\tilde V = L \cdot j\omega \tilde I$, so
+The $j$ has length 1, so the size of that is $1/\omega C$. For the inductor the same swap gives $\tilde V = L \cdot j\omega \tilde I$, so
 
 $$Z_L = j\omega L$$
 
@@ -111,18 +134,46 @@ solution: |
 
 Here's the filter. Put a resistor in series with the signal and a capacitor from the far end of it to ground, and take the output across the capacitor. That's a voltage divider. With two resistors, $R_1$ on top and $R_2$ below, the [divider](lesson:kirchhoff-dividers) gives $V_{\text{out}} = V_{\text{in}}\,R_2/(R_1 + R_2)$, and since impedances combine like resistances we can use it as it stands, with $R$ on top and $Z_C$ in place of the lower resistor:
 
-$$H(j\omega) = \frac{\tilde V_{\text{out}}}{\tilde V_{\text{in}}} = \frac{Z_C}{R + Z_C} = \frac{1/j\omega C}{R + 1/j\omega C} = \frac{1}{1 + j\omega RC}$$
-
-The last step multiplies top and bottom by $j\omega C$ to clear the small fractions.
+$$H(j\omega) = \frac{\tilde V_{\text{out}}}{\tilde V_{\text{in}}} = \frac{Z_C}{R + Z_C}$$
 
 This complex ratio $H$ is the circuit's [[transfer-function]] evaluated on the imaginary axis, and that has a name of its own, the [[frequency-response]]. It's a complex number for each frequency, so it has a length and an angle. The length says how much of that frequency gets through. The angle says how far the output sinusoid is shifted from the input.
 
-To get them, look at the denominator, $1 + j\omega RC$. Its real part is 1 and its imaginary part is $\omega RC$, so its length is $\sqrt{1 + (\omega RC)^2}$ and its angle is $\arctan(\omega RC)$. Dividing by a complex number divides by its length and subtracts its angle, so
+:::think
+Put $Z_C = 1/(j\omega C)$ into it and tidy it until there's a single fraction. What's the length of the result, which is the output's amplitude over the input's?
 
-$$|H| = \frac{1}{\sqrt{1 + (\omega RC)^2}}, \qquad \angle H = -\arctan(\omega RC)$$
+```formula
+lhs: '|H|'
+answer: 1 / sqrt(1 + (w * R * C)^2)
+vars: [w, R, C]
+symbols: {w: \omega}
+catch:
+  - answer: 1 / (1 + w * R * C)
+    say: The two terms in the denominator are at right angles in the complex plane, so their lengths don't simply add.
+  - answer: 1 / (1 + (w * R * C)^2)
+    say: That's the square of the length.
+  - answer: w * R * C / sqrt(1 + (w * R * C)^2)
+    say: That's the share the resistor gets. The output is across the capacitor.
+```
+
+---
+
+Multiply top and bottom by $j\omega C$ to clear the small fractions:
+
+$$H(j\omega) = \frac{Z_C}{R + Z_C} = \frac{1/j\omega C}{R + 1/j\omega C} = \frac{1}{1 + j\omega RC}$$
+
+Now look at the denominator, $1 + j\omega RC$. Its real part is 1 and its imaginary part is $\omega RC$, so its length is $\sqrt{1 + (\omega RC)^2}$. Dividing by a complex number divides by its length, so
+
+$$|H| = \frac{1}{\sqrt{1 + (\omega RC)^2}}$$
+:::
+
+The angle comes from the same denominator. The angle of $1 + j\omega RC$ is $\arctan(\omega RC)$, and dividing by a complex number subtracts its angle, so
+
+$$\angle H = -\arctan(\omega RC)$$
+
+and the minus sign means that the output lags.
 
 :::think
-Before you put any numbers into that, look at the two ends. At very low frequency, what does the capacitor look like, and so what's $V_{\text{out}}$? What about very high frequency? And roughly where does the changeover between the two come?
+Before you put any numbers into those two, look at the ends. At very low frequency, what does the capacitor look like, and so what's $V_{\text{out}}$? What about very high frequency? And roughly where does the changeover between the two come?
 
 ---
 
@@ -201,13 +252,65 @@ solution: |
 ```
 
 ```problem
+id: finish-the-long-cable
+level: 2
+params:
+  Ro: {choice: [1, 1.5, 2.2, 3.3, 4.7]}
+  c: {range: [80, 150], step: 10}
+  fs: {range: [2, 8], step: 1}
+  p: {choice: [2, 3, 5, 10]}
+derived:
+  g: 1 - p / 100
+  x2: 1 / g^2 - 1
+  x: sqrt(x2)
+  Cn: 1000 * x / (2 * pi * fs * Ro)
+  l: 1000 * Cn / c
+  fc: fs / x
+  up: 1 / x
+prompt: |
+  This one is half done, and you finish it.
+
+  A pressure transducer on an engine test stand has to follow pressure oscillations up to ${{fs}}\,\text{kHz}$. Seen from its terminals it's a voltage source behind ${{Ro}}\,\text{k}\Omega$. It feeds a recorder, which draws almost no current, through a shielded cable with ${{c}}\,\text{pF}$ of capacitance between the signal wire and the shield for every meter of its length. How long can the cable be, if an oscillation at ${{fs}}\,\text{kHz}$ may be recorded at most ${{p}}\%$ too small?
+
+  **First,** see what circuit it is. The transducer's resistance is in series with the signal and the cable's capacitance goes from the signal to ground, so nobody drew it but it's an RC low-pass.
+
+  **Second,** the recorder has to see at least ${{g:.2f}}$ of the amplitude:
+
+  $$\frac{1}{\sqrt{1 + (\omega RC)^2}} = {{g:.2f}}$$
+
+  **Third,** find the capacitance that just satisfies this, and from it the length.
+answer: l
+unit: m
+tolerance: 0.03
+hints:
+  - Square both sides and turn them over, and you have $(\omega RC)^2$.
+  - The $R$ is the transducer's, and $\omega$ is $2\pi$ times the highest frequency that matters.
+solution: |
+  Square both sides and turn them over, and
+
+  $$(\omega RC)^2 = \frac{1}{ {{g:.2f}}^2} - 1 \approx {{x2:4}} \quad\Longrightarrow\quad \omega RC \approx {{x:4}}$$
+
+  The highest frequency is the one that suffers most, so use $\omega = 2\pi \times {{fs}}\,\text{kHz}$, and the transducer's own ${{Ro}}\,\text{k}\Omega$ for $R$:
+
+  $$C = \frac{ {{x:4}} }{2\pi \times {{fs}}\times10^{3} \times {{Ro}}\times10^{3} }\,\text{F} \approx {{Cn:3}}\,\text{nF}$$
+
+  At ${{c}}\,\text{pF}$ for each meter that's ${{l:3}}\,\text{m}$ of cable.
+
+  The corner of the whole thing is then at ${{fc:3}}\,\text{kHz}$, which is ${{up:2}}$ times the highest frequency you care about. A corner at that frequency itself would have cost you 29%.
+```
+
+```problem
 id: highpass-magnitude
 type: expression
 level: 2
 vars: {f: [10, 10000], R: [100, 10000], C: [0.00000001, 0.000001]}
 prompt: |
-  For an RC high-pass filter (capacitor `C` in series, resistor `R` to ground, output across `R`), write the amplitude ratio $|V_{\text{out}}/V_{\text{in}}|$ at frequency `f` in hertz.
+  For an RC high-pass filter (capacitor $C$ in series, resistor $R$ to ground, output across $R$), write the amplitude ratio at a frequency $f$ in hertz.
+lhs: \left|\frac{V_{\text{out}}}{V_{\text{in}}}\right|
 answer: 2*pi*f*R*C / sqrt(1 + (2*pi*f*R*C)^2)
+catch:
+  - {answer: 1 / sqrt(1 + (2*pi*f*R*C)^2), say: "That's the low-pass. Which of the two parts is the output across?"}
+  - {answer: f*R*C / sqrt(1 + (f*R*C)^2), say: "The impedance has the angular frequency in it, and the question gives you hertz."}
 answerTex: \dfrac{2\pi f RC}{\sqrt{1 + (2\pi f RC)^2}}
 solution: |
   It's a divider with the resistor on the bottom this time, so $H = \dfrac{R}{R + 1/j\omega C}$. Multiply top and bottom by $j\omega C$, then take the length of the top over the length of the bottom:
@@ -215,6 +318,43 @@ solution: |
   $$H = \frac{j\omega RC}{1 + j\omega RC}, \qquad |H| = \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}}$$
 
   with $\omega = 2\pi f$. It goes to 0 at DC and to 1 at high frequency, and it's $1/\sqrt2$ at $\omega RC = 1$.
+```
+
+```problem
+id: pogo-on-the-recorder
+level: 2
+params:
+  tau: {choice: [0.03, 0.05, 0.08, 0.1]}
+  f: {range: [2, 8], step: 0.5}
+  a: {range: [0.2, 0.9], step: 0.05}
+  fr: {choice: [2, 5, 10]}
+derived:
+  x: 2 * pi * f * tau
+  H: x / sqrt(1 + x^2)
+  real: a / H
+  fc: 1 / (2 * pi * tau)
+  low: 100 * (1 - H)
+require: [x > 0.5, x < 2.2]
+prompt: |
+  During a climb, a rocket's structure and its propellant lines can start to shake together along the length of the vehicle, at a few hertz. (It's called pogo.) After a flight the recording from an accelerometer shows a steady oscillation at ${{f}}\,\text{Hz}$ with an amplitude of ${{a}}\,g$.
+
+  The accelerometer's data sheet says that the output is AC-coupled by a first-order circuit with a time constant of ${{tau}}\,\text{s}$, and that the sensor responds up to ${{fr}}\,\text{kHz}$.
+
+  The structures group asks how hard the vehicle was really shaking. What amplitude do you give them?
+answer: real
+unit: g
+tolerance: 0.03
+hints:
+  - What does AC coupling do to slow signals? Is ${{f}}\,\text{Hz}$ slow, for this circuit?
+  - You know the output and want the input.
+solution: |
+  AC coupling is a high-pass filter. It's there to take out the steady part, and it doesn't stop there, so the thing to find out is where ${{f}}\,\text{Hz}$ lies relative to its corner. A time constant of ${{tau}}\,\text{s}$ puts the corner at $1/(2\pi\tau) \approx {{fc:3}}\,\text{Hz}$, which is close enough to hurt.
+
+  With $\omega RC = \omega\tau = 2\pi \times {{f}} \times {{tau}} \approx {{x:4}}$, the fraction that got through is
+
+  $$|H| = \frac{\omega\tau}{\sqrt{1 + (\omega\tau)^2}} \approx {{H:3}}$$
+
+  The recording is that fraction of the truth, so the truth is ${{a}}/{{H:3}} \approx {{real:3}}\,g$. The recording was ${{low:2}}\%$ low. The ${{fr}}\,\text{kHz}$ at the other end of the sensor's range has nothing to do with it.
 ```
 
 ## Signals that aren't sine waves
@@ -261,9 +401,19 @@ The 20 is there because the logarithm of a square is twice the logarithm, $10\lo
 
 A decibel figure is always a *ratio*, never an amount of anything. And because logarithms turn multiplication into addition, gains in decibels add. Two filters in a row at −20 dB each give −40 dB, which is a tenth of a tenth. The Comms part does its link budgets in dB for the same reason.
 
-A [[bode-plot]] is the frequency response drawn this way: $20\log_{10}|H|$ on top and the phase below, both against frequency on a log scale. On those axes the low-pass turns into something very simple. Well below the corner $|H| \approx 1$, which is a flat line at 0 dB. Well above it, the 1 under the square root in $|H| = 1/\sqrt{1 + (f/f_c)^2}$ stops mattering and $|H| \approx f_c/f$. Every time the frequency goes up tenfold the gain drops tenfold, and a tenfold drop is 20 dB, so on log axes that's a straight line with a slope of **−20 dB per decade**.
+A [[bode-plot]] is the frequency response drawn this way: $20\log_{10}|H|$ on top and the phase below, both against frequency on a log scale. On those axes the low-pass turns into something very simple.
 
-The two lines meet at $f_c$. The true curve rounds the corner off, and right at $f_c$ it sits 3 dB under the point where the lines meet, since $20\log_{10}(0.707) = -3.0$. The phase, meanwhile, slides from 0° down to −90°, passing through −45° at $f_c$.
+:::think
+Take a pencil and sketch the upper plot, $20\log_{10}|H|$ with $|H| = 1/\sqrt{1 + (f/f_c)^2}$, from two decades below the corner to two decades above it. What does it look like far out on each side, and where does it pass at $f_c$?
+
+---
+
+Well below the corner $|H| \approx 1$, which is a flat line at 0 dB. Well above it, the 1 under the square root in $|H| = 1/\sqrt{1 + (f/f_c)^2}$ stops mattering and $|H| \approx f_c/f$. Every time the frequency goes up tenfold the gain drops tenfold, and a tenfold drop is 20 dB, so on log axes that's a straight line with a slope of **−20 dB per decade**.
+
+The two lines meet at $f_c$. The true curve rounds the corner off, and right at $f_c$ it sits 3 dB under the point where the lines meet, since $20\log_{10}(0.707) = -3.0$.
+:::
+
+The phase, meanwhile, slides from 0° down to −90°, passing through −45° at $f_c$.
 
 ::widget{name="filter-response"}
 
@@ -346,6 +496,137 @@ solution: |
 ```
 
 ```problem
+id: supply-filter
+level: 3
+params:
+  L: {choice: [2.2, 4.7, 10, 22]}
+  C: {choice: [4.7, 10, 22]}
+  fs: {range: [200, 600], step: 50}
+derived:
+  w: 2 * pi * fs * 1000
+  x: w^2 * L * C * 1e-12
+  H: 1 / (x - 1)
+  db: 20 * log10(H)
+  f0: 1000 / (2 * pi * sqrt(L * C))
+  fb: sqrt(2) * f0
+prompt: |
+  A switching regulator makes the supply for a telemetry radio, and it leaves a residue on its output at the frequency it switches at. You put an inductor $L$ in series with the supply and a capacitor $C$ from there to ground, right at the radio, which is the output. The current the radio takes and the coil's own resistance are small enough to leave out.
+steps:
+  - ask: |
+      How large is the output's amplitude compared with the input's, at an angular frequency $\omega$? Take a frequency above the circuit's resonance, and write the ratio as a positive number.
+    lhs: \left|\frac{V_{\text{out}}}{V_{\text{in}}}\right|
+    answer: 1 / (w^2 * L * C - 1)
+    vars: {w: [130000, 200000], L: [0.00001, 0.000016], C: [0.00001, 0.000016]}
+    symbols: {w: \omega}
+    catch:
+      - {answer: 1 / (1 - w^2 * L * C), say: "That's H itself, and up here it's negative. The minus sign is a shift of half a cycle. What's its size?"}
+      - {answer: 1 / (1 + w^2 * L * C), say: "What is j times j?"}
+      - {answer: 1 / sqrt(1 + (w^2 * L * C)^2), say: "Are the two terms at right angles this time? Look for the j in each of them."}
+    hints:
+      - It's a divider again, with $j\omega L$ on top and $1/(j\omega C)$ below.
+      - Multiply top and bottom by $j\omega C$.
+    solution: |
+      It's the divider again, with the inductor in the resistor's place:
+
+      $$H = \frac{Z_C}{Z_L + Z_C} = \frac{1/j\omega C}{j\omega L + 1/j\omega C} = \frac{1}{(j\omega)^2 LC + 1} = \frac{1}{1 - \omega^2LC}$$
+
+      There's no $j$ left. With $\omega^2LC$ above 1 the denominator is negative, so the output is upside down, and its size is
+
+      $$|H| = \frac{1}{\omega^2LC - 1}$$
+  - ask: |
+      The coil has ${{L}}\,\mu\text{H}$ and the capacitor ${{C}}\,\mu\text{F}$, and the regulator switches at ${{fs}}\,\text{kHz}$. What's the filter's gain there, in decibels?
+    answer: db
+    unit: dB
+    abs: 0.5
+    solution: |
+      In radians per second the frequency is $\omega = 2\pi \times {{fs}}\times10^{3} = {{w:e3}}$, so $\omega^2LC \approx {{x:4}}$ and
+
+      $$G = 20\log_{10}\frac{1}{ {{x:4}} - 1 } \approx {{db:.1f}}\,\text{dB}$$
+
+      Far above resonance $|H| \approx 1/\omega^2LC$, which falls by a factor of 100 for each decade, or 40 dB. That's twice as steep as an RC filter.
+  - ask: |
+      A pump controller puts noise of its own on the same supply, at a much lower frequency, and somebody hopes that the filter will take care of that too. From what frequency up does it make noise smaller at all?
+    answer: fb
+    unit: kHz
+    tolerance: 0.03
+    hints:
+      - The filter helps only where the output is smaller than the input.
+      - Set your formula equal to 1.
+    solution: |
+      The output is as large as the input where $\omega^2LC - 1 = 1$, so $\omega = \sqrt{2/LC}$, and that's
+
+      $$f = \sqrt2 \times \frac{1}{2\pi\sqrt{LC}} = \sqrt2 \times {{f0:4}}\,\text{kHz} \approx {{fb:3}}\,\text{kHz}$$
+
+      Anything slower comes out at least as large as it went in, and near the resonance, at ${{f0:3}}\,\text{kHz}$, very much larger, since we've left out everything that would damp it. So before you fit an LC filter, ask what else is on the supply.
+```
+
+```problem
+id: later-than-it-should-be
+level: 3
+params:
+  fc0: {range: [30, 80], step: 2}
+  d0: {choice: [0, 0, 2, 3, 4, 6]}
+  f1: {choice: [15, 20, 25]}
+  f2: {choice: [300, 400, 500]}
+derived:
+  G: round(10 * log10(1 + (f2 / fc0)^2), 1)
+  x2: 10^(G / 10) - 1
+  x: sqrt(x2)
+  fc: f2 / x
+  lag0: atand(f1 / fc0)
+  lag: round(lag0 + 0.36 * f1 * d0, 1)
+  lagf: atand(f1 / fc)
+  extra: lag - lagf
+  dms: extra / (0.36 * f1)
+  d: if(d0 > 0, dms, 0)
+prompt: |
+  A rocket's control loop is closer to oscillating than it should be, and you suspect that one of its sensors reports late. The maker says there's a first-order low-pass filter in it and nothing else, but can't tell you the corner frequency. So you shake the sensor with sine waves and compare what it reports with what you did to it:
+
+  - at $1\,\text{Hz}$ it reports the full amplitude;
+  - at ${{f2}}\,\text{Hz}$ it reports ${{G:.1f}}\,\text{dB}$ less than the full amplitude;
+  - at ${{f1}}\,\text{Hz}$, the fastest motion that the loop cares about, its report lags the motion by ${{lag:.1f}}^\circ$.
+
+  Is there a delay in there besides the filter's, one that makes everything late by the same time whatever its frequency? Give it in milliseconds, or answer 0 if the filter accounts for the whole lag.
+answer: d
+unit: ms
+abs: 0.15
+hints:
+  - Two of the three readings tell you about the filter. Where's its corner?
+  - How much lag should that filter give at ${{f1}}\,\text{Hz}$? If there's some left over, turn it from degrees into a fraction of a cycle.
+solution: |
+  The filter's own lag is known once we have its corner, and the amplitudes give us that, because a pure delay doesn't change an amplitude. At ${{f2}}\,\text{Hz}$ the gain is $-{{G:.1f}}\,\text{dB}$, so $1 + (f/f_c)^2 = 10^{ {{G:.1f}}/10}$ and
+
+  $$\frac{f}{f_c} = \sqrt{10^{ {{G:.1f}}/10} - 1} \approx {{x:4}} \quad\Longrightarrow\quad f_c = \frac{ {{f2}} }{ {{x:4}} } \approx {{fc:3}}\,\text{Hz}$$
+
+  At ${{f1}}\,\text{Hz}$ such a filter lags by $\arctan({{f1}}/{{fc:3}}) \approx {{lagf:.1f}}^\circ$, and the sensor lags by ${{lag:.1f}}^\circ$. One cycle at ${{f1}}\,\text{Hz}$ lasts $1{,}000/{{f1}}\,\text{ms}$ and is $360^\circ$, so the difference comes to ${{d:.1f}}\,\text{ms}$ of delay.
+
+  A digital sensor that averages, computes and waits its turn on a bus can easily be a few milliseconds late, and the amplitude won't show it. If the difference is nothing, the sensor does what its maker says, and I'd look for the missing phase somewhere else in the loop.
+```
+
+```problem
+id: filter-in-software
+type: self
+level: 3
+prompt: |
+  Your board samples an accelerometer 1,000 times a second. The motions you're after are all below $20\,\text{Hz}$, and the engine shakes the airframe at $1{,}985\,\text{Hz}$. You've put an RC low-pass between the sensor and the converter.
+
+  A colleague reviewing the board writes: "Take the RC out. It costs two parts, and it makes the signal late. I'll low-pass the samples in software instead, with a much sharper filter than yours, set at 20 Hz."
+
+  Write your reply. Say what they'd see in the samples, what an RC with its corner at $100\,\text{Hz}$ would do about it and what it costs, each with a number, and suggest something that gives them part of what they want.
+rubric:
+  - Sampled 1,000 times a second, $1{,}985\,\text{Hz}$ shows up at $15\,\text{Hz}$, inside the band of the real motions, and no software filter can separate the two afterward
+  - The RC cuts the vibration by a factor of about 20 (26 dB) before it's sampled
+  - Its price is a lag of about 11° at $20\,\text{Hz}$ (about 1.6 ms)
+  - A constructive offer, such as sampling much faster behind a filter with a higher corner, and doing the sharp filtering in software from there
+solution: |
+  By the time the software sees it, it's too late. Between two samples the vibration gets through 1.985 cycles, so each sample catches it a little earlier in its cycle than the one before, and what's in the data is $|1{,}985 - 2 \times 1{,}000| = 15\,\text{Hz}$. That's in the middle of the motions we want. A software filter at 20 Hz would pass it with everything else, however sharp it is.
+
+  So the vibration has to be cut down before it's sampled. With the corner at $100\,\text{Hz}$ the RC lets through $|H| = 1/\sqrt{1 + 19.85^2} \approx 0.050$ of it, about a twentieth, or $-26\,\text{dB}$. You're right that it costs something: at $20\,\text{Hz}$ it lags by $\arctan(0.2) \approx 11^\circ$, which is about $1.6\,\text{ms}$.
+
+  If that's too late for the control loop, let's sample at $10\,\text{kHz}$ and move the corner up to $500\,\text{Hz}$ or so. Then $1{,}985\,\text{Hz}$ is below half the sample rate and shows up where it really is, your sharp filter can take it out, and the RC adds only about $2^\circ$ at $20\,\text{Hz}$. Your filter will have a lag of its own, and we should add that in before we call it a saving.
+```
+
+```problem
 id: why-low-pass
 type: self
 level: 2
@@ -425,6 +706,43 @@ solution: |
   $$\varphi = \arctan\frac{f_s}{f_c} = \arctan\frac{ {{fs}} }{ {{fcmax:4}} } = {{lag:3}}^\circ$$
 
   Every filter trades noise rejection against delay. If that's too much lag for the control loop, the way out is a steeper (higher-order) filter, or moving the noise further away in frequency.
+```
+
+```problem
+id: reads-low-on-the-board
+level: 3
+params:
+  R: {choice: [4.7, 10, 22, 47]}
+  C: {choice: [10, 22, 47, 100, 220]}
+  Vi: {choice: [2, 2.5, 3]}
+  g0: {range: [0.5, 0.88], step: 0.02}
+derived:
+  Vo: round(Vi * g0, 2)
+  g: Vo / Vi
+  RL: R * g / (1 - g)
+  Rp: g * R
+  fc: 1e6 / (2 * pi * R * C)
+  fn: fc / g
+prompt: |
+  You've built an RC low-pass for a slow temperature signal, with ${{R}}\,\text{k}\Omega$ and ${{C}}\,\text{nF}$. On the bench, with nothing but an oscilloscope on its output, it did what you'd calculated.
+
+  On the flight board its output goes on to the next circuit, which takes current from it the way a plain resistor to ground would. Put a steady ${{Vi:.2f}}\,\text{V}$ into the filter there, and only ${{Vo:.2f}}\,\text{V}$ comes out. You can correct for that in software. But the filter is also there to keep out fast noise, so what's its corner frequency now, on the board?
+answer: fn
+unit: Hz
+tolerance: 0.03
+hints:
+  - At DC the capacitor does nothing. What does the ${{Vo:.2f}}\,\text{V}$ tell you about the next circuit?
+  - Seen from the capacitor, the source, your resistor and the next circuit are one source behind one resistance. ([Thévenin's theorem](lesson:circuit-analysis))
+solution: |
+  For a steady voltage the capacitor is an open circuit, so what's left is a divider, your ${{R}}\,\text{k}\Omega$ over the input resistance $R_L$ of the next circuit. It passes ${{Vo:.2f}}/{{Vi:.2f}} = {{g:4}}$ of the voltage, so
+
+  $$R_L = R\,\frac{ {{g:4}} }{1 - {{g:4}} } \approx {{RL:4}}\,\text{k}\Omega$$
+
+  Now look back from the capacitor. By [Thévenin's theorem](lesson:circuit-analysis) everything that feeds it is one source behind one resistance, and that resistance is $R$ in parallel with $R_L$, which comes to ${{Rp:4}}\,\text{k}\Omega$. So the corner is
+
+  $$f_c = \frac{1}{2\pi\,(R \parallel R_L)\,C} \approx {{fn:3}}\,\text{Hz}$$
+
+  You designed it for ${{fc:3}}\,\text{Hz}$. Noise far above the corner still comes through as large as it did on the bench, because up there nearly all the current through $R$ goes into the capacitor, as before. But the signal has shrunk to ${{g:3}}$ of its size, so when the software scales it back up the noise grows with it. The cure is a smaller $R$ with a larger $C$, or an amplifier in between that draws no current.
 ```
 
 :::recap

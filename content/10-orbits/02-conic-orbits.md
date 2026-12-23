@@ -2,18 +2,29 @@
 id: conic-orbits
 title: Orbits Are Conic Sections
 summary: Solve the orbit equation once and out come circles, ellipses, parabolas and hyperbolas, all as cases of one formula.
-minutes: 38
+minutes: 100
 prereqs:
   - two-body-problem
   - second-order-odes
+  - rocket-equation
 exercises:
   - two-body-problem
   - second-order-odes
+  - gravitation
+  - rocket-equation
 objectives:
-  - Derive the orbit equation r = p / (1 + e cos ν) with the substitution u = 1/r
-  - Classify an orbit by its eccentricity and by its energy
+  - Derive the shape of an orbit from the equation of motion, by way of the substitution u = 1/r
+  - Classify an orbit by its eccentricity and by its energy, and say what becomes of a body on it
   - Relate periapsis, apoapsis, semi-major axis, semi-latus rectum and eccentricity
   - Work out an orbit's geometry from any two of its parameters, or from the state at one point
+practice:
+  - finish-the-two-fixes
+  - far-side-of-the-burn
+  - visitor-or-not
+  - oscillator-not-quite-one
+  - how-long-an-ellipse
+  - bent-by-the-flyby
+  - where-to-fire-the-deorbit-burn
 terms:
   - orbit-equation
   - eccentricity
@@ -48,7 +59,21 @@ $$\ddot r - \frac{h^2}{r^3} = -\frac{\mu}{r^2}$$
 Now we're stuck, at least if we go at it head on. This is a nonlinear equation for $r(t)$, and solving it for $r$ as a function of time is hard. But think about what we're after. We want the *shape* of the orbit, and the shape doesn't care about time. It's $r$ as a function of the angle, $r(\theta)$. So I'm going to make two changes at once. The independent variable becomes $\theta$ instead of $t$. And the dependent variable becomes $u = 1/r$ instead of $r$. The first change is natural. The second looks like it's pulled out of a hat, and you'll see in a moment why it works.
 
 :::think
-Write $u' = du/d\theta$. Using the chain rule and $\dot\theta = h/r^2 = h u^2$, show that $\dot r = -h\,u'$. Then differentiate once more to find $\ddot r$ in terms of $u''$.
+Write $u' = du/d\theta$, and remember that $\dot\theta = h/r^2 = h u^2$. The chain rule takes you from $r = 1/u$ to $\dot r$, and then once more to $\ddot r$. What is $\ddot r$, in terms of $h$, $u$ and $u''$? Watch the powers of $u$ as you go.
+
+```formula
+lhs: \ddot r
+answer: -h^2 * u^2 * upp
+vars: [h, u, upp]
+symbols: {upp: "u''"}
+catch:
+  - answer: h^2 * u^2 * upp
+    say: Check the sign. What does differentiating 1/u put in front?
+  - answer: -h * upp
+    say: You've differentiated by the angle the second time. It's the time you want, and that brings in the rate at which the angle turns once more.
+  - answer: -h^2 * upp
+    say: The angle doesn't turn at the rate h. It turns at h times u squared.
+```
 
 ---
 
@@ -56,14 +81,12 @@ Since $r = 1/u$, differentiating with respect to time gives $-1/u^2$ times $du/d
 
 $$\dot r = \frac{d}{dt}\left(\frac1u\right) = -\frac{1}{u^2}\frac{du}{d\theta}\,\dot\theta = -\frac{1}{u^2}\,u'\,h u^2 = -h\,u'$$
 
-Look at what happened to the $u^2$. Differentiating $1/u$ put a $1/u^2$ in front, and $\dot\theta = hu^2$ brought in a $u^2$, and they canceled exactly. That cancellation is the whole reason for choosing $u = 1/r$. Differentiating again, with $h$ constant, brings in one more $\dot\theta$:
+Look at the $u^2$. Differentiating $1/u$ put a $1/u^2$ in front, $\dot\theta = hu^2$ brought in a $u^2$, and they canceled exactly. That cancellation is the whole reason for choosing $u = 1/r$. Differentiating again, with $h$ constant, brings in one more $\dot\theta$:
 
 $$\ddot r = -h\,\frac{du'}{d\theta}\,\dot\theta = -h\,u''\,h u^2 = -h^2u^2\,u''$$
 :::
 
-Any other choice of variable would leave stray powers of $r$ scattered through the equation. With $u = 1/r$, as we're about to see, every term ends up carrying the same factor $u^2$, and that factor simply divides out.
-
-So let's put $\ddot r = -h^2u^2u''$ and $r = 1/u$ into the radial equation. The $h^2/r^3$ term becomes $h^2u^3$ and the $\mu/r^2$ term becomes $\mu u^2$:
+Any other choice of variable would leave stray powers of $r$ scattered through the equation. Let's put $\ddot r = -h^2u^2u''$ and $r = 1/u$ into the radial equation. The $h^2/r^3$ term becomes $h^2u^3$ and the $\mu/r^2$ term becomes $\mu u^2$:
 
 $$-h^2u^2\,u'' - h^2u^3 = -\mu u^2$$
 
@@ -79,7 +102,35 @@ We met this equation in [second-order ODEs](lesson:second-order-odes) and [force
 
 $$u(\theta) = \frac{\mu}{h^2} + C\cos(\theta - \theta_0)$$
 
-Two bits of housekeeping. First, the phase $\theta_0$ just says where we started measuring angles, so let's measure them from the point of closest approach and write $\nu = \theta - \theta_0$. Second, give the dimensionless ratio $C h^2/\mu$ a name, $e$. It compares how far $u$ swings with its average value $\mu/h^2$. We can take it to be positive, because a negative $C$ only moves the closest approach half a turn around. Then $u = (\mu/h^2)(1 + e\cos\nu)$, and turning it upside down to get back to $r = 1/u$ gives the result.
+Two bits of housekeeping. First, the phase $\theta_0$ just says where we started measuring angles, so let's measure them from the point of closest approach and write $\nu = \theta - \theta_0$. Second, give the dimensionless ratio $C h^2/\mu$ a name, $e$. It compares how far $u$ swings with its average value $\mu/h^2$. We can take it to be positive, because a negative $C$ only moves the closest approach half a turn around.
+
+:::think
+Put both in, so that $C$ and $\theta_0$ are gone, and go back to the distance. What is $r$ as a function of $\nu$?
+
+```formula
+lhs: r
+answer: h^2 / (mu * (1 + e * cos(nu)))
+vars: [h, mu, e, nu]
+symbols: {nu: \nu}
+catch:
+  - answer: mu * (1 + e * cos(nu)) / h^2
+    say: That's u. The distance is one over it.
+  - answer: h^2 * (1 + e * cos(nu)) / mu
+    say: You turned part of it over. The bracket has to go downstairs too.
+  - answer: h^2 / mu + 1 / (e * cos(nu))
+    say: One over a sum isn't the sum of one over each. Take the common factor out first.
+```
+
+---
+
+The amplitude is $C = e\mu/h^2$:
+
+$$u = \frac{\mu}{h^2} + \frac{e\mu}{h^2}\cos\nu = \frac{\mu}{h^2}\,(1 + e\cos\nu)$$
+
+The distance is $r = 1/u$, so turn the whole thing upside down:
+
+$$r = \frac{h^2/\mu}{1 + e\cos\nu}$$
+:::
 
 :::key[The orbit equation]
 $$r = \frac{p}{1 + e\cos\nu}, \qquad p = \frac{h^2}{\mu}$$
@@ -145,6 +196,19 @@ is the same at every point of the orbit, so we can work it out wherever it's eas
 :::think
 At periapsis $r_p = p/(1+e)$ and the velocity is horizontal, so $v_p = h/r_p$. Using $h^2 = \mu p$, find $\varepsilon$ in terms of $\mu$, $p$ and $e$. When is it negative?
 
+```formula
+lhs: \varepsilon
+answer: -mu * (1 - e^2) / (2 * p)
+vars: [mu, p, e]
+catch:
+  - answer: mu * (1 - e^2) / (2 * p)
+    say: Try it on a circle, where e is zero. Should the energy of a bound orbit be positive?
+  - answer: mu * (1 + e)^2 / (2 * p)
+    say: That's the kinetic part. Now take off the potential part.
+  - answer: mu * (1 + e)^2 / (2 * p) - mu / p
+    say: The potential term needs the distance at periapsis, and that isn't p.
+```
+
 ---
 
 With the velocity horizontal, all of it counts in the angular momentum, so $v_p = h/r_p$ and the kinetic energy per kilogram is $h^2/2r_p^2$. Put in $h^2 = \mu p$ and $r_p = p/(1+e)$, and notice that both terms have a factor $\mu(1+e)/(2p)$ in them, so pull it out:
@@ -172,8 +236,13 @@ type: expression
 level: 2
 vars: {eps: [-30, -2], h: [40000, 70000], mu: [398000, 399000]}
 prompt: |
-  Using $\varepsilon = -\dfrac{\mu}{2p}(1 - e^2)$ and $p = h^2/\mu$, write the eccentricity in terms of the specific energy `eps`, the specific angular momentum `h` and `mu`.
+  Using $\varepsilon = -\dfrac{\mu}{2p}(1 - e^2)$ and $p = h^2/\mu$, write the eccentricity in terms of the specific energy $\varepsilon$, the specific angular momentum $h$ and $\mu$.
+lhs: e
 answer: sqrt(1 + 2 * eps * h^2 / mu^2)
+symbols: {eps: \varepsilon, mu: \mu}
+catch:
+  - {answer: sqrt(1 - 2 * eps * h^2 / mu^2), say: "Try it on a bound orbit, where the energy is negative. This comes out above 1."}
+  - {answer: 1 + 2 * eps * h^2 / mu^2, say: "That's the square of it."}
 answerTex: \sqrt{1 + 2\varepsilon h^2/\mu^2}
 solution: |
   Put $p = h^2/\mu$ into the energy, solve for $1 - e^2$, and take the square root:
@@ -181,6 +250,50 @@ solution: |
   $$\varepsilon = -\frac{\mu^2}{2h^2}(1 - e^2) \quad\Longrightarrow\quad 1 - e^2 = -\frac{2\varepsilon h^2}{\mu^2} \quad\Longrightarrow\quad e = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}}$$
 
   Check it against what we know: a negative $\varepsilon$ makes the thing under the root less than 1, so $e < 1$ and we have an ellipse, and $\varepsilon = 0$ gives exactly 1.
+```
+
+```problem
+id: visitor-or-not
+level: 3
+params:
+  rau: {range: [1.2, 2.8], step: 0.1}
+  f: {choice: [0.76, 0.8, 0.84, 0.88, 1.03, 1.06, 1.12]}
+  g: {range: [15, 50], step: 5}
+derived:
+  mu: 1.327e11
+  r: rau * 1.496e8
+  v: round(f * sqrt(2 * mu / r), 1)
+  eps: v^2 / 2 - mu / r
+  h: r * v * cosd(g)
+  e: sqrt(1 + 2 * eps * h^2 / mu^2)
+  p: h^2 / mu
+  pau: p / 1.496e8
+  far: if(eps < 0, pau / (1 - e), 0)
+  near: pau / (1 + e)
+  farshow: if(eps < 0, pau / (1 - e), -pau / (e - 1))
+require: abs(eps) > 12
+prompt: |
+  A survey telescope has picked up a small body ${{rau}}$ AU from the Sun. A few nights of tracking give its speed relative to the Sun, ${{v:.1f}}\,\text{km/s}$, and a flight-path angle of ${{g}}°$, so it's on its way outward.
+
+  A team that would like to send a probe after it asks how far from the Sun it's going to get, in AU. Answer 0 if it's leaving and won't be back. (For the Sun $\mu = 1.327\times10^{11}\,\text{km}^3/\text{s}^2$, and $1\,\text{AU} = 1.496\times10^8\,\text{km}$. Count only the Sun's gravity.)
+answer: far
+unit: AU
+tolerance: 0.04
+hints:
+  - Which quantity decides whether it can get away at all?
+  - You have the position and the velocity at one moment, and that fixes the whole orbit. Get $e$ and $p$ from them.
+solution: |
+  One position and one velocity fix the whole orbit, by way of the two quantities that stay the same on it. With $r = {{rau}}\times1.496\times10^8 \approx {{r:e3}}\,\text{km}$,
+
+  $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} \approx {{eps:4}}\,\text{km}^2/\text{s}^2, \qquad h = r\,v\cos {{g}}° \approx {{h:e3}}\,\text{km}^2/\text{s}$$
+
+  The sign of $\varepsilon$ settles the first question. If it's positive the body is on a hyperbola: it came from outside, it's leaving, and the answer is 0. If it's negative the body belongs to the Sun.
+
+  The shape comes from both of them together:
+
+  $$e = \sqrt{1 + \frac{2\varepsilon h^2}{\mu^2}} \approx {{e:.3f}}, \qquad p = \frac{h^2}{\mu} \approx {{pau:.3f}}\,\text{AU}$$
+
+  On an ellipse the farthest point is at $\nu = 180°$, where $r_a = p/(1 - e)$. Here that expression comes to about ${{farshow:3}}\,\text{AU}$. (If that's negative, it's the formula's way of saying that there's no farthest point, and the answer is 0.) Either way the body has already been as close to the Sun as it gets, $p/(1 + e) \approx {{near:.2f}}\,\text{AU}$.
 ```
 
 ## The working geometry of an ellipse
@@ -197,9 +310,30 @@ $$a = \frac{r_p + r_a}{2} = \frac{p}{2}\left(\frac{1}{1+e} + \frac{1}{1-e}\right
 
 So $p = a(1 - e^2)$. Put that back into $r_p$ and $r_a$, and one factor of $1 \pm e$ cancels in each, leaving $r_p = a(1-e)$ and $r_a = a(1+e)$. Subtract them and you get $2ae$; add them and you get $2a$. So the eccentricity is just their difference over their sum, which is how you'd usually work it out from a quoted orbit.
 
-Two more lengths finish the picture, and both come from asking where the center of the ellipse is. The center is halfway between periapsis and apoapsis, so it sits $a - r_p = a - a(1-e) = ae$ from the focus. Now go to the ends of the short axis, directly above and below the center. At either of them the spacecraft is $ae$ behind the focus, measured along the axis, so $r\cos\nu = -ae$. Write the orbit equation as $r + e\,r\cos\nu = p$ (just multiply out the denominator), put in $r\cos\nu = -ae$, and
+Two more lengths finish the picture, and both come from asking where the center of the ellipse is. The center is halfway between periapsis and apoapsis, so it sits $a - r_p = a - a(1-e) = ae$ from the focus. Now go to the ends of the short axis, directly above and below the center. At either of them the spacecraft is $ae$ behind the focus, measured along the axis, so $r\cos\nu = -ae$.
+
+:::think
+How far is it from the planet at that moment? The orbit equation is easier to use here if you multiply out the denominator: $r + e\,r\cos\nu = p$.
+
+```formula
+lhs: r
+answer: a
+vars: [a, e]
+catch:
+  - answer: a * (1 - e^2)
+    say: That's p, the distance a quarter turn from periapsis as seen from the planet. The end of the short axis is further around than that.
+  - answer: a * sqrt(1 - e^2)
+    say: That's how far it is from the center of the ellipse. The planet isn't at the center.
+  - answer: a * (1 - 2 * e^2)
+    say: Check the sign when you take the second term across.
+```
+
+---
+
+Put in $r\cos\nu = -ae$ and the orbit equation says $r - ae^2 = p$. With $p = a(1 - e^2)$,
 
 $$r = p + ae^2 = a(1 - e^2) + ae^2 = a$$
+:::
 
 The end of the minor axis is exactly $a$ from the focus, which I wouldn't have guessed. That distance is the hypotenuse of a right triangle whose other two sides are $ae$ along the axis and the semi-minor axis $b$ going up, so Pythagoras gives $b^2 = a^2 - a^2e^2$. The drawing puts all of these lengths on one ellipse.
 
@@ -212,6 +346,100 @@ The center of the ellipse lies a distance $ae$ from the focus. Any two of $r_p, 
 :::
 
 For a hyperbola the formulas for $r_p$ and $p$ still work if you let $a$ be negative, so that $r_p = a(1-e)$ comes out positive (with $e > 1$, the $1 - e$ is negative too).
+
+```problem
+id: finish-the-two-fixes
+level: 2
+params:
+  zp: {range: [250, 500], step: 10}
+  et: {range: [0.5, 0.8], step: 0.02}
+  nu: {range: [100, 140], step: 5}
+derived:
+  R: 3390
+  rp: R + zp
+  z: round(rp * (1 + et) / (1 + et * cosd(nu)) - R, -1)
+  r: R + z
+  rc: r * cosd(nu)
+  num: r - rp
+  den: rp - rc
+  e: num / den
+  ra: rp * (1 + e) / (1 - e)
+  za: ra - R
+prompt: |
+  This one is half done, and you finish it.
+
+  A probe has just fired its engine to go into orbit around Mars, and nobody knows yet what orbit it got. Tracking had it ${{zp}}\,\text{km}$ above the ground at its closest, and ${{z}}\,\text{km}$ up when it had gone another ${{nu}}°$ around the planet. The next burn has to wait until it's at its farthest, and the first thing anyone asks is how far out that will be. ($R = 3{,}390\,\text{km}$.)
+
+  **First,** turn the altitudes into distances from the center: $r_p = {{rp}}\,\text{km}$ at $\nu = 0$, and $r = {{r}}\,\text{km}$ at $\nu = {{nu}}°$.
+
+  **Second,** both points are on the same orbit. Multiply out the denominator of the orbit equation at each of them and you get the same $p$:
+
+  $$r_p\,(1 + e) = p, \qquad r\,(1 + e\cos {{nu}}°) = p$$
+
+  **Third,** that's two equations, and the two unknowns are $e$ and $p$. Finish it. What's the altitude at the farthest point?
+answer: za
+unit: km
+tolerance: 0.02
+hints:
+  - Set the two left-hand sides equal and gather everything with an $e$ in it on one side.
+  - With $e$ in hand, compare $r_a = p/(1-e)$ with $r_p = p/(1+e)$. Keep four figures in $e$.
+solution: |
+  Set the two expressions for $p$ equal, and gather the terms with $e$ on one side:
+
+  $$r_p + r_p\,e = r + r\,e\cos\nu \qquad\Longrightarrow\qquad e = \frac{r - r_p}{r_p - r\cos\nu}$$
+
+  With $r\cos {{nu}}° \approx {{rc:.0f}}\,\text{km}$,
+
+  $$e = \frac{ {{r}} - {{rp}} }{ {{rp}} - ({{rc:.0f}}) } \approx {{e:.4f}}$$
+
+  At the farthest point $r_a = p/(1 - e)$, and $p = r_p(1 + e)$, so
+
+  $$r_a = r_p\,\frac{1 + e}{1 - e} \approx {{ra:4}}\,\text{km}$$
+
+  Take off the radius of Mars and the altitude is about ${{za:3}}\,\text{km}$. Two sightings and the angle between them were enough, because we knew that one of them was the closest point. Without that you'd need a third.
+```
+
+```problem
+id: how-long-an-ellipse
+level: 3
+params:
+  zp: {range: [250, 400], step: 10}
+  Ze: {range: [1400, 2400], step: 100}
+  A: {range: [3500, 8500], step: 500}
+derived:
+  R: 3390
+  rp: R + zp
+  p: R + Ze
+  e: p / rp - 1
+  rc: p / (1 - e)
+  zc: rc - R
+  z: min(A, zc)
+require: [abs(zc - A) > 0.08 * A, e < 0.7]
+prompt: |
+  You're choosing the orbit of a spacecraft that will map Mars. It'll pass lowest over the south pole, at ${{zp}}\,\text{km}$, and highest over the north pole, and in between it crosses the equator twice, 90° to either side of its lowest point as seen from the planet's center.
+
+  The propulsion team wants the longest ellipse it can have, because that takes the least propellant to get into. The camera team says its pictures of the equator are useless from higher than ${{Ze}}\,\text{km}$. And the radio that talks to the rovers can't be used above ${{A}}\,\text{km}$, which mustn't happen anywhere on the orbit.
+
+  What altitude do you choose for the highest point? ($R = 3{,}390\,\text{km}$.)
+answer: z
+unit: km
+tolerance: 0.03
+hints:
+  - What does the camera's limit say about the shape of the ellipse? You know the distance at two angles.
+  - Two limits, two highest points. Which one can you have?
+solution: |
+  "As long as possible" means we go out until something stops us, so work out where each limit would stop us and take the nearer.
+
+  The radio is simple: no higher than ${{A}}\,\text{km}$.
+
+  The camera's limit is about the equator, at $\nu = 90°$. There the cosine is zero and the distance is exactly $p$, so the largest $p$ we may have is $3{,}390 + {{Ze}} = {{p}}\,\text{km}$. The lowest point is at $r_p = 3{,}390 + {{zp}} = {{rp}}\,\text{km}$, and $r_p = p/(1 + e)$ gives
+
+  $$e = \frac{p}{r_p} - 1 = \frac{ {{p}} }{ {{rp}} } - 1 \approx {{e:.4f}}, \qquad r_a = \frac{p}{1 - e} \approx {{rc:.0f}}\,\text{km}$$
+
+  That's an altitude of about ${{zc:.0f}}\,\text{km}$. With the lowest point fixed, a longer ellipse also crosses the equator higher up, so anything beyond this spoils the pictures.
+
+  The smaller of ${{A}}$ and ${{zc:.0f}}\,\text{km}$ is the one that satisfies both, so choose about ${{z:.0f}}\,\text{km}$.
+```
 
 ## Putting numbers on an orbit
 
@@ -226,7 +454,7 @@ A launch vehicle leaves a satellite on a geostationary transfer orbit (GTO), wit
 
 ---
 
-First the radii, because the formulas want distances from the center. The perigee is given as an altitude, so add the Earth's radius: $r_p = 6{,}371 + 250 = 6{,}621\,\text{km}$. The apogee, $r_a = 42{,}164\,\text{km}$, is already a radius.
+We know how close the orbit comes and how far it goes, and two numbers like that fix an ellipse, so everything else has to follow from them. First the radii, because the formulas want distances from the center. The perigee is given as an altitude, so add the Earth's radius: $r_p = 6{,}371 + 250 = 6{,}621\,\text{km}$. The apogee, $r_a = 42{,}164\,\text{km}$, is already a radius.
 
 Now the shape. The semi-major axis is the average of the two, and the eccentricity is their difference over their sum:
 
@@ -393,6 +621,169 @@ solution: |
   $$r_p = \frac{p}{1+e} = {{rp:.0f}}\,\text{km} \quad\Longrightarrow\quad z_p = {{zpp:.0f}}\,\text{km}$$
 
   Why is the perigee lower than where the engine stopped? The velocity at burnout isn't quite horizontal. The stage is still climbing, and a spacecraft that's climbing is already past its perigee, so the perigee lies behind it and lower down. That's why guidance aims for $\gamma = 0$ at cutoff: with at least the circular speed, the burnout point is then the perigee.
+```
+
+```problem
+id: far-side-of-the-burn
+level: 3
+params:
+  z0: {range: [200, 400], step: 10}
+  v: {range: [9.6, 10.2], step: 0.05}
+  X: {range: [50, 200], step: 25}
+derived:
+  mu: 398600
+  r0: 6371 + z0
+  e: r0 * v^2 / mu - 1
+  ra: r0 * (1 + e) / (1 - e)
+  za: ra - 6371
+  vb: v + 0.001
+  eb: r0 * vb^2 / mu - 1
+  rb: r0 * (1 + eb) / (1 - eb)
+  per: rb - ra
+  tol: X / per
+prompt: |
+  An upper stage shuts down at a distance $r_0$ from the Earth's center, moving horizontally at a speed $v$ that's more than a circular orbit there would need. So the place where the engine stops is the lowest point of the new orbit. The customer cares about the other end.
+steps:
+  - ask: |
+      Find the eccentricity of the orbit from $r_0$, $v$ and $\mu$.
+    lhs: e
+    answer: r0 * v^2 / mu - 1
+    vars: {r0: [6500, 6800], v: [8, 10.5], mu: [398000, 399000]}
+    symbols: {r0: r_0, mu: \mu}
+    catch:
+      - {answer: r0 * v^2 / mu, say: "Try it at the speed of a circular orbit. It ought to give zero."}
+      - {answer: 1 - r0 * v^2 / mu, say: "At more than circular speed this is negative. Which end of the orbit is the stage at?"}
+    hints:
+      - The velocity is horizontal, so $h$ is easy, and $h$ gives you $p$.
+      - The stage is at $\nu = 0$.
+    solution: |
+      With the velocity horizontal, $h = r_0 v$, so $p = h^2/\mu = r_0^2v^2/\mu$. The stage is at periapsis, where $r_0 = p/(1 + e)$. Put the first into the second and solve for $e$:
+
+      $$1 + e = \frac{p}{r_0} = \frac{r_0 v^2}{\mu} \qquad\Longrightarrow\qquad e = \frac{r_0 v^2}{\mu} - 1$$
+
+      At the circular speed $r_0v^2/\mu = 1$ and $e = 0$, as it should be.
+  - ask: |
+      The engine stops ${{z0}}\,\text{km}$ up, at ${{v}}\,\text{km/s}$. What's the altitude of the highest point of the orbit? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+    answer: za
+    unit: km
+    hints:
+      - Keep four figures in $e$. The distance to the far side has $1 - e$ underneath.
+    solution: |
+      $r_0 = 6{,}371 + {{z0}} = {{r0}}\,\text{km}$, so
+
+      $$e = \frac{ {{r0}} \times {{v}}^2 }{398{,}600} - 1 \approx {{e:.4f}}$$
+
+      and since $r_a = p/(1 - e)$ with $p = r_0(1 + e)$,
+
+      $$r_a = {{r0}} \times \frac{1 + {{e:.4f}} }{1 - {{e:.4f}} } \approx {{ra:.0f}}\,\text{km}$$
+
+      which is about ${{za:.0f}}\,\text{km}$ above the ground.
+  - ask: |
+      The contract says that the highest point may be off by no more than ${{X}}\,\text{km}$ either way. How closely must the stage hit its speed, in m/s?
+    answer: tol
+    unit: m/s
+    tolerance: 0.06
+    hints:
+      - Do the last part again with a speed that's $1\,\text{m/s}$ higher. Keep all the figures your calculator gives you.
+    solution: |
+      Find out what one meter per second does. Run the same two formulas at ${{vb:.3f}}\,\text{km/s}$, with all the figures kept, and the far side comes out ${{per:3}}\,\text{km}$ higher. For small errors it goes in proportion, so ${{X}}\,\text{km}$ allows
+
+      $$\frac{ {{X}} }{ {{per:3}} } \approx {{tol:2}}\,\text{m/s}$$
+
+      That's about a part in a thousand of the speed, or less. It's why a stage doesn't burn for a planned number of seconds. Its computer adds up the acceleration as it goes and shuts the engine down when the speed is right.
+```
+
+```problem
+id: bent-by-the-flyby
+level: 3
+cases:
+  - {body: Venus, mu: 324900, R: 6052, lo: 1.3, hi: 3}
+  - {body: Mars, mu: 42830, R: 3390, lo: 1.6, hi: 4}
+  - {body: the Earth, mu: 398600, R: 6371, lo: 1.3, hi: 2.6}
+params:
+  zp: {range: [300, 900], step: 50}
+  u: {range: [0, 1], step: 0.05}
+derived:
+  rp: R + zp
+  v: round(sqrt(mu * (1 + lo + u * (hi - lo)) / rp), 2)
+  k: rp * v^2 / mu
+  e: k - 1
+  nu: acosd(-1 / e)
+  turn: 2 * nu - 180
+prompt: |
+  A probe on its way to somewhere else swings past {{body}}. At its closest it's ${{zp}}\,\text{km}$ above the ground, moving at ${{v:.2f}}\,\text{km/s}$ relative to the planet. Long before the pass and long after it, its path is as good as a straight line.
+
+  Its antenna is fixed to the body of the craft, so the controllers want to know how much its direction of travel, relative to the planet, changes between the one straight line and the other. By how many degrees will it have turned? ($\mu = {{mu}}\,\text{km}^3/\text{s}^2$, $R = {{R}}\,\text{km}$.)
+answer: turn
+unit: °
+tolerance: 0.03
+hints:
+  - Is it going to be caught? Find the eccentricity from what you know at the closest point, where the velocity is horizontal.
+  - At what angle $\nu$ does the distance run off to infinity? Sketch the curve, and mark that angle on both sides.
+solution: |
+  First the shape. At the closest point the velocity is horizontal, so $h = r_p v$ with $r_p = {{R}} + {{zp}} = {{rp}}\,\text{km}$, and $p = h^2/\mu = r_p(1 + e)$ gives
+
+  $$1 + e = \frac{r_p v^2}{\mu} = \frac{ {{rp}} \times {{v:.2f}}^2 }{ {{mu}} } \approx {{k:.3f}} \qquad\Longrightarrow\qquad e \approx {{e:.3f}}$$
+
+  That's more than 1, so it's a hyperbola, and the distance runs off to infinity where $1 + e\cos\nu = 0$:
+
+  $$\cos\nu = -\frac{1}{ {{e:.3f}} } \qquad\Longrightarrow\qquad \nu \approx {{nu:.1f}}°$$
+
+  Seen from the planet, the probe comes in from that angle on one side of the closest point and goes out at the same angle on the other. If gravity hadn't bent the path at all, those two directions would be opposite each other, 90° and 90° from the closest point. Each half is ${{nu:.1f}}° - 90°$ more than that, so the whole turn is
+
+  $$2 \times ({{nu:.1f}}° - 90°) \approx {{turn:.1f}}°$$
+```
+
+```problem
+id: where-to-fire-the-deorbit-burn
+level: 3
+params:
+  z: {range: [320, 460], step: 10}
+  m0: {range: [5000, 9000], step: 250}
+  mp: {range: [100, 380], step: 10}
+  Isp: {range: [290, 315], step: 5}
+derived:
+  mu: 398600
+  mf: m0 - mp
+  dvm: Isp * 9.80665 * ln(m0 / mf)
+  r: 6371 + z
+  vc: sqrt(mu / r)
+  v: vc - dvm / 1000
+  k: r * v^2 / mu
+  e: 1 - k
+  p: r * k
+  rp: p / (1 + e)
+  zp: rp - 6371
+  re: 6491
+  c: (p / re - 1) / e
+  nu: if(c < 1, acosd(min(1, c)), 0)
+  ang: if(zp < 120, 180 - nu, 0)
+require: [dvm > 40, dvm < 170, abs(zp - 120) > 35]
+prompt: |
+  An old satellite is on a circular orbit ${{z}}\,\text{km}$ up, and it's to be brought down in an empty part of the ocean. It has a mass of ${{m0}}\,\text{kg}$, and ${{mp}}\,\text{kg}$ of that is propellant. The plan is one short burn, straight back against the motion, that uses all of it. The engine's specific impulse is ${{Isp}}\,\text{s}$.
+
+  The air takes hold at about $120\,\text{km}$, and that has to happen just short of the target. How far ahead must the burn be made, measured as an angle around the Earth's center, in degrees? Leave out the turning of the Earth. Answer 0 if the burn isn't enough to bring it down to $120\,\text{km}$ at all. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+answer: ang
+unit: °
+abs: 3
+hints:
+  - What speed does it have just after the burn? The propellant tells you, by the [rocket equation](lesson:rocket-equation).
+  - Just after the burn it's moving horizontally and more slowly than a circle needs. Which point of its new orbit is that?
+  - Find the new orbit's $e$ and $p$, and see how low it goes before you look for the angle. Carry five figures.
+solution: |
+  The propellant is worth a certain $\Delta v$, the $\Delta v$ gives a new speed, and the new speed gives a new orbit. Then it's a question of where that orbit comes down to $120\,\text{km}$.
+
+  The rocket equation gives $\Delta v = {{Isp}} \times 9.80665 \times \ln({{m0}}/{{mf}}) \approx {{dvm:.1f}}\,\text{m/s}$. On the circle at $r = {{r}}\,\text{km}$ the satellite was doing $\sqrt{\mu/r} \approx {{vc:.4f}}\,\text{km/s}$, so after the burn it's doing ${{v:.4f}}\,\text{km/s}$, still horizontally.
+
+  That's slower than a circle needs, so it starts to fall, and the burn point is the *highest* point of the new orbit, at $\nu = 180°$. There $r = p/(1 - e)$, and $p = h^2/\mu = r^2v^2/\mu$, so
+
+  $$1 - e = \frac{r v^2}{\mu} \approx {{k:.5f}}, \qquad e \approx {{e:.5f}}, \qquad p \approx {{p:.1f}}\,\text{km}$$
+
+  How low does it go? $r_p = p/(1 + e) \approx {{rp:.0f}}\,\text{km}$, an altitude of ${{zp:.0f}}\,\text{km}$. If that were above 120, the burn would only have made the orbit a little lopsided, and the answer would be 0.
+
+  If it's below, find where the orbit crosses $6{,}371 + 120 = 6{,}491\,\text{km}$. The orbit equation gives $\cos\nu = (p/6{,}491 - 1)/e \approx {{c:.3f}}$. (A cosine above 1 says again that it never gets there.) The satellite is on its way down, so it's that angle *short* of the lowest point. It fell from the highest point, 180° before the lowest, so it has gone around by $180°$ less the arccosine.
+
+  So the answer here is about ${{ang:.0f}}°$. That can be a third of the way around the world or more, and it's why a deorbit burn over one ocean brings a satellite down in another.
 ```
 
 :::recap

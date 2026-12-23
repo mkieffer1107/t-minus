@@ -2,17 +2,27 @@
 id: transistors-bjt
 title: "Transistors I: the BJT"
 summary: How a small base current controls a large collector current inside a bipolar transistor, and how to use one as a switch and as a buffer.
-minutes: 40
+minutes: 105
 prereqs:
   - diodes
+  - circuit-analysis
 exercises:
-  - diodes
   - kirchhoff-dividers
+  - circuit-analysis
+  - diodes
 objectives:
   - Explain how base current controls collector current, from carrier injection across a thin base
-  - Identify cutoff, active and saturation on the output characteristics and the load line
+  - Tell cutoff, active and saturation apart, on the load line and from a few voltmeter readings
   - Design a saturated NPN switch, sizing the base resistor with overdrive, and estimate its power dissipation
-  - Analyze an emitter follower and explain why it is a buffer
+  - Analyze an emitter follower, and use one to hold a voltage steady while the load changes
+practice:
+  - finish-the-base-resistor
+  - active-operating-point
+  - how-cold-can-it-get
+  - heater-or-transistor
+  - low-gain-part
+  - steady-under-load
+  - asleep-on-the-battery
 terms:
   - transistor
   - bipolar-junction-transistor
@@ -75,9 +85,29 @@ The rest of it, $(1 - \alpha) I_E$, is the two leaks, and it leaves through the 
 
 $$I_B = (1 - \alpha)\, I_E$$
 
-Divide the first by the second. The emitter current cancels, and what's left is a fixed ratio between the collector current and the base current:
+:::think
+What a designer wants to know is how much collector current comes with each milliamp in the base. Find that ratio from $\alpha$ alone.
 
-$$\frac{I_C}{I_B} = \frac{\alpha}{1-\alpha}$$
+```formula
+lhs: \frac{I_C}{I_B}
+answer: alpha / (1 - alpha)
+vars: [alpha]
+symbols: {alpha: '\alpha'}
+catch:
+  - answer: alpha
+    say: That's the collector current as a share of the emitter current. The question is about the base current.
+  - answer: (1 - alpha) / alpha
+    say: That one is upside down. It comes out much less than 1, and a transistor would be no use to us.
+  - answer: 1 / (1 - alpha)
+    say: That's the emitter current for each unit of base current. A little of it never reaches the collector.
+```
+
+---
+
+Both currents are fixed shares of the emitter current, so when you divide one by the other it cancels. What's left is a fixed ratio between the collector current and the base current:
+
+$$\frac{I_C}{I_B} = \frac{\alpha\, I_E}{(1-\alpha)\, I_E} = \frac{\alpha}{1-\alpha}$$
+:::
 
 For a transistor that loses one electron in a hundred, $\alpha = 0.99$ and the ratio is $0.99/0.01 = 99$. For one that loses one in two hundred, $\alpha = 0.995$ and it's $0.995/0.005 = 199$. Look at how touchy that is. The difference between the two transistors is half a percent of the electrons, and it doubles the ratio. That's why the ratio varies so much from one part to the next, and we'll have to design around it. It's called $\beta$:
 
@@ -145,13 +175,35 @@ In the middle is the [[active-region|active region]]. Here $I_C = \beta I_B$, an
 
 To find the third region, raise $V_{\text{in}}$ to 5 V and then lower $R_B$ to 4.7 kΩ. The base current is now $(5 - 0.7)\,\text{V}/4.7\,\text{k}\Omega \approx 0.91\,\text{mA}$, and $\beta I_B$ would be 91 mA. But the load line doesn't go that high. Even with the whole supply across the load, it passes at most $5\,\text{V}/470\,\Omega = 10.6\,\text{mA}$. The transistor can't pass more current than the load allows, so $V_{CE}$ collapses to 0.07 V and both junctions end up forward biased. This is [[saturation-region|saturation]], and the switch is fully on. Notice that $I_C = \beta I_B$ has stopped being true. In saturation the load sets the collector current, and the base is supplying more than the transistor can use.
 
-Now watch the power readout, $P = V_{CE} I_C$, which is the heat the collector current leaves in the transistor. (The base current leaves some too, $V_{BE} I_B$, but in the active region $I_B$ is a hundredth of $I_C$ and that adds a few percent at most. In saturation it's another matter, and we'll come back to it.) The readout is near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we can say exactly where. Along the load line $I_C = (V_{CC} - V_{CE})/R_C$, so the power is
+Now watch the power readout, $P = V_{CE} I_C$, which is the heat the collector current leaves in the transistor. (The base current leaves some too, $V_{BE} I_B$, but in the active region $I_B$ is a hundredth of $I_C$ and that adds a few percent at most. In saturation it's another matter, and we'll come back to it.) The readout is near zero at both ends of the load line, since in cutoff there's no current and in saturation almost no voltage. In between it rises to a peak, and we'd like to know how high, because that's the worst the transistor can be made to suffer in this circuit.
+
+:::think
+Along the load line $I_C = (V_{CC} - V_{CE})/R_C$. Write the power $P = V_{CE} I_C$ with that in it, find the $V_{CE}$ where it's largest, and give the largest power.
+
+```formula
+lhs: P_{\max}
+answer: Vcc^2 / (4 * Rc)
+vars: [Vcc, Rc]
+symbols: {Vcc: 'V_{CC}', Rc: R_C}
+catch:
+  - answer: Vcc^2 / Rc
+    say: That's what the load takes with the switch fully on. The transistor never has the whole supply across it and the whole current through it at once.
+  - answer: Vcc^2 / (2 * Rc)
+    say: One of the two factors has been halved. What has happened to the other one at the same point?
+  - answer: Vcc / 2
+    say: That's the voltage where the peak comes. How much current goes with it?
+```
+
+---
+
+With the load line put in, the power is
 
 $$P = V_{CE}\,\frac{V_{CC} - V_{CE}}{R_C}$$
 
-That's a parabola in $V_{CE}$, zero at $V_{CE} = 0$ and at $V_{CE} = V_{CC}$. A parabola peaks halfway between its zeros, at $V_{CE} = V_{CC}/2$, and there the current is also half its largest value, $V_{CC}/2R_C$. So
+That's a parabola in $V_{CE}$, zero at $V_{CE} = 0$ and at $V_{CE} = V_{CC}$. A parabola peaks halfway between its zeros, at $V_{CE} = V_{CC}/2$ (setting the derivative to zero gives the same thing), and there the current is also half its largest value, $V_{CC}/2R_C$. So
 
-$$P_\text{max} = \frac{V_{CC}}{2}\cdot\frac{V_{CC}}{2R_C} = \frac{V_{CC}^2}{4R_C}$$
+$$P_{\max} = \frac{V_{CC}}{2}\cdot\frac{V_{CC}}{2R_C} = \frac{V_{CC}^2}{4R_C}$$
+:::
 
 That's a quarter of the power the load itself would take with the switch fully on, and 13 mW here.
 
@@ -218,7 +270,9 @@ The circuit below drives a green LED (2.2 V) and a 330 Ω resistor from 5 V. The
 
 ---
 
-The load first. Of the 5 V, the LED takes 2.2 V and the saturated transistor about 0.1 V, and the rest is across the 330 Ω resistor, so the collector current is $I_C = (5 - 2.2 - 0.1)\,\text{V}/330\,\Omega = 8.2\,\text{mA}$.
+It's a switch, so we want it saturated, and a saturated transistor leaves the current to the load. That's why we begin at the load and work back toward the base.
+
+So, the load first. Of the 5 V, the LED takes 2.2 V and the saturated transistor about 0.1 V, and the rest is across the 330 Ω resistor, so the collector current is $I_C = (5 - 2.2 - 0.1)\,\text{V}/330\,\Omega = 8.2\,\text{mA}$.
 
 With a forced β of 10, the base current is $I_B = 8.2\,\text{mA}/10 = 0.82\,\text{mA}$. A pin supplies that comfortably.
 
@@ -272,6 +326,206 @@ solution: |
   $$R_B = \frac{ {{vdrive}} - 0.7 }{ {{ib:4}} } \approx {{rb:3}}\,\Omega$$
 
   In a real design you'd round down to the next standard value. And if $I_B$ comes out above about 10 mA, many pins can't supply it, and a MOSFET is the better choice.
+```
+
+```problem
+id: finish-the-base-resistor
+level: 1
+params:
+  vcc: {choice: [5, 9, 12]}
+  RL: {choice: [68, 82, 100, 120, 150, 180, 220]}
+  vd: {choice: [3.3, 5]}
+  Rbe: {choice: [1, 1.5, 2.2]}
+derived:
+  ic: 1000 * (vcc - 0.1) / RL
+  ib: ic / 10
+  vr: vd - 0.7
+  ip: 0.7 / Rbe
+  it: ib + ip
+  rb: 1000 * vr / it
+  rbw: 1000 * vr / ib
+require: [ic > 35, ic < 85]
+prompt: |
+  This one is half done, and you finish it.
+
+  An NPN transistor switches a relay coil of ${{RL}}\,\Omega$ on a ${{vcc}}\,\text{V}$ rail, and a ${{vd}}\,\text{V}$ pin drives its base through $R_B$. While the microcontroller is starting up, its pin is connected to nothing, so the board also has a resistor of ${{Rbe}}\,\text{k}\Omega$ from the base straight to the emitter, which keeps the transistor off until the pin takes charge. Design for a forced β of 10, with $V_{CE(sat)} = 0.1\,\text{V}$ and $V_{BE} = 0.7\,\text{V}$. What should $R_B$ be?
+
+  **First,** the coil sets the collector current:
+
+  $$I_C = \frac{ {{vcc}} - 0.1 }{ {{RL}} } \times 1{,}000 \approx {{ic}}\,\text{mA}$$
+
+  **Second,** a forced β of 10 asks for a tenth of that in the base, $I_B \approx {{ib}}\,\text{mA}$.
+
+  **Third,** find the current $R_B$ has to carry, and then $R_B$. Look at everything that's connected to the base before you do.
+answer: rb
+unit: Ω
+tolerance: 0.015
+hints:
+  - Write Kirchhoff's current law at the base. Where does the current that comes through $R_B$ go?
+  - The resistor from base to emitter has $V_{BE}$ across it.
+solution: |
+  Two things take current from the point where $R_B$ arrives. One is the base, with its ${{ib}}\,\text{mA}$. The other is the resistor to the emitter, which has the junction's 0.7 V across it and so takes $0.7\,\text{V}/{{Rbe}}\,\text{k}\Omega \approx {{ip}}\,\text{mA}$. The base resistor feeds both:
+
+  $$I = {{ib}} + {{ip}} \approx {{it}}\,\text{mA}$$
+
+  It has the drive less the junction across it, ${{vd}} - 0.7 = {{vr}}\,\text{V}$, so
+
+  $$R_B = \frac{ {{vr}}\,\text{V} }{ {{it}}\,\text{mA} } \times 1{,}000 \approx {{rb:3}}\,\Omega$$
+
+  Forget the extra resistor and you'd get ${{rbw:3}}\,\Omega$. With so much overdrive that would still have worked, which is another thing overdrive is good for.
+```
+
+```problem
+id: how-cold-can-it-get
+level: 3
+params:
+  vcc: {choice: [9, 12]}
+  RL: {choice: [82, 100, 120, 150, 180, 220]}
+  RB: {choice: [2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8]}
+  b25: {range: [90, 220], step: 10}
+derived:
+  IL: 1000 * (vcc - 0.1) / RL
+  IB: 4.3 / RB
+  bmin: IL / IB
+  f: bmin / b25
+  dT: (1 - f) / 0.005
+  T: 25 - dT
+  bc: 0.675 * b25
+  Ic: bc * IB
+  vce: vcc - Ic * RL / 1000
+  P: Ic * vce
+  Ps: 0.1 * IL
+  x: P / Ps
+require: [f > 0.76, f < 0.9]
+prompt: |
+  An NPN switch works well on the bench. Its base resistor was chosen for the gain that somebody measured on that one transistor, with a little in hand, and now the board is going to fly on the outside of a tank where it gets cold. Current gain drops as a transistor cools. We'd like to know what happens to the switch.
+steps:
+  - ask: |
+      Fully on, the load takes a current $I_L$. The pin puts $V_d$ on one end of the base resistor $R_B$, and the junction takes $V_{BE}$. What's the smallest β with which the transistor still saturates?
+    lhs: \beta_{\min}
+    answer: IL * RB / (Vd - Vbe)
+    vars: {IL: [0.02, 0.2], RB: [500, 9000], Vd: [3, 5], Vbe: [0.6, 0.8]}
+    symbols: {IL: I_L, RB: R_B, Vd: V_d, Vbe: 'V_{BE}'}
+    catch:
+      - {answer: IL * RB / Vd, say: "The base resistor doesn't have the whole of the drive across it. The junction takes a share."}
+      - {answer: (Vd - Vbe) / (IL * RB), say: "That's the base current over the load current. You want it the other way up."}
+      - {answer: (Vd - Vbe) / RB, say: "That's the base current. How much gain does it take to turn it into the load current?"}
+    hints:
+      - In saturation the transistor could carry $\beta I_B$ and the load takes less than that. Where's the edge?
+    solution: |
+      The base resistor sets the base current, $I_B = (V_d - V_{BE})/R_B$, and with it the transistor can carry up to $\beta I_B$. It's saturated as long as that's at least what the load wants. At the edge the two are equal:
+
+      $$\beta_{\min} I_B = I_L \qquad\Longrightarrow\qquad \beta_{\min} = \frac{I_L R_B}{V_d - V_{BE}}$$
+  - ask: |
+      The load is ${{RL}}\,\Omega$ on ${{vcc}}\,\text{V}$, the pin gives $5\,\text{V}$ and $R_B = {{RB}}\,\text{k}\Omega$. Take $V_{BE} = 0.7\,\text{V}$ and $V_{CE(sat)} = 0.1\,\text{V}$, and leave out their own small drift with temperature. This transistor has $\beta = {{b25}}$ at $25\,^\circ\text{C}$ and loses $0.5\%$ of that figure for every degree it cools. At what temperature does it drop out of saturation?
+    answer: T
+    unit: °C
+    abs: 2.5
+    hints:
+      - What does the load take when it's fully on, and what β does that need?
+      - By what percentage may β fall before it gets there?
+    solution: |
+      Fully on, the load takes $({{vcc}} - 0.1)/{{RL}} \times 1{,}000 \approx {{IL}}\,\text{mA}$, and the base gets $4.3\,\text{V}/{{RB}}\,\text{k}\Omega \approx {{IB}}\,\text{mA}$. So the transistor needs
+
+      $$\beta_{\min} = \frac{ {{IL}} }{ {{IB}} } \approx {{bmin}}$$
+
+      At $25\,^\circ\text{C}$ it has ${{b25}}$, so β may fall to ${{f:3}}$ of what it was. At half a percent a degree that's ${{dT:3}}$ degrees of cooling, and the switch lets go at about ${{T:.0f}}\,^\circ\text{C}$. The side of a tank gets a good deal colder than that.
+  - ask: |
+      The tank's wall takes it down to $-40\,^\circ\text{C}$. How much power is then being turned into heat between the collector and the emitter?
+    answer: P
+    unit: mW
+    tolerance: 0.05
+    hints:
+      - What's β at $-40\,^\circ\text{C}$? It isn't saturated anymore, so now β sets the collector current.
+      - The load drops what that current makes it drop, and the transistor has the rest.
+    solution: |
+      At $-40\,^\circ\text{C}$ it has cooled by 65 degrees and lost $65 \times 0.5\% = 32.5\%$ of its gain, so $\beta = 0.675 \times {{b25}} = {{bc}}$. It's in its active region, so β sets the current:
+
+      $$I_C = {{bc}} \times {{IB}} \approx {{Ic}}\,\text{mA}$$
+
+      The load drops $I_C R_L$ and the transistor holds what's left, $V_{CE} = {{vcc}} - I_C R_L \approx {{vce:3}}\,\text{V}$. So
+
+      $$P = V_{CE} I_C \approx {{P:3}}\,\text{mW}$$
+
+      Saturated, it was turning about ${{Ps:3}}\,\text{mW}$ into heat there. So the load gets less than it needs, and the transistor takes about ${{x:2}}$ times as much heat as it did. With a forced β of 10 none of this would happen until the gain had fallen to 10.
+```
+
+```problem
+id: heater-or-transistor
+level: 3
+cases:
+  - {short: 0, verdict: "The heater is what its label says, so there's nothing wrong with it. The transistor is passing all it can with the base current it gets, and it isn't faulty either: a gain like that is at the low end of the ordinary. Whoever chose the base resistor was counting on more."}
+  - {short: 1, verdict: "The heater has lost a good part of its resistance, as a wire element does when some of its turns touch. The transistor's gain is healthy. It's being asked for far more current than it was meant to carry, so the answer is 0: replace the heater. A smaller base resistor would only have let the damaged heater draw more."}
+params:
+  Rl: {choice: [120, 150, 180]}
+  RB: {choice: [3.9, 4.7, 5.6]}
+  bw: {range: [50, 75], step: 5}
+  bh: {range: [120, 200], step: 10}
+  Rs: {range: [40, 65], step: 5}
+derived:
+  b: if(short, bh, bw)
+  R: if(short, Rs, Rl)
+  IB: 4.3 / RB
+  Ic: round(b * IB, 1)
+  vce: round(12 - Ic * R / 1000, 1)
+  vh: 12 - vce
+  Rm: 1000 * vh / Ic
+  bm: Ic / IB
+  want: 1000 * 11.9 / Rl
+  ib: want / 10
+  fit: 4300 / ib
+  rb: (1 - short) * fit
+require: [vce > 2, vce < 8]
+prompt: |
+  A heater on a battery box is switched by an NPN transistor in the ground side, and the transistor runs hot. The heater is labeled ${{Rl}}\,\Omega$ and runs from $12.0\,\text{V}$. The base is driven from a $5.0\,\text{V}$ pin through ${{RB}}\,\text{k}\Omega$. With the switch on, you measure
+
+  | | |
+  |:--|:--:|
+  | Collector to emitter | ${{vce:.1f}}\,\text{V}$ |
+  | Base to emitter | $0.7\,\text{V}$ |
+  | Current in the heater's wire | ${{Ic:.1f}}\,\text{mA}$ |
+
+  One of your colleagues says the transistor isn't being driven hard enough. Another says the heater is damaged and has a short between some of its turns.
+
+  If a different base resistor would put this right, answer with the one you'd fit, for a forced β of 10 with the heater as labeled. If it's the heater that has to be replaced, answer 0.
+answer: rb
+unit: Ω
+tolerance: 0.04
+hints:
+  - Both stories leave volts across the transistor, so that reading can't decide it. What does each story say about the heater?
+  - You know the voltage across the heater and the current through it.
+solution: |
+  Volts across a switch that's on mean it isn't saturated, and both stories agree about that. What they disagree about is the heater, so work out what the heater is. It has whatever the transistor doesn't, $12 - {{vce:.1f}} = {{vh:.1f}}\,\text{V}$, and it carries ${{Ic:.1f}}\,\text{mA}$:
+
+  $$R = \frac{ {{vh:.1f}} }{ {{Ic:.1f}} } \times 1{,}000 \approx {{Rm:3}}\,\Omega, \qquad\text{against } {{Rl}}\,\Omega\text{ on the label}$$
+
+  The transistor can be checked the same way. Its base gets $(5.0 - 0.7)\,\text{V}/{{RB}}\,\text{k}\Omega \approx {{IB}}\,\text{mA}$, so it's showing a gain of about ${{bm:3}}$.
+
+  {{verdict}}
+
+  For the record, a heater of ${{Rl}}\,\Omega$ takes $11.9/{{Rl}} \times 1{,}000 \approx {{want}}\,\text{mA}$ from a saturated switch, a forced β of 10 makes that ${{ib}}\,\text{mA}$ in the base, and $R_B = 4.3\,\text{V}/{{ib}}\,\text{mA}$ is about ${{fit:3}}\,\Omega$.
+```
+
+```problem
+id: low-gain-part
+type: self
+level: 3
+prompt: |
+  The small transistor that switches a $120\,\Omega$ heater on a $12\,\text{V}$ rail has failed, and the launch is tomorrow. The base is driven from a $5\,\text{V}$ pin, good for $20\,\text{mA}$, through $1\,\text{k}\Omega$. The only other NPN in the box is a power transistor made to stand off $400\,\text{V}$, and to do that it has a much thicker base than the old one. Its datasheet promises a β of only 15.
+
+  A colleague says: "It's good for 400 volts and several amps, so a tenth of an amp is nothing to it. Solder it in and leave the rest alone."
+
+  Write your reply. Say why a thick base makes for a low β, by following the electrons. Say, with numbers, what the heater and the transistor would do if you left the rest alone. And say what you'd change.
+rubric:
+  - Electrons cross the base by diffusion, and in a thicker base they take longer, so more of them recombine; each one lost costs base current
+  - "With $1\\,\\text{k}\\Omega$ the base gets 4.3 mA, so the collector can pass only about 65 mA of the 99 mA the heater wants, with about 4 V left across the transistor"
+  - "Gives a new base resistor that forces a β well below 15 and stays within the pin's 20 mA, somewhere around 220 to 470 Ω"
+solution: |
+  An injected electron crosses the base by wandering. The thicker the base, the longer that takes, and the better its chance of meeting a hole before it gets to the collector junction. Every electron lost that way has to be paid for with base current, so a thick base means a low gain. That's the price of the 400 V, and we have no use for the 400 V.
+
+  Leave the resistor alone and the base gets $4.3\,\text{V}/1\,\text{k}\Omega = 4.3\,\text{mA}$. The old transistor, with a β of 100 or more, was well saturated by that. This one passes at most $15 \times 4.3 \approx 65\,\text{mA}$, and the heater wants $11.9/120 \approx 99\,\text{mA}$. So it isn't saturated. The heater gets two thirds of its current and less than half of its heat, and the transistor sits there with $12 - 0.0645 \times 120 \approx 4.3\,\text{V}$ across it, turning about $280\,\text{mW}$ into heat.
+
+  It can still be used, if the base is driven harder. A forced β of 10 leaves too little in hand against a promised 15 that will be lower still in the cold, so I'd go lower. With $330\,\Omega$ the base gets $4.3/330 \approx 13\,\text{mA}$, a forced β of about 7.6, and the pin can supply that. I'd fit it, switch it on, and read $V_{CE}$ before anybody closes the box.
 ```
 
 ```problem
@@ -334,7 +588,23 @@ At the defaults (5 V through RS = 10 kΩ, and a 1 kΩ load) Vout is 3.92 V with 
 The buffer has a limit, though. Lower the load to 100 Ω and Vout falls to 2.1 V, because $(\beta+1) \times 100\,\Omega \approx 10\,\text{k}\Omega$ is no longer large compared with RS.
 
 :::think
-Treat the transistor as a 0.7 V drop together with the rule $I_E = (\beta+1) I_B$. Find $V_{\text{out}}$ when a source $V_{\text{in}}$ with resistance $R_S$ drives the base and the load is $R_L$.
+Why just there? Treat the transistor as a 0.7 V drop together with the rule $I_E = (\beta+1) I_B$. Find $V_{\text{out}}$ when a source $V_{\text{in}}$ with resistance $R_S$ drives the base and the load is $R_L$.
+
+```formula
+lhs: V_{\text{out}}
+answer: (vin - 0.7) * (beta + 1) * RL / (RS + (beta + 1) * RL)
+vars: [vin, RS, RL, beta]
+symbols: {vin: 'V_{\text{in}}', RS: R_S, RL: R_L, beta: '\beta'}
+catch:
+  - answer: (vin - 0.7) * RL / (RS + RL)
+    say: That's the load hung straight on the source, less a junction. How much of the load current does the source really have to supply?
+  - answer: (vin - 0.7) * beta * RL / (RS + beta * RL)
+    say: Very nearly. The load carries the emitter current, which is the collector and base currents together.
+  - answer: vin * (beta + 1) * RL / (RS + (beta + 1) * RL)
+    say: The junction takes its 0.7 V on the way around the loop, and it isn't in here yet.
+  - answer: vin - 0.7
+    say: That's right when the base draws nothing. Here the base current flows through the source's own resistance first.
+```
 
 ---
 
@@ -370,8 +640,15 @@ id: follower-output
 type: expression
 level: 3
 vars: {vin: [2, 10], rs: [1000, 50000], rl: [50, 5000], b: [50, 300]}
+symbols: {vin: 'V_{\text{in}}', rs: R_S, rl: R_L, b: '\beta'}
+lhs: V_{\text{out}}
 prompt: |
   An emitter follower is driven from a source `vin` with resistance `rs`. Its load is `rl` and its current gain is `b`. Taking $V_{BE} = 0.7\,\text{V}$, write the output voltage.
+catch:
+  - answer: (vin - 0.7) * rl / (rs + rl)
+    say: That's the load hung straight on the source. The source only has to supply the base current.
+  - answer: (vin - 0.7) * b * rl / (rs + b * rl)
+    say: Very nearly. The load carries the emitter current, which is the collector and base currents together.
 answer: (vin - 0.7) * (b + 1) * rl / (rs + (b + 1) * rl)
 answerTex: (V_{\text{in}} - 0.7)\,\dfrac{(\beta+1)R_L}{R_S + (\beta+1)R_L}
 solution: |
@@ -380,6 +657,131 @@ solution: |
   $$V_{\text{out}} = (V_{\text{in}} - 0.7)\,\frac{(\beta+1)R_L}{R_S + (\beta+1)R_L}$$
 
   The load looks $(\beta + 1)$ times larger to the source. You can say the same thing from the other side: the source resistance looks $(\beta+1)$ times smaller to the load.
+```
+
+```problem
+id: steady-under-load
+level: 3
+params:
+  R1: {choice: [4.7, 6.8, 10]}
+  R2: {choice: [4.7, 6.8, 10]}
+  b: {choice: [80, 100, 150]}
+  i1: {choice: [2, 5]}
+  i2: {range: [20, 40], step: 5}
+  X: {choice: [50, 100, 150, 200]}
+derived:
+  vth: 12 * R2 / (R1 + R2)
+  Rth: R1 * R2 / (R1 + R2)
+  b1: b + 1
+  di: i2 - i1
+  drop: 1000 * Rth * di / b1
+  v1: vth - 0.7 - Rth * i1 / b1
+  k: X / drop
+  Rnew: R1 * k
+  Inew: 12 / ((R1 + R2) * k)
+require: [drop < 1500, drop > 250, v1 > 2.5]
+prompt: |
+  A sensor board needs a steady supply, and somebody has made one from a divider and an NPN transistor. The divider sets the voltage of the base, the collector goes to the battery and the sensor board hangs on the emitter. It works, but its output drops whenever the sensors wake up and draw more current. We'll find out by how much, and what it takes to cure it.
+steps:
+  - ask: |
+      Treat whatever drives the base as a source $V_{\text{in}}$ with a resistance $R_S$ in series, and give the junction a fixed $V_{BE}$. The sensor board draws a current $I$. Write the voltage it gets.
+    lhs: V_{\text{out}}
+    answer: vin - vbe - RS * I / (beta + 1)
+    vars: {vin: [4, 10], vbe: [0.6, 0.8], RS: [1000, 5000], I: [0.001, 0.04], beta: [50, 300]}
+    symbols: {vin: 'V_{\text{in}}', vbe: 'V_{BE}', RS: R_S, beta: '\beta'}
+    catch:
+      - {answer: vin - vbe - RS * I, say: "Does the whole load current come through the source's resistance? Most of it comes down through the collector."}
+      - {answer: vin - vbe - RS * I / beta, say: "Very nearly. The load takes the emitter current, which is the collector and base currents together."}
+      - {answer: vin - vbe, say: "That's with nothing drawn. The base current has to come through the source's resistance."}
+    hints:
+      - Go from the source to the emitter and take off each voltage that's lost on the way.
+      - The load current is the emitter current. What part of it comes in at the base?
+    solution: |
+      The load takes the emitter current, so the base carries $I/(\beta+1)$. That current comes through $R_S$ and loses $R_S I/(\beta+1)$ there, and then the junction takes its share:
+
+      $$V_{\text{out}} = V_{\text{in}} - V_{BE} - \frac{R_S}{\beta+1}\,I$$
+
+      To the sensor board the whole thing looks like a source with a resistance of $R_S/(\beta+1)$. The transistor has made the divider look about a hundred times stiffer than it is.
+  - ask: |
+      The divider is ${{R1}}\,\text{k}\Omega$ from the $12\,\text{V}$ battery to the base and ${{R2}}\,\text{k}\Omega$ from the base to ground, and the transistor has $\beta = {{b}}$. The sensors draw ${{i1}}\,\text{mA}$ asleep and ${{i2}}\,\text{mA}$ awake. By how much does their supply drop when they wake up?
+    answer: drop
+    unit: mV
+    tolerance: 0.03
+    hints:
+      - What's the resistance of the divider, as the base sees it?
+      - "[Node Analysis, Thévenin and Superposition](lesson:circuit-analysis) replaces a divider by one source and one resistance."
+    solution: |
+      Seen from the base, the divider is its Thévenin equivalent, and the resistance of that is the two resistors in parallel:
+
+      $$R_S = \frac{ {{R1}} \times {{R2}} }{ {{R1}} + {{R2}} } \approx {{Rth}}\,\text{k}\Omega$$
+
+      Only the last term of the formula changes when the load does, so the drop is that resistance over $\beta+1$, times the change in current. Kilohms times milliamps is volts:
+
+      $$\frac{ {{Rth}} }{ {{b1}} } \times ({{i2}} - {{i1}}) \times 1{,}000 \approx {{drop:3}}\,\text{mV}$$
+
+      The junction adds a little of its own, about 60 mV for a tenfold change in current, which we've left out.
+  - ask: |
+      The sensors can stand a drop of ${{X}}\,\text{mV}$ (still leaving the junction's own share out). You keep the transistor and the voltage as they are. What's the largest top resistor you could use in the divider?
+    answer: Rnew
+    unit: kΩ
+    tolerance: 0.03
+    hints:
+      - Keeping the voltage means keeping the ratio of the two resistors, so both change by the same factor. What does that do to $R_S$?
+    solution: |
+      To keep the voltage, both resistors have to change by the same factor, and then $R_S$ changes by that factor and so does the drop. It has to come down from ${{drop:3}}$ to ${{X}}\,\text{mV}$:
+
+      $$R_1 = {{R1}} \times \frac{ {{X}} }{ {{drop:3}} } \approx {{Rnew:3}}\,\text{k}\Omega$$
+
+      The stiffer divider isn't free. It draws about ${{Inew:2}}\,\text{mA}$ from the battery day and night, whether the sensors are awake or not. A transistor with more gain would cost less, and so would one of the op-amps we'll come to in a few lessons.
+```
+
+```problem
+id: asleep-on-the-battery
+level: 3
+params:
+  IL: {range: [30, 80], step: 5}
+  Iz: {range: [2, 5], step: 1}
+  b: {choice: [50, 60, 80, 100]}
+  vmin: {choice: [9, 9.5, 10]}
+derived:
+  dmin: vmin - 5.6
+  dmax: 12.6 - 5.6
+  s1: IL + Iz
+  R1: 1000 * dmin / s1
+  ibase: IL / (b + 1)
+  s2: ibase + Iz
+  R2: 1000 * dmin / s2
+  I1: 1000 * dmax / R1
+  I2: 1000 * dmax / R2
+  save: I1 - I2
+  Pz: 5.6 * I1
+prompt: |
+  A GPS receiver takes any supply from 4.5 to 6 V. It draws up to ${{IL}}\,\text{mA}$ while it's tracking and so little while it sleeps that you can call it nothing, and it sleeps most of the time. The battery is $12.6\,\text{V}$ full and ${{vmin}}\,\text{V}$ when it's nearly empty.
+
+  At present the receiver sits straight across a $5.6\,\text{V}$ Zener diode, fed from the battery through one resistor. The Zener has to keep ${{Iz}}\,\text{mA}$ to regulate. The battery goes flat overnight. Somebody suggests keeping the Zener and putting an NPN transistor between it and the receiver: base on the Zener, collector on the battery, emitter to the receiver. Its β is at least ${{b}}$.
+
+  Suppose that in each version the resistor is chosen afresh, as large as the job allows. How much less current would the second version take from a full battery while the receiver is asleep?
+answer: save
+unit: mA
+tolerance: 0.03
+hints:
+  - When is it hardest for the resistor to supply enough current? Size it for that moment, in each version.
+  - In the second version, what does the Zener's resistor have to supply when the receiver is tracking?
+  - "[Diodes](lesson:diodes) has the rule for a Zener's resistor. Asleep, everything that comes through it goes into the Zener."
+solution: |
+  The resistor's worst moment is an empty battery and a receiver that's tracking. Then it has only ${{vmin}} - 5.6 = {{dmin:.1f}}\,\text{V}$ across it, and it has to carry everything that's drawn at the Zener, plus the ${{Iz}}\,\text{mA}$ the Zener keeps. That sets its largest value.
+
+  At present it has to carry the receiver's whole current:
+
+  $$R = \frac{ {{dmin:.1f}} }{ {{IL}} + {{Iz}} } \times 1{,}000 \approx {{R1}}\,\Omega$$
+
+  With the transistor in between, the receiver's current comes down through the collector, and the resistor supplies only the base's part of it, ${{IL}}/{{b}}$ or a little less, call it ${{ibase:3}}\,\text{mA}$:
+
+  $$R = \frac{ {{dmin:.1f}} }{ {{ibase:3}} + {{Iz}} } \times 1{,}000 \approx {{R2}}\,\Omega$$
+
+  Now the full battery and the sleeping receiver. All of the resistor's current goes into the Zener, with $12.6 - 5.6 = 7.0\,\text{V}$ to push it. That's $7{,}000/{{R1}} \approx {{I1}}\,\text{mA}$ at present, and $7{,}000/{{R2}} \approx {{I2}}\,\text{mA}$ with the transistor. The difference is about ${{save:3}}\,\text{mA}$, and the Zener no longer has to get rid of ${{Pz:3}}\,\text{mW}$.
+
+  The receiver now gets one junction less than the Zener's voltage, about 4.9 V, which it can take. This circuit is where nearly every linear regulator starts.
 ```
 
 :::recap

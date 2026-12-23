@@ -2,20 +2,30 @@
 id: powered-descent
 title: "Powered Descent: Timing the Landing Burn"
 summary: How a vehicle that can't throttle low enough to hover has to time its landing burn, and what that burn costs in propellant.
-minutes: 38
+minutes: 95
 prereqs:
   - delta-v-budgets
   - throttling-gimbaling
   - feedback
+  - aero-forces
 exercises:
   - vectors-kinematics
   - delta-v-budgets
   - rocket-equation
+  - aero-forces
 objectives:
   - Compute the ignition altitude for a constant-thrust landing burn
   - Explain why a thrust-to-weight ratio above one at minimum throttle forces a burn that ends exactly at the ground
   - Compute landing-burn propellant and its gravity loss, and refine the burn for mass depletion
-  - Explain how throttle range and ignition timing provide margin
+  - Work out how early or late a landing burn may start, and how the throttle range provides that margin
+practice:
+  - finish-the-last-tons
+  - ignition-delay-margin
+  - heavier-than-usual
+  - how-good-a-clock
+  - hard-touchdown
+  - slow-finish
+  - light-it-higher
 terms:
   - suicide-burn
   - powered-descent
@@ -46,6 +56,21 @@ Before any algebra, what should the answer look like? A faster stage needs more 
 
 :::think
 With thrust acting up and gravity down, what's the stage's deceleration? It doesn't change during the burn, so the constant-acceleration kinematics of [vectors and kinematics](lesson:vectors-kinematics) applies. How far does the stage fall before it stops?
+
+```formula
+lhs: h_{\text{ign}}
+answer: v^2 / (2 * (F / m - g))
+vars: [v, F, m, g]
+catch:
+  - answer: v^2 / (2 * F / m)
+    say: That's a stage with no weight. Which part of the thrust is left over for slowing it down?
+  - answer: v / (F / m - g)
+    say: That's how long it takes to stop, in seconds. We want the distance it covers in that time.
+  - answer: v^2 / (F / m - g)
+    say: That's how far it would go if it kept its full speed until the end. What's its average speed on the way down to zero?
+  - answer: v^2 / (2 * (F - m * g))
+    say: Check the units. A net force has to be divided by something before it's a deceleration.
+```
 
 ---
 
@@ -121,14 +146,72 @@ id: ignition-expression
 type: expression
 level: 1
 vars: {v: [20, 300], F: [400000, 900000], m: [10000, 30000], g: [1.6, 9.81]}
+lhs: h_{\text{ign}}
+catch:
+  - answer: v^2 / (2 * F / m)
+    say: The engine also has to hold the vehicle up. How much of its thrust is left for braking?
+  - answer: v / (F / m - g)
+    say: That's how long the burn lasts. How far does the vehicle fall in that time?
 prompt: |
-  A vehicle of constant mass `m` falls straight down at speed `v` and lights an engine of thrust `F` in gravity `g`. Ignoring drag, write the altitude at which it has to ignite to stop exactly at the surface.
+  A vehicle of constant mass $m$ falls straight down at speed $v$ and lights an engine of thrust $F$ in gravity $g$. Ignoring drag, write the altitude at which it has to ignite to stop exactly at the surface.
 answer: v^2 / (2 * (F / m - g))
 answerTex: \frac{v^2}{2\,(F/m - g)}
 solution: |
   Thrust up and weight down leave a constant deceleration $a_{\text{net}} = F/m - g$. A speed $v$ shed at a constant deceleration over a height $h$ obeys $v^2 = 2 a_{\text{net}} h$, so
 
   $$h_{\text{ign}} = \frac{v^2}{2\,(F/m - g)}.$$
+```
+
+```problem
+id: hard-touchdown
+level: 3
+cases:
+  - {alt: 0, verdict: "To within the accuracy of the readings that's nothing, so the late start explains the crash by itself, and the altimeter needn't have been wrong. I'd go looking in the engine's start sequence."}
+  - {alt: 1, verdict: "The late start can't explain that much, so the stage was also lower than its altimeter said. I'd look at how the altimeter is mounted, and at what the software takes off its reading, before touching the engine."}
+params:
+  v: {range: [220, 260], step: 10}
+  p: {choice: [0.6, 0.7, 0.8]}
+  m: {range: [27, 30], step: 0.5}
+  late: {range: [0.1, 0.3], step: 0.05}
+  e0: {range: [10, 35], step: 1}
+derived:
+  F: 845 * p
+  a: F / m - 9.81
+  hp: v^2 / (2 * a)
+  fell: v * late
+  u: round(sqrt(2 * a * (fell + alt * e0)), 1)
+  short: u^2 / (2 * a)
+  raw: short - fell
+  left: alt * raw
+prompt: |
+  A booster flies its landing burn at a fixed throttle setting, lit at the altitude from which that setting stops it exactly at the deck. On this flight it hit the deck hard. The records say:
+
+  | | Planned | Recorded |
+  |:--|:--:|:--:|
+  | Altimeter reading at the ignition command | ${{hp:.0f}}\,\text{m}$ | ${{hp:.0f}}\,\text{m}$ |
+  | Falling speed, steady until the engine lit | ${{v}}\,\text{m/s}$ | ${{v}}\,\text{m/s}$ |
+  | Engine at its set thrust | on time | ${{late:.2f}}\,\text{s}$ late |
+  | Thrust | ${{F}}\,\text{kN}$ | ${{F}}\,\text{kN}$ |
+  | Mass | ${{m}}\,\text{t}$ | ${{m}}\,\text{t}$ |
+  | Speed at the deck | 0 | ${{u:.1f}}\,\text{m/s}$ |
+
+  One group blames the late start and nothing else. Another suspects that the altimeter was reading too high as well, as it would if somebody had forgotten how far above the feet its antenna is mounted.
+
+  How many meters of altimeter error does it take to explain the crash, on top of the late start? If the late start is enough by itself, answer 0. Treat the thrust and the mass as constant during the burn, leave out drag, and use $g = 9.81\,\text{m/s}^2$.
+answer: left
+unit: m
+abs: 1.5
+hints:
+  - The stage reached the deck with speed left over. How many more meters would it have needed to get rid of it?
+  - The late start used up some of those meters. How far does the stage fall in that time?
+solution: |
+  Both stories come down to a number of meters. The stage lit too close to the deck, and the speed it hit with says how much too close. The deceleration was ${{F}}/{{m}} - 9.81 = {{a:4}}\,\text{m/s}^2$, so to lose the last ${{u:.1f}}\,\text{m/s}$ it would have needed another
+
+  $$\frac{ {{u:.1f}}^2}{2 \times {{a:4}} } \approx {{short:3}}\,\text{m}$$
+
+  Now take off what the late start accounts for. In ${{late:.2f}}\,\text{s}$ at ${{v}}\,\text{m/s}$ the stage falls ${{fell:3}}\,\text{m}$, which leaves ${{raw:.1f}}\,\text{m}$. {{verdict}}
+
+  The two causes add in meters. They wouldn't add in meters per second, because the speed at the deck goes as the square root of the missing height.
 ```
 
 ## Why the stage cannot hover
@@ -198,6 +281,101 @@ solution: |
   Below ${{mlim:4}}\,\text{kg}$ the minimum thrust is more than the weight. Compare that with the dry mass of $1{,}200\,\text{kg}$. If the limit is above the dry mass, a flight that comes down lighter than the limit has to end in a burn that stops exactly at the ground; if it's below, the test rocket can hover all the way to empty.
 ```
 
+```problem
+id: how-good-a-clock
+level: 3
+params:
+  v: {range: [220, 280], step: 10}
+  a: {range: [12, 20], step: 1}
+  w: {range: [3, 6], step: 0.5}
+  d: {range: [40, 120], step: 10}
+derived:
+  k: 1 / 9.81 + 1 / a
+  up: w^2 / (2 * 9.81)
+  dn: w^2 / (2 * a)
+  dh: up + dn
+  ms: 1000 * dh / v
+  spread: 2 * d / 1000
+  dh2: v * spread
+  w2: sqrt(2 * dh2 / k)
+prompt: |
+  Suppose a booster that can't hover flew its landing burn with no corrections at all: a fixed thrust, a time for lighting the engine that was worked out beforehand, and a shutdown at the moment the booster has come to a stop. It falls at a steady speed $v$ until the engine lights, and it loses speed at a steady rate $a$ while the engine burns. With the engine off again it falls freely, in gravity $g$. Its legs can take a touchdown at any speed up to $w$. We'd like to know how good the timing would have to be.
+steps:
+  - ask: |
+      Light too early and the booster stops above the deck and drops the rest of the way. Light too late and it reaches the deck still moving. How far apart are the highest and the lowest altitude at which it can light and still touch down at $w$ or less?
+    lhs: \Delta h
+    answer: w^2 / (2 * g) + w^2 / (2 * a)
+    vars: {w: [2, 8], g: [1.6, 10], a: [5, 25]}
+    catch:
+      - {answer: w^2 / (2 * g), say: "That's the room on the early side. How low could it light and still be slow enough?"}
+      - {answer: w^2 / (2 * a), say: "That's the room on the late side. How high above the deck may it stop?"}
+      - {answer: w^2 / (2 * g) - w^2 / (2 * a), say: "One limit is above the perfect altitude and the other is below it. How far is it from one to the other?"}
+      - {answer: w^2 / g + w^2 / a, say: "Both sides are there, but look at the relation between speed and distance again. There's a factor missing."}
+    hints:
+      - Start with the early side. From what height can it drop, engine off, and land at $w$?
+      - On the late side it's short of the distance it would have needed to lose the last $w$.
+    solution: |
+      Measure both limits from the perfect ignition altitude. If the booster lights a height $x$ above it, it stops a height $x$ above the deck, and dropping from there it lands at $w = \sqrt{2gx}$. So it may light too high by $w^2/(2g)$.
+
+      If it lights too low, it's short of the distance in which it would have lost its last $w$ of speed. At a deceleration $a$ that's $w^2/(2a)$. The two are on opposite sides, so they add:
+
+      $$\Delta h = \frac{w^2}{2g} + \frac{w^2}{2a}$$
+
+      The speed $v$ isn't in it.
+  - ask: |
+      The booster falls at ${{v}}\,\text{m/s}$, brakes at $a = {{a}}\,\text{m/s}^2$, and has legs good for $w = {{w}}\,\text{m/s}$. How long is the window in which the engine has to light, in milliseconds? ($g = 9.81\,\text{m/s}^2$)
+    answer: ms
+    unit: ms
+    hints:
+      - The window in altitude goes by at the speed the booster is falling.
+    solution: |
+      In altitude the window is
+
+      $$\Delta h = \frac{ {{w}}^2}{2 \times 9.81} + \frac{ {{w}}^2}{2 \times {{a}} } = {{up:4}} + {{dn:4}} \approx {{dh:3}}\,\text{m}$$
+
+      and the booster falls through it at ${{v}}\,\text{m/s}$, so it lasts ${{dh:3}}/{{v}}$ of a second, about ${{ms:3}}\,\text{ms}$.
+  - ask: |
+      From one start to the next, this engine comes up to its thrust anywhere from ${{d}}\,\text{ms}$ early to ${{d}}\,\text{ms}$ late. Somebody proposes keeping the scheme and building stronger legs. Aim the ignition as well as you can. What touchdown speed would the legs have to be good for?
+    answer: w2
+    unit: m/s
+    hints:
+      - The window now has to be as long as the whole spread, from the earliest start to the latest.
+      - Turn that into meters and solve your formula for $w$.
+    solution: |
+      The window has to hold the whole spread, twice ${{d}}\,\text{ms}$, or ${{spread}}\,\text{s}$. At ${{v}}\,\text{m/s}$ the booster falls ${{dh2:3}}\,\text{m}$ in that time. Solve the formula for $w$:
+
+      $$w = \sqrt{\frac{2\,\Delta h}{1/g + 1/a}} = \sqrt{\frac{2 \times {{dh2:3}} }{1/9.81 + 1/{{a}} }} \approx {{w2:3}}\,\text{m/s}$$
+
+      That's the speed of a car on the road, and nobody builds legs for it. So the burn has to be corrected on the way down, by measuring the height and the speed and moving the throttle, and then a start that's a little early or late does no harm.
+```
+
+```problem
+id: light-it-higher
+type: self
+level: 3
+prompt: |
+  A $28\,\text{t}$ booster lands on one Merlin, which can give anything from $338$ to $845\,\text{kN}$. It falls at $250\,\text{m/s}$, and the plan has been to light the engine at $1{,}530\,\text{m}$ and burn at full thrust to the deck. The last landing was harder than anybody liked, and a colleague writes:
+
+  "Let's light it 300 m higher next time and leave everything else alone. Then we'll have 300 m in hand."
+
+  Write the reply you'd send. Say what would happen to the booster, with a number. Then say how you'd use those 300 m, and what throttle setting that means.
+rubric:
+  - At the same thrust the booster stops 300 m above the deck, and it can't stay there, because even 338 kN is more than its 275 kN of weight
+  - With the engine shut down it falls the 300 m and hits at about 77 m/s
+  - Lighting 300 m higher makes sense only at a lower throttle, about 750 kN or 90%, so that it still stops at the deck
+  - The margin is then in the throttle, which can be raised if the start is late or the booster comes in fast
+solution: |
+  At full thrust the booster needs 1,530 m to stop. Light it at 1,830 m and it stops 300 m up, and that's a bad place to be. It weighs $275\,\text{kN}$ and the engine can't give less than $338$, so it can't wait there or come down slowly. It climbs, or we shut the engine down and it falls:
+
+  $$v = \sqrt{2 \times 9.81 \times 300} \approx 77\,\text{m/s}$$
+
+  The height is no use to us unless the throttle comes down with it. To stop at the deck from 1,830 m, the booster should slow down at $250^2/(2 \times 1{,}830) = 17.1\,\text{m/s}^2$, and that takes a thrust of
+
+  $$F = 28 \times (17.1 + 9.81) \approx 753\,\text{kN}$$
+
+  or 89% of full. Now we do have something in hand. If the engine starts late we can go to full thrust and still make it, as long as it's no later than the $300/250 = 1.2\,\text{s}$ it takes to fall those 300 m. It costs a little propellant, because the burn lasts 14.6 s in place of 12.3 and gravity charges for the difference. That's about 23 m/s, or a quarter of a ton.
+```
+
 ## Paying for the landing
 
 Every bit of $\Delta v$ costs propellant, and the [[rocket-equation|rocket equation]], from [its own lesson](lesson:rocket-equation), says how much:
@@ -206,13 +384,35 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
 So to price the landing we need its $\Delta v$. The obvious guess is just $v$: the stage is falling at 250 m/s and has to end at zero. But for every second the burn lasts, the engine also has to hold the stage up against gravity, and that costs propellant too.
 
-Let's count it with momentum. The engine pushes with $F$ for $t_b$ seconds, so it delivers an impulse $F\,t_b$, and that impulse has two jobs. It has to remove the stage's downward momentum, $mv$. And all the while gravity delivers an impulse $mg\,t_b$ downward, which the engine has to cancel as well:
+Let's count it with momentum. The engine pushes with $F$ for $t_b$ seconds, so it delivers an impulse $F\,t_b$, and that impulse has two jobs. It has to take away the momentum the stage arrives with. And gravity goes on pulling for as long as the burn lasts, so whatever momentum gravity puts in during those $t_b$ seconds, the engine has to take away as well. The rocket equation charges for the velocity the engine alone would give, which is its impulse per unit mass, $F t_b/m$.
+
+:::think
+Write down the impulse that each of the two jobs takes, add them, and turn the total into the $\Delta v$ the engine has to supply.
+
+```formula
+lhs: \Delta v_{\text{burn}}
+answer: v + g * tb
+vars: [v, g, tb]
+symbols: {tb: t_b}
+catch:
+  - answer: v
+    say: That would do in empty space. What does gravity do to the stage while the engine burns?
+  - answer: v - g * tb
+    say: Gravity would be helping to stop the stage here. Which way does it pull?
+  - answer: g * tb
+    say: That's gravity's part. The stage also arrives with some speed.
+```
+
+---
+
+The stage arrives with a downward momentum $mv$, and in $t_b$ seconds gravity adds another $mg\,t_b$ to it. The engine has to take away both:
 
 $$F\,t_b = m v + m g\,t_b$$
 
-The rocket equation charges for the velocity the engine alone would give, which is this impulse per unit mass, $F t_b/m$. Divide by $m$:
+Divide by $m$:
 
-$$\Delta v_{\text{burn}} = v + g\,t_b.$$
+$$\Delta v_{\text{burn}} = v + g\,t_b$$
+:::
 
 With constant thrust and no drag, that's exact. It may look familiar. In [Δv budgets](lesson:delta-v-budgets) a rocket climbing straight up got $\Delta v = v_e\ln(m_0/m_f) - g\,t_b$, the ideal $\Delta v$ less what gravity takes back. Here we read that equation from the other side: the speed change we need is $v$, so the logarithm has to supply $v + g\,t_b$.
 
@@ -227,7 +427,7 @@ A $28\,\text{t}$ Falcon 9 stage falls at $250\,\text{m/s}$. Its Merlin has $v_e 
 
 ---
 
-I'd expect the gentle burn to cost more, since it lasts longer and gravity charges by the second. But how much more? For each setting we find the deceleration, then the ignition altitude and burn time, then $\Delta v = v + g\,t_b$. For the propellant, turn the rocket equation around: $m_0/m_f = e^{\Delta v/v_e}$, and what's burned is $m_p = m_0 - m_f = m_f\,(e^{\Delta v/v_e} - 1)$, with the 28 t as the final mass.
+I'd expect the gentle burn to cost more, since it lasts longer and gravity charges by the second. But how much more? We're asked for propellant, so work backward from it: the rocket equation needs a $\Delta v$, the $\Delta v = v + g\,t_b$ needs the burn time, and the burn time needs the deceleration. So for each setting the deceleration comes first. For the propellant, turn the rocket equation around: $m_0/m_f = e^{\Delta v/v_e}$, and what's burned is $m_p = m_0 - m_f = m_f\,(e^{\Delta v/v_e} - 1)$, with the 28 t as the final mass.
 
 **Full thrust.** $a_{\text{net}} = 30.2 - 9.81 = 20.4\,\text{m/s}^2$, so $h_{\text{ign}} = 1{,}530\,\text{m}$ and $t_b = 12.3\,\text{s}$, as we found above. Then
 
@@ -274,6 +474,47 @@ solution: |
   The rocket equation turned around gives the propellant, with the touchdown mass as the final mass:
 
   $$m_p = m_f\left(e^{\Delta v/v_e} - 1\right) = {{mf}} \times \left(e^{ {{dv:4}}/2{,}766} - 1\right) \approx {{mp:3}}\,\text{t}$$
+```
+
+```problem
+id: finish-the-last-tons
+level: 1
+params:
+  mf: {range: [26, 29], step: 0.5}
+  mp: {range: [2.5, 5], step: 0.25}
+  p: {choice: [0.7, 0.8, 0.9, 1.0]}
+derived:
+  F: 845 * p
+  mdot: 1000 * F / 2766
+  m0: mf + mp
+  tb: 1000 * mp / mdot
+  ideal: 2766 * ln(m0 / mf)
+  lost: 9.81 * tb
+  v: ideal - lost
+prompt: |
+  This one is half done, and you finish it.
+
+  A Falcon 9 stage has a mass of ${{mf}}\,\text{t}$ when it's down to the propellant it isn't allowed to touch. It reaches its landing burn with ${{mp}}\,\text{t}$ on top of that, and it will burn one Merlin at a steady ${{F}}\,\text{kN}$ ($v_e = 2{,}766\,\text{m/s}$). What's the fastest fall those last tons can stop? Leave out drag, and don't treat the mass as constant this time.
+
+  **First,** how long the burn can last. The engine uses $\dot m = F/v_e = {{mdot:4}}\,\text{kg/s}$, so the propellant is gone after
+
+  $$t_b = \frac{ {{mp}} \times 1{,}000}{ {{mdot:4}} } \approx {{tb:4}}\,\text{s}$$
+
+  **Second,** what that propellant is worth. The rocket equation takes care of the changing mass:
+
+  $$\Delta v = 2{,}766 \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{ideal:4}}\,\text{m/s}$$
+
+  **Third,** not all of that goes into stopping the stage. Find out what does. ($g = 9.81\,\text{m/s}^2$)
+answer: v
+unit: m/s
+hints:
+  - What else does the engine have to do in those ${{tb:3}}$ seconds, besides taking away the speed?
+solution: |
+  For as long as the burn lasts the engine is also holding the stage up, and that takes $g\,t_b = 9.81 \times {{tb:4}} \approx {{lost:3}}\,\text{m/s}$ out of the $\Delta v$. What's left is the speed it can stop:
+
+  $$v = \Delta v - g\,t_b = {{ideal:4}} - {{lost:3}} \approx {{v:3}}\,\text{m/s}$$
+
+  It's $\Delta v = v + g\,t_b$ read from the other end. If the stage is falling faster than this when it gets to the burn, no choice of ignition altitude will save it at this throttle.
 ```
 
 ```problem
@@ -332,7 +573,17 @@ solution: |
 
 The formula we've been using, $h_{\text{ign}} = v^2/\big(2(F/m - g)\big)$, is a first answer, and three things move the true answer away from it.
 
-The first is mass loss. Burning several metric tons makes the stage lighter as it goes, so with the thrust fixed, $F/m$ grows and the deceleration grows with it. Which mass belongs in the formula, then? Neither end is right. The ignition mass, the heaviest the stage will be, gives the weakest deceleration and an ignition altitude that's too high; the landing mass gives one that's too low. The interactive figure makes a good test. Its Falcon 9 lights at 32 t and burns about 4 t. The formula with 32 t gives $250^2/\big(2 \times (845{,}000/32{,}000 - 9.81)\big) = 1{,}880\,\text{m}$, with 28 t it gives the 1,530 m we found before, and the simulated ideal, which follows the mass down as it burns, comes out at about 1,750 m, between the two.
+The first is mass loss. Burning several metric tons makes the stage lighter as it goes, so with the thrust fixed, $F/m$ grows and the deceleration grows with it.
+
+:::think
+The Falcon 9 in the interactive figure lights at 32 t and burns about 4 t on the way down. $h_{\text{ign}} = v^2/\big(2(F/m - g)\big)$ has room for only one mass. What goes wrong if you put in the mass at ignition, and what if you put in the mass at landing? And if you had to make one of those two mistakes, which would you pick?
+
+---
+
+Neither end is right. The ignition mass, the heaviest the stage will be, gives the weakest deceleration and an ignition altitude that's too high. The landing mass gives one that's too low. With 32 t the formula says $250^2/\big(2 \times (845{,}000/32{,}000 - 9.81)\big) = 1{,}880\,\text{m}$, and with 28 t it gives the 1,530 m we found before. The simulated ideal, which follows the mass down as it burns, comes out at about 1,750 m, between the two.
+
+Too low is the mistake to stay away from. At full thrust there's nothing left to add, and the stage hits the ground moving. Too high can be mended, as long as the engine has room to throttle down.
+:::
 
 The second is drag. Before ignition a falling booster is near its [[terminal-velocity]], the speed at which drag equals weight, and drag goes on helping to slow it during the burn. That lowers the ignition altitude by an amount that's hard to predict, because once the engine lights, its plume pushes the air aside ahead of the stage. So the vacuum formula errs on the safe side, and the throttle takes up the difference.
 
@@ -373,6 +624,88 @@ $$h_{\text{ign}} \approx v_0 t_b + \tfrac12 g\,t_b^2 - \tfrac12\frac{F}{m}\,t_b^
 
 the constant-mass result: put in $t_b = v_0/(F/m - g)$ and it becomes $v_0^2/\big(2(F/m - g)\big)$. In flight it's $t_b$ that's unknown, and guidance solves these equations for it numerically.
 :::
+
+```problem
+id: heavier-than-usual
+level: 2
+params:
+  m1: {range: [27, 29], step: 0.5}
+  dm: {range: [2.5, 5], step: 0.5}
+  v1: {range: [220, 260], step: 10}
+  p: {choice: [0.7, 0.8, 0.9, 1.0]}
+derived:
+  F: 845 * p
+  m2: m1 + dm
+  v2: v1 * sqrt(m2 / m1)
+  a1: F / m1 - 9.81
+  a2: F / m2 - 9.81
+  h1: v1^2 / (2 * a1)
+  h2: v2^2 / (2 * a2)
+  hn: v1^2 / (2 * a2)
+prompt: |
+  On an ordinary flight a returning booster has a mass of ${{m1}}\,\text{t}$ just before its landing burn, and by then it's falling at a steady ${{v1}}\,\text{m/s}$. Today the climb went better than planned, and the booster is coming back with ${{dm}}\,\text{t}$ more propellant in its tanks than usual. Nothing else about it is different. It will burn one engine at ${{F}}\,\text{kN}$, as always.
+
+  At what altitude does it have to light the engine today, in meters? Once the engine is lit you may leave out drag and the change in mass. Use $g = 9.81\,\text{m/s}^2$.
+answer: h2
+unit: m
+hints:
+  - The extra mass changes two of the things the ignition altitude depends on.
+  - The booster was falling at a steady speed, so the drag was balancing its weight. [Aerodynamic forces](lesson:aero-forces) has how that speed goes with the mass.
+solution: |
+  Two things change with the mass. The obvious one is the deceleration, $F/m - g$. With ${{m2}}\,\text{t}$ it's ${{F}}/{{m2}} - 9.81 = {{a2:4}}\,\text{m/s}^2$, where it's usually ${{a1:4}}$.
+
+  The other is the falling speed. A steady speed means that drag equals weight, and drag goes as the square of the speed, so for the same shape in the same air the [terminal velocity](lesson:aero-forces) goes as $\sqrt m$:
+
+  $$v = {{v1}} \times \sqrt{\frac{ {{m2}} }{ {{m1}} }} \approx {{v2:4}}\,\text{m/s}$$
+
+  The heavier booster arrives faster and brakes less well. Together,
+
+  $$h_{\text{ign}} = \frac{ {{v2:4}}^2}{2 \times {{a2:4}} } \approx {{h2:4}}\,\text{m}$$
+
+  On an ordinary flight it's ${{h1:4}}\,\text{m}$. Had you kept the old speed you'd have said ${{hn:4}}\,\text{m}$, which is too low, and at a fixed thrust the booster would have reached the deck still moving.
+```
+
+```problem
+id: slow-finish
+level: 3
+params:
+  p: {choice: [40, 42, 45]}
+  m0: {range: [1500, 1700], step: 25}
+  res: {range: [25, 175], step: 25}
+  w: {choice: [1.5, 2, 2.5, 3]}
+derived:
+  mt: p * 300 / 9.81
+  mr: 1200 + res
+  mend: max(mt, mr)
+  T: 2452 / 9.81 * ln(m0 / mend)
+  H: w * T
+require: [abs(mt - mr) > 12, m0 / mend > 1.12]
+prompt: |
+  Unlike a Falcon 9 stage, the test rocket can hover, so it can end its landing gently. It brakes until it's coming down at ${{w}}\,\text{m/s}$, and then it keeps to that speed all the way to the ground.
+
+  It has a mass of ${{m0}}\,\text{kg}$ when the slow part begins. Empty, it's $1{,}200\,\text{kg}$, and the flight rules want at least ${{res}}\,\text{kg}$ of propellant left in the tanks at touchdown. The engine gives $30\,\text{kN}$ at most, can't be turned down below ${{p}}\%$ of that, and has $v_e = 2{,}452\,\text{m/s}$.
+
+  From how high up, at most, can the slow part begin? ($g = 9.81\,\text{m/s}^2$)
+answer: H
+unit: m
+tolerance: 0.04
+hints:
+  - At a steady speed, what does the thrust have to equal? So what happens to the throttle as the rocket gets lighter?
+  - There are two masses the rocket mustn't fall below. It meets the larger one first.
+  - Thrust equal to weight all the way is a hover as far as the engine can tell, and [Δv budgets](lesson:delta-v-budgets) works out how the mass falls in a hover.
+solution: |
+  At a steady speed the thrust equals the weight, so as propellant burns the engine has to be turned down, and there are two ways for this to end. One is that the propellant above the reserve runs out, at $1{,}200 + {{res}} = {{mr}}\,\text{kg}$. The other is that the weight comes down to the lowest thrust the engine can give, and from then on it pushes harder than the rocket weighs, so the steady descent is over. That happens at
+
+  $$m = \frac{ {{p}}\% \times 30{,}000}{9.81} \approx {{mt:4}}\,\text{kg}$$
+
+  On the way down from ${{m0}}\,\text{kg}$ it meets the larger of the two first, ${{mend:4}}\,\text{kg}$.
+
+  How long does it take to get there? The engine uses $\dot m = mg/v_e$, so the mass falls at a rate proportional to itself, $m = m_0\,e^{-gt/v_e}$, just as in a [hover](lesson:delta-v-budgets). Solve for the time:
+
+  $$t = \frac{v_e}{g}\ln\frac{m_0}{m} = \frac{2{,}452}{9.81} \times \ln\frac{ {{m0}} }{ {{mend:4}} } \approx {{T:3}}\,\text{s}$$
+
+  At ${{w}}\,\text{m/s}$ that's ${{H:3}}\,\text{m}$. I'd begin a good deal lower. Every second of this costs as much propellant as a second of hovering.
+```
 
 :::recap
 - At constant thrust and mass, $h_{\text{ign}} = v^2/\big(2(F/m - g)\big)$ and $t_b = v/(F/m - g)$: the speed squared over twice the net deceleration.

@@ -3,16 +3,27 @@ id: attitude-actuators
 title: Spacecraft Attitude Hardware
 summary: How reaction wheels, control-moment gyroscopes, thrusters and magnetorquers turn a spacecraft that has
   nothing to push on, and how its sensors find which way it points.
-minutes: 36
+minutes: 115
 prereqs:
   - eulers-equations
+  - specific-impulse
 exercises:
   - rotational-dynamics
+  - specific-impulse
+  - angular-velocity-kinematics
 objectives:
   - Size a reaction wheel for a slew maneuver using momentum exchange
-  - Explain wheel saturation and momentum dumping
-  - Compare reaction wheels, CMGs, thrusters and magnetorquers
-  - Describe how star trackers and sun sensors determine attitude
+  - Explain wheel saturation and momentum dumping, and find what dumping costs over a mission
+  - Compare reaction wheels, CMGs, thrusters and magnetorquers, and choose among them for a given job
+  - Describe how star trackers and sun sensors determine attitude, and work out how long the gyros can cover for them
+practice:
+  - finish-the-wheel
+  - which-wheel
+  - who-pays-for-the-sun
+  - a-slow-leak
+  - thrusters-only
+  - flying-blind
+  - actuator-choice
 terms:
   - reaction-wheel
   - control-moment-gyroscope
@@ -35,13 +46,35 @@ A rocket steers by tilting its exhaust. A spacecraft coasting between burns has 
 
 Put a flywheel inside the spacecraft, on an electric motor, with everything at rest, and switch the motor on. The motor pushes on the wheel to spin it up, and by Newton's third law the wheel pushes back on the motor, whose housing is bolted to the spacecraft. So the wheel starts turning one way and the spacecraft the other.
 
-Nothing outside took part in that. Torque is the rate of change of angular momentum, $\tau = dL/dt$ ([rotational dynamics](lesson:rotational-dynamics)), so with no outside torque the total angular momentum can't change: it was zero before the motor came on, and it's still zero. About the wheel's axis, starting from rest,
+Nothing outside took part in that. Torque is the rate of change of angular momentum, $\tau = dL/dt$ ([rotational dynamics](lesson:rotational-dynamics)), so with no outside torque the total angular momentum can't change: it was zero before the motor came on, and it's still zero.
 
-$$I_{sc}\,\omega_{sc} + h_w = 0, \qquad h_w = I_w\,\Omega_w$$
+Let's keep the books about the wheel's axis. Call the moment of inertia of the whole spacecraft, wheel included, $I_{sc}$, and the rate it turns at $\omega_{sc}$. The wheel's rotor has the moment of inertia $I_w$ and spins at $\Omega_w$ relative to the body, so its angular momentum relative to the spacecraft is $h_w = I_w\,\Omega_w$.
 
-Here $I_{sc}$ is the moment of inertia of the whole spacecraft, wheel included, and $\omega_{sc}$ is the rate it turns at. $h_w$ is the wheel's angular momentum relative to the spacecraft: its rotor's moment of inertia $I_w$ times its speed $\Omega_w$ relative to the body.
+:::think
+Everything starts at rest, and the motor brings the wheel up to $\Omega_w$. At what rate is the spacecraft turning now?
 
-So the spacecraft turns at $\omega_{sc} = -h_w/I_{sc}$. Spin the wheel up and the spacecraft turns; stop the wheel and the spacecraft stops, pointing somewhere new, though the total angular momentum never left zero. That's a [[reaction-wheel]]. In terms of torque, differentiate the balance: $I_{sc}\,\dot\omega_{sc} = -\dot h_w$. The wheel's momentum grows at the rate of the torque $\tau$ the motor applies to it, so the body feels a control torque $-\tau$, the same size the other way.
+```formula
+lhs: \omega_{sc}
+answer: -Iw * Ww / Isc
+vars: [Iw, Ww, Isc]
+symbols: {Iw: I_w, Ww: \Omega_w, Isc: 'I_{sc}'}
+catch:
+  - answer: Iw * Ww / Isc
+    say: The size is right. Which way does the spacecraft go, compared with the wheel?
+  - answer: -Iw * Ww / (Isc - Iw)
+    say: The wheel is carried around with the spacecraft as well as spinning inside it. Its moment stays in the total.
+```
+
+---
+
+The body, carrying the wheel around with it, has the angular momentum $I_{sc}\,\omega_{sc}$, and the wheel's spin adds $h_w$ on top of that. Together they still have to come to nothing:
+
+$$I_{sc}\,\omega_{sc} + h_w = 0 \qquad\Longrightarrow\qquad \omega_{sc} = -\frac{h_w}{I_{sc}} = -\frac{I_w\,\Omega_w}{I_{sc}}$$
+
+The minus sign says they turn opposite ways, and since $I_w$ is a tiny part of $I_{sc}$, a wheel at thousands of rpm turns the spacecraft slowly.
+:::
+
+Spin the wheel up and the spacecraft turns; stop the wheel and the spacecraft stops, pointing somewhere new, though the total angular momentum never left zero. That's a [[reaction-wheel]]. In terms of torque, differentiate the balance: $I_{sc}\,\dot\omega_{sc} = -\dot h_w$. The wheel's momentum grows at the rate of the torque $\tau$ the motor applies to it, so the body feels a control torque $-\tau$, the same size the other way.
 
 In three dimensions the bookkeeping is the same, but it goes through [[eulers-equations|Euler's equations]], so let's recall [how we got them](lesson:eulers-equations). Newton's law $\dot{\mathbf L} = \boldsymbol\tau$ holds in inertial space, and seen from there a vector whose components we keep in body axes changes for two reasons: its components change, and the axes turn underneath it at $\boldsymbol\omega$:
 
@@ -67,6 +100,18 @@ A wheel's motor can only apply so much torque, and that's the first limit on how
 
 :::think
 The wheel can apply at most a torque $\tau$. We want to turn a spacecraft of moment of inertia $I$ through an angle $\theta$, from rest to rest, as quickly as possible. What torque would you apply, and when, and how long does the turn take? Guess first: how much longer would a turn four times as big take?
+
+```formula
+lhs: t
+answer: 2 * sqrt(th * I / tau)
+vars: [th, I, tau]
+symbols: {th: \theta, tau: \tau}
+catch:
+  - answer: sqrt(2 * th * I / tau)
+    say: That gets you there at full speed. The spacecraft has to stop when it arrives.
+  - answer: sqrt(th * I / tau)
+    say: That's how long the speeding up takes. What comes after it?
+```
 
 ---
 
@@ -94,7 +139,7 @@ A $150\,\text{kg}$ Earth-observation satellite has $I = 40\,\text{kg·m}^2$ abou
 
 ---
 
-Start by pretending that only the torque limits us. In radians $\theta = 30° = 0.524\,\text{rad}$, and
+There are two limits, and we don't know yet which one bites. The torque limit is the easier to try, so start by pretending it's the only one, and then see whether the wheel could have done it. In radians $\theta = 30° = 0.524\,\text{rad}$, and
 
 $$t = 2\sqrt{\frac{0.524\times40}{0.02}} = 2\sqrt{1{,}048} = 64.7\,\text{s}, \quad h_{\text{peak}} = \sqrt{0.524\times40\times0.02} = 0.65\,\text{N·m·s}$$
 
@@ -170,8 +215,13 @@ id: slew-time-expression
 type: expression
 level: 2
 vars: {th: [0.1, 3], I: [10, 1000], tau: [0.005, 0.5], hmax: [0.01, 0.3]}
+lhs: t
+symbols: {th: \theta, tau: \tau, hmax: 'h_{\max}'}
+catch:
+  - {answer: th * I / hmax, say: "That's a coast all the way, at full rate from the first moment to the last. The ends are slower."}
+  - {answer: th * I / hmax + 2 * hmax / tau, say: "The spacecraft also covers some angle while it speeds up and brakes, so the coast is shorter than that."}
 prompt: |
-  A slew is limited by momentum: the wheel reaches its capacity `hmax` early, the spacecraft coasts at $\omega = h_{\max}/I$, and then it brakes. For a slew angle `th`, inertia `I` and wheel torque `tau`, write the total slew time. (Assume the angle is big enough that there is a coast.)
+  A slew is limited by momentum: the wheel reaches its capacity $h_{\max}$ early, the spacecraft coasts at $\omega = h_{\max}/I$, and then it brakes. For a slew angle $\theta$, moment of inertia $I$ and wheel torque $\tau$, write the total slew time. (Assume the angle is big enough that there is a coast.)
 answer: th * I / hmax + hmax / tau
 answerTex: \dfrac{\theta I}{h_{\max}} + \dfrac{h_{\max}}{\tau}
 hints:
@@ -184,6 +234,101 @@ solution: |
   Check it on the worked example: $0.524\times40/0.5 + 0.5/0.02 = 41.9 + 25 \approx 67\,\text{s}$, the same answer we got there step by step.
 ```
 
+```problem
+id: finish-the-wheel
+level: 2
+params:
+  I: {range: [60, 200], step: 10}
+  th: {range: [20, 60], step: 5}
+  t: {range: [60, 120], step: 10}
+  use: {choice: [60, 70, 80]}
+  rpm: {choice: [4000, 5000, 6000]}
+derived:
+  trad: rad(th)
+  tau: 4 * trad * I / t^2
+  h: tau * t / 2
+  hcap: h / (use / 100)
+  frac: use / 100
+  W: rpm * 2 * pi / 60
+  Iw: hcap / W
+prompt: |
+  This one is half done, and you finish it.
+
+  A satellite with a moment of inertia of ${{I}}\,\text{kg·m}^2$ must be able to turn through ${{th}}^\circ$, from rest to rest, in ${{t}}\,\text{s}$. The wheel's motor may run it up to ${{rpm}}\,\text{rpm}$. The slew may use only ${{use}}\%$ of the momentum the wheel can hold, because the rest is kept for soaking up disturbances. How big a moment of inertia does the wheel's rotor need?
+
+  **First,** the least torque that does it in the time is full torque one way and then the other. From $\theta = \tau t^2/(4I)$, with $\theta = {{trad:4}}\,\text{rad}$,
+
+  $$\tau = \frac{4\,\theta I}{t^2} \approx {{tau:4}}\,\text{N·m}$$
+
+  **Second,** the wheel holds the most at the midpoint, when the satellite is turning fastest.
+
+  **Third,** find how much it holds then, how much it must be *able* to hold, and the rotor that can do that at its top speed.
+answer: Iw
+unit: kg·m²
+tolerance: 0.03
+hints:
+  - The motor puts $\tau$ newton-meter-seconds into the wheel every second, for half the slew.
+  - The wheel's momentum is $I_w\Omega_w$, with the speed in radians per second.
+solution: |
+  The wheel is filled at the rate $\tau$ for half the time, so at the midpoint it holds
+
+  $$h = \frac{\tau t}{2} = \frac{ {{tau:4}}\times{{t}} }{2} \approx {{h:4}}\,\text{N·m·s}$$
+
+  That may be only ${{use}}\%$ of what the wheel can hold, so its capacity has to be ${{h:4}}/{{frac}} \approx {{hcap:4}}\,\text{N·m·s}$. It reaches that at its top speed, $\Omega_w = {{rpm}}\times2\pi/60 = {{W:4}}\,\text{rad/s}$, so
+
+  $$I_w = \frac{h_{\max}}{\Omega_w} = \frac{ {{hcap:4}} }{ {{W:4}} } \approx {{Iw:3}}\,\text{kg·m}^2$$
+
+  The satellite's own moment of inertia is many thousands of times bigger, and that's why the wheel has to spin so fast to turn it so slowly.
+```
+
+```problem
+id: which-wheel
+level: 3
+params:
+  I: {range: [60, 160], step: 10}
+  th: {range: [20, 60], step: 5}
+  ta: {choice: [0.08, 0.1, 0.12, 0.15]}
+  ha: {choice: [0.6, 0.8, 1, 1.2, 1.4]}
+  tb: {choice: [0.03, 0.04, 0.05, 0.06]}
+  hb: {choice: [2.5, 3, 4]}
+derived:
+  trad: rad(th)
+  pa: sqrt(trad * I * ta)
+  pb: sqrt(trad * I * tb)
+  Ta: trad * I / ha + ha / ta
+  Tb: 2 * sqrt(trad * I / tb)
+  gain: Ta - Tb
+  won: abs(gain)
+require: [pa > 1.05 * ha, pb < 0.97 * hb, won > 0.08 * Ta, won > 0.08 * Tb]
+prompt: |
+  You're choosing the reaction wheels for a satellite that photographs the Earth. The faster it can swing from one target to the next, the more pictures it sells, and the swing that matters most is ${{th}}^\circ$, from rest to rest. Its moment of inertia is ${{I}}\,\text{kg·m}^2$. Two wheels weigh and cost about the same.
+
+  | Wheel | Most torque (N·m) | Most momentum (N·m·s) |
+  |:--|:--:|:--:|
+  | A | ${{ta}}$ | ${{ha}}$ |
+  | B | ${{tb}}$ | ${{hb}}$ |
+
+  Which would you buy? Answer with the time you save on that swing by choosing B, in seconds, and make it negative if A is quicker.
+answer: gain
+unit: s
+abs: 1.2
+hints:
+  - Each wheel has two limits. For each one, find out first whether it would fill up before the middle of the swing.
+  - A wheel that fills up speeds the satellite up, lets it coast at a steady rate, and then brakes it.
+solution: |
+  The supplier's sheet gives two limits, and which of them matters depends on the swing. So for each wheel, ask how much momentum it would hold halfway through a swing at full torque, $\sqrt{\theta I\tau}$, with $\theta = {{trad:4}}\,\text{rad}$.
+
+  Wheel A would have to hold ${{pa:3}}\,\text{N·m·s}$ and can hold only ${{ha}}$, so it fills up. It speeds up for $h_{\max}/\tau$, coasts at $h_{\max}/I$, and brakes. The coast covers what the two ends don't, and altogether that takes
+
+  $$t_A = \frac{\theta I}{h_{\max}} + \frac{h_{\max}}{\tau} = \frac{ {{trad:4}}\times{{I}} }{ {{ha}} } + \frac{ {{ha}} }{ {{ta}} } \approx {{Ta:4}}\,\text{s}$$
+
+  Wheel B would hold ${{pb:3}}\,\text{N·m·s}$, which is less than its ${{hb}}$, so it can push at full torque all the way:
+
+  $$t_B = 2\sqrt{\frac{\theta I}{\tau}} = 2\sqrt{\frac{ {{trad:4}}\times{{I}} }{ {{tb}} }} \approx {{Tb:4}}\,\text{s}$$
+
+  So B saves ${{Ta:4}} - {{Tb:4}} \approx {{gain:3}}\,\text{s}$, and if that's negative you'd buy A. Small swings favor torque and large ones favor capacity, so before signing I'd ask how often the satellite really makes a swing this big.
+```
+
 ## Saturation
 
 A wheel can move angular momentum between itself and the spacecraft, but it can't get rid of any, and small outside torques act on every spacecraft. Some reverse during an orbit and average out, so the wheels take the momentum in and give it back. The part that doesn't average out keeps adding up, and since the wheels are holding the spacecraft still against it, the wheels collect it, spinning a little faster every orbit until they reach their top speed. That's saturation. After it a wheel can't take on any more momentum in that direction, so it can't fight a disturbance that way, and the spacecraft starts to drift.
@@ -192,7 +337,15 @@ In low Earth orbit the torques come from aerodynamic drag on a surface off the c
 
 It arises because the near end of a long body is pulled slightly harder than the far end. Take the simplest case, which the drawing shows: a dumbbell, two equal masses on a light rod, tilted by $\theta$ from the local vertical. The center of mass is in free fall, so let's measure everything from it. The lower mass is pulled a little harder than the center and feels a small leftover pull toward the Earth; the upper mass is pulled a little less hard and feels a small leftover pull away. Each leftover is proportional to the mass's height above or below the center, and the two, pointing opposite ways at opposite ends of the rod, make a couple that swings the rod toward the vertical.
 
-You can see the shape of the answer without any algebra. With the rod vertical, the pulls lie along it and have no arm. With the rod horizontal, both masses are at the same height and neither is pulled harder. Either way there's no torque. In between there is one, biggest at $45°$, which is the shape of $\sin 2\theta$, and working it out properly for a general body gives
+:::think
+You can see the shape of the answer without any algebra. At which tilts is there no torque at all? Where would you expect the most, and what simple function of $\theta$ does that?
+
+---
+
+With the rod vertical, the pulls lie along it and have no arm. With the rod horizontal, both masses are at the same height and neither is pulled harder. Either way there's no torque. In between there is one. It needs some height difference and some arm, one goes as $\cos\theta$ and the other as $\sin\theta$, and their product is biggest at $45°$. That's the shape of $\sin 2\theta$.
+:::
+
+Working it out properly for a general body gives
 
 $$\tau_{gg} = \frac{3\mu}{2r^3}\,|I_z - I_x|\,\sin 2\theta$$
 
@@ -238,9 +391,31 @@ in units of m³/s² over m³, which is 1/s². So a difference of moments of $100
 
 So something has to empty the wheels. That's [[momentum-desaturation]], or momentum dumping, and it takes two things at once. Slowing the wheels would by itself hand their momentum to the body and set it turning, so while they slow, we apply a deliberate *external* torque that cancels what they hand over. The spacecraft stays still and the momentum leaves it altogether. There are two common ways to make that outside torque.
 
-The first is a pair of thrusters on opposite sides of the spacecraft, each at a moment arm $l$ from the center of mass and firing in opposite directions, so that they twist the spacecraft without pushing it anywhere. To remove momentum $H$, their angular impulse, torque times time, has to come to $H$. Torque is force times arm, so the angular impulse is their linear impulse $J$ times $l$, and they must deliver $J = H/l$. Each kilogram of propellant gives $v_e = I_{sp}\,g_0$ newton-seconds of impulse (that's what [[specific-impulse]] measures, as we saw in [its own lesson](lesson:specific-impulse)), so
+The first is a pair of thrusters on opposite sides of the spacecraft, each at a moment arm $l$ from the center of mass and firing in opposite directions, so that they twist the spacecraft without pushing it anywhere.
+
+:::think
+The wheels hold a momentum $H$. How much propellant do the thrusters burn, between them, to take it out? (Each kilogram gives $v_e = I_{sp}\,g_0$ newton-seconds of impulse, which is what [[specific-impulse]] measures, as we saw in [its own lesson](lesson:specific-impulse).)
+
+```formula
+lhs: m_p
+answer: H / (l * Isp * g0)
+vars: [H, l, Isp, g0]
+symbols: {Isp: 'I_{sp}', g0: g_0}
+catch:
+  - answer: H * l / (Isp * g0)
+    say: With this one, a longer arm costs more propellant. Which way should that go?
+  - answer: H / (l * Isp)
+    say: Check the units. A specific impulse in seconds isn't yet newton-seconds per kilogram.
+  - answer: H / (2 * l * Isp * g0)
+    say: That's one thruster's share. Both of them burn propellant.
+```
+
+---
+
+To remove $H$, the thrusters' angular impulse, torque times time, has to come to $H$. Torque is force times arm, so the angular impulse is their linear impulse $J$ (both thrusters' together) times $l$, and they must deliver $J = H/l$. Divide by what each kilogram gives:
 
 $$m_p = \frac{J}{I_{sp}\,g_0} = \frac{H}{l\,I_{sp}\,g_0}$$
+:::
 
 The second way uses no propellant. A [[magnetorquer]] is a coil of wire, often wound on a rod, and with a current through it, it's an electromagnet with a magnetic dipole moment $\mathbf m$. In the Earth's field $\mathbf B$ it feels a torque
 
@@ -302,6 +477,138 @@ solution: |
   In practice it's slower. The field's direction changes around the orbit and only part of $\mathbf m$ is ever perpendicular to it, so dumps like this run continuously in the background.
 ```
 
+```problem
+id: who-pays-for-the-sun
+level: 3
+params:
+  tau: {range: [8, 30], step: 2}
+  yr: {range: [8, 15], step: 1}
+  l: {range: [0.8, 1.5], step: 0.1}
+  isp: {range: [205, 230], step: 5}
+  h: {range: [15, 50], step: 5}
+  x: {range: [0.3, 0.8], step: 0.1}
+derived:
+  T: yr * 3.156e7
+  H: tau * 1e-6 * T
+  ve: isp * 9.80665
+  mp: H / (l * ve)
+  n: H / h
+  days: 365.25 * yr / n
+  l2: l + x
+  mp2: H / (l2 * ve)
+  saved: mp - mp2
+prompt: |
+  A communications satellite is on its way to an orbit so high that the Earth's magnetic field is too weak to be of any use. Sunlight falls on its big antennas a little off the center of mass and makes a small torque, always the same way around the same axis. Reaction wheels hold the satellite still against it, and thrusters empty the wheels whenever they're full.
+steps:
+  - ask: |
+      The torque is $\tau$, the mission lasts a time $T$, the thrusters act at an arm $l$, and their exhaust velocity is $v_e$. How much propellant does the satellite need for the whole mission?
+    lhs: m_p
+    answer: tau * T / (l * ve)
+    vars: [tau, T, l, ve]
+    symbols: {tau: \tau, ve: v_e}
+    catch:
+      - {answer: tau * T * l / ve, say: "With this one, a longer arm costs more propellant."}
+      - {answer: tau * T / ve, say: "Check the units. The wheels hold angular momentum, and the propellant gives plain momentum."}
+    hints:
+      - How much angular momentum does the Sun put in over the whole mission?
+      - All of it has to be taken out again, sooner or later, by the thrusters.
+    solution: |
+      A steady torque puts in $\tau T$ of angular momentum over the mission, and the thrusters have to take all of it out again. At an arm $l$ that needs a linear impulse of $\tau T/l$, and every kilogram gives $v_e$ newton-seconds, so
+
+      $$m_p = \frac{\tau\,T}{l\,v_e}$$
+  - ask: |
+      The torque is ${{tau}}\,\mu\text{N·m}$, the mission lasts ${{yr}}$ years, the arm is ${{l}}\,\text{m}$ and the specific impulse is ${{isp}}\,\text{s}$. How many kilograms is that?
+    answer: mp
+    unit: kg
+    solution: |
+      ${{yr}}$ years is ${{T:4}}\,\text{s}$, so the Sun puts in
+
+      $$\tau T = {{tau}}\times10^{-6}\times{{T:4}} \approx {{H:4}}\,\text{N·m·s}$$
+
+      and with $v_e = {{isp}}\times9.807 \approx {{ve:4}}\,\text{m/s}$,
+
+      $$m_p = \frac{ {{H:4}} }{ {{l}}\times{{ve:4}} } \approx {{mp:3}}\,\text{kg}$$
+  - ask: |
+      The wheels can hold ${{h}}\,\text{N·m·s}$ about that axis. How many days can the satellite go from one emptying to the next?
+    answer: days
+    unit: days
+    hints:
+      - The torque fills the wheels at $\tau$ newton-meter-seconds each second.
+    solution: |
+      The wheels fill at the rate $\tau$, so
+
+      $$t = \frac{h_{\max}}{\tau} = \frac{ {{h}} }{ {{tau}}\times10^{-6} }\,\text{s} \approx {{days:3}}\,\text{days}$$
+  - ask: |
+      Two offers come in, and both are meant to cut the propellant bill. The wheel supplier has wheels that hold twice as much. The structures team can move the thrusters out, to an arm of ${{l2}}\,\text{m}$. If you took both, how many kilograms of propellant would they save over the mission, between them?
+    answer: saved
+    unit: kg
+    tolerance: 0.04
+    hints:
+      - Look at your formula for the propellant. Which of the two offers changes anything in it?
+    solution: |
+      The size of the wheels isn't in $m_p = \tau T/(l v_e)$. Bigger wheels are emptied half as often, and each time there's twice as much in them, so they save nothing. The longer arm does all of it:
+
+      $$\frac{ {{H:4}} }{ {{l2}}\times{{ve:4}} } \approx {{mp2:4}}\,\text{kg}, \qquad {{mp:4}} - {{mp2:4}} \approx {{saved:3}}\,\text{kg}$$
+
+      I'd turn down the wheels, which only add mass. The other thing that would help is a smaller torque to begin with. Some satellites carry a flap or a tab out on a boom, just to move the push of the sunlight closer to the center of mass.
+```
+
+```problem
+id: a-slow-leak
+level: 3
+params:
+  iw: {choice: [0.01, 0.015, 0.02, 0.03]}
+  w0: {range: [500, 900], step: 50}
+  r1: {range: [20, 60], step: 5}
+  r2: {range: [250, 600], step: 50}
+  l: {range: [0.6, 1.2], step: 0.1}
+  ve: {range: [600, 750], step: 25}
+  Isc: {range: [300, 600], step: 50}
+derived:
+  w1: w0 + 10 * r1
+  w2: w0 + 20 * r1
+  w3: w2 + 2 * r2
+  w4: w2 + 4 * r2
+  dr: r2 - r1
+  dW: dr * 2 * pi / 60
+  dH: iw * dW
+  J: dH / l
+  g: 1000 * J / ve
+prompt: |
+  A satellite keeps one face to the Sun, and its wheels hold it there. Every few days somebody writes down the speed of the wheel on its long axis:
+
+  | Day | Wheel speed (rpm) |
+  |:--:|:--:|
+  | 0 | ${{w0}}$ |
+  | 10 | ${{w1}}$ |
+  | 20 | ${{w2}}$ |
+  | 22 | ${{w3}}$ |
+  | 24 | ${{w4}}$ |
+
+  On day 20 the thrusters were fired to trim the orbit, and nothing else was done. The pointing has been perfect all along. The operators suspect that one thruster's valve didn't close properly and that gas has been seeping out ever since.
+
+  If they're right, how many grams a day are being lost? The satellite's moment of inertia about its long axis is ${{Isc}}\,\text{kg·m}^2$, and the wheel's rotor has ${{iw}}\,\text{kg·m}^2$. The suspect thruster pushes at an arm of ${{l}}\,\text{m}$ about that axis. Gas that only seeps out leaves much more slowly than in a proper firing, at an effective ${{ve}}\,\text{m/s}$ or so.
+answer: g
+unit: g
+tolerance: 0.03
+hints:
+  - The wheel was speeding up before day 20 too. What was doing that, and has it stopped?
+  - The change in the wheel's rate of speeding up is the extra torque. Work out the extra angular momentum it takes in each day.
+  - The seeping gas gives that angular momentum. Divide by the arm to get its ordinary momentum, and by its speed to get its mass.
+solution: |
+  The satellite isn't turning, so whatever torque acts on it ends up in the wheel, and the wheel's record is a record of the torque.
+
+  Up to day 20 the speed went up by ${{r1}}\,\text{rpm}$ a day. That's sunlight, most likely, and it's still there. Since then it has gone up by $({{w3}} - {{w2}})/2 = {{r2}}\,\text{rpm}$ a day. So the new thing, whatever it is, accounts for ${{r2}} - {{r1}} = {{dr}}\,\text{rpm}$ a day, which is ${{dW:4}}\,\text{rad/s}$ a day. In angular momentum that's
+
+  $$\Delta H = I_w\,\Delta\Omega_w = {{iw}}\times{{dW:4}} \approx {{dH:4}}\,\text{N·m·s each day}$$
+
+  If a leaking thruster is supplying it at an arm of ${{l}}\,\text{m}$, the gas carries off ${{dH:4}}/{{l}} \approx {{J:4}}\,\text{N·s}$ of momentum a day, and at ${{ve}}\,\text{m/s}$ that takes
+
+  $$m = \frac{ {{J:4}} }{ {{ve}} }\,\text{kg} \approx {{g:3}}\,\text{g each day}$$
+
+  The satellite's own moment of inertia wasn't needed, because it never turned. No tank gauge would show a loss that small, and the wheel shows it plainly. I'd close the shutoff valve upstream of that thruster and see whether the wheel goes back to ${{r1}}\,\text{rpm}$ a day.
+```
+
 ## Choosing an actuator
 
 A reaction wheel gives at most about a newton-meter, plenty for a satellite and nowhere near enough for a space station. To get far more, stop changing the wheel's speed and turn the wheel instead.
@@ -358,6 +665,74 @@ solution: |
   The vehicle can never be held stiller than this. It wanders between the edges of the deadband at rates of about this size, which is why a telescope that needs to be steady to an arcsecond does its fine pointing with wheels and keeps thrusters for big moves and for dumping momentum.
 ```
 
+```problem
+id: thrusters-only
+level: 3
+params:
+  bit: {choice: [8, 10, 12, 15]}
+  l: {range: [0.6, 1.2], step: 0.1}
+  I: {range: [150, 400], step: 25}
+  td: {choice: [0.1, 0.15, 0.2, 0.25, 0.3]}
+  isp: {range: [210, 230], step: 5}
+  M: {range: [10, 20], step: 1}
+derived:
+  tr: rad(td)
+  bitn: bit / 1000
+  t: 4 * I * tr / (bitn * l)
+  ve: isp * 9.80665
+  each: bitn / ve
+  eachmg: 1e6 * each
+  n: 3.156e7 / t
+  m: n * each
+  tight: 30 * m
+  mon: 12 * M / tight
+require: [m > 0.15, m < 1.5]
+prompt: |
+  Someone on your team wants to save mass by leaving out the reaction wheels and holding the satellite still with its thrusters alone. The attitude drifts from one edge of an allowed band to the other. At each edge a thruster fires a single pulse, the smallest it can make, and sends it back. Let's see what that costs, leaving all outside torques out of it.
+steps:
+  - ask: |
+      The band runs from $-\theta_d$ to $+\theta_d$. In the neatest case each pulse just turns the drift around, so that the satellite goes back as fast as it came. One pulse has the impulse $I_{\text{bit}}$ and acts at an arm $l$, and the satellite's moment of inertia is $I$. How long is it from one pulse to the next?
+    lhs: t
+    answer: 4 * I * thd / (Ib * l)
+    vars: [I, thd, Ib, l]
+    symbols: {thd: \theta_d, Ib: 'I_{\text{bit}}'}
+    catch:
+      - {answer: 2 * I * thd / (Ib * l), say: "How fast is it drifting? One pulse has to stop it going one way and start it going the other."}
+      - {answer: I * thd / (Ib * l), say: "Two things to check: how wide the whole band is, and how fast the satellite drifts across it."}
+    hints:
+      - One pulse changes the turning rate by $I_{\text{bit}}\,l/I$. If it only reverses the drift, how fast is the drift?
+    solution: |
+      One pulse changes the turning rate by $\Delta\omega = I_{\text{bit}}\,l/I$. If it turns the drift around, from a rate one way to the same rate the other way, the drift itself is half of that, $\Delta\omega/2$. The band is $2\theta_d$ wide, so crossing it takes
+
+      $$t = \frac{2\theta_d}{\Delta\omega/2} = \frac{4\,I\,\theta_d}{I_{\text{bit}}\,l}$$
+  - ask: |
+      The satellite has $I = {{I}}\,\text{kg·m}^2$, and each pulse gives ${{bit}}\,\text{mN·s}$ at an arm of ${{l}}\,\text{m}$, with a specific impulse of ${{isp}}\,\text{s}$. The band is $\pm{{td}}^\circ$. How many kilograms of propellant does one axis use in a year? (Take $3.156\times10^7\,\text{s}$ for the year.)
+    answer: m
+    unit: kg
+    tolerance: 0.03
+    hints:
+      - How many pulses are there in a year, and what does each one weigh?
+    solution: |
+      With $\theta_d = {{tr:4}}\,\text{rad}$ the pulses come every
+
+      $$t = \frac{4\times{{I}}\times{{tr:4}} }{ {{bitn}}\times{{l}} } \approx {{t:4}}\,\text{s}$$
+
+      so there are $3.156\times10^7/{{t:4}} \approx {{n:4}}$ of them in a year. Each one uses ${{bitn}}/({{isp}}\times9.807)\,\text{kg}$, or ${{eachmg:4}}\,\text{mg}$. Altogether that's ${{m:3}}\,\text{kg}$ a year.
+  - ask: |
+      The camera turns out to need a band ten times narrower, on all three axes, which you can take to be alike. Wheels and magnetorquers that would do the job weigh ${{M}}\,\text{kg}$. After how many months in orbit have the thrusters used up more than that in propellant?
+    answer: mon
+    unit: months
+    tolerance: 0.03
+    hints:
+      - What does the time between pulses do when the band gets ten times narrower?
+    solution: |
+      The time between pulses is proportional to the width of the band, so a band ten times narrower takes ten times the pulses. With three axes that's $30\times{{m:3}} \approx {{tight:3}}\,\text{kg}$ a year, and
+
+      $$\frac{ {{M}} }{ {{tight:3}} }\times12 \approx {{mon:3}}\,\text{months}$$
+
+      For a mission of several years the wheels are the light option. The thrusters could still win on a short flight, or where a coarse band is good enough. And look at the impulse bit: it makes the pulses bigger and more frequent both, so halving it would cut the propellant to a quarter.
+```
+
 ## Attitude sensors
 
 Every one of these actuators is there to correct an error in pointing, and you can't correct an error you haven't measured.
@@ -383,16 +758,59 @@ id: actuator-choice
 type: self
 level: 3
 prompt: |
-  Choose a set of attitude actuators and sensors for a 200 kg Earth-imaging satellite in a 550 km orbit. It has to slew quickly between targets and then hold steady for each image, on a five-year mission. Justify each choice in a sentence, and say what you would *not* use.
+  Choose a set of attitude actuators and sensors for a 200 kg Earth-imaging satellite in a 550 km orbit, with a moment of inertia of about $60\,\text{kg·m}^2$. It has to swing $30^\circ$ from one target to the next in a minute and then hold steady for each image, on a five-year mission. Justify each choice in a sentence, say what you would *not* use, and put numbers on what your main actuator has to deliver.
 rubric:
-  - Reaction wheels (four, skewed) for agile slews and for fine pointing with controlled vibration during imaging
+  - Reaction wheels (four, skewed) for the slews and for fine pointing, sized at no less than about 0.035 N·m and 1 N·m·s about the slew axis
   - Magnetorquers for momentum desaturation, since the satellite is in LEO and they need no propellant over five years
   - A star tracker (plus gyros, a sun sensor and a magnetometer for coarse and safe modes) for attitude knowledge
   - Not CMGs (more than is needed, and complex, at this size) and not thrusters as the primary actuator (propellant, and pulses disturb imaging); thrusters only if needed for orbit keeping or as a backup
 solution: |
-  I'd fly four reaction wheels in a skewed arrangement. They give smooth torque for the slews and quiet, precise pointing while the camera is taking its picture, and they can lose a wheel and carry on. To empty them, magnetorquers: in low orbit the Earth's field is strong enough, and they need no propellant over five years. To know where it's pointing, the satellite gets a star tracker (better two, for redundancy, and so that one can still see when the Sun blinds the other), gyros to carry the attitude between updates, and a sun sensor and a magnetometer for coarse acquisition and safe mode.
+  I'd fly four reaction wheels in a skewed arrangement. They give smooth torque for the slews and quiet, precise pointing while the camera is taking its picture, and they can lose a wheel and carry on. The slew sets their size. For $30^\circ$, or $0.524\,\text{rad}$, in $60\,\text{s}$ the torque has to be at least $4\theta I/t^2 = 4\times0.524\times60/60^2 \approx 0.035\,\text{N·m}$, and halfway through they hold $\tau t/2 \approx 1.05\,\text{N·m·s}$. I'd ask for half as much again of both, to leave room for disturbances and for settling before the picture.
+
+  To empty them, magnetorquers: in low orbit the Earth's field is strong enough, and they need no propellant over five years. To know where it's pointing, the satellite gets a star tracker (better two, for redundancy, and so that one can still see when the Sun blinds the other), gyros to carry the attitude between updates, and a sun sensor and a magnetometer for coarse acquisition and safe mode.
 
   CMGs would be far more than a 200 kg satellite needs. Thrusters would make a poor main actuator, because their pulses would disturb the images and their propellant runs out, although a small propulsion system might be carried to maintain the orbit.
+```
+
+```problem
+id: flying-blind
+level: 2
+params:
+  need: {range: [30, 60], step: 5}
+  fix: {choice: [4, 5, 6]}
+  b: {choice: [0.02, 0.025, 0.03, 0.04, 0.05]}
+  T: {range: [15, 40], step: 1}
+derived:
+  room: need - fix
+  bmin: b * 60
+  cover: room / bmin
+  lost: max(T - cover, 0)
+require: abs(T - cover) > 2
+prompt: |
+  A telescope satellite is about to turn to a new target, and for ${{T}}$ minutes there the Sun will shine into its star tracker and blind it. The observers would like to keep the shutter open the whole time. Their pictures are spoiled if the pointing is off by more than ${{need}}$ arcseconds in any direction.
+
+  | On board | How good it is |
+  |:--|:--|
+  | Star tracker | good to ${{fix}}$ arcseconds, until it's blinded |
+  | Gyros | drift by up to ${{b}}\,°/\text{h}$ |
+  | Fine sun sensor | good to $0.05^\circ$ |
+  | Magnetometer | good to $1^\circ$ |
+
+  How many minutes of observing will they lose? Take the worst case, with the errors simply adding up, and answer 0 if they'll lose nothing. (An arcsecond is $1/3{,}600$ of a degree.)
+answer: lost
+unit: min
+abs: 0.6
+hints:
+  - Put every line of the table in arcseconds. Which of them can still help once the star tracker is out?
+  - The gyros start from the star tracker's last reading, with its error, and drift from there.
+solution: |
+  The star tracker is out, so ask what else could hold ${{need}}$ arcseconds. The sun sensor certainly sees the Sun, but its $0.05^\circ$ is $180$ arcseconds, and it can't notice a turn about the Sun's direction at all. The magnetometer is far worse. That leaves the gyros.
+
+  They start from the star tracker's last reading, which may be off by ${{fix}}$ arcseconds, so there's room for ${{need}} - {{fix}} = {{room}}$ arcseconds of drift. A degree an hour is 3,600 arcseconds in 60 minutes, or 60 arcseconds a minute, so these gyros drift by ${{b}}\times60 = {{bmin}}$ arcseconds a minute, and they're good for
+
+  $$\frac{ {{room}} }{ {{bmin}} } \approx {{cover:4}}\,\text{min}$$
+
+  The star tracker is blind for ${{T}}$ minutes, so the observers lose ${{lost:3}}$ minutes. (If the gyros last longer than the blindness, that's 0.) A second star tracker, looking another way, would take care of it for good.
 ```
 
 :::recap

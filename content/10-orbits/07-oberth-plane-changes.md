@@ -2,18 +2,27 @@
 id: oberth-plane-changes
 title: The Oberth Effect and Plane Changes
 summary: Why a burn is worth more deep in a gravity well, and why changing the inclination of an orbit is so expensive.
-minutes: 35
+minutes: 95
 prereqs:
   - orbital-maneuvers
   - orbital-elements
 exercises:
+  - vis-viva
+  - rocket-equation
   - orbital-maneuvers
-  - vectors-kinematics
 objectives:
   - Explain the Oberth effect with an energy argument and put a number on it
   - Compute the Δv of a pure plane change
   - Combine a plane change with an apogee burn to save Δv
   - Explain how the latitude of the launch site sets the lowest inclination you can reach
+practice:
+  - brake-at-mars
+  - two-degrees-at-perigee
+  - dive-first
+  - where-did-the-rest-go
+  - can-this-pad-do-it
+  - turn-it-farther-out
+  - a-new-plane-for-sale
 terms:
   - oberth-effect
   - plane-change
@@ -67,6 +76,32 @@ Multiply through by 2, and notice that $2\mu/r$ is the square of the [[escape-ve
 $$v_\infty^2 = v^2 - v_\text{esc}^2$$
 
 The climb out of the well costs every kilogram the same $\tfrac12 v_\text{esc}^2$, and whatever kinetic energy it has left after paying that is what it arrives with far away.
+
+:::think
+Take a spacecraft that's going at exactly the escape speed $v_\text{esc}$, so that it would get away with nothing left over. It burns $\Delta v$ forward. How fast is it going when it's far away?
+
+```formula
+lhs: v_\infty
+answer: sqrt(2 * vesc * dv + dv^2)
+vars: [vesc, dv]
+symbols: {vesc: "v_{\\text{esc}}", dv: \Delta v}
+catch:
+  - answer: dv
+    say: That would be right far from the planet, where nothing pulls. Here the squares of the speeds subtract, not the speeds.
+  - answer: vesc + dv
+    say: That's the speed right after the burn. The climb out still has to be paid for.
+  - answer: sqrt(2 * vesc * dv)
+    say: That's very close for a small burn. You've dropped a term when you squared the bracket.
+```
+
+---
+
+Right after the burn it's going at $v_\text{esc} + \Delta v$. Square that and take off $v_\text{esc}^2$:
+
+$$v_\infty^2 = (v_\text{esc} + \Delta v)^2 - v_\text{esc}^2 = 2v_\text{esc}\,\Delta v + \Delta v^2 \qquad\Longrightarrow\qquad v_\infty = \sqrt{2v_\text{esc}\,\Delta v + \Delta v^2}$$
+
+Without the planet it would have been $\sqrt{\Delta v^2}$, just $\Delta v$. The term with $v_\text{esc}$ in it is what the well adds, and since $v_\text{esc}$ is usually many times $\Delta v$, it's by far the bigger of the two.
+:::
 
 :::example[One kilometer per second, spent in two places]
 A spacecraft is coasting on a parabolic escape trajectory: it's going just fast enough to leave the Earth, and it will arrive "at infinity" with zero speed. It has propellant for one burn of $1\,\text{km/s}$. Compare making the burn at periapsis, 400 km up, with making it far away.
@@ -125,12 +160,105 @@ solution: |
 ```
 
 ```problem
+id: brake-at-mars
+level: 2
+params:
+  vi: {range: [2.4, 3.6], step: 0.1}
+  z: {range: [250, 500], step: 50}
+  za: {range: [15000, 45000], step: 2500}
+derived:
+  mu: 42830
+  rp: 3390 + z
+  ra: 3390 + za
+  ve: sqrt(2 * mu / rp)
+  vh: sqrt(vi^2 + ve^2)
+  a: (rp + ra) / 2
+  vp: sqrt(mu * (2 / rp - 1 / a))
+  dv: 1000 * (vh - vp)
+prompt: |
+  This one is half done, and you finish it.
+
+  A probe comes in to Mars from far away, where it was moving at ${{vi:.1f}}\,\text{km/s}$ relative to the planet. It'll pass ${{z}}\,\text{km}$ above the surface, and at that point it has to brake hard enough to be caught, on an ellipse whose far end is ${{za}}\,\text{km}$ up. How big is the burn, in m/s? For Mars, $R = 3{,}390\,\text{km}$ and $\mu = 42{,}830\,\text{km}^3/\text{s}^2$.
+
+  **First,** the escape speed at the lowest point, $r_p = {{rp}}\,\text{km}$, is $\sqrt{2\mu/r_p} = {{ve:.4f}}\,\text{km/s}$.
+
+  **Second,** the energy of the fall. The relation $v_\infty^2 = v^2 - v_\text{esc}^2$ holds on the way in just as it does on the way out, so the probe gets there at
+
+  $$v = \sqrt{ {{vi:.1f}}^2 + {{ve:.4f}}^2 } \approx {{vh:.4f}}\,\text{km/s}$$
+
+  **Third,** decide what speed it should have there after the burn.
+answer: dv
+unit: m/s
+tolerance: 0.02
+hints:
+  - After the burn, this point is the periapsis of an ellipse. How long is that ellipse?
+  - The [vis-viva equation](lesson:vis-viva) gives the speed on it.
+solution: |
+  After the burn the probe is at the lowest point of an ellipse from ${{rp}}\,\text{km}$ out to ${{ra}}\,\text{km}$, so $a = {{a}}\,\text{km}$. [Vis-viva](lesson:vis-viva) says how fast that is:
+
+  $$v_p = \sqrt{\mu\left(\frac{2}{r_p} - \frac1a\right)} = {{vp:.4f}}\,\text{km/s}$$
+
+  The engine takes off the difference, ${{vh:.4f}} - {{vp:.4f}}\,\text{km/s}$, which is about ${{dv:.0f}}\,\text{m/s}$.
+
+  Far from Mars, stopping relative to the planet would have taken the full ${{vi:.1f}}\,\text{km/s}$. Braking down where the probe is fast takes off the same energy for much less, which is the Oberth effect used in the other direction.
+```
+
+```problem
+id: dive-first
+level: 3
+params:
+  rh: {range: [30000, 90000], step: 5000}
+  vi: {range: [2, 5.5], step: 0.1}
+  zp: {range: [250, 500], step: 50}
+derived:
+  mu: 398600
+  rp: 6378 + zp
+  vc: sqrt(mu / rh)
+  veh: sqrt(2 * mu / rh)
+  A: sqrt(vi^2 + 2 * mu / rh) - vc
+  a: (rp + rh) / 2
+  va: sqrt(mu * (2 / rh - 1 / a))
+  vp: sqrt(mu * (2 / rp - 1 / a))
+  b1: vc - va
+  vout: sqrt(vi^2 + 2 * mu / rp)
+  b2: vout - vp
+  B: b1 + b2
+  save: A - B
+require: abs(save) > 0.15
+prompt: |
+  A probe is being put together at a station on a circular orbit $r = {{rh}}\,\text{km}$ from the Earth's center. It has to leave the Earth and still be moving at ${{vi:.1f}}\,\text{km/s}$ once it's far away.
+
+  One plan is to light the engine at the station and go. The other is to brake first, drop to a point ${{zp}}\,\text{km}$ above the ground, and make the big burn down there. The second plan sounds perverse, since it begins by slowing down.
+
+  How many km/s does the dive save? Make the answer negative if it costs more than going straight from the station. Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$, and ignore the change of direction.
+answer: save
+unit: km/s
+abs: 0.03
+hints:
+  - Whichever way it leaves, energy fixes the speed it must have right after the last burn, at the place where that burn is made.
+  - The dive has two burns. The first puts it on an ellipse from the station down to the low point.
+solution: |
+  What's wanted is a speed far away, so work back from it. At any radius the probe has to leave with $v = \sqrt{v_\infty^2 + 2\mu/r}$.
+
+  **Straight from the station.** It needs $\sqrt{ {{vi:.1f}}^2 + {{veh:.4f}}^2 }\,\text{km/s}$ and has the circular speed, ${{vc:.4f}}$. That's a burn of ${{A:.3f}}\,\text{km/s}$.
+
+  **By the dive.** The ellipse down to $r_p = {{rp}}\,\text{km}$ has $a = {{a}}\,\text{km}$, and at its top the speed is ${{va:.4f}}$, so the braking burn is ${{b1:.4f}}\,\text{km/s}$. At the bottom the probe is going ${{vp:.4f}}$ and needs ${{vout:.4f}}\,\text{km/s}$, another ${{b2:.4f}}$. Together that's ${{B:.3f}}\,\text{km/s}$.
+
+  So the dive saves ${{save:.2f}}\,\text{km/s}$ (negative means it loses). Going down costs a fixed amount, and what you get back is the speed at the bottom, which makes every meter per second of the last burn worth more. The faster the departure and the higher the station, the more likely the dive is to pay.
+```
+
+```problem
 id: oberth-energy
 type: expression
 level: 2
 vars: {v: [1, 12], dv: [0.05, 2]}
 prompt: |
-  A spacecraft moving at speed `v` makes an impulsive prograde burn of size `dv`. Write the exact change in its specific orbital energy.
+  A spacecraft moving at speed $v$ makes an impulsive prograde burn of size $\Delta v$. Write the exact change in its specific orbital energy.
+lhs: \Delta\varepsilon
+symbols: {dv: \Delta v}
+catch:
+  - {answer: v * dv, say: "That's right for a very small burn. The question asks for the exact change."}
+  - {answer: dv^2 / 2, say: "That's what the burn would add from rest."}
 answer: v * dv + dv^2 / 2
 answerTex: v\,\Delta v + \tfrac12 \Delta v^2
 solution: |
@@ -147,6 +275,20 @@ Now the opposite job. Here we don't want any more energy at all; we want to poin
 
 :::think
 A spacecraft on a circular orbit moves at speed $v$, and you want to rotate its velocity through an angle $\Delta i$ without changing its size. Draw the velocity before and after, tail to tail. How long is the $\Delta\mathbf v$ that joins their tips?
+
+```formula
+lhs: \Delta v
+answer: 2 * v * sin(di / 2)
+vars: [v, di]
+symbols: {di: \Delta i}
+catch:
+  - answer: v * di
+    say: That's the length of the arc from one tip to the other, and it's a good estimate for a small angle. The burn goes straight across.
+  - answer: v * sin(di)
+    say: That's the height of one tip above the other arrow. The two arrows are equally long, so cut the triangle in half.
+  - answer: v * sin(di / 2)
+    say: That's half of it.
+```
 
 ---
 
@@ -173,7 +315,7 @@ That's the 3.8 km/s from the start, and now you can see why it's so big: the who
 
 The first is where you can burn at all. Both planes pass through the planet's center, so they meet along a line through it, and only where the orbit crosses that line is the spacecraft in both planes at once. Burn anywhere else and you've made some other orbit. If all you want to change is the inclination, with the node left where it is, the two planes meet along the line of nodes, so the burn goes at the [[ascending-node]] or at the descending node.
 
-The second is that you'd like $v$ to be as small as possible when you do it, since the cost is proportional to $v$. On a circle every point is the same, but on an ellipse the slowest point is apoapsis. And for a big enough rotation it can even pay to go out of your way: raise the apoapsis first, do the rotation out there where you're crawling, and then come back down. You'll put numbers on that in this lesson's practice.
+The second is that you'd like $v$ to be as small as possible when you do it, since the cost is proportional to $v$. On a circle every point is the same, but on an ellipse the slowest point is apoapsis. And for a big enough rotation it can even pay to go out of your way: raise the apoapsis first, do the rotation out there where you're crawling, and then come back down. One of this lesson's problems puts numbers on it.
 
 :::rule[A degree in low orbit]
 In low orbit each degree of plane change costs about $v \times \pi/180 \approx 130\,\text{m/s}$. The Space Shuttle's orbital maneuvering engines carried a few hundred m/s in total, enough for a couple of degrees. So spacecraft are put into the right plane by the launch vehicle, not afterward.
@@ -234,6 +376,30 @@ solution: |
 ```
 
 ```problem
+id: a-new-plane-for-sale
+type: self
+level: 2
+prompt: |
+  Your company runs small satellites that take pictures from circular orbits $400\,\text{km}$ up. Each has about $200\,\text{m/s}$ of $\Delta v$ left. The sales department writes: "A customer wants one of them moved into an orbit tilted $10°$ from the one it's in. It's at the same height, so it can't cost much. We'd like to promise it by Friday."
+
+  Write the reply. Say what the move would cost and how far your satellite could really go, why it's so expensive when nothing gets higher or faster, and what you could offer instead with the propellant there is. (Circular speed there is $7.67\,\text{km/s}$.)
+rubric:
+  - The move costs $2 \times 7.67 \times \sin 5° \approx 1.34\,\text{km/s}$, nearly seven times what's aboard, and $200\,\text{m/s}$ turns the plane by only about 1.5°
+  - The whole orbital velocity has to be swung around, so the cost goes with the full 7.67 km/s, about 130 m/s a degree, though the energy at the end is the same
+  - Offers something that fits in 200 m/s, such as a change of height (roughly 350 km of it) or of the timing along the same orbit, or a new satellite launched into the right plane
+solution: |
+  We can't do this one. Turning the plane by 10° takes
+
+  $$\Delta v = 2v\sin\frac{\Delta i}{2} = 2 \times 7.67 \times \sin 5° \approx 1.34\,\text{km/s}$$
+
+  and the satellite has 0.2. If it spent everything, it could turn $2\arcsin\big(0.2/(2 \times 7.67)\big) \approx 1.5°$ and would then have nothing left for the rest of its life.
+
+  It's true that it ends up no higher and no faster. But it's moving at 7.67 km/s in one direction and we'd need it to move at 7.67 km/s in another, and the engine has to supply the difference between those two arrows. In low orbit that comes to about 130 m/s for every degree.
+
+  What $200\,\text{m/s}$ does buy is movement within the plane it's in. We could raise the whole orbit by some 350 km, or change when the satellite comes over a given place by moving it along its orbit, which costs only a few m/s if there's no hurry. If the customer has to have that plane, it should be launched into it.
+```
+
+```problem
 id: three-burn-plane-change
 level: 3
 params:
@@ -275,13 +441,33 @@ A satellite bound for geostationary orbit usually isn't taken all the way there 
 
 You could do those one after the other, and then you'd pay the sum of the two $\Delta v$'s. But the engine doesn't care what you call the jobs. All it has to do is take you from the velocity you have to the velocity you want, and if you do both at once that's a single vector, the third side of a triangle. The right half of the velocity-triangle drawing in the last section shows it to scale.
 
-Let's get the length of that third side. Call the velocity before the burn $\mathbf v_1$ and after it $\mathbf v_2$, with an angle $\Delta i$ between them. The burn is $\Delta\mathbf v = \mathbf v_2 - \mathbf v_1$, and the easy way to get its length is to dot it with itself:
+:::think
+Let's get the length of that third side. Call the velocity before the burn $\mathbf v_1$ and after it $\mathbf v_2$, with an angle $\Delta i$ between them. The burn is $\Delta\mathbf v = \mathbf v_2 - \mathbf v_1$. How big is it?
+
+```formula
+lhs: \Delta v
+answer: sqrt(v1^2 + v2^2 - 2 * v1 * v2 * cos(di))
+vars: [v1, v2, di]
+symbols: {di: \Delta i}
+catch:
+  - answer: sqrt(v1^2 + v2^2 + 2 * v1 * v2 * cos(di))
+    say: That's the length of the sum. Try it with no angle at all, where the burn is only the difference of the speeds.
+  - answer: sqrt(v1^2 + v2^2)
+    say: That's for a right angle.
+  - answer: (v2 - v1) + 2 * v2 * sin(di / 2)
+    say: That's the two jobs done one after the other. Go straight from one tip to the other.
+```
+
+---
+
+The easy way to get the length of a vector is to dot it with itself:
 
 $$\Delta v^2 = (\mathbf v_2 - \mathbf v_1)\cdot(\mathbf v_2 - \mathbf v_1) = v_1^2 + v_2^2 - 2\,\mathbf v_1\cdot\mathbf v_2$$
 
 The dot product of the two velocities is $v_1 v_2\cos\Delta i$. Put that in and take the square root, and you have the law of cosines:
 
 $$\Delta v = \sqrt{v_1^2 + v_2^2 - 2 v_1 v_2 \cos\Delta i}$$
+:::
 
 Let's make sure it does what we already know. With $\Delta i = 0$ the cosine is 1, what's under the root is $(v_2 - v_1)^2$, and the formula gives $|v_2 - v_1|$, an ordinary change of speed. With $v_1 = v_2 = v$ it's $\sqrt{2v^2(1 - \cos\Delta i)}$, and since $1 - \cos\Delta i = 2\sin^2(\Delta i/2)$ that's $2v\sin(\Delta i/2)$, the pure plane change again. And because one side of a triangle is never longer than the other two put together, a [[combined-maneuver]] never costs more than doing its parts one after the other, and usually it costs a lot less.
 
@@ -290,7 +476,7 @@ A GTO with a 400 km perigee arrives at apogee ($42{,}164\,\text{km}$) at $v_1 = 
 
 ---
 
-Before calculating, a guess. With no plane change at all, the burn would just be the difference of the two speeds, $3.075 - 1.618 = 1.46\,\text{km/s}$. Kourou is only 5° off the equator, so its burn should cost barely more than that. The Cape's 28.5° ought to show.
+There's a change of speed and a change of direction to be made at the same place, so this is a job for the triangle, with the two speeds as its sides. Before calculating, a guess. With no plane change at all, the burn would just be the difference of the two speeds, $3.075 - 1.618 = 1.46\,\text{km/s}$. Kourou is only 5° off the equator, so its burn should cost barely more than that. The Cape's 28.5° ought to show.
 
 **Cape Canaveral, combined burn.**
 
@@ -343,6 +529,210 @@ solution: |
   For comparison, the same change made as two separate burns would cost ${{sep:3}}\,\text{km/s}$.
 ```
 
+```problem
+id: two-degrees-at-perigee
+level: 3
+cases:
+  - {site: Cape Canaveral, lat: 28.5}
+  - {site: Tanegashima, lat: 30.4}
+  - {site: Baikonur, lat: 45.9}
+params:
+  zp: {range: [200, 400], step: 50}
+  al: {choice: [1.5, 2, 2.5]}
+derived:
+  mu: 398600
+  rp: 6378 + zp
+  ra: 42164
+  a: (rp + ra) / 2
+  v1: round(sqrt(mu / rp), 3)
+  v2: round(sqrt(mu * (2 / rp - 1 / a)), 3)
+  va: round(sqrt(mu * (2 / ra - 1 / a)), 3)
+  vg: 3.075
+  D: v2 - v1
+  k: v1 * v2 / (2 * D)
+  rad1: rad(al)
+  extra: 1000 * k * rad1^2
+  exk: extra / 1000
+  full: sqrt(va^2 + vg^2 - 2 * va * vg * cosd(lat))
+  rest: lat - al
+  part: sqrt(va^2 + vg^2 - 2 * va * vg * cosd(rest))
+  won: 1000 * (full - part)
+  net: won - extra
+  slope: va * vg * sind(lat) / full
+  s1: 1000 * slope * pi / 180
+  k1: 1000 * k * (pi / 180)^2
+  best: s1 / (2 * k1)
+require: net > 5
+prompt: |
+  A satellite bound for geostationary orbit starts on a low circle inclined at ${{lat}}°$, the latitude of {{site}}. The rocket's upper stage makes the first burn, at perigee, and the satellite makes the second, at apogee. We've been saying that all of the turning should be left to the second one, where the satellite is slow. But a little of it could be slipped into the first.
+steps:
+  - ask: |
+      A burn takes the speed from $v_1$ up to $v_2$, and we have it turn the velocity through a small angle $\alpha$ as well. How much **more** does it cost than the same burn without the turn? Give the first term that isn't zero, for small $\alpha$ in radians.
+    answer: v1 * v2 * alpha^2 / (2 * (v2 - v1))
+    vars: {v1: [7.6, 7.8], v2: [10, 10.3], alpha: [0.01, 0.05]}
+    symbols: {alpha: \alpha}
+    catch:
+      - {answer: v2 * alpha, say: "That's a turn made on its own, after the burn. Here it's folded into a burn that's being made anyway."}
+      - {answer: v1 * v2 * alpha^2 / (v2 - v1), say: "Nearly. Look at how the square root expands."}
+      - {answer: v2 - v1 + v1 * v2 * alpha^2 / (2 * (v2 - v1)), say: "That's the whole burn. How much of it is due to the turn?"}
+    hints:
+      - Put $\cos\alpha \approx 1 - \alpha^2/2$ into the law of cosines. What's under the root is then $(v_2 - v_1)^2$ and something small.
+      - For small $x$, $\sqrt{D^2 + x} \approx D + x/2D$.
+    solution: |
+      With $\cos\alpha \approx 1 - \alpha^2/2$ the law of cosines becomes
+
+      $$\Delta v = \sqrt{v_1^2 + v_2^2 - 2v_1v_2 + v_1v_2\alpha^2} = \sqrt{(v_2 - v_1)^2 + v_1v_2\,\alpha^2} \approx (v_2 - v_1) + \frac{v_1 v_2\,\alpha^2}{2(v_2 - v_1)}$$
+
+      The extra goes as the *square* of the angle, so a small enough turn is nearly free.
+  - ask: |
+      At perigee the burn takes the satellite from ${{v1:.3f}}$ to ${{v2:.3f}}\,\text{km/s}$. How many m/s more does it cost if it also turns the plane by ${{al:.1f}}°$?
+    answer: extra
+    unit: m/s
+    tolerance: 0.03
+    solution: |
+      In radians the angle is ${{rad1:.5f}}$, and
+
+      $$\frac{ {{v1:.3f}} \times {{v2:.3f}} \times {{rad1:.5f}}^2 }{2 \times ({{v2:.3f}} - {{v1:.3f}})} \approx {{exk:.4f}}\,\text{km/s}$$
+
+      or about ${{extra:3}}\,\text{m/s}$.
+  - ask: |
+      At apogee the satellite arrives at ${{va:.3f}}\,\text{km/s}$ and needs $3.075\,\text{km/s}$ in the plane of the equator. Counting both burns, how many m/s are saved by turning the first ${{al:.1f}}°$ at perigee, compared with turning all ${{lat}}°$ at apogee?
+    answer: net
+    unit: m/s
+    abs: 1.5
+    hints:
+      - Work out the apogee burn twice, for ${{lat}}°$ and for ${{rest:.1f}}°$, and keep the fourth decimal.
+    solution: |
+      The apogee burn is the third side of the triangle. For ${{lat}}°$ it's ${{full:.4f}}\,\text{km/s}$ and for the remaining ${{rest:.1f}}°$ it's ${{part:.4f}}$, so ${{won:.2f}}\,\text{m/s}$ are saved there. The perigee burn gives back ${{extra:.2f}}$ of them:
+
+      $$ {{won:.2f}} - {{extra:.2f}} \approx {{net:.1f}}\,\text{m/s}$$
+  - ask: |
+      Roughly what angle would be best to turn at perigee, in degrees?
+    answer: best
+    unit: °
+    tolerance: 0.12
+    hints:
+      - You know how the cost at perigee grows with the angle. For a few degrees, what the apogee burn saves goes up in proportion to the angle.
+      - A straight line less a parabola has its highest point where the slopes are equal.
+    solution: |
+      Near ${{lat}}°$, the apogee burn shrinks by $\dfrac{v_a v_g\sin\Delta i}{\Delta v}$ for each radian taken off its turn (that's the slope of the law of cosines, with $v_a$ and $v_g$ the two speeds there), which comes to about ${{s1:3}}\,\text{m/s}$ a degree. At perigee the cost is about ${{k1:3}}\,\text{m/s}$ times the square of the angle in degrees, which rises at $2 \times {{k1:3}}\,\alpha$. The two match at
+
+      $$\alpha = \frac{ {{s1:3}} }{2 \times {{k1:3}} } \approx {{best:2}}°$$
+
+      Near the best angle the curve is flat, so nobody has to be exact about it. Launches to geostationary orbit from high latitudes really are flown this way, with a couple of degrees taken out at perigee.
+```
+
+```problem
+id: where-did-the-rest-go
+level: 3
+params:
+  zp: {range: [250, 600], step: 50}
+  zq: {range: [15000, 32000], step: 1000}
+  tn: {range: [8, 27], step: 1}
+derived:
+  mu: 398600
+  ra: 42164
+  rp: 6378 + zp
+  a1: (rp + ra) / 2
+  v1: sqrt(mu * (2 / ra - 1 / a1))
+  rq: 6378 + zq
+  a2: (rq + ra) / 2
+  v2: sqrt(mu * (2 / ra - 1 / a2))
+  dvm: round(1000 * sqrt(v1^2 + v2^2 - 2 * v1 * v2 * cosd(tn)))
+  dv: dvm / 1000
+  c: (v1^2 + v2^2 - dv^2) / (2 * v1 * v2)
+  turn: acosd(c)
+  gain: 1000 * (v2 - v1)
+  miss: dvm - gain
+require: miss > 30
+prompt: |
+  A satellite was on a transfer orbit with its perigee ${{zp}}\,\text{km}$ up and its apogee at $42{,}164\,\text{km}$ from the Earth's center. It ran its engine for a while at apogee. The accelerometers on board added up a burn of ${{dvm}}\,\text{m/s}$, all in one direction.
+
+  Radar then finds the perigee at ${{zq}}\,\text{km}$ altitude, with the apogee where it was. That's a smaller gain in speed than ${{dvm}}\,\text{m/s}$, and somebody suspects the accelerometers. Nobody has measured the new inclination yet. If the accelerometers are right, by how many degrees has the plane of the orbit turned? Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$.
+answer: turn
+unit: °
+abs: 0.5
+hints:
+  - The accelerometers measure the size of the change in velocity. What does the radar tell you about the velocity before and after?
+  - You know all three sides of a triangle.
+solution: |
+  A change in velocity can go into speed or into direction, and the radar has only told us about the speed. [Vis-viva](lesson:vis-viva) gives it before and after, both at apogee, with $a = {{a1}}$ and ${{a2}}\,\text{km}$:
+
+  $$v_1 = {{v1:.4f}}\,\text{km/s}, \qquad v_2 = {{v2:.4f}}\,\text{km/s}$$
+
+  That's a gain of ${{gain:.0f}}\,\text{m/s}$, out of a burn of ${{dvm}}$. At an apogee both velocities are horizontal, so if they differ in direction the plane has turned. The three speeds are the sides of a triangle, and the law of cosines run backward gives the angle between $v_1$ and $v_2$:
+
+  $$\cos\theta = \frac{v_1^2 + v_2^2 - \Delta v^2}{2v_1v_2} = {{c:.4f}} \quad\Longrightarrow\quad \theta \approx {{turn:3}}°$$
+
+  Nothing has to be wrong with the accelerometers. A measurement of the inclination will settle it.
+```
+
+```problem
+id: turn-it-farther-out
+level: 3
+cases:
+  - {site: Cape Canaveral, lat: 28.5}
+  - {site: Tanegashima, lat: 30.4}
+  - {site: Satish Dhawan, lat: 13.7}
+  - {site: Baikonur, lat: 45.9}
+params:
+  zp: {range: [200, 400], step: 50}
+  rb: {range: [60000, 110000], step: 5000}
+  m1: {range: [3000, 6000], step: 100}
+  k: {range: [0.86, 0.96], step: 0.01}
+  isp: {range: [310, 325], step: 5}
+derived:
+  mu: 398600
+  m2: round(m1 * k, -1)
+  rp: 6378 + zp
+  rg: 42164
+  a: (rp + rg) / 2
+  va: sqrt(mu * (2 / rg - 1 / a))
+  vg: sqrt(mu / rg)
+  A: sqrt(va^2 + vg^2 - 2 * va * vg * cosd(lat))
+  a1: (rp + rb) / 2
+  w1: sqrt(mu * (2 / rb - 1 / a1))
+  a2: (rg + rb) / 2
+  w2: sqrt(mu * (2 / rb - 1 / a2))
+  b1: sqrt(w1^2 + w2^2 - 2 * w1 * w2 * cosd(lat))
+  vin: sqrt(mu * (2 / rg - 1 / a2))
+  b2: vin - vg
+  B: b1 + b2
+  ve: isp * 9.80665 / 1000
+  f1: m1 * exp(-A / ve)
+  f2: m2 * exp(-B / ve)
+  gain: f2 - f1
+require: abs(gain) > 40
+prompt: |
+  A rocket flying due east from {{site}}, at latitude ${{lat}}°$, is to send a satellite on its way to geostationary orbit, at $42{,}164\,\text{km}$ from the Earth's center. It can let go of the satellite on either of two ellipses, both with the perigee ${{zp}}\,\text{km}$ up:
+
+  | | Apogee, from the Earth's center | Most it can carry there |
+  |:--|:--:|:--:|
+  | the usual one | $42{,}164\,\text{km}$ | ${{m1}}\,\text{kg}$ |
+  | the long one | ${{rb}}\,\text{km}$ | ${{m2}}\,\text{kg}$ |
+
+  The satellite's own engine, with $I_{sp} = {{isp}}\,\text{s}$, does everything after that, and the satellite is filled up to whatever the rocket can carry. How many more kilograms will there be in geostationary orbit if you take the long ellipse? Make it negative if the usual one is better. Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$.
+answer: gain
+unit: kg
+abs: 15
+hints:
+  - What does the satellite have to do at the usual apogee? One burn is enough.
+  - From the long ellipse it first turns and raises its perigee to $42{,}164\,\text{km}$, in one burn, and then falls back in. What's left to do down there?
+  - The rocket equation says how much of each satellite is left.
+solution: |
+  Launched due east, the orbit is inclined at the site's latitude, so either way there are ${{lat}}°$ to take out. Find what each route costs the satellite, and then what it leaves.
+
+  **The usual ellipse.** The satellite arrives at $42{,}164\,\text{km}$ with ${{va:.4f}}$ and needs ${{vg:.4f}}\,\text{km/s}$, turned by ${{lat}}°$. One combined burn does it, the third side of the triangle: ${{A:.4f}}\,\text{km/s}$.
+
+  **The long ellipse.** It arrives at the top with ${{w1:.4f}}\,\text{km/s}$. To bring its perigee up to $42{,}164\,\text{km}$ it needs the apogee speed of the ellipse between the two, ${{w2:.4f}}$, turned by the same angle, and that's a burn of ${{b1:.4f}}$. Then it falls in and gets to $42{,}164\,\text{km}$ at ${{vin:.4f}}$, too fast for the circle by ${{b2:.4f}}$. The two make ${{B:.4f}}\,\text{km/s}$.
+
+  With $v_e = I_{sp}\,g_0 = {{ve:.4f}}\,\text{km/s}$, what's left in geostationary orbit is
+
+  $$ {{m1}} \times e^{-{{A:.4f}}/{{ve:.4f}} } \approx {{f1:.0f}}\,\text{kg} \quad\text{and}\quad {{m2}} \times e^{-{{B:.4f}}/{{ve:.4f}} } \approx {{f2:.0f}}\,\text{kg}$$
+
+  So the long ellipse gains ${{gain:.0f}}\,\text{kg}$ (negative means it loses that much). It always saves the satellite some $\Delta v$, because the turning gets cheap out there and the rocket has paid for the climb. What decides it is how much the rocket has to leave behind to throw the satellite so far.
+```
+
 ## The launch latitude sets a lower limit
 
 We've been taking it for granted that a GTO launched from the Cape comes out inclined at 28.5°, which is the Cape's own latitude. Why should the place a rocket starts from have anything to do with the tilt of the orbit it ends up in?
@@ -351,7 +741,7 @@ Every orbit's plane passes through the center of the Earth, since that's what th
 
 So from latitude $\phi$ you can reach any inclination from $i = \phi$, by launching due east, up to $180° - \phi$, by launching due west, but nothing below $\phi$ unless something turns the plane. That turn can be made during the ascent, as a so-called dogleg, which wastes some of the rocket's performance, or in orbit at the prices we've just worked out.
 
-The [next lesson](lesson:launch-windows) turns this argument into an equation for the direction to launch in, the [[launch-azimuth]] $\beta$, with $\cos i = \cos\phi\,\sin\beta$. Due east is $\beta = 90°$, which makes $\sin\beta = 1$ and gives back $i = \phi$.
+The [next lesson](lesson:launch-windows) turns this argument into an equation between the inclination and the direction you launch in, the [[launch-azimuth]], and it has to give back $i = \phi$ for a launch due east.
 
 ```problem
 id: latitude-floor
@@ -370,6 +760,51 @@ solution: |
   The orbital plane has to contain both the center of the Earth and the point where the vehicle reaches orbit, and since the rocket climbs to that point from the launch site without turning aside, it also contained the launch site at the moment of launch. An orbit inclined at $i$ never gets to latitudes above $i$, so from latitude $\phi$ the lowest inclination you can reach is $\phi$, by launching due east.
 
   To get any lower, something has to rotate the plane. A dogleg during the ascent spends the launch vehicle's performance, and a plane change in orbit costs $2v\sin(\Delta i/2)$, which is very large in LEO and smallest where the spacecraft is slowest. On the way to GEO, the cheap place to do it is the apogee of the transfer orbit, folded into the circularizing burn. From the Cape that combined burn comes to about 1.82 km/s; from Kourou, near the equator, about 1.47 km/s.
+```
+
+```problem
+id: can-this-pad-do-it
+level: 2
+cases:
+  - {lat: 45.9, ilo: 22, ihi: 40}
+  - {lat: 28.5, ilo: 5, ihi: 24}
+  - {lat: 31.2, ilo: 8, ihi: 26}
+  - {lat: 28.5, ilo: 32, ihi: 58}
+  - {lat: 5.2, ilo: 12, ihi: 30}
+params:
+  i: {range: [5, 58], step: 1}
+  z: {range: [450, 650], step: 50}
+  m: {range: [1200, 4000], step: 100}
+  isp: {range: [300, 325], step: 5}
+derived:
+  v: sqrt(398600 / (6378 + z))
+  need: max(0, lat - i)
+  half: need / 2
+  dv: 2 * v * sind(half)
+  ve: isp * 9.80665 / 1000
+  keep: exp(-dv / ve)
+  mp: m * (1 - keep)
+require: [i >= ilo, i <= ihi]
+prompt: |
+  A small space telescope needs a circular orbit ${{z}}\,\text{km}$ up, inclined at ${{i}}°$. The cheapest rocket on offer flies from a site at latitude ${{lat}}°$. It can go in whatever direction is wanted, but it has no propellant to spare for swerving on the way up, and it lets go of its passengers at the right height.
+
+  The telescope has an engine of its own with $I_{sp} = {{isp}}\,\text{s}$, and it weighs ${{m}}\,\text{kg}$ when the rocket lets go of it. How many kilograms of propellant must it burn to get into its orbit? Answer 0 if it doesn't need to. Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$.
+answer: mp
+unit: kg
+tolerance: 0.02
+hints:
+  - Which inclinations can the rocket reach by choosing its direction?
+  - If something is left to turn, the turn costs meters per second, and the [rocket equation](lesson:rocket-equation) says what those weigh.
+solution: |
+  The first thing to settle is whether the rocket can get there by itself. From latitude $\phi$ it reaches every inclination from $\phi$ upward by choosing its direction, and none below. Here that's ${{lat}}°$ and up, and the telescope wants ${{i}}°$, so what's left to turn is ${{need}}°$ (0 if the rocket can do it all, and then the answer is 0 too).
+
+  The best the rocket can do is to launch due east and leave as little as possible. The turn is made on the circular orbit, where $v = {{v:.4f}}\,\text{km/s}$:
+
+  $$\Delta v = 2v\sin\frac{ {{need}}° }{2} \approx {{dv:.4f}}\,\text{km/s}$$
+
+  The [rocket equation](lesson:rocket-equation) with $v_e = I_{sp}\,g_0 = {{ve:.4f}}\,\text{km/s}$ turns that into propellant:
+
+  $$m_p = {{m}} \times \left(1 - e^{-{{dv:.4f}}/{{ve:.4f}} }\right) \approx {{mp:.0f}}\,\text{kg}$$
 ```
 
 :::recap

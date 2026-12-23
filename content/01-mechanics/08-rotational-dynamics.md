@@ -2,15 +2,27 @@
 id: rotational-dynamics
 title: Torque, Inertia and Angular Momentum
 summary: Newton's laws for things that turn, applied to what makes a rocket pitch, spin and tumble.
-minutes: 38
+minutes: 95
 prereqs:
   - momentum-impulse
   - circular-motion
+  - gravitation
+exercises:
+  - work-energy
+  - gravitation
 objectives:
   - Compute torque as force times lever arm, and the torque a gimbaled engine exerts about the center of gravity
   - Apply $\tau = I\alpha$ about a fixed axis, using standard moments of inertia and the parallel-axis theorem
-  - Use conservation of angular momentum for spinning bodies and for orbits
-  - Compute rotational kinetic energy and say when it is not conserved
+  - Use conservation of angular momentum for spinning bodies and for orbits and flybys
+  - Compute rotational kinetic energy, and say when it is lost while the angular momentum is not
+practice:
+  - finish-the-mass-properties
+  - creeping-nose
+  - flip-the-booster
+  - aim-for-mars
+  - resize-the-despin
+  - toppling-lander
+  - spin-window
 terms:
   - torque
   - moment-of-inertia
@@ -47,7 +59,31 @@ I find the second form the more useful, because it lets you read a torque off a 
 
 Which axis, though? A rocket in flight has no hinge, and a free body pushed off-center turns about its [[center-of-mass|center of mass]], which rocket engineers call the center of gravity, or CG. So for a vehicle in flight, the torques we care about are torques about the CG.
 
-Now the engine. Its thrust $F$ acts along the engine's own axis, through the gimbal, the pivot the engine swings on, which sits a distance $\ell$ behind the CG. With the engine pointing straight back, the line of thrust runs right through the CG. The lever arm is zero, so the torque is zero, and that's true however large the thrust is. Swing the engine through a gimbal angle $\delta$ and the line of action swings with it, so now it misses the CG. By how much? In the figure, the pivot, the CG and the foot of the perpendicular dropped from the CG onto the thrust line make a right triangle. Its hypotenuse is $\ell$, its angle at the pivot is $\delta$, and the lever arm is the side opposite that angle, $\ell\sin\delta$.
+Now the engine. Its thrust $F$ acts along the engine's own axis, through the gimbal, the pivot the engine swings on, which sits a distance $\ell$ behind the CG. With the engine pointing straight back, the line of thrust runs right through the CG. The lever arm is zero, so the torque is zero, and that's true however large the thrust is. Swing the engine through a gimbal angle $\delta$ and the line of action swings with it, so now it misses the CG.
+
+:::think
+By how much does it miss, and what torque does that make about the CG? A sketch is the way to do this one. Mark the pivot and the CG, a distance $\ell$ apart, and draw the thrust line through the pivot at an angle $\delta$ to the line that joins them.
+
+```formula
+lhs: \tau
+answer: F * l * sin(delta)
+vars: [F, l, delta]
+symbols: {l: \ell}
+catch:
+  - answer: F * l * cos(delta)
+    say: Try it with the engine pointing straight back. The torque should be zero there.
+  - answer: F * l * tan(delta)
+    say: The lever arm meets the thrust line at a right angle. Where does that put the right angle in your triangle?
+  - answer: F * l * delta
+    say: That's very nearly right when the angle is small, and we'll use it. What's the exact form?
+```
+
+---
+
+Drop a perpendicular from the CG onto the thrust line. The pivot, the CG and the foot of that perpendicular make a right triangle. Its hypotenuse is $\ell$, its angle at the pivot is $\delta$, and the lever arm is the side opposite that angle, $\ell\sin\delta$. The torque is the thrust times that, $\tau = F\,\ell\,\sin\delta$.
+:::
+
+The figure has the triangle in it.
 
 ::figure[A gimbaled engine steers by moving its thrust line off the center of gravity.]{src="figures/gimbal-torque.svg" alt="A rocket with its engine swung sideways through an angle delta. The thrust line passes the center of gravity at a perpendicular distance l sin delta."}
 
@@ -169,7 +205,7 @@ $$I = \frac{m}{L}\cdot\frac{2}{3}\left(\frac{L}{2}\right)^3 = \frac{m}{L}\cdot\f
 
 What does the $\tfrac{1}{12}$ say? Write the answer as $m\,(L/\sqrt{12})^2$. The rod resists turning as if all its mass sat at a distance $L/\sqrt{12} \approx 0.29L$ from the middle, more than halfway out to the end. The ends count heavily and the middle hardly at all.
 
-::figure[A rocket seen side-on as a slender rod pitching about its center of gravity. Each slice contributes its mass times the square of its distance $x$ from the axis; moving the axis a distance $d$ adds $md^2$.]{src="figures/rotational-dynamics-rod-inertia.svg" alt="A rocket drawn side-on as a long thin body of length L. The pitch axis passes through the center of gravity, perpendicular to the page. A thin slice of mass dm at distance x from the axis is highlighted. A second, parallel axis is marked a distance d from the center of gravity."}
+::figure[A rocket seen side-on as a slender rod pitching about its center of gravity. Each slice contributes its mass times the square of its distance $x$ from the axis. The second axis, a distance $d$ away, is for the next section.]{src="figures/rotational-dynamics-rod-inertia.svg" alt="A rocket drawn side-on as a long thin body of length L. The pitch axis passes through the center of gravity, perpendicular to the page. A thin slice of mass dm at distance x from the axis is highlighted. A second, parallel axis is marked a distance d from the center of gravity."}
 
 Try it on the test rocket (1,600 kg, 8 m long): the rod formula gives $\tfrac{1}{12}\times1{,}600\times8^2 \approx 8{,}500\,\text{kg·m}^2$ in pitch, and its data sheet says 9,000, so a crude model gets within about 5%. Now turn the same rocket about its long axis. Every part of it is within 0.6 m of that axis, and as a cylinder of radius 0.6 m its $I$ is only a few hundred kg·m². So a rocket is easy to roll and hard to pitch, and no single number can describe how it resists turning. That's why the attitude part replaces $I$ by a 3×3 [inertia tensor](lesson:inertia-tensor).
 
@@ -181,15 +217,37 @@ Work in the plane square to the two axes. Measure each lump's position $\mathbf 
 
 $$I = \sum m_i\,|\mathbf{r}_i + \mathbf{d}|^2 = \sum m_i r_i^2 + 2\,\mathbf{d}\cdot\sum m_i\mathbf{r}_i + d^2\sum m_i$$
 
-The $\mathbf d$ could come outside the middle sum because it's the same for every lump. Now look at the three sums one at a time. The first is the moment of inertia about the center of mass, $I_\text{cm}$. The last is $d^2$ times the total mass, $md^2$. And the middle one is zero, by the very definition of the center of mass. In [the momentum lesson](lesson:momentum-impulse) that was the mass-weighted average position,
+The $\mathbf d$ could come outside the middle sum because it's the same for every lump.
+
+:::think
+Look at the three sums one at a time, and remember where each $\mathbf r_i$ is measured from. What's left? Write it with the moment of inertia about the center of mass, $I_\text{cm}$, the total mass $m$ and the distance $d$.
+
+```formula
+lhs: I
+answer: Icm + m * d^2
+vars: [Icm, m, d]
+symbols: {Icm: 'I_\text{cm}'}
+catch:
+  - answer: Icm
+    say: One of the three sums is zero, but only one.
+  - answer: Icm - m * d^2
+    say: This says the body is easier to turn about the new axis. The mass is farther from it, on average.
+  - answer: Icm + m * d
+    say: Check the units of the second term.
+```
+
+---
+
+The first is the moment of inertia about the center of mass, $I_\text{cm}$. The last is $d^2$ times the total mass, $md^2$. And the middle one is zero, by the very definition of the center of mass. In [the momentum lesson](lesson:momentum-impulse) that was the mass-weighted average position,
 
 $$\mathbf r_\text{cm} = \frac{\sum m_i\mathbf r_i}{\sum m_i}$$
 
-and we've measured every $\mathbf r_i$ from the center of mass, so in these coordinates $\mathbf r_\text{cm} = 0$, and the sum on top must be zero too. That leaves the [[parallel-axis-theorem]]:
+and we've measured every $\mathbf r_i$ from the center of mass, so in these coordinates $\mathbf r_\text{cm} = 0$, and the sum on top must be zero too. That leaves
 
 $$I = I_\text{cm} + m d^2$$
+:::
 
-We can check it on the rod. About one end the axis is $d = L/2$ from the middle, so
+That's the [[parallel-axis-theorem]]. We can check it on the rod. About one end the axis is $d = L/2$ from the middle, so
 
 $$I = \tfrac{1}{12}mL^2 + m\left(\tfrac{L}{2}\right)^2 = \tfrac{1}{12}mL^2 + \tfrac{3}{12}mL^2 = \tfrac{1}{3}mL^2$$
 
@@ -200,7 +258,7 @@ The test rocket is climbing with 20 kN of thrust when its engine gimbals to 3° 
 
 ---
 
-The chain is torque, then angular acceleration, then angle. The torque comes from the gimbal:
+We're given a force and asked about an angle and a time, so the chain is torque, then angular acceleration, then angle. The torque comes from the gimbal:
 
 $$\tau = F\,\ell\,\sin\delta = 20{,}000 \times 3.0 \times \sin 3^\circ = 3{,}140\,\text{N·m}$$
 
@@ -299,11 +357,15 @@ type: expression
 level: 3
 vars: {g: [1, 20], d: [0.5, 5], L: [2, 20]}
 prompt: |
-  A strongback, the frame that cradles a rocket on the pad, is modeled as a uniform rod of length `L`. It's hinged a distance `d` from its center and held horizontal by a latch. If the latch releases, what is the strongback's angular acceleration at that instant? Give an expression in `g`, `d` and `L`.
+  A strongback, the frame that cradles a rocket on the pad, is modeled as a uniform rod of length $L$. It's hinged a distance $d$ from its center and held horizontal by a latch. If the latch releases, what is the strongback's angular acceleration at that instant?
+lhs: \alpha
+catch:
+  - {answer: g / d, say: "That would be right for all the mass sitting at the center. The rod is spread out."}
+  - {answer: 12 * g * d / L^2, say: "That's the moment of inertia about the rod's own center. What is it turning about?"}
 answer: g*d/(L^2/12 + d^2)
 answerTex: \frac{g\,d}{\tfrac{1}{12}L^2 + d^2}
 hints:
-  - Gravity acts at the center of mass, a horizontal distance `d` from the hinge, and that gives the torque.
+  - Gravity acts at the center of mass, a horizontal distance $d$ from the hinge, and that gives the torque.
   - Use the parallel-axis theorem for the moment of inertia about the hinge, then $\alpha = \tau/I$. The mass should cancel.
 solution: |
   The weight $mg$ acts at the center of mass, which is a horizontal distance $d$ from the hinge, so the torque about the hinge is $\tau = mgd$.
@@ -315,6 +377,148 @@ solution: |
   $$\alpha = \frac{\tau}{I} = \frac{mgd}{\tfrac{1}{12}mL^2 + md^2} = \frac{g\,d}{\tfrac{1}{12}L^2 + d^2}$$
 
   The mass canceled, just as it does in free fall. Two limits are worth trying. With the hinge at the center ($d = 0$) the strongback is balanced and $\alpha = 0$. With the hinge at one end ($d = L/2$) we get $\alpha = 3g/2L$, so the far tip starts off accelerating at $\alpha L = 1.5\,g$, faster than a dropped stone.
+```
+
+```problem
+id: finish-the-mass-properties
+level: 1
+params:
+  me: {range: [0.4, 1], step: 0.1}
+  mt: {range: [6, 12], step: 1}
+  ml: {range: [4, 8], step: 0.5}
+  L: {range: [8, 14], step: 1}
+derived:
+  M: me + mt + ml
+  half: L / 2
+  x: half * (ml - me) / M
+  I0: 1000 * mt * L^2 / 12
+  I1: 1000 * mt * x^2
+  de: half + x
+  dl: half - x
+  Ie: 1000 * me * de^2
+  Il: 1000 * ml * dl^2
+  I: I0 + I1 + Ie + Il
+  mek: me * 1000
+  mtk: mt * 1000
+  mlk: ml * 1000
+prompt: |
+  This one is half done, and you finish it.
+
+  The autopilot people need the pitch moment of inertia of an upper stage about its center of gravity. You model it as three pieces: a full tank, ${{mtk}}\,\text{kg}$ and ${{L}}\,\text{m}$ long, which you treat as a uniform rod, with an engine of ${{mek}}\,\text{kg}$ at its bottom end and a payload of ${{mlk}}\,\text{kg}$ at its top end. The engine and the payload are small enough to count as points.
+
+  **First,** the center of gravity. The payload is heavier than the engine, so it sits above the middle of the tank, and it comes out ${{x}}\,\text{m}$ above.
+
+  **Second,** the tank. About its own middle it has $\tfrac{1}{12}({{mtk}})({{L}})^2 \approx {{I0:e3}}\,\text{kg·m}^2$. But the stage doesn't turn about the middle of the tank, so move the axis: that adds $({{mtk}})({{x}})^2 \approx {{I1:e3}}\,\text{kg·m}^2$.
+
+  **Third,** the engine and the payload. How far is each of them from the center of gravity? Put them in and give the total.
+answer: I
+unit: kg·m²
+hints:
+  - The two ends are ${{half}}\,\text{m}$ from the middle of the tank, but the distances you want start at the center of gravity.
+  - A point mass at a distance $r$ from the axis has $mr^2$.
+solution: |
+  The center of gravity is ${{x}}\,\text{m}$ above the middle of the tank, so the engine is farther from it than half a tank and the payload is closer:
+
+  $$r_\text{engine} = {{half}} + {{x}} \approx {{de}}\,\text{m}, \qquad r_\text{payload} = {{half}} - {{x}} \approx {{dl}}\,\text{m}$$
+
+  As points they have $mr^2$ each:
+
+  $$({{mek}})({{de}})^2 \approx {{Ie:e3}}\,\text{kg·m}^2, \qquad ({{mlk}})({{dl}})^2 \approx {{Il:e3}}\,\text{kg·m}^2$$
+
+  All four parts are now about the same axis, so they add:
+
+  $$I \approx {{I0:e3}} + {{I1:e3}} + {{Ie:e3}} + {{Il:e3}} \approx {{I:e2}}\,\text{kg·m}^2$$
+
+  If the distances had been taken from the middle of the tank, the answer would have been too large. The axis through the center of gravity is the one with the smallest moment of inertia.
+```
+
+```problem
+id: creeping-nose
+level: 2
+params:
+  F: {range: [600, 1000], step: 50}
+  l: {range: [8, 14], step: 1}
+  I: {range: [2, 6], step: 0.5}
+  m: {range: [60, 100], step: 5}
+  t: {choice: [2, 2.5, 3, 4]}
+  d0: {range: [0.15, 0.5], step: 0.05}
+derived:
+  w: round(deg(F * 1000 * l * sind(d0) / (I * 1e6)) * t, 2)
+  wr: rad(w)
+  al: wr / t
+  tau: I * 1e6 * al
+  taukN: tau / 1000
+  arm: tau / (F * 1000)
+  cm: 100 * arm
+  d: asind(arm / l)
+prompt: |
+  An upper stage lit its engine in space, and for the first ${{t}}$ seconds the engine was held pointing exactly along the stage. The recorder shows the pitch rate climbing steadily the whole time, from zero to ${{w}}^\circ$ per second. It should have stayed at zero. There's no air up there to blame, so something in the stage is crooked, and it'll take weeks to find out what.
+
+  | | |
+  |:--|:--:|
+  | Thrust | ${{F}}\,\text{kN}$ |
+  | Mass | ${{m}}\,\text{t}$ |
+  | Moment of inertia in pitch | ${{I}}\times10^6\,\text{kg·m}^2$ |
+  | Gimbal pivot to center of gravity | ${{l}}\,\text{m}$ |
+
+  Another one, built the same way, flies on Friday. What steady engine angle would have kept the nose still?
+answer: d
+unit: "°"
+tolerance: 0.03
+hints:
+  - The recorder tells you an angular acceleration. What does it take to cause one that size?
+  - The engine has to make an equal torque the other way.
+solution: |
+  A rate that climbs steadily means a constant angular acceleration, and that means a constant torque. So find out how big it is, and then ask what engine angle makes one of the same size.
+
+  In radians, ${{w}}^\circ$ is ${{wr:4}}\,\text{rad}$, so
+
+  $$\alpha = \frac{ {{wr:4}} }{ {{t}} } \approx {{al:4}}\,\text{rad/s}^2, \qquad \tau = I\alpha = ({{I}}\times10^6)({{al:4}}) \approx {{taukN:4}}\times10^3\,\text{N·m}$$
+
+  To cancel it the engine has to swing the other way until $F\,\ell\,\sin\delta$ is the same:
+
+  $$\sin\delta = \frac{\tau}{F\,\ell} = \frac{ {{taukN:4}} }{ {{F}}\times{{l}} } \qquad\Longrightarrow\qquad \delta \approx {{d:3}}^\circ$$
+
+  You can also read the torque as a lever arm, $\tau/F$, which is ${{cm:2}}\,\text{cm}$. That's how far the thrust line misses the center of gravity, and it's what I'd send people to look for: an engine mounted a little off, or a payload that isn't where the drawing says. The mass of the stage doesn't come into it.
+```
+
+```problem
+id: flip-the-booster
+level: 2
+params:
+  m: {range: [40, 70], step: 5}
+  L: {range: [36, 44], step: 2}
+  a: {range: [14, 17], step: 1}
+  T: {range: [20, 40], step: 5}
+derived:
+  I: m * 1000 * L^2 / 12
+  th: T / 2
+  al: pi / th^2
+  tau: I * al
+  F: tau / a / 1000
+  once: F / 2
+  w: deg(al * th)
+prompt: |
+  A booster has just let go of the upper stage, and to fly back it has to turn end for end, so that its engines point the way it's going. It has ${{T}}$ seconds to turn through $180^\circ$, and at the end it has to be still again, because the engines are about to light.
+
+  Gas thrusters near the top do the turning. They push sideways on the booster, one way or the other, ${{a}}\,\text{m}$ from its center of gravity, and they're either on or off. The booster has a mass of ${{m}}\,\text{t}$ and is ${{L}}\,\text{m}$ long, and you can treat it as the same all along its length. How much thrust do they need, at least?
+answer: F
+unit: kN
+hints:
+  - A torque that's taken away leaves the booster turning. So how much of the time can be spent speeding up?
+  - It speeds up through the first $90^\circ$ and slows down through the second.
+solution: |
+  The catch is that it has to stop. Turning off the thrusters only leaves it turning at a constant rate, so it takes as long to slow down as it did to speed up. The least thrust that will do is one that's on the whole time: ${{th}}\,\text{s}$ one way, through the first $90^\circ$, and ${{th}}\,\text{s}$ the other way, through the second.
+
+  Starting from rest, $\theta = \tfrac12\alpha t^2$, and $90^\circ$ is $\pi/2$:
+
+  $$\alpha = \frac{2\theta}{t^2} = \frac{\pi}{ {{th}}^2 } \approx {{al:4}}\,\text{rad/s}^2$$
+
+  As a uniform rod the booster has $I = \tfrac{1}{12}mL^2 = \tfrac{1}{12}({{m}}\times10^3)({{L}})^2 \approx {{I:e3}}\,\text{kg·m}^2$. So the torque is $I\alpha \approx {{tau:e3}}\,\text{N·m}$, and at ${{a}}\,\text{m}$ from the center of gravity that takes
+
+  $$F = \frac{ {{tau:e3}} }{ {{a}} }\,\text{N} \approx {{F:3}}\,\text{kN}$$
+
+  Forget about stopping and you'd ask for half as much, ${{once:3}}\,\text{kN}$, and the booster would go past $180^\circ$ at its fastest. Halfway through this one it's turning at ${{w:2}}^\circ$ per second.
 ```
 
 ## Angular momentum
@@ -347,16 +551,27 @@ The figure follows it frame by frame. When the cables are fully unwound the hub 
 
 ::figure[A yo-yo despin, seen along the spin axis. As the cables unwind, angular momentum moves out into the weights; when they are fully out the spacecraft has stopped, and releasing the cables takes the spin away for good.]{src="figures/rotational-dynamics-yoyo-despin.svg" alt="Four frames of a spinning spacecraft seen end-on. First, two small weights are wrapped on its rim and it spins at 36 rpm. Second, the cables unwind and the spin slows. Third, the cables of length l stretch out tangent to the hub, the weights move sideways, and the spacecraft has stopped. Fourth, the cables are let go and the weights fly off."}
 
-:::note
-If you follow the yo-yo despin through with angular momentum *and* kinetic energy both conserved, a surprisingly simple result drops out. A spacecraft of spin inertia $I$ and radius $R$ is stopped completely by weights of total mass $m$ when the cable length is $\sqrt{I/m + R^2}$. The starting spin rate isn't in it: the same cables stop the spacecraft whether it was spinning quickly or slowly.
-:::
+How long do the cables have to be? You'd think it depends on how fast the spacecraft is spinning, so let's find out. Call its spin inertia $I$ and its radius $R$, let the weights have a total mass $m$, and let each cable have a length $\ell$. With the weights still on the rim, the whole assembly has a moment of inertia $J = I + mR^2$ and spins at $\omega_0$. Nothing outside acts on it and nothing rubs, so both the angular momentum $J\omega_0$ and the kinetic energy $\tfrac12 J\omega_0^2$ are conserved. (That's $\tfrac12 mv^2$ added up over a turning body. We'll come to it properly in the next section.)
 
-:::derivation[Where the cable length comes from]
-With the weights (total mass $m$) on the rim, the whole assembly has moment of inertia $J = I + mR^2$ and spins at $\omega_0$. Nothing outside acts on it and nothing rubs, so both the angular momentum $J\omega_0$ and the kinetic energy $\tfrac12 J\omega_0^2$ are conserved.
-
-Now jump to the instant the spacecraft stops (the third frame). Each cable leaves the rim tangentially, at a point on the rim that's now at rest, so each weight swings about that point with its velocity $v$ square to the cable, that is, along the radius. The weight's position from the center is $R$ along the radius plus the cable length $\ell$ along the tangent, and only $\ell$ is a lever arm for a velocity along the radius. The hub isn't moving, so the weights hold all the angular momentum and all the energy:
+Now jump to the instant the spacecraft stops, the third frame. Each cable leaves the rim tangentially, at a point on the rim that's now at rest, so each weight swings about that point with its velocity $v$ square to the cable, that is, along the radius. The weight's position from the center is $R$ along the radius plus the cable length $\ell$ along the tangent, and only $\ell$ is a lever arm for a velocity along the radius. The hub isn't moving, so the weights hold all the angular momentum and all the energy:
 
 $$J\omega_0 = m\,\ell\,v \qquad\qquad \tfrac12 J\omega_0^2 = \tfrac12 m v^2$$
+
+:::think
+That's two equations, and the two things we don't know in them are $v$ and $\ell$. Get rid of $v$. What cable length stops the spacecraft, in terms of $I$, $m$ and $R$?
+
+```formula
+lhs: \ell
+answer: sqrt(I / m + R^2)
+vars: [I, m, R]
+catch:
+  - answer: sqrt(I / m)
+    say: The weights were turning too, back when they sat on the rim. Look at what J is made of.
+  - answer: I / m + R^2
+    say: That's the square of it.
+```
+
+---
 
 The first equation gives $v = J\omega_0/(m\ell)$. Put that into the second:
 
@@ -364,10 +579,10 @@ $$\tfrac12 J\omega_0^2 = \tfrac12 m\left(\frac{J\omega_0}{m\ell}\right)^2 = \fra
 
 Cancel $\tfrac12\omega_0^2$ and one factor of $J$ from both sides, which leaves $1 = J/(m\ell^2)$, so
 
-$$\ell^2 = \frac{J}{m} = \frac{I}{m} + R^2$$
-
-The spin rate canceled, as the note promised. With 3 kg of weights, a radius of about 1 m and 12 m of cable, $I = m(\ell^2 - R^2) \approx 3\times(144 - 1) \approx 430\,\text{kg·m}^2$, the size we found in the puzzle.
+$$\ell^2 = \frac{J}{m} = \frac{I}{m} + R^2 \qquad\Longrightarrow\qquad \ell = \sqrt{\frac{I}{m} + R^2}$$
 :::
+
+The starting spin rate isn't in it. The same cables stop the spacecraft whether it was spinning quickly or slowly, which I wouldn't have guessed. With 3 kg of weights, a radius of about 1 m and 12 m of cable, $I = m(\ell^2 - R^2) \approx 3\times(144 - 1) \approx 430\,\text{kg·m}^2$, the size we found in the puzzle.
 
 The third is the orbit. Gravity pulls a satellite straight toward the center of its planet, along $\mathbf r$. A force along $\mathbf r$ has no lever arm about that center, so it exerts no torque, and $m\,r\,v_\perp$ stays the same all the way around. Where $r$ is small, $v_\perp$ has to be large, and where $r$ is large it has to be small, so the satellite moves fast close to the planet and slowly far from it. That's [[keplers-second-law|Kepler's second law]], and it's the starting point of [the two-body problem](lesson:two-body-problem).
 
@@ -429,6 +644,78 @@ solution: |
   The satellite is slowest where it's farthest out. And notice that we needed nothing about the shape of the orbit beyond the two radii.
 ```
 
+```problem
+id: aim-for-mars
+level: 3
+params:
+  v: {range: [2.6, 3.6], step: 0.1}
+  hp: {choice: [50, 60, 75, 90, 150, 170, 200, 240]}
+derived:
+  mu: 42830
+  k: mu / v^2
+  r0: 3390 + hp
+  b: round(sqrt(r0^2 + 2 * k * r0))
+  hyp: sqrt(k^2 + b^2)
+  r: hyp - k
+  h: r - 3390
+  over: h - 120
+  vp: b * v / r
+prompt: |
+  A spacecraft is coasting toward Mars. It's still so far out that the planet's pull hardly matters, and it's moving at ${{v}}\,\text{km/s}$ relative to Mars. If Mars had no gravity the spacecraft would go by on a straight line and miss the planet's center by ${{b}}\,\text{km}$. Mars does have gravity, of course, and will pull it in closer than that.
+
+  The flight rule says that if it's going to pass within $120\,\text{km}$ of the ground, where the air starts to be a danger to it, you fire the thrusters today. How far above that $120\,\text{km}$ line will it pass? Make it negative if it will go below. ($\mu = 4.283\times10^{13}\,\text{m}^3/\text{s}^2$, $R = 3{,}390\,\text{km}$.)
+answer: over
+unit: km
+abs: 8
+hints:
+  - Mars pulls along the line to its center. So which two quantities keep their value all the way in?
+  - "At the closest point the velocity is square to the radius. Far out, the lever arm of the velocity about the center of Mars is the ${{b}}\\,\\text{km}$."
+  - The energy per kilogram, $v^2/2 - \mu/r$, is in [gravitation](lesson:gravitation). You'll end up with a quadratic for the closest distance.
+solution: |
+  We know about the flight far out and want to know about it at the closest point, and only gravity acts in between. Gravity has no torque about the center of Mars, so the angular momentum keeps its value, and so does the energy. That's two equations for the two things we don't know, the closest distance $r$ and the speed there, $v_r$.
+
+  Far out, the line of flight misses the center by $b = {{b}}\,\text{km}$, so the angular momentum per kilogram is $b\,v$. At the closest point the velocity is square to the radius, so it's $r\,v_r$. And far out the energy per kilogram is all kinetic:
+
+  $$b\,v = r\,v_r \qquad\qquad \frac{v^2}{2} = \frac{v_r^2}{2} - \frac{\mu}{r}$$
+
+  Put $v_r = b v/r$ into the second, then multiply by $2r^2/v^2$ and collect everything on one side:
+
+  $$r^2 + 2\,\frac{\mu}{v^2}\,r - b^2 = 0$$
+
+  With kilometers and seconds, $\mu/v^2 = 42{,}830/{{v}}^2 \approx {{k:5}}\,\text{km}$, and the positive root is
+
+  $$r = \sqrt{ {{k:5}}^2 + {{b}}^2 } - {{k:5}} \approx {{r:.0f}}\,\text{km}$$
+
+  That's from the center. Take off $3{,}390$ and it will pass about ${{h:.0f}}\,\text{km}$ above the ground, which is ${{over:.0f}}\,\text{km}$ from the line, below it if that's negative. In 1999 the Mars Climate Orbiter came in at about $57\,\text{km}$, because one team's software had been reporting impulse in pound-seconds and the other's was reading newton-seconds, and it was never heard from again.
+```
+
+```problem
+id: resize-the-despin
+type: self
+level: 2
+prompt: |
+  You're looking after the yo-yo despin on a probe like the one above: $I = 430\,\text{kg·m}^2$, a radius of $1\,\text{m}$, and $3\,\text{kg}$ of weights on $12\,\text{m}$ cables, meant to stop it from 36 rpm.
+
+  Two things have changed. Extra batteries have added $70\,\text{kg·m}^2$ to its spin inertia, and a bigger spin motor will now bring it to 50 rpm. A colleague has written: "It'll be spinning 50/36 times as fast, so I've ordered cables 50/36 times as long. The batteries are a small change. We can ignore them."
+
+  Write back before the order goes out. Say which of the two changes matters and why, give the length you'd order, and say what the probe would do if it flew with the old $12\,\text{m}$ cables.
+rubric:
+  - The spin rate doesn't matter, because it cancels when angular momentum and energy are both conserved
+  - The batteries do matter, and with 500 kg·m² the cables should be about 13 m (12.9 to 13.0)
+  - The colleague's cables would be about 16.7 m, much too long, and would leave the probe turning backward
+  - With the old cables the weights carry off too little, so the probe is left turning slowly the way it was before
+solution: |
+  Please stop the order. It's the batteries that matter here, and the spin rate doesn't. The length that stops the probe is $\ell = \sqrt{I/m + R^2}$, and the starting rate isn't in it. A faster probe has more spin to get rid of, but its weights also fly out faster and carry off more, in the same proportion.
+
+  The spin inertia is in it. With the batteries it's $430 + 70 = 500\,\text{kg·m}^2$, so
+
+  $$\ell = \sqrt{\frac{500}{3} + 1^2} \approx 12.9\,\text{m}$$
+
+  I'd order that, about a meter more than we had. The cables in your order would be $16.7\,\text{m}$. That's far too long, so the hub would come to a stop before they'd run out, and the weights would then start it turning backward.
+
+  If we flew the old $12\,\text{m}$ cables, they'd run out a little too soon, while the hub still had some spin left, and the probe would go on turning slowly in the same direction. (If you do the two balances again without assuming that the hub has stopped, you get about 4 rpm left out of 50.) If we'd rather keep the cables, slightly heavier weights would do the job too.
+```
+
 ## Energy of rotation
 
 A spinning body has kinetic energy even when it isn't going anywhere, because every piece of it is moving. To find how much, add up $\tfrac12 mv^2$ over the pieces. Each moves at $v = r\omega$, so each contributes $\tfrac12 m r^2\omega^2$, and $\omega$ is the same for all of them, so it comes outside the sum and the same $\sum mr^2$ turns up again:
@@ -447,11 +734,162 @@ That fills in the last line of the correspondence between the two kinds of motio
 | momentum $p = mv$, with $F = dp/dt$ | angular momentum $L = I\omega$, with $\tau = dL/dt$ |
 | kinetic energy $\tfrac12 mv^2$ | kinetic energy $\tfrac12 I\omega^2$ |
 
-The correspondence breaks in one place. A body's mass is fixed, but its moment of inertia isn't, because the body can change shape. Watch what that does to the energy. Since $L = I\omega$, we can write $\omega = L/I$ and put it into the energy:
+The correspondence breaks in one place. A body's mass is fixed, but its moment of inertia isn't, because the body can change shape.
+
+:::think
+A spinning spacecraft pushes out its booms. No torque acts on it, so $L$ stays what it was, and $I$ goes up. Write the kinetic energy with $L$ and $I$ only. Which way does it go? And what has become of the difference?
+
+```formula
+lhs: K_\text{rot}
+answer: L^2 / (2 * I)
+vars: [L, I]
+catch:
+  - answer: L^2 / I
+    say: Where's the ½ of the kinetic energy?
+  - answer: I * L^2 / 2
+    say: You put L in the place of the spin rate. L is I times the spin rate.
+```
+
+---
+
+Since $L = I\omega$, we can write $\omega = L/I$ and put it into the energy:
 
 $$K_\text{rot} = \tfrac12 I\left(\frac{L}{I}\right)^2 = \frac{L^2}{2I}$$
 
 Now hold $L$ fixed, as it is when no torque acts, and make $I$ bigger. The kinetic energy goes *down*. So when a spinning spacecraft deploys its booms, its angular momentum is conserved but its kinetic energy isn't, and the difference ends up as heat in the hinges and dampers that let the booms out.
+:::
+
+```problem
+id: toppling-lander
+level: 3
+cases:
+  - {body: the Moon, g: 1.62}
+  - {body: Mars, g: 3.71}
+params:
+  m: {range: [800, 2000], step: 100}
+  h: {range: [1.6, 2.6], step: 0.2}
+  b: {range: [1.4, 2.2], step: 0.2}
+  rg: {choice: [0.9, 1, 1.1, 1.2]}
+  f: {choice: [0.6, 0.7, 0.8, 1.2, 1.35, 1.5]}
+derived:
+  I0: round(m * rg^2, -2)
+  s2: h^2 + b^2
+  s: sqrt(s2)
+  d: s - h
+  shift: m * s2
+  I: I0 + shift
+  vm: sqrt(2 * I * g * d / m) / h
+  w: round(f * vm, 1)
+  left: vm - w
+  gap: abs(left)
+require: gap > 0.2
+prompt: |
+  A lander is about to touch down, and it's still drifting sideways. One foot catches on a rock and stops dead, and the rest of the lander keeps going and starts to turn over that foot. Landers have ended up on their sides this way. We'll find out how much drift one can stand.
+
+  Take the lander as rigid and upright, with its engine off, and count only the sideways motion.
+steps:
+  - ask: |
+      The lander has a mass $m$ and its center of gravity is a height $h$ above the ground. About the foot that catches, its moment of inertia is $I$. It was drifting at a speed $v$. How fast is it turning just after the foot has caught?
+    lhs: \omega
+    answer: m * v * h / I
+    vars: [m, v, h, I]
+    catch:
+      - {answer: v * sqrt(m / I), say: "That keeps the kinetic energy the same, and a foot slamming into a rock doesn't. What can't the force at the foot change?"}
+      - {answer: v / h, say: "That's for a lander whose whole mass is straight above the foot. Look for something that stays the same through the catch."}
+      - {answer: m * v / I, say: "Check the units. The momentum needs its lever arm."}
+    hints:
+      - The rock pushes on the foot with a force nobody knows. About which point does that force have no torque?
+    solution: |
+      The rock's force acts at the foot, so it has no torque about the foot, and the catch is over too quickly for the weight to do much. So the angular momentum about the foot is the same before and after. Before, it's $m\,v$ times the lever arm, and the line the center of gravity moves along passes a height $h$ above the foot. After, it's $I\omega$:
+
+      $$m v h = I\omega \qquad\Longrightarrow\qquad \omega = \frac{m v h}{I}$$
+  - ask: |
+      It falls over if its center of gravity gets past the point straight above the foot. To get there, the center of gravity has to rise by some height $d$. What's the fastest drift that doesn't tip it over?
+    lhs: v
+    answer: sqrt(2 * I * g * d / m) / h
+    vars: [I, g, d, m, h]
+    catch:
+      - {answer: sqrt(2 * g * d), say: "That uses all the kinetic energy it had before the catch. How much is left just after?"}
+      - {answer: sqrt(2 * m * g * d / I), say: "That's the fastest it may be turning. Now go back to the drift."}
+    hints:
+      - From here on nothing is lost, so the kinetic energy of the rotation turns into height.
+    solution: |
+      After the catch it turns about the foot with kinetic energy $\tfrac12 I\omega^2$, and to reach the top that has to pay for a rise $d$. In the limiting case it only just gets there:
+
+      $$\tfrac12 I\omega^2 = m g d$$
+
+      Put in $\omega = m v h/I$, so that the left side is $m^2v^2h^2/2I$, and solve for the speed:
+
+      $$v = \frac1h\sqrt{\frac{2 I g d}{m}}$$
+  - ask: |
+      Now the lander is ${{m}}\,\text{kg}$ and is going to {{body}}, where $g = {{g}}\,\text{m/s}^2$. Its center of gravity is ${{h}}\,\text{m}$ above the ground, and each foot is ${{b}}\,\text{m}$ out to the side of it. About its center of gravity its moment of inertia is ${{I0}}\,\text{kg·m}^2$.
+
+      The guidance people promise that the drift at touchdown will never be more than ${{w}}\,\text{m/s}$. How much margin does that leave? Make it negative if the lander could tip over.
+    answer: left
+    unit: m/s
+    abs: 0.05
+    hints:
+      - The formula wants the moment of inertia about the foot, and you've been given it about the center of gravity. How far apart are the two?
+      - At the top of the swing the center of gravity is straight above the foot, at the full distance between them.
+    solution: |
+      The formula needs $I$ about the foot and the rise $d$, and both come from the distance between the foot and the center of gravity:
+
+      $$\sqrt{ {{h}}^2 + {{b}}^2 } \approx {{s}}\,\text{m}, \qquad d = {{s}} - {{h}} \approx {{d:4}}\,\text{m}$$
+
+      The parallel-axis theorem moves the axis to the foot:
+
+      $$I = {{I0}} + ({{m}})({{h}}^2 + {{b}}^2) = {{I:5}}\,\text{kg·m}^2$$
+
+      and then
+
+      $$v = \frac{1}{ {{h}} }\sqrt{\frac{2({{I:5}})({{g}})({{d:4}})}{ {{m}} }} \approx {{vm:3}}\,\text{m/s}$$
+
+      Against ${{w}}\,\text{m/s}$ that leaves ${{left:.2f}}\,\text{m/s}$. If it's negative, set the feet wider or bring the center of gravity down. The speed goes as $\sqrt g$, so the same lander on the Earth could stand a good deal more, and a drift test done here would flatter it.
+```
+
+```problem
+id: spin-window
+level: 3
+params:
+  I1: {range: [200, 600], step: 50}
+  k: {choice: [1.5, 2, 2.5, 3]}
+  n: {range: [8, 16], step: 1}
+  f: {choice: [0.75, 0.82, 0.88, 1.12, 1.2, 1.3]}
+derived:
+  I2: I1 * k
+  lo: n * I2 / I1
+  E: round(0.5 * I1 * (f * lo * 2 * pi / 60)^2 * (1 - 1 / k), -1)
+  share: 1 - I1 / I2
+  w: sqrt(2 * E / (I1 * share))
+  hi: w * 60 / (2 * pi)
+  wide: hi - lo
+  gap: abs(wide)
+require: gap > 1.2
+prompt: |
+  A probe gets spun up before it's let go, and a little later it swings out its booms, which raises its moment of inertia about the spin axis from ${{I1}}$ to ${{I2}}\,\text{kg·m}^2$.
+
+  With the booms out it must still be turning at ${{n}}\,\text{rpm}$ or more, or it won't hold its direction. And as the booms swing out, the dampers in their hinges get hot. They can take ${{E}}\,\text{J}$ altogether, and nothing else will soak up the energy the spin loses.
+
+  The launch crew ask you for the range of spin rates to aim for before the booms go out. How wide is it? Make it negative if no rate will do.
+answer: wide
+unit: rpm
+abs: 0.3
+hints:
+  - One requirement sets the slowest rate you can start with, and the other sets the fastest.
+  - When the booms go out the angular momentum stays the same. Does the kinetic energy?
+solution: |
+  Each requirement gives one end of the range. Turn both into a spin rate *before* the booms go out, since that's what the crew can set.
+
+  The slow end comes from the angular momentum, which doesn't change. To be left with ${{n}}\,\text{rpm}$ the probe has to start with
+
+  $${{n}}\times\frac{ {{I2}} }{ {{I1}} } = {{lo}}\,\text{rpm}$$
+
+  The fast end comes from the energy. Since $K = L^2/2I$ and $L$ is fixed, the energy falls to $I_1/I_2$ of what it was, and the dampers get the rest, a fraction $1 - {{I1}}/{{I2}} \approx {{share:4}}$ of it. So
+
+  $$\tfrac12({{I1}})\,\omega^2 \times {{share:4}} = {{E}} \qquad\Longrightarrow\qquad \omega \approx {{w:4}}\,\text{rad/s}$$
+
+  which is ${{hi:4}}\,\text{rpm}$. The range runs from ${{lo}}$ up to ${{hi:4}}\,\text{rpm}$, so it's ${{wide:.1f}}\,\text{rpm}$ wide. If that's negative, the two requirements can't both be met, and you'd have to ask for bigger dampers, or for thrusters to put some spin back after the booms are out.
+```
 
 :::aside[Explorer 1 falls over]
 The first American satellite, Explorer 1 (1958), was a pencil-shaped craft set spinning about its long axis, the axis of *smallest* $I$. Soon after launch it was tumbling end over end. Its flexible whip antennas had been flexing and turning a little of the rotational energy into heat, and for a fixed $L$ the state with the least energy is rotation about the axis of *largest* $I$, as $K_\text{rot} = L^2/2I$ shows. The same behavior comes back in [Euler's equations](lesson:eulers-equations).

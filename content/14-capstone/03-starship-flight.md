@@ -4,24 +4,32 @@ title: Starship Flight Profile
 summary: One test flight of Starship followed from liftoff to landing, from hot staging and the booster's return
   to the ship's belly-first descent and landing flip, with the physics of each phase taken from earlier parts of
   the course.
-minutes: 45
+minutes: 95
 prereqs:
   - starship-architecture
   - landing-guidance
   - thermal-protection
   - tvc-control
 exercises:
-  - reentry
-  - powered-descent
-  - tvc-control
-  - booster-recovery
-  - aero-forces
+  - starship-architecture
+  - rocket-equation
   - landing-guidance
+  - powered-descent
+  - aero-forces
+  - rocket-6dof
 objectives:
-  - Explain hot staging and estimate what it gains and what it costs
-  - Analyze the booster's return and catch as a guidance problem with tight terminal constraints
-  - Analyze the ship's belly-first entry as drag and heating management, and estimate its terminal velocity
-  - Analyze the landing flip as rigid-body dynamics with thrust vectoring, and estimate the time available
+  - Explain hot staging, estimate what it gains and what it costs, and say how heavy its hardware may be
+  - Analyze the booster's return and catch as a guidance problem with tight terminal constraints, and decide when it has to divert
+  - Explain why the ship comes down belly first, estimate its terminal velocity, and read its mass from the speed it falls at
+  - Analyze the landing flip as rigid-body dynamics with thrust vectoring, and size the thrust and the height it needs
+practice:
+  - finish-the-ring
+  - bellyflop-terminal
+  - go-or-divert
+  - hoverslam-into-the-arms
+  - height-to-spare
+  - thrust-for-the-flip
+  - flip-with-time-to-spare
 terms:
   - belly-flop-maneuver
   - flip-and-burn
@@ -118,6 +126,45 @@ rubric:
   - Costs fall on the booster, whose mass costs ~0.08 t of payload per metric ton; gains fall on the ship's Δv, worth ~8 t per 100 m/s
 solution: |
   Hot staging gets rid of the coast between the two burns. With no coast there's no stretch of time in which gravity takes speed off the vehicle while nothing is pushing, and the ship's own engines settle its propellant, so it doesn't need any separate settling thrust. A coast of several seconds is worth a few tens of m/s, and that's a few metric tons of ship payload. The price is a vented ring on top of the booster, heating and pressure loads from the ship's exhaust on the booster's dome, and a messier separation for the control systems to handle. Nearly all of that cost lands on the booster as mass and complexity, where a metric ton costs only about 0.08 t of payload, while the benefit is Δv on the ship, where 100 m/s is worth about 8 t. It's that lopsidedness that makes the trade pay.
+```
+
+```problem
+id: finish-the-ring
+level: 2
+params:
+  t: {range: [5, 9], step: 1}
+  gam: {range: [25, 40], step: 1}
+derived:
+  dv: 9.6 * sind(gam) * t
+  gain: dv / 12.9
+  E: exp(2000 / 3207) - 1
+  home: 0.13 * E
+  per: 0.083 + home
+  ring: gain / per
+prompt: |
+  This one is half done, and you finish it.
+
+  A vehicle like Starship is being drawn up, and the ring for hot staging keeps getting heavier. How heavy may it become before the vehicle would do better to stage cold?
+
+  **First,** what hot staging saves. A cold-staged version would coast for ${{t}}\,\text{s}$ at ${{gam}}°$, where $g = 9.6\,\text{m/s}^2$, and lose ${{dv:3}}\,\text{m/s}$. A metric ton of payload costs about $12.9\,\text{m/s}$, so the coast is worth ${{gain:3}}\,\text{t}$ of payload.
+
+  **Second,** what the ring costs on the way up. It's dry mass on the booster, and each metric ton of that costs 0.083 t of payload.
+
+  **Third,** the ring stays on the booster and flies home with it. The trip home takes $2{,}000\,\text{m/s}$ at an exhaust velocity of $3{,}207\,\text{m/s}$, and every metric ton of propellant kept aboard at staging costs 0.13 t of payload. Put that in, and find the heaviest ring that still breaks even.
+answer: ring
+unit: t
+tolerance: 0.03
+hints:
+  - How much more propellant does the booster need for the trip home if it's one metric ton heavier when it lands?
+  - "Each metric ton of ring costs payload twice: once for itself, and once for the propellant that brings it back."
+solution: |
+  A booster that lands one metric ton heavier needs $e^{2{,}000/3{,}207} - 1 = {{E:3}}\,\text{t}$ more propellant for the trip, and that has to be aboard at staging. It costs ${{E:3}} \times 0.13 \approx {{home:3}}\,\text{t}$ of payload.
+
+  So a metric ton of ring costs $0.083 + {{home:3}} \approx {{per:3}}\,\text{t}$ of payload in all, more than twice what the sensitivity table says. The ring breaks even at
+
+  $$\frac{ {{gain:3}} }{ {{per:3}} } \approx {{ring:3}}\,\text{t}$$
+
+  You could also drop the ring after staging and leave out the third step. Then it might be about twice as heavy, but you'd be throwing hardware away again, and buying a new ring for every flight.
 ```
 
 ## Bringing the booster home to the tower
@@ -225,6 +272,91 @@ solution: |
   Halve $t_{go}$ and the command quadruples, which is why the errors have to be gone before the last few seconds.
 ```
 
+```problem
+id: go-or-divert
+level: 3
+params:
+  th: {range: [4, 9], step: 0.5}
+  e: {range: [4, 12], step: 0.5}
+  T: {range: [8, 14], step: 1}
+  w: {range: [0.6, 2.2], step: 0.1}
+derived:
+  gt: 9.81 * tand(th)
+  tmin: sqrt(6 * e / gt)
+  a1: 6 * e / T^2
+  a2: 4 * w / T
+  a: a1 + a2
+  tilt: atand(a / 9.81)
+  tilt0: atand(a1 / 9.81)
+  left: th - tilt
+require: [abs(left) > 0.35, tmin < T - 0.5]
+prompt: |
+  A booster is coming down beside its tower at a steady speed, so the upward part of its thrust just holds up its weight. It steers sideways by leaning, and this close to the tower the flight rules don't let it lean by more than an angle $\theta_{\max}$. If it can't get to the catch point within that limit, it has to turn away. You're writing the check that decides. Guidance flies the polynomial law, whose sideways acceleration changes at a steady rate until the catch.
+steps:
+  - ask: |
+      The booster is a distance $\Delta x$ to one side of the catch point and isn't moving sideways. What's the least time to go with which it can still arrive there at rest?
+    lhs: t_{go}
+    answer: sqrt(6 * dx / (g * tan(th)))
+    vars: {dx: [2, 12], g: [9, 10], th: [0.05, 0.2]}
+    symbols: {dx: \Delta x, th: "\\theta_{\\max}"}
+    catch:
+      - {answer: 6 * dx / (g * tan(th)), say: "That's the square of it."}
+      - {answer: sqrt(2 * dx / (g * tan(th))), say: "That gets it there, at full speed. It has to arrive at rest."}
+      - {answer: sqrt(6 * dx / (g * sin(th))), say: "The upward part of the thrust holds up the weight. Which ratio does that make of the sideways part?"}
+    hints:
+      - The law asks for the most at the start. How much sideways acceleration does a lean of $\theta_{\max}$ give?
+    solution: |
+      The upward part of the thrust balances the weight, so a lean of $\theta$ gives a sideways acceleration $g\tan\theta$. The law asks for $6\,\Delta x/t_{go}^2$ at the start, and less after that until it brakes just as hard at the end. Set the two equal:
+
+      $$t_{go} = \sqrt{\frac{6\,\Delta x}{g\tan\theta_{\max}}}$$
+  - ask: |
+      The limit is ${{th}}°$ and the booster is ${{e}}\,\text{m}$ off. Until how many seconds before the catch can the correction still wait? Use $g = 9.81\,\text{m/s}^2$.
+    answer: tmin
+    unit: s
+    tolerance: 0.02
+    solution: |
+      $$t_{go} = \sqrt{\frac{6 \times {{e}} }{9.81 \times \tan {{th}}°}} \approx {{tmin:3}}\,\text{s}$$
+  - ask: |
+      Now the wind has got hold of it. There are ${{T}}\,\text{s}$ to go, the booster is ${{e}}\,\text{m}$ off, and it's drifting further away at ${{w}}\,\text{m/s}$. How many degrees of lean does it have to spare? Make it negative if it has to turn away.
+    answer: left
+    unit: °
+    abs: 0.12
+    hints:
+      - Go back to the full law. Which term was zero before?
+      - The drift points away from the target, so both terms ask for a push the same way.
+    solution: |
+      The velocity term, $4v/t_{go}$, was zero before. The drift is away from the catch point, so the law has to undo it as well as cover the distance, and the two terms add:
+
+      $$a = \frac{6 \times {{e}} }{ {{T}}^2 } + \frac{4 \times {{w}} }{ {{T}} } \approx {{a1:3}} + {{a2:3}} \approx {{a:3}}\,\text{m/s}^2$$
+
+      That takes a lean of $\arctan({{a:3}}/9.81) \approx {{tilt:.2f}}°$, against the ${{th}}°$ allowed, so there's ${{left:.2f}}°$ to spare, and a negative number means it's time to turn away.
+
+      Without the drift it would have needed only ${{tilt0:.2f}}°$. So the check has to look at the sideways speed as well as the distance, and a real one would keep some lean in hand for the next gust.
+```
+
+```problem
+id: hoverslam-into-the-arms
+type: self
+level: 3
+prompt: |
+  A colleague writes: "Falcon 9 boosters can't hover, and they've landed hundreds of times. So why does Super Heavy waste propellant hanging in front of the tower? Time the burn to end exactly at the arms, the way Falcon does, and we save all of that."
+
+  Suppose the hanging takes 10 s. The booster weighs 250 t at the catch, its exhaust velocity is $3{,}207\,\text{m/s}$, the whole trip home is about $2{,}000\,\text{m/s}$ without the hover, and a metric ton kept aboard at staging costs about 0.13 t of payload.
+
+  Write your reply. Put a number on what the hover costs in payload, and explain what it buys that a landing pad doesn't need.
+rubric:
+  - Ten seconds of hovering costs about 100 m/s of Δv, about 8 t of propellant at the catch and about 15 t at staging
+  - That's about 2 t of payload, a couple of percent
+  - A timed burn controls the height and the vertical speed at one instant, but the catch also fixes the sideways position, the sideways speed and the moment the arms close
+  - Late corrections cost acceleration as one over the square of the time to go, so the hover's extra seconds are what make the errors cheap to remove
+solution: |
+  You're right that it isn't free. Holding the booster still for 10 s costs $9.81 \times 10 \approx 98\,\text{m/s}$, which at the catch is $250\,(e^{98/3{,}207} - 1) \approx 7.8\,\text{t}$ of propellant. That propellant has to be brought home first, so at staging it's $7.8 \times e^{2{,}000/3{,}207} \approx 14.5\,\text{t}$, and at 0.13 t each that's about 1.9 t of payload. Call it 2%.
+
+  Here's what we get for it. Falcon's burn is timed so that the speed reaches zero at the deck. A meter or two to the side doesn't matter there, because the ship is wide and the legs spread the load. The arms need the booster at one point, to about a meter, hardly moving sideways, while they close on it. A sideways error of $\Delta x$ takes an acceleration of $6\,\Delta x/t_{go}^2$ to remove. With one second left, a meter takes $6\,\text{m/s}^2$ and a lean of more than 30°, beside a tower. With ten seconds left it takes $0.06\,\text{m/s}^2$ and a third of a degree.
+
+  A timed burn has no seconds to give. If it's going wrong at the end, the engines can't hold the booster there while it's put right. Two percent of the payload seems a fair price for not hitting the tower. I would try to make the hover shorter, though, as the flights show how small the errors really are.
+```
+
 ## The ship comes home belly-first
 
 The ship comes back from nearly orbital speed, and before it's anything else that's a heating problem. Take the two results from [reentry](lesson:reentry) for a simple ballistic entry at speed $v_E$ and flight-path angle $\gamma$, in an atmosphere of scale height $H$, with $r_n$ the nose radius, $k$ a constant, and $e$ the base of natural logarithms:
@@ -309,6 +441,36 @@ $$M_c = F\,l_{cg}\sin\delta$$
 
 ::figure[The ship partway through its flip. The gimbaled thrust passes to one side of the center of gravity, and its sideways part, acting at the lever arm $l_{cg}$, is the moment that swings the nose up.]{src="figures/starship-flight-flip-torque.svg" alt="The ship tilted 35 degrees, nose up and to the right, with its center of gravity marked. At the tail, the engine is gimbaled by a small angle delta from the ship's axis; the thrust arrow F points along the engine, slightly off the axis. A dimension line along the axis marks the lever arm, from the gimbal to the center of gravity. A curved arrow around the center of gravity, labeled with the control moment, F times the lever arm times the sine of delta, turns the nose upward."}
 
+A gimbaled engine that turns the ship also has to stop it turning, or it'll swing straight past the vertical. The quickest way is to gimbal fully one way for the first half of the angle, and fully the other way for the second.
+
+:::think
+Say the engines can give the ship an angular acceleration $\alpha$ in either direction. It starts at rest, turns through an angle $\theta$, speeding up for the first half of it and braking for the second, and ends at rest. How long does that take?
+
+```formula
+lhs: t
+answer: 2 * sqrt(theta / alpha)
+vars: [theta, alpha]
+symbols: {theta: \theta, alpha: \alpha}
+catch:
+  - answer: sqrt(2 * theta / alpha)
+    say: That gets it through the angle at full speed, and it keeps on turning. Half of the angle is for stopping.
+  - answer: sqrt(theta / alpha)
+    say: That's the time for the first half. How long does the second half take?
+```
+
+---
+
+It brakes exactly as hard as it sped up, so each half takes the same time, $t/2$. In the first half it starts from rest with a constant angular acceleration, so the angle it turns through is
+
+$$\frac{\theta}{2} = \tfrac12\alpha\left(\frac{t}{2}\right)^2 = \frac{\alpha\,t^2}{8}$$
+
+Multiply both sides by 8 and divide by $\alpha$, and $t^2 = 4\theta/\alpha$, so
+
+$$t = 2\sqrt{\frac{\theta}{\alpha}}$$
+:::
+
+The angular acceleration $\alpha$ is $\ddot\theta$, the control moment divided by the moment of inertia. So let's find both for the ship.
+
 :::example[How long does the flip take?]
 None of these numbers is published, so treat them all as assumptions. Two engines at 60% of 2,300 kN give $F = 2{,}760\,\text{kN}$. The gimbal angle is $\delta = 10°$, the engines are $l_{cg} = 20\,\text{m}$ below the center of gravity, and the 140 t ship is treated as a uniform rod 50 m long. Estimate the time it takes to rotate through 90°, speeding up the rotation for the first half and braking it for the second.
 
@@ -324,11 +486,7 @@ $$M_c = F\,l_{cg}\sin\delta = 2.76\times10^6 \times 20 \times \sin 10° = 9.6\ti
 
 Divide the moment by the inertia and the angular acceleration is $\ddot\theta = M_c/I = 0.33\,\text{rad/s}^2$. (In the terms of the [TVC lesson](lesson:tvc-control), the control effectiveness is $\mu_c = F l_{cg}/I \approx 1.9\,\text{s}^{-2}$ per radian of gimbal.)
 
-Now the time. The ship speeds up its rotation through the first 45° and slows it through the other 45°, and since it brakes exactly as hard as it sped up, each half takes the same time, $t/2$. In the first half it starts from rest with a constant angular acceleration, so the angle it turns through is
-
-$$\frac{\theta}{2} = \tfrac12\ddot\theta\left(\frac{t}{2}\right)^2 = \frac{\ddot\theta\,t^2}{8}$$
-
-Multiply both sides by 8 and divide by $\ddot\theta$, and $t^2 = 4\theta/\ddot\theta$. A right angle is $\theta = \pi/2$, so
+Now the time. The ship speeds up its rotation through the first 45° and slows it through the other 45°, which is the case we've just worked out. A right angle is $\theta = \pi/2$, so
 
 $$t = 2\sqrt{\frac{\theta}{\ddot\theta}} = 2\sqrt{\frac{\pi/2}{0.33}} \approx 4.4\,\text{s}$$
 
@@ -375,11 +533,94 @@ solution: |
   Notice how weakly the time depends on the moment: doubling the gimbal moment cuts the time only by a factor of $\sqrt2$.
 ```
 
+```problem
+id: thrust-for-the-flip
+level: 3
+params:
+  m: {range: [130, 150], step: 5}
+  v: {range: [68, 84], step: 2}
+  H: {range: [560, 700], step: 10}
+  tf: {range: [3.9, 5.2], step: 0.1}
+  l: {range: [17, 21], step: 1}
+  d: {range: [8, 11], step: 1}
+derived:
+  I: m * 1000 * 2500 / 12
+  Ft: 4 * (pi / 2) * I / (tf^2 * l * sind(d)) / 1000
+  fall: v * tf
+  left: H - fall
+  a: v^2 / (2 * left)
+  Fb: m * (a + 9.81)
+  F: max(Ft, Fb)
+  gap: abs(Ft / Fb - 1)
+  Ishow: I / 1e7
+require: [gap > 0.08, left > 150, F < 5000]
+prompt: |
+  How much thrust does a ship need for its landing? The engines have two jobs, one after the other. They turn the ship upright, and then they stop it.
+steps:
+  - ask: |
+      The engines sit a distance $l$ from the center of gravity and are gimbaled by $\delta$. The ship has a moment of inertia $I$ and has to turn through an angle $\theta$ in a time $t$, speeding up through the first half and braking through the second. How much thrust does that take?
+    lhs: F
+    answer: 4 * theta * I / (t^2 * l * sin(d))
+    vars: {theta: [1, 2], I: [1, 4], t: [3, 6], l: [15, 25], d: [0.1, 0.3]}
+    symbols: {theta: \theta, d: \delta}
+    catch:
+      - {answer: 2 * theta * I / (t^2 * l * sin(d)), say: "That turns it through the angle and leaves it spinning. Half of the angle is for stopping."}
+      - {answer: 4 * theta * I / (t^2 * l * cos(d)), say: "Which part of the thrust turns the ship, the part along the axis or the part across it?"}
+      - {answer: 4 * theta * I / (t^2 * l), say: "Only a part of the thrust turns the ship. Which part?"}
+    hints:
+      - Solve $t = 2\sqrt{\theta/\alpha}$ for the angular acceleration, and then find the moment and the thrust.
+    solution: |
+      Turning $t = 2\sqrt{\theta/\alpha}$ around gives $\alpha = 4\theta/t^2$. The moment that takes is $I\alpha$, and the engines give $F\,l\sin\delta$, so
+
+      $$F = \frac{4\,\theta\,I}{t^2\,l\sin\delta}$$
+
+      The time is squared. Take 10% off the time and the thrust has to go up by more than 20%.
+  - ask: |
+      A ${{m}}\,\text{t}$ ship falls belly first at a steady ${{v}}\,\text{m/s}$ and lights its engines ${{H}}\,\text{m}$ up. It has to be vertical after ${{tf}}\,\text{s}$, and stop at the ground. It behaves as a uniform rod $50\,\text{m}$ long. The engines are ${{l}}\,\text{m}$ from its center of gravity and are gimbaled by ${{d}}°$ for the turn, and they give the same thrust from start to finish. Assume that it doesn't slow down during the flip, and use $g = 9.81\,\text{m/s}^2$. What's the least thrust that does both jobs?
+    answer: F
+    unit: kN
+    tolerance: 0.03
+    hints:
+      - There's a thrust that's enough for the turn, and another that's enough for the stop. Find both.
+      - How much height is left when the ship is upright?
+    solution: |
+      **The turn.** The moment of inertia is $I = mL^2/12 = {{m}}\times10^3 \times 50^2/12 \approx {{Ishow:4}}\times10^7\,\text{kg·m}^2$, and a right angle is $\pi/2$:
+
+      $$F = \frac{4 \times (\pi/2) \times {{Ishow:4}}\times10^7}{ {{tf}}^2 \times {{l}} \times \sin {{d}}°} \approx {{Ft:3}}\times10^3\,\text{N}$$
+
+      **The stop.** By the time it's upright the ship has fallen ${{v}} \times {{tf}} \approx {{fall:3}}\,\text{m}$ and has ${{left:3}}\,\text{m}$ left. Stopping in that takes $a = {{v}}^2/(2 \times {{left:3}}) \approx {{a:3}}\,\text{m/s}^2$, and the engines have to hold up the weight as well:
+
+      $$F = m\,(a + g) = {{m}} \times ({{a:3}} + 9.81) \approx {{Fb:3}}\,\text{kN}$$
+
+      The ship needs the larger of the two, ${{F:3}}\,\text{kN}$. Which one it is tells you what to change. If the turn decides, a bigger gimbal angle or a slower flip would help, and if the stop decides, light the engines higher up.
+```
+
 ## The height budget
 
 From the example, $t = 2\sqrt{\theta/\ddot\theta}$ with $\ddot\theta = M_c/I$, so the flip time grows only as the square root of $I/M_c$. Doubling the moment shortens the flip by a factor of $\sqrt 2$, not 2. That matters, because the flip uses up height, and the ship doesn't have much.
 
-How much does it use? Falling at 75 m/s, the ship drops about 330 m during a 4.4 s flip. Then it's upright, and the same 2,760 kN pushes up on 140 t. On its own that would give $2{,}760/140 = 19.7\,\text{m/s}^2$ (kilonewtons over metric tons comes out in m/s²), but gravity is pulling down at the same time, so the net deceleration is
+:::think
+The ship is falling at a steady speed $v$. Its flip takes a time $t_f$, and to be safe we'll say it doesn't slow down at all while it turns. Then it's upright, and a thrust $F$ brakes its mass $m$ to a stop. How high up must the engines light?
+
+```formula
+lhs: h
+answer: v * tf + v^2 / (2 * (F / m - g))
+vars: {v: [60, 90], tf: [3, 6], F: [2500, 4500], m: [120, 160], g: [9, 10]}
+symbols: {tf: t_f}
+catch:
+  - answer: v * tf + v^2 * m / (2 * F)
+    say: The thrust isn't the only force on it while it brakes. What's still pulling it down?
+  - answer: v^2 / (2 * (F / m - g))
+    say: That's the braking. How far does it fall while it's still turning?
+  - answer: v * tf + v^2 / (2 * (F / m + g))
+    say: Does gravity help with the braking, or get in its way?
+```
+
+---
+
+There are two pieces. During the flip the ship falls $v\,t_f$. At $75\,\text{m/s}$, a 4.4 s flip uses about 330 m.
+
+Then the thrust pushes up on the ship. On its own our 2,760 kN would give 140 t an acceleration of $2{,}760/140 = 19.7\,\text{m/s}^2$ (kilonewtons over metric tons comes out in m/s²), but gravity is pulling down at the same time, so the net deceleration is
 
 $$a = \frac{F}{m} - g = 19.7 - 9.8 \approx 9.9\,\text{m/s}^2$$
 
@@ -387,7 +628,14 @@ To find the distance it needs to stop, use $v^2 = 2as$ with the final speed zero
 
 $$s = \frac{v^2}{2a} = \frac{75^2}{2 \times 9.9} \approx 280\,\text{m}$$
 
-Add the two together and the engines have to light roughly 600 m up. The drawing puts the pieces to scale.
+Together,
+
+$$h = v\,t_f + \frac{v^2}{2\,(F/m - g)}$$
+
+and the engines have to light roughly 600 m up.
+:::
+
+The drawing puts the pieces to scale.
 
 ::figure[The last 600 m of the descent, with heights to scale. The flip uses about 330 m and the braking burn about 280 m, so the engines must light roughly 600 m up.]{src="figures/starship-flight-last-600-m.svg" alt="A height scale from 0 to 600 meters. At about 614 meters the ship falls belly first at 75 meters per second. Partway down it is tilted 45 degrees with its engines lit. At about 284 meters it is upright and braking, and it reaches the ground upright. A bracket marks about 330 meters for the flip and about 280 meters for the braking burn."}
 
@@ -427,6 +675,107 @@ solution: |
   $$h = {{hflip}} + {{hstop:3}} \approx {{h:3}}\,\text{m}$$
 
   Every second of delay costs ${{v}}$ m of this budget, and the whole maneuver, flip and braking together, is over in about ${{T:2}}$ s.
+```
+
+```problem
+id: height-to-spare
+level: 3
+cases:
+  - {z: 5, rho: 0.736}
+  - {z: 4, rho: 0.819}
+  - {z: 3, rho: 0.909}
+params:
+  Mp: {range: [125, 140], step: 5}
+  d: {range: [10, 28], step: 1}
+  F: {range: [2900, 3700], step: 100}
+  tf: {range: [4, 5], step: 0.1}
+  H: {range: [470, 680], step: 10}
+derived:
+  mt: Mp + d
+  kmh: round(3.6 * sqrt(2 * mt * 1000 * 9.81 / (rho * 1.1 * 450)))
+  v: kmh / 3.6
+  m: rho * v^2 * 1.1 * 450 / (2 * 9.81) / 1000
+  vl: v * sqrt(rho / 1.16)
+  a: F / m - 9.81
+  fall: vl * tf
+  stop: vl^2 / (2 * a)
+  need: fall + stop
+  left: H - need
+  ap: F / Mp - 9.81
+  leftp: H - fall - vl^2 / (2 * ap)
+require: [abs(left) > 25, abs(leftp - left) > 25, a > 5]
+prompt: |
+  A ship is coming down belly first, engines off, with its speed settled. The display says ${{kmh}}\,\text{km/h}$ at a height of ${{z}}\,\text{km}$, where the air has a density of ${{rho}}\,\text{kg/m}^3$. Broadside it shows the air $450\,\text{m}^2$, with a drag coefficient of 1.1.
+
+  The flight plan has it at ${{Mp}}\,\text{t}$ by now, and with that in mind the engines are set to light at ${{H}}\,\text{m}$. The flip will take ${{tf}}\,\text{s}$, and then ${{F}}\,\text{kN}$ will brake it. Assume that it doesn't slow down during the flip. For the last kilometer take the density as $1.16\,\text{kg/m}^3$, and $g = 9.81\,\text{m/s}^2$.
+
+  How much height does the ship have to spare? Make it negative if it hits the ground.
+answer: left
+unit: m
+abs: 12
+hints:
+  - Is the ship falling at the speed that the plan's mass should give it?
+  - It will be falling more slowly by the time the engines light. By what factor?
+solution: |
+  There are two things here that nobody has checked: the mass, and the speed the ship will have when it matters. The reading gives both.
+
+  At a settled speed the drag equals the weight. ${{kmh}}\,\text{km/h}$ is ${{v:4}}\,\text{m/s}$, so
+
+  $$m = \frac{\rho v^2 C_D A}{2g} = \frac{ {{rho}} \times {{v:4}}^2 \times 1.1 \times 450}{2 \times 9.81} \approx {{m:3}}\times10^3\,\text{kg}$$
+
+  That's a ship of about ${{m:3}}\,\text{t}$, and not the ${{Mp}}\,\text{t}$ in the plan.
+
+  The terminal speed goes as $1/\sqrt\rho$, so near the ground it's down to ${{v:4}} \times \sqrt{ {{rho}}/1.16} \approx {{vl:3}}\,\text{m/s}$. The flip uses ${{vl:3}} \times {{tf}} \approx {{fall:3}}\,\text{m}$. Then the ship brakes at ${{F}}/{{m:3}} - 9.81 \approx {{a:3}}\,\text{m/s}^2$, which takes ${{vl:3}}^2/(2 \times {{a:3}}) \approx {{stop:3}}\,\text{m}$. It needs ${{need:3}}\,\text{m}$, and it'll get ${{H}}$:
+
+  $$ {{H}} - {{need:3}} \approx {{left:.0f}}\,\text{m}$$
+
+  With the plan's mass you'd have found ${{leftp:.0f}}\,\text{m}$. The heavier ship doesn't fall much faster, but the same engines brake it much less, because so much of their thrust goes into holding it up.
+```
+
+```problem
+id: flip-with-time-to-spare
+level: 3
+params:
+  m: {range: [130, 150], step: 5}
+  v0: {range: [70, 84], step: 2}
+  a: {range: [8, 13], step: 0.5}
+  H: {range: [1000, 2000], step: 100}
+derived:
+  num: H + v0^2 / (2 * 9.81)
+  den: 1 / (2 * 9.81) + 1 / (2 * a)
+  vp: sqrt(num / den)
+  k: 1 + 9.81 / a
+  dv1: vp * k
+  dv0: v0 * k
+  p1: m * (exp(dv1 / 3207) - 1)
+  p0: m * (exp(dv0 / 3207) - 1)
+  lost: p1 - p0
+  tb: vp / a
+prompt: |
+  After a rough landing somebody proposes a safer one. "Turn upright at ${{H}}\,\text{m}$, while there's still plenty of time. Then drop tail first with the engines off, and do one clean landing burn at the end."
+
+  At ${{H}}\,\text{m}$ the ship falls at ${{v0}}\,\text{m/s}$. In the landing burn it slows by ${{a}}\,\text{m/s}^2$, with gravity already taken off, and it weighs ${{m}}\,\text{t}$ at touchdown. The exhaust velocity is $3{,}207\,\text{m/s}$. Today's landing burn starts from the same ${{v0}}\,\text{m/s}$, close to the ground, and slows the ship at the same rate.
+
+  The turn itself costs about the same either way. Upright, the ship has so little drag that you can leave the air out. What does the proposal cost in payload?
+answer: lost
+unit: t
+tolerance: 0.05
+hints:
+  - How fast is the ship going when the burn has to start?
+  - A landing burn takes off the speed, and it also holds the ship up for as long as it lasts.
+  - Landing propellant is carried to orbit and back. What does a metric ton of it cost?
+solution: |
+  Tail first the ship has nothing to hold it back, so it picks up speed until the burn begins. Call the speed then $v$. It gets there after falling $(v^2 - {{v0}}^2)/2g$, and it needs $v^2/2a$ to stop, and the two have to add up to ${{H}}\,\text{m}$:
+
+  $$\frac{v^2 - {{v0}}^2}{2 \times 9.81} + \frac{v^2}{2 \times {{a}} } = {{H}} \qquad\Longrightarrow\qquad v \approx {{vp:3}}\,\text{m/s}$$
+
+  The burn has to take that off, and pay gravity for each of the $v/a$ seconds it lasts ([powered descent](lesson:powered-descent)):
+
+  $$\Delta v = v + g\,\frac{v}{a} \approx {{dv1:3}}\,\text{m/s}, \qquad\text{against}\qquad {{v0}} \times \left(1 + \frac{9.81}{ {{a}} }\right) \approx {{dv0:3}}\,\text{m/s today}$$
+
+  In propellant, $m\,(e^{\Delta v/v_e} - 1)$, that's ${{p1:3}}\,\text{t}$ against ${{p0:3}}\,\text{t}$. The difference of ${{lost:3}}\,\text{t}$ goes up to orbit and comes back, so it costs the same amount of payload, ton for ton, on every flight.
+
+  Leaving out the air makes that somewhat too high, but not by enough to change the answer.
 ```
 
 :::recap

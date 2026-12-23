@@ -2,7 +2,7 @@
 id: reentry
 title: Reentry and Aerodynamic Heating
 summary: How a returning vehicle gets rid of its orbital energy, how hard it's slowed and heated on the way down, and why the shape that survives is a blunt one.
-minutes: 46
+minutes: 90
 prereqs:
   - supersonic-shocks
   - work-energy
@@ -15,6 +15,14 @@ objectives:
   - Derive the Allen–Eggers result for ballistic entry and use it to find the peak deceleration and its altitude
   - Explain why blunt bodies stay cooler and estimate the stagnation heat flux
   - Compare ballistic, lifting and high-drag belly-first entries
+practice:
+  - heaviest-on-tiles
+  - who-takes-the-heat
+  - time-for-a-parachute
+  - steep-or-slippery
+  - reentry-self
+  - angle-window
+  - lighter-capsule
 terms:
   - atmospheric-entry
   - blunt-body
@@ -71,6 +79,51 @@ solution: |
   That's ${{tnt:2}}$ times what the same mass of TNT releases ($4.2\,\text{MJ/kg}$).
 ```
 
+```problem
+id: who-takes-the-heat
+level: 2
+cases:
+  - {z: 300, v: 7730}
+  - {z: 400, v: 7670}
+  - {z: 500, v: 7610}
+  - {z: 800, v: 7450}
+params:
+  M: {range: [2800, 6000], step: 200}
+  mb: {range: [40, 150], step: 5}
+  hb: {range: [22, 34], step: 2}
+derived:
+  ke: 0.5 * v^2 / 1e6
+  r: R_earth / 1000 + z
+  pe: mu_earth * (1 / 6.371e6 - 1 / (r * 1000)) / 1e6
+  each: ke + pe
+  total: M * each
+  totG: total / 1000
+  took: mb * hb
+  pct: 100 * took / total
+  pk: 100 * took / (M * ke)
+prompt: |
+  A capsule has just come home from a circular orbit ${{z}}\,\text{km}$ up, where it was moving at ${{v}}\,\text{m/s}$. It had a mass of ${{M}}\,\text{kg}$ when it left orbit. Its heat shield is made of a material that chars and blows away, and when the shield was weighed after the landing it was ${{mb}}\,\text{kg}$ lighter. Tests on the material say that each kilogram lost carries off ${{hb}}\,\text{MJ}$.
+
+  The supplier claims that the shield had to deal with less than 2% of the energy the capsule brought down. What percentage was it? (Leave out the Earth's rotation.)
+answer: pct
+unit: "%"
+tolerance: 0.03
+hints:
+  - The speed isn't the only energy the capsule had to lose.
+solution: |
+  Two energies are being compared, so get each of them. The shield's share is the easy one: ${{mb}}\,\text{kg}$ at ${{hb}}\,\text{MJ/kg}$ is ${{took}}\,\text{MJ}$.
+
+  What the capsule brought down has two parts. Each kilogram had $\tfrac12 \times {{v}}^2 \approx {{ke:4}}\times10^6\,\text{J}$ of kinetic energy. It was also ${{z}}\,\text{km}$ up, and coming down from there releases (from [gravitation](lesson:gravitation))
+
+  $$\mu\left(\frac1R - \frac1r\right) = 3.986\times10^{14}\left(\frac{1}{6.371\times10^6} - \frac{1}{ {{r}}\times10^3 }\right) \approx {{pe:3}}\times10^6\,\text{J/kg}$$
+
+  That's ${{each:4}}\,\text{MJ/kg}$ altogether, and for ${{M}}\,\text{kg}$ about ${{totG:4}}\,\text{GJ}$, which is ${{total:int}}\,\text{MJ}$. So the shield took
+
+  $$\frac{ {{took}} }{ {{total:int}} } \approx {{pct:3}}\,\%$$
+
+  Compare that with the claim. Leave out the height and you'd get ${{pk:3}}\,\%$, which overstates it. Either way the air took nearly everything. This count leaves out what the shield radiated away as it glowed and what soaked into the structure, so I'd ask the supplier which of those the claim includes.
+```
+
 ## Ballistic entry and the Allen–Eggers result
 
 Start with the simplest way to come home: a body with no lift and nothing to steer with, which falls into the atmosphere and is slowed by drag alone. That's called a *ballistic* entry. Say the body arrives at the top of the atmosphere at speed $v_E$, on a path that slants down at an angle $\gamma$ below the horizontal. What we'd like to know is its speed at every altitude on the way down.
@@ -93,15 +146,110 @@ This equation is separable, like the ones in [first-order ODEs](lesson:first-ord
 
 $$\frac{dv}{v} = \frac{\rho_0\,e^{-h/H}}{2\beta\sin\gamma}\,dh$$
 
-Now integrate from the top of the atmosphere, where there's no air and $v = v_E$, down to wherever the body is now. The left side gives $\ln v - \ln v_E = \ln(v/v_E)$. On the right, the integral of $e^{-h/H}$ with respect to $h$ is $-H e^{-h/H}$, which is zero at the top where $h$ is very large, so all that's left is its value at the body's own height, $-H\rho_0 e^{-h/H}$. And that's just $-H\rho$, with $\rho$ the density where the body is. So
+Now integrate from the top of the atmosphere, where there's no air and $v = v_E$, down to wherever the body is now.
+
+:::think
+Do that, and find the speed. When the integral on the right comes out, look for the density at the body's own height in it. Neither $\rho_0$ nor $h$ is needed in the answer.
+
+```formula
+lhs: v
+answer: vE * exp(-rho * H / (2 * beta * sin(gam)))
+vars: [vE, rho, H, beta, gam]
+symbols: {vE: v_E, rho: \rho, beta: \beta, gam: \gamma}
+catch:
+  - answer: vE * exp(rho * H / (2 * beta * sin(gam)))
+    say: This one gets faster as the air gets denser. Check the sign of the integral of exp(−h/H).
+  - answer: vE * exp(-rho * H / (beta * sin(gam)))
+    say: Nearly. The drag law had a one-half in it.
+  - answer: vE - rho * H / (2 * beta * sin(gam))
+    say: That's how much the logarithm of the speed goes down by, not the speed itself.
+```
+
+---
+
+The left side gives $\ln v - \ln v_E = \ln(v/v_E)$. On the right, the integral of $e^{-h/H}$ with respect to $h$ is $-H e^{-h/H}$, which is zero at the top where $h$ is very large, so all that's left is its value at the body's own height, $-H\rho_0 e^{-h/H}$. And that's just $-H\rho$, with $\rho$ the density where the body is. So
 
 $$\ln\frac{v}{v_E} = -\frac{\rho H}{2\beta\sin\gamma}$$
 
-$$v = v_E\exp\!\left(-\frac{\rho H}{2\beta\sin\gamma}\right)$$
+Take the exponential of both sides and you have the speed itself:
 
-and the second form comes from taking the exponential of both sides.
+$$v = v_E\exp\!\left(-\frac{\rho H}{2\beta\sin\gamma}\right)$$
+:::
 
 Let's read it. The speed stays close to $v_E$ as long as the exponent is small, and it collapses once $\rho H/(\beta\sin\gamma)$ gets to be about 1. Both halves of that ratio mean something. The product $\rho H$ is the mass of air in the column above each square meter at that height. And $\beta\sin\gamma$ is the vehicle's mass per unit of drag area, scaled by the slant of the path, because on a shallow path the vehicle has to push through more air to get down to a given height. So the vehicle begins to slow when it has run into a mass of air comparable to its own. Before that point very little happens, and after it the speed falls away within a couple of scale heights.
+
+```problem
+id: time-for-a-parachute
+level: 3
+params:
+  beta: {range: [50, 220], step: 10}
+  gam: {range: [11, 14], step: 1}
+  vE: {range: [5400, 6000], step: 100}
+  v: {range: [400, 500], step: 25}
+  need: {range: [5, 9], step: 1}
+  CA: {choice: [14, 16, 20, 25]}
+derived:
+  sg: sind(gam)
+  L: ln(vE / v)
+  rho: 2 * beta * sg * L / 11000
+  h: 11 * ln(0.015 / rho)
+  rhon: 0.015 * exp(-need / 11)
+  bmax: rhon * 11000 / (2 * sg * L)
+  m: bmax * CA
+  far: abs(h)
+require: far > 0.6
+prompt: |
+  A parachute tears if it's opened too fast, and it's no use if it's opened too low. So whoever designs an entry has to know how high the vehicle will be when it has slowed to the speed the parachute can take. We'll use the Allen–Eggers model for that, on Mars, where it decides how much you can land.
+steps:
+  - ask: |
+      A ballistic body enters at $v_E$ on a path at an angle $\gamma$ below the horizontal. At what air density has it slowed to a speed $v$?
+    lhs: \rho
+    answer: 2 * beta * sin(gam) * ln(vE / v) / H
+    vars: {beta: [50, 500], gam: [0.05, 0.4], vE: [5000, 8000], v: [300, 1000], H: [6000, 12000]}
+    symbols: {beta: \beta, gam: \gamma, vE: v_E}
+    catch:
+      - {answer: 2 * beta * sin(gam) * ln(v / vE) / H, say: "That's a negative density. Which of the two speeds is the larger?"}
+      - {answer: beta * sin(gam) * ln(vE / v) / H, say: "You've lost a factor of 2 on the way. Write the exponent out again."}
+    hints:
+      - Start from $v = v_E\,e^{-\rho H/(2\beta\sin\gamma)}$ and undo the exponential.
+    solution: |
+      The speed and the density are tied together by $v = v_E\,e^{-\rho H/(2\beta\sin\gamma)}$. Take the logarithm of both sides and solve for the density:
+
+      $$\ln\frac{v_E}{v} = \frac{\rho H}{2\beta\sin\gamma} \qquad\Longrightarrow\qquad \rho = \frac{2\beta\sin\gamma}{H}\,\ln\frac{v_E}{v}$$
+  - ask: |
+      A capsule with $\beta = {{beta}}\,\text{kg/m}^2$ arrives at Mars at ${{vE}}\,\text{m/s}$, ${{gam}}^\circ$ below the horizontal. Its parachute can be opened at ${{v}}\,\text{m/s}$. The air at the surface of Mars has a density of about $0.015\,\text{kg/m}^3$, and the scale height is $11\,\text{km}$. How high is the capsule when it can open the parachute? If the model says it hits the ground first, your answer will come out negative.
+    answer: h
+    unit: km
+    abs: 0.2
+    hints:
+      - Find the density first, then the altitude where the Martian air has that density.
+    solution: |
+      The density comes from the formula, with $H$ in meters:
+
+      $$\rho = \frac{2 \times {{beta}} \times \sin {{gam}}^\circ}{11{,}000} \times \ln\frac{ {{vE}} }{ {{v}} } \approx {{rho:4}}\,\text{kg/m}^3$$
+
+      Then turn $\rho = \rho_0\,e^{-h/H}$ around to find where the air is that dense:
+
+      $$h = 11 \times \ln\frac{0.015}{ {{rho:4}} } \approx {{h:3}}\,\text{km}$$
+
+      On the Earth, where the air is some eighty times denser, any of these capsules would be down to that speed more than 20 km up. On Mars the ground is in the way, and a negative answer means there isn't enough air above it to stop the capsule.
+  - ask: |
+      The parachute and the landing engines need ${{need}}\,\text{km}$ of height to do their part. The heat shield, which is as large as the launcher can carry, has $C_D A = {{CA}}\,\text{m}^2$. The entry speed, the angle and the parachute stay the same. What's the heaviest capsule that can land?
+    answer: m
+    unit: kg
+    tolerance: 0.03
+    hints:
+      - Now the height is given. Which quantity in the formula is the unknown?
+      - The mass is in $\beta = m/(C_D A)$.
+    solution: |
+      Run it backward. At ${{need}}\,\text{km}$ the air has a density of $0.015\,e^{-{{need}}/11} \approx {{rhon:4}}\,\text{kg/m}^3$, and the capsule has to be down to ${{v}}\,\text{m/s}$ by then. Solve the formula for $\beta$:
+
+      $$\beta = \frac{\rho H}{2\sin\gamma\,\ln(v_E/v)} = \frac{ {{rhon:4}} \times 11{,}000 }{2 \times \sin {{gam}}^\circ \times \ln({{vE}}/{{v}})} \approx {{bmax:4}}\,\text{kg/m}^2$$
+
+      and the mass is $\beta\,C_D A \approx {{bmax:4}} \times {{CA}} \approx {{m:3}}\,\text{kg}$.
+
+      That's for the whole capsule, heat shield and parachute included, so what's left for the lander is a good deal less. It's the reason Mars landers were so small for so long. The model leaves out gravity, which is no longer negligible at a few hundred meters per second, so take this as a first estimate. A real design would fly with some lift to stay high for longer.
+```
 
 ## The peak deceleration
 
@@ -114,7 +262,19 @@ $$a(\rho) = \frac{v_E^2}{2\beta}\;\rho\,e^{-\rho/\rho_c}$$
 which is a rising factor $\rho$ times a falling exponential.
 
 :::think
-At what density is $a(\rho)$ largest, and how big is it there? Before you do the algebra, make a guess: which gets the rougher ride, a heavy compact vehicle (large $\beta$) or a light broad one?
+Before you do any algebra, make a guess: which gets the rougher ride, a heavy compact vehicle (large $\beta$) or a light broad one? Then find the density at which $a(\rho)$ is largest, and how big it is there. Write $\rho_c$ back out at the end.
+
+```formula
+lhs: a_{\max}
+answer: vE^2 * sin(gam) / (2 * exp(1) * H)
+vars: [vE, gam, H, beta]
+symbols: {vE: v_E, gam: \gamma, beta: \beta}
+catch:
+  - answer: vE^2 * sin(gam) / (2 * H)
+    say: That has the right density in it, but the vehicle still going at its entry speed. What has the exponential come down to by then?
+  - answer: vE^2 * sin(gam) / (exp(1) * H)
+    say: Look at the one-half in the drag law. It should still be there.
+```
 
 ---
 
@@ -158,9 +318,13 @@ id: allen-eggers-expression
 type: expression
 level: 2
 vars: {vE: [7000, 11000], gam: [0.05, 0.3], H: [6500, 7500]}
+symbols: {vE: v_E, gam: \gamma}
+lhs: a_{\max}
 prompt: |
-  Write the Allen–Eggers peak deceleration, in $\text{m/s}^2$, in terms of the entry speed `vE`, the entry angle `gam` (radians) and the scale height `H`.
+  Write the Allen–Eggers peak deceleration in terms of the entry speed $v_E$, the entry angle $\gamma$ and the scale height $H$.
 answer: vE^2 * sin(gam) / (2 * exp(1) * H)
+catch:
+  - {answer: vE^2 * sin(gam) / (2 * H), say: "By the time of the peak the vehicle has slowed down. A factor for that is missing."}
 answerTex: \frac{v_E^2\sin\gamma}{2eH}
 hint: It's the largest value that $a(\rho) = \dfrac{\rho v^2}{2\beta}$ takes over the whole entry, and the ballistic coefficient isn't in it.
 solution: |
@@ -252,6 +416,58 @@ solution: |
   $$h^* = H\ln\frac{\rho_0}{\rho^*} = {{Hkm}} \times \ln\frac{1.225}{ {{rhoStar:4}} } = {{h:3}}\,\text{km}$$
 
   A heavier body does its slowing lower down, in denser air, although the peak deceleration is the same.
+```
+
+```problem
+id: steep-or-slippery
+level: 3
+cases:
+  - {dg: 1.5, kb: 1, why: "So the capsule had the ballistic coefficient it was built with, and the angle was wrong. I'd look at the deorbit burn, which is what sets the angle."}
+  - {dg: 2, kb: 1, why: "So the capsule had the ballistic coefficient it was built with, and the angle was wrong. I'd look at the deorbit burn, which is what sets the angle."}
+  - {dg: 0, kb: 1.6, why: "So the angle was right, and the capsule had much less drag than it should have had. I'd look for a reason it wasn't flying with its flat face forward."}
+  - {dg: 0, kb: 2.2, why: "So the angle was right, and the capsule had much less drag than it should have had. I'd look for a reason it wasn't flying with its flat face forward."}
+  - {dg: 1.5, kb: 1.6, why: "So both groups are right. The capsule came in too steep, and it also had less drag than it should have had. Two faults at once usually have one cause, and I'd look at the attitude control first."}
+params:
+  g1: {range: [5, 7], step: 0.5}
+  b1: {range: [300, 500], step: 20}
+derived:
+  ap: round(7800^2 * sind(g1) / (2 * exp(1) * 7000 * g0), 1)
+  hp: round(7 * ln(1.225 * 7000 / (b1 * sind(g1))), 1)
+  g2: g1 + dg
+  b2: b1 * kb
+  ar: round(7800^2 * sind(g2) / (2 * exp(1) * 7000 * g0), 1)
+  hr: round(7 * ln(1.225 * 7000 / (b2 * sind(g2))), 1)
+  sg: 2 * exp(1) * 7000 * ar * g0 / 7800^2
+  gf: asind(sg)
+  rs: 1.225 * exp(-hr / 7)
+  bf: rs * 7000 / sg
+prompt: |
+  An uncrewed test capsule did its slowing lower down than it was supposed to. It had no lift and entered at $7{,}800\,\text{m/s}$, as planned. The recorder survived.
+
+  | | Planned | Recorded |
+  |:--|:--:|:--:|
+  | Entry angle | ${{g1:.1f}}^\circ$ | not measured |
+  | Ballistic coefficient | ${{b1}}\,\text{kg/m}^2$ | not measured |
+  | Peak deceleration | ${{ap:.1f}}\,g_0$ | ${{ar:.1f}}\,g_0$ |
+  | Altitude of the peak | ${{hp:.1f}}\,\text{km}$ | ${{hr:.1f}}\,\text{km}$ |
+
+  One group says it came in too steep. Another says it flew tilted over and never presented its broad face to the air, so it had much less drag than it was designed for. What ballistic coefficient did it really fly with? The plan was made with $\rho_0 = 1.225\,\text{kg/m}^3$ and $H = 7\,\text{km}$, and you can use the same model.
+answer: bf
+unit: kg/m²
+tolerance: 0.04
+hints:
+  - Two things may be wrong and you have two readings. Is there one of them that depends on only one of the suspects?
+  - The size of the peak gives the angle, whatever the drag was. Then its altitude gives the ballistic coefficient.
+solution: |
+  Either fault makes the peak come lower, so the altitude can't settle it by itself. The size of the peak can. It depends on the angle and not on the ballistic coefficient, so it tells us how steep the entry was:
+
+  $$\sin\gamma = \frac{2eH\,a_{\max}}{v_E^2} = \frac{2e \times 7{,}000 \times {{ar:.1f}} \times 9.80665}{7{,}800^2} \approx {{sg:4}} \qquad\Longrightarrow\qquad \gamma \approx {{gf:3}}^\circ$$
+
+  against a planned ${{g1:.1f}}^\circ$. Now the altitude can be used. The peak came where the density was $\rho^* = 1.225\,e^{-{{hr:.1f}}/7} \approx {{rs:4}}\,\text{kg/m}^3$, and $\rho^* = \beta\sin\gamma/H$, so
+
+  $$\beta = \frac{\rho^* H}{\sin\gamma} = \frac{ {{rs:4}} \times 7{,}000 }{ {{sg:4}} } \approx {{bf:3}}\,\text{kg/m}^2$$
+
+  where the plan had ${{b1}}$. {{why}}
 ```
 
 ```problem
@@ -404,7 +620,21 @@ $$\dot q = \frac{k\,v_E^3}{\sqrt{r_n}}\;\sqrt{\rho}\;e^{-3\rho/(2\rho_c)}$$
 It's the same contest as in the deceleration, a factor that rises with density against an exponential that falls, but the balance has shifted. The deceleration was $\rho\,e^{-\rho/\rho_c}$. Here the rising factor is only $\sqrt\rho$, which climbs more gently, and the exponential falls half again as fast, because the speed now enters cubed where before it was squared.
 
 :::think
-Does the heating peak before the deceleration does, or after it? Find the density where $\sqrt{\rho}\;e^{-3\rho/(2\rho_c)}$ is largest.
+Does the heating peak before the deceleration does, or after it? Say which you expect, and then find the density where $\sqrt{\rho}\;e^{-3\rho/(2\rho_c)}$ is largest.
+
+```formula
+lhs: \rho
+answer: rhoc / 3
+vars: [rhoc]
+symbols: {rhoc: \rho_c}
+catch:
+  - answer: rhoc
+    say: That's where the deceleration peaks. Both factors are different now.
+  - answer: 2 * rhoc / 3
+    say: Look at the derivative of the square root again. It brings down a one-half.
+  - answer: 3 * rhoc
+    say: Upside down, I think. The exponential falls faster than it did for the deceleration, so which way should the peak move?
+```
 
 ---
 
@@ -428,6 +658,55 @@ $$\dot q_{\max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}$$
 This time $\beta$ doesn't cancel. The peak heating grows as the square root of the ballistic coefficient. So a heavier body gains nothing in peak deceleration, and it pays for its weight in heating. The figure puts the two peaks on one straight entry path.
 
 ::figure[A ballistic entry on its straight path, with the speed drawn as arrows. Heating, which goes as the cube of the speed, peaks first, while the vehicle still has 85% of its entry speed. Deceleration peaks about 8 km lower, at 61%.]{src="figures/reentry-straight-path.svg" alt="A ballistic entry drawn as a straight path descending through the atmosphere at a constant angle. Arrows along the path show the speed: the full entry speed high up, about 0.85 of it where the heating peaks, about 0.61 of it where the deceleration peaks, and little left lower down. The heating peak lies above the deceleration peak by H ln 3, about 8 km."}
+
+```problem
+id: heaviest-on-tiles
+level: 2
+params:
+  T: {range: [1700, 1900], step: 50}
+  gam: {range: [4, 7], step: 1}
+  rn: {range: [2.5, 4.5], step: 0.5}
+  D: {range: [2.5, 4], step: 0.5}
+derived:
+  q: sig(0.85 * 5.67e-8 * T^4, 4)
+  qq: q / 1e5
+  A: pi * D^2 / 4
+  fac: q / (1.74e-4 * 7800^3)
+  beta: fac^2 * 3 * exp(1) * 7000 * rn / sind(gam)
+  m: beta * 1.3 * A
+prompt: |
+  This one is half done, and you finish it.
+
+  A small uncrewed capsule will come back from low orbit without lift, at $7{,}800\,\text{m/s}$ and ${{gam}}^\circ$ below the horizontal. Its round heat shield is ${{D}}\,\text{m}$ across, with a nose radius of ${{rn}}\,\text{m}$ and $C_D = 1.3$ based on its frontal area. The owners want to fly it again and again, so the shield is to be covered with tiles that survive ${{T}}\,\text{K}$ and have an emissivity of 0.85. How heavy may the capsule be?
+
+  **First,** a tile at ${{T}}\,\text{K}$ radiates $\varepsilon\sigma T^4 = 0.85 \times 5.67\times10^{-8} \times {{T}}^4 \approx {{qq:4}}\times10^5\,\text{W/m}^2$. If it gets rid of its heat only by glowing, that's the most it can be given.
+
+  **Second,** in a ballistic entry the worst heating is
+
+  $$\dot q_{\max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}$$
+
+  with $k = 1.74\times10^{-4}$ in SI units and $H = 7\,\text{km}$. Everything in it is settled except one quantity.
+
+  **Third,** find the value of that quantity that brings the worst heating exactly to the tiles' limit, and turn it into a mass.
+answer: m
+unit: kg
+tolerance: 0.04
+hints:
+  - It's $\beta$ that isn't settled. Divide by $k\,v_E^3$ first, then square both sides.
+  - The ballistic coefficient is $\beta = m/(C_D A)$, and $A$ is the frontal area.
+solution: |
+  The quantity that isn't settled is $\beta$. Divide both sides by $k\,v_E^3$ to leave the root alone:
+
+  $$\sqrt{\frac{\beta\sin\gamma}{3eHr_n}} = \frac{ {{qq:4}}\times10^5 }{1.74\times10^{-4} \times 7{,}800^3} \approx {{fac:4}}$$
+
+  Square it and solve for $\beta$:
+
+  $$\beta = {{fac:4}}^2 \times \frac{3e \times 7{,}000 \times {{rn}} }{\sin {{gam}}^\circ} \approx {{beta:4}}\,\text{kg/m}^2$$
+
+  The frontal area is $\pi \times {{D}}^2/4 \approx {{A:4}}\,\text{m}^2$, so the mass is $m = \beta\,C_D A \approx {{beta:4}} \times 1.3 \times {{A:4}} \approx {{m:3}}\,\text{kg}$.
+
+  For comparison, a crew capsule comes in at 300 to 400 kg/m² or more, which is well above this ${{beta:3}}$. That's one reason they use shields that char away and don't try to save them. Notice how strongly the answer depends on the tile, too. The mass goes as the square of the flux, and so as the eighth power of the temperature.
+```
 
 ## The heat load and the corridor
 
@@ -455,6 +734,51 @@ The figure below integrates the full equations, with gravity and a curved path, 
 
 ::widget{name="ballistic-entry"}
 
+```problem
+id: angle-window
+level: 3
+params:
+  glim: {range: [16, 28], step: 1}
+  Q: {range: [80, 130], step: 5}
+  beta: {range: [160, 240], step: 10}
+  rn: {choice: [0.4, 0.5, 0.6]}
+derived:
+  smax: 2 * exp(1) * 7000 * glim * g0 / 7800^2
+  gmax: asind(smax)
+  kv: 1.74e-4 * 7800^2
+  smin: pi * 7000 * beta / rn * (kv / (Q * 1e6))^2
+  gmin: asind(smin)
+  w: gmax - gmin
+  far: abs(w)
+require: [smin > 0.06, smin < 0.22, far > 0.6]
+prompt: |
+  A small capsule brings back crystals that were grown in orbit. It has no lift, a ballistic coefficient of ${{beta}}\,\text{kg/m}^2$ and a nose radius of ${{rn}}\,\text{m}$, and it meets the atmosphere at $7{,}800\,\text{m/s}$.
+
+  The people who grew the crystals say they'll crack above ${{glim}}\,g_0$. The people who made the heat shield say that at its hottest point it can soak up ${{Q}}\,\text{MJ}$ per square meter over the whole entry, and no more.
+
+  How wide is the band of entry angles you can offer to whoever plans the deorbit burn? Give the steepest angle you can allow less the shallowest, in degrees, and let it come out negative if no angle suits both. Use the ballistic model, with $H = 7\,\text{km}$ and $k = 1.74\times10^{-4}$ in SI units.
+answer: w
+unit: degrees
+abs: 0.15
+hints:
+  - One of the two limits rules out steep entries and the other rules out shallow ones. Which is which?
+  - "The total heat is $Q = k\\,v_E^2\\sqrt{\\pi H\\beta/(r_n\\sin\\gamma)}$. It's derived in the box about the heat load."
+solution: |
+  A steep entry is violent and short, and a shallow one is gentle and long. So the crystals set the steepest angle and the heat shield sets the shallowest.
+
+  The crystals first. The peak deceleration is $v_E^2\sin\gamma/(2eH)$, and it reaches the limit when
+
+  $$\sin\gamma = \frac{2e \times 7{,}000 \times {{glim}} \times 9.80665}{7{,}800^2} \approx {{smax:4}} \qquad\Longrightarrow\qquad \gamma \approx {{gmax:3}}^\circ$$
+
+  For the shield it's the [[heat-load]] that counts, $Q = k\,v_E^2\sqrt{\pi H\beta/(r_n\sin\gamma)}$. Square it and solve for the angle at which it reaches the limit:
+
+  $$\sin\gamma = \frac{\pi H\beta}{r_n}\left(\frac{k\,v_E^2}{Q}\right)^2 = \frac{\pi \times 7{,}000 \times {{beta}} }{ {{rn}} }\left(\frac{1.74\times10^{-4} \times 7{,}800^2}{ {{Q}}\times10^6 }\right)^2 \approx {{smin:4}} \qquad\Longrightarrow\qquad \gamma \approx {{gmin:3}}^\circ$$
+
+  So the entry must be no steeper than ${{gmax:3}}^\circ$ and no shallower than ${{gmin:3}}^\circ$, and the band is ${{gmax:3}} - {{gmin:3}} \approx {{w:.2f}}$ degrees wide.
+
+  If that's negative the capsule can't fly as it is, and no amount of care with the burn will save it. Something has to give: a lighter capsule, a blunter nose, a thicker shield, or a little lift. Even a positive band has to be wider than the errors of the deorbit burn and of this model, which is good to 10 or 20% at these angles, so I wouldn't be happy with much less than a degree.
+```
+
 ## Blunt, lifting and belly-first
 
 Everything so far has assumed a ballistic body, and the numbers were severe. A capsule returning from low orbit at a degree or two gets 8 to 9 g in the ballistic case, which is about what a Soyuz capsule gets on a ballistic descent. There are two ways to do better.
@@ -480,6 +804,31 @@ $$\dot q_{\max} = k\,v_E^3\sqrt{\frac{\beta\sin\gamma}{3\,e\,H\,r_n}}, \qquad a_
 
 lowering $\beta$ brings the peak heat flux down as $\sqrt\beta$ and leaves the peak deceleration where it was, only at a greater altitude.
 
+```problem
+id: lighter-capsule
+type: self
+level: 2
+prompt: |
+  A capsule for bringing sick or injured astronauts home from low orbit comes in on a ballistic path at about 1.5° and peaks at $8.5\,g_0$. The doctors want no more than about $4\,g_0$.
+
+  A colleague proposes a fix: "Keep the same heat shield and take half the mass out of the capsule. That's half the momentum to get rid of, so the air only has to push half as hard, and the ride is half as rough."
+
+  Write your reply. Say what halving the mass would really change, with numbers, and then say what you'd do to get to $4\,g_0$.
+rubric:
+  - "The peak deceleration doesn't depend on the ballistic coefficient, so it stays at about 8.5 g"
+  - "What does change: the peak comes about 5 km higher ($H \\ln 2$), and the peak heating falls by a factor of $\\sqrt2$, about 30%"
+  - Recommends lift, for example an offset center of gravity giving an $L/D$ of about 0.3, so that the capsule can stay in thin air for longer
+  - (Bonus) Says why a still shallower ballistic entry won't do it, because the path is bent down by gravity in any case, the heat load grows, and too shallow a path skips back out
+solution: |
+  Halving the mass won't bring the 8.5 down. The peak deceleration of a ballistic entry is $v_E^2\sin\gamma/(2eH)$, and the mass isn't in it. (At an angle this shallow the formula gives too low a number, but the full calculation agrees that the vehicle hardly matters.) The first half of the argument is right. A lighter capsule, with half the $\beta$, is slowed higher up, where the air is thinner, and the air does push on it only half as hard. But it's pushing on half the mass, so the deceleration is the same as before.
+
+  What we would get is a peak about $7 \times \ln 2 \approx 5\,\text{km}$ higher, and about 30% less peak heating, because $\dot q_{\max}$ goes as $\sqrt\beta$. That's worth having, but it isn't what the doctors asked for.
+
+  To get to $4\,g_0$ I'd give the capsule some lift. Set its center of gravity a little to one side so that it flies at a small angle of attack, with a lift-to-drag ratio of about 0.3, and let it roll to point the lift where it's needed. Then it can hold itself up in the thin air and lose its speed over a longer time. Apollo came back from the Moon, at 11 km/s, with that much lift, and stayed near 6 or 7 $g_0$. From low orbit there's far less energy to lose, so 4 is a reasonable thing to aim for. The price is a longer time in the hot gas, so the total heat goes up and the shield has to be thick enough for it.
+
+  I wouldn't try to do it with a shallower ballistic path. We're at 1.5° already, gravity bends the path down as soon as the capsule slows, and much shallower than this it may not be captured at the first pass.
+```
+
 ## Belly-first entry
 
 The upper stage of Starship is the extreme example. It returns **belly-first**, flying at a large angle of attack (of order 60 degrees or more; the details are still evolving) with its broad side to the flow, and it turns upright just before landing. Some round numbers show why. They're illustrative, for a mass of 150 t.
@@ -499,6 +848,44 @@ Why does a large vehicle need this at all? Because of the square-cube law. Make 
 - **The peak heating is set by $\beta$ and the nose radius**: $\dot q_{\max}\propto\sqrt{\beta\sin\gamma/r_n}\;v_E^3$. A lower $\beta$ and a blunter nose both reduce it.
 - **The total heat is set by the time spent in the hot gas**: $Q\propto\sqrt{\beta/(r_n\sin\gamma)}$. Lift lengthens the path and raises the total.
 :::
+
+```problem
+id: heavier-coming-home
+level: 2
+params:
+  T1: {range: [1420, 1520], step: 10}
+  m1: {range: [100, 130], step: 5}
+  up: {range: [20, 50], step: 5}
+  lim: {range: [1500, 1580], step: 10}
+derived:
+  m2: m1 + up
+  rat: m2 / m1
+  T2: T1 * rat^0.125
+  left: lim - T2
+  far: abs(left)
+  more: 100 * (sqrt(rat) - 1)
+require: [far > 8, lim > T1]
+prompt: |
+  A winged spacecraft comes home belly-first, with about $450\,\text{m}^2$ facing the flow. On its last flight it entered the atmosphere with a mass of ${{m1}}\,\text{t}$, and the hottest tile reached ${{T1}}\,\text{K}$. The tiles are certified to ${{lim}}\,\text{K}$.
+
+  Next time it's to bring a broken satellite back with it, and it will weigh ${{m2}}\,\text{t}$. It will fly the same entry, at the same speed, angle and attitude. By how many kelvin will the hottest tile stay below its limit? Make the answer negative if it goes over. Assume that a tile gets rid of its heat only by radiating it, and that the peak heating scales as it does in a ballistic entry.
+answer: left
+unit: K
+abs: 4
+hints:
+  - You can't work out the heating from scratch, and you don't need to. What changes between the two flights, and what does the peak heating do when that changes?
+  - Then ask how a radiating tile's temperature follows the heat flux.
+solution: |
+  Nobody has given us an angle or a nose radius, so there's no way to calculate the heating outright. But we have a measured flight, and only the mass is different, so it's enough to know how things scale.
+
+  The mass comes in through $\beta = m/(C_D A)$. With the same attitude the area and the drag coefficient are the same, so $\beta$ goes up by $ {{m2}}/{{m1}} \approx {{rat:4}}$. The peak heating goes as $\sqrt\beta$. And a tile that radiates what it receives has $\dot q = \varepsilon\sigma T^4$, so its temperature goes as the fourth root of the heating. Together that makes the eighth root of the mass:
+
+  $$T_2 = T_1\left(\frac{m_2}{m_1}\right)^{1/8} = {{T1}} \times {{rat:4}}^{1/8} \approx {{T2:4}}\,\text{K}$$
+
+  so the tile has ${{lim}} - {{T2:4}} \approx {{left:3}}\,\text{K}$ in hand, and a negative number means it's over the limit.
+
+  The eighth root is very forgiving, and that's a good thing for anybody who has to bring a heavy load home. It says nothing about what's under the tile, though. The total heat goes as $\sqrt\beta$, about {{more:2}}% more of it here, and it soaks through toward the structure. I'd check that before I agreed to the flight.
+```
 
 ```problem
 id: reentry-self

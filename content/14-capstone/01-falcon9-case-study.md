@@ -3,20 +3,30 @@ id: falcon9-case-study
 title: "Case Study: Falcon 9 by the Numbers"
 summary: We rebuild the performance of a flown, partly reusable launch vehicle from a dozen public figures, and
   find where the simple model and the published numbers disagree.
-minutes: 42
+minutes: 100
 prereqs:
   - booster-recovery
   - vehicle-loads
+  - probability-noise
 exercises:
   - staging
   - rocket-equation
   - booster-recovery
   - delta-v-budgets
+  - probability-noise
 objectives:
-  - Compute each stage's Δv and the vehicle's payload capability from mass and $I_{sp}$ data
-  - Compute thrust-to-weight, burn times and acceleration limits
-  - Estimate the payload cost of recovery and compare it with published numbers
-  - Identify which assumptions drive the result, and how sensitive the payload is to each
+  - Compute each stage's Δv from mass and $I_{sp}$ data, and find the payload the vehicle can take to an orbit it wasn't calibrated on
+  - Compute thrust-to-weight, burn times and acceleration limits, and say what a limit costs in payload
+  - Estimate the payload cost of recovery, and work out how much of the published difference is still unexplained
+  - Price a change to either stage in metric tons of payload, and decide what to promise when the inputs are uncertain
+practice:
+  - finish-the-harder-orbit
+  - payload-from-ratio
+  - one-upgrade-only
+  - gentle-ride
+  - second-engine-upstairs
+  - close-the-books
+  - what-to-promise
 terms:
   - expendable-launch
   - reusable-launch
@@ -178,11 +188,39 @@ $$
 
 So a metric ton of payload costs about 115 m/s of ideal Δv, almost all of it on the upper stage. Turn that around and 100 m/s of ideal Δv is worth about $100/115 = 0.87\,\text{t}$ of payload. The workbook solves the full equations instead of the linear approximation, and there you gain 100 m/s of margin by taking 0.85 t off the payload, so the approximation is a good one.
 
-The same reasoning prices the first stage's $I_{sp}$, and that one's easier, because $I_{sp}$ sits out in front of everything:
+We'll need the price of a metric ton again and again, so let's call it $k$. It's 115 m/s here, and it lets us put a price in payload on anything at all, as long as we can say what the change does to the Δv. Take the number I was least sure of, the first stage's average $I_{sp}$.
 
-$$\Delta v_1 = I_{sp}\,g_0 \ln\frac{570.9}{159.9}$$
+:::think
+The first stage burns from $m_0$ down to $m_f$, and a metric ton of payload costs $k$ meters per second. How much payload is one more second of first-stage $I_{sp}$ worth?
 
-Each second of average $I_{sp}$ is worth $9.807 \times 1.273 = 12.5\,\text{m/s}$, and at 115 m/s per metric ton that's about 0.11 t of payload. Now remember that 300 s was my judgment, not a measurement. Shift the average to 295 s, which is just as easy to defend, and the predicted payload drops by more than half a metric ton. Five seconds is under 2% of the $I_{sp}$. But the payload is a small difference between large numbers, and so it moves with every small error in them.
+```formula
+lhs: \text{payload per second}
+answer: g0 * ln(m0 / mf) / k
+vars: [g0, m0, mf, k]
+symbols: {mf: m_f}
+catch:
+  - answer: g0 * ln(m0 / mf)
+    say: That's what the second is worth in meters per second. What does that buy, in payload?
+  - answer: k * g0 * ln(m0 / mf)
+    say: Check the units. You have meters per second to spend, and k is the price of a ton in meters per second.
+  - answer: g0 / k
+    say: One second more adds g₀ to the exhaust velocity. What does the stage do with a higher exhaust velocity?
+```
+
+---
+
+The $I_{sp}$ sits out in front of everything in the stage's Δv,
+
+$$\Delta v_1 = I_{sp}\,g_0 \ln\frac{m_0}{m_f}$$
+
+so one more second adds $g_0\ln(m_0/m_f)$. Every $k$ of that pays for a metric ton:
+
+$$\text{payload per second} = \frac{g_0}{k}\ln\frac{m_0}{m_f}$$
+
+With our numbers a second is worth $9.807 \times \ln(570.9/159.9) = 9.807 \times 1.273 = 12.5\,\text{m/s}$, and at 115 m/s per metric ton that's about 0.11 t of payload.
+:::
+
+Now remember that 300 s was my judgment, not a measurement. Shift the average to 295 s, which is just as easy to defend, and the predicted payload drops by more than half a metric ton. Five seconds is under 2% of the $I_{sp}$. But the payload is a small difference between large numbers, and so it moves with every small error in them.
 
 ```problem
 id: payload-from-ratio
@@ -190,7 +228,13 @@ type: expression
 level: 2
 vars: {mp: [50, 2000], md: [2, 200], R: [3, 8]}
 prompt: |
-  An upper stage with propellant mass `mp` and dry mass `md` must reach a mass ratio `R` (fixed by the $\Delta v$ it has to deliver). Write the largest payload it can carry.
+  An upper stage has a propellant load $m_p$ and a dry mass $m_d$. The $\Delta v$ it has to deliver fixes the mass ratio $R$ it must reach, from ignition to burnout. What's the largest payload $P$ it can carry?
+lhs: P
+symbols: {mp: m_p, md: m_d}
+catch:
+  - {answer: mp / (R - 1), say: "That's everything left at burnout. Part of it is the stage."}
+  - {answer: mp / R - md, say: "The mass ratio compares the whole mass at ignition with the mass at burnout. The propellant is the difference between those two."}
+  - {answer: mp / (R - 1) + md, say: "Check the sign of the dry mass. Does a heavier stage carry more?"}
 answer: mp / (R - 1) - md
 answerTex: \frac{m_p}{R - 1} - m_d
 hint: Write $R = (m_p + m_d + P)/(m_d + P)$ and solve for $P$.
@@ -204,6 +248,108 @@ solution: |
   $$P = \frac{m_p}{R - 1} - m_d$$
 
   Two things can be read straight off this. The payload falls one for one with dry mass, so a kilogram of upper-stage structure is a kilogram of payload. And as $R$ climbs, $m_p/(R-1)$ shrinks quickly, so a demanding Δv squeezes the payload toward zero. Both come back in [the Starship architecture](lesson:starship-architecture).
+```
+
+```problem
+id: finish-the-harder-orbit
+level: 2
+params:
+  x: {range: [850, 1250], step: 25}
+derived:
+  need: 9244 + x
+  g1: round(22.8 - x / 115, 1)
+  a1: 3413 * ln((111.5 + g1) / (4 + g1))
+  b1: 2942 * ln((548.1 + g1) / (137.1 + g1))
+  t1: a1 + b1
+  over: t1 - need
+  mf2: 4 + g1
+  m02: 111.5 + g1
+  mf1: 137.1 + g1
+  m01: 548.1 + g1
+  k: 3413 * (1 / mf2 - 1 / m02) + 2942 * (1 / mf1 - 1 / m01)
+  more: over / k
+  g2: g1 + more
+  g3: g2 + (3413 * ln((111.5 + g2) / (4 + g2)) + 2942 * ln((548.1 + g2) / (137.1 + g2)) - need) / (3413 * (1 / (4 + g2) - 1 / (111.5 + g2)) + 2942 * (1 / (137.1 + g2) - 1 / (548.1 + g2)))
+  g4: g3 + (3413 * ln((111.5 + g3) / (4 + g3)) + 2942 * ln((548.1 + g3) / (137.1 + g3)) - need) / (3413 * (1 / (4 + g3) - 1 / (111.5 + g3)) + 2942 * (1 / (137.1 + g3) - 1 / (548.1 + g3)))
+prompt: |
+  This one is half done, and you finish it.
+
+  A customer wants a higher orbit, one that costs ${{x}}\,\text{m/s}$ more ideal Δv than the $9{,}244\,\text{m/s}$ we calibrated on. What's the heaviest payload an expendable Falcon 9 can take there? The payload is inside both logarithms, so there's no formula for it. We guess, look, and correct.
+
+  (The second stage holds $107.5\,\text{t}$ of propellant and weighs $4.0\,\text{t}$ empty, with $v_e = 3{,}413\,\text{m/s}$. The first holds $411\,\text{t}$ and weighs $25.6\,\text{t}$ empty, with an average $v_e$ of $2{,}942\,\text{m/s}$.)
+
+  **First,** a guess. At 22.8 t a metric ton of payload costs $115\,\text{m/s}$, so take off ${{x}}/115$ metric tons and try ${{g1}}\,\text{t}$.
+
+  **Second,** put the guess into the full equations. The second stage gives ${{a1}}\,\text{m/s}$ and the first ${{b1}}\,\text{m/s}$, which makes ${{t1:5}}\,\text{m/s}$ against the ${{need}}\,\text{m/s}$ we need. So we took off too much.
+
+  **Third,** put some of it back. What payload would you quote?
+answer: g4
+unit: t
+tolerance: 0.015
+hints:
+  - There's some Δv left over. What does a metric ton cost now?
+  - The price of a ton was worked out for masses that go with 22.8 t. Work it out again for the payload in the guess, $v_e(1/m_f - 1/m_0)$ for each stage.
+solution: |
+  There are ${{t1:5}} - {{need}} \approx {{over:3}}\,\text{m/s}$ to spare, and we want to turn them into payload. At the old price of 115 m/s that would be too generous, because the upper stage now ends its burn lighter, and a ton is a larger share of what's left. So get the price again, at the guess:
+
+  $$3{,}413\left(\frac{1}{ {{mf2}} } - \frac{1}{ {{m02}} }\right) + 2{,}942\left(\frac{1}{ {{mf1}} } - \frac{1}{ {{m01}} }\right) \approx {{k:3}}\,\text{m/s per metric ton}$$
+
+  That buys back ${{over:3}}/{{k:3}} \approx {{more:.2f}}\,\text{t}$, for a payload of about ${{g2:.2f}}\,\text{t}$. Going around once more moves it only to ${{g4:.2f}}\,\text{t}$, and our inputs aren't good enough to care about that.
+
+  This is Newton's method, done by hand. The first guess alone would have left ${{more:.1f}}\,\text{t}$ of somebody's satellite on the ground.
+```
+
+```problem
+id: one-upgrade-only
+level: 3
+params:
+  s: {range: [3, 9], step: 1}
+  y: {range: [100, 400], step: 20}
+  z: {range: [14, 30], step: 1}
+  w: {range: [0.6, 1.8], step: 0.1}
+  L: {range: [10, 40], step: 5}
+derived:
+  k: 3413 * (1 / 26.8 - 1 / 134.3) + 2942 * (1 / 159.9 - 1 / 570.9)
+  va: s * g0 * ln(134.3 / 26.8)
+  ya: y / 1000
+  pa: va / k - ya
+  pav: va / k
+  m0: 570.9 + z + w
+  mf: 159.9 + w
+  d1: 2942 * ln(m0 / mf)
+  up: d1 - 2942 * ln(570.9 / 159.9)
+  vb: up - L
+  pb: vb / k
+  gain: pb - pa
+require: abs(gain) > 0.12
+prompt: |
+  There's money for one improvement to the expendable Falcon 9 of this lesson, and two have been proposed.
+
+  - **A longer nozzle on the upper stage.** It adds ${{s}}\,\text{s}$ to that stage's $I_{sp}$, and the nozzle weighs ${{y}}\,\text{kg}$ more.
+  - **Longer tanks on the first stage.** They hold ${{z}}\,\text{t}$ more propellant and add ${{w}}\,\text{t}$ to the stage's dry mass. The engines stay as they are, so the rocket leaves the pad more slowly, and the trajectory group says it'll lose another ${{L}}\,\text{m/s}$ to gravity.
+
+  As it is now, the upper stage holds $107.5\,\text{t}$ of propellant and weighs $4.0\,\text{t}$ empty, with $v_e = 3{,}413\,\text{m/s}$. The first stage holds $411\,\text{t}$ and weighs $25.6\,\text{t}$ empty, with an average $v_e$ of $2{,}942\,\text{m/s}$.
+
+  The job is the 22.8 t one, to the same orbit. Which would you pay for? Answer with the payload you gain by choosing the tanks over the nozzle, in metric tons, and make it negative if the nozzle is the better buy.
+answer: gain
+unit: t
+abs: 0.05
+hints:
+  - The two changes do quite different things to the rocket. What could you turn both of them into, so that they can be compared?
+  - Find what each does to the Δv first. The lesson has the price of a metric ton of payload.
+  - Mass added to the upper stage's structure comes straight off the payload.
+solution: |
+  One change is in seconds and the other in tons of propellant, so we need a common currency. Turn each into Δv, and then into payload at about $115\,\text{m/s}$ per metric ton.
+
+  **The nozzle.** The upper stage's mass ratio is $134.3/26.8$, so ${{s}}$ more seconds give ${{s}} \times 9.807 \times \ln(134.3/26.8) \approx {{va:3}}\,\text{m/s}$, worth ${{pav:.2f}}\,\text{t}$. The nozzle rides all the way to orbit, so its ${{ya}}\,\text{t}$ come straight off the payload, and ${{pa:.2f}}\,\text{t}$ is left.
+
+  **The tanks.** The new propellant is there at ignition and gone at burnout. The new tank wall is there at both. So the first stage now gives
+
+  $$2{,}942 \ln\frac{570.9 + {{z}} + {{w}} }{159.9 + {{w}} } = 2{,}942 \ln\frac{ {{m0}} }{ {{mf}} } \approx {{d1:4}}\,\text{m/s}$$
+
+  against $3{,}744$ before. That's ${{up:3}}\,\text{m/s}$ more, and gravity takes ${{L}}$ of them back, which leaves ${{vb:3}}\,\text{m/s}$, or ${{pb:.2f}}\,\text{t}$.
+
+  The tanks beat the nozzle by ${{gain:.2f}}\,\text{t}$, and if that's negative you'd buy the nozzle. Either way the difference is a few percent of the payload at most, so the next question is what each of them costs to build.
 ```
 
 ## Thrust, time and g
@@ -312,6 +458,102 @@ solution: |
   A lighter payload raises the acceleration but lowers the mass being pushed, and the two nearly cancel, so the force barely changes. The payload itself feels more g, though, which is why payload guides quote acceleration limits.
 ```
 
+```problem
+id: gentle-ride
+level: 3
+params:
+  P: {range: [10, 18], step: 0.5}
+  n: {range: [3.4, 4.2], step: 0.1}
+  gam: {range: [20, 32], step: 1}
+derived:
+  m2: 111.5 + P
+  mf: 25.6 + m2
+  m0: 548.1 + P
+  m1: 8226 / (n * g0)
+  rat: m1 / mf
+  a: n * g0
+  t: 3050 / a * ln(rat)
+  tf: (m1 - mf) * 1000 / 2697
+  extra: t - tf
+  k0: 3413 * (1 / (4 + P) - 1 / m2) + 2942 * (1 / mf - 1 / m0)
+  k: round(k0, -1)
+  lost: extra * 9.6 * sind(gam)
+  kg: 1000 * lost / k
+prompt: |
+  A satellite's makers don't want it to feel more than $n$ times $g_0$, so late in the first-stage burn the engines have to be throttled. Somebody asks what this costs. We'll find out, first with symbols and then for an expendable Falcon 9.
+steps:
+  - ask: |
+      The limit is reached when the vehicle's mass is $m_1$. From then on the thrust is turned down steadily, so that thrust over mass stays at $n g_0$ until the propellant is gone and the mass is $m_f$. The exhaust velocity is $v_e$ all the while. How long does this part of the burn last?
+    lhs: t
+    answer: ve / (n * g0) * ln(m1 / mf)
+    vars: {ve: [2500, 3500], n: [3, 6], g0: [9.7, 9.9], m1: [180, 260], mf: [130, 170]}
+    symbols: {ve: v_e, mf: m_f}
+    catch:
+      - {answer: ve * ln(m1 / mf), say: "That's the speed the engines add. How fast are they adding it?"}
+      - {answer: ve * (m1 - mf) / (n * g0 * m1), say: "That's right if the flow stays as it was at the start. The flow has to come down along with the mass."}
+      - {answer: ve / (n * g0) * ln(mf / m1), say: "This comes out negative. Which mass is the larger?"}
+    hints:
+      - The engines add speed at a steady rate, and you know how much speed they add between two masses.
+    solution: |
+      The engines add $n g_0$ of speed every second, by design. And between $m_1$ and $m_f$ they add $v_e\ln(m_1/m_f)$ in all, because the rocket equation doesn't care how the thrust varies. Divide the one by the other:
+
+      $$t = \frac{v_e}{n\,g_0}\ln\frac{m_1}{m_f}$$
+
+      You can also get it from $m\,n g_0 = v_e\,\dot m$, which says that the mass falls exponentially.
+  - ask: |
+      The satellite weighs ${{P}}\,\text{t}$ and the limit is ${{n}}\,g_0$. At full thrust the engines give $8{,}226\,\text{kN}$ and use $2{,}697\,\text{kg/s}$, with $v_e = 3{,}050\,\text{m/s}$. The first stage weighs $25.6\,\text{t}$ empty, and the upper stage weighs $4.0\,\text{t}$ empty and holds $107.5\,\text{t}$ of propellant. How many seconds later does the first stage finish than it would at full thrust?
+    answer: extra
+    unit: s
+    abs: 0.25
+    hints:
+      - "What does the whole vehicle weigh when full thrust first gives the limit? And what does it weigh when the first stage is empty?"
+      - The propellant between those two masses takes one time at full thrust and a longer one when throttled.
+    solution: |
+      The limit is reached when $8{,}226\,\text{kN}$ over the mass comes to ${{n}} \times 9.807 \approx {{a:4}}\,\text{m/s}^2$, so $m_1 = {{m1:4}}\,\text{t}$. The empty first stage and everything on top of it weigh $25.6 + 111.5 + {{P}} = {{mf}}\,\text{t}$. So the throttled part lasts
+
+      $$t = \frac{3{,}050}{ {{a:4}} } \times \ln\frac{ {{m1:4}} }{ {{mf}} } \approx {{t:.1f}}\,\text{s}$$
+
+      At full thrust the same propellant would be gone in $({{m1:4}} - {{mf}}) \times 1{,}000/2{,}697 \approx {{tf:.1f}}\,\text{s}$, so the first stage finishes ${{extra:.1f}}\,\text{s}$ late.
+  - ask: |
+      During the extra seconds the rocket is still climbing at about ${{gam}}°$, where $g \approx 9.6\,\text{m/s}^2$. Everything else about the flight stays the same. With this satellite aboard, a metric ton of payload costs about ${{k}}\,\text{m/s}$. How many kilograms of payload does the limit cost?
+    answer: kg
+    unit: kg
+    tolerance: 0.1
+    hints:
+      - The same propellant gives the same ideal Δv. What does a longer burn lose?
+    solution: |
+      The propellant and the masses are the same, so the ideal Δv is too. What a longer burn costs is gravity loss, $g\sin\gamma$ for each second:
+
+      $$9.6 \times \sin {{gam}}° \times {{extra:.1f}} \approx {{lost:.1f}}\,\text{m/s}$$
+
+      and at ${{k}}\,\text{m/s}$ to the metric ton that's about ${{kg:2}}\,\text{kg}$. That's somewhere around 1% of the satellite. A satellite that never has to stand more than ${{n}}\,g$ can be built lighter, and its makers may well save more than that.
+```
+
+```problem
+id: second-engine-upstairs
+type: self
+level: 3
+prompt: |
+  A colleague writes: "The upper stage lights with a thrust-to-weight of only 0.74. That's below one! Let's put a second engine on it. The burn would take half as long, we'd stop losing speed to gravity, and the payload goes up."
+
+  Suppose the second engine, with its mountings and plumbing, adds $0.7\,\text{t}$. The first is a $981\,\text{kN}$ engine on a stage with $107.5\,\text{t}$ of propellant and $4.0\,\text{t}$ of dry mass, carrying 22.8 t.
+
+  Write your reply. Say what the second engine costs, how much gravity loss it would have to save to be worth having, and what else it changes that your colleague hasn't mentioned. Put numbers on all three.
+rubric:
+  - The 0.7 t comes straight off the payload, because it rides to orbit just as the payload does
+  - It has to save about 80 m/s of gravity loss to break even (0.7 t at 115 m/s per metric ton)
+  - "The acceleration at burnout doubles, from about 3.7 g to a little over 7 g, unless the engines are throttled or one is shut down"
+  - A thrust-to-weight below 1 is no fault on a stage that's already moving fast on a shallow path; only a trajectory calculation can say how much the gravity loss would fall
+solution: |
+  A thrust-to-weight below one would be a disaster on the pad. Up there it isn't, because the stage starts at about 2 km/s on a shallow path and only loses $g\sin\gamma$ each second.
+
+  Here's what the engine costs. Its $0.7\,\text{t}$ goes all the way to orbit, so it comes straight off the payload. A metric ton is worth about $115\,\text{m/s}$, so the second engine has to save at least $0.7 \times 115 \approx 80\,\text{m/s}$ of gravity loss before we gain anything. It would cut the burn from about 374 s to 187 s. If that halved the stage's gravity loss, the loss would have to be over $160\,\text{m/s}$ today for the engine to pay. That's possible for a heavy payload to a low orbit, and I'd want the trajectory group to run it before deciding.
+
+  And there's the other end of the burn. With one engine the stage finishes at $981/26.8 = 36.6\,\text{m/s}^2$, which is 3.7 $g$. With two it would be $1{,}962/27.5 = 71.3\,\text{m/s}^2$, or 7.3 $g$, and few satellites are built for that. So we'd have to throttle or shut one down, and give back part of the time we'd saved.
+
+  Real upper stages have gone both ways. Centaur flew with two engines for its first forty years or so. On the more powerful Atlas V one is enough for satellites, and the second came back for Boeing's crew capsule, which has to fly a flatter path so that it can abort safely at any point.
+```
+
 ## The price of coming home
 
 In [booster recovery](lesson:booster-recovery) we worked backward. We took the published 22.8 t and 17.5 t as given and asked what extra mass at separation would explain the difference, and the answer was that about 40 t more must still be aboard stage 1. Now let's go forward instead, and ask how much propellant the physics of the landing says the booster has to keep.
@@ -341,6 +583,36 @@ You can check that by hand with the result from [booster recovery](lesson:booste
 $$\Delta v_{\text{lost}} = v_{e1}\ln\left(1 + \frac{m_r}{m_f}\right) = 2{,}942\,\ln\left(1 + \frac{15.6}{159.9}\right) = 274\,\text{m/s}$$
 
 At about 0.85 t of payload per 100 m/s, that's 2.3 t again. But the published figures differ by 5.3 t, and our forward estimate accounts for less than half of it.
+
+Before we go looking for the rest, let's get the price of the reserve ton by ton, because it'll settle any argument about how much to carry.
+
+:::think
+A metric ton of payload costs $k$ meters per second, as before. The first stage's exhaust velocity is $v_{e1}$ and its burnout mass is $m_f$. How much payload does the first metric ton of reserve cost?
+
+```formula
+lhs: \text{payload lost per ton}
+answer: ve / (k * mf)
+vars: [ve, k, mf, m0]
+symbols: {ve: "v_{e1}", mf: m_f}
+catch:
+  - answer: ve * (1 / mf - 1 / m0) / k
+    say: That's a ton added to the stage on the pad. The reserve is part of the propellant that was loaded anyway, so what happens to the mass at liftoff?
+  - answer: ve * ln(1 + 1 / mf) / k
+    say: That's right, and it's the exact form. One metric ton is tiny beside the burnout mass, so what does the logarithm come to?
+  - answer: ve / mf
+    say: That's the speed it costs. How much payload is that?
+  - answer: k * ve / mf
+    say: Check the units. k is what a ton of payload costs, in meters per second.
+```
+
+---
+
+For a small reserve, $\ln(1 + m_r/m_f) \approx m_r/m_f$, so a metric ton of it costs the first stage $v_{e1}/m_f$ in speed. (Only the burnout mass changes. The tanks were full at liftoff either way.) Every $k$ of that costs a metric ton of payload, so
+
+$$\text{payload lost per ton} = \frac{v_{e1}}{k\,m_f} = \frac{2{,}942}{115 \times 159.9} = 0.16$$
+
+The tons after it cost a little less, for two reasons. The reserve itself makes $m_f$ larger, and as the payload shrinks $k$ goes up. Averaged over a reserve of 40 t it comes to the 0.13 we found in booster recovery.
+:::
 
 ```problem
 id: forward-recovery-cost
@@ -377,6 +649,51 @@ solution: |
   $$R = e^{({{dv2e:4}} + {{dvl:3}})/3{,}413} = {{R:3}}, \qquad P = \frac{111.5 - 4R}{R - 1} \approx {{P:3}}\,\text{t}$$
 
   So the payload lost is $22.8 - {{P:3}} = {{loss:2}}\,\text{t}$, or ${{per:2}}$ t for every metric ton of reserve. That's a little more than the workbook gives, because here stage 1 keeps its expendable masses while the payload shrinks. It's also more than the 0.13 t of booster recovery, which is an average over a reserve of about 40 t, and the first metric tons cost the most. The published difference is 5.3 t, more than this for every reasonable recovery Δv.
+```
+
+```problem
+id: close-the-books
+level: 3
+params:
+  mr: {range: [12, 26], step: 1}
+  h: {range: [2, 4], step: 0.25}
+derived:
+  e0: 570.9 - h
+  ef: 159.9 - h
+  de1: 2942 * ln(e0 / ef)
+  de2: 3413 * ln(134.3 / 26.8)
+  te: de1 + de2
+  rf: 154.6 + mr
+  dr1: 2942 * ln(565.6 / rf)
+  dr2: 3413 * ln(129 / 21.5)
+  tr: dr1 + dr2
+  gap: tr - te
+  naive: tr - 9244
+prompt: |
+  You've been asked to explain the published payloads of Falcon 9 in full: 22.8 t with the first stage thrown away, 17.5 t with a landing at sea. You already have two pieces of the explanation.
+
+  - The landing group says a stage that's coming home separates with ${{mr}}\,\text{t}$ of propellant still aboard.
+  - The lesson's $25.6\,\text{t}$ of first-stage dry mass includes landing legs and grid fins. Suppose they weigh ${{h}}\,\text{t}$, and that flights whose stage is thrown away leave them off.
+
+  Everything else is as in the lesson: propellant loads of 411 and 107.5 t, an upper stage of 4.0 t, and exhaust velocities of $2{,}942$ and $3{,}413\,\text{m/s}$. If both published payloads are right, how many more meters per second must the flight with the landing need than the other one? That's what's left for you to explain.
+answer: gap
+unit: m/s
+tolerance: 0.04
+hints:
+  - The lesson took the Δv that the orbit needs to be the same for both flights. Here you don't have to, because both payloads are given.
+  - Work out the ideal Δv that each rocket really had. They didn't have the same first stage.
+solution: |
+  The lesson assumed one Δv for both flights and asked for the payload. Now both payloads are given, so turn it around: find the ideal Δv each rocket had, and compare.
+
+  **Stage thrown away, 22.8 t.** Without the legs and fins the first stage goes from $570.9 - {{h}} = {{e0:5}}$ to $159.9 - {{h}} = {{ef:5}}\,\text{t}$:
+
+  $$2{,}942 \ln\frac{ {{e0:5}} }{ {{ef:5}} } + 3{,}413 \ln\frac{134.3}{26.8} \approx {{de1:4}} + {{de2:4}} \approx {{te:4}}\,\text{m/s}$$
+
+  **Stage landed, 17.5 t.** The rocket weighs $565.6\,\text{t}$ at liftoff. The first stage lets go when it's down to $154.6 + {{mr}} = {{rf}}\,\text{t}$:
+
+  $$2{,}942 \ln\frac{565.6}{ {{rf}} } + 3{,}413 \ln\frac{129.0}{21.5} \approx {{dr1:4}} + {{dr2:4}} \approx {{tr:4}}\,\text{m/s}$$
+
+  The second rocket had about ${{gap:3}}\,\text{m/s}$ more, and still got to orbit with nothing to spare, if the published figures mean what they say. That's too much for me to put down to rounding. Some of it will be gravity loss, since the upper stage is let go lower and slower with a thrust-to-weight below one. The rest may be propellant held back as margin, or two payloads that weren't quoted for the same orbit. I'd ask about the orbit first, because that's the cheapest question.
 ```
 
 ## Where the model falls short
@@ -428,6 +745,59 @@ solution: |
   The estimate treats the ideal Δv the orbit needs as the same for both missions, and it isn't. A recovered booster cuts off earlier and slower, so the upper stage, which starts with a thrust-to-weight of only about 0.74, burns longer while it's still climbing and loses more Δv to gravity. That raises the requirement and lowers the payload. The reserve is also bigger than the bare entry and landing Δv, because it has to cover margins for dispersions and residuals that can't be burned. And the recovery hardware, the legs and grid fins, is a few metric tons that an expended booster can leave behind, which flatters the expendable figure.
 
   Finally, the inputs are rounded public numbers that don't add up exactly (the four stage masses already come to 548.1 t against a quoted 549 t liftoff mass), and the two payload figures may refer to different orbits or margin policies. Since 100 m/s of Δv is worth about 0.85 t, small errors in the inputs easily move the answer by a couple of metric tons. The published figures aren't wrong. The quick model is just too coarse to resolve a difference of 3 t.
+```
+
+```problem
+id: what-to-promise
+level: 3
+params:
+  P0: {range: [22, 23.4], step: 0.1}
+  a: {range: [2, 5], step: 1}
+  b: {range: [30, 65], step: 5}
+  c: {range: [260, 420], step: 20}
+  nk: {choice: [2, 3]}
+  S: {range: [19.5, 22.5], step: 0.1}
+derived:
+  k: 3413 * (1 / 26.8 - 1 / 134.3) + 2942 * (1 / 159.9 - 1 / 570.9)
+  s1: a * g0 * ln(570.9 / 159.9) / k
+  s2: b / k
+  s3: c / 1000
+  sd: sqrt(s1^2 + s2^2 + s3^2)
+  hold: nk * sd
+  safe: P0 - hold
+  left: safe - S
+  lin: P0 - nk * (s1 + s2 + s3) - S
+require: abs(left) > 0.2
+prompt: |
+  Your model of an expendable Falcon 9 says it can take ${{P0}}\,\text{t}$ to the orbit a customer wants. Their satellite weighs ${{S}}\,\text{t}$, and the contract makes you pay if the rocket falls short.
+
+  You know your inputs only so well. These are the standard deviations, and the three have nothing to do with one another.
+
+  | Input | Uncertainty |
+  |:--|:--:|
+  | Average $I_{sp}$ of the first stage | ${{a}}\,\text{s}$ |
+  | Ideal Δv the orbit needs | ${{b}}\,\text{m/s}$ |
+  | Dry mass of the upper stage | ${{c}}\,\text{kg}$ |
+
+  Company policy is to sign only for what you can lift with ${{nk}}$ standard deviations in hand. How many metric tons do you have to spare on this contract? Make it negative if you shouldn't sign. You can use the prices that go with 22.8 t: a metric ton of payload costs about $115\,\text{m/s}$, and the first stage burns from $570.9\,\text{t}$ down to $159.9\,\text{t}$.
+answer: left
+unit: t
+abs: 0.07
+hints:
+  - The three uncertainties are in seconds, meters per second and kilograms. What would each of them do to the payload?
+  - They're independent, so it would be bad luck for all three to go against you at once. How do independent errors combine?
+solution: |
+  The contract is about payload, so turn each uncertainty into payload first, with the prices from the lesson. A second of first-stage $I_{sp}$ is worth $9.807 \times \ln(570.9/159.9) \approx 12.5\,\text{m/s}$, and a metric ton of payload costs 115 m/s. Dry mass on the upper stage comes off the payload ton for ton.
+
+  - The $I_{sp}$: ${{a}} \times 12.5/115 \approx {{s1:.2f}}\,\text{t}$
+  - The Δv: ${{b}}/115 \approx {{s2:.2f}}\,\text{t}$
+  - The dry mass: ${{s3:.2f}}\,\text{t}$
+
+  They're independent, so they add [as squares](lesson:probability-noise):
+
+  $$\sigma = \sqrt{ {{s1:.2f}}^2 + {{s2:.2f}}^2 + {{s3:.2f}}^2 } \approx {{sd:.2f}}\,\text{t}$$
+
+  Holding back ${{nk}}$ of those leaves ${{P0}} - {{hold:.2f}} \approx {{safe:.2f}}\,\text{t}$ that you can promise, against a satellite of ${{S}}\,\text{t}$. So you have ${{left:.2f}}\,\text{t}$ to spare. If that's negative, don't sign yet. Look at which of the three is the biggest and go and measure it better, because in a sum of squares the biggest one does nearly all the damage.
 ```
 
 :::recap

@@ -2,19 +2,30 @@
 id: delta-v-budgets
 title: Δv Budgets, Gravity Loss and Drag Loss
 summary: Why a rocket needs about 9.4 km/s of Δv to reach an orbit where things move at 7.67 km/s, and where the other 1.7 km/s is spent.
-minutes: 38
+minutes: 90
 prereqs:
   - rocket-equation
   - gravitation
+  - specific-impulse
 exercises:
   - rocket-equation
   - gravitation
   - specific-impulse
+  - first-order-odes
+  - newtons-laws
 objectives:
-  - Derive the gravity loss for a vertical burn and explain why high thrust reduces it
-  - Estimate drag and steering losses and the gain from the Earth's rotation
+  - Derive the gravity loss for a vertical burn, and work out what more thrust saves and costs
+  - Estimate drag and steering losses and the gain from the Earth's rotation, and tell from a flight record which loss has grown
   - Build a Δv budget for reaching low Earth orbit
-  - Read a Δv map of the solar system
+  - Read a Δv map of the solar system and use it to compare two ways of flying a mission
+practice:
+  - finish-the-westward-budget
+  - hover-time
+  - straight-in-lander
+  - heat-shield-worth
+  - move-the-pad
+  - slow-at-staging
+  - fly-it-flat
 terms:
   - delta-v-budget
   - gravity-loss
@@ -45,7 +56,7 @@ The [[rocket-equation|rocket equation]] was derived for a vehicle with nothing a
 We can guess the answer before doing any algebra. The engine doesn't know there's a planet underneath, so the thrust does exactly what it did in empty space. Meanwhile the weight $mg$ pulls down, and a weight $mg$ on a mass $m$ is an acceleration $g$ whatever the mass happens to be at that moment. So for every second the engine runs, gravity takes $g$ meters per second of upward speed away, about 10 m/s gone each second. My guess is the ideal $\Delta v$, minus $g$ times however long the burn lasts.
 
 :::think
-Check the guess. A rocket of mass $m$ climbs vertically with thrust $F = \dot m\,v_e$, where $\dot m = -dm/dt$ is the rate at which it burns propellant. Gravity $g$ pulls it down. Write Newton's second law, rewrite the thrust using $dm$, and integrate over a burn that lasts a time $t_b$ and takes the mass from $m_0$ to $m_f$. What's the change in speed?
+Check the guess. A rocket of mass $m$ climbs vertically with thrust $F = \dot m\,v_e$, where $\dot m = -dm/dt$ is the rate at which it burns propellant. Gravity $g$ pulls it down. Write Newton's second law, rewrite the thrust using $dm$, and integrate over a burn that lasts a time $t_b$ and takes the mass from $m_0$ to $m_f$. What's the change in speed? (If you did the climb in the rocket equation's practice, you've met this sum. See whether it comes again without looking.)
 
 ---
 
@@ -147,15 +158,39 @@ solution: |
 
 ## Thrust and the burn time
 
-The loss is $g\,t_b$, in proportion to the [[burn-time]], and this is where thrust gets into the story, because thrust sets the burn time. The rocket has a certain mass of propellant to get through, $m_0 - m_f$, and the engine gets through it at $\dot m$ kilograms per second. Thrust is $F = \dot m\,v_e$, so $\dot m = F/v_e$, and
+The loss is $g\,t_b$, in proportion to the [[burn-time]], and this is where thrust gets into the story, because thrust sets the burn time. The rocket has a certain mass of propellant to get through, $m_0 - m_f$, and the engine gets through it at $\dot m$ kilograms per second, which we know from the thrust, $F = \dot m\,v_e$.
+
+I'd like the burn time in terms of ratios, so that it doesn't depend on how big the rocket is. There are two that describe it. One is the mass ratio, $R = m_0/m_f$. The other is the thrust divided by the weight at liftoff, the [[thrust-to-weight-ratio]], which we'll write $\psi = F/(m_0 g_0)$. That one has to be more than 1 or the rocket just sits on the pad.
+
+:::think
+Find the burn time from $v_e$, $g_0$ and those two ratios.
+
+```formula
+lhs: t_b
+answer: ve * (1 - 1/R) / (psi * g0)
+vars: [ve, g0, R, psi]
+symbols: {ve: v_e, g0: g_0, psi: \psi}
+catch:
+  - answer: ve / (psi * g0)
+    say: That burns up the whole rocket. How much of the starting mass is propellant?
+  - answer: ve * (R - 1) / (psi * g0)
+    say: That's the propellant as a multiple of the final mass. The thrust-to-weight ratio is built on the starting mass.
+  - answer: ve * (1 - 1/R) / psi
+    say: Check the units. This is a speed, and you want a time.
+```
+
+---
+
+The burn time is the propellant divided by the flow, and $F = \dot m\,v_e$ gives the flow, $\dot m = F/v_e$:
 
 $$t_b = \frac{m_0 - m_f}{\dot m} = \frac{(m_0 - m_f)\,v_e}{F}$$
 
-I'd like this in terms of ratios, so that it doesn't depend on how big the rocket is. Divide the top and the bottom by the liftoff weight $m_0 g_0$:
+Divide the top and the bottom by the liftoff weight $m_0 g_0$ and the size of the rocket drops out:
 
-$$t_b = \frac{v_e}{g_0}\cdot\frac{1 - m_f/m_0}{F/(m_0 g_0)}$$
+$$t_b = \frac{v_e}{g_0}\cdot\frac{1 - m_f/m_0}{F/(m_0 g_0)} = \frac{v_e}{g_0}\cdot\frac{1 - 1/R}{\psi}$$
 
-The first piece, $v_e/g_0$, is the [specific impulse](lesson:specific-impulse) in seconds. The top of the fraction is the share of the liftoff mass that is propellant. And the bottom is the thrust divided by the weight at liftoff, the [[thrust-to-weight-ratio]], which we'll write $\psi = F/(m_0 g_0)$. It has to be more than 1 or the rocket just sits on the pad.
+The first piece, $v_e/g_0$, is the [specific impulse](lesson:specific-impulse) in seconds. The top of the fraction is the share of the liftoff mass that is propellant, and the bottom is the thrust-to-weight ratio.
+:::
 
 Now we can see what thrust does. Double it, and the same propellant is gone in half the time, so gravity has half as long to work and the gravity loss is halved.
 
@@ -174,7 +209,7 @@ Suppose it flew straight up for its whole burn. How much of its $\Delta v$ would
 
 ---
 
-Start with what it would get in empty space, from $v_e \ln(m_0/m_f)$:
+What it keeps is the ideal $\Delta v$ less $g\,t_b$, so there are two things to work out. Start with what it would get in empty space, from $v_e \ln(m_0/m_f)$:
 
 $$2{,}900 \times \ln 3.70 = 2{,}900 \times 1.31 \approx 3{,}800\,\text{m/s}$$
 
@@ -197,7 +232,12 @@ type: expression
 level: 2
 vars: {ve: [2500, 4500], R: [1.5, 10], psi: [1.1, 4]}
 prompt: |
-  A rocket burns straight up at constant thrust. Write its gravity loss (taking $g = g_0$ for the whole burn) in terms of the exhaust velocity `ve`, the mass ratio `R` and the liftoff thrust-to-weight ratio `psi`.
+  A rocket burns straight up at constant thrust. Write its gravity loss (taking $g = g_0$ for the whole burn) in terms of the exhaust velocity $v_e$, the mass ratio $R$ and the liftoff thrust-to-weight ratio $\psi$.
+lhs: \Delta v_\text{gravity}
+symbols: {ve: v_e, psi: \psi}
+catch:
+  - answer: ve / psi
+    say: That's the loss if the whole rocket were propellant. Some of the starting mass is still there at the end.
 answer: ve * (1 - 1/R) / psi
 answerTex: \frac{v_e\,(1 - 1/R)}{\psi}
 hints:
@@ -237,15 +277,107 @@ solution: |
   There's one more thing on the side of modest thrust. The thrust-to-weight ratio goes up on its own as the propellant burns off, because the same engines are pushing a vehicle that keeps getting lighter. So a liftoff value of 1.2 to 1.5 is the usual best compromise.
 ```
 
+```problem
+id: straight-in-lander
+level: 3
+params:
+  v: {range: [2500, 2650], step: 10}
+  a: {range: [8, 12], step: 0.5}
+  M: {range: [1000, 3000], step: 100}
+  ve: {range: [3000, 3200], step: 50}
+  f: {range: [0.012, 0.055], step: 0.001}
+derived:
+  a2: 2 * a
+  x: round(f * M)
+  net: a - 1.62
+  tb: v / net
+  dv: a * v / net
+  lost: dv - v
+  dv2: a2 * v / (a2 - 1.62)
+  k1: exp(-dv / ve)
+  k2: exp(-dv2 / ve)
+  land1: M * k1
+  land2: M * k2
+  more: land2 - land1
+  gain: more - x
+require: abs(gain) > 0.005 * M + 4
+prompt: |
+  An uncrewed lander falls straight at the Moon without stopping in orbit first, as the Surveyor landers did in the 1960s. It lights its engine while it's falling at a speed $v$, and it should reach the surface with no speed left. The engine throttles down as the lander gets lighter, so that its push alone would always give the same acceleration $a$. Take the Moon's gravity as a steady $g$ all the way down, which overstates it somewhat, because the burn starts hundreds of kilometers up.
+steps:
+  - ask: |
+      How much $\Delta v$ does the engine have to supply?
+    lhs: \Delta v
+    answer: a * v / (a - g)
+    vars: [a, v, g]
+    catch:
+      - {answer: v, say: "That would do in empty space. Here gravity goes on pulling the lander down for as long as the burn lasts."}
+      - {answer: a * v / (a + g), say: "Which way does gravity act while the engine is slowing the lander?"}
+      - {answer: v / (a - g), say: "That's how long the burn lasts. How much does the engine supply in that time?"}
+      - {answer: g * v / (a - g), say: "That's what gravity adds during the burn. The speed it came in with has to go as well."}
+    hints:
+      - At what rate does the lander actually lose speed?
+      - That rate gives the length of the burn. The engine supplies $a$ for all of it.
+    solution: |
+      The engine slows the lander at $a$ and gravity speeds it up at $g$, so it loses speed at $a - g$ and the burn lasts $v/(a - g)$. The engine supplies $a$ for every second of that:
+
+      $$\Delta v = a\,\frac{v}{a - g} = \frac{a\,v}{a - g}$$
+
+      As the engine gets stronger this comes down toward $v$, and as $a$ comes down toward $g$ it grows without limit, because an engine that only just holds the lander up never stops it.
+  - ask: |
+      The lander is falling at ${{v}}\,\text{m/s}$ when it lights, the engine gives it $a = {{a}}\,\text{m/s}^2$, and the Moon's gravity is $1.62\,\text{m/s}^2$. What $\Delta v$ is that?
+    answer: dv
+    unit: m/s
+    solution: |
+      $$\Delta v = \frac{ {{a}} \times {{v}} }{ {{a}} - 1.62 } \approx {{dv}}\,\text{m/s}$$
+
+      So gravity costs about ${{lost:3}}\,\text{m/s}$ on top of the speed the lander arrived with.
+  - ask: |
+      The lander has a mass of ${{M}}\,\text{kg}$ when it lights, and $v_e = {{ve}}\,\text{m/s}$. An engine that gives twice the acceleration, with the same exhaust velocity, is ${{x}}\,\text{kg}$ heavier. The mass at ignition can't change. How much more could the lander set down on the Moon, apart from the engine itself? Make it negative if the bigger engine isn't worth it.
+    answer: gain
+    unit: kg
+    abs: 4
+    hints:
+      - Find the new $\Delta v$ from your formula. How much of the lander is left after each burn?
+      - Part of what's left is the extra engine.
+    solution: |
+      With $a = {{a2}}\,\text{m/s}^2$ the burn is shorter and the $\Delta v$ drops to ${{dv2}}\,\text{m/s}$. What's left after a burn is $M\,e^{-\Delta v/v_e}$:
+
+      $$ {{M}} \times e^{-{{dv}}/{{ve}} } \approx {{land1}}\,\text{kg}, \qquad {{M}} \times e^{-{{dv2}}/{{ve}} } \approx {{land2}}\,\text{kg}$$
+
+      So the bigger engine gets about ${{more:3}}\,\text{kg}$ more to the ground, and ${{x}}\,\text{kg}$ of that is the engine. The difference is ${{gain:.0f}}\,\text{kg}$, and that's the number to choose by. There's little to be had from going further, because the gravity loss was only ${{lost:3}}\,\text{m/s}$ to begin with and we've already saved more than half of it.
+```
+
 ## Tipping over
 
 Real rockets do much better than the 40% of that example, and they do it by not flying straight up for long.
 
-Gravity always pulls straight down, but once the rocket's path is tilted, only part of that pull works against its speed. The figure splits $g$ into two pieces. The piece along the flight path is $g\sin\gamma$, where $\gamma$ is the [[flight-path-angle]], the angle of the path above the local horizontal. That piece points backward along the path and slows the rocket down. The piece across the path is $g\cos\gamma$. It bends the path over toward the horizontal, but a push at right angles to the velocity doesn't add speed or take it away.
+Gravity always pulls straight down, but once the rocket's path is tilted, only part of that pull works against its speed. Call the angle of the path above the local horizontal $\gamma$. It's the [[flight-path-angle]].
+
+:::think
+How much speed does gravity take from the rocket in each second, when the path is tilted at $\gamma$?
+
+```formula
+lhs: \text{loss per second}
+answer: g * sin(gamma)
+vars: [g, gamma]
+symbols: {gamma: \gamma}
+catch:
+  - answer: g * cos(gamma)
+    say: That's the other piece. Try it on a rocket flying level, where the angle is zero. Should gravity be slowing it down?
+  - answer: g
+    say: That's right for a rocket going straight up. Now the path leans, and part of the pull is across it.
+```
+
+---
+
+Split $g$ into two pieces. The piece along the flight path is $g\sin\gamma$. It points backward along the path and slows the rocket down.
+
+The piece across the path is $g\cos\gamma$. It bends the path over toward the horizontal, but a push at right angles to the velocity doesn't add speed or take it away.
+:::
 
 ::figure[Gravity split into a piece along the flight path and a piece across it. Only the piece along the path, $g\sin\gamma$, takes speed away. The piece across it turns the path over.]{src="figures/delta-v-budgets-gravity-component.svg" alt="A rocket climbing along a curved flight path at a flight-path angle gamma above the local horizontal. Its thrust acceleration points along the path. The gravitational acceleration g points straight down and is resolved into g sin gamma, along the path and opposing the motion, and g cos gamma, across the path."}
 
-So only the first piece is a loss, and adding it up over the burn gives the general form:
+So only the piece along the path is a loss, and adding it up over the burn gives the general form:
 
 $$\Delta v_\text{gravity} = \int_0^{t_b} g \sin\gamma\;dt$$
 
@@ -275,11 +407,109 @@ But it's pushing on 400 t, and $160\,\text{kN}$ divided by $400{,}000\,\text{kg}
 Two things keep it small. A launch vehicle is big, dense and slender, so it has a lot of mass behind each square meter of frontal area, which is what a high [[ballistic-coefficient]] means. (A smaller rocket has less, and loses more.) And it climbs out of the thick air before it's going really fast.
 :::
 
-The second small loss comes from pointing the engine. Suppose the thrust makes an angle $\alpha$ with the velocity. The thrust gives the vehicle an acceleration $F/m$, but only the part of it that lies along the velocity, $(F/m)\cos\alpha$, makes the vehicle go faster. The rest pushes sideways and turns the path. So in each short time $dt$ the vehicle gains $(F/m)(1 - \cos\alpha)\,dt$ less speed than it would have with the thrust lined up, and that shortfall, added up over the flight, is the [[steering-loss]]:
+The second small loss comes from pointing the engine. Suppose the thrust $F$ makes an angle $\alpha$ with the velocity.
+
+:::think
+How much less speed does the vehicle gain in each second than it would with the thrust lined up? Its mass is $m$.
+
+```formula
+lhs: \text{loss per second}
+answer: F / m * (1 - cos(alpha))
+vars: [F, m, alpha]
+symbols: {alpha: \alpha}
+catch:
+  - answer: F / m * cos(alpha)
+    say: That's what it does gain. How far short is that of the thrust lined up?
+  - answer: F / m * sin(alpha)
+    say: That's the part of the thrust that pushes sideways. Compare the part along the velocity with the whole thrust.
+```
+
+---
+
+The thrust gives the vehicle an acceleration $F/m$, but only the part of it that lies along the velocity, $(F/m)\cos\alpha$, makes the vehicle go faster. The rest pushes sideways and turns the path. Lined up, all of $F/m$ would have gone into speed, so the shortfall is
+
+$$\frac{F}{m} - \frac{F}{m}\cos\alpha = \frac{F}{m}\,(1 - \cos\alpha)$$
+:::
+
+That shortfall, added up over the flight, is the [[steering-loss]]:
 
 $$\Delta v_\text{steering} = \int \frac{F}{m}\,(1 - \cos\alpha)\;dt$$
 
 How bad is it? For a small angle, $1 - \cos\alpha \approx \alpha^2/2$ with $\alpha$ in radians. At $5°$, which is 0.087 rad, that's 0.004, so a few degrees of steering costs a fraction of a percent of the thrust. It isn't something a designer can get rid of, though, because the guidance system swings the thrust away from the velocity on purpose, to shape the trajectory. Over a whole ascent the cost runs from tens of m/s to a few hundred.
+
+```problem
+id: slow-at-staging
+level: 3
+cases:
+  - {gx: 1, verdict: "So the engine did its job, and gravity had more of the climb to work on than it should have. The rocket flew too steeply for too long, and I'd look at the program that tips it over."}
+  - {gx: 0, verdict: "So the path was as planned. The accelerometer never felt the speed that's missing, which means the push was short. The air is the only other thing it feels, and the drag would have had to more than double, so I'd start with the engine."}
+  - {gx: 0.4, verdict: "So both groups have a point. The accelerometer missed part of the speed itself, which means the push came up short, and gravity took the rest of what's missing. I'd look at the engine and at the steepness of the path."}
+params:
+  ideal: {range: [3700, 4000], step: 20}
+  Gp: {range: [900, 1150], step: 10}
+  Dp: {range: [80, 120], step: 5}
+  s: {range: [130, 260], step: 10}
+derived:
+  Vp: ideal - Gp - Dp
+  Ap: ideal - Dp
+  A: Ap - (1 - gx) * s
+  V: Vp - s
+  G: A - V
+  extra: G - Gp
+prompt: |
+  A first stage reached cutoff ${{s}}\,\text{m/s}$ slower than planned. Its burn lasted as long as it should have, and the thrust was kept along the flight path the whole way. This is what the plan said and what came back.
+
+  | | Planned | Recorded |
+  |:--|:--:|:--:|
+  | Ideal $\Delta v$ of the burn | ${{ideal}}\,\text{m/s}$ | not measured |
+  | Gravity loss | ${{Gp}}\,\text{m/s}$ | not measured |
+  | Drag loss | ${{Dp}}\,\text{m/s}$ | not measured |
+  | Accelerometer reading along the path, added up over the burn | | ${{A}}\,\text{m/s}$ |
+  | Speed at cutoff | ${{Vp}}\,\text{m/s}$ | ${{V}}\,\text{m/s}$ |
+
+  One group blames the engine and another says the rocket was flown too steeply. How much more speed than planned did gravity take? Answer 0 if gravity took what it was supposed to.
+answer: extra
+unit: m/s
+abs: 10
+hints:
+  - What does an accelerometer feel, and what doesn't it feel?
+  - The rocket's speed and the accelerometer's total differ by one thing. Which?
+solution: |
+  Two of the forces on the rocket press on it, the thrust and the drag, and an accelerometer feels both. Gravity pulls on the instrument and the rocket alike, so [it doesn't feel that](lesson:newtons-laws). Added up over the burn it shows the speed the rocket would have had without gravity, and the real speed is lower by the gravity loss:
+
+  $$\Delta v_\text{gravity} = {{A}} - {{V}} = {{G}}\,\text{m/s}$$
+
+  The plan had ${{Gp}}\,\text{m/s}$, so gravity took ${{extra}}\,\text{m/s}$ more than it was supposed to.
+
+  Now the other half. The accelerometer should have shown ${{ideal}} - {{Dp}} = {{Ap}}\,\text{m/s}$, and it shows ${{A}}$. {{verdict}}
+```
+
+```problem
+id: fly-it-flat
+type: self
+level: 2
+prompt: |
+  "Gravity loss is $\int g\sin\gamma\,dt$," a colleague writes, "and it's the biggest item on the list. So let's tip the rocket over as soon as it's clear of the tower and fly level from there. $\sin\gamma$ is zero, and we save a kilometer and a half per second."
+
+  The rocket has $7{,}600\,\text{kN}$ of thrust and weighs $5{,}400\,\text{kN}$. Its frontal area is $10.5\,\text{m}^2$, its drag coefficient about 0.5, and the air near the ground has a density of about $1.2\,\text{kg/m}^3$.
+
+  Write the reply you'd send, with at least two numbers in it that show what would happen.
+rubric:
+  - To fly level the rocket still has to hold itself up, so the thrust must point well above the path, and the loss comes back as steering loss
+  - Puts a number on that, such as 5,350 kN left along the path, or about 30% of the thrust lost
+  - Puts a number on the air, such as a dynamic pressure near 150 kPa at 500 m/s, about five times what a launch vehicle normally meets
+  - (Bonus) Says what is done instead, which is to climb out of the thick air first and tip over gradually
+solution: |
+  The integral is right, but something has to keep the rocket up. If it's flying level and not falling, the thrust has to have an upward part equal to the weight, $5{,}400\,\text{kN}$ of its $7{,}600$. That leaves
+
+  $$\sqrt{7{,}600^2 - 5{,}400^2} \approx 5{,}350\,\text{kN}$$
+
+  to speed it up, so 30% of the thrust is gone. It has moved from the gravity line of the budget to the steering line. It would shrink as the rocket got lighter, but we'd be pointing some 45° away from the direction of flight to begin with.
+
+  And we'd be doing it at the bottom of the atmosphere. At only $500\,\text{m/s}$ the dynamic pressure would be $\tfrac12 \times 1.2 \times 500^2 = 150{,}000\,\text{Pa}$, five times the 30 kPa a launch vehicle usually meets at its worst. The drag would be $150 \times 0.5 \times 10.5 \approx 790\,\text{kN}$ and climbing with the square of the speed, and a rocket held at a large angle to that wind would very likely break.
+
+  So climb first and tip over gradually, so that the path is nearly level by the time the air is thin and the speed is high enough to help hold the rocket up.
+```
 
 ## The Earth's rotation and the budget
 
@@ -376,6 +606,105 @@ solution: |
   $$\Delta v = ({{vorb:4}} + {{grav}} + {{drag}} + {{steer}} - {{rot:3}})\,\text{m/s} = {{total:3}}\,\text{km/s}$$
 ```
 
+```problem
+id: finish-the-westward-budget
+level: 1
+params:
+  z: {range: [300, 600], step: 50}
+  grav: {range: [1200, 1500], step: 50}
+  drag: {range: [100, 150], step: 10}
+  steer: {range: [50, 250], step: 25}
+  m: {range: [-300, 300], step: 10}
+derived:
+  loss: grav + drag + steer
+  rot: 465.1 * cosd(31.9)
+  vorb: sqrt(3.986e14 / ((6371 + z) * 1000))
+  need: vorb + loss + rot
+  have: round(need + m, -1)
+  margin: have - need
+require: abs(margin) > 50
+prompt: |
+  This one is half done, and you finish it.
+
+  Israel launches its satellites to the west, out over the Mediterranean, so that nothing falls on its neighbors. Take a small launcher flying due west from its site at latitude $31.9°$, into a circular orbit at ${{z}}\,\text{km}$. Its stages are good for ${{have}}\,\text{m/s}$ of $\Delta v$ altogether.
+
+  **First,** the losses. For this flight they're put at ${{grav}}\,\text{m/s}$ for gravity, ${{drag}}$ for drag and ${{steer}}$ for steering, which makes ${{loss}}\,\text{m/s}$.
+
+  **Second,** the ground under the pad moves east at $465.1 \times \cos 31.9° = {{rot:3}}\,\text{m/s}$.
+
+  **Third,** find the speed the orbit needs, put the budget together, and say how much $\Delta v$ is left over. Make it negative if the launcher falls short. ($R_\oplus = 6{,}371\,\text{km}$, $\mu = 3.986 \times 10^{14}\,\text{m}^3/\text{s}^2$.)
+answer: margin
+unit: m/s
+abs: 15
+hints:
+  - The speed of a circular orbit is $\sqrt{\mu/r}$, with $r$ measured from the center of the Earth.
+  - The launcher starts out moving east. Is that a help here?
+solution: |
+  The orbit needs
+
+  $$v = \sqrt{\frac{\mu}{r}} = \sqrt{\frac{3.986\times10^{14}}{ (6{,}371 + {{z}}) \times 10^3 }} \approx {{vorb}}\,\text{m/s}$$
+
+  toward the west. The launcher stands on ground that's carrying it east, so before it gains any speed in the right direction it has to cancel ${{rot:3}}\,\text{m/s}$ in the wrong one. This time the rotation is a cost:
+
+  $${{vorb}} + {{loss}} + {{rot:3}} \approx {{need}}\,\text{m/s}$$
+
+  With ${{have}}\,\text{m/s}$ on board, that leaves about ${{margin:.0f}}\,\text{m/s}$. Launched to the east, the same rocket would have been better off by twice the ground's speed, nearly $800\,\text{m/s}$.
+```
+
+```problem
+id: move-the-pad
+level: 3
+cases:
+  - {from: Baikonur in Kazakhstan, la: 45.9, to: Kourou in French Guiana, lb: 5.2}
+  - {from: Plesetsk in Russia, la: 62.9, to: Baikonur in Kazakhstan, lb: 45.9}
+  - {from: Plesetsk in Russia, la: 62.9, to: Kourou in French Guiana, lb: 5.2}
+  - {from: Baikonur in Kazakhstan, la: 45.9, to: Cape Canaveral in Florida, lb: 28.5}
+params:
+  mp: {range: [20, 60], step: 2}
+  ms: {range: [2, 4], step: 0.5}
+  rl: {range: [0.12, 0.25], step: 0.01}
+  ve: {range: [3300, 3600], step: 50}
+derived:
+  ml: round(rl * mp, 1)
+  va: 465.1 * cosd(la)
+  vb: 465.1 * cosd(lb)
+  gain: vb - va
+  mf: ms + ml
+  m0: mp + mf
+  R: m0 / mf
+  dv: ve * ln(R)
+  dvn: dv - gain
+  Rn: exp(dvn / ve)
+  Rn1: Rn - 1
+  mfn: mp / Rn1
+  extra: 1000 * (mfn - mf)
+prompt: |
+  A rocket that has always flown from {{from}} (latitude ${{la}}°$) may move to {{to}} (${{lb}}°$). It launches due east, and the customers only want to be in low orbit and don't mind how the orbit is tilted.
+
+  From the old site it carries ${{ml}}\,\text{t}$. Its upper stage holds ${{mp}}\,\text{t}$ of propellant, weighs ${{ms}}\,\text{t}$ empty and has an exhaust velocity of ${{ve}}\,\text{m/s}$. The stage is filled up on every flight. Assume the lower stage does the same job from either place, and that the ground at the equator moves at $465.1\,\text{m/s}$.
+
+  How many kilograms could it add to its payload by moving?
+answer: extra
+unit: kg
+tolerance: 0.07
+hints:
+  - What does the move change, in meters per second? Which stage gets the benefit?
+  - The upper stage now has to supply a little less than it did. With the same propellant, how heavy may it be at burnout?
+  - Keep four figures, because the answer is a small difference.
+solution: |
+  Moving south gives the rocket more speed before it starts: $465.1\cos{{lb}}° - 465.1\cos{{la}}° \approx {{gain:3}}\,\text{m/s}$. Customers pay for kilograms, so we have to turn meters per second into payload, and the upper stage does that.
+
+  From the old site the stage goes from ${{m0}}\,\text{t}$ to ${{mf}}\,\text{t}$, which is worth
+
+  $$\Delta v = {{ve}} \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dv}}\,\text{m/s}$$
+
+  From the new site it only has to give ${{dvn}}\,\text{m/s}$, so its mass ratio can come down to $e^{ {{dvn}}/{{ve}} } \approx {{Rn}}$. The propellant is the same ${{mp}}\,\text{t}$, and since $m_p = m_f\,(m_0/m_f - 1)$, the mass at burnout can be
+
+  $$m_f = \frac{ {{mp}} }{ {{Rn}} - 1 } \approx {{mfn}}\,\text{t}$$
+
+  The empty stage hasn't changed, so all of the difference from ${{mf}}\,\text{t}$ is payload, about ${{extra:3}}\,\text{kg}$. The real gain is a little smaller, because the lower stage has that much more to lift.
+```
+
 ## The Δv map
 
 Above low orbit the accounting gets much simpler. There's no air, and the burns are short compared with the time it takes to go around an orbit, so the losses nearly vanish and each maneuver has one well-defined cost. Write those costs in a table and you have a [[delta-v-map]]. Each row is one leg of a trip, and the cost of a route is the sum of its legs.
@@ -432,6 +761,41 @@ solution: |
   $$\frac{m_0}{m_f} = e^{\Delta v/v_e} = e^{ {{dv}}/({{isp}} \times 9.80665) } = {{ratio}}$$
 
   The spacecraft ends with $1/{{ratio}}$ of the mass it started with, and everything else was propellant, so the propellant is $1 - 1/{{ratio}} \approx {{frac:3}}\,\%$ of the mass in LEO. That's on top of the 9.4 km/s already spent getting to LEO.
+```
+
+```problem
+id: heat-shield-worth
+level: 2
+params:
+  C: {range: [5, 10], step: 0.5}
+  isp: {range: [310, 450], step: 10}
+derived:
+  ve: isp * g0
+  R: exp(3100 / ve)
+  before: C * R
+  H: C * (R - 1)
+prompt: |
+  A crew capsule will go from low Earth orbit into a low orbit around the Moon, stay a while, and come home. It weighs ${{C}}\,\text{t}$ without a heat shield, and one engine with $I_{sp} = {{isp}}\,\text{s}$ makes every burn. Use the costs on the map: 3.1 km/s to set off for the Moon and 0.85 to get into orbit around it. Coming home the engine would have to pay the same two again, 0.85 to leave and 3.1 to stop in low Earth orbit.
+
+  There are two plans for the end of the trip. In one the engine brakes the capsule back into low Earth orbit. In the other the capsule carries a heat shield all the way to the Moon and back, and the atmosphere does the braking.
+
+  A heavy enough shield would make the second plan no better than the first. How heavy is that? (Leave out the mass of the propellant tanks.)
+answer: H
+unit: t
+tolerance: 0.03
+hints:
+  - Follow the capsule backward from the end. What does each plan have to weigh just after it leaves the Moon for home?
+  - From there back to the start, the two plans make the same burns.
+solution: |
+  Both plans make the same burns until the capsule is on its way home, so they cost the same if they weigh the same at that moment. We only need to compare them there.
+
+  In the first plan the capsule still has the whole braking burn ahead of it, $3{,}100\,\text{m/s}$, so it's carrying the propellant for that. With $v_e = {{isp}} \times 9.80665 \approx {{ve}}\,\text{m/s}$ it weighs
+
+  $$ {{C}} \times e^{3{,}100/{{ve}} } = {{C}} \times {{R}} \approx {{before}}\,\text{t}$$
+
+  In the second it weighs the capsule and the shield. So the shield would have to weigh ${{before}} - {{C}} \approx {{H:3}}\,\text{t}$ before the engine was the better way to stop.
+
+  The other burns never came into it. A real heat shield for a capsule this size weighs something like a ton, so the air wins easily, and that's why every crew that has gone to the Moon came home through the atmosphere without stopping in orbit.
 ```
 
 :::recap

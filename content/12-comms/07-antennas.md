@@ -2,18 +2,25 @@
 id: antennas
 title: "Antennas: Gain, Beams and Phased Arrays"
 summary: How an antenna directs power without creating it, how aperture sets gain and beamwidth, and how a phased array steers a beam with no moving parts.
-minutes: 40
+minutes: 100
 prereqs:
   - em-waves
   - complex-numbers
 exercises:
   - em-waves
-  - complex-numbers
 objectives:
-  - Relate antenna gain to effective aperture and wavelength
-  - Estimate the beamwidth of a dish
-  - Explain how a phased array steers its beam by the phases of its elements
-  - Estimate pointing loss and explain the trade between gain and beamwidth
+  - Relate antenna gain to effective aperture and wavelength, and size a dish for a gain
+  - Estimate a dish's beamwidth, the patch of ground it lights up and how brightly
+  - Work out the loss from a pointing error, and choose a dish that suits how well it can be pointed
+  - Steer a phased array by the phases of its elements, and say how far it can be steered and how many elements that takes
+practice:
+  - finish-the-coarse-steps
+  - dish-size-for-gain
+  - light-the-islands
+  - dish-against-pointing
+  - ghost-beam
+  - fewest-elements
+  - same-dish-higher-band
 terms:
   - antenna-gain
   - beamwidth
@@ -61,9 +68,29 @@ The physics behind it is diffraction. A wave leaving an opening of width $D$ can
 
 $$\Omega \approx \left(\frac{\lambda}{D}\right)^2 \approx \frac{\lambda^2}{A_e}$$
 
-where in the last step I've let $D^2$ stand in for the area, which is fair enough for an estimate. An isotropic radiator spreads the same power over the whole sphere, $4\pi$ steradians. Our antenna squeezes it into $\Omega$ instead, so the density goes up by the ratio of the two, and that ratio is the gain:
+where in the last step I've let $D^2$ stand in for the area, which is fair enough for an estimate. An isotropic radiator spreads the same power over the whole sphere, $4\pi$ steradians. Our antenna squeezes it into $\Omega$ instead.
+
+:::think
+So what's the gain, in terms of $A_e$ and $\lambda$?
+
+```formula
+lhs: G
+answer: 4 * pi * Ae / lam ^ 2
+vars: [Ae, lam]
+symbols: {Ae: A_e, lam: \lambda}
+catch:
+  - answer: lam ^ 2 / (4 * pi * Ae)
+    say: That gets smaller as the antenna gets bigger. Which of the two solid angles is the larger?
+  - answer: Ae / lam ^ 2
+    say: That compares the beam with one steradian. How many steradians does the isotropic radiator fill?
+```
+
+---
+
+The same power goes into a smaller solid angle, so the density goes up by the ratio of the two, and that ratio is the gain:
 
 $$G \approx \frac{4\pi}{\Omega} \approx \frac{4\pi A_e}{\lambda^2}$$
+:::
 
 I'd expect an estimate this rough to be off by some factor, but it isn't. Antenna theory shows that for any antenna at all, the effective solid angle of its beam times its effective aperture is exactly $\lambda^2$. One proof puts the antenna in a closed box at a uniform temperature and insists that it absorb exactly as much radiation as it emits, since otherwise it would warm up or cool down by itself. So the estimate is exact:
 
@@ -211,19 +238,86 @@ solution: |
   $$\theta_{3\,\text{dB}} \approx 70^\circ \times \frac{\lambda}{D} = 70 \times \frac{ {{lam:4}} }{ {{D}} } \approx {{th:3}}^\circ$$
 ```
 
+```problem
+id: light-the-islands
+level: 3
+params:
+  P: {choice: [50, 100, 150, 200]}
+  W: {range: [600, 1500], step: 100}
+  eta: {choice: [0.6, 0.65]}
+  fg: {choice: [4, 12, 20]}
+  clight: 299792458
+derived:
+  r: 35786
+  lam: clight / (fg * 1e9)
+  th: deg(W / r)
+  D: 70 * lam / th
+  G: eta * (pi * D / lam) ^ 2
+  flux: P * G / (4 * pi * (r * 1000) ^ 2)
+  mid: flux * 1e12
+  edge: mid / 2
+prompt: |
+  A group of islands lies on the equator, straight below a television satellite in geostationary orbit at an altitude of $35{,}786\,\text{km}$. The islands fit in a circle ${{W}}\,\text{km}$ across. The satellite has ${{P}}\,\text{W}$ to send at ${{fg}}\,\text{GHz}$ and one round dish to send it with, which will have an efficiency of ${{eta}}$. The dish is to be as large as it can be without leaving anybody in the circle with less than half of what the middle gets.
+
+  What power flux density reaches the homes at the edge of the circle, in picowatts per square meter? ($1\,\text{pW} = 10^{-12}\,\text{W}$. Ignore the atmosphere and the curve of the Earth.)
+answer: edge
+unit: pW/m²
+tolerance: 0.05
+hints:
+  - Seen from the satellite, how wide is the circle, in degrees? And how wide does the beam have to be?
+  - The beamwidth gives you the dish, the dish gives you the gain, and [the radio-waves lesson](lesson:em-waves) has the flux density at a distance from a transmitter.
+solution: |
+  "Half of what the middle gets" is how the beamwidth is defined, so the circle has to fit the half-power beam exactly. Seen from the satellite it's
+
+  $$\theta_{3\,\text{dB}} = \frac{ {{W}} }{35{,}786}\,\text{rad} \approx {{th}}^\circ$$
+
+  across. The wavelength is ${{lam}}\,\text{m}$, so $D = 70^\circ\lambda/\theta_{3\,\text{dB}} \approx {{D}}\,\text{m}$, and its gain is
+
+  $$G = \eta\left(\frac{\pi D}{\lambda}\right)^2 = {{eta}} \times \left(\frac{\pi \times {{D}} }{ {{lam}} }\right)^2 \approx {{G}}$$
+
+  An isotropic radiator would spread the power over a sphere ([radio waves](lesson:em-waves)), and the dish does $G$ times better along its axis:
+
+  $$S = \frac{P\,G}{4\pi r^2} = \frac{ {{P}} \times {{G}} }{4\pi\,(3.5786\times10^{7})^2} \approx {{flux:3}}\,\text{W/m}^2$$
+
+  That's ${{mid:3}}\,\text{pW/m}^2$ in the middle and half of it, ${{edge:3}}\,\text{pW/m}^2$, at the edge.
+
+  The frequency went in and came out again. Once the size of the patch is fixed, a shorter wavelength only makes the dish smaller, which on a satellite is worth having.
+```
+
 ## The cost of pointing
 
 A beam that narrow has to be aimed, and that's where its price is paid. If the antenna points off the target by an angle $e$, the target is no longer in the middle of the beam and the signal falls. By how much?
 
-Near its peak the beam has very nearly the shape of a Gaussian, so let's write the gain at a pointing error $e$ as
+Near its peak the beam has very nearly the shape of a Gaussian. Measure the error in beamwidths, $x = e/\theta_{3\,\text{dB}}$, and we can write the gain as
 
-$$G(e) = G_0\exp\!\left[-a\left(\frac{e}{\theta_{3\,\text{dB}}}\right)^2\right]$$
+$$G = G_0\,e^{-ax^2}$$
 
-and choose the constant $a$ to give the curve the right width. The half-power points are half a beamwidth on either side of the axis, so at $e = \theta_{3\,\text{dB}}/2$ the gain has to be $G_0/2$:
+with a constant $a$ that we choose to give the curve the right width.
+
+:::think
+You know where the gain has to be half its peak. Use that to find $a$, and write the gain as a fraction of its peak, with nothing in it but $x$.
+
+```formula
+lhs: \frac{G}{G_0}
+answer: exp(-4 * ln(2) * x ^ 2)
+vars: [x]
+catch:
+  - answer: exp(-ln(2) * x ^ 2)
+    say: That falls to half when the error is a whole beamwidth. The beamwidth is measured from one half-power point to the other. How far is each from the axis?
+  - answer: exp(-2 * ln(2) * x ^ 2)
+    say: You've put the half-power point at the right place. Did the one half get squared?
+```
+
+---
+
+The beamwidth runs from one half-power point to the other, so each is half a beamwidth from the axis, and at $x = \tfrac12$ the gain has to be $G_0/2$:
 
 $$\exp\!\left[-a\left(\tfrac12\right)^2\right] = \tfrac12 \quad\Longrightarrow\quad \frac{a}{4} = \ln 2 \quad\Longrightarrow\quad a = 4\ln 2$$
 
-So the Gaussian is $G(e) = G_0\exp[-4\ln 2\,(e/\theta_{3\,\text{dB}})^2]$. Now turn the drop into decibels. The loss is $-10\log_{10}(G/G_0)$, and the logarithm of an exponential is easy, since $\log_{10}(\exp(-x)) = -x/\ln 10$. So the loss in decibels is the exponent times $10/\ln 10 = 4.34$. The exponent carries the factor $4\ln 2 = 2.77$, and $4.34 \times 2.77 = 12.0$, which gives the standard formula:
+So $G/G_0 = e^{-4\ln 2\,x^2}$, which you could also write as $2^{-4x^2}$.
+:::
+
+So with the angles put back, the Gaussian is $G(e) = G_0\exp[-4\ln 2\,(e/\theta_{3\,\text{dB}})^2]$. Now turn the drop into decibels. The loss is $-10\log_{10}(G/G_0)$, and the logarithm of an exponential is easy, since $\log_{10}(\exp(-x)) = -x/\ln 10$. So the loss in decibels is the exponent times $10/\ln 10 = 4.34$. The exponent carries the factor $4\ln 2 = 2.77$, and $4.34 \times 2.77 = 12.0$, which gives the standard formula:
 
 $$L_{\text{point}} \approx 12\left(\frac{e}{\theta_{3\,\text{dB}}}\right)^2\ \text{dB}$$
 
@@ -268,13 +362,134 @@ solution: |
   $$L \approx 12\left(\frac{e}{\theta_{3\,\text{dB}}}\right)^2 = 12\left(\frac{ {{e}} }{ {{th}} }\right)^2 = {{L:3}}\,\text{dB}$$
 ```
 
+```problem
+id: dish-against-pointing
+level: 3
+cases:
+  - {fg: 8.4, es: 1}
+  - {fg: 32, es: 0.25}
+params:
+  ei: {choice: [0.4, 0.5, 0.6, 0.8]}
+  k1: {range: [0.55, 0.85], step: 0.05}
+  k2: {range: [1.2, 1.45], step: 0.05}
+  clight: 299792458
+derived:
+  er: ei * es
+  lam: clight / (fg * 1e9)
+  cc: 4 * ln(2) * (er / (70 * lam)) ^ 2
+  best: 1 / sqrt(cc)
+  D1: round(k1 * best, 1)
+  D2: round(k2 * best, 1)
+  t1: 70 * lam / D1
+  t2: 70 * lam / D2
+  L1: 12 * (er / t1) ^ 2
+  L2: 12 * (er / t2) ^ 2
+  up: 20 * log10(D2 / D1)
+  more: L2 - L1
+  net: up - more
+require: [abs(net) > 0.4, D2 > D1]
+prompt: |
+  A spacecraft far from home can hold its dish on the Earth to within a certain angle $e$ and no better. A bigger dish has more gain, but its beam is narrower, so the same error costs more of it. Let's find out where to stop.
+steps:
+  - ask: |
+      The gain on the axis goes as $D^2$. The beamwidth goes as $1/D$, so the Gaussian that takes off the pointing loss has $D^2$ in its exponent. Together, the gain toward the Earth is $G = K D^2 e^{-cD^2}$, where $K$ and $c$ hold everything that doesn't depend on the size of the dish. Which diameter gives the most?
+    lhs: D_{\text{best}}
+    answer: 1 / sqrt(c)
+    vars: {c: [0.05, 2]}
+    catch:
+      - {answer: 1 / c, say: "That's the square of the diameter."}
+      - {answer: 1 / sqrt(2 * c), say: "Differentiate again. The factor in front is D squared, not D."}
+    hints:
+      - Differentiate with respect to $D$, or save yourself some work and treat $D^2$ as the variable.
+    solution: |
+      Call $D^2 = u$. Then $G = K u\,e^{-cu}$, and
+
+      $$\frac{dG}{du} = K e^{-cu}\,(1 - cu) = 0 \quad\Longrightarrow\quad u = \frac1c, \qquad D_{\text{best}} = \frac{1}{\sqrt c}$$
+
+      Below that, a bigger dish helps. Above it, the narrower beam loses more than the area gains.
+  - ask: |
+      This spacecraft transmits at ${{fg}}\,\text{GHz}$ and its pointing error can reach ${{er}}^\circ$. With a beamwidth of $70^\circ\lambda/D$, what's the best diameter, in meters?
+    answer: best
+    unit: m
+    tolerance: 0.03
+    hints:
+      - The lesson's Gaussian is $\exp[-4\ln 2\,(e/\theta_{3\,\text{dB}})^2]$. Put the beamwidth in and see what multiplies $D^2$.
+    solution: |
+      Put $\theta_{3\,\text{dB}} = 70^\circ\lambda/D$ into the Gaussian, and what multiplies $D^2$ is
+
+      $$c = 4\ln 2\left(\frac{e}{70^\circ\lambda}\right)^2 = 2.773 \times \left(\frac{ {{er}} }{70 \times {{lam}} }\right)^2 \approx {{cc}}\,\text{m}^{-2}$$
+
+      with $\lambda = {{lam}}\,\text{m}$. So $D_{\text{best}} = 1/\sqrt{ {{cc}} } \approx {{best:3}}\,\text{m}$.
+  - ask: |
+      Two dishes are on offer that have flown before, one ${{D1:.1f}}\,\text{m}$ across and the other ${{D2:.1f}}\,\text{m}$, equally efficient. When the pointing is at its worst, how many decibels more does the larger one send toward the Earth than the smaller? Make it negative if the smaller one does better.
+    answer: net
+    unit: dB
+    abs: 0.2
+    hints:
+      - One of them is below the best size and the other above, so you'll have to work out both.
+      - The larger gains $20\log_{10}(D_2/D_1)$ on the axis. What does each lose to pointing?
+    solution: |
+      On its axis the larger dish is ahead by $20\log_{10}({{D2:.1f}}/{{D1:.1f}}) \approx {{up:.2f}}\,\text{dB}$.
+
+      Their beams are $70 \times {{lam}}/{{D1:.1f}} \approx {{t1}}^\circ$ and $70 \times {{lam}}/{{D2:.1f}} \approx {{t2}}^\circ$ wide, so with $L = 12\,(e/\theta_{3\,\text{dB}})^2$ an error of ${{er}}^\circ$ costs the smaller one ${{L1:.2f}}\,\text{dB}$ and the larger one ${{L2:.2f}}\,\text{dB}$, which is ${{more:.2f}}\,\text{dB}$ more.
+
+      $$ {{up:.2f}} - {{more:.2f}} \approx {{net:.2f}}\,\text{dB}$$
+
+      (The Gaussian flatters the larger dish a little, because a real beam falls off faster this far from its axis.) Even where the larger dish wins, I'd ask what else those kilograms could do. Near the best size the curve is flat, so a dish that's a fifth smaller gives up less than half a decibel and is a good deal easier to point.
+```
+
+```problem
+id: same-dish-higher-band
+type: self
+level: 2
+prompt: |
+  A 34 m ground dish has been receiving at $8.4\,\text{GHz}$, and it points with an error of up to $0.01^\circ$. It's being fitted with a second receiver for $32\,\text{GHz}$. Before the test, the project manager writes in the plan: "Same dish, so by the formula the gain will be $11.6\,\text{dB}$ higher in the new band."
+
+  Write down what you predict the test will show when the pointing is at its worst, with a number, and what you'd want to have improved, and by how much, before the manager's figure could be reached.
+rubric:
+  - The manager's $20\log_{10}(32/8.4) = 11.6$ dB is right for the gain on the axis
+  - The beam shrinks from about 0.074° to about 0.019°, so an error of 0.01° goes from about 0.2 dB of loss to about 3.2 dB, and the improvement is only about 8.6 dB
+  - The pointing has to improve to about a tenth of the new beam, 0.002°
+  - (Bonus) Errors in the dish's surface matter more at the shorter wavelength too, so the efficiency may drop
+solution: |
+  I'd predict about $8.6\,\text{dB}$ at worst, and not $11.6$. The manager's figure is right for the gain along the axis: the dish is the same size, so the gain goes as $f^2$, and $20\log_{10}(32/8.4) = 11.6\,\text{dB}$. But the beam gets narrower by the same factor of 3.8 that raises $\pi D/\lambda$.
+
+  At $8.4\,\text{GHz}$, with $\lambda = 3.57\,\text{cm}$, the beam is $70 \times 0.0357/34 \approx 0.074^\circ$ wide, and an error of $0.01^\circ$ costs $12\,(0.01/0.074)^2 \approx 0.2\,\text{dB}$. Nobody would have noticed. At $32\,\text{GHz}$, with $\lambda = 0.937\,\text{cm}$, it's $0.0193^\circ$, the same error is half a beamwidth, and it costs $12\,(0.01/0.0193)^2 \approx 3.2\,\text{dB}$. So $11.6 - 3.2 + 0.2 = 8.6\,\text{dB}$.
+
+  To get within a tenth of a decibel or so of the manager's number the pointing has to come down to a tenth of the new beam, about $0.002^\circ$, five times better than now. I'd also have the surface measured. Bumps that were a small fraction of a 3.6 cm wave are a much larger fraction of a 0.9 cm one, and they come off the efficiency.
+```
+
 ## Steering a beam with no moving parts
 
 A dish is aimed by turning it, which for a big one means gears, motors and a great deal of steel. A [[phased-array]] is aimed without moving at all. It's a flat sheet of many small antenna elements, each fed through its own phase shifter, and the beam goes wherever the fields from all the elements arrive in step. "In step" is a statement about phases, so the tool for this is the [[phasor|phasor]] of [the complex-numbers lesson](lesson:complex-numbers). A sinusoid is the real part of a turning complex number, $A\cos(\omega t + \varphi) = \text{Re}\,[A e^{j\varphi} e^{j\omega t}]$, and sinusoids of the same frequency add by adding their phasors $Ae^{j\varphi}$ as arrows.
 
-Take the simplest array, $N$ identical elements in a row, a distance $d$ apart, numbered $n = 0, 1, \ldots, N-1$. A receiver far away sits at an angle $\theta$ from broadside, which is the direction straight out of the array, perpendicular to the row. Say the receiver is off toward the end where $n$ increases. It's so far away that the paths from all the elements are parallel, and then element $n$ is nearer to it than element 0 by $n\,d\sin\theta$. A head start of a whole wavelength is a full turn of phase, $2\pi$, so a head start of $n\,d\sin\theta$ is a phase lead of $k\,n\,d\sin\theta$, where $k = 2\pi/\lambda$ is the wavenumber.
+Take the simplest array, $N$ identical elements in a row, a distance $d$ apart, numbered $n = 0, 1, \ldots, N-1$. A receiver far away sits at an angle $\theta$ from broadside, which is the direction straight out of the array, perpendicular to the row. Say the receiver is off toward the end where $n$ increases. It's so far away that the paths from all the elements are parallel. Even so, some of them are shorter than others.
 
-Now the part we control. Feed element $n$ with a phase lag of $n\beta$, so that each element lags the one before it by the same step $\beta$. At the receiver, element $n$'s phasor is then turned by $n(kd\sin\theta - \beta)$, and with every element equally strong, so that each phasor has unit length, the total field is
+:::think
+We want the waves from all the elements to reach a receiver at the angle $\theta_0$ in step. Draw two neighbors and their parallel paths. By how much phase, in radians, must each element lag the one before it?
+
+```formula
+lhs: \beta
+answer: 2 * pi * d * sin(th0) / lam
+vars: [d, th0, lam]
+symbols: {th0: \theta_0, lam: \lambda}
+catch:
+  - answer: 2 * pi * d * cos(th0) / lam
+    say: Try it straight ahead, at an angle of zero. There all the paths are the same length. The angle is measured from broadside, not from the row.
+  - answer: d * sin(th0)
+    say: That's the difference in path, in meters. What phase does a wave go through in that distance?
+  - answer: d * sin(th0) / lam
+    say: That's the phase in turns. We want it in radians.
+```
+
+---
+
+Drop a perpendicular from one element onto its neighbor's path, and you have a right triangle with the spacing $d$ as its longest side. The next element along is nearer to the receiver by the short side, $d\sin\theta_0$. A head start of a whole wavelength is a full turn of phase, $2\pi$, so this one is a phase lead of $2\pi\,d\sin\theta_0/\lambda$. To take the lead away, the element has to start that much late:
+
+$$\beta = \frac{2\pi d}{\lambda}\sin\theta_0$$
+:::
+
+That puts the waves in step in one direction. What does the array send in all the others? In a direction $\theta$, element $n$ is nearer to the receiver than element 0 by $n\,d\sin\theta$, which gives it a phase lead of $k\,n\,d\sin\theta$, where $k = 2\pi/\lambda$ is the wavenumber. Against that, we've fed it with a lag of $n\beta$. At the receiver, element $n$'s phasor is then turned by $n(kd\sin\theta - \beta)$, and with every element equally strong, so that each phasor has unit length, the total field is
 
 $$\text{AF}(\theta) = \sum_{n=0}^{N-1} e^{\,j\,n\,(k d \sin\theta - \beta)} = \sum_{n=0}^{N-1} e^{\,j n \psi}, \qquad \psi = k d \sin\theta - \beta$$
 
@@ -332,6 +547,46 @@ solution: |
 ```
 
 ```problem
+id: finish-the-coarse-steps
+level: 1
+params:
+  dl: {choice: [0.4, 0.45, 0.5, 0.55]}
+  th0: {range: [15, 55], step: 5}
+  q: {choice: [22.5, 45]}
+derived:
+  full: 360 * dl
+  beta: full * sind(th0)
+  set: round(beta / q) * q
+  sn: set / full
+  ang: deg(asin(sn))
+  prop: th0 * set / beta
+require: [abs(ang - th0) > 1, abs(ang - prop) > 0.45, sn > 0.1, dl * (1 + sn) < 0.98]
+prompt: |
+  This one is half done, and you finish it.
+
+  A small array on a CubeSat has its elements ${{dl}}\lambda$ apart, and it should send its beam ${{th0}}^\circ$ from broadside. The electronics behind it are cheap: the lag from one element to the next can only be set to a multiple of ${{q}}^\circ$. Where will the beam really go?
+
+  **First,** the lag we'd like, with a full turn written as $360^\circ$:
+
+  $$\beta = 360^\circ \times {{dl}} \times \sin {{th0}}^\circ \approx {{beta:.1f}}^\circ$$
+
+  **Second,** the nearest multiple of ${{q}}^\circ$ is ${{set}}^\circ$, so that's what we set.
+
+  **Third,** find the direction in which the waves are in step with this lag.
+answer: ang
+unit: °
+abs: 0.4
+hints:
+  - The waves are in step where $360^\circ\,(d/\lambda)\sin\theta$ equals the lag that was set.
+solution: |
+  The beam goes where the head start of each element just cancels its lag, $360^\circ \times {{dl}} \times \sin\theta = {{set}}^\circ$. So
+
+  $$\sin\theta = \frac{ {{set}} }{360 \times {{dl}} } \approx {{sn}} \quad\Longrightarrow\quad \theta \approx {{ang:.1f}}^\circ$$
+
+  instead of ${{th0}}^\circ$. Whether that matters depends on how wide the beam is. For a small array with a beam 20 or 30 degrees wide, an error of three or four degrees costs only a fraction of a decibel.
+```
+
+```problem
 id: gain-beam-trade
 type: self
 level: 2
@@ -357,7 +612,31 @@ The arrows line up when $\psi = 0$, but that isn't the only time. They line up a
 
 $$kd\sin\theta - kd\sin\theta_0 = 2\pi m \quad\Longrightarrow\quad \sin\theta = \sin\theta_0 + m\,\frac{\lambda}{d}$$
 
-A sine can't go above 1 or below −1, so a grating lobe only exists in real space if this lands between −1 and 1. With the elements close together $\lambda/d$ is large, every $m \neq 0$ throws $\sin\theta$ out of range, and there's no lobe. Spread the elements out and $\lambda/d$ shrinks until one of them gets in. For a beam steered to a positive $\theta_0$ the first to get in is $m = -1$, at $\sin\theta = \sin\theta_0 - \lambda/d$, and it stays out as long as that's below −1, which means $\lambda/d > 1 + \sin\theta_0$. Allowing for steering either way, to keep grating lobes out of real space at a scan angle $\theta_0$ we need
+A sine can't go above 1 or below −1, so a grating lobe only exists in real space if this lands between −1 and 1. With the elements close together $\lambda/d$ is large, every $m \neq 0$ throws $\sin\theta$ out of range, and there's no lobe. Spread the elements out and $\lambda/d$ shrinks until one of them gets in. For a beam steered to a positive $\theta_0$ the first to get in is $m = -1$, at $\sin\theta = \sin\theta_0 - \lambda/d$.
+
+:::think
+So how far apart can the elements be before that lobe gets in?
+
+```formula
+lhs: d_{\max}
+answer: lam / (1 + sin(th0))
+vars: [lam, th0]
+symbols: {th0: \theta_0, lam: \lambda}
+catch:
+  - answer: lam / (1 - sin(th0))
+    say: That's the spacing that lets in the lobe on the other side, m = +1. This one comes in at a sine of −1.
+  - answer: lam / sin(th0)
+    say: With that spacing the lobe is already at broadside. Where does it first come into sight?
+```
+
+---
+
+It stays out as long as $\sin\theta_0 - \lambda/d$ is below −1, which means $\lambda/d > 1 + \sin\theta_0$. Turn both sides over, and the largest spacing is
+
+$$d_{\max} = \frac{\lambda}{1 + \sin\theta_0}$$
+:::
+
+Allowing for steering either way, to keep grating lobes out of real space at a scan angle $\theta_0$ we need
 
 $$d < \frac{\lambda}{1 + |\sin\theta_0|}$$
 
@@ -403,6 +682,43 @@ solution: |
 ```
 
 ```problem
+id: ghost-beam
+level: 3
+params:
+  ld: {range: [1.15, 1.65], step: 0.05}
+  th0: {range: [30, 60], step: 5}
+derived:
+  sg: ld - sind(th0)
+  gh: round(deg(asin(min(sg, 0.99))), 1)
+  s0: sind(th0)
+  s1: sind(gh)
+  ratio: s0 + s1
+  lim: ratio - 1
+  ans: deg(asin(lim))
+require: [sg < 0.96, sg > 0.3]
+prompt: |
+  A supplier has sent you a flat array antenna for $12\,\text{GHz}$. The data sheet says the beam can be steered $60^\circ$ to either side. On the test range it behaves perfectly when it looks straight ahead. Then you steer it ${{th0}}^\circ$ to the right and find a second beam, about as strong as the first, ${{gh:.1f}}^\circ$ to the *left* of straight ahead.
+
+  The panel is sealed, and the supplier isn't answering. How far to either side can you steer this antenna before a second beam appears?
+answer: ans
+unit: °
+abs: 0.4
+hints:
+  - What makes an array send a second beam at full strength, and what does the position of that beam depend on?
+  - The two directions give you $\lambda/d$, with the angle to the left counted as negative.
+solution: |
+  A second beam as strong as the first is a grating lobe, which means that the elements are too far apart. We don't know the spacing, but the two beams tell us. The first lobe to come in is at $\sin\theta = \sin\theta_0 - \lambda/d$, and with left counted as negative
+
+  $$\frac{\lambda}{d} = \sin\theta_0 - \sin\theta = \sin {{th0}}^\circ + \sin {{gh:.1f}}^\circ \approx {{ratio}}$$
+
+  The lobe is just out of sight when $\sin\theta_0 - \lambda/d = -1$, so the farthest we can steer is
+
+  $$\sin\theta_0 = \frac{\lambda}{d} - 1 \approx {{lim}} \quad\Longrightarrow\quad \theta_0 \approx {{ans:.1f}}^\circ$$
+
+  To reach the $60^\circ$ on the data sheet, $\lambda/d$ would have to be $1.87$. The frequency wasn't needed, except that it has to be the one the antenna will be used at: at a lower one $\lambda/d$ is larger and the second beam stays away for longer.
+```
+
+```problem
 id: array-gain
 level: 3
 params:
@@ -430,6 +746,49 @@ solution: |
   $G = {{G0:4}} \times {{cs}}$, which is ${{Gs:3}}\,\text{dBi}$.
 
   Notice that the frequency never came into it. On a half-wavelength grid the gain depends only on the *number* of elements, which is why arrays are made bigger by adding elements.
+```
+
+```problem
+id: fewest-elements
+level: 3
+params:
+  G: {range: [30, 35], step: 1}
+  th: {choice: [40, 45, 50, 55, 60]}
+  eta: {choice: [0.5, 0.6, 0.7]}
+derived:
+  lam: 2.5
+  Gl: 10 ^ (G / 10)
+  cs: cosd(th)
+  sn: sind(th)
+  A: Gl * lam ^ 2 / (4 * pi * eta * cs)
+  sp: 1 + sn
+  d: lam / sp
+  cell: d ^ 2
+  N: A / cell
+  half: A / (lam / 2) ^ 2
+prompt: |
+  You're laying out a flat array that will sit on a roof and follow satellites across the sky at $12\,\text{GHz}$, where the wavelength is $2.5\,\text{cm}$. It has to steer as far as ${{th}}^\circ$ from straight up in any direction, and wherever it points it must have a gain of at least ${{G}}\,\text{dBi}$, with no second beam. The panel can be as large as you like. What costs money is the elements, each with its own chip behind it.
+
+  The elements will sit on a square grid that fills the panel, and the panel's efficiency as an aperture is ${{eta}}$. What's the smallest number of elements that will do? (Treat each row of the grid as a linear array.)
+answer: N
+tolerance: 0.04
+hints:
+  - In which direction is it hardest to have enough gain? Find the area of panel that takes.
+  - Fewer elements on a given area means larger gaps. What stops you from making them larger still?
+solution: |
+  Two things decide it, the area of the panel and how thinly it can be covered, and both are worst at the edge of the scan.
+
+  First the area. Tilted by ${{th}}^\circ$ the panel looks smaller by $\cos {{th}}^\circ = {{cs}}$, and $G = 4\pi\eta A\cos\theta_0/\lambda^2$ still has to be $10^{ {{G}}/10} \approx {{Gl}}$. So
+
+  $$A = \frac{G\lambda^2}{4\pi\eta\cos\theta_0} = \frac{ {{Gl}} \times 2.5^2}{4\pi \times {{eta}} \times {{cs}} } \approx {{A}}\,\text{cm}^2$$
+
+  Then the spacing. To keep the grating lobe out at ${{th}}^\circ$,
+
+  $$d < \frac{\lambda}{1 + \sin\theta_0} = \frac{2.5}{ {{sp}} } \approx {{d}}\,\text{cm}$$
+
+  Each element then covers ${{d}}^2 \approx {{cell}}\,\text{cm}^2$, and the panel needs ${{A}}/{{cell}} \approx {{N:3}}$ of them. On the usual half-wavelength grid it would have taken about ${{half:3}}$.
+
+  I wouldn't build it right at the limit. The lobe doesn't switch on at one angle, its skirt comes in a little earlier, so a real design gives some of that saving back.
 ```
 
 :::recap

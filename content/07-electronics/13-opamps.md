@@ -2,17 +2,26 @@
 id: opamps
 title: Op-Amps
 summary: How negative feedback turns an op-amp's huge, sloppy gain into a precise one, and how amplifiers, buffers and comparators get a real sensor's signal ready for an ADC.
-minutes: 42
+minutes: 105
 prereqs:
   - circuit-analysis
   - ac-impedance-filters
 exercises:
+  - kirchhoff-dividers
   - circuit-analysis
 objectives:
   - Derive the closed-loop gain from finite open-loop gain, and the golden rules as its limit
-  - Design inverting, non-inverting, buffer and difference amplifiers
-  - Explain comparators, saturation and rail limits
+  - Design inverting, non-inverting and difference amplifiers
+  - Use a comparator, and recognize an amplifier that has run into its rails
   - Condition a bridge sensor signal for an ADC, within the limits of a real op-amp
+practice:
+  - thermocouple-offset
+  - load-cell-chain
+  - shift-and-shrink
+  - stuck-high
+  - current-in-the-battery-lead
+  - selected-chips
+  - trips-and-comes-back
 terms:
   - operational-amplifier
   - golden-rules
@@ -47,7 +56,21 @@ Let's take the simplest case. The signal $V_\text{in}$ goes straight to $V_+$. F
 $$V_- = \beta V_\text{out}, \qquad \beta = \frac{R_g}{R_g + R_f}$$
 
 :::think
-Substitute $V_- = \beta V_\text{out}$ into $V_\text{out} = A(V_\text{in} - V_-)$ and solve for the closed-loop gain $G = V_\text{out}/V_\text{in}$. What does $G$ become as $A \to \infty$?
+Substitute $V_- = \beta V_\text{out}$ into $V_\text{out} = A(V_\text{in} - V_-)$ and solve for the closed-loop gain $G = V_\text{out}/V_\text{in}$. Once you have it, look at what becomes of it as $A \to \infty$.
+
+```formula
+lhs: G
+answer: A / (1 + A * beta)
+vars: [A, beta]
+symbols: {beta: '\beta'}
+catch:
+  - answer: 1 / beta
+    say: That's where it ends up when A is enormous. Keep A in it for now.
+  - answer: A / (1 - A * beta)
+    say: Check a sign. The part that's fed back is subtracted from the input.
+  - answer: A / (1 + beta)
+    say: The A multiplies both terms of the bracket.
+```
 
 ---
 
@@ -89,10 +112,41 @@ The second rule isn't about feedback at all. The inputs of the chip are built to
 Keep the two apart in your head, because they fail for different reasons. Rule 1 is something the feedback loop does, so it holds only while there is negative feedback and the loop is in control. Rule 2 is a fact about the chip, and it holds whenever the inputs stay within the range the datasheet allows.
 
 ```problem
+id: selected-chips
+type: self
+level: 3
+prompt: |
+  The amplifier on a thrust stand has a gain of 301, made with one op-amp, $R_f = 300\,\text{k}\Omega$ and $R_g = 1\,\text{k}\Omega$. The op-amp's datasheet gives its open-loop gain as "typically 100,000, minimum 25,000".
+
+  A colleague writes: "That's a factor of four between one chip and another, so two boards could disagree by a factor of four about the same motor. I want to order chips that have been selected for their gain."
+
+  Write your reply. How far apart could the two boards really be? Give numbers. And if the boards have to agree to 0.2%, is that good enough, and what would you do about it?
+rubric:
+  - The feedback sets the gain, and the open-loop gain comes in only through the correction $1/(A\beta)$
+  - "Works out the two gains, about 300.1 and 297.4, so the boards differ by a little under 1%"
+  - "Sees that 0.9% isn't good enough for 0.2%, and offers a cure other than selected chips: two stages of lower gain, an op-amp with a much higher open-loop gain, or a calibration of each board with known weights"
+solution: |
+  The gain of the board is $\dfrac{1/\beta}{1 + 1/(A\beta)}$, and $1/\beta = 301$ is set by the two resistors. The chip comes in only through the correction underneath. With a typical chip, $A\beta = 100{,}000/301 \approx 332$, and with the worst one $25{,}000/301 \approx 83$, so
+
+  $$G = \frac{301}{1 + 1/332} \approx 300.1 \qquad\text{and}\qquad G = \frac{301}{1 + 1/83} \approx 297.4$$
+
+  A factor of four in the chip has become 0.9% on the board. So the worry is about 300 times too big, though it isn't nothing. If the boards have to agree to 0.2% this won't do, and it could drift too, since $A$ changes with temperature.
+
+  I still wouldn't select chips. Look at where the 0.9% comes from: we've asked one op-amp for so much gain that it has only a little loop gain to spare. Two stages with a gain of about 17.3 each have $A\beta \approx 1{,}400$ even with the worst chips, so each is off by 0.07% and the pair by 0.14%. That costs one more op-amp, and they often come two to a package. An op-amp with an open-loop gain of a few million would do it as well. And whatever we build, the resistors have a tolerance of their own, so I'd hang a known weight on each stand and calibrate it.
+```
+
+```problem
 id: closed-loop-exact
 type: expression
 level: 2
 vars: {A: [1000, 1000000], b: [0.01, 1]}
+symbols: {b: '\beta'}
+lhs: G
+catch:
+  - answer: 1 / b
+    say: That's the limit for an enormous A. The question wants the exact gain.
+  - answer: A / (1 - A * b)
+    say: Check a sign. The part that's fed back is subtracted from the input.
 prompt: |
   An op-amp with open-loop gain `A` has a fraction `b` of its output fed back to its − input, and the signal on its + input. Write the exact closed-loop gain $V_\text{out}/V_\text{in}$.
 answer: A / (1 + A * b)
@@ -118,6 +172,20 @@ Now let's turn the circuit around. Ground $V_+$, feed the signal through a resis
 :::think
 By rule 1, what voltage sits on $V_-$? By rule 2, where must the current through $R_\text{in}$ go? Use both to find $V_\text{out}/V_\text{in}$.
 
+```formula
+lhs: \frac{V_\text{out}}{V_\text{in}}
+answer: -Rf / Rin
+vars: [Rf, Rin]
+symbols: {Rf: R_f, Rin: 'R_\text{in}'}
+catch:
+  - answer: Rf / Rin
+    say: The size is right. The current flows away from the 0 V node through the feedback resistor, so is the far end above it or below?
+  - answer: -(1 + Rf / Rin)
+    say: The 1 belongs to the other circuit. Here one end of the feedback resistor sits at 0 V.
+  - answer: -Rin / Rf
+    say: That one is upside down. The same current runs through both, and the output is what it makes across the feedback resistor.
+```
+
 ---
 
 $V_+$ is grounded, so rule 1 holds $V_-$ at 0 V. People call this point a *virtual ground*, because it sits at zero volts without being connected to ground. That puts the whole input voltage across $R_\text{in}$, so the current through it is $V_\text{in}/R_\text{in}$.
@@ -140,6 +208,82 @@ The inverting circuit has a cost, and it's the input resistance. The far end of 
 :::rule[Choosing resistors]
 Keep feedback resistors between about 1 kΩ and 1 MΩ. Go much lower and the op-amp has to supply milliamps into its own feedback network. Go much higher and the nanoamp input currents and stray capacitance, which we've been ignoring, start to matter.
 :::
+
+```problem
+id: shift-and-shrink
+level: 3
+params:
+  S: {choice: [4, 5, 8, 10]}
+  Rin: {choice: [22, 33, 47, 68, 100]}
+  h: {range: [0.8, 1.3], step: 0.1}
+derived:
+  span: 2 * S
+  g: 3 / span
+  Rf: g * Rin
+  g1: 1 + g
+  Vb: 1.5 / g1
+  top: 3.3 - h
+  over: top - 1.5
+  vlow: -over / g
+prompt: |
+  A sensor on a gimbal actuator puts out $-{{S}}\,\text{V}$ at one end of its travel and $+{{S}}\,\text{V}$ at the other. The ADC that has to read it takes 0 to 3.3 V, and you'd like the whole travel to fill 0 to 3.0 V. An inverting amplifier will shrink the signal, but it would also send half of it below ground. So we don't ground the + input. We hold it at a steady voltage $V_b$.
+steps:
+  - ask: |
+      The sensor's voltage $V_\text{in}$ comes to the − input through $R_\text{in}$, and $R_f$ goes from the output back to the − input, as usual. With $V_b$ on the + input, what's the output?
+    lhs: V_\text{out}
+    answer: Vb * (1 + Rf / Rin) - Rf / Rin * Vin
+    vars: {Vb: [0.5, 2], Rf: [1, 50], Rin: [10, 100], Vin: [-5, 5]}
+    symbols: {Vb: V_b, Rf: R_f, Rin: 'R_\text{in}', Vin: 'V_\text{in}'}
+    catch:
+      - {answer: Vb - Rf / Rin * Vin, say: "The far end of the input resistor sits at the voltage of the − input, which isn't zero anymore. What does that do to the current?"}
+      - {answer: -Rf / Rin * Vin, say: "That's with the + input at ground."}
+      - {answer: Vb * (1 + Rf / Rin) + Rf / Rin * Vin, say: "Check a sign. When the sensor's voltage goes up, which way does this output go?"}
+      - {answer: Vb * (1 + Rf / Rin), say: "That's what the steady voltage does by itself. Now add what the sensor does."}
+    hints:
+      - Rule 1 says where the − input sits. Write the current through $R_\text{in}$, and send it on through $R_f$.
+      - Or take the two voltages one at a time, with the other at zero, and add.
+    solution: |
+      Rule 1 puts the − input at $V_b$, so the current through $R_\text{in}$ is $(V_\text{in} - V_b)/R_\text{in}$. By rule 2 it all goes on through $R_f$, and it drops $R_f$ times that on the way:
+
+      $$V_\text{out} = V_b - \frac{R_f}{R_\text{in}}\,(V_\text{in} - V_b) = V_b\left(1 + \frac{R_f}{R_\text{in}}\right) - \frac{R_f}{R_\text{in}}\,V_\text{in}$$
+
+      It's the sum of two amplifiers you know. $V_b$ sees a non-inverting one and the sensor an inverting one.
+  - ask: |
+      $R_\text{in}$ is ${{Rin}}\,\text{k}\Omega$. What should $R_f$ be?
+    answer: Rf
+    unit: kΩ
+    hints:
+      - How many volts does the sensor cover from end to end, and how many should the output cover?
+    solution: |
+      Only the second term changes with the sensor, so it alone sets the span. The sensor covers $2 \times {{S}} = {{span}}\,\text{V}$ and the output should cover 3.0 V, so $R_f/R_\text{in} = 3.0/{{span}} = {{g}}$, and
+
+      $$R_f = {{g}} \times {{Rin}} \approx {{Rf:3}}\,\text{k}\Omega$$
+  - ask: |
+      And what should $V_b$ be?
+    answer: Vb
+    unit: V
+    hints:
+      - What should the output be with the actuator in the middle of its travel, where the sensor gives 0 V?
+    solution: |
+      In the middle of the travel the sensor gives 0 V, and the output should be in the middle of its range, at 1.5 V. That leaves only the first term:
+
+      $$V_b = \frac{1.5}{1 + {{g}}} \approx {{Vb:4}}\,\text{V}$$
+
+      A divider from the supply can make it, since nothing draws current from it.
+  - ask: |
+      The op-amp runs from the same $3.3\,\text{V}$ as the ADC. Its output gets all the way down to ground, but going up it stops ${{h:.1f}}\,\text{V}$ short of its supply. What's the lowest sensor voltage that's still read correctly?
+    answer: vlow
+    unit: V
+    tolerance: 0.03
+    hints:
+      - The circuit turns the signal upside down. At which end of the travel is the output high?
+    solution: |
+      The output goes up as the sensor's voltage goes down, so it's the low end that runs out of room. The output stops at $3.3 - {{h:.1f}} = {{top:.1f}}\,\text{V}$, which is ${{over:.1f}}\,\text{V}$ above its middle, and that takes a sensor voltage of
+
+      $$V_\text{in} = -\frac{ {{over:.1f}} }{ {{g}} } \approx {{vlow:3}}\,\text{V}$$
+
+      From there down to $-{{S}}\,\text{V}$ the reading doesn't move, and the software would think that the actuator had stopped. You'd want a rail-to-rail op-amp here, or a higher supply for this one.
+```
 
 ```problem
 id: noninv-gain
@@ -251,9 +395,39 @@ and the other one stays where it was. How far did it move? For $\Delta R \ll R$ 
 
 So the signal is a dozen millivolts of *difference* between two nodes that both sit near 2.5 V. An amplifier that multiplied either node's voltage by a few hundred would be asking for hundreds of volts. We want the difference amplified and the 2.5 V the two sides share ignored.
 
+## Amplifying only the difference
+
 A **difference amplifier** does that by combining an inverting and a non-inverting amplifier around one op-amp. Signal $V_1$ goes into the − input through a resistor $R_a$, with $R_f$ from the output back to the − input, exactly as in the inverting amplifier. Signal $V_2$ goes into the + input through another $R_a$, and a matching $R_f$ runs from the + input to a reference voltage $V_\text{ref}$.
 
-We can guess the answer before doing any algebra. The inverting path should give $-(R_f/R_a)V_1$, as it did before, and the + side has been arranged so that it gives $+(R_f/R_a)V_2$. The golden rules confirm the guess. No current enters the + input, so its two resistors are a plain divider between $V_2$ and $V_\text{ref}$. The − input is held at that same voltage, and whatever current arrives through its $R_a$ has to leave through $R_f$. Put those two facts together (the algebra is in the box below) and you get
+What does it make of the two signals? Everything here is linear, so we can use [superposition](lesson:circuit-analysis): ground one of the signals, find what the other does by itself, swap them, and add. Let the reference be ground too, for the moment.
+
+:::think
+Do that. You've met both halves of this circuit already, though one of them has something extra in front of it. What's the output for $V_1$ and $V_2$ together, with $V_\text{ref} = 0$?
+
+```formula
+lhs: V_\text{out}
+answer: Rf / Ra * (V2 - V1)
+vars: [Rf, Ra, V1, V2]
+symbols: {Rf: R_f, Ra: R_a, V1: V_1, V2: V_2}
+catch:
+  - answer: (1 + Rf / Ra) * V2 - Rf / Ra * V1
+    say: That would be right if the second signal went straight to the + input. There's a divider in its way.
+  - answer: Rf / Ra * (V1 - V2)
+    say: Check which signal goes to the − input. That one comes out upside down.
+  - answer: Rf / (Ra + Rf) * V2 - Rf / Ra * V1
+    say: The second signal's divider is right. What does the amplifier then do to the voltage on its + input?
+```
+
+---
+
+Ground $V_2$ first. Then both resistors on the + side go to ground, the + input sits at 0 V, and what's left is the inverting amplifier: $-(R_f/R_a)\,V_1$.
+
+Now ground $V_1$ instead. That makes a non-inverting amplifier with a gain of $1 + R_f/R_a = (R_a + R_f)/R_a$. But it doesn't get the whole of $V_2$. No current enters the + input, so the two resistors on that side are a plain divider, which passes on $V_2\,R_f/(R_a + R_f)$. Multiply the two and the sums cancel, leaving $+(R_f/R_a)\,V_2$. Add the halves:
+
+$$V_\text{out} = \frac{R_f}{R_a}\,(V_2 - V_1)$$
+:::
+
+The two inputs come out with the same gain and opposite signs, which is what the divider on the + side is there for. A reference that isn't at ground is simply added on (the box below does the algebra with it in):
 
 $$V_\text{out} = V_\text{ref} + \frac{R_f}{R_a}\,(V_2 - V_1)$$
 
@@ -283,6 +457,48 @@ Did you catch that 11.8? We worked out 12.4 mV a minute ago.
 An unloaded bridge with ΔR = 10 Ω gives 12.4 mV, not 11.8 mV. The amplifier is loading it. Each side of the bridge has about 500 Ω of Thévenin resistance, and that sits in series with the 10 kΩ input resistor, so the effective gain from the *unloaded* bridge is $1\,\text{M}\Omega/10.5\,\text{k}\Omega \approx 95$ and not 100. The matching of the resistors matters as well. With 1% resistors the two ratios can differ by a few percent, and then some of the common-mode voltage leaks into the output, in proportion to how far it sits from $V_\text{ref}$. Here both are at 2.5 V, so there's nothing to leak. Reference the output to ground instead and the whole 2.5 V counts. At this gain it can look like an extra millivolt at the input, which is nearly a tenth of a 12 mV signal, and it changes whenever the common-mode voltage does.
 :::
 
+```problem
+id: current-in-the-battery-lead
+level: 3
+params:
+  V: {choice: [8.4, 12.6, 16.8]}
+  Rs: {choice: [2, 3, 5]}
+  I: {range: [15, 40], step: 5}
+  Vc: {choice: [3, 3.5, 4]}
+derived:
+  mv: I * Rs
+  rest: V - Vc
+  g1: Vc / rest
+  mid: mv * g1
+  g2: 3000 / mid
+  direct: 3000 / mv
+  gd1: direct + 1
+  vp: V * direct / gd1
+prompt: |
+  You want to log the current that a rocket's battery delivers, up to ${{I}}\,\text{A}$. A resistor of ${{Rs}}\,\text{m}\Omega$ has been put into the wire from the battery's + terminal to everything else, so the voltage across it is a measure of the current. The battery gives ${{V:.1f}}\,\text{V}$ when it's full.
+
+  A difference amplifier will pick up the voltage across that resistor, with its reference at ground. Its op-amp runs from $5\,\text{V}$, and the datasheet says that neither input may be taken above ${{Vc:.1f}}\,\text{V}$. A non-inverting stage follows it, and at ${{I}}\,\text{A}$ the ADC after that should see $3.0\,\text{V}$.
+
+  You make the first stage's gain as large as you can. What gain does the second stage need?
+answer: g2
+tolerance: 0.03
+hints:
+  - Both ends of the resistor are close to the battery's voltage. What voltage does that put on the op-amp's + input?
+  - The + input sits at the mid-point of $R_a$ and $R_f$. That limits $R_f/R_a$, and $R_f/R_a$ is the first stage's gain.
+solution: |
+  The signal is small, ${{I}} \times {{Rs}} = {{mv}}\,\text{mV}$ at full current, and the temptation is to give one stage the gain of ${{direct:3}}$ that it needs. But look at where the signal is. Both ends of the resistor are at about ${{V:.1f}}\,\text{V}$, and the op-amp's + input gets $R_f/(R_a + R_f)$ of that. With a gain of ${{direct:3}}$ it would be at ${{vp:3}}\,\text{V}$, far above what it can take.
+
+  So the inputs set the gain of the first stage. The + input may be at ${{Vc:.1f}}\,\text{V}$, which leaves $R_a$ with the other ${{rest:.1f}}\,\text{V}$. The same current runs through both resistors, so they're in the ratio of their voltages:
+
+  $$\frac{R_f}{R_a} = \frac{ {{Vc:.1f}} }{ {{rest:.1f}} } \approx {{g1:4}}$$
+
+  The first stage gives ${{mv}} \times {{g1:4}} \approx {{mid:4}}\,\text{mV}$ at full current, and the second has to make 3.0 V of it:
+
+  $$G = \frac{3{,}000}{ {{mid:4}} } \approx {{g2:3}}$$
+
+  So a stage we wanted for its gain has to make the signal smaller first. It also has to cancel ${{V:.1f}}\,\text{V}$ to get at ${{mv}}\,\text{mV}$, and with loose 1% resistors what's left over can be as big as the signal. That's why people buy a chip made for this job, a current-sense amplifier, whose inputs can stand the battery's voltage.
+```
+
 ## The thrust-stand amplifier
 
 So the difference amplifier has two problems. It loads the bridge, and it needs its resistors matched better than you can buy them loose. Both have the same cure. Put a buffer in front of each input, so the bridge feeds op-amp inputs that draw nothing, and have the resistors made on the chip and trimmed by laser until they match. Sold as one part, that's an [[instrumentation-amplifier]] (the INA and AD62x families are common ones). Its inputs draw almost nothing, it rejects the common-mode voltage very well, and you set its gain with a single external resistor, by a formula given on the datasheet.
@@ -293,6 +509,8 @@ That's the part for the thrust stand. All that's left is to choose the gain.
 The load cell is rated 2 mV/V at its 50 kg (490 N) capacity, and we excite it with 5 V. We want full load to give 3.0 V on a 0 to 3.3 V ADC. What gain do we need, and how much does the output change for 1 N of thrust?
 
 ---
+
+We know what we want out at full load, so if we can find what goes in at full load, the gain is one over the other.
 
 Start with what the bridge gives at full load. The rating is per volt of excitation, so it's $2\,\text{mV/V} \times 5\,\text{V} = 10\,\text{mV}$ at 490 N.
 
@@ -376,6 +594,98 @@ solution: |
 ```
 
 ```problem
+id: stuck-high
+level: 3
+cases:
+  - {dead: 0, verdict: "The + input is above the − input, so the op-amp is doing its job. It's pushing its output up as far as it can, and it would go further if it had the supply. The signal is simply too big for this much gain. Rule 1 has failed because the output has run into the rail, and nothing is broken."}
+  - {dead: 1, verdict: "The + input is below the − input. An op-amp that works would bring its output down until the two agreed, and this one stays up. So it's dead, no resistor will help, and the answer is 0."}
+params:
+  Rf: {choice: [68, 100, 150, 220]}
+  k: {range: [1.2, 1.9], step: 0.05}
+derived:
+  G: Rf + 1
+  vm: sig(3280 / G, 3)
+  q: if(dead, k - 1, k)
+  vp: sig(vm * q, 3)
+  need: 3000 / vp
+  fit: need - 1
+  ans: (1 - dead) * fit
+  ideal: G * vp / 1000
+require: ["abs(q - 1) > 0.15", "abs(vp - vm) > 8"]
+prompt: |
+  The pressure channel of a tank has stood at the top of its scale ever since the tank was filled. Its amplifier is a single op-amp on a $3.3\,\text{V}$ supply. The sensor goes to the + input, $R_f = {{Rf}}\,\text{k}\Omega$ runs from the output to the − input, and $R_g = 1\,\text{k}\Omega$ from the − input to ground. You put a meter on it and find, all measured to ground:
+
+  | | |
+  |:--|:--:|
+  | Output | $3.28\,\text{V}$ |
+  | + input | ${{vp}}\,\text{mV}$ |
+  | − input | ${{vm}}\,\text{mV}$ |
+
+  Somebody has already gone to fetch a new op-amp. If the op-amp really is broken, answer 0. If it isn't, answer with the value of $R_f$ that brings the output to $3.00\,\text{V}$ at this pressure.
+answer: ans
+unit: kΩ
+tolerance: 0.03
+hints:
+  - The two inputs aren't at the same voltage, so rule 1 isn't holding. Is the output pushing in the right direction to put that right?
+  - The sensor is on the + input. The − input only tells you what the divider makes of the output.
+solution: |
+  The − input reads what it should. The divider passes on $1/(1 + {{Rf}})$ of the output, and $3{,}280/{{G}} \approx {{vm}}\,\text{mV}$, so both resistors are fine. What's left is the op-amp, and the question for it is whether the output is at the right end.
+
+  {{verdict}}
+
+  For the record, a working op-amp with a high enough supply would put out ${{G}} \times {{vp}}\,\text{mV} \approx {{ideal:3}}\,\text{V}$ with this signal. To get 3.00 V from it the gain has to be $3{,}000/{{vp}} \approx {{need:4}}$, which takes $R_f = {{need:4}} - 1 \approx {{fit:3}}\,\text{k}\Omega$ over the $1\,\text{k}\Omega$.
+```
+
+```problem
+id: trips-and-comes-back
+level: 3
+params:
+  E: {choice: [8.1, 8.2, 8.3]}
+  I0: {choice: [2, 3, 4, 5]}
+  r0: {range: [40, 90], step: 5}
+  c: {choice: [2, 2.5, 3]}
+  Ih: {range: [3, 7], step: 0.5}
+  vt: {choice: [6.4, 6.6, 7]}
+  vref: {choice: [1.2, 1.25, 2.5]}
+derived:
+  V0: round(E - I0 * r0 / 1000, 2)
+  sag: E - V0
+  Rint: 1000 * sag / I0
+  Rc: c * Rint
+  jump: Rc * Ih / 1000
+  k: vref / vt
+  H: 1000 * jump * k
+require: [sag > 0.15, jump > 0.4, jump < 1.5]
+prompt: |
+  On a sounding rocket's payload, a comparator watches the battery. A divider brings the battery's voltage down so that ${{vt:.1f}}\,\text{V}$ gives ${{vref}}\,\text{V}$, the comparator compares that with a reference, and when the battery drops below ${{vt:.1f}}\,\text{V}$ it switches the heaters off to save what's left for the radio. The heaters draw ${{Ih}}\,\text{A}$.
+
+  On the bench, with a laboratory supply in place of the battery, it cut the heaters cleanly. In the cold chamber, on the real battery, the heaters began to click on and off many times a second as the battery ran down.
+
+  You have an old record for this kind of battery, taken at room temperature: ${{E:.1f}}\,\text{V}$ with nothing connected, and ${{V0:.2f}}\,\text{V}$ while delivering ${{I0}}\,\text{A}$. In the cold its internal resistance is about ${{c}}$ times what it was then.
+
+  You're going to give the comparator hysteresis. How far apart do its two trip points have to be, at the very least, to stop this? Give it in millivolts at the comparator's own input.
+answer: H
+unit: mV
+tolerance: 0.03
+hints:
+  - What happens to the battery's voltage at the moment the heaters go off?
+  - "A battery is a voltage behind a resistance. [Node Analysis, Thévenin and Superposition](lesson:circuit-analysis) gets the resistance from two readings like these."
+  - The comparator doesn't see the battery, it sees the divider.
+solution: |
+  Think through one click. The battery sags to ${{vt:.1f}}\,\text{V}$ and the comparator cuts the heaters. Now the battery isn't delivering their current anymore, so its voltage springs back above the trip point, and the comparator turns them on again. It sags, and around it goes. The gap between the trip points has to be wider than that spring back.
+
+  The spring back is the heaters' current times the battery's internal resistance. The old record gives the resistance, ${{sag:.2f}}\,\text{V}$ lost at ${{I0}}\,\text{A}$:
+
+  $$R_\text{int} = \frac{ {{sag:.2f}} }{ {{I0}} } \times 1{,}000 = {{Rint:4}}\,\text{m}\Omega, \qquad\text{and in the cold } {{c}} \times {{Rint:4}} = {{Rc:4}}\,\text{m}\Omega$$
+
+  So the battery's voltage jumps by ${{Rc:4}}\times10^{-3} \times {{Ih}} \approx {{jump:4}}\,\text{V}$. The comparator sees that through the divider, which passes on ${{vref}}/{{vt:.1f}}$ of it:
+
+  $$ {{jump:4}} \times \frac{ {{vref}} }{ {{vt:.1f}} } \times 1{,}000 \approx {{H:3}}\,\text{mV}$$
+
+  That's the least that would do, and I'd take half as much again, since a battery's resistance goes on rising as it runs down. A laboratory supply holds its voltage whatever it delivers, so on the bench there was no spring back to see.
+```
+
+```problem
 id: why-rules-fail
 type: self
 level: 1
@@ -411,6 +721,45 @@ The third is the **rails**. Many older op-amp designs can't drive their output t
 :::rule[Reading an op-amp datasheet]
 Check, in order: the supply range; the input common-mode range and output swing (rail-to-rail or not); the GBW against the gain times the highest frequency you need; and the offset voltage against the smallest signal you care about. These figures vary a great deal from part to part, so read the datasheet of the part you're actually using and don't rely on typical values.
 :::
+
+```problem
+id: thermocouple-offset
+level: 2
+params:
+  T: {range: [600, 1200], step: 50}
+  Vos: {choice: [0.5, 1, 2, 3, 5]}
+derived:
+  sig1: 41 * T / 1000
+  G: 3000 / sig1
+  Rf: G - 1
+  err: 1000 * Vos / 41
+  out: G * Vos
+  sens: 3000 / T
+prompt: |
+  This one is half done, and you finish it.
+
+  A thermocouple is two wires of different metals joined at the hot end. The kind on this engine's nozzle gives $41\,\mu\text{V}$ for every degree that its hot end is above the circuit board. You need to read up to ${{T}}\,^\circ\text{C}$ above the board, and you'd like that to give $3.0\,\text{V}$ at the ADC. The amplifier is a non-inverting one, with an op-amp whose input offset can be as much as ${{Vos}}\,\text{mV}$ either way.
+
+  **First,** the signal at the top of the range is $41 \times {{T}}/1{,}000 = {{sig1}}\,\text{mV}$.
+
+  **Second,** to make $3.0\,\text{V}$ of that the gain has to be $3{,}000/{{sig1}} \approx {{G}}$, so with $1\,\text{k}\Omega$ from the − input to ground, $R_f \approx {{Rf:3}}\,\text{k}\Omega$.
+
+  **Third,** find out whether the amplifier is any good. By how many degrees can the offset throw the reading off?
+answer: err
+unit: °C
+tolerance: 0.03
+hints:
+  - The offset acts like a small voltage in series with the input. What does the amplifier do to it?
+  - How many volts at the output stand for one degree?
+solution: |
+  The amplifier can't tell the offset from the signal. At the output it becomes ${{G}} \times {{Vos}} \approx {{out:3}}\,\text{mV}$, and there $3{,}000/{{T}} \approx {{sens:3}}\,\text{mV}$ stands for one degree. Divide and you have the error.
+
+  There's a shorter way. The signal and the offset both go through the same gain, so compare them at the input, before it. There ${{Vos}}\,\text{mV}$ stands beside $41\,\mu\text{V}$ a degree:
+
+  $$\frac{ {{Vos}} \times 1{,}000 }{41} \approx {{err:3}}\,^\circ\text{C}$$
+
+  The gain has dropped out, so no choice of $R_f$ will make this better. Either you take a reading at a known temperature and subtract the error, and hope it doesn't drift, or you buy an op-amp with an offset of ten microvolts, which is a quarter of a degree.
+```
 
 ```problem
 id: gbw-bandwidth

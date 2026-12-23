@@ -2,16 +2,25 @@
 id: aero-forces
 title: Drag, Lift and Dynamic Pressure
 summary: The quantity ½ρv² that sets the size of every aerodynamic force, the two coefficients that go with it, terminal velocity and the ballistic coefficient.
-minutes: 34
+minutes: 90
 prereqs:
   - atmosphere
 exercises:
   - atmosphere
+  - newtons-laws
 objectives:
   - Compute dynamic pressure and the aerodynamic force on a body from its coefficients
   - Explain what $C_D$ and $C_L$ conceal and what they depend on (shape, attitude, Mach number, Reynolds number)
   - Find the terminal velocity, and say how it changes with altitude
   - Use the ballistic coefficient to compare how hard different bodies are to slow down
+practice:
+  - finish-the-parachutes
+  - the-coefficient-box
+  - coefficient-comparison
+  - open-the-mains
+  - coast-down
+  - fire-the-drogues
+  - land-in-the-field
 terms:
   - dynamic-pressure
   - drag-coefficient
@@ -35,18 +44,36 @@ Why 300 m/s, and not 3,000? To answer that we need to know how hard air pushes o
 
 Hold your hand out of a car window and the air pushes it back. It pushes because your hand is shoving air out of the way, and air has mass, so moving it takes force. The natural first thing to ask is how much air the hand runs into each second, and how much momentum that air has.
 
-It's easiest to sit on the body and let the air come to us. Then air of density $\rho$ streams toward a body of frontal area $A$ at speed $v$. In one second the body meets all the air in a cylinder of cross-section $A$ and length $v \times 1\,\text{s}$, which is what the figure shows. So $vA$ cubic meters of air arrive every second, and since each cubic meter holds $\rho$ kilograms, the mass arriving every second is $\rho v A$. That's the [[mass-flow-rate]] of [the fluids lesson](lesson:fluids), $\dot m = \rho A v$, with the body's own outline playing the part of the pipe.
+It's easiest to sit on the body and let the air come to us. Then air of density $\rho$ streams toward a body of frontal area $A$ at speed $v$. In one second the body meets all the air in a cylinder of cross-section $A$ and length $v \times 1\,\text{s}$. So $vA$ cubic meters of air arrive every second, and since each cubic meter holds $\rho$ kilograms, the mass arriving every second is $\rho v A$. That's the [[mass-flow-rate]] of [the fluids lesson](lesson:fluids), $\dot m = \rho A v$, with the body's own outline playing the part of the pipe.
+
+:::think
+Suppose the body stopped all of that air dead. What force would it feel?
+
+```formula
+lhs: F
+answer: rho * v^2 * A
+vars: [rho, v, A]
+symbols: {rho: \rho}
+catch:
+  - answer: rho * v * A
+    say: That's the mass that arrives each second. What does each kilogram of it bring along?
+  - answer: rho * v^2 * A / 2
+    say: The half belongs to kinetic energy. A force is momentum per second, so count the momentum.
+```
+
+---
+
+Seen from the body, every kilogram of that air is moving at $v$, so every kilogram carries momentum $v$. Stop it, and that momentum is gone. Each second the body takes it away from $\rho v A$ kilograms, and momentum removed per second is a force:
+
+$$F = \rho v A \times v = \rho v^2 A$$
+:::
 
 ::figure[In the body's frame the air streams in at speed v. Each second the body meets the air in a cylinder of its own cross-section, v times one second long, and that air brings its mass and its momentum with it.]{src="figures/aero-forces-air-swept.svg" alt="A body of frontal area A moving into still air, drawn in the body's frame so the air arrives at speed v. The air it meets in one second fills a cylinder of cross-section A and length v times one second, so its mass is rho v A and the momentum it carries in is rho v squared A."}
 
-Now the momentum. Seen from the body, every kilogram of that air is moving at $v$, so every kilogram carries momentum $v$. Suppose the body stopped all of it dead. Then each second it would be taking the momentum away from $\rho v A$ kilograms of air, and momentum removed per second is a force:
-
-$$\rho v A \times v = \rho v^2 A$$
-
-That's a first guess at the force, and in detail it's wrong. A real body doesn't stop the air, it pushes it aside, and some shapes do that far more gently than others. So the true force is some fraction or multiple of $\rho v^2 A$ that depends on the shape. But the size of it is set by this product, and you can try that on your hand. At 100 km/h, which is 28 m/s, with air at 1.2 kg/m³ and a palm of about a hundredth of a square meter, $\rho v^2 A$ comes to about 9 N, roughly the weight of a one-kilogram bag. That's the right sort of push.
+Stopping all the air dead is only a first guess, and in detail it's wrong. A real body doesn't stop the air, it pushes it aside, and some shapes do that far more gently than others. So the true force is some fraction or multiple of $\rho v^2 A$ that depends on the shape. But the size of it is set by this product, and you can try that on your hand. At 100 km/h, which is 28 m/s, with air at 1.2 kg/m³ and a palm of about a hundredth of a square meter, $\rho v^2 A$ comes to about 9 N, roughly the weight of a one-kilogram bag. That's the right sort of push.
 
 :::think
-We could have reached $\rho v^2 A$ without any physics at all. Using only the density $\rho$ (kg/m³), the speed $v$ (m/s) and the area $A$ (m²), what combination has the units of force? Is there more than one?
+Did we need the cylinder and the momentum to get here? Say you knew only that the force depends on the density $\rho$ (kg/m³), the speed $v$ (m/s) and the area $A$ (m²). Could it have come out as anything other than a number times $\rho v^2 A$?
 
 ---
 
@@ -56,7 +83,7 @@ Try $\rho^a v^b A^c$ and match its units against $\text{N} = \text{kg·m/s}^2$.
 - Seconds show up only in $v$, as $\text{s}^{-b}$, so $b = 2$.
 - For meters, $-3a + b + 2c = 1$. With $a = 1$ and $b = 2$ that leaves $c = 1$.
 
-So there's only one, $\rho v^2 A$. This is the [[dimensional-analysis]] argument from [the units lesson](lesson:units-estimation), and it's why every formula for an aerodynamic force you'll ever meet has the same form.
+So there's only one combination with the units of a force, and we'd have found it without any physics at all. What the units can't tell us is the number in front. This is the [[dimensional-analysis]] argument from [the units lesson](lesson:units-estimation), and it's why every formula for an aerodynamic force you'll ever meet has the same form.
 :::
 
 There's one convention to deal with before we give this a name. The $\rho v^2$ is always written with a factor of one half in front.
@@ -155,6 +182,41 @@ So even at its worst moment, drag hardly slows a large rocket. If that's so, why
 :::
 
 ```problem
+id: the-coefficient-box
+level: 2
+cases:
+  - {Df: 5.2, d: 3.66}
+  - {Df: 5.4, d: 3.8}
+  - {Df: 4.2, d: 3}
+  - {Df: 4, d: 2.9}
+params:
+  Cd: {range: [0.34, 0.56], step: 0.01}
+  qk: {range: [24, 34], step: 1}
+derived:
+  D: Cd * qk * pi * Df^2 / 4
+  C: Cd * (Df / d)^2
+  Af: pi * Df^2 / 4
+  Ab: pi * d^2 / 4
+prompt: |
+  The aerodynamics group sends you one number for a new launcher near Mach 1.2: $C_D = {{Cd}}$, "based on the payload fairing", which is ${{Df}}\,\text{m}$ across. The program that computes your trajectories has a box for $C_D$, and works out its own reference area from the diameter of the first stage, ${{d}}\,\text{m}$. The dynamic pressure at that point of the flight is about ${{qk}}\,\text{kPa}$.
+
+  What do you type in the box?
+answer: C
+hints:
+  - The program has to end up with the right force. Which two things does it multiply to get there?
+solution: |
+  What has to come out right is the force, and the force is $D = C_D\,q\,A$. The aerodynamics group and the program use different areas for $A$, so they need different coefficients, chosen so that the products agree:
+
+  $$C_D' \times \frac{\pi \times {{d}}^2}{4} = {{Cd}} \times \frac{\pi \times {{Df}}^2}{4}$$
+
+  The $\pi/4$ cancels, and so does the dynamic pressure, which we didn't need:
+
+  $$C_D' = {{Cd}} \times \left(\frac{ {{Df}} }{ {{d}} }\right)^2 \approx {{C:3}}$$
+
+  Type the ${{Cd}}$ in as it stands and the program flies a rocket with about half the drag, and it won't complain.
+```
+
+```problem
 id: drag-force
 level: 1
 params:
@@ -227,6 +289,58 @@ solution: |
 ```
 
 ```problem
+id: coast-down
+level: 3
+cases:
+  - {k: 0.92}
+  - {k: 1.02}
+  - {k: 1.2}
+  - {k: 1.3}
+params:
+  Cp: {range: [0.34, 0.46], step: 0.02}
+  m: {range: [60, 100], step: 5}
+  dcm: {choice: [22, 25, 28]}
+  v1: {range: [540, 640], step: 5}
+  rho: {range: [0.55, 0.75], step: 0.05}
+derived:
+  d: dcm / 100
+  A: pi * d^2 / 4
+  tot: 9.81 + k * Cp * 0.5 * rho * (v1 - 8)^2 * A / m
+  v2: round(v1 - tot / 2, 1)
+  dv: v1 - v2
+  a: dv / 0.5
+  ad: a - 9.81
+  vm: (v1 + v2) / 2
+  q: 0.5 * rho * vm^2
+  D: m * ad
+  C: D / (q * A)
+  naive: m * a / (q * A)
+  part: dv / v1
+require: part < 0.044
+prompt: |
+  A sounding rocket has burned out and is coasting straight up. Without its propellant it has a mass of ${{m}}\,\text{kg}$, and it's ${{dcm}}\,\text{cm}$ across. Radar measures its speed as ${{v1}}\,\text{m/s}$, and half a second later as ${{v2:.1f}}\,\text{m/s}$. A balloon that went up in the morning gives the air density at that height as ${{rho}}\,\text{kg/m}^3$.
+
+  The design was based on a drag coefficient of ${{Cp}}$ at this speed, referred to the body's cross-section. What was it in flight?
+answer: C
+tolerance: 0.045
+hints:
+  - The radar tells you how quickly the rocket is slowing down. What is slowing it down?
+  - There are two forces on a rocket coasting upward, and only one of them is the air. A free-body diagram, as in [Newton's laws](lesson:newtons-laws), settles it.
+solution: |
+  We want a coefficient, so we need the drag force, and the only thing that shows it is how fast the rocket is losing speed. It lost ${{dv:.1f}}\,\text{m/s}$ in half a second, a deceleration of ${{a:.1f}}\,\text{m/s}^2$.
+
+  The air didn't do all of that. A rocket coasting upward is also being pulled back by gravity, which takes $9.81\,\text{m/s}^2$ of it and leaves ${{ad:3}}\,\text{m/s}^2$ for the drag:
+
+  $$D = {{m}} \times {{ad:3}} \approx {{D:3}}\,\text{N}$$
+
+  The speed halfway through was about ${{vm:int}}\,\text{m/s}$, so the dynamic pressure was $q = \tfrac12 \times {{rho}} \times {{vm:int}}^2 \approx {{q:3}}\,\text{Pa}$, and the cross-section is $\pi \times {{d}}^2/4 \approx {{A:3}}\,\text{m}^2$. So
+
+  $$C_D = \frac{D}{q A} \approx {{C:3}}$$
+
+  against the ${{Cp}}$ of the design. Forget the gravity and you'd get ${{naive:2}}$, and somebody would spend a month looking for drag that isn't there.
+```
+
+```problem
 id: coefficient-comparison
 type: self
 level: 2
@@ -234,7 +348,7 @@ prompts:
   - |
     A data sheet gives $C_D = 0.30$ for a launch vehicle and $C_D = 0.03$ for an airliner. A colleague concludes that the rocket has ten times the drag of the airliner at the same dynamic pressure. Explain in three or four sentences what is wrong with that conclusion, and what else you would need to know.
   - |
-    You are handed a single number, "$C_D = 0.4$", for a rocket. List the questions you must ask before you can use it to compute a drag force, and say why each matters.
+    A colleague hands you a slip of paper that says "$C_D = 0.27$", measured on a small model of your launcher in a wind tunnel at Mach 0.3, and asks for the drag at the worst moment of the ascent, when the real vehicle is at Mach 1.5. Reply in four or five sentences. Say what you'd have to know before you could use the number, and which way you'd expect the answer to be wrong if you used it as it stands.
 rubric:
   - A coefficient is tied to its reference area (body cross-section for a rocket, wing area for an aircraft), so coefficients with different reference areas cannot be compared directly
   - The force is $C_D\,q\,A$, so the areas (and the dynamic pressure) are needed to compare actual drag
@@ -242,7 +356,7 @@ rubric:
 solution: |
   A drag coefficient means something only together with its reference area, so the first thing to ask of any $C_D$ is which area it was divided by. A rocket's is divided by its body cross-section (about 10 m² for a Falcon 9), and an airliner's by its wing area (several hundred square meters). The force is $C_D\,q\,A$, so to get a drag we need that area and the dynamic pressure too. Set a rocket with $C_D = 0.30$ beside an airliner with $C_D = 0.03$ at the same $q$, and it's the airliner, with thirty or forty times the reference area, that has the larger drag.
 
-  We'd also want to know the flight condition. $C_D$ changes with Mach number (for a rocket it roughly doubles near Mach 1) and with angle of attack, so a single value is good only near the speed and attitude at which it was measured.
+  We'd also want to know the flight condition. $C_D$ changes with Mach number (for a rocket it roughly doubles near Mach 1) and with angle of attack, so a single value is good only near the speed and attitude at which it was measured. A number taken at Mach 0.3 belongs to the first twenty seconds or so of a flight. Use it near or above Mach 1 and the drag comes out too low, perhaps by half, so I'd ask for a test at the Mach number of the moment we care about. The model's smaller Reynolds number worries me less, because once the flow is fully turbulent the coefficient hardly changes with it.
 ```
 
 ## Terminal velocity
@@ -252,7 +366,19 @@ Now we can go back to the booster, and to start with let's just drop something. 
 $$m\frac{dv}{dt} = mg - \tfrac12 \rho v^2 C_D A$$
 
 :::think
-This is a first-order ODE, though not a linear one, because of the $v^2$. Without solving it, find its [[steady-state]], the speed at which $dv/dt = 0$.
+This is a first-order ODE, though not a linear one, because of the $v^2$. Without solving it, find its [[steady-state]], the speed $v_t$ at which $dv/dt = 0$.
+
+```formula
+lhs: v_t
+answer: sqrt(2 * m * g / (rho * CD * A))
+vars: [m, g, rho, CD, A]
+symbols: {rho: \rho, CD: C_D}
+catch:
+  - answer: sqrt(m * g / (rho * CD * A))
+    say: Close. What happened to the one half in the drag?
+  - answer: 2 * m * g / (rho * CD * A)
+    say: That's the square of the speed. Check the units.
+```
 
 ---
 
@@ -298,6 +424,97 @@ The figure shows this. The dashed curve is the local terminal velocity, sinking 
 ::widget{name="terminal-fall"}
 
 ```problem
+id: finish-the-parachutes
+level: 1
+params:
+  m: {range: [6.5, 9.5], step: 0.5}
+  n: {choice: [3, 4]}
+  v: {range: [7, 9], step: 0.5}
+derived:
+  W: m * 9.81
+  q: 0.5 * 1.225 * v^2
+  Atot: 1000 * W / (0.8 * q)
+  A1: Atot / n
+  d: sqrt(4 * A1 / pi)
+prompt: |
+  This one is half done, and you finish it.
+
+  A crew capsule of ${{m}}\,\text{t}$ is to come down on the sea at a steady ${{v}}\,\text{m/s}$ under ${{n}}$ equal parachutes. A round canopy has a drag coefficient of about $0.8$ on its full area, the area of the cloth laid out as a flat circle. How wide does each one have to be, laid out like that?
+
+  **First,** the weight that has to be held up is $W = {{m}} \times 9.81 \approx {{W:3}}\,\text{kN}$.
+
+  **Second,** at ${{v}}\,\text{m/s}$ in air at sea level the dynamic pressure is
+
+  $$q = \tfrac12 \times 1.225 \times {{v}}^2 \approx {{q:3}}\,\text{Pa}$$
+
+  **Third,** the capsule is neither speeding up nor slowing down. Say what that means for the drag, get the total area of cloth from it, and share it out.
+answer: d
+unit: m
+hints:
+  - At a steady speed the drag equals the weight, so $C_D\,q\,A = W$, with everything in newtons and pascals.
+  - That's the area of all ${{n}}$ together.
+solution: |
+  A steady descent means the drag equals the weight, $C_D\,q\,A = W$, so the canopies together need
+
+  $$A = \frac{W}{C_D\,q} = \frac{ {{W:3}} \times 1{,}000 }{0.8 \times {{q:3}} } \approx {{Atot:3}}\,\text{m}^2$$
+
+  Divided among ${{n}}$ that's ${{A1:3}}\,\text{m}^2$ each, and a circle of that area is
+
+  $$d = \sqrt{\frac{4A}{\pi}} \approx {{d:3}}\,\text{m}$$
+
+  across. The real ones are this big: the main parachutes of Apollo and Orion are 25 and 35 meters wide. Coming down half as fast would take four times the cloth, all of it carried to space and back.
+```
+
+```problem
+id: land-in-the-field
+level: 3
+params:
+  m: {range: [3, 9], step: 0.5}
+  vmax: {choice: [5.5, 6, 6.5]}
+  w: {range: [4, 9], step: 1}
+  L: {range: [300, 600], step: 50}
+derived:
+  Amin: m * 9.81 / (0.8 * 0.5 * 1.2 * vmax^2)
+  dmin: sqrt(4 * Amin / pi)
+  d: if(dmin <= 1.2, 1.2, if(dmin <= 1.5, 1.5, if(dmin <= 1.8, 1.8, if(dmin <= 2.1, 2.1, if(dmin <= 2.5, 2.5, 3)))))
+  A: pi * d^2 / 4
+  v: sqrt(m * 9.81 / (0.8 * 0.5 * 1.2 * A))
+  t: L / w
+  h: v * t
+  slack: v / vmax
+  n1: abs(dmin / 1.2 - 1)
+  n2: abs(dmin / 1.5 - 1)
+  n3: abs(dmin / 1.8 - 1)
+  n4: abs(dmin / 2.1 - 1)
+  n5: abs(dmin / 2.5 - 1)
+require: [slack < 0.95, n1 > 0.04, n2 > 0.04, n3 > 0.04, n4 > 0.04, n5 > 0.04]
+prompt: |
+  An amateur rocket has a mass of ${{m}}\,\text{kg}$ when it comes down. It breaks if it lands faster than ${{vmax}}\,\text{m/s}$. The wind is ${{w}}\,\text{m/s}$, and downwind of the pad there are ${{L}}\,\text{m}$ of open field and then a road, which it mustn't reach.
+
+  The parachutes on the shelf are $1.2$, $1.5$, $1.8$, $2.1$, $2.5$ and $3.0\,\text{m}$ across, each with a drag coefficient of $0.8$ on its circle. Choose the one that lets the parachute open as high as possible, and give that height. The rocket goes up straight, and drifts at the speed of the wind once the parachute is open. The air is at $1.2\,\text{kg/m}^3$ all the way down.
+answer: h
+unit: m
+tolerance: 0.03
+hints:
+  - A bigger parachute lands more softly. What does it do to the drift?
+  - Find the smallest parachute that lands slowly enough, and then the speed it really gives.
+solution: |
+  The two limits pull against each other. A big parachute lands gently and hangs in the wind for a long time, and a small one gets down before it has drifted far but lands hard. So we want the smallest one that doesn't break the rocket.
+
+  At the greatest speed allowed, the drag has to equal the weight, so the area must be at least
+
+  $$A = \frac{mg}{C_D\,\tfrac12\rho v^2} = \frac{ {{m}} \times 9.81 }{0.8 \times 0.5 \times 1.2 \times {{vmax}}^2} \approx {{Amin:3}}\,\text{m}^2$$
+
+  which is a circle ${{dmin:3}}\,\text{m}$ across. The next size up on the shelf is ${{d}}\,\text{m}$, with ${{A:3}}\,\text{m}^2$, and under that one the rocket comes down at
+
+  $$v_t = \sqrt{\frac{ {{m}} \times 9.81 }{0.8 \times 0.5 \times 1.2 \times {{A:3}} }} \approx {{v:3}}\,\text{m/s}$$
+
+  The wind covers the field in ${{L}}/{{w}} \approx {{t:3}}\,\text{s}$, and in that time the rocket falls ${{v:3}} \times {{t:3}} \approx {{h:3}}\,\text{m}$. So that's the highest the parachute may open.
+
+  Rockets that fly much higher than this carry two: a small one at the top, which lets them fall fast through most of the drift, and the big one a few hundred meters up.
+```
+
+```problem
 id: terminal-velocity
 level: 2
 cases:
@@ -340,7 +557,29 @@ The [[ballistic-coefficient]] $\beta$, in kg/m², measures how hard a body is to
 
 A high $\beta$ means a dense, slender body, a lot of mass behind each square meter, and it goes through the air and keeps its speed. A low $\beta$ means a light, broad body, and the air stops it quickly.
 
-The terminal velocity is tidier in these terms. It's the speed at which the drag deceleration $q/\beta$ equals $g$, so at terminal velocity the dynamic pressure is $\beta g$, and
+The terminal velocity is tidier in these terms.
+
+:::think
+A body is falling at its terminal velocity. What dynamic pressure does it feel, in terms of its ballistic coefficient?
+
+```formula
+lhs: q
+answer: beta * g
+vars: [beta, g, rho]
+symbols: {beta: \beta, rho: \rho}
+catch:
+  - answer: g / beta
+    say: Try the units. You want pascals.
+  - answer: sqrt(2 * beta * g / rho)
+    say: That's the speed. The question is about the pressure, and it's a shorter answer.
+```
+
+---
+
+At terminal velocity the drag just cancels the weight, so the drag deceleration $q/\beta$ equals $g$. Multiply by $\beta$ and $q = \beta g$.
+:::
+
+The speed follows from that. Write $q$ out and solve:
 
 $$\tfrac12\rho v_t^2 = \beta g \quad\Longrightarrow\quad v_t = \sqrt{\frac{2\beta g}{\rho}}$$
 
@@ -366,6 +605,106 @@ American texts often give $\beta$ in pounds per square foot ($1\,\text{lb/ft}^2 
 :::
 
 The ballistic coefficient comes back in [the reentry lesson](lesson:reentry), where it decides how high in the atmosphere a vehicle does its braking, and so how hot it gets. Before that, the next lesson looks at the moment in the ascent when $q$ is largest, [Max-Q](lesson:max-q).
+
+```problem
+id: open-the-mains
+level: 3
+params:
+  b1: {range: [120, 180], step: 10}
+  b2: {choice: [3, 3.5, 4]}
+  n: {choice: [2.5, 3, 3.5, 4]}
+derived:
+  r: b1 / b2
+  br: b1 / n
+  pct: 100 * b2 / br
+prompt: |
+  A capsule comes down in two stages. First it hangs under small parachutes, the drogues, and falls steadily, with a ballistic coefficient $\beta_1$ for the whole assembly. Then the drogues are cut away and the big main canopies come out, and the ballistic coefficient drops to $\beta_2$. Suppose, to see the worst that could happen, that the mains open all at once, so quickly that the speed hasn't changed yet.
+steps:
+  - ask: |
+      At that moment, what deceleration does the drag alone give the capsule?
+    lhs: a_{\text{drag}}
+    answer: g * b1 / b2
+    vars: [b1, b2, g]
+    symbols: {b1: \beta_1, b2: \beta_2}
+    catch:
+      - {answer: g * b2 / b1, say: "This comes out smaller than g, and the canopy has just become far bigger."}
+      - {answer: g * (b1 / b2 - 1), say: "You've taken gravity off, which gives the net deceleration. The question is about the drag alone."}
+      - {answer: g, say: "That was true a moment ago, under the drogues. What changed, and what didn't?"}
+    hints:
+      - The speed and the air are the same just before and just after, so the dynamic pressure is too.
+      - Under the drogues the fall was steady. What does that say about $q$?
+    solution: |
+      Under the drogues the capsule was falling at its terminal velocity, so the dynamic pressure was $q = \beta_1 g$. The speed hasn't had time to change, so that's still the dynamic pressure when the mains are open. What has changed is the ballistic coefficient:
+
+      $$a_{\text{drag}} = \frac{q}{\beta_2} = g\,\frac{\beta_1}{\beta_2}$$
+  - ask: |
+      Under the drogues the ballistic coefficient is ${{b1}}\,\text{kg/m}^2$, and under the open mains it's ${{b2}}\,\text{kg/m}^2$. How many $g$ is that deceleration? (It's also what the crew would feel.)
+    answer: r
+    unit: g
+    tolerance: 0.01
+    solution: |
+      $$\frac{a_{\text{drag}}}{g} = \frac{ {{b1}} }{ {{b2}} } \approx {{r:3}}$$
+
+      Nobody would do that to a crew, and the lines and the cloth wouldn't stand it either.
+  - ask: |
+      The load at opening must stay below ${{n}}\,g$. So a line is run around the rim of each canopy to hold it partly closed at first. To what percentage of its full $C_D A$ may it open in this first step?
+    answer: pct
+    unit: "%"
+    hints:
+      - Use your formula the other way. What ballistic coefficient gives ${{n}}\,g$?
+      - The mass doesn't change, so $C_D A$ goes as $1/\beta$.
+    solution: |
+      The formula says the ballistic coefficient may drop by a factor of ${{n}}$ in one step and no more, to ${{b1}}/{{n}} \approx {{br:4}}\,\text{kg/m}^2$. Fully open it would be ${{b2}}$. The mass is the same in both, so $C_D A$ goes as $1/\beta$, and
+
+      $$\frac{ {{b2}} }{ {{br:4}} } \approx {{pct:3}}\,\%$$
+
+      of the full value is all we can use to begin with. The capsule then settles to a new, lower terminal velocity, the line is cut, and the canopy may open further. This is called reefing, and crew capsules do it in two or three steps.
+```
+
+```problem
+id: fire-the-drogues
+level: 3
+cases:
+  - {f: 0.82, ok: 0, verdict: "That's more than the drogues may be opened at. And there's no height in this result, so going higher or waiting longer doesn't help. The answer is 0. We'd have to find a stronger parachute, or give the capsule a lower ballistic coefficient."}
+  - {f: 0.9, ok: 0, verdict: "That's more than the drogues may be opened at. And there's no height in this result, so going higher or waiting longer doesn't help. The answer is 0. We'd have to find a stronger parachute, or give the capsule a lower ballistic coefficient."}
+  - {f: 1.12, ok: 1, verdict: "That's inside the drogues' limit. And there's no height in this result, so if the pressure is acceptable anywhere it's acceptable everywhere, and only the speed limit is left to decide."}
+  - {f: 1.25, ok: 1, verdict: "That's inside the drogues' limit. And there's no height in this result, so if the pressure is acceptable anywhere it's acceptable everywhere, and only the speed limit is left to decide."}
+  - {f: 1.4, ok: 1, verdict: "That's inside the drogues' limit. And there's no height in this result, so if the pressure is acceptable anywhere it's acceptable everywhere, and only the speed limit is left to decide."}
+params:
+  beta: {range: [400, 620], step: 20}
+  vlim: {range: [170, 220], step: 10}
+derived:
+  q: beta * 9.81 / 1000
+  qPa: beta * 9.81
+  qlim: round(q * f, 1)
+  rho: 2 * beta * 9.81 / vlim^2
+  hv: 7 * ln(1.225 / rho)
+  h: ok * hv
+prompt: |
+  A returning capsule has a ballistic coefficient of ${{beta}}\,\text{kg/m}^2$, and by the time its first parachutes, the drogues, are wanted it's falling at the terminal velocity of whatever air it's in. The people who make the drogues guarantee them for a dynamic pressure of up to ${{qlim}}\,\text{kPa}$ and a speed of up to ${{vlim}}\,\text{m/s}$, and both have to be respected.
+
+  What's the greatest height at which they may be fired? If no height will do, answer 0. Take the air's density as $1.225\,\text{kg/m}^3$ at sea level, falling by a factor of $e$ every $7\,\text{km}$.
+answer: h
+unit: km
+abs: 0.25
+hints:
+  - Take the two limits one at a time. What's the dynamic pressure of a body falling at its terminal velocity?
+  - For the speed limit, find the density that makes the terminal velocity come out right, and then the height that has that density, as in [the atmosphere lesson](lesson:atmosphere).
+solution: |
+  There are two limits, so take them one at a time, the pressure first. At terminal velocity the drag deceleration $q/\beta$ equals $g$, so
+
+  $$q = \beta g = {{beta}} \times 9.81 \approx {{qPa:3}}\,\text{Pa}$$
+
+  or ${{q:3}}\,\text{kPa}$, against a limit of ${{qlim}}\,\text{kPa}$. {{verdict}}
+
+  The speed limit, taken by itself, does depend on height. The terminal velocity is ${{vlim}}\,\text{m/s}$ where the air has a density of
+
+  $$\rho = \frac{2\beta g}{v_t^2} = \frac{2 \times {{beta}} \times 9.81}{ {{vlim}}^2 } \approx {{rho:3}}\,\text{kg/m}^3$$
+
+  and the exponential atmosphere has that density at $7 \times \ln(1.225/{{rho:3}}) \approx {{hv:3}}\,\text{km}$. Above that the capsule is falling too fast for the drogues.
+
+  A real capsule is always a little faster than its local terminal velocity, because the air keeps thickening ahead of it, so both numbers are on the hopeful side. I'd want some room on each.
+```
 
 :::recap
 - The dynamic pressure $q = \tfrac12\rho v^2$ sets the scale of every aerodynamic force. It's proportional to the density and to the square of the speed.
@@ -411,9 +750,14 @@ id: terminal-velocity-expression
 type: expression
 level: 2
 vars: {beta: [50, 5000], g: [1, 12], rho: [0.01, 1.3]}
+symbols: {beta: \beta, rho: \rho}
+lhs: v_t
 prompt: |
-  Write the terminal velocity of a falling body in terms of its ballistic coefficient `beta`, gravity `g` and the air density `rho`.
+  Write the terminal velocity of a falling body in terms of its ballistic coefficient $\beta$, gravity $g$ and the air density $\rho$.
 answer: sqrt(2 * beta * g / rho)
+catch:
+  - {answer: sqrt(beta * g / rho), say: "What happened to the one half in the dynamic pressure?"}
+  - {answer: 2 * beta * g / rho, say: "That's the square of the speed."}
 answerTex: \sqrt{\dfrac{2\beta g}{\rho}}
 hint: Start from drag = weight and collect $m/(C_D A)$ into $\beta$.
 solution: |

@@ -2,16 +2,28 @@
 id: forced-response
 title: Forced Response, Steps and Resonance
 summary: What a second-order system does when something pushes on it, worked out for a force switched on suddenly and for a force that oscillates, as far as the resonant peak.
-minutes: 42
+minutes: 100
 prereqs:
   - second-order-odes
+  - circular-motion
 exercises:
   - second-order-odes
+  - first-order-odes
+  - circular-motion
 objectives:
-  - Find particular solutions for constant and sinusoidal forcing
+  - Find particular solutions for constant, steadily growing and sinusoidal forcing
   - Predict overshoot, rise time and settling time from $\zeta$ and $\omega_n$
   - Compute the steady-state amplitude and phase as functions of the forcing frequency
   - Explain resonance and what damping does to it
+  - Judge whether a sudden load or a short burst of shaking is too much for a structure
+practice:
+  - finish-the-step-test
+  - spec-to-omega
+  - sudden-start
+  - chase-the-pitch-program
+  - two-wheel-speeds
+  - short-burst
+  - quiet-at-both-ends
 terms:
   - particular-solution
   - step-response
@@ -47,11 +59,31 @@ But $x_p = 1$ can't be the whole answer, because it sits at 1 from the start, an
 
 $$x = 1 + e^{-\sigma t}\left(A\cos\omega_dt + B\sin\omega_dt\right)$$
 
-Now fit the start, $x(0) = 0$ and $\dot x(0) = 0$. The constant 1 has no velocity, so the transient part has to start from rest too, and it has to start at $x(0) - 1 = -1$ so that the total starts at zero. The last lesson fitted the two constants once and for all, for a start at $x_0$ with velocity $v_0$:
+What's left is to settle $A$ and $B$, and the last lesson did that once and for all, for a solution that starts at $x_0$ with velocity $v_0$: $A = x_0$ and $B = (v_0 + \sigma x_0)/\omega_d$. But mind which solution that was. It was the one with nothing pushing.
 
-$$A = x_0, \qquad B = \frac{v_0 + \sigma x_0}{\omega_d}$$
+:::think
+The mass is at rest at $x = 0$ when the force comes on. Find the two constants and write down the whole response.
 
-Put in $x_0 = -1$ and $v_0 = 0$, and $A = -1$ and $B = -\sigma/\omega_d$:
+```formula
+lhs: x(t)
+answer: 1 - exp(-sigma * t) * (cos(wd * t) + sigma / wd * sin(wd * t))
+vars: [sigma, wd, t]
+symbols: {wd: \omega_d}
+catch:
+  - answer: 1 - exp(-sigma * t) * cos(wd * t)
+    say: Right place, wrong speed. Differentiate this at t = 0 and see whether the mass is at rest.
+  - answer: "1"
+    say: With the total start put in for both constants there's nothing left but the 1, and that isn't zero at t = 0. Which part of the solution has to make up the difference?
+  - answer: 1 - exp(-sigma * t) * (cos(wd * t) - sigma / wd * sin(wd * t))
+    say: Check the sign of B. The starting value of the transient is negative, and it goes into B as well as A.
+```
+
+---
+
+Fit the start, $x(0) = 0$ and $\dot x(0) = 0$. The constant 1 has no velocity, so the transient part has to start from rest too, and it has to start at $x(0) - 1 = -1$ so that the total starts at zero. So in the last lesson's formulas put $x_0 = -1$ and $v_0 = 0$, and $A = -1$ and $B = -\sigma/\omega_d$. Take the minus sign out in front of the bracket and you have
+
+$$x(t) = 1 - e^{-\sigma t}\left(\cos\omega_dt + \frac{\sigma}{\omega_d}\sin\omega_dt\right)$$
+:::
 
 :::key[The step response, underdamped]
 $$x(t) = 1 - e^{-\sigma t}\left(\cos\omega_dt + \frac{\sigma}{\omega_d}\sin\omega_dt\right),\qquad \sigma = \zeta\omega_n,\ \ \omega_d = \omega_n\sqrt{1 - \zeta^2}$$
@@ -81,9 +113,30 @@ Put in $\sigma^2 + \omega_d^2 = \omega_n^2$ from the root triangle of the last l
 
 $$\dot x = \frac{\omega_n}{\sqrt{1 - \zeta^2}}\,e^{-\sigma t}\sin\omega_dt$$
 
-That's zero at $t = 0$, as it should be, since we started from rest. It's next zero when $\omega_dt = \pi$, so the peak time is $t_p = \pi/\omega_d$. At that moment $\cos\omega_dt = -1$ and $\sin\omega_dt = 0$, so the bracket is $-1$ and $x(t_p) = 1 + e^{-\sigma\pi/\omega_d}$. Everything above 1 is overshoot. Write out its exponent, $\sigma\pi/\omega_d = \zeta\omega_n\pi/(\omega_n\sqrt{1 - \zeta^2})$, and the $\omega_n$ cancels. The fractional overshoot is
+That's zero at $t = 0$, as it should be, since we started from rest.
+
+:::think
+Find the first moment after that at which the curve stops rising, and put it into the step response. By what fraction of the final value does the peak go past it? Write the answer with $\zeta$ and nothing else.
+
+```formula
+lhs: M_p
+answer: exp(-pi * zeta / sqrt(1 - zeta^2))
+vars: [zeta]
+catch:
+  - answer: 1 + exp(-pi * zeta / sqrt(1 - zeta^2))
+    say: That's the height of the peak. The overshoot is only the part above the final value.
+  - answer: exp(-(2 * pi) * zeta / sqrt(1 - zeta^2))
+    say: You've gone a whole cycle, and there the curve is at the bottom of its first dip. When is the sine first zero again?
+  - answer: exp(-pi * zeta)
+    say: Close, for light damping. The peak comes at a time set by the damped frequency, and that isn't the natural one.
+```
+
+---
+
+It's next zero when $\omega_dt = \pi$, so the peak time is $t_p = \pi/\omega_d$. At that moment $\cos\omega_dt = -1$ and $\sin\omega_dt = 0$, so the bracket is $-1$ and $x(t_p) = 1 + e^{-\sigma\pi/\omega_d}$. Everything above 1 is overshoot. Write out its exponent, $\sigma\pi/\omega_d = \zeta\omega_n\pi/(\omega_n\sqrt{1 - \zeta^2})$, and the $\omega_n$ cancels. The fractional overshoot is
 
 $$M_p = \exp\!\left(-\frac{\pi\zeta}{\sqrt{1 - \zeta^2}}\right)$$
+:::
 
 Look at what dropped out. The overshoot depends on $\zeta$ **alone**, and $\omega_n$ has nothing to do with it. A fast system and a slow one with the same $\zeta$ overshoot by the same fraction; the fast one just does it sooner. That's handy for a designer, because it means $\zeta$ can be chosen for the overshoot and then $\omega_n$ chosen, separately, for the speed.
 
@@ -107,6 +160,84 @@ The settling time came from the envelope rather than the curve itself, so it's w
 | 1.0 | 0% | 3.4 | 5.8 | 4 |
 
 A few things in it are worth a look. The overshoot falls away fast once $\zeta$ passes 0.5, and at 0.7 it's 4.6%, the "about 5%" the last lesson promised. The estimate $4/(\zeta\omega_n)$, in the last column, is within about 20% up to $\zeta = 0.7$ but optimistic at $\zeta = 1$, where it says 4 and the truth is 5.8. There's no oscillation left for the envelope to describe at critical damping, and the $te^{-\omega_nt}$ that comes with the double root takes longer to die away. And the shortest 2% settling time isn't at $\zeta = 1$ at all. It's near $\zeta = 0.8$, where the response overshoots a little but the overshoot stays inside the band, so the response counts as settled the first time it gets close. For a band of $\pm5\%$ the best is about 0.7, which is one reason for the usual design target of $\zeta \approx 0.7$. The others are that the overshoot there is only about 5%, and that $1/\sqrt2$ is the damping at which the resonance peak has just disappeared.
+
+```problem
+id: finish-the-step-test
+level: 1
+params:
+  os: {range: [10, 40], step: 2}
+  tp: {range: [60, 240], step: 10}
+derived:
+  L: ln(100 / os)
+  sg: 1000 * L / tp
+  t: 1000 * ln(100) / sg
+  t2: 4000 / sg
+  ts: t / 1000
+prompt: |
+  This one is half done, and you finish it.
+
+  A gimbal actuator is told to jump to a new angle, and its motion is recorded. It goes ${{os}}\%$ of the step past the new angle, and it's at its farthest ${{tp}}\,\text{ms}$ after the command. How long after the command is it until the swing about the new angle has shrunk to 1% of the step? Use the envelope $e^{-\sigma t}$.
+
+  **First,** the peak comes at $t_p = \pi/\omega_d$, and the overshoot is $e^{-\sigma\pi/\omega_d}$. So the overshoot is just the envelope at the time of the peak, $e^{-\sigma t_p}$.
+
+  **Second,** take the logarithm: $\sigma t_p = \ln(100/{{os}}) = {{L:4}}$.
+
+  **Third,** find $\sigma$, and then the time the envelope needs.
+answer: t
+unit: ms
+tolerance: 0.03
+hints:
+  - The $4/(\zeta\omega_n)$ of the lesson is for 2%. What takes the place of the 4 here?
+solution: |
+  The second line gives $\sigma = {{L:4}}/{{tp}}$ per millisecond, which is ${{sg:4}}\,\text{s}^{-1}$. The envelope is down to 1% when $e^{-\sigma t} = 0.01$, so
+
+  $$t = \frac{\ln 100}{\sigma} = \frac{4.605}{ {{sg:4}} } \approx {{ts:3}}\,\text{s}$$
+
+  or about ${{t:3}}\,\text{ms}$. For a 2% band it would be about ${{t2:3}}\,\text{ms}$. We never needed $\zeta$ or $\omega_n$ separately. Two readings off the record, one height and one time, were enough.
+```
+
+```problem
+id: sudden-start
+level: 2
+params:
+  m: {range: [30, 60], step: 5}
+  a: {range: [10, 16], step: 1}
+  z: {range: [0.02, 0.08], step: 0.01}
+  f: {range: [15, 40], step: 5}
+  q: {choice: [1.4, 1.55, 1.65, 2.1, 2.2, 2.3]}
+derived:
+  st: m * a
+  R: round(q * st, -1)
+  Mp: exp(-pi * z / sqrt(1 - z ^ 2))
+  fac: 1 + Mp
+  pk: st * fac
+  room: R - pk
+require: abs(room) > 25
+prompt: |
+  An upper stage coasts, weightless, and then lights its engine. The thrust comes up in a few milliseconds and pushes the stage forward at a steady ${{a}}\,\text{m/s}^2$.
+
+  A battery of ${{m}}\,\text{kg}$ is held by a strut that gives a little, like a spring. With the battery on it the strut rings at ${{f}}\,\text{Hz}$, with a damping ratio of ${{z}}$. The strut has been pulled in a testing machine, slowly, and it broke at ${{R}}\,\text{N}$.
+
+  How much strength is left at the worst moment, in newtons? Make it negative if the strut breaks.
+answer: room
+unit: N
+abs: 14
+hints:
+  - Once everything has settled, what force does the strut need to carry to push the battery along with the stage?
+  - The force came on all at once, compared with one cycle of the strut. What does the battery do before it settles?
+solution: |
+  In the long run the strut has to push the battery along at ${{a}}\,\text{m/s}^2$, which takes $F = ma = {{m}} \times {{a}} = {{st}}\,\text{N}$. That's all a slow test would show you, and the strut can take it easily.
+
+  But the thrust comes up in a few milliseconds, and one cycle of the strut at ${{f}}\,\text{Hz}$ takes much longer than that. So to the battery it's a step, and a step response goes past its final value by
+
+  $$M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}} \approx {{Mp:3}}$$
+
+  At the first peak the strut is stretched $1 + {{Mp:3}}$ times as far as it will be in the end, and it carries that much more force:
+
+  $$ {{st}} \times {{fac:4}} \approx {{pk:4}}\,\text{N}, \qquad {{R}} - {{pk:4}} \approx {{room:3}}\,\text{N}$$
+
+  A negative number means the strut breaks at ignition, with a load on it that the drawing calls safe. Damping this light gives you almost the full factor of 2, so that's the factor I'd design with. The frequency mattered only for deciding that the start was sudden.
+```
 
 ```problem
 id: overshoot-from-zeta
@@ -206,6 +337,73 @@ solution: |
   In the root plane, the overshoot fixes the *angle* of the roots and the settling time fixes how far to the left they have to sit.
 ```
 
+```problem
+id: chase-the-pitch-program
+level: 3
+params:
+  q: {range: [0.5, 1.2], step: 0.1}
+  w: {range: [1, 2], step: 0.1}
+  lim: {range: [0.6, 1.2], step: 0.1}
+  fb: {range: [0.9, 1.8], step: 0.1}
+derived:
+  lag: 1.4 * q / w
+  lo: 1.4 * q / lim
+  hi: 2 * pi * fb / 5
+  room: hi - lo
+require: abs(room) > 0.12
+prompt: |
+  On the way up a rocket has to tip over slowly and steadily, so the commanded pitch angle isn't a step. It's a ramp, $\theta_c = \dot\theta_c\,t$, with $\dot\theta_c$ a constant rate. The pitch loop makes the vehicle behave as
+
+  $$\ddot\theta + 2\zeta\omega_n\dot\theta + \omega_n^2\,\theta = \omega_n^2\,\theta_c$$
+steps:
+  - ask: |
+      Once the transient has died away, how far does the vehicle trail behind the command? Call the rate $q$.
+    lhs: \theta_c - \theta
+    answer: 2 * zeta * q / wn
+    vars: {zeta: [0.4, 1], q: [0.3, 2], wn: [0.5, 3]}
+    symbols: {wn: \omega_n}
+    catch:
+      - {answer: 2 * zeta / wn, say: "That's how late the vehicle is, in seconds. How many degrees is it behind?"}
+      - {answer: -2 * zeta * q / wn, say: "Check the sign. The vehicle is behind, so the command is the larger of the two."}
+      - {answer: q / wn, say: "Look at the damping term again. It's multiplied by the rate, and it has a factor of its own in front."}
+      - {answer: q / (zeta * wn), say: "That's the rate times the time constant of the envelope, which tells you how the transient dies. Put a trial solution into the equation instead."}
+    hints:
+      - You need a particular solution for a ramp. Try a ramp that trails by a constant, $\theta = qt - b$.
+      - Its first derivative is $q$ and its second is zero.
+    solution: |
+      The command is a ramp, so try a ramp that's behind by a fixed amount, $\theta = qt - b$. Then $\dot\theta = q$ and $\ddot\theta = 0$, and the equation becomes
+
+      $$2\zeta\omega_n\,q + \omega_n^2\,(qt - b) = \omega_n^2\,qt \qquad\Longrightarrow\qquad b = \frac{2\zeta q}{\omega_n}$$
+
+      The first-order sensor that followed a ramp was behind by the rate times $\tau$. Here $2\zeta/\omega_n$ plays the part of $\tau$.
+  - ask: |
+      The command turns at ${{q}}^\circ$ a second, and the loop has $\zeta = 0.7$ and $\omega_n = {{w:.1f}}\,\text{rad/s}$. How many degrees behind is the vehicle?
+    answer: lag
+    unit: °
+    solution: |
+      $$b = \frac{2 \times 0.7 \times {{q}} }{ {{w:.1f}} } \approx {{lag:3}}^\circ$$
+  - ask: |
+      Every degree of lag is a degree that the rocket meets the air at an angle, and the structures group allows ${{lim}}^\circ$ of it at that same rate. The rocket's body also bends, at ${{fb:.1f}}\,\text{Hz}$, and to keep the controller from shaking it you must hold $\omega_n$ to one fifth of the bending frequency at most. Keep $\zeta = 0.7$.
+
+      How much room is there between the lowest $\omega_n$ that satisfies the first group and the highest that satisfies the second? Make it negative if there's no such $\omega_n$.
+    answer: room
+    unit: rad/s
+    abs: 0.05
+    hints:
+      - The first limit asks for a fast loop and the second for a slow one. Find each.
+      - The bending frequency is in hertz.
+    solution: |
+      The lag gets smaller as the loop gets faster, so the first limit sets a floor:
+
+      $$\omega_n \ge \frac{2\zeta q}{ {{lim}}^\circ} = \frac{1.4 \times {{q}} }{ {{lim}} } \approx {{lo:3}}\,\text{rad/s}$$
+
+      The bending sets a ceiling. In radians per second it's
+
+      $$\omega_n \le \frac{2\pi \times {{fb:.1f}} }{5} \approx {{hi:3}}\,\text{rad/s}$$
+
+      The room is about ${{room:.2f}}\,\text{rad/s}$. If that's negative you can't fix it with $\omega_n$. You could tip over more slowly, stiffen the body, or do what's usually done, which is to let the controller see the ramp coming. The rate is known in advance, after all, so the command can simply be sent early by $2\zeta/\omega_n$.
+```
+
 ## Sinusoidal forcing: the frequency response
 
 Now the other kind of force, a steady push and pull: $m\ddot x + c\dot x + kx = F_0\cos\Omega t$. In standard form, with $U = F_0/k$ the static deflection under the peak force,
@@ -294,13 +492,59 @@ type: expression
 level: 2
 vars: {r: [0.2, 2], zeta: [0.05, 1]}
 prompt: |
-  Write the steady-state amplitude ratio $|X/U|$ of a second-order system driven at frequency ratio `r` $= \Omega/\omega_n$, with damping ratio `zeta`.
+  Write the steady-state amplitude ratio $|X/U|$ of a second-order system driven at frequency ratio $r = \Omega/\omega_n$, with damping ratio $\zeta$.
+lhs: \left|\frac{X}{U}\right|
+catch:
+  - {answer: 1 / (1 - r ^ 2 + 2 * zeta * r), say: "The damping term stands at right angles to the other two, so it doesn't simply add."}
+  - {answer: 1 / ((1 - r ^ 2) ^ 2 + (2 * zeta * r) ^ 2), say: "That's the square of the ratio."}
 answer: 1 / sqrt((1 - r ^ 2) ^ 2 + (2 * zeta * r) ^ 2)
 answerTex: \frac{1}{\sqrt{(1 - r^2)^2 + (2\zeta r)^2}}
 solution: |
   With phasors each $d/dt$ becomes $j\Omega$, so the equation becomes $[(j\Omega)^2 + 2\zeta\omega_n j\Omega + \omega_n^2]X = \omega_n^2U$. Dividing by $\omega_n^2$ gives $X/U = 1/(1 - r^2 + 2j\zeta r)$, and its magnitude is one over the magnitude of the denominator, $1/\sqrt{(1 - r^2)^2 + (2\zeta r)^2}$.
 
   Check it on the cases you know: $r = 0$ gives 1 (the static case), $r = 1$ gives $1/(2\zeta)$ (resonance), and $r \gg 1$ gives about $1/r^2$.
+```
+
+```problem
+id: two-wheel-speeds
+level: 3
+params:
+  fn: {choice: [30, 36, 40]}
+  r1: {choice: [0.6, 0.65, 0.7, 0.85, 0.9]}
+  r2: {choice: [1.5, 1.75, 2, 2.5]}
+  z: {choice: [0.02, 0.03, 0.04]}
+  X1: {range: [4, 8], step: 0.5}
+derived:
+  n1: 60 * fn * r1
+  n2: 60 * fn * r2
+  sp: (r2 / r1) ^ 2
+  g1: 1 / sqrt((1 - r1 ^ 2) ^ 2 + (2 * z * r1) ^ 2)
+  g2: 1 / sqrt((1 - r2 ^ 2) ^ 2 + (2 * z * r2) ^ 2)
+  X2: X1 * sp * g2 / g1
+  gain: X1 - X2
+require: abs(gain) > 1
+prompt: |
+  A satellite turns itself with a spinning wheel. The wheel is very slightly out of balance, so while it turns it shakes the shelf it's mounted on, and the camera beside it. The shelf rings at ${{fn}}\,\text{Hz}$ when it's tapped, with a damping ratio of ${{z}}$.
+
+  With the wheel at ${{n1:int}}$ revolutions a minute, the camera has been measured to move back and forth with an amplitude of ${{X1:.1f}}$ micrometers. Somebody suggests running the wheel at ${{n2:int}}$ revolutions a minute instead, well above the frequency of the shelf, where the shelf "can't keep up".
+
+  How many micrometers of amplitude would that save? Make it negative if the shaking gets worse.
+answer: gain
+unit: µm
+abs: 0.5
+hints:
+  - Two things change with the speed of the wheel. One is how the shelf responds. What's the other?
+  - A weight going around at a radius $R$ needs a force $m\Omega^2R$ to hold it there. [Circular motion](lesson:circular-motion) has the argument.
+solution: |
+  The shelf's response to a given force depends on the frequency ratio, and that part is the gain formula. In revolutions a second the speeds are ${{fn}} \times {{r1}}$ and ${{fn}} \times {{r2}}$, so $r$ goes from ${{r1}}$ to ${{r2}}$, and the gain from
+
+  $$\frac{1}{\sqrt{(1 - {{r1}}^2)^2 + (2 \times {{z}} \times {{r1}})^2}} \approx {{g1:3}} \qquad\text{to}\qquad \frac{1}{\sqrt{(1 - {{r2}}^2)^2 + (2 \times {{z}} \times {{r2}})^2}} \approx {{g2:3}}$$
+
+  But the force doesn't stay the same. The unbalanced bit of the wheel goes around in a circle, and holding it there takes a force that goes as the square of the speed. So the push is larger by $({{r2}}/{{r1}})^2 \approx {{sp:3}}$. Together,
+
+  $$X_2 \approx {{X1:.1f}} \times {{sp:3}} \times \frac{ {{g2:3}} }{ {{g1:3}} } \approx {{X2:3}}\,\text{µm}$$
+
+  and the change saves ${{gain:.1f}}\,\text{µm}$. Far above the resonance the gain falls as $1/r^2$ and the force rises as $r^2$, so the shaking levels off and never gets small. Going faster is worth it only if you were close to the resonance to begin with. Better still, balance the wheel.
 ```
 
 ## Three regimes and the resonant peak
@@ -317,7 +561,30 @@ Where exactly is the peak? It isn't quite at $r = 1$. The gain is largest where 
 
 $$D = (1 - r^2)^2 + 4\zeta^2r^2$$
 
-is smallest. $D$ depends on $r$ only through $r^2$, so let's write $q = r^2$ and make it a function of $q$: $D = (1 - q)^2 + 4\zeta^2q$. Its derivative with respect to $q$ is $-2(1 - q) + 4\zeta^2$, which vanishes at $q = 1 - 2\zeta^2$. That's a real frequency only if it's positive, which needs $\zeta < 1/\sqrt2$. Put it back into $D$: the first term is $(2\zeta^2)^2 = 4\zeta^4$, the second is $4\zeta^2(1 - 2\zeta^2)$, and together they make $D_\text{min} = 4\zeta^2 - 4\zeta^4 = 4\zeta^2(1 - \zeta^2)$. The gain is one over the square root of that. So for $\zeta < 1/\sqrt2 = 0.707$ the gain has a peak slightly *below* $\omega_n$, at $r_\text{pk} = \sqrt{1 - 2\zeta^2}$, of height
+is smallest, and that's an ordinary minimum to find.
+
+:::think
+At what frequency ratio does the gain peak, when the damping is light enough for there to be a peak?
+
+```formula
+lhs: r_{\text{pk}}
+answer: sqrt(1 - 2 * zeta^2)
+vars: [zeta]
+catch:
+  - answer: 1 - 2 * zeta^2
+    say: That's the square of the ratio. One more step.
+  - answer: sqrt(1 - zeta^2)
+    say: That's where it rings when it's left alone. The peak is lower still. Check the derivative of the damping term.
+  - answer: "1"
+    say: At r = 1 the first term is zero, but the second one is still falling as r gets smaller. So the smallest D is a little lower down.
+```
+
+---
+
+$D$ depends on $r$ only through $r^2$, so let's write $q = r^2$ and make it a function of $q$: $D = (1 - q)^2 + 4\zeta^2q$. Its derivative with respect to $q$ is $-2(1 - q) + 4\zeta^2$, which vanishes at $q = 1 - 2\zeta^2$. So $r_\text{pk} = \sqrt{1 - 2\zeta^2}$, a little below the natural frequency.
+:::
+
+That's a real frequency only if $1 - 2\zeta^2$ is positive, which needs $\zeta < 1/\sqrt2$. How high is the peak? Put $q = 1 - 2\zeta^2$ back into $D$: the first term is $(2\zeta^2)^2 = 4\zeta^4$, the second is $4\zeta^2(1 - 2\zeta^2)$, and together they make $D_\text{min} = 4\zeta^2 - 4\zeta^4 = 4\zeta^2(1 - \zeta^2)$. The gain is one over the square root of that. So for $\zeta < 1/\sqrt2 = 0.707$ the gain has a peak slightly *below* $\omega_n$, at $r_\text{pk} = \sqrt{1 - 2\zeta^2}$, of height
 
 $$M_r = \frac{1}{2\zeta\sqrt{1 - \zeta^2}} \approx \frac{1}{2\zeta}$$
 
@@ -362,6 +629,55 @@ The figure draws that loop. Each arrow is a physical link, and the accumulator w
 ::figure[The pogo loop. The vehicle's axial vibration shakes the propellant column in the feed line, which changes the pressure at the pump inlet, which modulates the thrust, which drives the vibration. A gas-filled accumulator in the line softens the second link and detunes the loop.]{src="figures/forced-response-pogo-loop.svg" alt="A closed loop of three blocks. Structure, its axial mode, sends acceleration to the propellant feed line; the feed line sends a pressure oscillation at the pump inlet to the engine; the engine sends a thrust oscillation back to the structure. An accumulator is attached to the feed line block."}
 
 ```problem
+id: short-burst
+level: 3
+params:
+  f: {range: [12, 22], step: 1}
+  k: {range: [30, 60], step: 5}
+  F0: {range: [2, 5], step: 0.5}
+  z: {choice: [0.008, 0.01, 0.012, 0.015]}
+  T: {range: [0.4, 1.4], step: 0.2}
+  L: {range: [2, 4], step: 0.5}
+derived:
+  w: 2 * pi * f
+  U: F0 / k
+  Q: 1 / (2 * z)
+  Xs: U * Q
+  as: w ^ 2 * Xs / 1000 / 9.81
+  sg: z * w
+  fr: 1 - exp(-sg * T)
+  a: as * fr
+  room: L - a
+require: [abs(room) > 0.25, a < 7]
+prompt: |
+  In a ground test an engine's thrust wavered for ${{T:.1f}}\,\text{s}$ before the controller put it right. While it lasted, the thrust swung by $\pm{{F0}}\,\text{kN}$ at ${{f}}\,\text{Hz}$.
+
+  On the rocket this engine is meant for, that would be bad luck. The body of the rocket has a mode at exactly ${{f}}\,\text{Hz}$, with an effective stiffness of ${{k}} \times 10^6\,\text{N/m}$ and a damping ratio of ${{z}}$. The satellite on top is allowed ${{L}}\,g_0$ of vibration.
+
+  If the same thing happened in flight, starting from a quiet rocket, how much of the satellite's allowance would be left over, in $g_0$? Make it negative if the limit is broken. Take $g_0 = 9.81\,\text{m/s}^2$.
+answer: room
+unit: g₀
+abs: 0.15
+hints:
+  - What amplitude would it reach if the wavering went on forever? And how long would that take?
+  - The transient starts out equal and opposite to the steady motion, and it dies as $e^{-\zeta\omega_nt}$. So the swing builds up as $1 - e^{-\zeta\omega_nt}$.
+solution: |
+  Start with the worst case, a wavering that never stops. It's right on the mode, so the amplitude would be the static deflection times $1/(2\zeta)$:
+
+  $$X = \frac{ {{F0}} \times 10^3}{ {{k}} \times 10^6} \times \frac{1}{2 \times {{z}} } \approx {{Xs:3}} \times 10^{-3}\,\text{m}$$
+
+  and with $\omega = 2\pi \times {{f}} \approx {{w:4}}\,\text{rad/s}$ the acceleration is $\omega^2X/g_0 \approx {{as:3}}\,g_0$.
+
+  But the rocket starts out quiet. That means the transient begins equal and opposite to the steady motion and cancels it, and what we see is the steady motion coming out from under it as it dies. The swing builds up as $1 - e^{-t/\tau}$ with $\tau = 1/(\zeta\omega_n)$, like anything that follows a [first-order equation](lesson:first-order-odes). Here $\zeta\omega_n = {{z}} \times {{w:4}} \approx {{sg:3}}\,\text{s}^{-1}$, so after ${{T:.1f}}\,\text{s}$ it has made
+
+  $$1 - e^{-{{sg:3}} \times {{T:.1f}} } \approx {{fr:3}}$$
+
+  of its full size, which is ${{a:3}}\,g_0$. Against ${{L}}\,g_0$ that leaves ${{room:.2f}}\,g_0$.
+
+  The formula for the peak on its own would have said ${{as:3}}\,g_0$. If you're relying on the burst being short, though, somebody has to guarantee that it stays short.
+```
+
+```problem
 id: peak-gain-to-zeta
 level: 2
 params:
@@ -383,6 +699,37 @@ solution: |
   $$\zeta^2 = \tfrac12\left(1 - \sqrt{1 - 1/M_r^2}\right) \quad\Rightarrow\quad \zeta = {{zeta:4}}$$
 
   For a large $M_r$ the two agree to within a few percent.
+```
+
+```problem
+id: quiet-at-both-ends
+type: self
+level: 3
+prompt: |
+  An instrument bracket will fly close to a pump that shakes it at $20\,\text{Hz}$. The test lab's shaker couldn't run at $20\,\text{Hz}$ that day, so they tried it on either side with the same size of force each time. They measured the amplitude, and whether the bracket moved with the force or against it.
+
+  | Frequency | Amplitude | Direction |
+  |:--:|:--:|:--:|
+  | nearly 0 | 0.30 mm | with the force |
+  | 10 Hz | 0.40 mm | with the force |
+  | 30 Hz | 0.24 mm | against the force |
+
+  A colleague writes: "It's quiet below and it's quiet above, so it'll be quiet at 20 Hz. The bracket passes."
+
+  Write your reply. Say what these three readings tell you about the bracket, with a number, how bad $20\,\text{Hz}$ could be, and which measurement you'd ask for next.
+rubric:
+  - The bracket moves with the force at 10 Hz and against it at 30 Hz, so a resonance lies between them
+  - Uses a gain from the table (0.40/0.30 or 0.24/0.30) to place the natural frequency at 20 Hz, right where the pump runs
+  - Says that the amplitude there is the static deflection divided by $2\zeta$, perhaps 25 to 100 times for a metal bracket, so roughly 8 to 30 mm if nothing gives first
+  - Says that these readings can't give the damping, and asks for it, by tapping the bracket and recording how it rings, or by a slow sweep through 20 Hz
+solution: |
+  The two quiet readings are the evidence against the bracket. At 10 Hz it moves with the force and at 30 Hz against it. The lag goes from near $0^\circ$ to near $180^\circ$ as you pass the natural frequency, so there's a resonance somewhere in between.
+
+  The amplitudes say where. Away from the peak the damping hardly matters and the gain is $1/|1 - r^2|$. At 10 Hz it's $0.40/0.30 = 1.33$, so $1 - r^2 = 0.75$ and $r = 0.5$, which puts the natural frequency at $20\,\text{Hz}$. The other side agrees: $0.24/0.30 = 0.8$, so $r^2 - 1 = 1.25$, $r = 1.5$, and $30/1.5$ is $20$ again. That's exactly where the pump runs.
+
+  How bad is it there? The amplitude is $0.30\,\text{mm}/(2\zeta)$, and none of these readings contains $\zeta$, because it only shows near the peak. A bolted metal bracket has something like 0.5 to 2 percent, so the gain is 25 to 100 and the amplitude 8 to $30\,\text{mm}$. It would crack long before that.
+
+  I'd ask for a tap test, which takes a minute. The ringing gives the natural frequency directly, and the way it dies away gives $\zeta$. Then I'd stiffen the bracket, or soften it, to get it well away from $20\,\text{Hz}$, and test that one at $20\,\text{Hz}$ itself.
 ```
 
 ```problem

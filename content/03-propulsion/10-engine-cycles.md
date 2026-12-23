@@ -3,16 +3,27 @@ id: engine-cycles
 title: Liquid Engine Cycles
 summary: How a liquid engine finds the power to drive its own pumps, from pressure feeding to full-flow staged combustion, and what each
   arrangement costs.
-minutes: 40
+minutes: 90
 prereqs:
   - combustion
+  - rocket-equation
 exercises:
   - combustion
+  - thermo-gases
+  - rocket-equation
 objectives:
-  - Explain why pump-fed engines beat pressure-fed engines above small sizes
+  - Explain why pump-fed engines beat pressure-fed engines above small sizes, and find how heavy the pumps may be before they stop paying
   - Estimate pump power from flow rate and pressure rise
-  - Trace the propellant flow through gas-generator, staged-combustion, expander and electric-pump cycles
+  - Trace the propellant flow through gas-generator, staged-combustion, expander and electric-pump cycles, and work out what each cycle asks of its pumps
   - Explain what full-flow staged combustion gains over the other closed cycles
+practice:
+  - pumps-worth-it
+  - generator-share
+  - scale-the-expander
+  - battery-or-generator
+  - price-of-closing
+  - rich-choice
+  - one-turbine-or-two
 terms:
   - engine-cycle
   - pressure-fed-engine
@@ -46,7 +57,21 @@ $$\sigma\,2\pi R\,t = p\,\pi R^2 \qquad\text{so}\qquad \sigma = \frac{pR}{2t}$$
 ::figure[Half of a spherical tank. The gas pushes the half away from the cut with a net force $p\,\pi R^2$, and the cut ring of wall, of area $2\pi R\,t$, holds it back with the stress $\sigma$.]{src="figures/engine-cycles-tank-wall.svg" alt="A spherical tank cut in half through its center. Inside the right half, gas pressure pushes outward on the wall, and the net push is p times pi R squared to the right. At the cut, the wall, a ring of circumference 2 pi R and thickness t, pulls back to the left with stress sigma. Balancing the two gives sigma equals p R over 2 t."}
 
 :::think
-A metal can only carry so much stress before it yields, so a designer picks a working stress $\sigma$ and makes the wall just thick enough to stay at it. If the wall material has density $\rho_w$, show that the tank's mass depends only on $p$, on its volume $V$, and on the ratio $\rho_w/\sigma$ for the material.
+A metal can only carry so much stress before it yields, so a designer picks a working stress $\sigma$ and makes the wall just thick enough to stay at it. Say the wall's material has a density $\rho_w$. What does the empty tank weigh? Start from its area and its thickness, and finish by trading the radius for the volume $V$ that the tank holds, because the volume is what a designer is given.
+
+```formula
+lhs: m
+answer: 3 * p * V * rw / (2 * s)
+vars: [p, V, rw, s]
+symbols: {rw: \rho_w, s: \sigma}
+catch:
+  - answer: 3 * p * V * rw / s
+    say: Close. Look again at the 2 in the stress formula when you solve it for the thickness.
+  - answer: p * V * rw / (2 * s)
+    say: Check how you traded the radius for the volume. A sphere's volume is four thirds of pi times the radius cubed.
+  - answer: V * rw
+    say: That's a solid ball of metal. Only the thin wall has any metal in it, and its thickness depends on the pressure.
+```
 
 ---
 
@@ -90,13 +115,71 @@ solution: |
   For comparison, the same tanks at the $3\,\text{bar}$ of a pump-fed stage would have a mass of ${{mlow:3}}\,\text{kg}$. (Real tanks also need a minimum wall thickness just to be handled, so the low-pressure figure is optimistic, but it's the ratio between the two that matters.)
 ```
 
+```problem
+id: pumps-worth-it
+level: 1
+params:
+  mp: {range: [4, 20], step: 1}
+  pc: {range: [8, 15], step: 1}
+derived:
+  V: mp * 1000 / 1160
+  pt: 1.2 * pc + 1
+  m1: 1.5 * pt * 1e5 * V * 4430 / 5e8
+  m2: 1.5 * 3e5 * V * 4430 / 5e8
+  save: 1.5 * (pt - 3) * 1e5 * V * 4430 / 5e8
+prompt: |
+  This one is half done, and you finish it.
+
+  A lander carries ${{mp}}\,\text{t}$ of nitrogen tetroxide and hydrazine fuel in spherical titanium tanks ($\rho_w = 4{,}430\,\text{kg/m}^3$, working stress $500\,\text{MPa}$). Its engine is pressure-fed and runs at a chamber pressure of ${{pc}}\,\text{bar}$. Somebody proposes pumps, which would let the tanks drop to $3\,\text{bar}$. How heavy may the pumps be, with whatever drives them, before the change stops saving mass?
+
+  **First,** the tanks today have to push the propellant through the lines, which cost $1\,\text{bar}$, and the injector, which takes 20% of the chamber pressure. So they're at $1.2 \times {{pc}} + 1 = {{pt}}\,\text{bar}$.
+
+  **Second,** the two liquids together average $1{,}160\,\text{kg/m}^3$, so the tanks hold ${{mp}} \times 1{,}000/1{,}160 = {{V}}\,\text{m}^3$.
+
+  **Third,** work out what the change of pressure does to the mass of the tanks. (Leave the helium that fills them out of it.)
+answer: save
+unit: kg
+tolerance: 0.03
+hints:
+  - A spherical tank's mass goes as its pressure times its volume. You found the whole formula in this section.
+  - The pumps may weigh whatever the tanks lose.
+solution: |
+  A spherical tank weighs $m = \tfrac32\,pV\rho_w/\sigma$. The volume and the metal are the same in both designs, so only the pressure differs. The tanks weigh ${{m1:3}}\,\text{kg}$ at ${{pt}}\,\text{bar}$ and ${{m2:3}}\,\text{kg}$ at $3\,\text{bar}$, and the difference is
+
+  $$1.5 \times \frac{({{pt}} - 3)\times10^5 \times {{V}} \times 4{,}430}{5\times10^8} \approx {{save:3}}\,\text{kg}$$
+
+  That's all the pumps, their turbine or motors, and the power for them may weigh. The number grows with the size of the tanks, and a pump's mass doesn't care about the tanks, only about the flow, so on a big stage the pumps win easily and on a small lander it's close. The helium tips it a bit further toward the pumps, because filling the tanks to ${{pt}}\,\text{bar}$ takes a good deal more of it than filling them to 3.
+```
+
 ## The price of pumping
 
 How much power does a pump need? I find it easiest to think of the pump as a piston. Say the piston has a face of area $A$ and is pushing liquid into a pipe where the pressure is higher than behind it by $\Delta p$. The force against it is $A\,\Delta p$. Push it forward a distance $d$ and the work done is force times distance, $A\,\Delta p\,d$. But $A\,d$ is just the volume $V$ of liquid the piston swept into the pipe, so pushing a volume $V$ up through a pressure difference $\Delta p$ takes work
 
 $$W = V\,\Delta p$$
 
-Power is work per second, so we need the volume pushed through per second. The engine tells us its flow in kilograms per second, $\dot m$, and a liquid of density $\rho$ kilograms per cubic meter takes up $\dot m/\rho$ cubic meters for those kilograms. So the ideal power is $(\dot m/\rho)\,\Delta p$. A real pump does worse, because some of the shaft's work goes into stirring and heating the liquid instead of raising its pressure. The fraction that does the useful job is the pump's efficiency $\eta$, typically 0.6 to 0.8, and the shaft has to supply the ideal power divided by $\eta$.
+That's work, and we want power, which is work per second. The engine gives us its flow as $\dot m$, in kilograms per second. And a real pump does worse than the piston, because some of the shaft's work goes into stirring and heating the liquid instead of raising its pressure. The fraction that does the useful job is the pump's efficiency $\eta$, typically 0.6 to 0.8.
+
+:::think
+A pump moves $\dot m$ kilograms per second of a liquid of density $\rho$ up through a pressure rise $\Delta p$, with efficiency $\eta$. What power does its shaft need?
+
+```formula
+lhs: P
+answer: mdot * dp / (rho * eta)
+vars: [mdot, dp, rho, eta]
+symbols: {mdot: \dot m, dp: \Delta p, rho: \rho, eta: \eta}
+catch:
+  - answer: mdot * dp / rho
+    say: That's what a perfect pump would need. This one wastes some of what the shaft gives it.
+  - answer: mdot * dp * eta / rho
+    say: Does a wasteful pump need more shaft power than a perfect one, or less?
+  - answer: mdot * dp / eta
+    say: Check the units. The work we found was for a volume of liquid, and the flow is in kilograms.
+```
+
+---
+
+A liquid of density $\rho$ kilograms per cubic meter takes up $\dot m/\rho$ cubic meters for the $\dot m$ kilograms that go by each second. Each of those cubic meters takes work $\Delta p$, so the ideal power is $(\dot m/\rho)\,\Delta p$. Only the fraction $\eta$ of what the shaft supplies ends up as that, so the shaft has to supply more, the ideal power divided by $\eta$.
+:::
 
 :::key[Pump power]
 $$P = \frac{\dot m\,\Delta p}{\rho\,\eta}$$
@@ -187,9 +270,31 @@ What does that waste cost? We can put a number on it with the definition of [[sp
 
 $$F = \dot m\,g_0\,I_{sp}$$
 
-The engine now has two streams. If a fraction $f$ of the total flow goes through the gas generator and leaves at $I_{gg}$, and the rest goes through the main chamber and leaves at $I_{\text{main}}$, the thrusts add up to $(1-f)\,\dot m\,g_0\,I_{\text{main}} + f\,\dot m\,g_0\,I_{gg}$. Divide by the total $\dot m\,g_0$ to get the $I_{sp}$ of the engine as a whole:
+The engine now has two streams, and each of them makes a thrust of its own.
+
+:::think
+A fraction $f$ of the total flow goes through the gas generator and leaves at $I_{gg}$. The rest goes through the main chamber and leaves at $I_{\text{main}}$. What's the $I_{sp}$ of the engine as a whole?
+
+```formula
+lhs: I_{sp}
+answer: (1 - f) * Im + f * Ig
+vars: [f, Im, Ig]
+symbols: {Im: 'I_{\text{main}}', Ig: 'I_{gg}'}
+catch:
+  - answer: (1 - f) * Im
+    say: The dumped gas isn't quite useless. It leaves through a pipe and pushes a little.
+  - answer: Im + f * Ig
+    say: This is more than the main chamber gives by itself. What happened to the propellant that didn't go through it?
+  - answer: (Im + Ig) / 2
+    say: That counts the two streams equally, and one of them is a trickle.
+```
+
+---
+
+The thrusts add up to $(1-f)\,\dot m\,g_0\,I_{\text{main}} + f\,\dot m\,g_0\,I_{gg}$. Divide by the total $\dot m\,g_0$ and the flow cancels:
 
 $$I_{sp} = (1-f)\,I_{\text{main}} + f\,I_{gg}$$
+:::
 
 It's an average of the two, weighted by flow. Try it with 4% of the flow dumped at 150 s and a main chamber that delivers 320 s. The engine gets $0.96 \times 320 + 0.04 \times 150 = 313\,\text{s}$, so the dumped gas has cost 7 s, about 2 percent. Those are only typical numbers. The real penalty is a few percent of $I_{sp}$.
 
@@ -220,6 +325,78 @@ solution: |
   The open cycle costs about ${{loss:2}}\,\text{s}$ compared with the main chamber alone, and that's roughly what the engine pays for being simple.
 ```
 
+```problem
+id: generator-share
+level: 3
+params:
+  dp1: {range: [120, 180], step: 10}
+  up: {range: [80, 200], step: 10}
+  dT: {range: [250, 350], step: 10}
+  I1: {range: [280, 295], step: 1}
+  dI: {range: [2, 9], step: 1}
+  Ig: {range: [120, 160], step: 10}
+derived:
+  dp2: dp1 + up
+  I2: I1 + dI
+  f1: dp1 * 1e5 / (1000 * 0.65 * 2700 * dT)
+  f2: dp2 * 1e5 / (1000 * 0.65 * 2700 * dT)
+  pct1: 100 * f1
+  pct2: 100 * f2
+  e1: (1 - f1) * I1 + f1 * Ig
+  e2: (1 - f2) * I2 + f2 * Ig
+  gain: e2 - e1
+require: abs(gain) > 0.7
+prompt: |
+  A gas-generator engine sends a fraction $f$ of its propellant through the generator, and the gas drives the turbine that drives the pumps. Treat the two propellants as one liquid of density $\rho$, raised by $\Delta p$ in pumps of efficiency $\eta$. The turbine gas has a heat capacity $c_p$, and it comes out of the turbine cooler than it went in by $\Delta T$. All the propellant goes through the pumps, the generator's share included.
+steps:
+  - ask: |
+      In steady running the turbine gives the pumps exactly the power they take. What does $f$ have to be?
+    lhs: f
+    answer: dp / (rho * eta * cp * dT)
+    vars: [dp, rho, eta, cp, dT]
+    symbols: {dp: \Delta p, rho: \rho, eta: \eta, cp: c_p, dT: \Delta T}
+    catch:
+      - {answer: dp / (rho * cp * dT), say: "That would do for perfect pumps. These waste some of the power."}
+      - {answer: dp * eta / (rho * cp * dT), say: "Better pumps should need less gas. In yours they need more."}
+      - {answer: rho * eta * cp * dT / dp, say: "This one gets smaller as the pressure rise gets bigger. Should it?"}
+    hints:
+      - Write the power the pumps need and the power the turbine takes out of the gas, both for a total flow $\dot m$.
+      - Each kilogram of a flowing gas that cools by $\Delta T$ gives up $c_p\,\Delta T$ of enthalpy. That's in [heat, gases and the first law](lesson:thermo-gases).
+    solution: |
+      The pumps move the whole flow $\dot m$ and need $\dot m\,\Delta p/(\rho\,\eta)$. The turbine gets only $f\dot m$ kilograms per second, and each of them gives up $c_p\,\Delta T$ on its way through, the drop in its enthalpy. Set the two equal and the total flow cancels:
+
+      $$f\,\dot m\,c_p\,\Delta T = \frac{\dot m\,\Delta p}{\rho\,\eta} \qquad\Longrightarrow\qquad f = \frac{\Delta p}{\rho\,\eta\,c_p\,\Delta T}$$
+
+      A bigger engine doesn't need a bigger share. A higher pressure does, in proportion.
+  - ask: |
+      The pumps raise the propellant by ${{dp1}}\,\text{bar}$ with $\eta = 0.65$, and the density is $1{,}000\,\text{kg/m}^3$. The gas has $c_p = 2{,}700\,\text{J/(kg·K)}$ and cools by ${{dT}}\,\text{K}$. What percentage of the propellant goes through the generator?
+    answer: pct1
+    unit: "%"
+    tolerance: 0.03
+    solution: |
+      $$f = \frac{ {{dp1}}\times10^5}{1{,}000 \times 0.65 \times 2{,}700 \times {{dT}} } \approx {{f1:3}}$$
+
+      or about ${{pct1:3}}\%$, the few percent that engines of this kind really use.
+  - ask: |
+      A proposal would raise the chamber pressure, so that the pumps have to deliver ${{dp2}}\,\text{bar}$ with the same efficiency and the same turbine gas. The main chamber's sea-level $I_{sp}$ would go from ${{I1}}$ to ${{I2}}\,\text{s}$. The dumped gas gives ${{Ig}}\,\text{s}$ either way. By how many seconds would the $I_{sp}$ of the whole engine change? Make it negative if the engine gets worse.
+    answer: gain
+    unit: s
+    abs: 0.35
+    hints:
+      - Find the generator's new share first.
+      - Then the engine's $I_{sp}$ before and after, each an average weighted by flow.
+    solution: |
+      The share grows with the pressure rise, to $f = {{f2:3}}$. The engine's $I_{sp}$ is the flow-weighted average of its two streams, so before the change it's
+
+      $$(1 - {{f1:3}}) \times {{I1}} + {{f1:3}} \times {{Ig}} \approx {{e1:.1f}}\,\text{s}$$
+
+      and after it
+
+      $$(1 - {{f2:3}}) \times {{I2}} + {{f2:3}} \times {{Ig}} \approx {{e2:.1f}}\,\text{s}$$
+
+      a change of about ${{gain:.1f}}\,\text{s}$. The main chamber got better by ${{dI}}\,\text{s}$ and the generator took part of that back, or all of it. That's the bind an open cycle is in, and it's why the engines with the highest chamber pressures don't use one.
+```
+
 ## Expanders and electric motors
 
 Burning propellant isn't the only way to get a hot gas, and the [[expander-cycle]] gets one without any combustion chamber for the turbine at all. The wall of the main chamber has to be cooled anyway, and it's cooled by running liquid hydrogen through a jacket of passages around it. The hydrogen takes up the heat that would otherwise wreck the wall, and comes out of the jacket as a warm gas at high pressure. That's a perfectly good gas for spinning a turbine. So it goes through the turbine, and then into the chamber, where it's burned like any other fuel. Nothing is thrown away.
@@ -229,15 +406,30 @@ The RL10 works like this. It has flown on the Centaur and other upper stages sin
 The catch is that the turbine can only have as much power as the walls pick up in heat, and that doesn't keep pace as the engine grows.
 
 :::think
-Why would the heat available to an expander fall behind as the engine is made larger? Here are two facts to work from. The pump power needed is proportional to the mass flow $\dot m$. The chamber's volume also has to grow in proportion to $\dot m$, because each kilogram of gas needs a roughly fixed time in the chamber to finish burning. The heat, though, is picked up through the chamber's surface.
+How far behind does it fall? Here's what you need. The pump power is proportional to the mass flow $\dot m$. The chamber's volume also has to grow in proportion to $\dot m$, because each kilogram of gas needs a roughly fixed time in the chamber to finish burning. The heat, though, is picked up through the chamber's surface.
+
+Build the same engine with $n$ times the flow, keeping its shape and its chamber pressure. The heat its walls pick up, divided by the power its pumps need, is multiplied by some factor. Find it.
+
+```formula
+lhs: \text{factor}
+answer: n^(-1/3)
+vars: [n]
+catch:
+  - answer: n^(2/3)
+    say: That's how the heat grows. The pumps want more too.
+  - answer: n^(-1/2)
+    say: Think about the shape. If the volume goes up by n, how much does each length go up?
+  - answer: 1/n
+    say: That would be right if the wall didn't grow at all. It does grow, only more slowly than the volume.
+```
 
 ---
 
-Keep the chamber's shape fixed and scale it up. Its volume goes as the cube of its size and its surface as the square, so the surface area is proportional to the volume to the power $2/3$. The volume follows $\dot m$, and that gives
+Its volume goes as the cube of its size and its surface as the square, so the surface area is proportional to the volume to the power $2/3$. The volume follows $\dot m$, and that gives
 
 $$\text{heat available} \propto \dot m^{2/3}, \qquad \text{pump power needed} \propto \dot m$$
 
-Their ratio falls as $\dot m^{-1/3}$. Ten times the flow leaves $10^{-1/3} \approx 0.46$, less than half, of the relative supply. This is the square-cube law again: a large chamber has less wall for each kilogram of gas passing through it.
+So the heat goes up by $n^{2/3}$, the pumps' demand by $n$, and their ratio changes by $n^{2/3}/n = n^{-1/3}$. Ten times the flow leaves $10^{-1/3} \approx 0.46$, less than half, of the relative supply. This is the square-cube law again: a large chamber has less wall for each kilogram of gas passing through it.
 
 So closed expander engines stay small, at most about 100 to 200 kN, the size of the RL10 and of Ariane 6's Vinci. (Japan's LE-9 reaches about 1.5 MN with an open variant, the "expander bleed" cycle, which dumps its turbine gas.)
 :::
@@ -250,9 +442,13 @@ type: expression
 level: 2
 vars: {n: [1.5, 20]}
 prompt: |
-  An expander engine is scaled up so that its propellant flow is multiplied by `n`, keeping its shape and its chamber pressure. By what factor does the ratio (heat picked up by the walls) ÷ (pump power needed) change?
+  An expander engine is scaled up so that its propellant flow is multiplied by $n$, keeping its shape and its chamber pressure. By what factor does the ratio (heat picked up by the walls) ÷ (pump power needed) change?
 answer: n^(-1/3)
 answerTex: n^{-1/3}
+lhs: \text{factor}
+catch:
+  - {answer: n^(1/3), say: "That says a bigger engine is better off. Which grows faster, the wall or the flow?"}
+  - {answer: n^(2/3), say: "That's the heat alone. Divide by what the pumps need."}
 solution: |
   Take the two quantities one at a time. The pump power scales as $\dot m$, so it grows by the factor $n$. The chamber volume also grows by $n$, and for a fixed shape the wall area goes as the volume to the power $2/3$, so the area grows by $n^{2/3}$ and the heat picked up grows with it. The ratio of heat to pump power changes by
 
@@ -294,6 +490,105 @@ solution: |
   Notice what the battery mass depends on: the engine's flow and the burn time, both. A turbopump's mass grows only with its power. For a flow the size of a Merlin's this means metric tons of batteries, more than the mass of the whole engine. At the scale of the Rutherford (under $10\,\text{kg/s}$) it's only tens of kilograms, and Electron is reported to jettison spent battery packs during its upper-stage burn.
 ```
 
+```problem
+id: scale-the-expander
+level: 2
+params:
+  F: {range: [60, 90], step: 5}
+  s: {range: [25, 40], step: 5}
+derived:
+  sur: 1 + s / 100
+  n: (sur / 1.05)^3
+  q: sur / 1.05
+  Fmax: F * n
+prompt: |
+  An expander engine gives ${{F}}\,\text{kN}$ of thrust at an $I_{sp}$ of $450\,\text{s}$. On the test stand part of the warm hydrogen goes around the turbine through a bypass, because with all of it the turbine would make ${{s}}\%$ more power than the pumps need.
+
+  A customer wants the same engine, bigger: the same propellants, chamber pressure and shape. The bypass is also how the engine is controlled, so the turbine must always be able to make at least 5% more than the pumps need. What's the largest thrust you'd offer?
+answer: Fmax
+unit: kN
+tolerance: 0.02
+hints:
+  - With the same $I_{sp}$, thrust and flow grow together. What does the turbine's surplus do as the flow grows?
+  - The ratio of heat to pump power falls as the cube root of the flow, and it has only so far to fall.
+solution: |
+  Everything here is a ratio, so follow the ratio of what the turbine could make to what the pumps need. Today it's ${{sur}}$, and it may fall to 1.05. The turbine's power comes from the heat the walls pick up, so scaling the flow by $n$ multiplies the ratio by $n^{-1/3}$:
+
+  $${{sur}} \times n^{-1/3} = 1.05 \qquad\Longrightarrow\qquad n = \left(\frac{ {{sur}} }{1.05}\right)^3 \approx {{n:4}}$$
+
+  The $I_{sp}$ hasn't changed, so the thrust goes up by the same factor, to ${{F}} \times {{n:4}} \approx {{Fmax:3}}\,\text{kN}$. The $450\,\text{s}$ wasn't needed. If the customer wants more than that, the shape has to change, for instance to a longer chamber with more wall in it, or the engine has to stop being a closed expander.
+```
+
+```problem
+id: battery-or-generator
+level: 3
+params:
+  mp: {range: [2, 10], step: 0.5}
+  k: {range: [1.5, 4], step: 0.5}
+  dp: {range: [60, 120], step: 10}
+  pf: {range: [4, 8], step: 0.5}
+  Im: {range: [335, 345], step: 1}
+derived:
+  md: round(mp / k, 1)
+  mb1: dp * 1e5 / (1000 * 0.65 * 0.9 * 7.2e5)
+  mb: mp * mb1
+  mbkg: 1000 * mb
+  f: pf / 100
+  Ie: (1 - f) * Im + f * 150
+  mfa: round(md + mb, 3)
+  m0a: mfa + mp
+  m0b: md + mp
+  dva: Im * 9.807 * ln(m0a / mfa)
+  dvb: Ie * 9.807 * ln(m0b / md)
+  gain: dva - dvb
+require: abs(gain) > 20
+prompt: |
+  An upper stage needs a pump-fed engine, and there are two proposals for driving the pumps: electric motors run from batteries, or a gas generator that dumps its turbine gas overboard. Start with what the batteries weigh.
+steps:
+  - ask: |
+      Every kilogram of propellant aboard has to be raised by $\Delta p$. Its density is $\rho$, the pumps have efficiency $\eta_p$, the motors $\eta_m$, and a kilogram of battery stores $e_b$ joules. How many kilograms of battery does the stage need for each kilogram of propellant?
+    lhs: \frac{m_b}{m_p}
+    answer: dp / (rho * np * nm * eb)
+    vars: [dp, rho, np, nm, eb]
+    symbols: {dp: \Delta p, rho: \rho, np: \eta_p, nm: \eta_m, eb: e_b}
+    catch:
+      - {answer: dp / (rho * eb), say: "That's for perfect pumps and perfect motors."}
+      - {answer: dp * np * nm / (rho * eb), say: "In yours, bad motors save batteries. Which side do the efficiencies belong on?"}
+      - {answer: rho * np * nm * eb / dp, say: "That's how much propellant one kilogram of battery can pump. Turn it over."}
+    hints:
+      - If you miss the flow and the burn time, call them $\dot m$ and $t$ and see what becomes of them.
+    solution: |
+      The pumps need $\dot m\,\Delta p/(\rho\,\eta_p)$, the motors draw that divided by $\eta_m$, and they draw it for the burn time $t$. But $\dot m\,t$ is simply all the propellant, $m_p$, so the energy is $m_p\,\Delta p/(\rho\,\eta_p\,\eta_m)$ and
+
+      $$\frac{m_b}{m_p} = \frac{\Delta p}{\rho\,\eta_p\,\eta_m\,e_b}$$
+
+      Neither the flow nor the burn time is left. A gentle engine and a fierce one need the same batteries to empty the same tanks.
+  - ask: |
+      The stage holds ${{mp}}\,\text{t}$ of propellant (density $1{,}000\,\text{kg/m}^3$), and everything else aboard, payload included, comes to ${{md}}\,\text{t}$ before any batteries. The pumps raise the propellant by ${{dp}}\,\text{bar}$, with $\eta_p = 0.65$, $\eta_m = 0.9$ and batteries that store $0.72\,\text{MJ/kg}$ and stay aboard to the end.
+
+      The main chamber gives ${{Im}}\,\text{s}$ either way. The gas generator would burn ${{pf}}\%$ of the propellant and dump it at $150\,\text{s}$. How much $\Delta v$ does the stage gain by taking the batteries? Make it negative if the gas generator does better.
+    answer: gain
+    unit: m/s
+    abs: 12
+    hints:
+      - Each choice hurts the stage in a different place. Which one hurts its $I_{sp}$, and which one its mass?
+      - Batteries are aboard at both ends of the burn. Work out the $\Delta v$ of each version with the [rocket equation](lesson:rocket-equation) and subtract.
+    solution: |
+      The batteries cost mass, at both ends of the burn. From the formula they come to
+
+      $$ {{mp}}\,\text{t} \times \frac{ {{dp}}\times10^5}{1{,}000 \times 0.65 \times 0.9 \times 7.2\times10^5} \approx {{mb:3}}\,\text{t}$$
+
+      so the electric stage goes from ${{m0a:.3f}}$ to ${{mfa:.3f}}\,\text{t}$ at the full ${{Im}}\,\text{s}$:
+
+      $$\Delta v = {{Im}} \times 9.807 \times \ln\frac{ {{m0a:.3f}} }{ {{mfa:.3f}} } \approx {{dva:int}}\,\text{m/s}$$
+
+      The gas generator costs $I_{sp}$. The engine as a whole gets $(1 - {{f}}) \times {{Im}} + {{f}} \times 150 = {{Ie:.2f}}\,\text{s}$, and the stage goes from ${{m0b}}$ to ${{md}}\,\text{t}$:
+
+      $$\Delta v = {{Ie:.2f}} \times 9.807 \times \ln\frac{ {{m0b}} }{ {{md}} } \approx {{dvb:int}}\,\text{m/s}$$
+
+      Taking the batteries changes the $\Delta v$ by about ${{gain:int}}\,\text{m/s}$. The batteries do worst on a stage that ends its burn light, because there every extra kilogram at burnout is a large part of what's left. That's a good reason to throw them away as they run down, if you can.
+```
+
 ## Closing the cycle: staged combustion
 
 Go back to our complaint about the gas generator. Its turbine gas, hot and still full of fuel, had to be thrown away because it came out of the turbine at less than the chamber pressure. What if we arranged for it to come out *above* the chamber pressure?
@@ -321,15 +616,64 @@ id: rich-choice
 type: self
 level: 2
 prompt: |
-  The RS-25 (hydrogen) uses fuel-rich preburners, and the RD-180 (kerosene) uses an oxygen-rich preburner. Explain why each engine made its choice, and what the oxygen-rich choice cost.
+  A team has built hydrogen engines with fuel-rich preburners for years, like the RS-25's. Now they want a closed-cycle kerosene engine, and they'd like to keep its preburner fuel-rich, since that has never given them any trouble.
+
+  Write what you'd tell them. Say why it worked on hydrogen, what would happen with kerosene, what the designers of the RD-180 did instead, and what that cost them.
 rubric:
-  - Fuel-rich kerosene combustion gas deposits soot or coke on turbine blades and passages
+  - Says plainly that it won't carry over, because fuel-rich kerosene combustion gas deposits soot or coke on turbine blades and passages
   - Fuel-rich hydrogen gas is clean and has a high heat capacity, which suits it to driving turbines
   - Oxygen-rich hot gas at high pressure attacks metal, so oxygen-rich turbines need special alloys and coatings
 solution: |
   Start with kerosene, because that's where the trouble is. A fuel-rich kerosene preburner makes sooty gas, and the carbon would deposit on the turbine and in the injector and foul them. Hydrogen-rich gas has no carbon in it to deposit, and it carries a great deal of energy per kelvin, which makes it about as good a gas for driving a turbine as there is. So the RS-25 could run its preburners fuel-rich without any of this.
 
   For kerosene the clean option was oxygen-rich, and the RD-180 and its predecessors took it. What it cost them is that hot, high-pressure oxygen-rich gas will ignite and burn ordinary turbine metals. Getting the hardware to survive it took specialized alloys and coatings and many years of development.
+```
+
+```problem
+id: price-of-closing
+level: 3
+params:
+  mdot: {range: [400, 900], step: 50}
+  pc: {range: [100, 200], step: 10}
+  di: {range: [15, 30], step: 5}
+  dpb: {range: [20, 40], step: 5}
+  dj: {range: [30, 60], step: 10}
+  PR: {range: [1.4, 1.8], step: 0.1}
+derived:
+  mo: mdot * 3.6 / 4.6
+  pin: pc + di
+  ptin: pin * PR
+  pout: ptin + dpb
+  ex: pout - pin
+  P: mo * ex * 1e5 / (1141 * 0.7) / 1e6
+  PW: P * 1e6
+prompt: |
+  A methane engine burns ${{mdot}}\,\text{kg/s}$ at O/F 3.6 with a chamber pressure of ${{pc}}\,\text{bar}$. It has been drawn with a gas generator. Now someone wants to close the cycle: all of the oxygen would go through an oxygen-rich preburner and a turbine on its way to the chamber, which stays as it is. From similar hardware you know the losses to expect:
+
+  | On the way to the chamber | Loss |
+  |:--|:--:|
+  | main injector | ${{di}}\,\text{bar}$ |
+  | preburner injector | ${{dpb}}\,\text{bar}$ |
+  | cooling jacket (methane) | ${{dj}}\,\text{bar}$ |
+  | turbine, pressure in ÷ pressure out | ${{PR}}$ |
+
+  How many more megawatts will the oxygen pump need? Take $1{,}141\,\text{kg/m}^3$ for the oxygen and a pump efficiency of 0.7, and ignore the few percent of the flow that the gas generator would have taken.
+answer: P
+unit: MW
+tolerance: 0.03
+hints:
+  - Follow the oxygen from the pump to the chamber in each engine and write down what it goes through, in order.
+  - Work backward from the chamber. What pressure must the gas have as it leaves the turbine, and so as it enters?
+solution: |
+  Trace the oxygen, starting from the chamber and going back up the pipe. With a gas generator the oxygen goes from the pump through the main injector and into the chamber, so the pump has to deliver ${{pc}} + {{di}} = {{pin}}\,\text{bar}$.
+
+  With the closed cycle that ${{pin}}\,\text{bar}$ is what the gas must still have after the turbine. So it goes in at ${{pin}} \times {{PR}} = {{ptin}}\,\text{bar}$, and the preburner's injector sits ahead of that, which makes ${{ptin}} + {{dpb}} = {{pout}}\,\text{bar}$ at the pump. The jacket is in the methane's path and doesn't come into it.
+
+  The pump has to find ${{pout}} - {{pin}} = {{ex}}\,\text{bar}$ more. The oxygen is $3.6/4.6$ of the flow, or ${{mo}}\,\text{kg/s}$, so that takes
+
+  $$\frac{\dot m\,\Delta p}{\rho\,\eta} = \frac{ {{mo}} \times {{ex}}\times10^5}{1{,}141 \times 0.7} \approx {{PW:e2}}\,\text{W} \approx {{P:3}}\,\text{MW}$$
+
+  The turbine has to supply that extra power too, and it can, because it now has all of the oxygen to work with and not a few percent of the flow.
 ```
 
 ## Full flow
@@ -370,6 +714,48 @@ solution: |
   $$\Delta T = \frac{P}{\dot m\,c_p} = \frac{ {{P}}\times10^6}{ {{mt}} \times 1{,}100} = {{dT:3}}\,\text{K}$$
 
   Now suppose only ${{frac}}$ of that flow went through the turbine, as in a partial-flow design. The same power from less gas means a drop of about ${{dT2:3}}\,\text{K}$, and the turbine would need much hotter gas at its inlet or a much larger pressure ratio. Full-flow turbines can run cool because the work is spread over all of the propellant.
+```
+
+```problem
+id: one-turbine-or-two
+level: 3
+params:
+  mdot: {range: [400, 800], step: 50}
+  dp: {range: [400, 500], step: 25}
+  phi: {range: [8, 10], step: 0.5}
+derived:
+  mf: round(mdot / 4.6, 1)
+  mo: mdot - mf
+  Pf: round(mf * dp * 1e5 / (422 * 0.7) / 1e6, 2)
+  Po: mo * dp * 1e5 / (1141 * 0.7) / 1e6
+  Pt: Pf + Po
+  dTf: Pf * 1e6 / (mo * 1100)
+  dT: dTf / (phi / 100)
+  Ta: Pt * 1e6 / (mo * 1100) / (phi / 100)
+  Tb: Ta - dT
+  phid: phi / 100
+prompt: |
+  Two layouts are on the table for a methane engine that burns ${{mdot}}\,\text{kg/s}$ at O/F 3.6. In both, all of the oxygen goes through an oxygen-rich preburner and then a turbine. In layout A that one turbine drives both pumps. In layout B the methane pump gets a turbine and a fuel-rich preburner of its own, and the oxygen-rich turbine drives only the oxygen pump.
+
+  Each pump raises its liquid by ${{dp}}\,\text{bar}$ with an efficiency of 0.7 (methane $422\,\text{kg/m}^3$, oxygen $1{,}141\,\text{kg/m}^3$). The oxygen-rich gas has $c_p = 1{,}100\,\text{J/(kg·K)}$, and in either layout it loses ${{phi}}\%$ of its absolute temperature as it crosses the turbine. Take its flow as equal to the oxygen flow.
+
+  How many kelvin cooler can the oxygen-rich gas be, going into its turbine, in layout B?
+answer: dT
+unit: K
+tolerance: 0.03
+hints:
+  - What does the oxygen-rich turbine have to drive in A that it doesn't in B?
+  - Turn that power into a temperature drop, $P = \dot m\,c_p\,\Delta T$, and remember that the drop is only ${{phi}}\%$ of the temperature going in.
+solution: |
+  The oxygen pump is the same in both. What layout B takes off the oxygen-rich turbine is the methane pump, so that's the only power we need. The methane is $1/4.6$ of the flow, ${{mf}}\,\text{kg/s}$, and the oxygen is the other ${{mo}}\,\text{kg/s}$:
+
+  $$P_f = \frac{ {{mf}} \times {{dp}}\times10^5}{422 \times 0.7} \approx {{Pf:4}}\times10^6\,\text{W}$$
+
+  Taken out of the oxygen-rich gas, that power cools it by
+
+  $$\Delta T = \frac{P_f}{\dot m_{ox}\,c_p} = \frac{ {{Pf:4}}\times10^6}{ {{mo}} \times 1{,}100} \approx {{dTf:4}}\,\text{K}$$
+
+  and since the gas loses only ${{phi}}\%$ of its temperature in the turbine, being spared that drop lets it start ${{dTf:4}}/{{phid}} \approx {{dT:3}}\,\text{K}$ cooler. Work out the two temperatures themselves and it's about ${{Ta:3}}\,\text{K}$ against ${{Tb:3}}\,\text{K}$, in gas that burns metal more eagerly the hotter it is. The size of the engine didn't matter: use half the flow and you get the same answer. In practice a designer would spend some of the ${{dT:3}}\,\text{K}$ on a higher chamber pressure.
 ```
 
 :::recap

@@ -27,6 +27,4 @@
   <text x="346" y="376">to the pump</text>
   <line x1="600" y1="200" x2="600" y2="110" class="ink" marker-end="url(#fluids-tank-slab-ah)"/>
   <text x="600" y="90" text-anchor="middle">vehicle accelerates</text>
-  <text x="600" y="222" text-anchor="middle">inside, <tspan class="sym">g</tspan> becomes</text>
-  <text x="600" y="238" text-anchor="middle"><tspan class="sym">n g</tspan>₀</text>
 </svg>

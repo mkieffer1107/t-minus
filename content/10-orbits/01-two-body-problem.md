@@ -2,18 +2,30 @@
 id: two-body-problem
 title: The Two-Body Problem
 summary: How two bodies pulling on each other reduce to one body in a fixed field, and the two quantities that stay the same all the way around its orbit.
-minutes: 36
+minutes: 100
 prereqs:
   - gravitation
   - rotational-dynamics
+  - specific-impulse
 exercises:
+  - vectors-kinematics
+  - momentum-impulse
   - gravitation
-  - rotational-dynamics
+  - rocket-equation
+  - specific-impulse
 objectives:
-  - Reduce two-body motion to one body moving under a central force
-  - Define and use the specific orbital energy and the specific angular momentum
+  - Reduce two-body motion to one body moving under a central force, and weigh a pair of bodies by watching them move
+  - Use the specific orbital energy and the specific angular momentum to get from one point of a coasting path to another
   - Show that the motion stays in a fixed plane, and say what that means for launch sites
-  - Derive the equal-areas law from the conservation of angular momentum
+  - Derive the equal-areas law from the conservation of angular momentum, and use it to say how fast a spacecraft turns about the planet
+practice:
+  - finish-the-high-point
+  - weigh-the-moonlet
+  - one-orbit-late
+  - keep-the-camera-on-it
+  - engine-seen-from-the-ground
+  - areal-rate-sweep
+  - visit-the-navigation-satellite
 terms:
   - two-body-problem
   - specific-angular-momentum
@@ -44,18 +56,40 @@ If the $r^3$ looks wrong to you, it's the inverse square in disguise. $\mathbf{r
 
 That's two vector equations, which is six coordinates all changing with time, and they're tangled together because $r$ depends on both positions. It looks like a mess. But two simple ways of combining the equations pull it apart.
 
-:::think
-Try two things. First add the two equations. Then divide each one by its own mass and subtract the first from the second. What does each combination tell you?
-
----
-
-When we add them, the right-hand sides cancel. They're equal and opposite, which is Newton's third law: each body pulls on the other exactly as hard as it's pulled. So
+First add them. The right-hand sides cancel. They're equal and opposite, which is Newton's third law: each body pulls on the other exactly as hard as it's pulled. So
 
 $$m_1\ddot{\mathbf{r}}_1 + m_2\ddot{\mathbf{r}}_2 = 0$$
 
 The left side is the rate of change of the total momentum, $m_1\dot{\mathbf{r}}_1 + m_2\dot{\mathbf{r}}_2$, so the total momentum never changes. Divide it by the total mass and the same statement becomes one about the [[center-of-mass]], $(m_1\mathbf{r}_1 + m_2\mathbf{r}_2)/(m_1+m_2)$: it doesn't accelerate. It coasts along in a straight line at constant speed. A frame that moves along with it is an inertial frame, so we can work in that frame, where the center of mass sits still, and set it aside.
 
-Dividing each equation by its own mass gives each body's acceleration. The first is pulled toward the second at $Gm_2/r^2$, and the second toward the first at $Gm_1/r^2$. What we're after is how the bodies move relative to each other, which is the acceleration of $\mathbf{r} = \mathbf{r}_2 - \mathbf{r}_1$, so we subtract:
+What we're really after is how the bodies move relative to each other, which is the acceleration of $\mathbf{r} = \mathbf{r}_2 - \mathbf{r}_1$.
+
+:::think
+The second combination gives you that. Divide each line by its own mass, then subtract the first line from the second. What comes out has the form
+
+$$\ddot{\mathbf{r}} = -\frac{\mu}{r^3}\,\mathbf{r}$$
+
+with one constant in it. What is that constant?
+
+```formula
+lhs: \mu
+answer: G * (m1 + m2)
+vars: [G, m1, m2]
+symbols: {m1: m_1, m2: m_2}
+catch:
+  - answer: G * m1
+    say: That's the pull on the second body alone. The first one isn't nailed down.
+  - answer: G * m2
+    say: That's the pull on the first body alone. The second one moves too.
+  - answer: G * (m1 - m2)
+    say: Watch the signs. The two accelerations point opposite ways, and you're subtracting one from the other.
+  - answer: G * m1 * m2
+    say: That's what is in the force. Each equation still has to be divided by its own mass.
+```
+
+---
+
+Dividing each equation by its own mass gives each body's acceleration. The first is pulled toward the second at $Gm_2/r^2$, and the second toward the first at $Gm_1/r^2$. Subtract:
 
 $$\ddot{\mathbf{r}} = \ddot{\mathbf{r}}_2 - \ddot{\mathbf{r}}_1 = -\frac{G m_1}{r^3}\,\mathbf{r} - \frac{G m_2}{r^3}\,\mathbf{r} = -\frac{G(m_1+m_2)}{r^3}\,\mathbf{r}$$
 
@@ -109,6 +143,79 @@ solution: |
   $$x = \frac{m_2\,d}{m_1+m_2} = \frac{ {{m2:e3}} \times {{d}} }{ {{m1:e3}} + {{m2:e3}} } = {{x}}\,\text{km}$$
 
   That's ${{ratio:3}}$ times the radius of {{big}} (${{R}}\,\text{km}$). If the ratio is below 1, the balance point is inside the body, and it looks as though the small body simply orbits the big one. If it's above 1, both bodies visibly circle a point in empty space.
+```
+
+```problem
+id: weigh-the-moonlet
+level: 3
+params:
+  d: {range: [1.0, 1.5], step: 0.05}
+  T: {range: [10, 15], step: 0.5}
+  x: {range: [8, 25], step: 1}
+  mc: {range: [500, 700], step: 20}
+derived:
+  dm: d * 1000
+  Ts: T * 3600
+  M: 4 * pi^2 * dm^3 / (6.674e-11 * Ts^2)
+  frac: x / dm
+  m2: M * frac
+  dv: 1000 * mc * 6100 / m2
+prompt: |
+  Some asteroids come in pairs. In 2022 a spacecraft was flown into the smaller one of such a pair, to see whether an asteroid can be pushed off its course. To plan that sort of thing you have to know what the small one weighs, and nobody has ever put it on a scale. All you can do is watch the two of them move.
+steps:
+  - ask: |
+      The two bodies circle each other at a fixed distance $d$, once every $T$. What is the total mass $M$ of the pair?
+    lhs: M
+    answer: 4 * pi^2 * d^3 / (G * T^2)
+    vars: [d, T, G]
+    catch:
+      - {answer: 4 * pi^2 * d^3 / T^2, say: "That's G times the mass."}
+      - {answer: d^3 / (G * T^2), say: "How fast is the arrow between them moving? In one period it covers a whole circumference, and that brings in some factors of pi."}
+      - {answer: 2 * pi * d^3 / (G * T^2), say: "The speed gets squared, and everything in it does."}
+    hints:
+      - The arrow $\mathbf r$ from one body to the other goes around a circle of radius $d$ once every $T$. What acceleration does that take?
+      - The two-body equation says what acceleration it has.
+    solution: |
+      The arrow from one body to the other turns on a circle of radius $d$, at a speed of $2\pi d/T$, so its acceleration is $(2\pi d/T)^2/d = 4\pi^2 d/T^2$. The two-body equation says that acceleration is $\mu/d^2$, with $\mu = GM$ and $M$ the sum of the two masses:
+
+      $$\frac{GM}{d^2} = \frac{4\pi^2 d}{T^2} \qquad\Longrightarrow\qquad M = \frac{4\pi^2 d^3}{G\,T^2}$$
+
+      So timing the pair gives you the two masses together, and nothing about how they're shared out.
+  - ask: |
+      Radar and telescopes give a separation of ${{d}}\,\text{km}$ and a period of ${{T}}$ hours. What's the total mass? ($G = 6.674\times10^{-11}\,\text{N·m}^2/\text{kg}^2$.)
+    answer: M
+    unit: kg
+    tolerance: 0.03
+    solution: |
+      In meters and seconds, $d = {{dm}}\,\text{m}$ and $T = {{Ts}}\,\text{s}$:
+
+      $$M = \frac{4\pi^2 \times {{dm}}^3}{6.674\times10^{-11} \times {{Ts}}^2} \approx {{M:e3}}\,\text{kg}$$
+  - ask: |
+      A probe in orbit around the pair tracks the big asteroid closely, and finds that its center goes around a little circle of its own, ${{x}}\,\text{m}$ in radius, once every ${{T}}$ hours. What is the mass of the small one?
+    answer: m2
+    unit: kg
+    tolerance: 0.04
+    hints:
+      - What is the point in the middle of that little circle?
+    solution: |
+      The middle of the little circle is the barycenter, and it divides the separation in the inverse ratio of the masses. The big body is $r_1 = d\,m_2/(m_1 + m_2)$ away from it, so the small one's share of the total mass is $r_1/d$:
+
+      $$m_2 = M\,\frac{r_1}{d} = {{M:e3}} \times \frac{ {{x}} }{ {{dm}} } \approx {{m2:e2}}\,\text{kg}$$
+
+      So the wobble of the big one weighs the small one.
+  - ask: |
+      A ${{mc}}\,\text{kg}$ spacecraft is going to hit the small one head-on at $6.1\,\text{km/s}$. Suppose it sticks, and nothing is thrown back out. By how many millimeters per second does the small asteroid slow down?
+    answer: dv
+    unit: mm/s
+    tolerance: 0.05
+    hints:
+      - Nothing outside pushes on the two of them during the hit. Which quantity is shared?
+    solution: |
+      The spacecraft's momentum goes into the asteroid, whose own mass is so much larger that adding the spacecraft to it changes nothing you could notice:
+
+      $$\Delta v = \frac{ {{mc}} \times 6{,}100 }{ {{m2:e2}} }\,\text{m/s} \approx {{dv:2}}\,\text{mm/s}$$
+
+      The real test, in 2022, slowed its target by several times what this sum gives for it. The hit blew rock off the surface, and rock thrown one way pushes the asteroid the other.
 ```
 
 ## The angular momentum
@@ -201,6 +308,31 @@ solution: |
   The climb to orbit is flown within that same plane, without turning aside, so at the moment of launch the plane also passed through the launch site, a point at latitude $\phi$. (The site doesn't stay in the plane, since the turning Earth carries it out straight afterward.) A plane through the Earth's center and a point at latitude $\phi$ is tilted at least $\phi$ to the equator. So the best a launch from latitude $\phi$ can do directly is $i = \phi$, by launching due east; from a site in Norway at 69° N, that's about 69°. Anything lower means turning the plane later, which is costly, and is best done far from the Earth, where the spacecraft is moving slowly.
 ```
 
+```problem
+id: one-orbit-late
+type: self
+level: 2
+prompt: |
+  A satellite passes straight over the launch pads at Cape Canaveral, at 28.5° N, heading north-east. Its orbit is inclined at 51.6° and takes 92.4 minutes to go around. A cargo ship that's meant to join it is standing on the pad, and somebody has just found a fault that will take an hour to fix.
+
+  A colleague isn't worried: "Then we go one lap later. It'll come right over the pad again, and we launch into its orbit as it passes."
+
+  Write the reply. Say where the satellite and the pad will be after one lap, with a distance in kilometers, what would go wrong if the ship were launched north-east anyway, and roughly when the pad will next be in the right place. (The ground at the Cape moves at $409\,\text{m/s}$.)
+rubric:
+  - The orbit stays in one fixed plane through the Earth's center, because gravity can't change the direction of $\mathbf h$, so after one lap the satellite is back at the same point in space
+  - The pad isn't there. In 92.4 minutes the Earth has carried it about 2,270 km to the east
+  - A ship launched north-east from there goes into a plane of its own, and has to turn that plane, at a large cost, before it can join the satellite
+  - The pad comes back to the same place under the plane after about a day. (Bonus) It also crosses the other side of the plane once in between, where the satellites are heading south-east
+solution: |
+  We can't do that. The satellite will be back over the same point in space in 92.4 minutes, but our pad won't be.
+
+  The only force on the satellite is gravity, which points at the center of the Earth and so has no torque about it. That keeps $\mathbf h = \mathbf r\times\mathbf v$ fixed, in direction as well as size, and the orbit stays in one plane that doesn't turn with the Earth. We do turn with it. The ground here moves at $409\,\text{m/s}$, so in one lap, $5{,}544\,\text{s}$, it takes us $409 \times 5{,}544 \approx 2.27\times10^6\,\text{m}$ to the east. When the satellite comes by at 28.5° N again it will be over northern Mexico, about $2{,}270\,\text{km}$ west of us.
+
+  If we launched north-east anyway, the ship would go into a plane that contains the center of the Earth and our pad where it is *then*. It would have the right tilt and lean in the wrong direction, and the two planes would cross at an angle of nearly 20°. Turning a plane by that much in low orbit takes kilometers per second, and a cargo ship carries nothing like it.
+
+  The pad is back in the same place under the plane when the Earth has gone around once, so we should plan on about the same time tomorrow. It does cross the other side of the plane once before that, at a moment when the orbit runs toward the south-east. Whether we may launch that way from here is a question for the safety people. In both cases the satellite also has to be at a suitable point of its orbit, and that's a separate thing to check.
+```
+
 ## The energy
 
 The second conserved quantity is an energy, and we should expect one. Gravity always points at the center, with a strength that depends only on the distance, and a force like that can be written as the slope of a potential, so the kinetic and potential energy together ought to stay fixed. In [gravitation](lesson:gravitation) we got there by working out the potential first. Here I'd rather get it the way we just got $\mathbf{h}$, straight from the equation of motion, because then you can watch both conserved quantities come out of the one equation by the same kind of move, with a dot product where the cross product was.
@@ -211,11 +343,36 @@ $$\mathbf{v}\cdot\dot{\mathbf{v}} = -\frac{\mu}{r^3}\,\mathbf{r}\cdot\mathbf{v}$
 
 The left side is a derivative in disguise. Differentiate $v^2 = \mathbf{v}\cdot\mathbf{v}$ and you get $2\,\mathbf{v}\cdot\dot{\mathbf{v}}$, so the left side is $\frac{d}{dt}\big(\tfrac12 v^2\big)$.
 
-The right side gives way to the same move. Since $\mathbf{v} = \dot{\mathbf{r}}$, it contains $\mathbf{r}\cdot\dot{\mathbf{r}}$, and differentiating $\mathbf{r}\cdot\mathbf{r} = r^2$ gives $2\,\mathbf{r}\cdot\dot{\mathbf{r}} = 2r\dot r$, so $\mathbf{r}\cdot\dot{\mathbf{r}} = r\dot r$. Don't read $\dot r$ as the speed. It's how fast the distance from the center is changing, and on a low circular orbit the speed is 7.7 km/s while $\dot r$ is zero. The right side becomes
+The right side gives way to the same move. Since $\mathbf{v} = \dot{\mathbf{r}}$, it contains $\mathbf{r}\cdot\dot{\mathbf{r}}$, and differentiating $\mathbf{r}\cdot\mathbf{r} = r^2$ gives $2\,\mathbf{r}\cdot\dot{\mathbf{r}} = 2r\dot r$, so $\mathbf{r}\cdot\dot{\mathbf{r}} = r\dot r$. Don't read $\dot r$ as the speed. It's how fast the distance from the center is changing, and on a low circular orbit the speed is 7.7 km/s while $\dot r$ is zero. The equation has become
 
-$$-\frac{\mu}{r^3}\,r\dot r = -\frac{\mu}{r^2}\,\dot r = \frac{d}{dt}\left(\frac{\mu}{r}\right)$$
+$$\frac{d}{dt}\left(\frac{v^2}{2}\right) = -\frac{\mu}{r^3}\,r\dot r = -\frac{\mu}{r^2}\,\dot r$$
 
-where the last step is the chain rule read backward: the derivative of $\mu/r$ with respect to $r$ is $-\mu/r^2$, and multiplying by $\dot r$ turns it into a derivative with respect to time. Now both sides are rates of change. Move everything to one side,
+:::think
+The left side is the rate of change of something. So is the right side. Call that something $X$, so that $dX/dt = -\mu\dot r/r^2$. What is $X$?
+
+```formula
+lhs: X
+answer: mu / r
+vars: [mu, r]
+catch:
+  - answer: -mu / r
+    say: Differentiate it and see. Its rate of change has the wrong sign.
+  - answer: mu / r^2
+    say: Differentiate that and you get a cube underneath. You want to end up with a square.
+  - answer: -mu / r^2
+    say: That's the factor in front of the rate of change of r. What would you differentiate to get it?
+```
+
+---
+
+Read the chain rule backward. The derivative of $\mu/r$ with respect to $r$ is $-\mu/r^2$, and multiplying by $\dot r$ turns it into a derivative with respect to time:
+
+$$-\frac{\mu}{r^2}\,\dot r = \frac{d}{dt}\left(\frac{\mu}{r}\right)$$
+
+(You could add any constant to it. We leave it out, which makes $X$ zero infinitely far away.)
+:::
+
+Now both sides are rates of change. Move everything to one side,
 
 $$\frac{d}{dt}\left(\frac{v^2}{2} - \frac{\mu}{r}\right) = 0$$
 
@@ -245,6 +402,8 @@ A satellite is at $r = 7{,}000\,\text{km}$ from the Earth's center, moving at $8
 ---
 
 It has climbed, so we expect it to be slower. What happens to the angle is less obvious, so let's see.
+
+We don't know how long it took or what path it followed, and we aren't asked. We want the state at one point and we have it at another, with only gravity acting in between, and that's when to reach for what stays the same. There are two unknowns, a speed and an angle, and we have two conserved quantities to find them with.
 
 The energy gives us the speed. At the first point
 
@@ -339,6 +498,174 @@ solution: |
   It took both laws. Energy on its own gives the speed, and angular momentum on its own gives the horizontal speed; only the two together give the direction.
 ```
 
+```problem
+id: finish-the-high-point
+level: 2
+params:
+  z: {range: [180, 260], step: 10}
+  v: {range: [7.9, 8.15], step: 0.01}
+  g: {range: [1.5, 4], step: 0.5}
+derived:
+  mu: 398600
+  r: 6371 + z
+  eps: v^2 / 2 - mu / r
+  h: r * v * cosd(g)
+  ep: abs(eps)
+  q: h^2 / 2
+  disc: sqrt(mu^2 + 2 * eps * h^2)
+  ra: (mu + disc) / (2 * ep)
+  rp: (mu - disc) / (2 * ep)
+  za: ra - 6371
+  zp: rp - 6371
+require: [za > z + 150]
+prompt: |
+  This one is half done, and you finish it.
+
+  An upper stage has shut down early, and the capsule on top of it is coasting. Radar has it ${{z}}\,\text{km}$ up, moving at ${{v}}\,\text{km/s}$ and climbing at ${{g}}°$ above the horizontal. There's other traffic up there, so the first question is how high it will go. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+
+  **First,** the two things that won't change on the way up. With $r = 6{,}371 + {{z}} = {{r}}\,\text{km}$,
+
+  $$\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} \approx {{eps:.4f}}\,\text{km}^2/\text{s}^2, \qquad h = r\,v\cos\gamma \approx {{h:.0f}}\,\text{km}^2/\text{s}$$
+
+  **Second,** at the highest point the capsule has stopped climbing and hasn't begun to fall, so its velocity there is horizontal.
+
+  **Third,** use that to finish. What's the greatest altitude it reaches?
+answer: za
+unit: km
+abs: 15
+hints:
+  - With the velocity horizontal, $h$ is just the distance from the center times the speed. So you can write the speed at the top in terms of $r$.
+  - Put that speed into the energy and you have a quadratic for $r$. Keep all the figures you're given, because two large numbers nearly cancel in it.
+solution: |
+  At the top the velocity is horizontal, so $h = rv$ there and the speed is $v = h/r$. Put that into the energy:
+
+  $$\varepsilon = \frac{h^2}{2r^2} - \frac{\mu}{r}$$
+
+  Now the only unknown is $r$. Multiply by $r^2$ and bring everything to one side. The energy is negative, so I'll write it as $-|\varepsilon|$ to keep the signs in view:
+
+  $$|\varepsilon|\,r^2 - \mu\,r + \frac{h^2}{2} = 0 \qquad\Longrightarrow\qquad r = \frac{\mu \pm \sqrt{\mu^2 - 2|\varepsilon|h^2}}{2|\varepsilon|}$$
+
+  With $|\varepsilon| = {{ep:.4f}}$ and $h = {{h:.0f}}$ the square root is about ${{disc:.0f}}$, and the plus sign gives
+
+  $$r \approx \frac{398{,}600 + {{disc:.0f}}}{2 \times {{ep:.4f}}} \approx {{ra:.0f}}\,\text{km}$$
+
+  which is an altitude of about ${{za:.0f}}\,\text{km}$.
+
+  Why are there two answers? We asked where the velocity is horizontal, and it's horizontal at the lowest point as well. The minus sign gives that one, about ${{zp:.0f}}\,\text{km}$ above the ground, and the crew will want to know it too: much below 150 km the air soon brings a capsule down.
+```
+
+```problem
+id: engine-seen-from-the-ground
+level: 3
+params:
+  z0: {range: [200, 400], step: 20}
+  m0: {range: [2400, 4000], step: 100}
+  f: {range: [0.52, 0.58], step: 0.01}
+  Ic: {range: [310, 325], step: 5}
+  k: {choice: [0.91, 0.925, 0.94, 0.955, 1]}
+  r2: {range: [18000, 32000], step: 1000}
+derived:
+  mu: 398600
+  mp: round(f * m0, -1)
+  mf: m0 - mp
+  r1: 6371 + z0
+  v0: sqrt(mu / r1)
+  It: Ic * k
+  vt: v0 + It * 9.80665 * ln(m0 / mf) / 1000
+  v2: round(sqrt(vt^2 - 2 * mu / r1 + 2 * mu / r2), 3)
+  g2: round(acosd(r1 * vt / (r2 * v2)), 2)
+  sq: v2^2 + 2 * mu / r1 - 2 * mu / r2
+  v1: sqrt(sq)
+  dv: 1000 * (v1 - v0)
+  L: ln(m0 / mf)
+  Isp: dv / (9.80665 * L)
+  pct: 100 * (Isp / Ic - 1)
+prompt: |
+  A company sells a small upper-stage engine with a specific impulse of ${{Ic}}\,\text{s}$, and it has just flown for the first time. The stage and its satellite started from a circular orbit ${{z0}}\,\text{km}$ up, with a mass of ${{m0}}\,\text{kg}$. In one short burn along the direction of motion the stage used up all of its ${{mp}}\,\text{kg}$ of propellant.
+
+  The telemetry was lost. But some time later a radar picked the stage up on its way out, ${{r2}}\,\text{km}$ from the center of the Earth, moving at ${{v2:.3f}}\,\text{km/s}$ and climbing at ${{g2:.2f}}°$ above the horizontal.
+
+  You're buying the next one. What specific impulse did the engine really deliver? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$. The burn was short enough that the stage hardly moved while it lasted.)
+answer: Isp
+unit: s
+tolerance: 0.01
+hints:
+  - The radar saw the stage long after the burn. What do you need to know about the moment just after the burn, and what connects the two?
+  - What the engine did is the difference between two speeds at the same place. The [rocket equation](lesson:rocket-equation) turns that into an exhaust velocity.
+  - Keep five figures in the speeds.
+solution: |
+  The engine shows itself in the $\Delta v$, and that's the speed just after the burn less the speed just before. We have neither, but both can be found.
+
+  Before the burn the stage was on a circle at $r_1 = {{r1}}\,\text{km}$, so it was doing $\sqrt{\mu/r_1} \approx {{v0:.4f}}\,\text{km/s}$.
+
+  From the end of the burn to the radar fix it only coasted, so $v^2/2 - \mu/r$ was the same at both moments. Take the radar's numbers back down to $r_1$:
+
+  $$v_1 = \sqrt{v_2^2 + 2\mu\left(\frac{1}{r_1} - \frac{1}{r_2}\right)} \approx {{v1:.4f}}\,\text{km/s}$$
+
+  So the burn gave ${{v1:.4f}} - {{v0:.4f}}$, or about ${{dv:.0f}}\,\text{m/s}$. The mass went from ${{m0}}$ to ${{mf}}\,\text{kg}$, and the rocket equation, $\Delta v = I_{sp}\,g_0\ln(m_0/m_f)$, gives
+
+  $$I_{sp} = \frac{ {{dv:.0f}} }{9.80665 \times \ln({{m0}}/{{mf}})} \approx {{Isp:.0f}}\,\text{s}$$
+
+  Against the ${{Ic}}\,\text{s}$ on the data sheet that's a difference of about ${{pct:.1f}}\%$. The climb angle wasn't needed, because the energy doesn't care about directions. It's a useful check all the same: together with $r_2$ and $v_2$ it gives $h$, which ought to match $r_1 v_1$.
+```
+
+```problem
+id: visit-the-navigation-satellite
+level: 3
+cases:
+  - {sat: a GPS satellite, z2: 20200}
+  - {sat: a Galileo satellite, z2: 23200}
+  - {sat: a GLONASS satellite, z2: 19100}
+params:
+  z1: {range: [200, 400], step: 20}
+  k: {choice: [1.004, 1.008, 1.012, 1.02]}
+  m: {choice: [-0.5, -0.4, -0.3, -0.2, 0.2, 0.3, 0.4, 0.5]}
+derived:
+  mu: 398600
+  r1: 6371 + z1
+  r2: 6371 + z2
+  v1: round(k * sqrt(2 * mu * r2 / (r1 * (r1 + r2))), 2)
+  eps: v1^2 / 2 - mu / r1
+  v2: sqrt(2 * (eps + mu / r2))
+  h: r1 * v1
+  vp: h / r2
+  vr: sqrt(v2^2 - vp^2)
+  vc: sqrt(mu / r2)
+  gap: vc - vp
+  need: hypot(vr, gap)
+  have: round(need + m, 1)
+  left: have - need
+require: [abs(left) > 0.12, vr > 0.3]
+prompt: |
+  A repair craft is going to visit {{sat}}, on a circular orbit ${{z2}}\,\text{km}$ above the Earth. It'll be released ${{z1}}\,\text{km}$ up, moving horizontally at ${{v1:.2f}}\,\text{km/s}$ in the same plane as the satellite's orbit and going around the same way, and then it coasts. The release is timed so that the two of them reach the same place at the same moment.
+
+  When it gets there it has to stop beside the satellite, and its tanks hold enough for a $\Delta v$ of ${{have}}\,\text{km/s}$. How much of that will be left over? Make it negative if there isn't enough. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$. Leave out the satellite's own gravity.)
+answer: left
+unit: km/s
+abs: 0.04
+hints:
+  - Stopping beside something means matching its velocity, direction included.
+  - You need the craft's velocity on arrival as two parts, one along the horizontal and one along the vertical. Each conservation law gives you something about it.
+solution: |
+  To stop beside the satellite, the craft has to get rid of the whole difference between two velocity vectors. So we need its velocity on arrival, in size and direction, and for that we have the energy and the angular momentum.
+
+  It starts at $r_1 = {{r1}}\,\text{km}$ and arrives at $r_2 = {{r2}}\,\text{km}$. The energy is ${{v1:.2f}}^2/2 - 398{,}600/{{r1}} \approx {{eps:.3f}}\,\text{km}^2/\text{s}^2$, and it gives the speed on arrival:
+
+  $$v_2 = \sqrt{2\left(\varepsilon + \frac{\mu}{r_2}\right)} \approx {{v2:.3f}}\,\text{km/s}$$
+
+  It started out horizontally, so $h = r_1 v_1$, and the horizontal part of its velocity on arrival is
+
+  $$v_\perp = \frac{r_1 v_1}{r_2} = \frac{ {{r1}} \times {{v1:.2f}} }{ {{r2}} } \approx {{vp:.3f}}\,\text{km/s}$$
+
+  The rest is vertical: $\sqrt{v_2^2 - v_\perp^2} \approx {{vr:.3f}}\,\text{km/s}$, still climbing.
+
+  The satellite moves horizontally at $\sqrt{\mu/r_2} \approx {{vc:.3f}}\,\text{km/s}$. So the craft has to gain ${{vc:.3f}} - {{vp:.3f}} \approx {{gap:.3f}}\,\text{km/s}$ along the horizontal and lose all of its climb, in one burn at a slant:
+
+  $$\Delta v = \sqrt{ {{gap:.3f}}^2 + {{vr:.3f}}^2 } \approx {{need:.2f}}\,\text{km/s}$$
+
+  Out of ${{have}}\,\text{km/s}$ that leaves about ${{left:.2f}}\,\text{km/s}$. If you only compared the two speeds, ${{v2:.3f}}$ and ${{vc:.3f}}$, the job looked far easier than it is. Most of the cost is in the climb the craft still has. A slightly slower release would have it arrive level, and that's how such a trip is really planned.
+```
+
 ## Equal areas in equal times
 
 Kepler found a rule in the motion of Mars long before anyone could explain it: the line from the Sun to the planet sweeps out area at a steady rate. It's the conservation of $\mathbf{h}$, seen as geometry, and polar coordinates are what let us see it.
@@ -348,7 +675,16 @@ So work in polar coordinates $(r, \theta)$ in the orbital plane, with $\theta$ t
 $$h = r\,v_\perp = r^2\dot\theta$$
 
 :::think
-In a short time $dt$ the radius vector turns through $d\theta$ and sweeps out a thin, nearly triangular sliver. What is its area $dA$, and what then is $dA/dt$?
+In a short time $dt$ the radius vector turns through $d\theta$ and sweeps out a thin, nearly triangular sliver. Find its area $dA$, divide by $dt$, and see whether you can get $r$ and $\theta$ out of it altogether.
+
+```formula
+lhs: \frac{dA}{dt}
+answer: h / 2
+vars: [h]
+catch:
+  - answer: h
+    say: That would be a rectangle. The sliver comes to a point at the planet.
+```
 
 ---
 
@@ -390,9 +726,14 @@ level: 1
 quick: true
 vars: {vp: [1, 11], rp: [6600, 20000], ra: [20000, 80000]}
 prompt: |
-  A spacecraft passes periapsis at radius `rp` with speed `vp`. Its apoapsis is at radius `ra`. Write an expression for its speed at apoapsis.
+  A spacecraft passes periapsis at radius $r_p$ with speed $v_p$. Its apoapsis is at radius $r_a$. Write its speed at apoapsis.
+lhs: v_a
 answer: vp * rp / ra
 answerTex: v_p\,r_p / r_a
+symbols: {vp: v_p, rp: r_p, ra: r_a}
+catch:
+  - {answer: vp * ra / rp, say: "That makes it faster far out than close in. Which way should it go?"}
+  - {answer: vp * (rp / ra)^2, say: "That's how the turning rate goes. The speed itself goes as one power."}
 solution: |
   At periapsis and at apoapsis the velocity is square to the radius, so at those two points $h = rv$ exactly, with no cosine. $h$ is the same at both, so
 
@@ -431,6 +772,75 @@ solution: |
   $$T = \frac{\pi r^2}{h/2} = \frac{\pi \times {{r}}^2}{ {{rate:5}} } \approx {{T:4}}\,\text{s} = {{Tmin:3}}\,\text{min}$$
 
   That's the same as $2\pi r / v$, as it has to be. The areal-rate method is the one that generalizes: in [vis-viva](lesson:vis-viva) it gives the period of any ellipse.
+```
+
+```problem
+id: keep-the-camera-on-it
+level: 3
+params:
+  ra: {range: [30000, 46000], step: 1000}
+  zp: {range: [500, 1500], step: 100}
+  w: {choice: [0.6, 0.8, 1, 1.5, 2]}
+  Z: {range: [5000, 15000], step: 1000}
+derived:
+  mu: 398600
+  rp: 6371 + zp
+  va: round(sqrt(2 * mu * rp / (ra * (ra + rp))), 3)
+  h: ra * va
+  w1: h / rp^2
+  w1d: w1 * 180 / pi * 60
+  wr: w * pi / 180 / 60
+  rl: sqrt(h / wr)
+  zl: rl - 6371
+  span: max(0, Z - zl)
+require: [abs(Z - zl) > 700, rl > rp + 500, rl < ra - 5000]
+prompt: |
+  A weather satellite goes out on a long orbit. Its camera is bolted to it, so the whole satellite has to keep turning to hold the center of the Earth in the middle of the picture. You've been asked how fast it must be able to turn. At the highest point of the orbit it's at a distance $r_a$ from the Earth's center, moving at $v_a$.
+steps:
+  - ask: |
+      Write the rate, in radians per second, at which it has to turn when it's at a distance $r$.
+    lhs: \dot\theta
+    answer: ra * va / r^2
+    vars: [ra, va, r]
+    symbols: {ra: r_a, va: v_a}
+    catch:
+      - {answer: ra * va / r, say: "That's the sideways part of its velocity there. How fast does the line to the Earth turn when its far end moves sideways that fast?"}
+      - {answer: va / r, say: "It's only going at that speed at the highest point. Lower down it's faster."}
+      - {answer: va / ra, say: "That's the rate at the highest point. You want it at any distance."}
+    hints:
+      - Which quantity is the same at the highest point and everywhere else?
+    solution: |
+      At the highest point the velocity is horizontal, so $h = r_a v_a$, and $h$ is the same all the way around. Anywhere else $h = r^2\dot\theta$, so
+
+      $$\dot\theta = \frac{h}{r^2} = \frac{r_a v_a}{r^2}$$
+
+      It's the equal-areas law again. The closer in, the wider the sliver, and it goes as the square.
+  - ask: |
+      The highest point is at $r_a = {{ra}}\,\text{km}$, where the speed is ${{va:.3f}}\,\text{km/s}$. The lowest is ${{zp}}\,\text{km}$ above the ground. How fast does it have to turn there, in degrees per minute? ($R = 6{,}371\,\text{km}$.)
+    answer: w1d
+    unit: °/min
+    tolerance: 0.03
+    hints:
+      - The formula gives radians per second.
+    solution: |
+      The lowest point is $6{,}371 + {{zp}} = {{rp}}\,\text{km}$ from the center:
+
+      $$\dot\theta = \frac{ {{ra}} \times {{va:.3f}} }{ {{rp}}^2 } \approx {{w1:e3}}\,\text{rad/s}$$
+
+      Times $180/\pi$ for degrees and 60 for minutes, that's about ${{w1d:3}}°$ a minute.
+  - ask: |
+      Holding the picture steady enough, the satellite can turn at no more than ${{w}}°$ a minute. And the camera shows enough detail only when it's no more than ${{Z}}\,\text{km}$ above the ground. Over how many kilometers of altitude can it take usable pictures? Answer 0 if there's nowhere it can.
+    answer: span
+    unit: km
+    abs: 150
+    hints:
+      - One of the two limits keeps it from being too close, and the other from being too far.
+    solution: |
+      The two limits pull opposite ways. Detail wants it low, and turning wants it high. Turn the formula around to find how low the turning lets it go. In radians per second the limit is ${{w}} \times \pi/(180\times 60) \approx {{wr:e3}}$, so
+
+      $$r = \sqrt{\frac{r_a v_a}{\dot\theta}} = \sqrt{\frac{ {{ra}} \times {{va:.3f}} }{ {{wr:e3}} }} \approx {{rl:.0f}}\,\text{km}$$
+
+      or about ${{zl:.0f}}\,\text{km}$ above the ground. The camera wants to be below ${{Z}}\,\text{km}$. If the first number is the smaller one, the usable stretch is the difference between them, and if it's the larger, no altitude satisfies both. Here that makes ${{span:.0f}}\,\text{km}$.
 ```
 
 :::recap

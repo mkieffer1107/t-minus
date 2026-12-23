@@ -2,19 +2,28 @@
 id: rendezvous
 title: Rendezvous, Phasing and Proximity Operations
 summary: How one spacecraft catches another by dropping for a while into a lower orbit, and how two spacecraft close together move relative to each other.
-minutes: 42
+minutes: 105
 prereqs:
   - orbital-maneuvers
   - keplers-equation
   - state-space
 exercises:
   - orbital-maneuvers
-  - keplers-equation
+  - vis-viva
+  - rocket-equation
 objectives:
   - Design a phasing orbit that closes a given angular gap in a given number of laps
   - Explain why a forward burn makes a chaser drop back and a radial burn does not
   - Use the Clohessy–Wiltshire equations to predict relative motion near a target
-  - Describe the V-bar and R-bar approaches and why each is used
+  - Choose between a V-bar and an R-bar approach, and say where the chaser goes on each if its thrusters quit
+practice:
+  - finish-the-hop
+  - catch-up-time
+  - fewest-laps
+  - burn-from-below
+  - tool-adrift
+  - if-it-quits
+  - which-way-in
 terms:
   - orbital-rendezvous
   - phasing-orbit
@@ -37,24 +46,46 @@ Nothing on the spacecraft was broken. McDivitt was flying by the intuition every
 An [[orbital-rendezvous]] usually begins with the two spacecraft far apart, often thousands of kilometers apart around the same orbit. The first job is to close the angle between them, and the obvious way to do it runs backward.
 
 :::think
-A target is in the same circular orbit as the chaser, 12° ahead of it. To catch it, should the chaser burn prograde, speeding up, or retrograde, slowing down? All you need is [[keplers-third-law|Kepler's third law]], $T = 2\pi\sqrt{a^3/\mu}$.
+A target is in the same circular orbit as the chaser, 12° ahead of it, and the chaser slows down to catch it. How can that work? Follow the chaser through one lap after a retrograde burn and say why it's closer to the target when it comes back to the place where it burned. Then say what a prograde burn would have done. All you need is [[keplers-third-law|Kepler's third law]], $T = 2\pi\sqrt{a^3/\mu}$.
 
 ---
 
-Retrograde, which feels wrong. A retrograde burn lowers the opposite side of the orbit, as we saw in [orbital maneuvers](lesson:orbital-maneuvers), so the new orbit is smaller, and since $T \propto a^{3/2}$ its period is shorter. The chaser is slower for a moment, but then it falls inward and picks up speed, and over a whole lap it goes around faster. Each of its laps takes a little less time than one of the target's, and so it gains on it.
+A retrograde burn lowers the opposite side of the orbit, as we saw in [orbital maneuvers](lesson:orbital-maneuvers), so the new orbit is smaller, and since $T \propto a^{3/2}$ its period is shorter. The chaser is slower for a moment, but then it falls inward and picks up speed, and over a whole lap it goes around faster. Each of its laps takes a little less time than one of the target's, and so it gains on it.
 
 A prograde burn does the reverse: a moment of extra speed, then a bigger orbit with a longer period, and the chaser falls further behind every lap.
 :::
 
 So to catch something ahead of you, you drop for a while into a lower orbit, which goes around faster. A [[phasing-orbit]] turns that into a design.
 
-Suppose the target is an angle $\theta$ ahead and we're willing to spend $k$ laps catching up. The chaser burns retrograde at what I'll call the burn point, flies $k$ laps of the phasing orbit and comes back there, and the target has to arrive at the same moment. How far does the target go in that time? It starts $\theta$ ahead of the burn point, so it has to fly $k$ laps less the angle $\theta$, which is the fraction $\theta/2\pi$ of a lap. So in the time the chaser flies $k$ laps of period $T_\text{ph}$, the target flies $k - \theta/2\pi$ laps of its own period $T$:
+Suppose the target is an angle $\theta$ ahead and we're willing to spend $k$ laps catching up. The chaser burns retrograde at what I'll call the burn point, flies $k$ laps of the phasing orbit and comes back there, and the target has to arrive at the same moment.
+
+:::think
+How far does the target travel in that time, counted in laps of its own orbit? Write that down as an equation between the two times, and solve it for the period the phasing orbit must have. The shared circular orbit has period $T$, and $\theta$ is in radians.
+
+```formula
+lhs: T_\text{ph}
+answer: T * (1 - theta / (2 * pi * k))
+vars: [T, theta, k]
+symbols: {theta: \theta}
+catch:
+  - answer: T * (1 + theta / (2 * pi * k))
+    say: That period is longer than the target's, so the chaser would fall further behind. The target starts ahead of the burn point. Does it have to fly more than k laps to get back there, or fewer?
+  - answer: T * (1 - theta / (2 * pi))
+    say: That closes the whole gap in one lap. There are k of them to share it.
+  - answer: T * (k - theta / (2 * pi))
+    say: That's the time for the whole chase. How long is one lap of it?
+```
+
+---
+
+The target starts $\theta$ ahead of the burn point, so it has to fly $k$ laps less the angle $\theta$, which is the fraction $\theta/2\pi$ of a lap. So in the time the chaser flies $k$ laps of period $T_\text{ph}$, the target flies $k - \theta/2\pi$ laps of its own period $T$:
 
 $$k\,T_\text{ph} = k\,T - \frac{\theta}{2\pi}\,T$$
 
 Divide both sides by $k$ and take out the common factor $T$:
 
 $$T_\text{ph} = T\left(1 - \frac{\theta}{2\pi k}\right)$$
+:::
 
 The period is short by the fraction $\theta/2\pi k$, the gap shared out over $k$ laps. Kepler's third law turns it into a size: square $T = 2\pi\sqrt{a^3/\mu}$, multiply through by $\mu/4\pi^2$, and take the cube root.
 
@@ -67,13 +98,15 @@ Chaser and target share a 400 km circular orbit ($r = 6{,}778\,\text{km}$, $T = 
 
 ---
 
+The angle and the laps fix a period, the period fixes a size, and the size fixes the speed at the burn point, so we'll take them in that order.
+
 A rough idea first. A gap of 12°, a thirtieth of a lap, shared over two laps means a period shorter by about one part in sixty, a minute and a half. Since $T \propto a^{3/2}$, the orbit shrinks by two thirds of that, about 1%, or 75 km.
 
 Now properly. In seconds the shared period is $T = 5{,}553.5\,\text{s}$, so $T_\text{ph} = 5{,}553.5\left(1 - \dfrac{12}{720}\right) = 5{,}460.9\,\text{s}$, or 91.02 min, shorter by the minute and a half we expected. Then the size, from Kepler's third law, with $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ so that the answer comes out in kilometers:
 
 $$a_\text{ph} = \left(\frac{398{,}600 \times 5{,}460.9^2}{4\pi^2}\right)^{1/3} = 6{,}702.5\,\text{km}$$
 
-That's the 75 km we guessed. The chaser slowed down at the burn point, so that's the phasing orbit's highest point, its apoapsis, at 6,778 km. The two apsides span the major axis, $2a_\text{ph}$, so the periapsis is at $2 \times 6{,}702.5 - 6{,}778 = 6{,}627\,\text{km}$, which is 249 km up. That's low, but for two laps the drag is tolerable.
+That's the 75 km we guessed. The chaser slowed down at the burn point, so that's the phasing orbit's highest point, its apoapsis, at 6,778 km. The two apsides span the major axis, $2a_\text{ph}$, so the periapsis is at $2 \times 6{,}702.5 - 6{,}778 = 6{,}627\,\text{km}$, which is 249 km up. That's low, but tolerable for two laps.
 
 Last, the burns. The speed at apoapsis comes from the [[vis-viva-equation|vis-viva equation]], $v^2 = \mu\,(2/r - 1/a)$ ([derived here](lesson:vis-viva)):
 
@@ -83,49 +116,6 @@ I've kept an extra digit because we're about to subtract two nearly equal number
 
 If we allow more laps, the phasing orbit lies closer to the original circle, so the burns are cheaper and the periapsis safer, and we pay in time. Real missions take between a few hours and two days over this phase.
 :::
-
-A phasing orbit is for two spacecraft sharing an orbit. If the chaser is instead in a *different* circular orbit, a little lower than the target's, it needs no phasing orbit at all, because it gains on the target steadily. Each spacecraft sweeps out angle at its own [[mean-motion|mean motion]], $n = 2\pi/T = \sqrt{\mu/r^3}$, the lower one faster, so the angle between them changes at the difference, $n_1 - n_2$. The chaser has lapped the target once when that difference has added up to a full turn, $2\pi$, and the time this takes is the [[synodic-period]]:
-
-$$T_\text{syn} = \frac{2\pi}{|n_1 - n_2|}$$
-
-Try it on a crew vehicle 50 km below the space station. Since $n \propto r^{-3/2}$, a small fractional drop in radius raises the mean motion by one and a half times that fraction, here $1.5 \times 50/6{,}778$, about 1.1%. So each orbit the vehicle goes 1.1% of a turn, about 4°, further than the station, and it laps the station after some 90 orbits, in under six days. The same relation, applied to the Earth and Mars going around the Sun, sets the 26-month interval between [Mars launch windows](lesson:interplanetary).
-
-```problem
-id: catch-up-time
-level: 1
-cases:
-  - {body: Earth, mu: 398600, R: 6378}
-  - {body: Mars, mu: 42830, R: 3390}
-params:
-  z2: {range: [350, 500], step: 10}
-  dz: {range: [10, 60], step: 5}
-  th: {range: [5, 40], step: 5}
-derived:
-  z1: z2 - dz
-  n1: sqrt(mu / (R + z1)^3)
-  n2: sqrt(mu / (R + z2)^3)
-  dn: n1 - n2
-  t: rad(th) / dn
-  th_h: t / 3600
-prompts:
-  - |
-    Around {{body}} ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$), a chaser is in a circular orbit at ${{z1}}\,\text{km}$ and its target is in a circular orbit at ${{z2}}\,\text{km}$, ${{th}}°$ ahead. How many hours pass before the chaser has caught up in angle?
-  - |
-    A spacecraft orbits {{body}} ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$) in a circular orbit ${{dz}}\,\text{km}$ below a target at ${{z2}}\,\text{km}$. The target leads by ${{th}}°$. How long, in hours, does the lower spacecraft take to close the gap?
-answer: th_h
-unit: h
-hints:
-  - The lower orbit goes around faster. Its mean motion, $n = \sqrt{\mu/r^3}$, is the larger of the two.
-  - The gap in angle closes at the rate $n_1 - n_2$, in radians per second.
-solution: |
-  The lower orbit goes around faster, so find both mean motions, measuring each radius from the center of {{body}}:
-
-  $$n_1 = \sqrt{\frac{\mu}{({{R}} + {{z1}})^3}} = {{n1:e4}}\,\text{rad/s}, \qquad n_2 = \sqrt{\frac{\mu}{({{R}} + {{z2}})^3}} = {{n2:e4}}\,\text{rad/s}$$
-
-  The chaser gains on the target at the difference, $n_1 - n_2 = {{dn:e4}}\,\text{rad/s}$. (The two are nearly equal, so subtract before you round.) The gap is in degrees, so turn it into radians to match, and divide:
-
-  $$t = \frac{\theta}{n_1 - n_2} = \frac{ {{th}}° \times \pi/180}{ {{dn:e4}} } \approx {{t:4}}\,\text{s} = {{th_h:3}}\,\text{h}$$
-```
 
 ```problem
 id: phasing-dv
@@ -171,6 +161,106 @@ solution: |
   On the circle the chaser has $v = \sqrt{\mu/r} = {{v:5}}\,\text{km/s}$. The two speeds are nearly equal, so keep all the digits your calculator has until you've subtracted them. Each burn is $v - v_a$, and it's paid twice, retrograde going in and prograde coming out, so the two together cost ${{dv:3}}\,\text{m/s}$.
 ```
 
+```problem
+id: fewest-laps
+level: 3
+params:
+  th: {range: [16, 60], step: 1}
+  z: {range: [180, 260], step: 10}
+  m: {range: [9, 14], step: 0.5}
+  p: {range: [200, 600], step: 20}
+derived:
+  mu: 398600
+  r: 6778
+  v: 1000 * sqrt(mu / r)
+  a1: (r + 6378 + z) / 2
+  q1: (a1 / r)^1.5
+  g1: 360 * (1 - q1)
+  mkg: 1000 * m
+  mend: mkg - p
+  dv: 2900 * ln(mkg / mend)
+  half: dv / 2
+  va: v - half
+  vak: va / 1000
+  a2: 1 / (2 / r - vak^2 / mu)
+  q2: (a2 / r)^1.5
+  g2: 360 * (1 - q2)
+  g: min(g1, g2)
+  x: th / g
+  k1: ceil(th / g1)
+  k2: ceil(th / g2)
+  k: ceil(x)
+  rem: x - floor(x)
+require: [rem > 0.08, rem < 0.92, k1 != k2, k > 1]
+prompt: |
+  A cargo ship and the space station are in the same 400 km circular orbit ($r = 6{,}778\,\text{km}$, Earth's radius $6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$), and the station is ${{th}}°$ ahead. The ship's mass is ${{m}}\,\text{t}$, its thrusters have $v_e = 2{,}900\,\text{m/s}$, and ${{p}}\,\text{kg}$ of its propellant is set aside for catching up. Because of the drag, it's never allowed below an altitude of ${{z}}\,\text{km}$.
+
+  It will make one burn to start the chase and one, at the same place, to end it, a whole number of laps later. The crew would like their cargo soon. What's the smallest number of laps that works?
+answer: k
+abs: 0.2
+hints:
+  - Two things limit how much the ship can gain on the station in one lap. Work out each of them by itself.
+  - Both limits fix the size of the lower orbit. One does it through the lowest point, and the other through the speed right after the first burn, which vis-viva turns into a semi-major axis.
+  - "The propellant becomes a $\\Delta v$ through [the rocket equation](lesson:rocket-equation), and it has to pay for two equal burns."
+solution: |
+  The lower the ship drops, the more it gains per lap, so the question is how far it may drop. Two things stop it, the air and the propellant, and we need the degrees per lap that each allows.
+
+  **The air.** The burn point is the top of the lower orbit, at $6{,}778\,\text{km}$, and the bottom may be no lower than $6{,}378 + {{z}}\,\text{km}$. Half the sum is the semi-major axis, $a = {{a1:.1f}}\,\text{km}$. Its period is $(a/r)^{3/2} = {{q1:.5f}}$ of the station's, so the ship gains $360° \times (1 - {{q1:.5f}}) \approx {{g1:3}}°$ in a lap.
+
+  **The propellant.** It's worth $\Delta v = 2{,}900 \times \ln({{mkg}}/{{mend}}) \approx {{dv:.1f}}\,\text{m/s}$, and half of that, ${{half:.1f}}\,\text{m/s}$, is all the first burn may use. That slows the ship from ${{v:.1f}}$ to ${{va:.1f}}\,\text{m/s}$, and vis-viva gives
+
+  $$\frac1a = \frac2r - \frac{v^2}{\mu} \quad\Longrightarrow\quad a \approx {{a2:.1f}}\,\text{km}$$
+
+  Now $(a/r)^{3/2} = {{q2:.5f}}$, a gain of about ${{g2:3}}°$ in a lap.
+
+  The ship has to respect both, so it can gain at most ${{g:3}}°$ a lap, and ${{th}}°$ takes ${{th}}/{{g:3}} \approx {{x:3}}$ laps. It has to be a whole number, and rounding down would break the limit, so it's ${{k}}$. With ${{k}}$ laps the ship doesn't have to drop quite as far as the limit allows.
+```
+
+## When the chaser starts in a lower orbit
+
+A phasing orbit is for two spacecraft sharing an orbit. If the chaser is instead in a *different* circular orbit, a little lower than the target's, it needs no phasing orbit at all, because it gains on the target steadily. Each spacecraft sweeps out angle at its own [[mean-motion|mean motion]], $n = 2\pi/T = \sqrt{\mu/r^3}$, the lower one faster, so the angle between them changes at the difference, $n_1 - n_2$. The chaser has lapped the target once when that difference has added up to a full turn, $2\pi$, and the time this takes is the [[synodic-period]]:
+
+$$T_\text{syn} = \frac{2\pi}{|n_1 - n_2|}$$
+
+Try it on a crew vehicle 50 km below the space station. Since $n \propto r^{-3/2}$, a small fractional drop in radius raises the mean motion by one and a half times that fraction, here $1.5 \times 50/6{,}778$, about 1.1%. So each orbit the vehicle goes 1.1% of a turn, about 4°, further than the station, and it laps the station after some 90 orbits, in under six days. The same relation, applied to the Earth and Mars going around the Sun, sets the 26-month interval between [Mars launch windows](lesson:interplanetary).
+
+```problem
+id: catch-up-time
+level: 1
+cases:
+  - {body: Earth, mu: 398600, R: 6378}
+  - {body: Mars, mu: 42830, R: 3390}
+params:
+  z2: {range: [350, 500], step: 10}
+  dz: {range: [10, 60], step: 5}
+  th: {range: [5, 40], step: 5}
+derived:
+  z1: z2 - dz
+  n1: sqrt(mu / (R + z1)^3)
+  n2: sqrt(mu / (R + z2)^3)
+  dn: n1 - n2
+  t: rad(th) / dn
+  th_h: t / 3600
+prompts:
+  - |
+    Around {{body}} ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$), a chaser is in a circular orbit at ${{z1}}\,\text{km}$ and its target is in a circular orbit at ${{z2}}\,\text{km}$, ${{th}}°$ ahead. How many hours pass before the chaser has caught up in angle?
+  - |
+    A spacecraft orbits {{body}} ($R = {{R}}\,\text{km}$, $\mu = {{mu}}\,\text{km}^3/\text{s}^2$) in a circular orbit ${{dz}}\,\text{km}$ below a target at ${{z2}}\,\text{km}$. The target leads by ${{th}}°$. How long, in hours, does the lower spacecraft take to close the gap?
+answer: th_h
+unit: h
+hints:
+  - The lower orbit goes around faster. Its mean motion, $n = \sqrt{\mu/r^3}$, is the larger of the two.
+  - The gap in angle closes at the rate $n_1 - n_2$, in radians per second.
+solution: |
+  The lower orbit goes around faster, so find both mean motions, measuring each radius from the center of {{body}}:
+
+  $$n_1 = \sqrt{\frac{\mu}{({{R}} + {{z1}})^3}} = {{n1:e4}}\,\text{rad/s}, \qquad n_2 = \sqrt{\frac{\mu}{({{R}} + {{z2}})^3}} = {{n2:e4}}\,\text{rad/s}$$
+
+  The chaser gains on the target at the difference, $n_1 - n_2 = {{dn:e4}}\,\text{rad/s}$. (The two are nearly equal, so subtract before you round.) The gap is in degrees, so turn it into radians to match, and divide:
+
+  $$t = \frac{\theta}{n_1 - n_2} = \frac{ {{th}}° \times \pi/180}{ {{dn:e4}} } \approx {{t:4}}\,\text{s} = {{th_h:3}}\,\text{h}$$
+```
+
 ## A frame that moves with the target
 
 Once the chaser is within a few tens of kilometers, angles and periods stop being the handy way to describe things. What the crew and the people planning the approach want is the view from the target: where the chaser is relative to it, and how that's changing.
@@ -187,11 +277,32 @@ We can guess the form before doing any algebra. At the target, gravity and the c
 
 We'll take the three directions in turn, with $r$ the target's radius. In a circular orbit gravity supplies the centripetal acceleration and $v = nr$, so $\mu/r^2 = v^2/r = n^2r$, or $\mu/r^3 = n^2$, which lets us write everything in terms of $n$.
 
-*Up.* Put the chaser a height $x$ above the target. Gravity there is weaker, $\mu/(r+x)^2$, and for $x$ much smaller than $r$ the [[binomial-approximation|binomial approximation]], $(1 + x/r)^{-2} \approx 1 - 2x/r$, tells us by how much:
+*Up.* Put the chaser a height $x$ above the target, at rest in our turning frame. At the target's own height the pull of gravity and the centrifugal acceleration are both $n^2r$, and they cancel. Up here both have changed a little.
+
+:::think
+Find what's left over: the net acceleration of the chaser along $x$, counting up as positive, to first order in $x$. You'll want the [[binomial-approximation|binomial approximation]], $(1 + x/r)^{-2} \approx 1 - 2x/r$.
+
+```formula
+lhs: \ddot x
+answer: 3 * n^2 * x
+vars: [n, x]
+catch:
+  - answer: 2 * n^2 * x
+    say: That's the change in gravity. The centrifugal acceleration depends on the distance from the axis, and that has changed too.
+  - answer: n^2 * x
+    say: Both changes push the same way. Check the sign of the one from gravity, or whether you've left it out.
+  - answer: -3 * n^2 * x
+    say: The size is right. Is gravity stronger or weaker up there?
+```
+
+---
+
+Gravity at that height is weaker, $\mu/(r+x)^2$, and for $x$ much smaller than $r$ the binomial approximation tells us by how much:
 
 $$\frac{\mu}{(r+x)^2} = \frac{\mu}{r^2}\left(1 + \frac{x}{r}\right)^{-2} \approx n^2r\left(1 - \frac{2x}{r}\right) = n^2r - 2n^2x$$
 
 So the downward pull has fallen by $2n^2x$. Meanwhile the centrifugal acceleration, $n^2$ times the distance from the axis, has grown from $n^2r$ to $n^2(r + x)$, which is up by $n^2x$. Both changes push the chaser up, by $3n^2x$ in all.
+:::
 
 *Along the track.* Now put the chaser a distance $y$ ahead. It's at nearly the same distance from the center, so gravity is nearly as strong, but its direction has changed: the line to the center is tilted back toward the target by the small angle $y/r$. So gravity, $n^2r$ along that line, has a component $n^2r \times y/r = n^2y$ back toward the target, $-n^2y$ in our coordinates. The centrifugal force points outward along the same tilted line and has the opposite component, $+n^2y$. They cancel, as they must, since a point a little ahead on the same circular orbit is as good a place to be as the target's own.
 
@@ -249,11 +360,34 @@ The along-track equation, $\ddot y + 2n\dot x = 0$, is the derivative of somethi
 
 $$\begin{aligned} \ddot x &= 3n^2 x + 2n(C - 2nx) \\ \Longrightarrow\quad \ddot x + n^2 x &= 2nC \end{aligned}$$
 
-That's a harmonic oscillator at the orbital rate, with a constant push on the right, and the constant only moves the center of the swing to where $n^2x = 2nC$. So the height swings once per orbit about $\bar x = 2C/n$, and meanwhile the along-track speed $\dot y = C - 2nx$ averages
+That's a harmonic oscillator at the orbital rate, with a constant push on the right, and the constant only moves the center of the swing to where $n^2x = 2nC$. So the height swings once per orbit about $\bar x = 2C/n$. And all the while the chaser is moving along the track at $\dot y = C - 2nx$.
+
+:::think
+What does that along-track speed come to on average, over a whole number of orbits?
+
+```formula
+lhs: \overline{\dot y}
+answer: -3 * C
+vars: [C, n]
+catch:
+  - answer: C
+    say: That's the speed at the moments when the chaser is level with the target. How high is it on average?
+  - answer: 3 * C
+    say: The size is right. Do the subtraction again and watch the sign.
+  - answer: -C
+    say: Check the mean height. The swing is centered on 2C/n.
+  - answer: -4 * C
+    say: That's the part that comes from the height. There's another term.
+```
+
+---
+
+The swing spends as much time above its center as below it, so on average the height is just $\bar x = 2C/n$. Put that into $\dot y = C - 2nx$:
 
 $$\overline{\dot y} = C - 2n\cdot\frac{2C}{n} = -3C$$
+:::
 
-So the chaser drifts only if $C \neq 0$, at the steady rate $-3C$, which over one orbit of $2\pi/n$ is $-6\pi C/n$. The closed-form solution agrees: its terms in $nt$ in $y$ are $-6nx_0t - 3\dot y_0t = -3Ct$.
+So the chaser drifts only if $C \neq 0$, at the steady rate $-3C$. The closed-form solution agrees: its terms in $nt$ in $y$ are $-6nx_0t - 3\dot y_0t = -3Ct$.
 
 Three cases, drawn together in a figure further on, cover nearly everything we need. First, a chaser in a circular orbit of its own a distance $\Delta x$ below the target. That's $x_0 = -\Delta x$, and since a lower orbit goes around faster, it moves forward relative to the target, at $\dot y_0 = \tfrac32 n\Delta x$ (the $\tfrac32$ is explained in a moment). Then $C = \tfrac32 n\Delta x - 2n\Delta x = -\tfrac12 n\Delta x$, so the mean height $2C/n = -\Delta x$ is right where the chaser already is, and its height doesn't swing at all. It slides forward at $-3C = \tfrac32 n\Delta x$, gaining $3\pi\,\Delta x$ every orbit: 9.4 km per lap for a chaser one kilometer lower.
 
@@ -285,9 +419,105 @@ solution: |
   Kepler's third law gives the same thing: lowering the radius by the fraction $\Delta x/r$ raises the mean motion by the fraction $\tfrac32\,\Delta x/r$, and over one orbit that adds up to $3\pi\,\Delta x$ of arc.
 ```
 
+```problem
+id: burn-from-below
+level: 3
+params:
+  dx: {range: [4, 15], step: 1}
+  k: {range: [6, 12], step: 0.5}
+  miss: {range: [0.4, 1.2], step: 0.1}
+derived:
+  D: round(k * dx)
+  n: 0.001131
+  lead: 3 * pi * dx / 4
+  rate: 1.5 * n * dx
+  rem: D - lead
+  wait: rem / rate
+  waitm: wait / 60
+  slack: miss / rate
+prompt: |
+  The last big burn of many a rendezvous is made from below. The chaser is in a circular orbit a height $\Delta x$ below the target's, and it's sliding forward underneath. At the right moment it burns forward, once, just hard enough to be level with the target half an orbit later. If the moment was right, the target is there.
+steps:
+  - ask: |
+      How far does the chaser gain on the target, along the track, during that half orbit?
+    lhs: \text{gain}
+    answer: 3 * pi * dx / 4
+    vars: [dx]
+    symbols: {dx: \Delta x}
+    catch:
+      - {answer: 3 * pi * dx, say: "That's a whole orbit spent on the lower circle. The coast lasts half an orbit, and the chaser is climbing all the way."}
+      - {answer: 3 * pi * dx / 2, say: "That's half an orbit at the full depth. The chaser is climbing all the way. How far below the target is it on average?"}
+    hints:
+      - The height swings from $-\Delta x$ to $0$ and would go on swinging between them. So what's its mean, and what does that make $C$?
+      - The mean height is $2C/n$ and the drift is $-3C$.
+    solution: |
+      The burn is the lowest point of the swing and the arrival is the highest, so the height swings between $-\Delta x$ and $0$ about a mean of $-\tfrac12\Delta x$. The mean is $2C/n$, so $C = -\tfrac14 n\,\Delta x$, and the drift is
+
+      $$-3C = \tfrac34\,n\,\Delta x$$
+
+      Half an orbit lasts $\pi/n$. In half a swing, from bottom to top, the height is below its mean for as long as it's above it, so the average speed is just the drift, and the gain is
+
+      $$\tfrac34\,n\,\Delta x \times \frac{\pi}{n} = \frac{3\pi}{4}\,\Delta x$$
+
+      That's a quarter of what a whole orbit on the lower circle would gain: half the time, at half the depth.
+  - ask: |
+      The chaser is ${{dx}}\,\text{km}$ below and ${{D}}\,\text{km}$ behind, measured along the orbit, and $n = 1.131\times10^{-3}\,\text{rad/s}$. In how many minutes should it burn?
+    answer: waitm
+    unit: min
+    tolerance: 0.03
+    hints:
+      - How far behind should it be at the moment of the burn?
+      - Until then it's on the lower circle, moving forward at $\tfrac32 n\,\Delta x$.
+    solution: |
+      At the burn the target should be ahead by exactly what the coast will gain, $\tfrac34\pi \times {{dx}} \approx {{lead:.1f}}\,\text{km}$. Right now it's ${{D}}\,\text{km}$ ahead, so there are ${{rem:.1f}}\,\text{km}$ to use up first, on the lower circle, at
+
+      $$\tfrac32\,n\,\Delta x = 1.5 \times 1.131\times10^{-3} \times {{dx}} \approx {{rate:4}}\,\text{km/s}$$
+
+      That takes ${{wait:4}}\,\text{s}$, or about ${{waitm:3}}$ minutes.
+  - ask: |
+      The crew can deal with an arrival up to ${{miss}}\,\text{km}$ ahead of the target or behind it, and no more. By how many seconds can the burn be early or late?
+    answer: slack
+    unit: s
+    tolerance: 0.03
+    hints:
+      - If the burn is late, the chaser has gone on sliding forward in the meantime. The coast is the same as before.
+    solution: |
+      The coast gains the same distance whenever it starts. So a late burn puts the arrival ahead by however far the chaser slid while it waited, at ${{rate:4}}\,\text{km/s}$:
+
+      $$\frac{ {{miss}} }{ {{rate:4}} } \approx {{slack:3}}\,\text{s}$$
+
+      That's a comfortable margin for a computer, and not for somebody looking for a checklist. Starting from half the depth would double it, because the chaser would be sliding half as fast.
+```
+
 ## Pushing off from the target
 
-The second case is the one that caught out Gemini 4. Everything hangs on the constant $C = \dot y_0 + 2nx_0$ from the last page: the height swings about $\bar x = 2C/n$, and the chaser drifts along the track at $-3C$. Now let the chaser start at the target, at rest relative to it, and fire a small burn forward, so $\dot y_0 = \Delta v$, $x_0 = 0$ and $C = \Delta v$. Your hands say it should move ahead. But the height swings about $\bar x = 2\Delta v/n$, starting from zero, so half an orbit after the burn the chaser is $4\Delta v/n$ above the target. And the drift, $-3C$, is *backward*: each orbit the chaser comes back down to the target's height $6\pi\Delta v/n$ further *behind* it.
+The second case is the one that caught out Gemini 4. Everything hangs on the constant $C = \dot y_0 + 2nx_0$ from the last page: the height swings about $\bar x = 2C/n$, and the chaser drifts along the track at $-3C$. Now let the chaser start at the target, at rest relative to it, and fire a small burn forward, so $\dot y_0 = \Delta v$, $x_0 = 0$ and $C = \Delta v$. Your hands say it should move ahead.
+
+:::think
+Where is it along the track one full orbit after the burn? Count ahead of the target as positive.
+
+```formula
+lhs: y
+answer: -6 * pi * dv / n
+vars: [dv, n]
+symbols: {dv: \Delta v}
+catch:
+  - answer: 6 * pi * dv / n
+    say: The distance is right. Which way does a chaser with a positive C drift?
+  - answer: -3 * dv
+    say: That's how fast it drifts. How long does an orbit last, in terms of n?
+  - answer: 2 * pi * dv / n
+    say: That's the push carried on for a whole orbit, as if nothing else acted. The average speed isn't the speed it started with.
+```
+
+---
+
+The drift is $-3C = -3\Delta v$, which is *backward*, and an orbit lasts $2\pi/n$. So
+
+$$y = -3\Delta v \times \frac{2\pi}{n} = -\frac{6\pi\,\Delta v}{n}$$
+
+Meanwhile the height swings about $\bar x = 2\Delta v/n$, starting from zero, so half an orbit after the burn the chaser is $4\Delta v/n$ above the target. Each orbit it comes back down to the target's height, $6\pi\Delta v/n$ further *behind* it.
+:::
 
 That's what happened on Gemini 4. Thrusting toward the stage raised the capsule's orbit and lengthened its period, so the capsule climbed above the stage and fell behind it, and from the cockpit the stage seemed to sink and pull away. Pushing harder only made the drift bigger, since it grows in proportion to $\Delta v$.
 
@@ -352,7 +582,14 @@ type: expression
 level: 2
 vars: {T: [5000, 7000], dv: [0.0001, 0.002]}
 prompt: |
-  Show that the along-track distance a spacecraft falls behind in each orbit after a small prograde impulse `dv` can be written in terms of `dv` and the orbital period `T` alone. Write that distance.
+  A small prograde impulse $\Delta v$ makes a spacecraft fall behind its target in every orbit. Write the distance it loses along the track per orbit in terms of $\Delta v$ and the orbital period $T$ alone.
+lhs: \text{distance per orbit}
+symbols: {dv: \Delta v}
+catch:
+  - answer: T * dv
+    say: That's the push carried on for a whole orbit. The average drift is faster than the push.
+  - answer: 3 * T * dv / (2 * pi)
+    say: Check the step from n to T. The factors of pi should cancel.
 answer: 3 * T * dv
 answerTex: 3\,T\,\Delta v
 solution: |
@@ -407,13 +644,161 @@ solution: |
   To catch something ahead, the chaser first burns **retrograde**. That drops it into a slightly lower orbit, which goes around faster, and the shorter period carries it forward; when it arrives, it burns prograde to stop. Close in, radial burns move it along the track without leaving a drift. Pointing at the target and thrusting works only when the time to get there is short compared with an orbit, which in practice means the last hundred meters or so, with small corrections all the way in.
 ```
 
+```problem
+id: finish-the-hop
+level: 1
+params:
+  D: {range: [1200, 2800], step: 100}
+  E: {range: [200, 600], step: 50}
+derived:
+  L: D - E
+  n: 0.001131
+  dv: L * n / 4
+  tot: 2 * dv
+prompt: |
+  This one is half done, and you finish it.
+
+  A cargo ship is holding on the V-bar ${{D}}\,\text{m}$ behind the space station, where $n = 1.131\times10^{-3}\,\text{rad/s}$. It has been told to move up to a hold point ${{E}}\,\text{m}$ behind the station and stop there. Radial burns leave no drift, so the plan is to hop: one radial burn to leave and one more, half an orbit later, to stop.
+
+  **First,** the direction. A push up sends the ship around an ellipse that lies behind its starting point. A push down does the same thing in the mirror, and the ellipse lies ahead. So it pushes down.
+
+  **Second,** the size. Half an orbit after a radial push $\Delta v$ the ship is at the far end of its ellipse, $4\Delta v/n$ along the track, and that has to be ${{D}} - {{E}} = {{L}}\,\text{m}$:
+
+  $$\Delta v = \frac{n \times {{L}}}{4} \approx {{dv:3}}\,\text{m/s}$$
+
+  **Third,** at that moment the ship is at the hold point. How fast is it moving there, and in which direction? Work that out, and then say what the whole hop costs.
+answer: tot
+unit: m/s
+hints:
+  - After a push down, the height is $x = -(\Delta v/n)\sin nt$ and the along-track speed is $\dot y = -2nx$. Find both velocities at $nt = \pi$.
+solution: |
+  Take the along-track speed first. It's $-2nx$, and half an orbit after the push the ship is level with the station again, $x = 0$, so it isn't moving along the track at all.
+
+  The vertical speed is the derivative of $x = -(\Delta v/n)\sin nt$, which is $\dot x = -\Delta v\cos nt$. At the start that's the push down, $-\Delta v$. At $nt = \pi$ it's $+\Delta v$: the ship comes up through the hold point just as fast as it went down.
+
+  To stop there it needs a second burn of the same size, downward again, and the hop costs $2 \times {{dv:3}} \approx {{tot:3}}\,\text{m/s}$.
+
+  If that second burn never comes, the ship goes on around its ellipse and is back where it started half an orbit later. That's worth a good deal to the people on the station.
+```
+
+```problem
+id: tool-adrift
+level: 2
+cases:
+  - {way: toward the rear, s: 1, side: ahead of, drift: forward, push: backward}
+  - {way: "forward, along the direction of flight", s: -1, side: behind, drift: back, push: forward}
+params:
+  u: {range: [0.1, 0.5], step: 0.05}
+  al: {range: [2, 14], step: 1}
+  m: {range: [1.5, 4], step: 0.5}
+derived:
+  n: 0.001131
+  w: u * sind(al)
+  size: 6 * pi * w / n
+  y: s * size
+prompt: |
+  During a spacewalk a ${{m}}\,\text{kg}$ tool gets loose beside the space station, where $n = 1.131\times10^{-3}\,\text{rad/s}$. The helmet camera shows it leaving at ${{u}}\,\text{m/s}$, almost straight up, away from the Earth. Its path is tilted ${{al}}°$ from the vertical, {{way}}.
+
+  The flight director remembers that whatever leaves the station tends to come back, and wants to know where the tool will be one orbit from now. How far from the station will it be along the track, in meters? Make it positive if it's ahead of the station and negative if it's behind.
+answer: y
+unit: m
+tolerance: 0.03
+hints:
+  - Split the velocity into a radial part and an along-track part. What does each of them do in one orbit?
+solution: |
+  Split the velocity. Most of it is radial, and a radial push goes around its closed ellipse and is back at the station after one orbit, whatever its size. So it doesn't matter here.
+
+  The rest is along the track, ${{u}} \times \sin {{al}}° \approx {{w:3}}\,\text{m/s}$ {{push}}. It's a small part of the speed, but it's the part that drifts, by $6\pi\,\Delta v/n$ in each orbit and the opposite way to the push:
+
+  $$\frac{6\pi \times {{w:3}} }{1.131\times10^{-3}} \approx {{size:3}}\,\text{m}$$
+
+  A {{push}} push drifts {{drift}}, so after one orbit the tool is back at the station's height and ${{size:3}}\,\text{m}$ {{side}} it. The mass doesn't come into it.
+
+  A tool that left exactly straight up would arrive back at the station in 92.6 minutes, at the speed it left with. I'd want the camera's angle measured carefully.
+```
+
 ## Approaching: V-bar and R-bar
 
 The last few kilometers are [[proximity-operations]], flown slowly and under safety rules: approach corridors, hold points at which the crew and the ground check every system before going on, and trajectories chosen so that if the chaser lost its thrusters it would drift harmlessly away rather than into the target. There are two standard ways in, and the free-drift cases say why each works.
 
 A [[v-bar-approach]] comes in along the target's direction of flight. Every point on the V-bar is an equilibrium, so the chaser can hold at any distance without spending propellant, and then close with small along-track pushes. But we've seen what an along-track push does: it takes the chaser off the line, a forward push lifting it, so each one has to be trimmed with small radial burns. Vehicles that dock at the station's forward- or aft-facing ports finish their approach along the V-bar.
 
-An **R-bar approach** rises toward the target from directly below. Holding position there isn't free. Below the target $x$ is negative, so the $3n^2x$ term in the radial equation, $\ddot x = 2n\dot y + 3n^2x$, pulls the chaser down, and it takes continuous small thrust to stay put. But that term is also what makes the approach safe. A chaser below the target that stops thrusting drifts away *ahead and below* rather than into the target (put $x_0 < 0$ and no velocity into the free-drift solution and you'll see it), and as it climbs, the same downward pull brakes it. Cargo vehicles that are captured by the station's robotic arm, such as Cygnus, have used this approach.
+An **R-bar approach** rises toward the target from directly below. Holding position there isn't free. Below the target $x$ is negative, so the $3n^2x$ term in the radial equation, $\ddot x = 2n\dot y + 3n^2x$, pulls the chaser down, and it takes continuous small thrust to stay put. But that term is also why people like the approach.
+
+:::think
+A cargo ship is holding still 200 m directly below the station when all its thrusters quit. Where does it go over the next orbit? Find $C = \dot y_0 + 2nx_0$ first.
+
+---
+
+It has no velocity and $x_0 = -200\,\text{m}$, so $C = 2nx_0$, which is negative. Its height swings about $2C/n = 4x_0$, which is 800 m below the station, and since it starts 200 m below, it swings between 200 m and 1,400 m below and never comes any higher than it was. The drift is $-3C = -6nx_0$, forward, and over an orbit of $2\pi/n$ that's $-12\pi x_0$, about 7.5 km ahead. So it drops, runs ahead and is gone, without anybody having to do anything.
+:::
+
+It helps on the way in, too. As the ship climbs, the same downward pull brakes it, so it hardly needs to fire its thrusters at the station to slow down. Cargo vehicles that are captured by the station's robotic arm, such as Cygnus, have used this approach.
+
+```problem
+id: if-it-quits
+level: 3
+params:
+  d: {range: [120, 300], step: 10}
+  s: {range: [20, 60], step: 5}
+derived:
+  n: 0.001131
+  room: d - s
+  th: acos(0.75)
+  sn: sin(th)
+  c: 4 * sn - 3 * th
+  u: room * n / c
+  t: th / n / 60
+prompt: |
+  A crew vehicle is coming in along the V-bar from behind the station, dead level with the docking port. Its computer trims it with small burns the whole way, so that it moves straight along the line at a steady speed. Here $n = 1.131\times10^{-3}\,\text{rad/s}$.
+
+  The safety people have one rule. If every thruster stopped working, at any moment, the vehicle must turn back by itself before it's within ${{s}}\,\text{m}$ of the port, measured along the track. What's the fastest it may be going when it's ${{d}}\,\text{m}$ out?
+answer: u
+unit: m/s
+tolerance: 0.03
+hints:
+  - From the moment the thrusters stop it's in free drift, with a forward velocity and nothing else. Use the closed-form solution for $y$.
+  - It gets closest along the track at the moment its forward speed has dropped to zero.
+solution: |
+  When the thrusters stop, the vehicle is on the V-bar moving forward at some speed $u$, which is the forward push all over again. In the long run it falls behind, so it's safe in the end. But it does go forward first, and the question is how far. The closed-form solution with only $\dot y_0 = u$, measured from where it was, is
+
+  $$y = \frac{u}{n}\,(4\sin nt - 3nt)$$
+
+  It's farthest forward when $\dot y = u\,(4\cos nt - 3) = 0$, so $\cos nt = \tfrac34$ and $nt = {{th:4}}\,\text{rad}$, about ${{t:3}}$ minutes after the failure. There $\sin nt = {{sn:4}}$, and
+
+  $$y_{\max} = \frac un\,(4 \times {{sn:4}} - 3 \times {{th:4}}) \approx {{c:4}}\,\frac un$$
+
+  It has ${{d}} - {{s}} = {{room}}\,\text{m}$ to turn around in, so
+
+  $$u = \frac{ {{room}} \times 1.131\times10^{-3} }{ {{c:4}} } \approx {{u:3}}\,\text{m/s}$$
+
+  The limit shrinks in proportion to the room that's left, so the vehicle has to keep slowing down as it comes in. For the last stretch, inside ${{s}}\,\text{m}$, this rule can't be kept at all, and there the vehicle needs thrusters that can't all fail at once.
+```
+
+```problem
+id: which-way-in
+type: self
+level: 2
+prompt: |
+  A new cargo ship will be caught by the space station's robotic arm. On the way in it has to stop $250\,\text{m}$ out for 45 minutes while the ground checks it over. Close to the station it mustn't fire its main thrusters toward the station, because the exhaust would strike the solar panels.
+
+  A colleague writes: "Bring it in along the V-bar from behind. Holding there is free, and holding underneath burns propellant all the time."
+
+  Write your reply. Say which way you'd bring it in, how many meters per second the hold underneath would really cost ($n = 1.131\times10^{-3}\,\text{rad/s}$), and where the ship goes if its thrusters quit during the hold, for each of the two ways.
+rubric:
+  - Gets the cost of holding below from $3n^2x$ over 45 minutes, about $2.6\,\text{m/s}$, and says whether that's a lot
+  - Says that a ship holding on the V-bar stays where it is, plus any drift from the speed it had left, and that one holding below drops and runs ahead
+  - Uses the exhaust rule. Coming along the V-bar the ship has to brake by firing toward the station, and from below the downward pull does the braking
+  - Picks one and gives the reason
+solution: |
+  "You're right that holding underneath isn't free, so I worked it out. At $250\,\text{m}$ below, the pull away from the station is $3n^2x = 3 \times (1.131\times10^{-3})^2 \times 250 \approx 9.6\times10^{-4}\,\text{m/s}^2$. Over 45 minutes that's about $2.6\,\text{m/s}$, which is small next to the $80$ or $90\,\text{m/s}$ a ship can spend on phasing.
+
+  "I'd bring it in from below. On the V-bar it has to stop itself by firing toward the station, and that's the one thing it mustn't do. From below, the same pull that costs us the $2.6\,\text{m/s}$ slows the ship as it climbs, and the thrust that holds it there points its exhaust at the Earth.
+
+  "If the thrusters quit during the hold underneath, the ship drops and runs ahead, kilometers away within an orbit. On the V-bar it would sit where it is, or creep one way or the other on whatever small speed it had left, and we'd have a dead ship $250\,\text{m}$ away and no way to move it."
+
+  I'd accept the V-bar from somebody who had an answer to the exhaust, such as thrusters canted to the side. Crew vehicles do come in that way.
+```
 
 :::aside[Dr. Rendezvous]
 Buzz Aldrin's 1963 doctoral thesis at MIT was on piloting an orbital rendezvous by line of sight. On Gemini 12, when the radar failed, he worked the final approach with a sextant, charts and the methods he had written down.

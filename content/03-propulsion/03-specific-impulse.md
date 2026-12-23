@@ -2,7 +2,7 @@
 id: specific-impulse
 title: Specific Impulse and Propellant Choices
 summary: What specific impulse is, how it is measured, where its value comes from (the energy in each kilogram of propellant), and what each propellant family gives up for it.
-minutes: 45
+minutes: 105
 prereqs:
   - rocket-equation
 exercises:
@@ -12,8 +12,16 @@ objectives:
   - Convert specific impulse to exhaust velocity and back, and say why it is quoted in seconds
   - Explain how specific impulse is measured on a test stand, for a liquid engine and for a solid motor, and why sea-level and vacuum values differ
   - Estimate the highest specific impulse a propellant could give from the energy it releases per kilogram, and say why real engines fall short of it
-  - Describe the propellant families (cold gas, monopropellant, bipropellant, solid, electric) and compare them by $I_{sp}$ and by density
-  - Explain the trade between thrust and efficiency
+  - Choose a propellant family (cold gas, monopropellant, bipropellant, solid, electric) for a given job, weighing $I_{sp}$ against density and storage
+  - Explain the trade between thrust and efficiency, and work out what it costs in time
+practice:
+  - finish-the-thrust-curve
+  - tank-volume
+  - too-good-a-brochure
+  - does-hydrogen-fit
+  - lox-meter
+  - slow-climb
+  - pick-the-propellant
 terms:
   - specific-impulse
   - density-impulse
@@ -82,15 +90,29 @@ What's good about seconds is that everybody's are the same. An engineer working 
 The seconds also mean something physical, and one line of algebra finds it.
 
 :::think
-One kilogram of propellant feeds an engine with $I_{sp} = 311\,\text{s}$. Suppose the engine burns it at whatever rate gives a thrust exactly equal to the kilogram's weight, $1 \times g_0$ newtons. How long does the kilogram last?
+Take a tank with a mass $m$ of propellant in it, and run the engine at whatever setting gives a thrust equal to the weight of that propellant, $m g_0$ newtons. Hold it there. How long does the propellant last?
+
+```formula
+lhs: t
+answer: ve / g0
+vars: [m, ve, g0]
+symbols: {ve: v_e, g0: g_0}
+catch:
+  - answer: m * g0 / ve
+    say: That's how many kilograms the engine burns each second. How long does the tank last at that rate?
+  - answer: g0 / ve
+    say: Look at the units. Seconds are what you want, and this is the other way up.
+  - answer: m * ve / g0
+    say: You're close. If the thrust is the weight of all of it, a bigger tank also empties faster.
+```
 
 ---
 
-Thrust is $\dot m\,v_e$, so a thrust of $g_0$ newtons needs a mass flow $\dot m = g_0 / v_e = g_0/(I_{sp}\,g_0) = 1/I_{sp}$ kilograms per second. The kilogram lasts
+Thrust is $\dot m\,v_e$, so a thrust of $m g_0$ needs a flow $\dot m = m g_0/v_e$. At that rate the tank lasts
 
-$$t = \frac{1\,\text{kg}}{\dot m} = I_{sp} = 311\,\text{s}$$
+$$t = \frac{m}{\dot m} = \frac{v_e}{g_0}$$
 
-and any other amount lasts just as long, because twice the propellant has twice the weight to hold up. Specific impulse is how long a load of propellant can hold up its own weight at the Earth's surface. We'll use this reading again for hovering, in [Δv budgets](lesson:delta-v-budgets).
+and that's the specific impulse. The mass has dropped out, because twice the propellant has twice the weight to hold up. So $I_{sp}$ is how long a load of propellant can push with its own weight at the Earth's surface, 311 s for a Merlin in vacuum. We'll use this reading again for hovering, in [Δv budgets](lesson:delta-v-budgets).
 :::
 
 So the Merlin 1D's 311 s is $v_e = 311 \times 9.80665 \approx 3{,}050\,\text{m/s}$, as in the thrust lesson, and the RS-25's 452 s is $4{,}430\,\text{m/s}$. Those are the two exhaust velocities we compared a moment ago. The Merlin Vacuum's 348 s is the $3{,}413\,\text{m/s}$ of the rocket-equation example.
@@ -190,6 +212,58 @@ solution: |
   A stand at sea level measures the sea-level figure; the motor would do somewhat better in vacuum.
 ```
 
+```problem
+id: finish-the-thrust-curve
+level: 1
+params:
+  isp0: {range: [235, 268], step: 1}
+  mp: {range: [300, 3000], step: 50}
+  t1: {range: [1, 3], step: 0.5}
+  hold: {range: [25, 50], step: 1}
+  tail: {range: [4, 10], step: 1}
+  k: {range: [0.7, 0.95], step: 0.05}
+derived:
+  t2: t1 + hold
+  t3: t2 + tail
+  shape: 0.5 * t1 + 0.5 * (1 + k) * hold + 0.5 * k * tail
+  F1: sig(isp0 * g0 * mp / 1000 / shape, 3)
+  F2: sig(k * F1, 3)
+  a1: 0.5 * F1 * t1
+  a2: 0.5 * (F1 + F2) * hold
+  a3: 0.5 * F2 * tail
+  It: a1 + a2 + a3
+  mb: round(1.13 * mp)
+  ma: mb - mp
+  isp: 1000 * It / (mp * g0)
+prompt: |
+  This one is half done, and you finish it.
+
+  A solid motor has been fired on a stand. Its thrust climbed steadily from nothing to ${{F1}}\,\text{kN}$ in the first ${{t1}}\,\text{s}$, sagged slowly to ${{F2}}\,\text{kN}$ by ${{t2}}\,\text{s}$, and then died away to nothing at ${{t3}}\,\text{s}$. The motor weighed ${{mb}}\,\text{kg}$ before and ${{ma}}\,\text{kg}$ after. What was its average specific impulse?
+
+  **First,** the impulse is the area under the thrust curve, and we can cut the curve into three pieces with straight tops. The climb is a triangle:
+
+  $$\tfrac12 \times {{F1}} \times {{t1}} \approx {{a1}}\,\text{kN·s}$$
+
+  **Second,** the long middle is ${{hold}}\,\text{s}$ at the average of the two thrusts:
+
+  $$\tfrac12 \times ({{F1}} + {{F2}}) \times {{hold}} \approx {{a2}}\,\text{kN·s}$$
+
+  **Third,** add the last piece, and turn the total into a specific impulse.
+answer: isp
+unit: s
+hints:
+  - The last piece is a triangle too. How long does the thrust take to die away?
+  - What produced that impulse? You have the motor's mass before and after.
+solution: |
+  The thrust dies away over ${{tail}}\,\text{s}$, so the last triangle is $\tfrac12 \times {{F2}} \times {{tail}} \approx {{a3}}\,\text{kN·s}$, and the three pieces add up to about ${{It}}\,\text{kN·s}$.
+
+  What produced it is the propellant that's gone, ${{mb}} - {{ma}} = {{mp}}\,\text{kg}$. Divide the impulse, in newton-seconds, by the weight of that:
+
+  $$I_{sp} = \frac{ {{It}} \times 1{,}000 }{ {{mp}} \times 9.80665 } \approx {{isp:3}}\,\text{s}$$
+
+  That's where a solid of the usual kind should be at sea level. A real curve has no straight pieces, and the stand's computer adds up thousands of thin strips instead of three fat ones.
+```
+
 How good are these numbers? A good stand knows the thrust to a few tenths of a percent, and the flow to about the same. Since $I_{sp}$ is one divided by the other, the two errors can add, so 0.3% on each could become 0.6% on $I_{sp}$, and for a 311 s engine that's about two seconds.
 
 Is a second worth caring about? Write the rocket equation as $\Delta v = I_{sp}\,g_0 \ln(m_0/m_f)$ and change only $I_{sp}$:
@@ -229,9 +303,31 @@ A stand at sea level has air all around the engine, and the air presses on it. I
 
 $$F = \dot m\,v_\text{exit} + (p_e - p_a)\,A_e$$
 
-where $v_\text{exit}$ and $p_e$ are the speed and pressure of the gas at the nozzle exit, $p_a$ is the pressure of the surrounding air and $A_e$ is the area of the exit. Only $p_a$ knows about the air. Take the air away and $p_a$ goes to zero, so firing in air costs exactly $p_a A_e$ of thrust compared with firing in vacuum, while the mass flow doesn't change at all. To turn that loss into seconds, divide it by $\dot m\,g_0$, the same thing we divide the thrust by:
+where $v_\text{exit}$ and $p_e$ are the speed and pressure of the gas at the nozzle exit, $p_a$ is the pressure of the surrounding air and $A_e$ is the area of the exit. Only $p_a$ knows about the air. Take the air away and $p_a$ goes to zero, so firing in air costs exactly $p_a A_e$ of thrust compared with firing in vacuum, while the mass flow doesn't change at all.
 
-$$I_{sp}(p_a) = I_{sp,\text{vac}} - \frac{p_a A_e}{\dot m\,g_0}$$
+:::think
+Say the engine's specific impulse in vacuum is $I_{sp,\text{vac}}$. What does a stand measure when the air around it has a pressure $p_a$?
+
+```formula
+lhs: I_{sp}
+answer: Iv - pa * Ae / (mdot * g0)
+vars: [Iv, pa, Ae, mdot, g0]
+symbols: {Iv: 'I_{sp,\text{vac}}', pa: p_a, Ae: A_e, mdot: \dot m, g0: g_0}
+catch:
+  - answer: Iv + pa * Ae / (mdot * g0)
+    say: That gives the engine more in thick air than in vacuum. Which way does the air push?
+  - answer: Iv - pa * Ae / mdot
+    say: You've taken a speed away from a time. What do you divide a thrust by to get seconds?
+  - answer: Iv - pa * Ae
+    say: That takes newtons away from seconds. Turn the lost thrust into a lost specific impulse first.
+```
+
+---
+
+A specific impulse is a thrust divided by $\dot m\,g_0$, so do that to the lost thrust as well:
+
+$$I_{sp}(p_a) = \frac{F_\text{vac} - p_a A_e}{\dot m\,g_0} = I_{sp,\text{vac}} - \frac{p_a A_e}{\dot m\,g_0}$$
+:::
 
 So every engine has two specific impulses, and a stand at sea level measures the lower one. That's awkward, because the one we usually want is the [[vacuum-isp]], the figure that belongs in the rocket equation for any stage that spends most of its burn above the thick part of the atmosphere. How do you measure an engine in vacuum without going to space?
 
@@ -273,13 +369,90 @@ solution: |
   Notice what makes the loss big: a large exit area on an engine with a small mass flow.
 ```
 
+```problem
+id: lox-meter
+level: 3
+cases:
+  - {T: 80, rho: 1191, dir: "denser than the report assumed, so more kilograms went through the engine than it says"}
+  - {T: 85, rho: 1167, dir: "denser than the report assumed, so more kilograms went through the engine than it says"}
+  - {T: 95, rho: 1117, dir: "thinner than the report assumed, so fewer kilograms went through the engine than it says"}
+params:
+  D: {range: [0.88, 1], step: 0.02}
+  V: {range: [170, 210], step: 5}
+  mf: {range: [78, 96], step: 2}
+  spec: {range: [306, 314], step: 1}
+  m: {range: [-7, 7], step: 0.5}
+derived:
+  A: pi * D^2 / 4
+  air: 101.3 * A
+  mox: V * rho / 1000
+  md: mox + mf
+  F: round((spec + m) * g0 * md / 1000 - air)
+  rep: 1000 * F / ((V * 1.142 + mf) * g0)
+  Fv: F + air
+  isp: 1000 * Fv / (md * g0)
+  margin: isp - spec
+require: abs(margin) > 2
+prompt: |
+  A kerosene engine has been fired on a stand at sea level ($101.3\,\text{kPa}$). The buyer's contract says "at least ${{spec}}\,\text{s}$ in vacuum". The test report says "${{rep:3}}\,\text{s}$. Fails." Here are the readings it was made from.
+
+  | Reading | Value |
+  |:--|:--:|
+  | Thrust | ${{F}}\,\text{kN}$ |
+  | Kerosene flow | ${{mf}}\,\text{kg/s}$ |
+  | Liquid oxygen through its turbine meter | ${{V}}\,\text{liters/s}$ |
+  | Temperature of the oxygen at the meter | ${{T}}\,\text{K}$ |
+  | Nozzle exit, flowing full | ${{D}}\,\text{m}$ across |
+
+  To turn the liters into kilograms the report used $1{,}142\,\text{kg/m}^3$. A table gives liquid oxygen as 1,191 at $80\,\text{K}$, 1,167 at $85\,\text{K}$, 1,142 at $90\,\text{K}$ and 1,117 at $95\,\text{K}$.
+
+  By how many seconds does the engine really beat the contract? Make it negative if it misses.
+answer: margin
+unit: s
+abs: 1.1
+hints:
+  - There are two things wrong with setting the report's number beside the contract's. One is in how it was worked out, and the other is in what it's being compared with.
+  - Which density belongs to the oxygen that went through the meter? That changes the flow.
+  - What would the same engine push with if there were no air around it?
+solution: |
+  Two numbers go into a specific impulse, and each needs putting right before we compare it with the contract.
+
+  The flow first. The meter counts liters, and at ${{T}}\,\text{K}$ a liter of oxygen is {{dir}}. The oxygen flow was ${{V}} \times {{rho}}/1{,}000 = {{mox}}\,\text{kg/s}$, and with the kerosene that's ${{md}}\,\text{kg/s}$.
+
+  Then the thrust. The contract speaks of vacuum, and the stand had air around it. [The thrust lesson](lesson:thrust) says the air took off $p_a A_e = 101.3 \times {{A}} \approx {{air:3}}\,\text{kN}$, so in vacuum the engine would give about ${{Fv}}\,\text{kN}$.
+
+  $$I_{sp,\text{vac}} = \frac{ {{Fv}} \times 1{,}000 }{ {{md}} \times 9.80665 } \approx {{isp}}\,\text{s}$$
+
+  Against ${{spec}}\,\text{s}$ that's a margin of about ${{margin:.1f}}\,\text{s}$. The report's ${{rep:3}}\,\text{s}$ was a sea-level figure with the wrong density in it, and it couldn't have settled the question either way.
+```
+
 ## The energy in a kilogram
 
 Why 311 s for a Merlin and 452 for an RS-25? Why not 1,000?
 
-A chemical rocket turns chemical energy into kinetic energy of its exhaust. Say burning releases $q$ joules for every kilogram of propellant, fuel and oxidizer together, since the rocket carries both. At best, every joule ends up as kinetic energy of that same kilogram on its way out:
+A chemical rocket turns chemical energy into kinetic energy of its exhaust. Say burning releases $q$ joules for every kilogram of propellant, fuel and oxidizer together, since the rocket carries both. At best, every joule ends up as kinetic energy of that same kilogram on its way out.
 
-$$\tfrac12 v^2 = q \qquad\Longrightarrow\qquad v = \sqrt{2q}$$
+:::think
+What's the highest specific impulse that allows?
+
+```formula
+lhs: I_{sp}
+answer: sqrt(2 * q) / g0
+vars: [q, g0]
+symbols: {g0: g_0}
+catch:
+  - answer: sqrt(2 * q)
+    say: That's the speed of the exhaust. What turns it into seconds?
+  - answer: sqrt(q) / g0
+    say: Check the kinetic energy of one kilogram. There's a half in it.
+```
+
+---
+
+One kilogram moving at $v$ has a kinetic energy of $\tfrac12 v^2$, and at best that's all of $q$:
+
+$$\tfrac12 v^2 = q \qquad\Longrightarrow\qquad v = \sqrt{2q}, \qquad I_{sp} = \frac{\sqrt{2q}}{g_0}$$
+:::
 
 No nozzle can beat that, since there's nowhere else for energy to come from. To compute the ceiling we need $q$, which is chemistry.
 
@@ -345,6 +518,44 @@ solution: |
   That's a ceiling. Real chemical engines get between about half and three quarters of the energy into the jet, which is 70 to 87% of this figure.
 ```
 
+```problem
+id: too-good-a-brochure
+level: 2
+cases:
+  - {lo: 0.42, hi: 0.66, verdict: "That's about what chemical engines manage, so nothing in the brochure is unreasonable. I'd still ask for the test record."}
+  - {lo: 0.84, hi: 0.94, verdict: "That breaks no law, but it's better than the best hydrogen engines ever built, which get about three quarters of their energy into the jet. From a small thruster I wouldn't believe it until I'd seen it weighed on a stand."}
+  - {lo: 1.12, hi: 1.5, verdict: "That's more energy than the propellant has. One of the three numbers is wrong, whatever else is true, and I'd ask which."}
+params:
+  u: {range: [0, 1], step: 0.1}
+  q: {range: [2, 5], step: 0.1}
+  F: {range: [5, 50], step: 1}
+derived:
+  sh: lo + (hi - lo) * u
+  mg: sig(1000 * F / sqrt(2 * q * 1000000 * sh), 3)
+  v: 1000 * F / mg
+  ek: v^2 / 2000000
+  isp: v / g0
+  pct: 100 * ek / q
+prompt: |
+  A company wants to sell you a new propellant for small satellite thrusters. Its brochure gives three numbers. In vacuum their thruster pushes with ${{F}}\,\text{N}$, it uses ${{mg}}\,\text{grams}$ of propellant a second while it does so, and each kilogram of the propellant releases ${{q}}\,\text{MJ}$ when it reacts. Nothing else puts energy in.
+
+  Before you order one, check whether the three numbers can all be true. What percentage of the propellant's energy would have to end up as motion of the exhaust?
+answer: pct
+unit: "%"
+tolerance: 0.03
+hints:
+  - The thrust and the flow tell you how fast the exhaust must be leaving.
+  - How much kinetic energy does a kilogram have at that speed? Set it beside what the kilogram released.
+solution: |
+  Thrust and flow give the exhaust velocity, whatever is going on inside: $v_e = F/\dot m = {{F}} \times 1{,}000/{{mg}} \approx {{v}}\,\text{m/s}$, or about ${{isp:3}}\,\text{s}$.
+
+  A kilogram moving at that speed carries
+
+  $$\tfrac12 v_e^2 = \tfrac12 \times {{v}}^2 \approx {{ek}} \times 10^6\,\text{J}$$
+
+  and it had ${{q}}\,\text{MJ}$ to begin with. So the brochure is claiming ${{ek}}/{{q}} \approx {{pct:3}}\,\%$ of the energy for the jet. {{verdict}}
+```
+
 ## Where the rest of the energy goes
 
 The ceiling accounts for hydrogen's lead: a kilogram of hydrogen and oxygen holds about a third more energy than a kilogram of methane or kerosene with oxygen. But it says the hydrocarbons could get close to 450 s, and the best kerosene engines manage about 350. Where does the missing energy go?
@@ -389,7 +600,7 @@ For that there's the storable kind: nitrogen tetroxide with a fuel from the hydr
 
 A solid motor goes the other way and mixes fuel and oxidizer in advance, casting them into the case as a rubbery solid. The Space Shuttle's boosters were about 70% ammonium perchlorate, which is the oxidizer, 16% aluminum powder as the fuel, and a polymer binder that holds the mixture together and burns as well. They gave 242 s at sea level and 268 s in vacuum. Part of the shortfall is that there's less energy in each kilogram than in the liquids. Part is the aluminum: it burns to aluminum oxide, which leaves the nozzle as tiny particles instead of gas and weighs the exhaust down. What a solid gives in return is a lot of thrust from a dense, compact charge that needs no pumps. [Solid and hybrid motors](lesson:solid-hybrid) has the details.
 
-Electric thrusters are different in kind. Their energy doesn't come from the propellant at all but from solar panels, and the propellant is only mass to be thrown. So the ceiling we worked out doesn't apply, and they reach 1,500 to 4,000 s. The price is thrust, as the last section of this lesson explains.
+Electric thrusters are different in kind. Their energy doesn't come from the propellant at all but from solar panels, and the propellant is only mass to be thrown. So the ceiling we worked out doesn't apply, and they reach 1,500 to 4,000 s. The price is thrust, and we'll see why at the end of the lesson.
 
 | Family | $I_{sp}$ sea level (s) | $I_{sp}$ vacuum (s) | [Bulk density](term:bulk-density) (kg/m³) | Examples |
 |---|:--:|:--:|:--:|---|
@@ -404,6 +615,31 @@ Electric thrusters are different in kind. Their energy doesn't come from the pro
 
 All of these figures are approximate, and the vacuum ones depend a lot on nozzle size. The column to watch is the density.
 
+```problem
+id: pick-the-propellant
+type: self
+level: 2
+prompt: |
+  A probe will coast for seven months and then fire its engine once, for $1{,}000\,\text{m/s}$, to drop into orbit around Mars. If the engine doesn't light, the probe sails past and the mission is over. After the burn it will have a mass of $1{,}200\,\text{kg}$.
+
+  A colleague proposes liquid hydrogen and oxygen. "It's the best there is, 450 seconds, and every kilogram counts."
+
+  Write the reply you'd send. Say what you'd burn instead, how many more kilograms of propellant your choice costs, and why you'd pay it.
+rubric:
+  - Chooses a storable propellant, most likely a hypergolic pair at about 320 s (hydrazine at about 230 s is defensible if its larger bill is given)
+  - Gives the price, roughly 150 kg more for the hypergolic pair (about 450 kg against 305)
+  - Says why cryogenic propellants don't suit the job, because hydrogen at 20 K and oxygen at 90 K boil away over seven months
+  - (Bonus) Mentions that hypergolics light on contact, or that the hydrogen would need a much larger tank
+solution: |
+  I'd burn a storable pair, nitrogen tetroxide with a fuel from the hydrazine family. It gives about 320 s in vacuum, so the exhaust leaves at about $3{,}140\,\text{m/s}$, and the burn needs
+
+  $$1{,}200 \times \left(e^{1{,}000/3{,}140} - 1\right) \approx 450\,\text{kg}$$
+
+  Hydrogen and oxygen at 450 s would need about $305\,\text{kg}$. So you're right that it costs us, and the price is around $145\,\text{kg}$.
+
+  What we'd get for it is propellant that's still there when we arrive. Hydrogen has to be kept at 20 K and oxygen at 90 K, and seven months of sunlight will boil them away unless we carry insulation and a refrigerator, which would eat much of the $145\,\text{kg}$ anyway. The storable pair sits at room temperature for years. It also lights the moment the two liquids touch, with no igniter to fail, and we only get one try.
+```
+
 ## The volume of propellant
 
 The density column of that table is the [[bulk-density|bulk density]]: the mass of propellant that fits in a cubic meter of tank, counting both tanks together, with fuel and oxidizer in the proportions the engine burns them. Kerosene with oxygen comes out at about the density of water, and methane with oxygen about a sixth less. Hydrogen is the exception, and a big one. Liquid hydrogen weighs only about $71\,\text{kg/m}^3$, a fourteenth as much as water. A hydrolox stage carrying the same mass of propellant as a kerolox stage needs nearly three times the tank volume, and almost everything about a stage grows with its tank volume: the mass of the tank walls, the area of insulation needed to keep the hydrogen at 20 K, and the size of the vehicle, with the drag that comes with it.
@@ -417,7 +653,7 @@ An upper stage must give $\Delta v = 6.0\,\text{km/s}$ to a burnout mass (dry st
 
 ---
 
-I'd expect hydrogen to need noticeably less propellant mass, since its exhaust velocity is about 30% higher, and a lot more volume, since its density is about a third. For each engine, turn $I_{sp}$ into $v_e$, get the mass ratio from the rocket equation turned around, $m_0/m_f = e^{\Delta v/v_e}$, and subtract the 20 t that has to be left at the end.
+I'd expect hydrogen to need noticeably less propellant mass, since its exhaust velocity is about 30% higher, and a lot more volume, since its density is about a third. We know what has to be left at the end and how much speed it must gain, so the job is to find how much heavier the stage has to be at the start. For each engine, turn $I_{sp}$ into $v_e$, get the mass ratio from the rocket equation turned around, $m_0/m_f = e^{\Delta v/v_e}$, and subtract the 20 t that has to be left at the end.
 
 **Kerolox.** $v_e = 348 \times 9.807 = 3{,}413\,\text{m/s}$, so
 
@@ -548,16 +784,73 @@ solution: |
   So kerolox wins by about ${{diff:3}}\,\text{m/s}$. With the *volume* fixed, hydrogen's 32% higher $I_{sp}$ can't make up for carrying barely a third of the propellant mass, which is what the density impulse measures.
 ```
 
+```problem
+id: does-hydrogen-fit
+level: 3
+params:
+  mf: {range: [14, 30], step: 1}
+  dv: {range: [4000, 6000], step: 250}
+  D: {range: [3.8, 5], step: 0.2}
+  x: {range: [-5, 5], step: 0.2}
+derived:
+  R: exp(dv / (450 * g0))
+  Rm: R - 1
+  mp: mf * Rm
+  vol: mp / 0.36
+  tank: vol / 0.95
+  A: pi * D^2 / 4
+  need: tank / A
+  L: round(need + x, 1)
+  spare: L - need
+  mpk: mf * (exp(dv / (348 * g0)) - 1)
+  needk: mpk / 1.02 / 0.95 / A
+require: [abs(spare) > 0.6, L > needk + 0.3, need > 5, need < 16]
+prompt: |
+  You're laying out an upper stage. After its burn it must weigh ${{mf}}\,\text{t}$, stage and payload together, and the burn has to give ${{dv}}\,\text{m/s}$. The tanks can't be wider than the rocket below them, which is ${{D:.1f}}\,\text{m}$ across, and the tower at the launch site leaves ${{L:.1f}}\,\text{m}$ of height for them.
+
+  You'd like to burn hydrogen with oxygen, at $450\,\text{s}$ and a bulk density of $360\,\text{kg/m}^3$. Tanks are never filled to the top, so allow for 5% of their volume to be gas. Treat the two tanks together as one plain cylinder of the full width.
+
+  How much height would be left over? Make it negative if the hydrogen stage doesn't fit.
+answer: spare
+unit: m
+abs: 0.1
+hints:
+  - The height comes from a volume and the volume from a mass. What decides the mass?
+  - The propellant fills 95% of the tank, so the tank is a little larger than the propellant.
+solution: |
+  The limit is a height, and what we know is a speed and a mass. So work toward it: speed to propellant, propellant to volume, volume to height.
+
+  The exhaust velocity is $450 \times 9.80665 \approx 4{,}413\,\text{m/s}$, so the mass ratio is $e^{ {{dv}}/4{,}413} \approx {{R}}$, and the propellant is
+
+  $$m_p = {{mf}} \times ({{R}} - 1) \approx {{mp}}\,\text{t}$$
+
+  At $0.36\,\text{t}$ to the cubic meter that fills ${{vol}}\,\text{m}^3$, and the tank around it has to be ${{vol}}/0.95 \approx {{tank}}\,\text{m}^3$. The cross-section is ${{A}}\,\text{m}^2$, so the tanks stand ${{need:3}}\,\text{m}$ tall.
+
+  With ${{L:.1f}}\,\text{m}$ to stand them in, that leaves ${{spare:.2f}}\,\text{m}$. If it's negative you have to shorten the job or change the propellant. Kerosene and oxygen at $348\,\text{s}$ would weigh ${{mpk:3}}\,\text{t}$ and stand only ${{needk:3}}\,\text{m}$ tall. It's heavier for the stage below to lift, but it goes under the tower.
+```
+
 ## Thrust versus efficiency
 
 If exhaust velocity is so valuable, why not push it as far as it will go? Ion engines reach $I_{sp} \approx 3{,}000\,\text{s}$, ten times a Merlin. Yet nobody has ever launched a rocket with one, and the reason is energy again.
 
 :::think
-The exhaust carries away kinetic energy. Write the *jet power*, the kinetic energy given to the exhaust each second, in terms of the thrust $F$ and the exhaust velocity $v_e$. If the power you have is fixed, what happens to the thrust as you raise $v_e$?
+The exhaust carries kinetic energy away, and something has to supply it. Call the kinetic energy given to the exhaust each second the *jet power*, $P$. If an engine has a certain $P$ to spend and throws its exhaust at $v_e$, how much thrust does it get?
+
+```formula
+lhs: F
+answer: 2 * P / ve
+vars: [P, ve]
+symbols: {ve: v_e}
+catch:
+  - answer: P / ve
+    say: Nearly. Write down the kinetic energy that leaves each second and look for the half.
+  - answer: 2 * P / ve^2
+    say: That's the mass flow. One more step gives the thrust.
+```
 
 ---
 
-Each second a mass $\dot m$ leaves at $v_e$, so
+Each second a mass $\dot m$ leaves at $v_e$, so the jet power is
 
 $$P_\text{jet} = \tfrac12 \dot m\,v_e^2 = \tfrac12 (\dot m\,v_e)\,v_e = \tfrac12 F\,v_e \qquad\Longrightarrow\qquad F = \frac{2P_\text{jet}}{v_e}$$
 
@@ -582,7 +875,14 @@ type: expression
 level: 2
 vars: {F: [100, 2000000], ve: [2000, 40000]}
 prompt: |
-  Write the jet power of an engine (the kinetic energy given to the exhaust per second) in terms of its thrust `F` and its effective exhaust velocity `ve`, without using the mass flow.
+  Write the jet power of an engine (the kinetic energy given to the exhaust per second) in terms of its thrust $F$ and its effective exhaust velocity $v_e$, without using the mass flow.
+lhs: P_\text{jet}
+symbols: {ve: v_e}
+catch:
+  - answer: F * ve
+    say: Look again at the kinetic energy of the gas that leaves in one second. It has a half in it.
+  - answer: F * ve^2 / 2
+    say: One factor of the exhaust velocity is already inside the thrust.
 answer: F * ve / 2
 answerTex: \tfrac12 F\,v_e
 solution: |
@@ -591,6 +891,78 @@ solution: |
   $$P_\text{jet} = \tfrac12 (\dot m\,v_e)\,v_e = \tfrac12 F\,v_e = \tfrac12 F\,I_{sp}\,g_0$$
 
   So for a given thrust, the power you need goes up in proportion to $I_{sp}$.
+```
+
+```problem
+id: slow-climb
+level: 3
+params:
+  mf: {range: [1500, 2500], step: 100}
+  dv: {range: [2000, 2500], step: 50}
+  i1: {range: [2200, 2500], step: 50}
+  i2: {range: [1500, 1700], step: 50}
+  P: {range: [5, 8], step: 0.5}
+derived:
+  v1: i1 * g0
+  v2: i2 * g0
+  mp1: mf * (exp(dv / v1) - 1)
+  mp2: mf * (exp(dv / v2) - 1)
+  T1: mp1 * v1^2 / (2 * P * 1000)
+  T2: mp2 * v2^2 / (2 * P * 1000)
+  d1: T1 / 86400
+  d2: T2 / 86400
+  sooner: d1 - d2
+  extra: mp2 - mp1
+  per: extra / sooner
+prompt: |
+  Many communications satellites are dropped off in a lopsided orbit, low at one end, and climb to their station on electric thrusters. It takes months, and a satellite earns nothing until it arrives. Say its solar panels put a steady jet power $P$ into the exhaust, after the thrusters' own losses.
+steps:
+  - ask: |
+      The climb uses up a mass $m_p$ of propellant, thrown at $v_e$. How long do the thrusters have to run?
+    lhs: T
+    answer: mp * ve^2 / (2 * P)
+    vars: [mp, ve, P]
+    symbols: {mp: m_p, ve: v_e}
+    catch:
+      - {answer: mp * ve^2 / P, say: "Check the kinetic energy of the propellant. There's a half in it."}
+      - {answer: mp * ve / P, say: "Look at the units. This comes out as time divided by speed."}
+      - {answer: 2 * P / (mp * ve^2), say: "That's one over a time. Which way up do energy and power go?"}
+    hints:
+      - How much kinetic energy does all that propellant carry away in the end, and how fast is it being supplied?
+    solution: |
+      By the end the exhaust has carried away $\tfrac12 m_p v_e^2$, and the panels supplied it at the rate $P$. So
+
+      $$T = \frac{m_p v_e^2}{2P}$$
+  - ask: |
+      The satellite must arrive with a mass of ${{mf}}\,\text{kg}$. The climb takes ${{dv}}\,\text{m/s}$, the thrusters run at $I_{sp} = {{i1}}\,\text{s}$, and the jet power is ${{P}}\,\text{kW}$. How many days does the climb take?
+    answer: d1
+    unit: days
+    tolerance: 0.03
+    hints:
+      - You need the propellant first. You have the mass at the end, the $\Delta v$ and the $I_{sp}$.
+    solution: |
+      The formula needs the propellant, and the rocket equation gives it. With $v_e = {{i1}} \times 9.80665 \approx {{v1:5}}\,\text{m/s}$,
+
+      $$m_p = {{mf}} \times \left(e^{ {{dv}}/{{v1:5}} } - 1\right) \approx {{mp1:4}}\,\text{kg}$$
+
+      and then
+
+      $$T = \frac{ {{mp1:4}} \times {{v1:5}}^2 }{2 \times {{P}} \times 1{,}000} \approx {{T1:e2}}\,\text{s}$$
+
+      At 86,400 seconds to the day, that's about ${{d1:3}}$ days.
+  - ask: |
+      The same thrusters can be run at $I_{sp} = {{i2}}\,\text{s}$ on the same jet power. The satellite would arrive sooner, and it would need more propellant. How many extra kilograms does each day saved cost?
+    answer: per
+    unit: kg per day
+    tolerance: 0.05
+    hints:
+      - Do the climb again at the lower setting. Compare both the propellant and the time.
+    solution: |
+      Do the same sum at the lower setting. The propellant comes to ${{mp2:4}}\,\text{kg}$, which is ${{extra:3}}\,\text{kg}$ more, and the climb takes ${{d2:3}}$ days, which is ${{sooner:3}}$ fewer. So each day saved costs
+
+      $$\frac{ {{extra:3}} }{ {{sooner:3}} } \approx {{per:2}}\,\text{kg}$$
+
+      The slower exhaust uses more propellant and gets more push out of the same panels. Whether that's a good trade depends on what a day of service earns and what a kilogram on the rocket costs, and the operator knows both.
 ```
 
 ```problem

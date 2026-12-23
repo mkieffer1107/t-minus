@@ -3,17 +3,27 @@ id: combustion
 title: Combustion and Propellant Chemistry
 summary: Mixture ratio, flame temperature and the molar mass of the exhaust. Why liquid engines run fuel-rich,
   and how the common propellant combinations compare.
-minutes: 36
+minutes: 95
 prereqs:
   - nozzle-performance
+  - specific-impulse
 exercises:
   - nozzle-performance
   - rocket-equation
+  - specific-impulse
 objectives:
   - Balance a propellant reaction and compute the stoichiometric mixture ratio
   - Explain why the peak $I_{sp}$ occurs fuel-rich of stoichiometric
   - Compare kerosene, methane and hydrogen with oxygen, hypergolic pairs and solids on performance and practicality
-  - Relate the mixture ratio to the sizes of a stage's tanks
+  - Relate the mixture ratio to the sizes of a stage's tanks, and to what's left in them at the end
+practice:
+  - finish-the-alcohol
+  - cold-oxygen
+  - fuel-on-the-wall
+  - lopsided-load
+  - fixed-volume-dv
+  - coast-before-the-burn
+  - predict-the-lean-step
 terms:
   - mixture-ratio
   - stoichiometric-ratio
@@ -71,9 +81,32 @@ Hydrogen goes the same way. The reaction is $2\,\text{H}_2 + \text{O}_2 \to 2\,\
 
 Kerosene looks harder, because it isn't one compound (the rocket grade is called RP-1, and it's a mixture of many hydrocarbons). But for this purpose it behaves almost exactly like a long chain of $\text{CH}_2$ units, and one unit is easy. Its carbon needs one $\text{O}_2$ to become $\text{CO}_2$ and its two hydrogens need half an $\text{O}_2$ to become $\text{H}_2\text{O}$. That's one and a half molecules of oxygen for each unit, or 48.0 g for every 14.03 g, so $r_{st} \approx 48.0/14.03 = 3.4$.
 
-By now you can see the pattern, so let's write the general case. Take any hydrocarbon $\text{C}_n\text{H}_m$. Each carbon atom becomes one $\text{CO}_2$ and needs one $\text{O}_2$. Every four hydrogen atoms become two $\text{H}_2\text{O}$ and need one more. So the fuel molecule calls for $n + m/4$ molecules of oxygen at 32.00 g/mol each, and dividing their mass by the mass of the fuel molecule gives
+By now you can see the pattern, so let's write the general case, for any hydrocarbon $\text{C}_n\text{H}_m$.
+
+:::think
+How many molecules of oxygen does one molecule of $\text{C}_n\text{H}_m$ need? Turn that into the stoichiometric O/F by mass, with 32.00 g/mol for the oxygen molecule, 12.01 for carbon and 1.008 for hydrogen.
+
+```formula
+lhs: r_{st}
+answer: 32 * (n + m / 4) / (12.01 * n + 1.008 * m)
+vars: [n, m]
+catch:
+  - answer: 32 * (n + m / 2) / (12.01 * n + 1.008 * m)
+    say: Count the hydrogen again. One oxygen molecule makes two molecules of water, and how many hydrogen atoms is that?
+  - answer: 16 * (n + m / 4) / (12.01 * n + 1.008 * m)
+    say: An oxygen molecule has two atoms in it.
+  - answer: (12.01 * n + 1.008 * m) / (32 * (n + m / 4))
+    say: That's fuel over oxidizer. We want it the other way up.
+  - answer: 32 * (n + m / 4) / (12 * n + m)
+    say: Right idea. Put in the molar masses as they're given, 12.01 and 1.008.
+```
+
+---
+
+Each carbon atom becomes one $\text{CO}_2$ and needs one $\text{O}_2$. Every four hydrogen atoms become two $\text{H}_2\text{O}$ and need one more. So the fuel molecule calls for $n + m/4$ molecules of oxygen at 32.00 g/mol each, and dividing their mass by the mass of the fuel molecule gives
 
 $$r_{st} = \frac{32.00\,(n + m/4)}{12.01\,n + 1.008\,m}$$
+:::
 
 Let's check it against two of the cases we've done. With no carbon at all, $n = 0$, the formula is $8.00\,m/(1.008\,m)$. The $m$ cancels and we're left with $8.00/1.008 = 7.94$, which is hydrogen. With a long chain of $\text{CH}_2$ units, $m = 2n$, it's $48.0\,n/(14.03\,n)$. The $n$ cancels and we get $48.0/14.03 = 3.42$, which is kerosene.
 
@@ -138,6 +171,84 @@ solution: |
   $$\dot m_f = \frac{ {{mdot}} }{1 + {{r}}} = {{mf:3}}\,\text{kg/s}$$
 
   The oxidizer pump handles the other ${{mox:3}}\,\text{kg/s}$.
+```
+
+```problem
+id: finish-the-alcohol
+level: 2
+params:
+  w: {range: [15, 35], step: 5}
+  mf: {range: [6, 60], step: 2}
+derived:
+  al: mf * (1 - w / 100)
+  per: 96 / 46.07
+  ox: al * per
+  rr: ox / mf
+  wpart: 1 - w / 100
+prompt: |
+  This one is half done, and you finish it.
+
+  The V-2 of the 1940s burned alcohol with water mixed into it, which kept the chamber cooler. Suppose an engine's fuel tank holds ethanol, $\text{C}_2\text{H}_5\text{OH}$, with ${{w}}\,\%$ water by mass, and its pump delivers ${{mf}}\,\text{kg/s}$ of that mixture. How much oxygen per second would burn all of the alcohol with none left over?
+
+  **First,** see where the carbon and hydrogen go. The two carbon atoms make two $\text{CO}_2$ and the six hydrogen atoms make three $\text{H}_2\text{O}$:
+
+  $$\text{C}_2\text{H}_5\text{OH} + x\,\text{O}_2 \to 2\,\text{CO}_2 + 3\,\text{H}_2\text{O}$$
+
+  **Second,** the masses: a mole of ethanol is $46.07\,\text{g}$ and a mole of $\text{O}_2$ is $32.00\,\text{g}$.
+
+  **Third,** count the oxygen, and then remember what's in the tank.
+answer: ox
+unit: kg/s
+hints:
+  - There are seven oxygen atoms on the right. Do all of them have to come from the $\text{O}_2$?
+  - The water is already burned. It uses no oxygen, but it's part of what the pump delivers.
+solution: |
+  Count oxygen atoms on the right: four in the $\text{CO}_2$ and three in the water, seven in all. The alcohol brings one of its own, so the $\text{O}_2$ has to supply six, and $x = 3$. Three moles of $\text{O}_2$ are $96.00\,\text{g}$, so pure ethanol needs
+
+  $$\frac{96.00}{46.07} = 2.084\,\text{kg of oxygen per kilogram}$$
+
+  Only ${{wpart}}$ of what the pump delivers is ethanol, ${{al:4}}\,\text{kg/s}$, and the water takes nothing. So the oxygen is
+
+  $$2.084 \times {{al:4}} \approx {{ox:3}}\,\text{kg/s}$$
+
+  Measured against everything in the fuel tank, that's a stoichiometric O/F of only ${{rr:3}}$. The V-2 carried 25% water, for which the same sum gives 1.56, and its pumps delivered about 1.24 kg of oxygen with each kilogram of fuel. So it ran fuel-rich too.
+```
+
+```problem
+id: cold-oxygen
+level: 2
+cases:
+  - {To: 70, ro: 1237, verdict: "It ran a little leaner than anyone intended, closer to stoichiometric, and that and the extra flow are what the wall felt."}
+  - {To: 75, ro: 1214, verdict: "It ran a little leaner than anyone intended, closer to stoichiometric, and that and the extra flow are what the wall felt."}
+  - {To: 80, ro: 1190, verdict: "It ran a little leaner than anyone intended, closer to stoichiometric, and that and the extra flow are what the wall felt."}
+params:
+  fu: {choice: [826, 830, 834]}
+  mfd: {range: [60, 100], step: 2}
+  rd: {range: [2.25, 2.45], step: 0.05}
+derived:
+  moxd: round(rd * mfd, 1)
+  mox: moxd * ro / 1141
+  mfu: mfd * fu / 810
+  shown: moxd / mfd
+  r: mox / mfu
+prompt: |
+  A kerosene engine came off the test stand with its chamber wall hotter than anybody expected. The screen in the control room had shown ${{moxd:.1f}}\,\text{kg/s}$ of liquid oxygen and ${{mfd}}\,\text{kg/s}$ of kerosene all through the run, just as planned.
+
+  The meters in the feed lines don't weigh anything, though. Each is a small rotor that counts liters, and the software multiplies by a stored density, $1{,}141\,\text{kg/m}^3$ for the oxygen and $810\,\text{kg/m}^3$ for the kerosene. That day the propellants had been chilled before loading. The oxygen was at ${{To}}\,\text{K}$, where its density is ${{ro}}\,\text{kg/m}^3$, and the kerosene that went through its meter was at ${{fu}}\,\text{kg/m}^3$.
+
+  What mixture ratio did the engine really run at?
+answer: r
+tolerance: 0.011
+hints:
+  - The liters are right. What were the kilograms?
+solution: |
+  The rotors counted the liters correctly, and the software gave each liter the wrong weight. So scale each flow by the true density over the stored one:
+
+  $$\dot m_{ox} = {{moxd:.1f}} \times \frac{ {{ro}} }{1{,}141} \approx {{mox:4}}\,\text{kg/s}, \qquad \dot m_f = {{mfd}} \times \frac{ {{fu}} }{810} \approx {{mfu:4}}\,\text{kg/s}$$
+
+  $$r = \frac{\dot m_{ox}}{\dot m_f} \approx \frac{ {{mox:4}} }{ {{mfu:4}} } \approx {{r:3}}$$
+
+  The screen said ${{shown:3}}$. {{verdict}} The chamber pressure would have been a clue too. More kilograms were going through the throat than the screen said, so it must have stood several percent above plan. That's why a test stand measures the temperature beside each meter and works the density out from it.
 ```
 
 ## Why engines run fuel-rich
@@ -242,6 +353,71 @@ solution: |
   The second is that the hottest and most oxidizing gas is the hardest on the hardware. Free oxygen at 3,800 K attacks the chamber wall, and the extra heat has to be carried away by the coolant. So the fuel-rich mixture gives a faster exhaust and is gentler on the engine as well.
 ```
 
+```problem
+id: fuel-on-the-wall
+level: 3
+params:
+  md: {range: [150, 320], step: 10}
+  r: {range: [2.3, 2.5], step: 0.02}
+  rc: {choice: [2.7, 2.8, 2.9]}
+  fr: {choice: [0.08, 0.1, 0.12, 0.16, 0.18, 0.2]}
+derived:
+  mf: md / (1 + r)
+  mox: md - mf
+  need: round(fr * mf, 1)
+  core: mox / rc
+  wall: mf - core
+  spare: wall - need
+require: abs(spare) > 1.2
+prompt: |
+  A kerosene engine burns ${{md}}\,\text{kg/s}$, and the flow meters in its two feed lines give an overall O/F of ${{r:.2f}}$. That's a good deal richer than the best mixture for $I_{sp}$, and it's done for the sake of the wall. The outer ring of the injector sprays plain kerosene down the inside of the chamber, where it makes a cool film and hardly burns at all. Everything else mixes and burns in the middle.
+
+  The performance people want the gas in the middle at O/F ${{rc:.1f}}$. The cooling people say the film needs at least ${{need:.1f}}\,\text{kg/s}$ of kerosene or the wall won't last. The two flows from the tanks are fixed.
+
+  If the middle gets its ${{rc:.1f}}$, how much more kerosene does the film get than it needs? Make it negative if there isn't enough.
+answer: spare
+unit: kg/s
+abs: 0.5
+hints:
+  - All of the oxygen goes to the middle. How much of the fuel does?
+  - Start by splitting the total flow into oxygen and kerosene.
+solution: |
+  The film is whatever kerosene is left once the middle has had its share, so follow the oxygen, which all goes to one place. First split the total:
+
+  $$\dot m_f = \frac{ {{md}} }{1 + {{r:.2f}} } \approx {{mf:4}}\,\text{kg/s}, \qquad \dot m_{ox} \approx {{mox:4}}\,\text{kg/s}$$
+
+  At O/F ${{rc:.1f}}$ that oxygen burns ${{mox:4}}/{{rc:.1f}} \approx {{core:4}}\,\text{kg/s}$ of kerosene. The rest of it is ${{wall:.1f}}\,\text{kg/s}$, and that's the film.
+
+  The wall needs ${{need:.1f}}$, so the difference is ${{spare:.1f}}\,\text{kg/s}$. If that's negative the two groups can't both have what they want at these flows. I'd give the wall its film first, since a slightly leaner middle costs little (the peak of $I_{sp}$ is broad) and a burned-through wall ends the test. Then I'd ask whether the pumps can deliver a little more fuel.
+
+  A film like this is a good part of the reason that a kerosene engine's overall O/F, near 2.4, sits so far below the 2.8 where the $I_{sp}$ curve has its peak.
+```
+
+```problem
+id: predict-the-lean-step
+type: self
+level: 2
+prompt: |
+  A kerosene engine is running on the stand at O/F 2.36 and $300\,\text{kg/s}$, with $97\,\text{bar}$ in the chamber. Tomorrow the team will move the valves until it's at O/F 3.4, almost exactly stoichiometric, at the same total flow. Equilibrium calculations say the gas will go from $3{,}704\,\text{K}$ and $22.8\,\text{g/mol}$ to $3{,}812\,\text{K}$ and $26.0\,\text{g/mol}$.
+
+  Most of the team expects the chamber pressure to go up, "since the flame gets hotter". Before the test, write down what you expect the chamber pressure to do, with a number, and why. Then say what you'd want to look at, or settle, before the valves are moved.
+rubric:
+  - The chamber pressure goes down, by about 5% to around 92 bar (3 to 5% is a fair answer)
+  - The throat and the flow are fixed, so the pressure follows $c^* \propto \sqrt{T_c/\mathcal{M}}$, and $\mathcal{M}$ rises by 14% while $T_c$ rises by only 3%
+  - The molar mass rises because the extra oxygen turns light $\text{CO}$ and $\text{H}_2$ into heavier $\text{CO}_2$ and $\text{H}_2\text{O}$, and dissociation keeps the flame from getting much hotter
+  - The chamber wall is at risk, from hotter gas with free oxygen in it, so check that the cooling can take it, or go there in small steps
+solution: |
+  I expect the pressure to go down, to about $92\,\text{bar}$.
+
+  The throat area and the total flow don't change, and $p_c = \dot m\,c^*/A_t$, so the pressure can only follow $c^*$, which goes as $\sqrt{T_c/\mathcal{M}}$. The flame does get hotter, by 3%. But the extra oxygen turns light $\text{CO}$ and $\text{H}_2$ into heavier $\text{CO}_2$ and $\text{H}_2\text{O}$, and the molar mass goes up by 14%:
+
+  $$\sqrt{\frac{3{,}812/26.0}{3{,}704/22.8}} = \sqrt{0.9025} = 0.95, \qquad 0.95 \times 97 \approx 92\,\text{bar}$$
+
+  That holds $\gamma$ fixed. It really falls a little at the leaner mixture, which gives back a percent or two, so I wouldn't be surprised by 93 or 94. I'd be surprised by anything above 97.
+
+  Before anyone moves a valve I'd want to know that the chamber can take it. The gas near the wall will be hotter, and it'll have free oxygen in it, which attacks hot metal. If the cooling was worked out for 2.36, I'd go up in small steps and look at the wall temperatures after each one, or not go at all. There's little to be gained there anyway, since the exhaust gets slower.
+```
+
 ## Choosing a propellant
 
 The flame temperatures of the common propellants are all much alike, since dissociation keeps them all within a few hundred kelvin of each other. What separates them is mostly the molar mass of the products, and that depends on how much hydrogen the fuel has in it. At their working mixture ratios, hydrogen and oxygen give an exhaust with $\mathcal{M} \approx 12$ to $14$, and the hydrocarbons give $\mathcal{M} \approx 22$ to $23$.
@@ -266,6 +442,56 @@ The [[hypergolic-propellant|hypergolic propellants]] are at the other extreme. N
 
 That leaves methane, which sits between kerosene and hydrogen in nearly every column. Methane and oxygen together are about 20% less dense than kerosene and oxygen, but more than twice as dense as hydrogen and oxygen. Methane gives roughly 10 to 20 s more $I_{sp}$ than kerosene under similar conditions, it doesn't coke, and it's easy to keep cold alongside oxygen. Those properties explain why the two newest large engines, the BE-4 of the Vulcan rocket and the Raptor of Starship, both burn it. Methane can also be made on Mars, from the $\text{CO}_2$ in the atmosphere and water ice, and that's one of the main reasons Starship was designed around it ([capstone](lesson:mars-mission)).
 
+```problem
+id: coast-before-the-burn
+level: 3
+params:
+  M: {range: [12, 18], step: 1}
+  P: {range: [3, 4.5], step: 0.5}
+  dh: {range: [1.6, 2], step: 0.1}
+  D: {choice: [15, 30, 60, 90, 120, 150]}
+  b: {range: [20, 35], step: 5}
+derived:
+  ds: round(0.9 + 0.02 * (M - 12), 1)
+  gone: b * D / 1000
+  fh: P + dh
+  fs: P + ds
+  mh: M - gone
+  dvh: 450 * g0 * ln(mh / fh)
+  dvs: 320 * g0 * ln(M / fs)
+  diff: dvh - dvs
+require: [mh > 1.4 * fh, abs(diff) > 120, abs(diff) < 1200]
+prompt: |
+  A probe travels with a braking stage of its own. The launch vehicle sends the two of them on their way, and the stage's one job is a braking burn ${{D}}$ days later, when they arrive. Stage, propellant and a ${{P:.1f}}\,\text{t}$ probe may weigh ${{M}}\,\text{t}$ together at launch, and whichever stage you choose is filled up to that.
+
+  | | $I_{sp}$ | Empty stage | On the way there |
+  |:--|:--:|:--:|:--|
+  | Hydrogen and oxygen | $450\,\text{s}$ | ${{dh:.1f}}\,\text{t}$ | ${{b}}\,\text{kg}$ a day boils away and is vented |
+  | NTO and MMH | $320\,\text{s}$ | ${{ds:.1f}}\,\text{t}$ | nothing is lost |
+
+  The hydrogen stage is still a design on paper, with far better insulation than the stages flying today. What boils away is hydrogen and oxygen in about the ratio the engine burns them, so what's left can all be burned.
+
+  Which would you send? Answer with the $\Delta v$ you gain at the braking burn by choosing hydrogen, negative if the other one has more.
+answer: diff
+unit: m/s
+abs: 40
+hints:
+  - Both weigh the same at launch. Do they weigh the same when the burn starts?
+  - For each stage find the mass when its engine lights and the mass when it's empty.
+solution: |
+  Hydrogen starts with the better engine and spends the trip losing propellant, so the question is how much of its lead is left when the engine lights.
+
+  In ${{D}}$ days ${{gone}}\,\text{t}$ has boiled away. The hydrogen stage lights at ${{M}} - {{gone}} = {{mh:5}}\,\text{t}$ and finishes at ${{P:.1f}} + {{dh:.1f}} = {{fh:.1f}}\,\text{t}$:
+
+  $$\Delta v = 450 \times 9.807 \times \ln\frac{ {{mh:5}} }{ {{fh:.1f}} } \approx {{dvh}}\,\text{m/s}$$
+
+  The other one has lost nothing. It lights at ${{M}}\,\text{t}$ and finishes at ${{P:.1f}} + {{ds:.1f}} = {{fs:.1f}}\,\text{t}$:
+
+  $$\Delta v = 320 \times 9.807 \times \ln\frac{ {{M}} }{ {{fs:.1f}} } \approx {{dvs}}\,\text{m/s}$$
+
+  Hydrogen comes out ahead by ${{diff:3}}\,\text{m/s}$, and if that's negative it comes out behind. On a short trip its high $I_{sp}$ carries it, and on a long one the vent takes it all back. Even where the numbers are close I'd lean toward the storable pair for this job. The burn happens once, a long way from help, and those two light as soon as they touch.
+```
+
 ## Mixture ratio sets the tanks
 
 Liquid oxygen is dense and most fuels aren't, so the mixture ratio decides more than the chemistry. It decides how a stage's volume is divided between its two tanks.
@@ -274,9 +500,31 @@ Say the stage holds a mass $m_p$ of propellant. We split it the same way we spli
 
 $$V_f = \frac{m_p}{(1+r)\,\rho_f}, \qquad V_{ox} = \frac{r\,m_p}{(1+r)\,\rho_{ox}}$$
 
-We can get two useful things out of this pair. The first is how the tanks compare. Divide $V_f$ by $V_{ox}$ and the common factor $m_p/(1+r)$ cancels, leaving
+We can get two useful things out of this pair. The first is how the tanks compare.
+
+:::think
+How big is the fuel tank next to the oxidizer tank?
+
+```formula
+lhs: \frac{V_f}{V_{ox}}
+answer: rox / (r * rf)
+vars: [r, rf, rox]
+symbols: {rf: \rho_f, rox: '\rho_{ox}'}
+catch:
+  - answer: r * rf / rox
+    say: That's the oxidizer tank next to the fuel tank.
+  - answer: rox / rf
+    say: That would be right if the engine burned as many kilograms of one as of the other.
+  - answer: r * rox / rf
+    say: Burning more oxygen with each kilogram of fuel shouldn't make the fuel tank bigger.
+```
+
+---
+
+Divide $V_f$ by $V_{ox}$ and the common factor $m_p/(1+r)$ cancels, leaving
 
 $$\frac{V_f}{V_{ox}} = \frac{1/\rho_f}{r/\rho_{ox}} = \frac{\rho_{ox}}{r\,\rho_f}$$
+:::
 
 Say that back in words. The fuel tank is large next to the oxygen tank when the fuel is light, or when not much oxygen is burned with it. Try it on two real cases, with liquid oxygen at 1,141 kg/m³.
 
@@ -287,13 +535,33 @@ Say that back in words. The fuel tank is large next to the oxygen tank when the 
 
 The methane tank is three quarters the size of the oxygen tank. The hydrogen tank is nearly three times the size of its oxygen tank, even though the engine burns six kilograms of oxygen for each kilogram of hydrogen, because liquid hydrogen is so light.
 
-The second thing is the volume of the whole load. Add the two volumes and take out the common factor:
+The second thing is how much room the whole load takes, and so its *bulk density*, the mass $m_p$ of all the propellant divided by the volume of both tanks together.
+
+:::think
+Add the two volumes and find $\rho_{\text{bulk}}$ from the two densities and the mixture ratio.
+
+```formula
+lhs: \rho_{\text{bulk}}
+answer: (1 + r) / (r / rox + 1 / rf)
+vars: [r, rf, rox]
+symbols: {rf: \rho_f, rox: '\rho_{ox}'}
+catch:
+  - answer: (r * rox + rf) / (1 + r)
+    say: That averages the densities by mass. A tank is filled by volume, so add up the volumes first.
+  - answer: (r / rox + 1 / rf) / (1 + r)
+    say: That's the volume that one kilogram takes up. Turn it over.
+```
+
+---
+
+Take out the common factor as you add:
 
 $$V_f + V_{ox} = \frac{m_p}{1+r}\left(\frac{1}{\rho_f} + \frac{r}{\rho_{ox}}\right)$$
 
-Now divide the mass $m_p$ by that volume. The $m_p$ cancels, the $1+r$ comes up to the top, and we have the *bulk density* of the propellant,
+Now divide the mass $m_p$ by that volume. The $m_p$ cancels, the $1+r$ comes up to the top, and we have
 
 $$\rho_{\text{bulk}} = \frac{m_p}{V_f + V_{ox}} = \frac{1 + r}{r/\rho_{ox} + 1/\rho_f}$$
+:::
 
 It's an average of the two densities in which each liquid counts by its share of the volume. Put in the numbers and it gives $833\,\text{kg/m}^3$ for methane and oxygen at 3.6 and $362\,\text{kg/m}^3$ for hydrogen and oxygen at 6, which are the values in the table of the last section.
 
@@ -302,7 +570,7 @@ A stage carries $1{,}000\,\text{t}$ of methane and oxygen at $r = 3.6$. Liquid m
 
 ---
 
-First split the mass. The fuel is the fraction $1/(1+r) = 1/4.6 = 21.7\%$ of the load, so we have $217\,\text{t}$ of methane, and the other $783\,\text{t}$ is oxygen.
+A mixture ratio is about mass and a tank is about volume, so we have to go through the two masses. First split the load. The fuel is the fraction $1/(1+r) = 1/4.6 = 21.7\%$ of the load, so we have $217\,\text{t}$ of methane, and the other $783\,\text{t}$ is oxygen.
 
 Then divide each mass, in kilograms, by its own density to get the volumes:
 
@@ -324,8 +592,12 @@ id: volume-ratio
 type: expression
 level: 1
 vars: {r: [2, 7], rf: [70, 820], rox: [1100, 1450]}
+symbols: {rf: \rho_f, rox: '\rho_{ox}'}
+lhs: \frac{V_f}{V_{ox}}
 prompt: |
-  Write the ratio of fuel-tank volume to oxidizer-tank volume, $V_f/V_{ox}$, for mixture ratio `r`, fuel density `rf` and oxidizer density `rox`.
+  Write the ratio of fuel-tank volume to oxidizer-tank volume, $V_f/V_{ox}$, for mixture ratio $r$, fuel density $\rho_f$ and oxidizer density $\rho_{ox}$.
+catch:
+  - {answer: r * rf / rox, say: "That's the oxidizer tank next to the fuel tank."}
 answer: rox / (r * rf)
 answerTex: \frac{\rho_{ox}}{r\,\rho_f}
 solution: |
@@ -402,6 +674,73 @@ solution: |
   $$\Delta v_6 = 453 \times 9.807 \times \ln\frac{ {{mf}} + {{mp6:5}} }{ {{mf}} } \approx {{dv6:4}}\,\text{m/s}$$
 
   O/F 6 gives about ${{diff:3}}\,\text{m/s}$ more. Losing 3 s of $I_{sp}$ costs well under 1%, and fitting 11% more propellant into the same tanks is worth far more than that. When tank volume is the constraint, density matters more than $I_{sp}$, which is why hydrogen engines such as the RS-25 and RL10 run at mixture ratios between about 5.5 and 6 and not near 5.
+```
+
+```problem
+id: lopsided-load
+level: 3
+params:
+  mp: {range: [18, 30], step: 1}
+  r0: {range: [5.6, 6], step: 0.1}
+  d: {choice: [0.1, 0.15, 0.2]}
+  mf: {range: [5, 9], step: 0.5}
+derived:
+  r: r0 - d
+  rl: r0 + d
+  left: 1000 * mp * d / (1 + r0)
+  mfk: 1000 * mf
+  mend: mfk + left
+  loss: 450 * g0 * ln(mend / mfk)
+  h: 1000 * mp / (1 + r0)
+  hu: h * r0 / rl
+  hl: h - hu
+prompt: |
+  A hydrogen upper stage is loaded with a mass $m_p$ of propellant, oxygen and hydrogen together, in the ratio $r_0$ that its engine is supposed to burn. No two engines come out quite alike, though, and nobody knows an engine's exact mixture until it runs.
+steps:
+  - ask: |
+      Suppose this one burns a little richer, at $r$ instead of $r_0$. Its hydrogen runs out first and the engine stops. How much oxygen is left in the tank?
+    lhs: m_{\text{left}}
+    answer: mp * (r0 - r) / (1 + r0)
+    vars: {mp: [10, 50], r0: [5.5, 6.5], r: [4.5, 5.4]}
+    symbols: {mp: m_p}
+    catch:
+      - {answer: mp * r0 / (1 + r0) - mp * r / (1 + r), say: "That compares two different loads. This stage was filled at the ratio it was meant to burn, so how much hydrogen is aboard?"}
+      - {answer: mp * (r0 - r), say: "Each kilogram of hydrogen leaves that much oxygen behind. How many kilograms of hydrogen are there?"}
+    hints:
+      - How much hydrogen was loaded, and how much oxygen does the engine take while it burns all of it?
+    solution: |
+      The hydrogen aboard is $m_p/(1+r_0)$ and the oxygen is $r_0$ times that. Burning all the hydrogen at $r$ takes only $r$ times that much oxygen, and the difference stays behind:
+
+      $$m_{\text{left}} = \frac{r_0\,m_p}{1+r_0} - \frac{r\,m_p}{1+r_0} = \frac{m_p\,(r_0 - r)}{1 + r_0}$$
+  - ask: |
+      The stage carries ${{mp}}\,\text{t}$, loaded at O/F ${{r0:.1f}}$, and would weigh ${{mf}}\,\text{t}$, payload included, with both tanks dry. The engine burns at ${{r:.2f}}$ with $I_{sp} = 450\,\text{s}$. How much $\Delta v$ does the leftover oxygen cost, compared with running both tanks dry at once?
+    answer: loss
+    unit: m/s
+    tolerance: 0.04
+    hints:
+      - The stage starts at the same mass either way. What does it weigh when the engine stops?
+      - A difference of two logarithms is one logarithm, and the starting mass drops out of it.
+    solution: |
+      The oxygen left is ${{mp}} \times 1{,}000 \times ({{r0:.1f}} - {{r:.2f}})/(1 + {{r0:.1f}}) \approx {{left:4}}\,\text{kg}$, so the engine stops with the stage at ${{mend:5}}\,\text{kg}$ where ${{mfk}}\,\text{kg}$ was planned. The starting mass is the same in both cases, so it cancels when we subtract one $\Delta v$ from the other:
+
+      $$v_e\ln\frac{m_0}{ {{mfk}} } - v_e\ln\frac{m_0}{ {{mend:5}} } = 450 \times 9.807 \times \ln\frac{ {{mend:5}} }{ {{mfk}} } \approx {{loss:3}}\,\text{m/s}$$
+
+      That's a lot to lose to an engine being a few percent off. The leftover is dead weight at the end of the burn, where weight costs the most.
+  - ask: |
+      The next engine off the line misses by the same amount the other way, and burns at ${{rl:.2f}}$. Now the oxygen runs out first. How many kilograms of hydrogen are left? (It's a small difference between two big numbers, so carry five figures.)
+    answer: hl
+    unit: kg
+    tolerance: 0.05
+    hints:
+      - All the oxygen is burned this time. How much hydrogen goes with it?
+    solution: |
+      The load was ${{h:5}}\,\text{kg}$ of hydrogen and ${{r0:.1f}}$ times as much oxygen. Burning all of that oxygen at ${{rl:.2f}}$ uses
+
+      $$\frac{ {{r0:.1f}} \times {{h:5}} }{ {{rl:.2f}} } \approx {{hu:5}}\,\text{kg}$$
+
+      of the hydrogen, and about ${{hl:3}}\,\text{kg}$ stays behind.
+
+      Look how lopsided that is. Missing on the rich side leaves about ${{left:3}}\,\text{kg}$ of oxygen, and missing by as much on the lean side leaves a small fraction of that in hydrogen. So if you can't know which way the engine will miss, you load a little extra hydrogen on purpose. Stages also carry gauges in both tanks and a valve that trims the mixture in flight, so that the two run out together.
 ```
 
 :::recap

@@ -2,18 +2,29 @@
 id: angular-velocity-kinematics
 title: Angular Velocity and Attitude Kinematics
 summary: How a flight computer turns gyro readings into an attitude, through the body rates, the quaternion rate equation and strapdown integration, and the two errors that creep in on the way.
-minutes: 35
+minutes: 110
 prereqs:
   - quaternions
   - numerical-integration
+  - rocket-equation
 exercises:
   - quaternions
   - numerical-integration
+  - reference-frames
+  - rocket-equation
 objectives:
-  - Define the angular velocity vector and tell body rates apart from Euler-angle rates
-  - Use the quaternion kinematic equation
-  - Integrate gyro measurements to propagate attitude
-  - Explain coning error and why the integration rate matters
+  - Read an angular velocity vector in body axes, and tell body rates apart from Euler-angle rates
+  - Use the quaternion kinematic equation to take one step in time, and say what a crude step gets wrong
+  - Propagate attitude from gyros, and work out what a gyro's bias does to it and what that costs a mission
+  - Estimate coning error, and choose an update rate that keeps it small enough
+practice:
+  - finish-the-roll-rate
+  - tilted-over-the-ground
+  - first-order-under-rotation
+  - drift-on-granite
+  - cheaper-gyros
+  - coning-budget
+  - integrate-each-gyro
 terms:
   - angular-velocity-vector
   - body-rates
@@ -63,17 +74,73 @@ It's tempting to think the roll gyro reads the rate of change of the roll angle,
 
 Each Euler rate is a turn about its own axis: $\dot\psi$ about the reference vertical ("down", in north–east–down axes), $\dot\theta$ about the $y$ axis as it stood after the yaw and before the roll, and $\dot\phi$ about the nose. Finite turns don't add, but in a short time $dt$ these three are tiny, and tiny turns do add, to first order. (We'll meet the second-order leftover near the end of the lesson, and it will matter.) So $\boldsymbol\omega$ is each rate times its axis, summed, and all we need is the three axes in body components.
 
-The roll axis is the body $x$ axis, $(1, 0, 0)$. The pitch axis was set before the roll, so when the body then rolls by $\phi$ about its nose, the pitch axis appears from the body to have turned by $-\phi$, to $(0,\ \cos\phi,\ -\sin\phi)$. With no roll that's the body's own $y$ axis, as it should be. The vertical has been tipped by both the pitch and the roll. Its body components are $R^{\mathsf T}$ applied to "down", $(0, 0, 1)$, which picks out the bottom row of $R$ from [rotations in 3-D](lesson:rotations-3d), $(-\sin\theta,\ \cos\theta\sin\phi,\ \cos\theta\cos\phi)$. Multiply each axis by its rate and add:
+The roll axis is the body $x$ axis, $(1, 0, 0)$. The pitch axis was set before the roll, so when the body then rolls by $\phi$ about its nose, the pitch axis appears from the body to have turned by $-\phi$, to $(0,\ \cos\phi,\ -\sin\phi)$. With no roll that's the body's own $y$ axis, as it should be. That leaves the vertical, and it's been tipped by both the pitch and the roll.
+
+:::think
+What does the roll gyro read, then? It measures the part of $\boldsymbol\omega$ that lies along the nose. Take the three turns one at a time, and ask how much of each is about the nose.
+
+```formula
+lhs: \omega_x
+answer: phd - psd * sin(th)
+vars: [phd, thd, psd, th]
+symbols: {phd: \dot\phi, thd: \dot\theta, psd: \dot\psi, th: \theta}
+catch:
+  - answer: phd
+    say: That would be right for a level nose. Raise the nose and turn in heading. Is any of that turn about the nose?
+  - answer: phd + psd * sin(th)
+    say: The yaw turns about the line pointing down, and the nose is up. Do those two point the same way?
+  - answer: phd - psd * cos(th)
+    say: Try it with the nose level. Then the vertical is square to the nose, so what should the roll gyro see of the yaw?
+```
+
+---
+
+All of the roll rate is about the nose, and none of the pitch rate is, because the pitch axis lies across it. For the yaw we need the vertical in body components, which is $R^{\mathsf T}$ applied to "down", $(0, 0, 1)$. That picks out the bottom row of $R$ from [rotations in 3-D](lesson:rotations-3d), $(-\sin\theta,\ \cos\theta\sin\phi,\ \cos\theta\cos\phi)$. Its nose component is $-\sin\theta$: raise the nose, and it points partly away from down. So
+
+$$\omega_x = \dot\phi - \dot\psi\sin\theta$$
+:::
+
+The other two gyros go the same way, with the other components of the three axes. Multiply each axis by its rate and add:
 
 $$\boldsymbol\omega_b = \dot\phi\begin{pmatrix}1\\0\\0\end{pmatrix} + \dot\theta\begin{pmatrix}0\\ \cos\phi\\ -\sin\phi\end{pmatrix} + \dot\psi\begin{pmatrix}-\sin\theta\\ \cos\theta\sin\phi\\ \cos\theta\cos\phi\end{pmatrix} = \begin{pmatrix} \dot\phi - \dot\psi\sin\theta \\ \dot\theta\cos\phi + \dot\psi\cos\theta\sin\phi \\ -\dot\theta\sin\phi + \dot\psi\cos\theta\cos\phi \end{pmatrix}$$
 
-Try it where you know the answer. With the wings and the nose level, $\phi = \theta = 0$, every sine vanishes and each gyro reads its own Euler rate, as we'd have guessed. Tilt the vehicle and the rates mix. The first row says that a vehicle pitched up and turning in heading sees part of that turn on its roll gyro, though it isn't rolling at all, and the first problem below puts numbers on it.
+Try it where you know the answer. With the wings and the nose level, $\phi = \theta = 0$, every sine vanishes and each gyro reads its own Euler rate, as we'd have guessed. Tilt the vehicle and the rates mix. The first row says that a vehicle pitched up and turning in heading sees part of that turn on its roll gyro, though its roll angle isn't changing at all, and the first problem below puts numbers on it.
 
 The figure shows why. The three axes about which the Euler angles turn aren't all perpendicular to one another, and as the nose rises toward the vertical, the yaw axis and the roll axis close up onto one line.
 
 ::figure[The three axes about which the Euler angles turn. The yaw axis is the vertical, the pitch axis is horizontal, and the roll axis is the nose. The vertical and the nose are $90° - \theta$ apart, so they aren't perpendicular, and at $\theta = 90°$ they coincide.]{src="figures/angular-velocity-kinematics-euler-axes.svg" alt="A rocket pitched nose-up. Three axes are drawn through it: the vertical, about which the yaw angle turns; a horizontal axis across the rocket, about which the pitch angle turns; and the rocket's nose axis, about which the roll angle turns. The angle between the vertical and the nose is marked 90 degrees minus theta."}
 
-The gyros give us body rates, so to integrate Euler angles we'd need the relation the other way around. The second and third rows contain only $\dot\theta$ and $\dot\psi$, so they can be solved for those two (one of this lesson's practice problems does it), and then the first row gives $\dot\phi$:
+The gyros give us body rates, so to integrate Euler angles we'd need the relation the other way around.
+
+:::think
+The second and third rows contain only two of the unknown rates:
+
+$$\omega_y = \dot\theta\cos\phi + \dot\psi\cos\theta\sin\phi, \qquad \omega_z = -\dot\theta\sin\phi + \dot\psi\cos\theta\cos\phi$$
+
+Get rid of $\dot\theta$ and find how fast the yaw angle changes.
+
+```formula
+lhs: \dot\psi
+answer: (wy * sin(ph) + wz * cos(ph)) / cos(th)
+vars: [wy, wz, ph, th]
+symbols: {wy: \omega_y, wz: \omega_z, ph: \phi, th: \theta}
+catch:
+  - answer: wy * sin(ph) + wz * cos(ph)
+    say: Nearly. What multiplied the yaw rate in both rows?
+  - answer: (wy * cos(ph) - wz * sin(ph)) / cos(th)
+    say: That combination gets rid of the yaw rate and keeps the pitch rate. You want the other one.
+```
+
+---
+
+Multiply the second row by $\sin\phi$ and the third by $\cos\phi$, and add. The $\dot\theta$ terms come with $\cos\phi\sin\phi$ and $-\sin\phi\cos\phi$ and cancel. The $\dot\psi$ terms come with $\sin^2\phi + \cos^2\phi = 1$, so
+
+$$\omega_y\sin\phi + \omega_z\cos\phi = \dot\psi\cos\theta$$
+
+and we divide by $\cos\theta$.
+:::
+
+Multiply by $\cos\phi$ and $-\sin\phi$ instead and it's $\dot\psi$ that drops out, which leaves $\dot\theta$. Then the first row gives $\dot\phi = \omega_x + \dot\psi\sin\theta$. All three together:
 
 $$
 \begin{aligned}
@@ -119,7 +186,9 @@ type: expression
 level: 2
 vars: {ph: [-1.2, 1.2], th: [-1.2, 1.2], wy: [-0.5, 0.5], wz: [-0.5, 0.5]}
 prompt: |
-  Write the yaw-angle rate $\dot\psi$ in terms of the roll angle `ph`, the pitch angle `th` and the body rates `wy` and `wz`. Then say at which pitch angle your expression fails.
+  Write the yaw-angle rate $\dot\psi$ in terms of the roll angle $\phi$, the pitch angle $\theta$ and the body rates $\omega_y$ and $\omega_z$. Then say to yourself at which pitch angle your expression fails.
+lhs: \dot\psi
+symbols: {ph: \phi, th: \theta, wy: \omega_y, wz: \omega_z}
 answer: (wy * sin(ph) + wz * cos(ph)) / cos(th)
 answerTex: \dfrac{\omega_y\sin\phi + \omega_z\cos\phi}{\cos\theta}
 hints:
@@ -134,6 +203,89 @@ solution: |
   $$\dot\psi = \frac{\omega_y\sin\phi + \omega_z\cos\phi}{\cos\theta}$$
 
   It fails at $\theta = \pm90°$, where $\cos\theta = 0$. That's the gimbal-lock attitude, and there any nonzero numerator asks for an infinite yaw rate.
+```
+
+```problem
+id: finish-the-roll-rate
+level: 1
+params:
+  th: {range: [40, 75], step: 5}
+  ph: {range: [-60, 60], step: 10}
+  wx: {range: [-1, 1], step: 0.1}
+  wy: {range: [-6, 6], step: 0.5}
+  wz: {range: [-6, 6], step: 0.5}
+derived:
+  S: round(wy * sind(ph) + wz * cosd(ph), 3)
+  psd: round(S / cosd(th), 3)
+  add: psd * sind(th)
+  phd: wx + add
+require: [abs(ph) >= 10, abs(S) > 0.8, abs(phd) > 4, abs(wx) >= 0.1, abs(wy) >= 0.5, abs(wz) >= 0.5]
+prompt: |
+  This one is half done, and you finish it.
+
+  A rocket is climbing at a pitch of $\theta = {{th}}^\circ$ with a roll angle of $\phi = {{ph}}^\circ$. On the screen the roll angle is changing quickly, and the operator thinks the display is broken, because the roll gyro reads only ${{wx}}^\circ/\text{s}$. The other two gyros read $\omega_y = {{wy}}$ and $\omega_z = {{wz}}^\circ/\text{s}$. If the display is right, how fast is the roll angle changing?
+
+  **First,** combine the pitch and yaw gyros so that the pitch-angle rate drops out:
+
+  $$\dot\psi\cos\theta = \omega_y\sin\phi + \omega_z\cos\phi \approx {{S:.3f}}^\circ/\text{s}$$
+
+  **Second,** divide by $\cos {{th}}^\circ$, and the heading is changing at $\dot\psi \approx {{psd:.3f}}^\circ/\text{s}$.
+
+  **Third,** the roll gyro sees the roll-angle rate and a part of that heading rate. Find $\dot\phi$.
+answer: phd
+unit: °/s
+abs: 0.1
+hints:
+  - The heading turns about the line pointing down. How much of that line lies along a nose that's ${{th}}^\circ$ up, and with which sign?
+  - The first row of the body-rate equation is $\omega_x = \dot\phi - \dot\psi\sin\theta$.
+solution: |
+  The roll gyro reads the turning about the nose, and that has two parts, the changing roll angle and the share of the heading rate that falls along the nose:
+
+  $$\omega_x = \dot\phi - \dot\psi\sin\theta \qquad\Longrightarrow\qquad \dot\phi = \omega_x + \dot\psi\sin\theta$$
+
+  With the numbers, $\dot\phi = {{wx}} + ({{psd:.3f}})\sin {{th}}^\circ \approx {{phd:.2f}}^\circ/\text{s}$.
+
+  So there's nothing wrong with the display or with the gyro. They're measuring two different things, and the closer the nose gets to the vertical, the further apart the two will be.
+```
+
+```problem
+id: tilted-over-the-ground
+level: 3
+params:
+  P: {range: [92, 100], step: 0.5}
+  phi: {range: [-25, 25], step: 1}
+derived:
+  n: 360 / (60 * P)
+  wy: round(-n * cosd(phi), 5)
+  wz: round(n * sind(phi), 5)
+  mwy: -wy
+  tot: sqrt(wy^2 + wz^2)
+  roll: deg(atan2(wz, mwy))
+require: abs(phi) >= 3
+prompt: |
+  An imaging satellite goes around the Earth once every ${{P}}$ minutes. It flies nose first, and it's supposed to keep its belly toward the ground and its right and left sides level. The pictures are sharp, but they show the wrong strip of ground.
+
+  The gyros, with their biases taken out, read steadily
+
+  $$\omega_x = 0.00000, \quad \omega_y = {{wy:.5f}}, \quad \omega_z = {{wz:.5f}}\ ^\circ/\text{s}$$
+
+  How many degrees is the satellite rolled away from level? Count it positive if the right side is too low.
+answer: roll
+unit: °
+abs: 0.3
+hints:
+  - Why is a satellite that keeps its belly toward the Earth turning at all? About which axis, and how fast?
+  - That axis is horizontal, and it would lie along the body $y$ axis if the satellite were level.
+solution: |
+  A satellite that keeps its belly toward the Earth has to turn once per orbit, nose down, or it would end up looking at the sky on the far side. So it turns at $360^\circ$ in ${{P}}$ minutes, ${{n:.5f}}^\circ/\text{s}$, and the gyros agree: $\sqrt{\omega_y^2 + \omega_z^2} \approx {{tot:.5f}}$. The rate is right, and what's wrong is where the axis lies.
+
+  That axis is horizontal and square to the direction of flight. If the satellite were level it would lie along the body $y$ axis, and since the nose goes down, the pitch gyro would read all of it with a minus sign and the yaw gyro nothing. Roll the body by $\phi$ about its nose and the axis appears from the body at $(0,\ \cos\phi,\ -\sin\phi)$, as we found for the pitch axis. Multiply that by the rate, $-{{n:.5f}}$:
+
+  $$\omega_y = -{{n:.5f}}\cos\phi, \qquad \omega_z = {{n:.5f}}\sin\phi$$
+
+  $$\phi = \operatorname{atan2}(\omega_z,\ -\omega_y) = \operatorname{atan2}({{wz:.5f}},\ {{mwy:.5f}}) \approx {{roll:.1f}}^\circ$$
+
+  The orbit period wasn't strictly needed, but it's the check that the gyros can be believed. The same idea finds a satellite's heading. If the nose points a little off the direction of flight, part of the orbital turning shows up on the roll gyro. That's called gyrocompassing.
 ```
 
 ## The quaternion rate equation
@@ -316,11 +468,135 @@ solution: |
   Nothing stops this growth. It goes on for as long as the vehicle flies on its gyros alone, and only a measurement from outside the IMU can take it out.
 ```
 
+```problem
+id: drift-on-granite
+level: 3
+cases:
+  - {lab: "Pasadena", lat: 34}
+  - {lab: "Toulouse", lat: 44}
+  - {lab: "Bremen", lat: 53}
+  - {lab: "Huntsville", lat: 35}
+params:
+  T: {range: [2, 5], step: 0.5}
+  bias: {range: [-1, 1], step: 0.05}
+  spec: {choice: [0.4, 0.5, 0.6]}
+derived:
+  X: round((15.041 + bias) * T, 1)
+  rate: X / T
+  own: rate - 15.041
+  aown: abs(own)
+  spare: spec - aown
+require: [abs(bias) >= 0.2, abs(spare) > 0.12]
+prompt: |
+  A new inertial unit has been standing on a block of granite in a laboratory in {{lab}}, at a latitude of ${{lat}}^\circ$ north. The computer inside was told "this is zero" and then propagated its attitude from the gyros alone, for ${{T}}$ hours. At the end it reported that the unit had turned by ${{X:.1f}}^\circ$ about an axis that points north and ${{lat}}^\circ$ above the horizontal. Nobody had touched it.
+
+  The datasheet promises a gyro bias of no more than ${{spec}}\,°/\text{h}$, and somebody has already started filling in the form to send the unit back.
+
+  Take it that whatever error the gyros made was along that same axis. How far inside its datasheet is the unit, in degrees per hour? Make it negative if it's outside.
+answer: spare
+unit: °/h
+abs: 0.05
+hints:
+  - Divide the angle by the time. Does that number of degrees per hour remind you of anything?
+  - A line that points north and is raised by your own latitude is parallel to what?
+  - "[Reference frames](lesson:reference-frames) has the rate at which the ground turns: once in 86,164 s."
+solution: |
+  The unit turned ${{X:.1f}}/{{T}} \approx {{rate:.2f}}\,°/\text{h}$, and if that were all bias, the gyros would be terrible. But look at the axis. A line pointing north and raised by the latitude is parallel to the Earth's own axis. And granite doesn't keep still. It goes around with the ground, once in 86,164 s, which is
+
+  $$\frac{360^\circ}{86{,}164/3{,}600\ \text{h}} \approx 15.04\,°/\text{h}$$
+
+  Gyros measure turning against the stars, so a perfect unit would have reported that much. What's left over is the gyros' own error:
+
+  $${{rate:.2f}} - 15.04 \approx {{own:.2f}}\,°/\text{h}$$
+
+  Set against a limit of ${{spec}}\,°/\text{h}$ on its size, that leaves ${{spare:.2f}}\,°/\text{h}$. Inside the limit or outside it, the number to put on the form is this one. Most of the other was the Earth.
+
+  Good units use this the other way around. Standing still on the pad, they feel the Earth turn, and from the direction of that small rate they work out which way is north.
+```
+
+```problem
+id: cheaper-gyros
+level: 3
+params:
+  m: {range: [1500, 4000], step: 100}
+  dv: {range: [1800, 3200], step: 100}
+  tc: {range: [4, 20], step: 1}
+  b: {choice: [1, 1.5, 2, 3]}
+  mb: {range: [1, 3], step: 0.5}
+  mg: {range: [9, 24], step: 1}
+  ve: {range: [2200, 2800], step: 100}
+derived:
+  dm: mg - mb
+  th: b * tc / 60
+  thr: rad(th)
+  side: dv * thr
+  prop: m * (1 - exp(-side / ve))
+  gain: dm - prop
+require: [abs(gain) > 1.2, abs(gain) < 20]
+prompt: |
+  A spacecraft coasts for ${{tc}}$ minutes with nothing but its gyros to tell it where it points, and then its main engine gives it $\Delta v = {{dv}}\,\text{m/s}$ in one short burn. After the burn it has a mass of ${{m}}\,\text{kg}$. The ground then measures the velocity, and small thrusters with an exhaust velocity of ${{ve}}\,\text{m/s}$ take out whatever is wrong with it.
+
+  Two gyro units are on offer.
+
+  | | Mass | Bias, pitch and yaw combined |
+  |:--|:--:|:--:|
+  | Fiber-optic | ${{mg}}\,\text{kg}$ | too small to matter here |
+  | MEMS | ${{mb}}\,\text{kg}$ | ${{b}}\,°/\text{h}$ |
+
+  Everything else about them is the same. How many kilograms does the spacecraft gain for its payload by flying the lighter unit? Make it negative if it loses.
+answer: gain
+unit: kg
+abs: 0.6
+hints:
+  - Follow the bias through. What does it do to the attitude, and what does that do to the burn?
+  - The lighter unit has to pay for the thrusters' propellant out of what it saves.
+  - "Small thrusters or large, a velocity change costs what the [rocket equation](lesson:rocket-equation) says it costs."
+solution: |
+  Masses can only be compared with masses, so turn the bias into kilograms of propellant. It adds up through the coast to an angle
+
+  $$\theta = b\,t = {{b}} \times \frac{ {{tc}} }{60} \approx {{th:.3f}}^\circ, \quad\text{which is } {{thr:.5f}}\,\text{rad}$$
+
+  The main burn then goes off in a direction that's wrong by that much, and a small angle times the $\Delta v$ is the velocity that goes sideways:
+
+  $${{dv}} \times {{thr:.5f}} \approx {{side:.2f}}\,\text{m/s}$$
+
+  The thrusters have to give that back. The spacecraft's mass is ${{m}}\,\text{kg}$ when they start, so they burn
+
+  $$m_p = m_0\left(1 - e^{-\Delta v/v_e}\right) = {{m}}\left(1 - e^{-{{side:.2f}}/{{ve}} }\right) \approx {{prop:.1f}}\,\text{kg}$$
+
+  The lighter unit saves ${{mg}} - {{mb}} = {{dm}}\,\text{kg}$, so the gain is ${{dm}} - {{prop:.1f}} \approx {{gain:.1f}}\,\text{kg}$.
+
+  Before I signed for the light one I'd ask how the ${{b}}\,°/\text{h}$ was measured and at what temperature, because the propellant goes up in proportion to it. A star tracker that's allowed one look at the sky just before the burn would change the sum completely.
+```
+
 ## Coning: when the axis moves
 
 The second kind of error is in the arithmetic, and it shows up when the axis moves during the interval. The update treats each angle increment as one turn about a fixed axis, and when the axis is really swinging around, that's wrong, because rotations don't commute. By how much?
 
-The quaternion product will tell us. Take two small turns in succession about body axes, with rotation vectors $\mathbf a$ and then $\mathbf b$ (each the angle in radians times the axis). To first order each is $[1, \tfrac12\mathbf a]$, as we found for $q(t + dt)$, and the multiplication rule gives
+The quaternion product will tell us. To first order a small turn is $[1, \tfrac12\mathbf a]$, as we found for $q(t + dt)$, where $\mathbf a$ is its rotation vector, the angle in radians times the axis.
+
+:::think
+Try the simplest case. Turn by a small angle $a$ about body $x$, and then by a small angle $b$ about the new body $y$. Nothing has turned about $z$. Multiply $[1, (\tfrac12 a, 0, 0)]\otimes[1, (0, \tfrac12 b, 0)]$ and read off the rotation vector of the single turn that does the same job. What's its $z$ component?
+
+```formula
+lhs: \text{turn about } z
+answer: a * b / 2
+vars: [a, b]
+catch:
+  - answer: a * b / 4
+    say: That's the z component of the quaternion. The rotation vector is twice the vector part.
+  - answer: -a * b / 2
+    say: Check the sign of x cross y.
+  - answer: a * b
+    say: Each quaternion carries half of its turn. Count the halves again, and remember to double at the end.
+```
+
+---
+
+The cross product of the two vector parts is $\tfrac12 a\,\tfrac12 b\;\hat{\mathbf x}\times\hat{\mathbf y} = \tfrac14 ab\,\hat{\mathbf z}$, and nothing else in the rule points along $z$. The vector part of a small turn's quaternion is half its rotation vector, so the turn about $z$ is twice that, $\tfrac12 ab$.
+:::
+
+The same thing works for any two small turns in succession about body axes, with rotation vectors $\mathbf a$ and then $\mathbf b$. The multiplication rule gives
 
 $$[1, \tfrac12\mathbf a]\otimes[1, \tfrac12\mathbf b] = \big[\,1 - \tfrac14\,\mathbf a\cdot\mathbf b,\ \ \tfrac12\mathbf a + \tfrac12\mathbf b + \tfrac14\,\mathbf a\times\mathbf b\,\big]$$
 
@@ -340,6 +616,8 @@ Both turns are $90°$, so both quaternions are built on $45°$, with $c = \cos45
 It has a $z$ component, although nothing ever turned about $z$. Adding the increments misses that completely, and gets the angle wrong too.
 :::
 
+## When the lost turns pile up
+
 In flight the turns are tiny, and their cross terms matter because of a motion, called coning, that produces them with the same sign over and over, so that they pile up.
 
 Picture the nose tracing a small circle, so that the body axis sweeps out a narrow cone, as in the figure. That happens when the pitch and the yaw oscillate at the same frequency a quarter-cycle apart, as they can on a vibrating vehicle. The pitch and yaw gyros each see a sinusoid that averages to zero. But the rate vector lies across the body axis and goes around with the motion, so each short increment points a little further around than the one before, and the cross product of two of them lies along the axis of the cone, with the same sign every time. So the pitch and yaw motion together carry a steady turn about the cone axis, which on a narrow cone is nearly the roll axis. In true coning the roll gyro reads a small steady rate that exactly cancels it, and the attitude, on average, goes nowhere.
@@ -356,6 +634,99 @@ The cure is to put the cross term back. The standard correction in the rule belo
 - Renormalize the quaternion at every update.
 - Bound whatever drift is left with an outside fix, from stars, the Sun or GPS, through an estimator such as the [Kalman filter](lesson:kalman-filter).
 :::
+
+```problem
+id: coning-budget
+level: 3
+params:
+  A: {range: [10, 30], step: 2}
+  fv: {range: [6, 12], step: 1}
+  N: {choice: [120, 150, 200]}
+  b: {choice: [0.2, 0.3, 0.5, 1]}
+derived:
+  w0: rad(A)
+  Om: 2 * pi * fv
+  T: 1 / N
+  miss: w0^2 * Om * T^3 / 12
+  rate: w0^2 * Om * T^2 / 12
+  drift: deg(rate) * 3600
+  fold: drift / b
+  Nn: N * sqrt(fold)
+require: drift > 2.5 * b
+prompt: |
+  An engine shakes the shelf that a navigation unit is bolted to, and the unit's nose traces a small circle. The part of the angular velocity that lies across the nose has a steady size $\omega_0$ and goes around at a rate $\Omega$. The flight program takes one angle increment per interval $T$ from each gyro and applies it as a single turn, so it loses the cross term inside every interval.
+
+  The two-sample rule in the lesson says how much that is. Split the interval into halves with increments $\Delta\boldsymbol\theta_1$ and $\Delta\boldsymbol\theta_2$, and the missing turn is $\tfrac23\,\Delta\boldsymbol\theta_1\times\Delta\boldsymbol\theta_2$.
+steps:
+  - ask: |
+      How big a turn is lost in one interval? Take $\Omega T$ to be small, so that each half-interval increment is $\omega_0$ times its duration, and the second points a small angle further around than the first.
+    lhs: \text{lost per interval}
+    answer: w0^2 * Om * T^3 / 12
+    vars: {w0: [0.1, 1], Om: [10, 100], T: [0.001, 0.02]}
+    symbols: {w0: \omega_0, Om: \Omega}
+    catch:
+      - {answer: w0^2 * T^2 / 6, say: "That takes the two increments as square to each other. How far does the vector go around in half an interval?"}
+      - {answer: w0^2 * Om * T^3 / 6, say: "How long is it from the middle of the first half to the middle of the second?"}
+      - {answer: 2 * w0^2 * Om * T^3 / 3, say: "Each increment covers only half of the interval, and so does the step from one to the other."}
+      - {answer: w0^2 * Om * T^2 / 12, say: "That's the rate of drift, per second. You want the angle lost in one interval."}
+    hints:
+      - Each half lasts $T/2$, so each increment has the size $\omega_0 T/2$.
+      - The middles of the two halves are $T/2$ apart, and in that time the vector goes around by $\Omega T/2$.
+    solution: |
+      Each half-interval increment has the size $\omega_0 T/2$. From the middle of the first half to the middle of the second is a time $T/2$, so the second increment points $\Omega T/2$ further around, and the sine of that small angle is the angle itself. So
+
+      $$\tfrac23\,\lvert\Delta\boldsymbol\theta_1\times\Delta\boldsymbol\theta_2\rvert = \tfrac23\left(\frac{\omega_0 T}{2}\right)^2\frac{\Omega T}{2} = \frac{\omega_0^2\,\Omega\,T^3}{12}$$
+  - ask: |
+      The pitch and yaw gyros each swing between $+{{A}}$ and $-{{A}}\,°/\text{s}$, a quarter cycle apart, ${{fv}}$ times a second. The program updates ${{N}}$ times a second. How fast does the computed attitude drift, in degrees per hour?
+    answer: drift
+    unit: °/h
+    tolerance: 0.04
+    hints:
+      - Two sinusoids a quarter cycle apart make a vector of constant size, so $\omega_0$ is the amplitude. It has to be in rad/s.
+      - The same turn is lost in every interval, and there are ${{N}}$ intervals in a second.
+    solution: |
+      Two equal swings a quarter cycle apart are the two components of a vector of constant size going around in a circle, so $\omega_0 = {{A}}\,°/\text{s} \approx {{w0:.4f}}\,\text{rad/s}$, and $\Omega = 2\pi\times{{fv}} \approx {{Om:.2f}}\,\text{rad/s}$. The loss is the same in every interval, so divide it by $T$ to get a rate:
+
+      $$\frac{\omega_0^2\,\Omega\,T^2}{12} = \frac{ {{w0:.4f}}^2 \times {{Om:.2f}} }{12 \times {{N}}^2} \approx {{rate:e3}}\,\text{rad/s}$$
+
+      Times $180/\pi$ and $3{,}600$, that's ${{drift:3}}\,°/\text{h}$.
+  - ask: |
+      The gyros themselves are good to ${{b}}\,°/\text{h}$, and the arithmetic oughtn't to be worse than the gyros. At least how many updates a second does the program need, if nothing else changes?
+    answer: Nn
+    unit: Hz
+    tolerance: 0.04
+    hints:
+      - How does the drift rate depend on $T$?
+    solution: |
+      The drift goes as $T^2$. It has to come down by a factor of ${{drift:3}}/{{b}} \approx {{fold:3}}$, so the interval has to shrink by the square root of that:
+
+      $${{N}} \times \sqrt{ {{fold:3}} } \approx {{Nn:3}}\ \text{updates a second}$$
+
+      I'd round up generously, since the shaking on the day may be worse than it was in the test. The other way out is to leave the update rate alone and have the gyros sampled twice as often, so that the correction term can be put in. That's usually cheaper, because it takes away nearly all of the error and not just a factor.
+```
+
+```problem
+id: integrate-each-gyro
+type: self
+level: 3
+prompt: |
+  A colleague is writing the attitude software for a small sounding rocket. "It's simple," they say. "Three gyros, three angles. I add up the roll gyro and that's the roll, I add up the pitch gyro and that's the pitch, and the yaw gyro gives me the yaw. The gyros are good, the flight lasts a minute, and I don't need quaternions."
+
+  You could argue. Or you could hand them the inertial unit and ask them to turn it over a few times on the table. Find a short series of quarter turns, each about one of the box's own axes, after which their program is plainly wrong and anybody can see it. Say what the program will show at the end and how the box will really be sitting. Then say when the simple method would have been good enough.
+rubric:
+  - Gives a definite series of quarter turns about the box's own axes, such as +90° about x, +90° about y, −90° about x
+  - Says what the sums show (for that series 0°, 90°, 0°, so nose straight up) and where the box really is (flat, with its nose turned 90° to the right), and the two are plainly different
+  - Gives the reason, that turns about different axes don't add, so each gyro's sum isn't the corresponding angle
+  - Says when it would do, such as turning about one axis only, or all the angles staying small
+solution: |
+  Here's one with three turns. Start with the box flat on the table, nose away from you. Roll it a quarter turn to the right, so that its right side is down. Now turn it a quarter turn about its own $y$ axis, which at the moment points at the table, so the nose swings around to the right. Then roll it a quarter turn back to the left.
+
+  The roll gyro has seen $+90^\circ$ and $-90^\circ$, which add up to nothing. The pitch gyro has seen $+90^\circ$, and the yaw gyro hasn't moved. So the program says roll 0, pitch $90^\circ$, yaw 0: the nose is pointing at the ceiling. The box is lying flat on the table with its nose turned to the right, a pure change of heading of $90^\circ$. The gyros were perfect, and it took ten seconds.
+
+  The sums go wrong because the axes move with the box. When it made the "pitch" turn, its pitch axis was vertical, so that turn was a change of heading. Finite turns about different axes don't add, and the quaternion product is what keeps the account properly.
+
+  Adding up each gyro would do if the rocket only ever turned about one axis, or if every angle stayed down to a few degrees, because the cross terms are then small. A sounding rocket usually spins about its long axis and tips over while it's spinning, and that's about the worst case there is for this method.
+```
 
 ```problem
 id: coning-explain

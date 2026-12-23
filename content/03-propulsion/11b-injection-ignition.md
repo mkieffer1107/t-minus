@@ -2,20 +2,30 @@
 id: injection-ignition
 title: "Inside the Chamber: Injection, Mixing and Ignition"
 summary: How liquid propellants are broken up, evaporated, mixed and burned in the millisecond or two the gas spends in the chamber, why the burning can lock onto a sound wave, how an engine is lit, and what a green flame means.
-minutes: 50
+minutes: 125
 tier: core
 prereqs:
   - combustion
   - turbopumps-feed
 exercises:
+  - turbopumps-feed
   - nozzle-performance
   - combustion
 objectives:
   - Work out how long gas stays in a chamber from its characteristic length, and size a chamber from it
   - Describe the main kinds of injector element and balance the jets of an unlike doublet
   - Estimate the largest drop a gas stream leaves whole and how long a drop takes to evaporate
+  - Measure an injector by its c* and say what the missing part was lost to
   - Explain how combustion instability feeds itself, and what is done to stop it
   - Describe how engines are lit, estimate the pressure spike of a hard start, and say what a green flame means
+practice:
+  - finish-the-chamber
+  - leaning-spray
+  - cold-flow-rig
+  - streaks-or-drops
+  - two-limits-on-a-drop
+  - slow-the-valve
+  - green-flame
 terms:
   - characteristic-length
   - stay-time
@@ -51,9 +61,31 @@ The chamber is a can with propellant pouring in at one end and gas leaving throu
 
 $$t_s = \frac{m}{\dot m}$$
 
-and we have both pieces. The mass is the density of the gas times the volume of the chamber, $V_c$. For an ideal gas the density is $\rho = p_c/(RT_c)$, where $R$ is the gas constant per kilogram of exhaust (378 J/(kg·K) for our kerosene chamber), so $m = p_c V_c/(RT_c)$. The flow out is fixed by the throat. In [nozzle performance](lesson:nozzle-performance) we defined the [[characteristic-velocity|characteristic velocity]] as $c^* = p_c A_t/\dot m$, so $\dot m = p_c A_t/c^*$. Divide the one by the other:
+and we have both pieces. The mass is the density of the gas times the volume of the chamber, $V_c$. For an ideal gas the density is $\rho = p_c/(RT_c)$, where $R$ is the gas constant per kilogram of exhaust (378 J/(kg·K) for our kerosene chamber), so $m = p_c V_c/(RT_c)$. The flow out is fixed by the throat. In [nozzle performance](lesson:nozzle-performance) we defined the [[characteristic-velocity|characteristic velocity]] as $c^* = p_c A_t/\dot m$, with $A_t$ the area of the throat.
+
+:::think
+Put the two together. How long does the gas stay, in terms of the chamber, its throat and the gas in it?
+
+```formula
+lhs: t_s
+answer: Vc * cs / (At * R * Tc)
+vars: [Vc, At, cs, R, Tc, pc]
+symbols: {Vc: V_c, At: A_t, cs: c^*, Tc: T_c, pc: p_c}
+catch:
+  - answer: pc * Vc / (R * Tc)
+    say: That's the mass of gas in the chamber. Now divide it by the flow.
+  - answer: At * R * Tc / (Vc * cs)
+    say: Upside down. In this one a bigger chamber empties faster.
+  - answer: pc^2 * Vc * At / (R * Tc * cs)
+    say: Look again at how you got the flow out of the definition of c*. The flow should grow with the pressure.
+```
+
+---
+
+Turn the definition of $c^*$ around and the flow is $\dot m = p_c A_t/c^*$. Divide the mass by it:
 
 $$t_s = \frac{p_c V_c/(R T_c)}{p_c A_t/c^*} = \frac{V_c}{A_t}\,\frac{c^*}{R T_c}$$
+:::
 
 The chamber pressure has canceled, which I wouldn't have guessed. Double the pressure and the chamber holds twice as much gas, but it also pushes twice as much out through the same throat, so each kilogram stays just as long.
 
@@ -199,9 +231,31 @@ An unlike doublet has a catch. Its fuel jet and its oxidizer jet don't carry the
 
 $$\dot m_f\,v_f \sin\alpha_f = \dot m_o\,v_o \sin\alpha_o$$
 
-The element has to deliver the engine's mixture ratio, so $\dot m_o = r\,\dot m_f$ (the [[mixture-ratio]], oxidizer over fuel). If both jets get the same pressure drop, the speeds are $v = \sqrt{2\Delta p_{\text{inj}}/\rho}$ each, and their ratio is $v_f/v_o = \sqrt{\rho_o/\rho_f}$, with the $\Delta p_{\text{inj}}$ canceling. Divide the balance by $\dot m_o v_o$ and put these in:
+The element has to deliver the engine's mixture ratio, so $\dot m_o = r\,\dot m_f$ (the [[mixture-ratio]], oxidizer over fuel). And say both jets get the same pressure drop, so that each leaves at its own $v = \sqrt{2\Delta p_{\text{inj}}/\rho}$.
+
+:::think
+How do the two angles have to be related? Find the ratio of their sines from the mixture ratio and the two densities.
+
+```formula
+lhs: \frac{\sin\alpha_o}{\sin\alpha_f}
+answer: sqrt(ro / rf) / r
+vars: [r, ro, rf]
+symbols: {ro: \rho_o, rf: \rho_f}
+catch:
+  - answer: 1 / r
+    say: That's right for the mass flows. Are the two jets equally fast?
+  - answer: sqrt(rf / ro) / r
+    say: Which liquid comes out faster at the same pressure drop, the light one or the heavy one?
+  - answer: r * sqrt(rf / ro)
+    say: That's the other way up. The jet with more momentum should come in closer to the axis.
+```
+
+---
+
+The speeds are in the ratio $v_f/v_o = \sqrt{\rho_o/\rho_f}$, with the $\Delta p_{\text{inj}}$ canceling, so the lighter liquid is the faster one. Divide the balance by $\dot m_o v_o$ and put these in:
 
 $$\sin\alpha_o = \frac{\dot m_f}{\dot m_o}\,\frac{v_f}{v_o}\,\sin\alpha_f = \frac{1}{r}\sqrt{\frac{\rho_o}{\rho_f}}\;\sin\alpha_f$$
+:::
 
 For kerosene and oxygen at $r = 2.36$, $\sqrt{1{,}141/810} = 1.187$, so the factor is $1.187/2.36 = 0.503$. Aim the fuel jet at $30^\circ$ and the oxidizer jet must come in at $\sin^{-1}(0.503 \times 0.5) = 14.6^\circ$, much closer to the axis, because it carries about twice the momentum. The same equation for the flow, $\dot m = C_d A\sqrt{2\rho\,\Delta p_{\text{inj}}}$, sizes the holes: at equal $C_d$ and $\Delta p_{\text{inj}}$ the areas are in the ratio $A_o/A_f = r\sqrt{\rho_f/\rho_o} = 2.36 \times 0.84 = 2.0$, so the oxidizer hole has twice the area of the fuel hole.
 
@@ -232,6 +286,51 @@ solution: |
   $$\sin\alpha_o = \frac{ {{sq:4}} }{ {{r}} }\,\sin {{af}}^\circ \approx {{k:4}} \times {{sf:4}} \approx {{so:4}}, \qquad \alpha_o = {{ao:3}}^\circ$$
 
   The oxidizer jet carries more momentum, so it has to come in closer to the axis than the fuel jet.
+```
+
+```problem
+id: leaning-spray
+level: 3
+params:
+  af: {choice: [25, 30, 35]}
+  mf: {range: [40, 80], step: 5}
+  dpf: {range: [12, 25], step: 1}
+  dpo: {range: [12, 25], step: 1}
+derived:
+  mo: round(2.36 * mf)
+  ao: round(asind(sind(af) * sqrt(1141 / 810) / 2.36), 1)
+  vf: sqrt(2 * dpf * 1e5 / 810)
+  vo: sqrt(2 * dpo * 1e5 / 1141)
+  mft: mf * sqrt(dpf / 15)
+  mot: mo * sqrt(dpo / 15)
+  Pf: round(mft * vf / 1000, 3)
+  Po: round(mot * vo / 1000, 3)
+  sidef: Pf * sind(af)
+  sideo: Po * sind(ao)
+  side: sidef - sideo
+  ax: Pf * cosd(af) + Po * cosd(ao)
+  ang: atand(side / ax)
+require: abs(ang) > 1.2
+prompt: |
+  After its first firing, a kerosene engine has a row of scorched stripes down its chamber wall. The injector is made of unlike doublets. Each was drawn for a pressure drop of $15\,\text{bar}$ on both sides, at which it passes ${{mf}}\,\text{g/s}$ of kerosene ($810\,\text{kg/m}^3$) and ${{mo}}\,\text{g/s}$ of oxygen ($1{,}141\,\text{kg/m}^3$). The kerosene jet is aimed ${{af}}^\circ$ from the chamber's axis and the oxygen jet ${{ao}}^\circ$ from the other side.
+
+  The record of the firing shows a drop of ${{dpf}}\,\text{bar}$ across the kerosene holes and ${{dpo}}\,\text{bar}$ across the oxygen holes. At what angle to the axis did the spray leave the elements? Call it positive if it leaned the way the kerosene jet was heading, and negative if it leaned the other way.
+answer: ang
+unit: °
+abs: 0.3
+hints:
+  - A changed pressure drop changes a jet twice over, in its flow and in its speed.
+  - The spray leaves with all the momentum the two jets brought in. Add it up along the axis and across it.
+solution: |
+  Two jets meet and leave as one spray, so the spray goes wherever their total momentum points. We need what each jet carried on the day.
+
+  Both the flow and the speed of a jet go as the square root of its pressure drop. The kerosene passed ${{mf}} \times \sqrt{ {{dpf}}/15} \approx {{mft:4}}\,\text{g/s}$ at $\sqrt{2\Delta p_{\text{inj}}/\rho} \approx {{vf:4}}\,\text{m/s}$, which is a momentum flow of ${{Pf}}\,\text{N}$. The oxygen passed ${{mot:4}}\,\text{g/s}$ at ${{vo:4}}\,\text{m/s}$, or ${{Po}}\,\text{N}$.
+
+  Across the axis they pull against each other, and along it they add:
+
+  $${{Pf}}\sin {{af}}^\circ - {{Po}}\sin {{ao}}^\circ \approx {{side:3}}\,\text{N}, \qquad {{Pf}}\cos {{af}}^\circ + {{Po}}\cos {{ao}}^\circ \approx {{ax:4}}\,\text{N}$$
+
+  The spray leans by the angle whose tangent is the ratio of the two, ${{ang:.1f}}^\circ$. The shortcut is to notice that a jet's momentum goes simply as its pressure drop, so the balance the designer drew holds at any pressure as long as both sides have the same one. A few degrees is enough to matter, because every element leans the same way. Before moving any holes I'd find out why the two manifolds weren't at the same pressure.
 ```
 
 ## Breaking the liquid up
@@ -308,15 +407,37 @@ $$\Delta T = \frac{Q}{4\pi k}\int_{r_s}^{\infty}\frac{dr}{r^2} = \frac{Q}{4\pi k
 
 Look at that: the heat flow goes as the drop's diameter, not its surface area. A small drop has less surface, but the temperature changes by $\Delta T$ within a distance of about its own radius, so the gradient at its surface is steeper, and the two effects leave $Q \propto d$.
 
-Each kilogram that evaporates takes the [[latent-heat|latent heat]] $h_{fg}$ with it, so the drop loses mass at $Q/h_{fg}$. Its mass is $\rho_l\,\pi d^3/6$, with $\rho_l$ the density of the liquid, and the rate of change of that is $\rho_l\,(\pi/2)\,d^2\,\dot d$. Set the loss equal to $Q/h_{fg}$:
+Each kilogram that evaporates takes the [[latent-heat|latent heat]] $h_{fg}$ with it, so the drop loses mass at $Q/h_{fg}$. Its mass is $\rho_l\,\pi d^3/6$, with $\rho_l$ the density of the liquid. That's enough to say how fast it shrinks, and the neatest thing to follow is the square of its diameter.
+
+:::think
+At what rate does $d^2$ fall?
+
+```formula
+lhs: -\frac{d(d^2)}{dt}
+answer: 8 * k * dT / (rl * h)
+vars: [k, dT, rl, h, d]
+symbols: {dT: \Delta T, rl: \rho_l, h: 'h_{fg}'}
+catch:
+  - answer: 4 * k * dT / (rl * h * d)
+    say: That's how fast the diameter itself shrinks. One more step takes you to its square.
+  - answer: 4 * k * dT / (rl * h)
+    say: That's the diameter times its own rate. The derivative of the square has a 2 in it.
+  - answer: -8 * k * dT / (rl * h)
+    say: The size is right. We've asked how fast it falls, so the minus sign is already on the left.
+```
+
+---
+
+The rate of change of the drop's mass is $\rho_l\,(\pi/2)\,d^2\,\dot d$. Set the loss equal to $Q/h_{fg}$:
 
 $$\rho_l\,\frac{\pi}{2}\,d^2\,\frac{dd}{dt} = -\frac{2\pi k\,d\,\Delta T}{h_{fg}}$$
 
 Divide both sides by $\rho_l\,\pi d/2$ and one power of $d$ stays on the left, $d\,\dot d = -4k\Delta T/(\rho_l h_{fg})$. That left side is half the derivative of $d^2$, so
 
-$$\frac{d(d^2)}{dt} = -\frac{8k\,\Delta T}{\rho_l h_{fg}} \equiv -K$$
+$$\frac{d(d^2)}{dt} = -\frac{8k\,\Delta T}{\rho_l h_{fg}}$$
+:::
 
-and the right-hand side doesn't depend on $d$ at all. The square of the diameter falls at a steady rate, which is the [[d-squared-law]]:
+Look at the right-hand side. It doesn't depend on $d$ at all, so it's a constant, and we'll call its size $K$. The square of the diameter falls at a steady rate, which is the [[d-squared-law]]:
 
 :::key[The d² law]
 $$d^2 = d_0^2 - K t, \qquad t_\text{life} = \frac{d_0^2}{K}$$
@@ -389,6 +510,89 @@ solution: |
   Compare it with a stay time of about 1.5 ms in a kerosene chamber: a drop has to be gone well before the gas reaches the throat.
 ```
 
+```problem
+id: finish-the-chamber
+level: 1
+params:
+  d0: {range: [41, 47], step: 1}
+  At: {range: [0.04, 0.07], step: 0.005}
+  Dc: {range: [0.38, 0.5], step: 0.02}
+derived:
+  tl: round(d0^2 / 2000, 3)
+  ts: round(tl / 0.6, 2)
+  Ls: 0.4212 * 1770 * ts / 1000
+  V: Ls * At
+  Ac: pi * Dc^2 / 4
+  len: V / Ac
+  cr: Ac / At
+require: cr > 2.2 && cr < 4
+prompt: |
+  This one is half done, and you finish it.
+
+  A new injector for a kerosene engine ($c^* = 1{,}770\,\text{m/s}$, $\Gamma = 0.649$) has been photographed at work, and the largest drops it makes are ${{d0}}\,\mu\text{m}$ across. The throat has an area of ${{At}}\,\text{m}^2$ and the chamber is a cylinder ${{Dc}}\,\text{m}$ across. How long does the chamber have to be?
+
+  **First,** the largest drops last the longest. With $K = 2\,\text{mm}^2/\text{s}$ they're gone after
+
+  $$\frac{d_0^2}{K} = \frac{({{d0}}\times10^{-3})^2}{2}\,\text{s} \approx {{tl}}\,\text{ms}$$
+
+  **Second,** their vapor still has to mix and burn, so we'd like them gone by the time 60% of the stay time is up. That makes the stay time ${{tl}}/0.6 \approx {{ts}}\,\text{ms}$.
+
+  **Third,** find the cylinder that holds the gas for that long. (Ignore the volume of the converging part.)
+answer: len
+unit: m
+tolerance: 0.03
+hints:
+  - The stay time fixes the characteristic length, $L^*$, and that's a volume divided by an area you know.
+solution: |
+  Turn $t_s = L^*/(\Gamma^2 c^*)$ around, with the time in seconds:
+
+  $$L^* = \Gamma^2 c^*\,t_s = 0.4212 \times 1{,}770 \times {{ts}}\times10^{-3} \approx {{Ls:4}}\,\text{m}$$
+
+  The chamber's volume is that times the throat area, and its length is the volume divided by its own cross-section, $\pi \times {{Dc}}^2/4 \approx {{Ac:4}}\,\text{m}^2$:
+
+  $$\ell = \frac{L^* A_t}{A_c} = \frac{ {{Ls:4}} \times {{At}} }{ {{Ac:4}} } \approx {{len:3}}\,\text{m}$$
+
+  Look at how hard the drop size drives this. The lifetime goes as its square, so an injector that made drops 10% larger would want a chamber 21% longer. Kerosene engines are built with $L^*$ of roughly 1.0 to 1.3 m, so yours is where it ought to be. Still, $K$ is only good to a factor of two, and I'd remember that before I cut the metal.
+```
+
+```problem
+id: cold-flow-rig
+level: 3
+params:
+  uc: {range: [35, 60], step: 5}
+  k: {choice: [0.6, 0.65, 0.7, 0.75, 1.3, 1.35, 1.4, 1.45]}
+  rg: {range: [8, 12], step: 0.5}
+  ue: {range: [16, 28], step: 1}
+derived:
+  dc: round(k * 12 * 0.072 / (1.2 * uc^2) * 1e6, -1)
+  WeR: 1.2 * uc^2 / 0.072
+  WeN: round(WeR * dc * 1e-6, 2)
+  de: round(WeN * 0.02 / (rg * ue^2) * 1e6, 1)
+  life: de^2 / 2000
+  left: 1.5 - life
+require: life < 3.2 && abs(left) > 0.12
+prompt: |
+  Before an injector sees fire it's run on water in the open air, where it can be photographed. In this test the water ($\sigma = 0.072\,\text{N/m}$) met air of density $1.2\,\text{kg/m}^3$ at ${{uc}}\,\text{m/s}$, and the largest drops in the pictures were ${{dc}}\,\mu\text{m}$ across.
+
+  In the engine the liquid will be hot kerosene ($\sigma = 0.02\,\text{N/m}$) and the gas around it will have a density of ${{rg}}\,\text{kg/m}^3$ and move past the drops at ${{ue}}\,\text{m/s}$. The gas stays in the chamber for $1.5\,\text{ms}$, and drops there evaporate with $K = 2\,\text{mm}^2/\text{s}$. How much of that time is left when the largest drops have gone? Give it in milliseconds, and make it negative if they outlast the stay.
+answer: left
+unit: ms
+abs: 0.06
+hints:
+  - The water drops and the kerosene drops are different sizes. What number is the same for the largest survivor in both?
+  - Use the Weber number the pictures give you, and not the textbook's 12.
+solution: |
+  The pictures don't show the drops the engine will have. They show how hard a drop of this injector's spray can be blown on before it breaks, and that's a Weber number, which carries over from one liquid and gas to another. In the rig the largest survivors were at
+
+  $$\text{We} = \frac{\rho_g u^2 d}{\sigma} = \frac{1.2 \times {{uc}}^2 \times {{dc}}\times10^{-6}}{0.072} \approx {{WeN}}$$
+
+  The same number in the engine gives
+
+  $$d = \frac{\text{We}\,\sigma}{\rho_g u^2} = \frac{ {{WeN}} \times 0.02}{ {{rg}} \times {{ue}}^2}\,\text{m} \approx {{de}}\,\mu\text{m}$$
+
+  A drop of that size lasts $d^2/K = ({{de}}\times10^{-3})^2/2$ seconds, or about ${{life:3}}\,\text{ms}$. Out of 1.5 that leaves ${{left:.2f}}\,\text{ms}$. If it's negative, liquid is reaching the throat, and the first thing I'd ask for is a faster stream, because the lifetime goes as the fourth power of the speed. If it's a little above zero I still wouldn't sleep well, with $K$ known only to a factor of two.
+```
+
 ## Mixing, and what poor mixing costs
 
 Once both propellants are vapor, they still have to meet. The elements put fuel and oxidizer side by side on the scale of the spacing between holes, millimeters to centimeters, and turbulence in the chamber has to stir them together the rest of the way, down to the scale of molecules. Mixing is never perfect. The gas reaching the throat is streaky, some of it richer in fuel than the design mixture and some leaner.
@@ -441,6 +645,57 @@ solution: |
   Set that against the stoichiometric ${{st}}$: the core always runs leaner than the engine's overall figure, and a generous film pushes it toward the point where no fuel is left over, or past it.
 ```
 
+```problem
+id: streaks-or-drops
+level: 3
+cases:
+  - {r1: 1.6, r2: 2.6, c1: 1679, c2: 1807, ph: 19}
+  - {r1: 1.6, r2: 3.0, c1: 1679, c2: 1782, ph: 35}
+  - {r1: 1.8, r2: 2.6, c1: 1745, c2: 1807, ph: 25}
+  - {r1: 2.2, r2: 3.2, c1: 1805, c2: 1765, ph: 80}
+params:
+  mdot: {range: [250, 350], step: 10}
+  At: {range: [0.05, 0.06], step: 0.001}
+  x: {range: [10, 50], step: 2}
+derived:
+  pr: 100 - ph
+  cst: ph / 100 * c1 + (1 - ph / 100) * c2
+  lst: 1811 - cst
+  pc: round(mdot * (cst - x) / At / 1e5, 1)
+  cm: pc * 1e5 * At / mdot
+  un: cst - cm
+  tot: 1811 - cm
+  eff: 100 * cm / 1811
+prompt: |
+  A kerosene engine on the stand burns ${{mdot}}\,\text{kg/s}$ at an overall O/F of 2.36, through a throat of ${{At}}\,\text{m}^2$, and the chamber pressure settles at ${{pc}}\,\text{bar}$. That's less than it should be. One camp says the injector mixes badly. The other says some of the kerosene is leaving as liquid.
+
+  A probe in the plume finds two kinds of streak: about ${{ph}}\%$ of the flow is at O/F ${{r1:.1f}}$ and the other ${{pr}}\%$ at O/F ${{r2:.1f}}$. For the ideal $c^*$ of kerosene and oxygen you have
+
+  | O/F | 1.6 | 1.8 | 2.2 | 2.36 | 2.6 | 3.0 | 3.2 |
+  |:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+  | $c^*$ (m/s) | 1,679 | 1,745 | 1,805 | 1,811 | 1,807 | 1,782 | 1,765 |
+
+  How many meters per second of $c^*$ are missing that the streaks don't account for?
+answer: un
+unit: m/s
+abs: 4
+hints:
+  - What $c^*$ did the engine really reach? The stand measured everything you need.
+  - Two streaks that each burned perfectly would share the throat, and the engine would get the average of their two values, weighted by flow.
+solution: |
+  Start with what the engine got. Everything in $c^* = p_c A_t/\dot m$ was measured:
+
+  $$c^* = \frac{ {{pc}}\times10^5 \times {{At}} }{ {{mdot}} } \approx {{cm:4}}\,\text{m/s}$$
+
+  against the 1,811 that an even mixture would give, an efficiency of ${{eff:3}}\%$ with ${{tot:.0f}}\,\text{m/s}$ gone.
+
+  Now ask what the streaks would cost if every drop had burned. Each streak goes out through its share of the throat at its own $c^*$, so the engine would get the average, weighted by flow:
+
+  $$ {{ph}}\% \times {{c1}} + {{pr}}\% \times {{c2}} \approx {{cst:.0f}}\,\text{m/s}$$
+
+  That's ${{lst:.0f}}\,\text{m/s}$ of the loss, and it's the mixing camp's share. The other ${{un:.0f}}\,\text{m/s}$ has to come from something else, liquid that didn't finish or heat that went into the wall. The two cures differ, so it's worth knowing which share is bigger before you spend money. Finer drops or a longer chamber help the second kind, and a longer chamber does much less for streaks that are centimeters wide.
+```
+
 ## When the burning feeds a wave
 
 A chamber is a closed can of hot gas, and a closed can rings. Tap it, in effect, and pressure waves bounce around inside at the [[speed-of-sound|speed of sound]], at the chamber's own acoustic frequencies. Usually the ringing dies away, because the gas leaving through the throat and rubbing on the walls carries the energy off. But the gas isn't just sitting there. It's burning, releasing heat at an enormous rate, and if some of that heat finds its way into the wave, the wave can grow until it wrecks the engine. That's high-frequency [[combustion-instability|combustion instability]].
@@ -467,6 +722,49 @@ A 30 µm drop lasts about 0.45 ms, a 50 µm drop over a millisecond, and the gas
 
 The same kind of loop, with slower parts, gives the low-frequency instability called chugging, where the feed lines and the chamber push on each other through the injector, and [[pogo-oscillation|pogo]], where the whole vehicle joins in ([oscillations](lesson:oscillations)). Each is a feedback loop with a delay in it, and each grows when what comes back around arrives in step.
 
+```problem
+id: two-limits-on-a-drop
+level: 3
+params:
+  D: {range: [0.5, 1.1], step: 0.05}
+  Ls: {range: [0.9, 1.3], step: 0.05}
+derived:
+  f: 1.84 * 1260 / (pi * D)
+  T: round(1000 / f, 3)
+  t1: 0.75 * T
+  ts: 1000 * Ls / (0.4212 * 1770)
+  t2: 0.6 * ts
+  tm: min(t1, t2)
+  d: 1000 * sqrt(2 * tm / 1000)
+  d1: 1000 * sqrt(2 * t1 / 1000)
+  d2: 1000 * sqrt(2 * t2 / 1000)
+require: abs(t1 / t2 - 1) > 0.12
+prompt: |
+  The injector of a kerosene engine is hard to make, and the shop would like bigger holes, which means bigger drops. The chamber is ${{D}}\,\text{m}$ across with $L^* = {{Ls}}\,\text{m}$, $c^* = 1{,}770\,\text{m/s}$ and $\Gamma = 0.649$, and the speed of sound in it is $1{,}260\,\text{m/s}$. Take $K = 2\,\text{mm}^2/\text{s}$.
+
+  You set two conditions. The drops must be gone within 60% of the stay time, so that their vapor can mix and burn. And the burning mustn't feed the first tangential mode. For that you take the delay between a pressure peak and the extra heat it causes to be the lifetime of a drop. Today that's a little over a quarter of the mode's period, which is safe, and it has to stay within that same safe stretch.
+
+  What's the largest drop you can allow, in micrometers?
+answer: d
+unit: µm
+tolerance: 0.025
+hints:
+  - The heat damps the wave while $\cos\omega\tau$ is negative. At what fraction of a period does that end?
+  - Each condition is a longest lifetime. Find both, and see which one bites.
+solution: |
+  Both conditions limit a drop's lifetime, so turn each into a time.
+
+  The heat damps the wave as long as $\cos\omega\tau < 0$, which runs from a quarter of a period to three quarters. The mode is at $f_T \approx 1.84\,a/(\pi D) = 1.84 \times 1{,}260/(\pi \times {{D}}) \approx {{f:4}}\,\text{Hz}$, a period of ${{T}}\,\text{ms}$, so the lifetime may go up to $0.75 \times {{T}} \approx {{t1:3}}\,\text{ms}$.
+
+  The stay time is $t_s = L^*/(\Gamma^2 c^*) \approx {{ts:3}}\,\text{ms}$, and 60% of that is ${{t2:3}}\,\text{ms}$.
+
+  The shorter one decides, ${{tm:3}}\,\text{ms}$, and $d_0 = \sqrt{K t}$ turns it into a size:
+
+  $$d_0 = \sqrt{2 \times {{tm:3}}\times10^{-3}}\,\text{mm} \approx {{d:3}}\,\mu\text{m}$$
+
+  The mode by itself would have allowed ${{d1:3}}\,\mu\text{m}$, and the stay time by itself ${{d2:3}}$. A wide chamber has a slow mode and leaves you more room. The delay in a real chamber is a rougher thing than one drop's lifetime, so a number like this tells you which way to be nervous. It takes a bomb test to say that the engine is stable.
+```
+
 ## Keeping a chamber quiet
 
 High-frequency instability does its damage at the wall. In [engine cooling](lesson:engine-cooling) we'll find that most of the temperature drop from flame to coolant happens across a thin layer of slow gas against the wall, 84% of it in that lesson's example. A strong wave drives gas back and forth along the wall and scrapes that layer thin, and the heat flux into the wall goes up by a large factor. The F-1's program manager described instability burning through the chamber in milliseconds.
@@ -491,11 +789,35 @@ The other common answer is a [[torch-igniter|torch igniter]]: a small combustion
 
 Whichever way the flame is made, the timing is what matters. The flame has to be there and burning steadily when the main propellants arrive, so a start runs as a sequence. The pumps and lines are chilled first, so the cryogenic propellants don't boil on warm metal. Then the flame is started, either by lighting a torch and confirming that it's burning or by sending a slug of TEA-TEB in ahead of the fuel, and the main flows are brought up only as fast as the flame can take them. Which propellant leads, and by how much, is chosen engine by engine.
 
-What happens if the flame is late? Suppose the main valves open and propellant starts to come in at a fraction $x$ of its full flow $\dot m$, but the flame doesn't take hold until a time $\tau$ later. In that time a mass $x\dot m\,\tau$ collects in the chamber unburned, as liquid and mist. Then it lights.
+## What a late flame does
 
-Compare that mass with what the chamber normally holds. At full flow it holds $\dot m\,t_s$ of hot gas, which was the definition of the stay time, and that gas makes the design pressure $p_c$. At a given temperature and volume the pressure of a gas is in proportion to its mass, $p = mRT/V$. So if the collected propellant burns to the same hot gas, and burns so quickly that little of it gets out through the throat first, it makes a pressure $\Delta p$ whose ratio to the design pressure is
+Suppose the main valves open and propellant starts to come in at a fraction $x$ of its full flow $\dot m$, but the flame doesn't take hold until a time $\tau$ later. In that time a mass $x\dot m\,\tau$ collects in the chamber unburned, as liquid and mist. Then it lights.
+
+Compare that mass with what the chamber normally holds. At full flow it holds $\dot m\,t_s$ of hot gas, which was the definition of the stay time, and that gas makes the design pressure $p_c$. At a given temperature and volume the pressure of a gas is in proportion to its mass, $p = mRT/V$. Suppose the collected propellant burns to the same hot gas, and burns so quickly that little of it gets out through the throat first.
+
+:::think
+What pressure does it make, as a multiple of the design pressure?
+
+```formula
+lhs: \frac{\Delta p}{p_c}
+answer: x * tau / ts
+vars: [x, tau, ts, mdot]
+symbols: {tau: \tau, ts: t_s, mdot: \dot m}
+catch:
+  - answer: tau / ts
+    say: That's for the valves wide open. Only a fraction x of the full flow was coming in.
+  - answer: x * mdot * tau
+    say: That's the mass that collected. Set it beside the mass the chamber holds when it's running.
+  - answer: ts / (x * tau)
+    say: Turn it over. A later flame should make a bigger spike.
+```
+
+---
+
+The pressures are in the ratio of the masses, what collected to what the chamber normally holds:
 
 $$\frac{\Delta p}{p_c} \approx \frac{x\dot m\,\tau}{\dot m\,t_s} = \frac{x\,\tau}{t_s}$$
+:::
 
 The flow has canceled, and what's left compares two times: how late the flame was, and how long gas stays in the chamber. The stay time is a millisecond and a half, so a delay of a few hundredths of a second is twenty or thirty stay times, and only a trickle of propellant has to come in during it to make a large number. That's a [[hard-start|hard start]]. The drawing after the example sets one beside a clean start.
 
@@ -546,6 +868,66 @@ solution: |
   $$\frac{\Delta p}{p_c} \approx \frac{x\tau}{t_s} = \frac{ {{f}} \times {{tau}} }{ {{ts:4}} } \approx {{ratio:3}}$$
 
   The flow that is still coming in adds about ${{f}}\,p_c$ more. Slower burning would vent some of it through the throat and lower the peak; a detonation of pooled liquid could raise it far above this estimate.
+```
+
+```problem
+id: slow-the-valve
+level: 3
+params:
+  Tr: {range: [150, 300], step: 25}
+  tau: {range: [30, 60], step: 5}
+  Ls: {range: [0.9, 1.3], step: 0.05}
+derived:
+  ts: 1000 * Ls / (0.4212 * 1770)
+  ratio: tau^2 / (2 * Tr * ts)
+  Tn: tau^2 / (2 * ts)
+require: ratio > 1.3
+prompt: |
+  Main valves don't snap open. Suppose the flow into the chamber climbs in a straight line from zero to its full value $\dot m$ over a time $T$, and the flame takes hold at a time $\tau$ after the valves begin to move, before they're all the way open. Whatever has come in by then burns at once.
+steps:
+  - ask: |
+      What pressure does it make, as a multiple of the design chamber pressure? The gas stays in the chamber for $t_s$ in steady running.
+    lhs: \frac{\Delta p}{p_c}
+    answer: tau^2 / (2 * T * ts)
+    vars: [tau, T, ts]
+    symbols: {tau: \tau, ts: t_s}
+    catch:
+      - {answer: tau^2 / (T * ts), say: "That takes the flow at the last moment and uses it for the whole delay. It was smaller before that."}
+      - {answer: tau / ts, say: "That's for valves that open at once."}
+      - {answer: tau / (2 * ts), say: "That would be right if the valves were just reaching full flow when the flame came. How far open are they?"}
+    hints:
+      - Find the mass that has come in by the time $\tau$. The flow at a time $t$ is $\dot m\,t/T$.
+    solution: |
+      At a time $t$ the flow is $\dot m\,t/T$. Add it up until the flame arrives:
+
+      $$\int_0^{\tau} \dot m\,\frac{t}{T}\,dt = \frac{\dot m\,\tau^2}{2T}$$
+
+      In steady running the chamber holds $\dot m\,t_s$ of gas at the design pressure, and pressure goes with mass, so
+
+      $$\frac{\Delta p}{p_c} \approx \frac{\tau^2}{2\,T\,t_s}$$
+
+      The delay is squared now, because a later flame gets both a longer wait and a wider valve.
+  - ask: |
+      A kerosene engine has $L^* = {{Ls}}\,\text{m}$, $c^* = 1{,}770\,\text{m/s}$ and $\Gamma = 0.649$. Its valves take ${{Tr}}\,\text{ms}$ to open and the flame has been taking hold after ${{tau}}\,\text{ms}$. How big is the spike, as a multiple of the design pressure?
+    answer: ratio
+    tolerance: 0.03
+    hints:
+      - You need the stay time first, $t_s = L^*/(\Gamma^2 c^*)$.
+    solution: |
+      The stay time is $t_s = {{Ls}}/(0.4212 \times 1{,}770)$ seconds, or ${{ts:4}}\,\text{ms}$. With every time in milliseconds,
+
+      $$\frac{\Delta p}{p_c} \approx \frac{ {{tau}}^2}{2 \times {{Tr}} \times {{ts:4}} } \approx {{ratio:3}}$$
+  - ask: |
+      You can't promise that the flame will come any sooner. What you can change is the valves. How long should they take to open, if the spike is to be no higher than the design pressure itself? Answer in milliseconds.
+    answer: Tn
+    unit: ms
+    tolerance: 0.03
+    solution: |
+      Set the ratio to 1 and solve for the opening time:
+
+      $$T = \frac{\tau^2}{2\,t_s} = \frac{ {{tau}}^2}{2 \times {{ts:4}} } \approx {{Tn:3}}\,\text{ms}$$
+
+      It's a cheap fix with a cost of its own: the engine spends longer at low flow, where the injector is soft. The better fix, if you can get it, is a flame that's burning before the valves move, with a sensor that refuses to open them until it is.
 ```
 
 ## What a green flame means

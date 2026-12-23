@@ -2,19 +2,28 @@
 id: eulers-equations
 title: Euler's Equations and Torque-Free Motion
 summary: The dynamics of a rigid body written in its own axes, and why a wingnut flipping over in orbit is obeying ordinary physics.
-minutes: 40
+minutes: 105
 prereqs:
   - inertia-tensor
   - angular-velocity-kinematics
   - state-space
+  - specific-impulse
 exercises:
   - inertia-tensor
-  - state-space
+  - specific-impulse
 objectives:
-  - Derive Euler's equations from dL/dt = τ in a rotating frame
-  - Analyze the stability of spin about each principal axis
-  - Explain the intermediate-axis (tennis-racket) instability
-  - Describe the precession and nutation of a spinning body, and spin stabilization
+  - Derive Euler's equations from dL/dt = τ in a rotating frame, and find the torque that a given motion needs
+  - Decide whether a spin about each principal axis is stable, for a rigid body and for a real one that loses energy
+  - Explain the intermediate-axis (tennis-racket) instability and how fast it grows
+  - Predict the precession and nutation of a spinning body, and what spin stabilization costs
+practice:
+  - bearing-load
+  - before-the-panels-open
+  - tips-on-booms
+  - spin-drift-days
+  - read-the-wobble
+  - turn-the-spinner
+  - leaky-valve
 terms:
   - eulers-equations
   - intermediate-axis-theorem
@@ -61,11 +70,35 @@ Every quantity in it is in body components, and that's how we measure them: the 
 
 Compared with the first guess there's one new term, $\boldsymbol\omega\times(\mathbf I\boldsymbol\omega)$, which comes from measuring in turning axes. It vanishes when the body spins about a principal axis, because then $\mathbf I\boldsymbol\omega$ is parallel to $\boldsymbol\omega$. About any other axis it doesn't, so even with no torque, $\boldsymbol\omega$ has to change. That's the wobble [the last lesson](lesson:inertia-tensor) predicted for a stage whose angular momentum was off its spin axis.
 
-It gets simpler if we line the body axes up with the [[principal-axes]]. Then the tensor is diagonal and $\mathbf I\boldsymbol\omega = (I_1\omega_1,\ I_2\omega_2,\ I_3\omega_3)$. The first component of a cross product $\mathbf a\times\mathbf b$ is $a_2b_3 - a_3b_2$, so the first component of $\boldsymbol\omega\times(\mathbf I\boldsymbol\omega)$ is
+It gets simpler if we line the body axes up with the [[principal-axes]]. Then the tensor is diagonal and $\mathbf I\boldsymbol\omega = (I_1\omega_1,\ I_2\omega_2,\ I_3\omega_3)$. Recall that the first component of a cross product $\mathbf a\times\mathbf b$ is $a_2b_3 - a_3b_2$.
+
+:::think
+Write out the first component of the vector equation, about axis 1, and solve it for $I_1\dot\omega_1$.
+
+```formula
+lhs: I_1\dot\omega_1
+answer: (I2 - I3) * w2 * w3 + tau1
+vars: [I2, I3, w2, w3, tau1]
+symbols: {I2: I_2, I3: I_3, w2: \omega_2, w3: \omega_3, tau1: \tau_1}
+catch:
+  - answer: (I3 - I2) * w2 * w3 + tau1
+    say: That's the cross product as it stands on the left of the equation. What happens to it when it moves across?
+  - answer: (I2 - I3) * w2 * w3
+    say: That's the motion with nothing pushing. The torque about axis 1 belongs in it too.
+```
+
+---
+
+The first component of $\boldsymbol\omega\times(\mathbf I\boldsymbol\omega)$ is
 
 $$\omega_2\,(I_3\omega_3) - \omega_3\,(I_2\omega_2) = (I_3 - I_2)\,\omega_2\omega_3$$
 
-and the first line of the vector equation reads $I_1\dot\omega_1 + (I_3 - I_2)\,\omega_2\omega_3 = \tau_1$. Move the product across to the right-hand side, which turns $(I_3 - I_2)$ into $(I_2 - I_3)$. The other two lines come out the same way, with every label moved along one place, 1 to 2, 2 to 3 and 3 to 1:
+so the first line of the vector equation reads $I_1\dot\omega_1 + (I_3 - I_2)\,\omega_2\omega_3 = \tau_1$. Move the product across to the right-hand side, which turns $(I_3 - I_2)$ into $(I_2 - I_3)$:
+
+$$I_1\dot\omega_1 = (I_2 - I_3)\,\omega_2\omega_3 + \tau_1$$
+:::
+
+The other two lines come out the same way, with every label moved along one place, 1 to 2, 2 to 3 and 3 to 1:
 
 :::key[Euler's equations (principal axes)]
 $$\begin{aligned} I_1\dot\omega_1 &= (I_2 - I_3)\,\omega_2\omega_3 + \tau_1 \\ I_2\dot\omega_2 &= (I_3 - I_1)\,\omega_3\omega_1 + \tau_2 \\ I_3\dot\omega_3 &= (I_1 - I_2)\,\omega_1\omega_2 + \tau_3 \end{aligned}$$
@@ -106,6 +139,55 @@ solution: |
   It's negative because $I_1 < I_2$. No torque acts, and yet the body starts to turn about axis 3: that's the gyroscopic term. The angular momentum hasn't changed at all. Only its components in the body frame are being rearranged as the body turns.
 ```
 
+```problem
+id: bearing-load
+level: 2
+params:
+  i1: {range: [300, 500], step: 10}
+  i3: {range: [120, 250], step: 10}
+  x: {choice: [-30, -20, 20, 30]}
+  b: {choice: [0.7, 0.8, 1.2, 1.4, 1.5]}
+  rpm: {range: [50, 100], step: 5}
+  be: {range: [0.2, 0.8], step: 0.1}
+derived:
+  i2: i1 + x
+  W: rpm * 2 * pi / 60
+  s: sind(be)
+  k: cosd(be)
+  di: i1 - i3
+  tau: di * W^2 * s * k
+  F: tau / b
+prompt: |
+  This one is half done, and you finish it.
+
+  Before launch a satellite is bolted to a spin-balance table, which turns it about a fixed vertical shaft at a steady ${{rpm}}\,\text{rpm}$. Its center of mass is exactly on the shaft, so it looks balanced. But the shaft isn't quite along a principal axis. It's ${{be}}^\circ$ away from axis 3, the long one, toward axis 1. The principal moments are $I_1 = {{i1}}$, $I_2 = {{i2}}$ and $I_3 = {{i3}}\,\text{kg·m}^2$. The shaft runs in two bearings ${{b}}\,\text{m}$ apart. How hard does each bearing have to push sideways?
+
+  **First,** the spin rate is $\Omega = {{W:4}}\,\text{rad/s}$ along the shaft. In the satellite's principal axes that's
+
+  $$\omega_1 = \Omega\sin{{be}}^\circ, \qquad \omega_2 = 0, \qquad \omega_3 = \Omega\cos{{be}}^\circ$$
+
+  **Second,** the table turns steadily about a line that's fixed in the satellite, so none of the three ever changes: $\dot\omega_1 = \dot\omega_2 = \dot\omega_3 = 0$.
+
+  **Third,** put these into Euler's equations and see what torque is left over. Then ask what the two bearings must do to supply it.
+answer: F
+unit: N
+hints:
+  - Two of the three equations have a zero in every term. Which one doesn't?
+  - The bearings push equally hard in opposite directions, ${{b}}\,\text{m}$ apart, and so they make a torque without pushing the satellite anywhere.
+solution: |
+  With $\omega_2 = 0$ the first and third equations say only that $\tau_1 = \tau_3 = 0$. The second has something left in it:
+
+  $$0 = (I_3 - I_1)\,\omega_3\omega_1 + \tau_2 \qquad\Longrightarrow\qquad \tau_2 = (I_1 - I_3)\,\Omega^2\sin{{be}}^\circ\cos{{be}}^\circ$$
+
+  $$\tau_2 = ({{i1}} - {{i3}})\times{{W:4}}^2\times{{s:4}}\times{{k:5}} \approx {{tau:4}}\,\text{N·m}$$
+
+  Two bearings can only make that torque by pushing in opposite directions, each with the force $F$, and the arm between them is ${{b}}\,\text{m}$:
+
+  $$F = \frac{ {{tau:4}} }{ {{b}} } \approx {{F:3}}\,\text{N}$$
+
+  The satellite turns steadily, and still it takes a torque to make it do so, because $\mathbf L$ isn't along the shaft and has to be swung around with it. That push goes around once per turn, and it's what a balance table measures. The technicians then add small weights until it's gone.
+```
+
 ## Which spins are stable
 
 Switch the torque off, which is [[torque-free-motion|torque-free motion]], and spin the body steadily about one principal axis, say $\boldsymbol\omega = (\Omega, 0, 0)$. Every product in Euler's equations has a zero in it, so nothing changes, and the same goes for a spin about axis 2 or axis 3. All three steady spins are equilibria, and so far nothing singles out the wingnut's middle axis.
@@ -123,7 +205,21 @@ $$I_2\dot\epsilon_2 = (I_3 - I_1)\,\Omega\,\epsilon_3, \qquad I_3\dot\epsilon_3 
 The two sideways wobbles are coupled, each one setting how fast the other changes. That's a linear system with two states, $\mathbf x = (\epsilon_2, \epsilon_3)$, the kind [state space](lesson:state-space) taught us to read from its eigenvalues.
 
 :::think
-Combine the two equations into a single second-order equation for $\epsilon_2$. When does $\epsilon_2$ oscillate, and when does it grow?
+Combine the two into a single second-order equation for $\epsilon_2$. Then look at the sign of what you've got: when does $\epsilon_2$ oscillate, and when does it grow?
+
+```formula
+lhs: \ddot\epsilon_2
+answer: W^2 * (I3 - I1) * (I1 - I2) / (I2 * I3) * e2
+vars: [W, I1, I2, I3, e2]
+symbols: {W: \Omega, I1: I_1, I2: I_2, I3: I_3, e2: \epsilon_2}
+catch:
+  - answer: -W^2 * (I3 - I1) * (I1 - I2) / (I2 * I3) * e2
+    say: There's a minus sign too many. Put the two brackets in just as they stand.
+  - answer: W * (I3 - I1) * (I1 - I2) / (I2 * I3) * e2
+    say: Each of the two equations brings in the spin rate once.
+  - answer: W^2 * (I3 - I1) * (I1 - I2) / I2 * e2
+    say: The second equation has a moment of inertia of its own on the left. Did you divide by it?
+```
 
 ---
 
@@ -216,6 +312,88 @@ solution: |
   For a rigid body that wobble neither grows nor dies away.
 ```
 
+```problem
+id: before-the-panels-open
+level: 3
+params:
+  ia: {range: [30, 45], step: 1}
+  ib: {range: [50, 65], step: 1}
+  ic: {range: [70, 85], step: 1}
+  T: {range: [60, 180], step: 10}
+  a0: {choice: [0.1, 0.2, 0.3, 0.5]}
+  a1: {choice: [5, 6, 8, 10]}
+require: ia + ib > ic
+derived:
+  gr: a1 / a0
+  n: ln(gr)
+  lam: n / T
+  k: sqrt((ib - ia) * (ic - ib) / (ia * ic))
+  W: lam / k
+  rpm: W * 60 / (2 * pi)
+prompt: |
+  A small satellite leaves its dispenser with its solar panels folded. The plan is to spin it up at once, so that the Sun warms it evenly. The panels are then unlatched, and they take ${{T}}\,\text{s}$ from the end of the spin-up to unfold and lock. Once they're out, the spin axis is the one with the largest moment of inertia, and the design team is happy with that. With the panels folded, the moments are:
+
+  | Axis | Moment (kg·m²) |
+  |:--|:--:|
+  | The spin axis | ${{ib}}$ |
+  | Second axis | ${{ia}}$ |
+  | Third axis | ${{ic}}$ |
+
+  The dispenser can leave the satellite wobbling by up to ${{a0}}^\circ$, and the hinges aren't safe if the wobble passes ${{a1}}^\circ$ before the panels lock. The thermal engineers would like the spin as fast as possible. What's the fastest you'd let them have, in rpm?
+
+  Use the folded moments right up to the moment of locking, and take the worst case, with the whole of the first wobble in the part that grows.
+answer: rpm
+unit: rpm
+tolerance: 0.03
+hints:
+  - Put the three moments in order. Where does the spin axis come?
+  - How many times bigger may the wobble get, and how long does it have to get there?
+solution: |
+  The table is the thing to look at first. With the panels folded the spin axis has the *middle* moment, ${{ia}} < {{ib}} < {{ic}}$, so until the panels lock the spin is unstable, and any wobble grows as $e^{\lambda t}$.
+
+  It may grow by a factor of ${{a1}}/{{a0}} = {{gr}}$ and it has ${{T}}\,\text{s}$ to do it in, so the fastest growth we can stand is
+
+  $$\lambda = \frac{\ln {{gr}} }{ {{T}} } \approx {{lam:4}}\,\text{s}^{-1}$$
+
+  The growth rate is the spin rate times a number that depends only on the moments,
+
+  $$\frac{\lambda}{\Omega} = \sqrt{\frac{({{ib}} - {{ia}})({{ic}} - {{ib}})}{ {{ia}}\times{{ic}} }} \approx {{k:4}}$$
+
+  so $\Omega = {{lam:4}}/{{k:4}} \approx {{W:4}}\,\text{rad/s}$, which is ${{rpm:3}}\,\text{rpm}$.
+
+  That's slow. Before settling for it I'd ask whether the satellite can be spun up after the panels are out.
+```
+
+```problem
+id: leaky-valve
+type: self
+level: 3
+prompt: |
+  A box-shaped satellite is tumbling with its thrusters switched off. Its principal moments are 40, 60 and $80\,\text{kg·m}^2$, and the gyros have sent down these body rates:
+
+  | Time | $\omega_1$ (rad/s) | $\omega_2$ (rad/s) | $\omega_3$ (rad/s) |
+  |:--:|:--:|:--:|:--:|
+  | 0 s | 0.020 | 0.300 | 0.010 |
+  | 49 s | 0.260 | −0.009 | −0.184 |
+  | 80 s | 0.021 | −0.300 | −0.011 |
+
+  A colleague writes: "It was turning one way at 0.3 rad/s and 80 seconds later it's turning the other way just as fast. Something pushed it. I think a thruster valve is leaking, and I want to shut off the propellant."
+
+  Write the reply you'd send. Say what you calculated from the table and what it shows, explain what the satellite is doing, and say what you'd expect to see in the gyros if a valve really were leaking.
+rubric:
+  - Works out the size of the angular momentum at two or more of the times and finds it the same, about 18 N·m·s, so nothing outside is pushing
+  - Explains that axis 2 has the middle moment, so a spin about it is unstable and the body turns over and back with no torque at all
+  - Says that a leak would make $|\mathbf L|$ change from reading to reading, which a free tumble never does
+solution: |
+  The rates can't settle this by themselves, because they're measured along axes that turn with the satellite. What a leak would change is the angular momentum, so work out its size, $|\mathbf L| = \sqrt{(40\,\omega_1)^2 + (60\,\omega_2)^2 + (80\,\omega_3)^2}$, for each row.
+
+  At the start the three components are 0.8, 18.0 and $0.8\,\text{N·m·s}$, and $|\mathbf L| = 18.0$. At 49 s they're 10.4, −0.5 and −14.7, and $|\mathbf L| = 18.0$ again. At 80 s they're 0.8, −18.0 and −0.9, and it's still 18.0. So nothing is pushing it, and I'd leave the propellant alone.
+
+  What it's doing is what the wingnut did. It's turning about axis 2, which has the middle moment, and that spin is unstable, so the satellite rolls over and back again in a little under three minutes. Seen from outside, it still has the same angular momentum in the same direction. It's the satellite that has turned over, so its gyro reads the opposite sign.
+
+  A leaking valve would show up as a change in the size of $\mathbf L$. It needn't be a steady change. The valve turns over with the satellite, so its push can add to the turning for a while and then work against it, and $|\mathbf L|$ would wander up and down. But it wouldn't sit at 18.0 in every row. I'd go on working it out for the next few hours, to be sure. In the meantime we do have a tumbling satellite, and somebody has to think about how to stop it.
+```
+
 ## Energy and the major-axis rule
 
 All of this assumed a perfectly rigid body, and real spacecraft aren't. Propellant sloshes in the tanks, and antennas, booms and solar panels flex. These are internal motions, one part of the spacecraft pushing on another, so they can't change the total angular momentum: with no external torque, $\mathbf L$ stays exactly what it was. But each of them has a little friction in it and turns a little rotational energy into heat. In the rigid box above the energy readout holds steady; in a real spacecraft the energy slowly runs down. Where does the spin end up?
@@ -276,6 +454,48 @@ solution: |
   The design rule is that a spacecraft stabilized passively by spin must spin about its major axis, with some margin. A spin about the minor axis needs active nutation damping.
 ```
 
+```problem
+id: tips-on-booms
+level: 3
+params:
+  ia: {range: [15, 30], step: 1}
+  it: {range: [50, 90], step: 5}
+  R: {range: [2.5, 4], step: 0.25}
+  k: {choice: [1.05, 1.1, 1.15, 1.2]}
+derived:
+  need: k * it - ia
+  half: k / 2
+  free: 1 - half
+  R2: R^2
+  M: need / (R2 * free)
+  a2: ia + M * R2
+  t2: it + M * R2 / 2
+  y2: it + M * R2
+prompt: |
+  A long, narrow satellite has to spin about its long axis so that its antennas sweep the sky, and it must go on doing that for seven years with nothing on board to correct it. As built, its moment of inertia is ${{ia}}\,\text{kg·m}^2$ about the long axis and ${{it}}\,\text{kg·m}^2$ about any axis across it.
+
+  The plan is to put that right in orbit by unfolding light booms with small weights on their tips. The booms stick straight out from the long axis, level with the center of mass, and each tip ends up ${{R}}\,\text{m}$ from the axis. You can have as many booms as you like. Your design rule says that the moment about the spin axis has to be at least ${{k}}$ times the moment about *every* axis across it.
+
+  What's the smallest total mass of tip weights that will do it? Treat the weights as points and ignore the booms.
+answer: M
+unit: kg
+hints:
+  - Start with a single pair of booms, pointing opposite ways. What does it add to the moment about the spin axis, about the axis along the booms, and about the axis across them?
+  - One pair adds just as much to one of the transverse moments as it adds to the spin axis. How can you arrange the tips so that neither transverse moment gets more than its share?
+solution: |
+  Try the simplest thing, one pair of booms along a line. The tips, with total mass $M$, add $MR^2$ about the long axis. But they also add $MR^2$ about the axis that crosses the booms, because they're just as far from that one. Both moments grow by the same amount, the long axis started out behind, and it stays behind however heavy the tips are.
+
+  So spread the tips evenly around the axis, two pairs in a cross, say. The spin axis still gets $MR^2$. Each transverse axis now gets only half of that, because for tips in a plane the two transverse shares always add up to $MR^2$, and an even split is the best we can do. The rule then says
+
+  $${{ia}} + MR^2 = {{k}}\left({{it}} + \tfrac12MR^2\right)$$
+
+  Collect $MR^2$ on the left and solve for the mass:
+
+  $$M = \frac{ {{k}}\times{{it}} - {{ia}} }{ {{R}}^2\times(1 - {{k}}/2) } = \frac{ {{need:4}} }{ {{R2}}\times{{free}} } \approx {{M:3}}\,\text{kg}$$
+
+  That makes about ${{a2:4}}\,\text{kg·m}^2$ about the spin axis and ${{t2:4}}\,\text{kg·m}^2$ across it. With all of it on a single pair, one of the transverse moments would be ${{y2:4}}\,\text{kg·m}^2$, and the satellite would sooner or later end up in a flat spin.
+```
+
 ## Precession, nutation and spin stabilization
 
 Many spacecraft and most stages are close to axisymmetric, round in cross-section, so their two transverse moments are equal: $I_1 = I_2 = I_t$ (transverse), and $I_3 = I_a$ (axial). Look at what that does to Euler's third equation with no torque, $I_3\dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2$. The bracket is zero, so $\dot\omega_3 = 0$, and the spin about the symmetry axis never changes. The first two equations then have a constant where $\omega_3$ was, and they say that the transverse part of $\boldsymbol\omega$, the part across the axis, goes around in the body at a steady rate. (One of this lesson's practice problems works out how fast.)
@@ -286,9 +506,29 @@ $$\tan\theta_n = \frac{I_t\,\omega_t}{I_a\,\omega_3}$$
 
 A bigger wobble opens the cone, and a faster spin closes it.
 
-Now put a torque on. In a short time $dt$ it adds $d\mathbf L = \boldsymbol\tau\,dt$ to the angular momentum, which is $\dot{\mathbf L} = \boldsymbol\tau$ again. If the torque is at right angles to $\mathbf L$, as in the right half of the figure, the piece it adds is sideways. It doesn't make $\mathbf L$ any longer, to first order; it only turns it, through the small angle $|d\mathbf L|/L = \tau\,dt/L$. Divide by $dt$, and the axis turns at the rate
+Now put a torque on. In a short time $dt$ it adds $d\mathbf L = \boldsymbol\tau\,dt$ to the angular momentum, which is $\dot{\mathbf L} = \boldsymbol\tau$ again. Take a body spinning about its symmetry axis, so that $\mathbf L$ lies along the axis, and a torque that stays at right angles to $\mathbf L$.
+
+:::think
+Sketch $\mathbf L$ and the little piece the torque adds in a time $dt$. What does the torque do to $\mathbf L$, and at what rate?
+
+```formula
+lhs: \Omega_p
+answer: tau / L
+vars: [tau, L]
+symbols: {tau: \tau}
+catch:
+  - answer: L / tau
+    say: Check the units, which have to be radians per second. And a big L should be harder to move.
+```
+
+---
+
+The piece $\boldsymbol\tau\,dt$ is sideways to $\mathbf L$. It doesn't make $\mathbf L$ any longer, to first order; it only turns it, through the small angle $|d\mathbf L|/L = \tau\,dt/L$. Divide by $dt$, and the axis turns at the rate
 
 $$\Omega_p = \frac{\tau}{L}$$
+:::
+
+The right half of the figure is that sketch, and the left half is the cone from before.
 
 ::figure[Left, torque-free nutation: $\mathbf L$ is fixed and the symmetry axis sweeps a cone around it. Right, precession: a torque across $\mathbf L$ adds $\boldsymbol\tau\,dt$ sideways, turning $\mathbf L$ through $\tau\,dt/L$ without changing its length.]{src="figures/eulers-equations-precession.svg" alt="Two diagrams. Left: a fixed vertical angular momentum vector L, with the symmetry axis of a spinning body tilted from it and sweeping a dotted cone around it. Right: an angular momentum vector L, a small torque increment tau dt added at its tip at right angles, and the new vector L plus dL, turned through a small angle equal to tau dt over L."}
 
@@ -338,8 +578,13 @@ id: nutation-body-rate
 type: expression
 level: 3
 vars: {Ia: [50, 200], It: [210, 600], W: [1, 10]}
+lhs: \lambda
+symbols: {Ia: I_a, It: I_t, W: \Omega}
+catch:
+  - {answer: W * (It - Ia) / It, say: "Right size, wrong way around. Which way does a vector turn if its first component changes at minus the rate times the second?"}
+  - {answer: W * (Ia - It) / Ia, say: "Look at which moment stands on the left of the first two equations."}
 prompt: |
-  An axisymmetric body has axial moment `Ia` and transverse moment `It`, and spins at rate `W` about its symmetry axis with a small transverse wobble. Using Euler's equations with $I_1 = I_2 = I_t$, write the rate at which the transverse part of $\boldsymbol\omega$ rotates *as seen in the body frame* (positive in the direction of spin).
+  An axisymmetric body has axial moment $I_a$ and transverse moment $I_t$, and spins at the rate $\Omega$ about its symmetry axis with a small transverse wobble. Using Euler's equations with $I_1 = I_2 = I_t$, write the rate $\lambda$ at which the transverse part of $\boldsymbol\omega$ rotates *as seen in the body frame* (positive in the direction of spin).
 answer: W * (Ia - It) / It
 answerTex: \Omega\,\dfrac{I_a - I_t}{I_t}
 hints:
@@ -351,6 +596,144 @@ solution: |
   $$I_t\dot\omega_1 = (I_t - I_a)\,\Omega\,\omega_2, \qquad I_t\dot\omega_2 = (I_a - I_t)\,\Omega\,\omega_1$$
 
   Divide each by $I_t$ and they read $\dot\omega_1 = -\lambda\omega_2$ and $\dot\omega_2 = \lambda\omega_1$, with $\lambda = \Omega\,(I_a - I_t)/I_t$. Those are the equations of a vector $(\omega_1, \omega_2)$ turning at the rate $\lambda$: try $\omega_1 = \cos\lambda t$, $\omega_2 = \sin\lambda t$ and both hold. So the transverse rate goes around in the body at $\lambda$. For a long body, $I_a < I_t$, $\lambda$ is negative, and the wobble runs backward relative to the spin.
+```
+
+```problem
+id: read-the-wobble
+level: 3
+cases:
+  - {obl: 1, way: "the same way as the spin", end: 0, verdict: "This body has its largest moment about the spin axis, so that spin has the least energy its angular momentum allows. Sloshing takes energy out of the wobble until there's none left, and the cone closes to $0^\\circ$. You can leave it alone."}
+  - {obl: -1, way: "the opposite way to the spin", end: 90, verdict: "This body has its smallest moment about the spin axis, so of all its steady spins this one has the most energy. Sloshing takes energy out, and the cone opens until the body is turning end over end, with its long axis at $90^\\circ$ to $\\mathbf L$. That's Explorer 1 again. Fire whatever has to be fired soon, or carry something that damps the wobble."}
+params:
+  rpm: {range: [30, 60], step: 5}
+  ro: {range: [1.25, 1.7], step: 0.05}
+  rp: {range: [0.25, 0.6], step: 0.05}
+  wt: {range: [4, 12], step: 1}
+derived:
+  r0: if(obl > 0, ro, rp)
+  W: rpm * 2 * pi / 60
+  P: sig(60 / rpm / abs(r0 - 1), 3)
+  size: 2 * pi / P
+  lam: obl * size
+  r: 1 + lam / W
+  Wd: 6 * rpm
+  tn: wt / (r * Wd)
+  cone: atand(tn)
+prompt: |
+  A spinning body can tell you about its own mass if you listen to its gyros. A round spacecraft with some propellant in its tanks spins freely about its axis of symmetry at the rate $\Omega$, and it wobbles a little. Two gyros mounted across that axis read the transverse rates $\omega_1$ and $\omega_2$.
+steps:
+  - ask: |
+      The gyros show the vector $(\omega_1, \omega_2)$ going around in the body at a steady rate $\lambda$, which we count as positive if it goes the same way as the spin. What does that say about the ratio of the moment about the spin axis, $I_a$, to the moment across it, $I_t$? Euler's equations with $I_1 = I_2 = I_t$ and $I_3 = I_a$ will tell you.
+    lhs: \frac{I_a}{I_t}
+    answer: 1 + lam / W
+    vars: {lam: [0.5, 3], W: [3, 7]}
+    symbols: {lam: \lambda, W: \Omega}
+    catch:
+      - {answer: 1 - lam / W, say: "Check the direction. A vector that turns at the rate λ, from axis 1 toward axis 2, has its first component changing at minus λ times the second."}
+      - {answer: lam / W, say: "That's the difference of the two moments over the transverse one. You want the ratio of the moments themselves."}
+    hints:
+      - The third equation says that $\omega_3$ stays at $\Omega$. Put that into the first two.
+      - Compare what you have with a vector turning at a steady rate, $\dot\omega_1 = -\lambda\omega_2$ and $\dot\omega_2 = \lambda\omega_1$.
+    solution: |
+      With $\omega_3 = \Omega$ and no torque, the second equation is $I_t\dot\omega_2 = (I_a - I_t)\,\Omega\,\omega_1$. A vector turning at $\lambda$ has $\dot\omega_2 = \lambda\omega_1$, so
+
+      $$\lambda = \Omega\,\frac{I_a - I_t}{I_t} = \Omega\left(\frac{I_a}{I_t} - 1\right) \qquad\Longrightarrow\qquad \frac{I_a}{I_t} = 1 + \frac{\lambda}{\Omega}$$
+
+      The first equation, $I_t\dot\omega_1 = (I_t - I_a)\,\Omega\,\omega_2$, says the same with its minus sign.
+  - ask: |
+      The spacecraft spins at ${{rpm}}\,\text{rpm}$. The vector $(\omega_1, \omega_2)$ goes around once every ${{P}}\,\text{s}$, {{way}}. What is $I_a/I_t$?
+    answer: r
+    hints:
+      - Get both rates in the same unit, and mind the sign of $\lambda$.
+    solution: |
+      The spin is $\Omega = {{rpm}}\times2\pi/60 = {{W:4}}\,\text{rad/s}$. One turn every ${{P}}\,\text{s}$ is $2\pi/{{P}} = {{size:4}}\,\text{rad/s}$, and since it goes {{way}},
+
+      $$\lambda = {{lam:4}}\,\text{rad/s}, \qquad \frac{I_a}{I_t} = 1 + \frac{ {{lam:4}} }{ {{W:4}} } \approx {{r:3}}$$
+  - ask: |
+      The gyros' peak reading is ${{wt}}\,°/\text{s}$, so that's the size of the transverse rate. What's the half-angle of the cone that the spacecraft's axis sweeps out in space?
+    answer: cone
+    unit: °
+    tolerance: 0.03
+    hints:
+      - The axis cones around $\mathbf L$. Work out the parts of $\mathbf L$ along the axis and across it.
+    solution: |
+      The cone goes around $\mathbf L$, whose parts are $I_t\,\omega_t$ across the axis and $I_a\,\Omega$ along it. The spin is $6\times{{rpm}} = {{Wd}}\,°/\text{s}$, so both rates can stay in degrees per second:
+
+      $$\tan\theta_n = \frac{I_t}{I_a}\,\frac{\omega_t}{\Omega} = \frac{1}{ {{r:4}} }\times\frac{ {{wt}} }{ {{Wd}} } \approx {{tn:3}} \qquad\Longrightarrow\qquad \theta_n \approx {{cone:3}}^\circ$$
+  - ask: |
+      Nothing on board damps the wobble or corrects it, and the propellant sloshes. If the spacecraft is left alone for long enough, what does that half-angle become, in degrees?
+    answer: end
+    unit: °
+    abs: 1
+    hints:
+      - Sloshing takes away energy and leaves the angular momentum. Which spin has the least energy, and is this body already in it?
+    solution: |
+      {{verdict}}
+```
+
+```problem
+id: turn-the-spinner
+level: 3
+params:
+  ia: {range: [200, 600], step: 20}
+  rpm: {range: [30, 60], step: 5}
+  th: {range: [40, 90], step: 5}
+  l: {range: [0.7, 1], step: 0.05}
+  ls: {range: [0.9, 1.2], step: 0.05}
+  isp: {range: [210, 230], step: 5}
+derived:
+  W: rpm * 2 * pi / 60
+  L: ia * W
+  trad: rad(th)
+  ve: isp * 9.80665
+  mp: L * trad / (l * ve)
+  bx: 2 * l / ls
+  be: deg(bx)
+prompt: |
+  A spinning satellite has reached its orbit with its spin axis pointing the wrong way, and it has to be swung around. It has a small thruster near its rim that fires parallel to the spin axis, a distance $l$ out from it. The thruster fires one short pulse per turn, always at the same point of the turn, so the pushes all turn the axis the same way, a small step at a time.
+steps:
+  - ask: |
+      The satellite's moment about its spin axis is $I_a$, it spins at $\Omega$, and the thruster's exhaust velocity is $v_e$. How much propellant does it take to swing the axis through an angle $\theta$?
+    lhs: m_p
+    answer: Ia * W * th / (l * ve)
+    vars: [Ia, W, th, l, ve]
+    symbols: {Ia: I_a, W: \Omega, th: \theta, ve: v_e}
+    catch:
+      - {answer: Ia * W / (l * ve), say: "That's what it would take to stop the spin altogether. Where does the angle come in?"}
+      - {answer: Ia * W * th / ve, say: "Check the units. How does a force parallel to the axis come to make a torque?"}
+      - {answer: Ia * W * th * l / ve, say: "With this one, a thruster farther out would need more propellant."}
+    hints:
+      - How much angular momentum, sideways, does it take to turn $\mathbf L$ through a small angle?
+      - A kilogram of propellant gives $v_e$ newton-seconds of push. Multiply by the arm to get what it does to $\mathbf L$.
+    solution: |
+      A torque across $\mathbf L$ turns it at $\tau/L$, so to turn it through $\theta$ the torque times the time has to come to $L\theta$, with $L = I_a\Omega$. It doesn't matter how long it takes.
+
+      The thruster gives $v_e$ newton-seconds of push for each kilogram, and at the arm $l$ each newton-second changes the angular momentum by $l$. So
+
+      $$m_p\,v_e\,l = I_a\,\Omega\,\theta \qquad\Longrightarrow\qquad m_p = \frac{I_a\,\Omega\,\theta}{l\,v_e}$$
+  - ask: |
+      The satellite has $I_a = {{ia}}\,\text{kg·m}^2$ and spins at ${{rpm}}\,\text{rpm}$. The thruster is ${{l}}\,\text{m}$ from the axis and has a specific impulse of ${{isp}}\,\text{s}$. How much propellant does a turn of ${{th}}^\circ$ take?
+    answer: mp
+    unit: kg
+    hints:
+      - The exhaust velocity is $v_e = I_{sp}\,g_0$. See [specific impulse](lesson:specific-impulse).
+    solution: |
+      Three conversions first: $\Omega = {{rpm}}\times2\pi/60 = {{W:4}}\,\text{rad/s}$, $\theta = {{trad:4}}\,\text{rad}$, and $v_e = {{isp}}\times9.807 \approx {{ve:4}}\,\text{m/s}$. Then
+
+      $$m_p = \frac{ {{ia}}\times{{W:4}}\times{{trad:4}} }{ {{l}}\times{{ve:4}} } \approx {{mp:3}}\,\text{kg}$$
+  - ask: |
+      Somebody proposes another way. Stop the spin with thrusters that push along the rim, turn the satellite while it isn't spinning, and spin it up again. Those thrusters act ${{ls}}\,\text{m}$ from the axis and have the same specific impulse. Turning a satellite that isn't spinning costs next to nothing if you're patient. For turns bigger than what angle does this use less propellant?
+    answer: be
+    unit: °
+    hints:
+      - Stopping the spin takes away all of $I_a\Omega$, and spinning up puts it all back.
+      - Set the two amounts of propellant equal. Most of it cancels.
+    solution: |
+      Stopping takes out $I_a\Omega$ and spinning up puts it back, so this way costs $2I_a\Omega/(l_s v_e)$ whatever the angle, with $l_s = {{ls}}\,\text{m}$. Set that equal to the first way's cost and the satellite and the propellant both cancel:
+
+      $$\frac{\theta}{l} = \frac{2}{l_s} \qquad\Longrightarrow\qquad \theta = \frac{2\times{{l}} }{ {{ls}} } = {{bx:4}}\,\text{rad} \approx {{be:3}}^\circ$$
+
+      So for the ${{th}}^\circ$ turn you can compare the two directly. I'd want a good margin in favor before stopping the spin, though, because once it's stopped nothing is holding the satellite's direction anymore.
 ```
 
 :::recap

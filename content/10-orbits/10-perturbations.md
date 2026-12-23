@@ -2,18 +2,26 @@
 id: perturbations
 title: "Perturbations: Real Orbits Drift"
 summary: The small forces beyond point-mass gravity (the Earth's equatorial bulge, the upper atmosphere, the Moon, the Sun and sunlight), what each does to an orbit, and how missions fight them or put them to use.
-minutes: 36
+minutes: 100
 prereqs:
   - orbital-elements
   - aero-forces
 exercises:
-  - orbital-elements
   - aero-forces
+  - first-order-odes
 objectives:
-  - Compute the nodal regression caused by the Earth's oblateness
-  - Find the inclination of a Sun-synchronous orbit at a given altitude
-  - Estimate the orbital decay caused by drag and the Δv needed to counter it
-  - Say which perturbation dominates in each altitude range
+  - Compute the nodal regression caused by the Earth's oblateness, and pick an orbit whose plane turns at the rate you want
+  - Find the inclination of a Sun-synchronous orbit at a given altitude, and tell from its drift how far off it is
+  - Estimate how fast drag brings a satellite down, how long it has left, and what it takes to hold it up
+  - Say which force is behind a drift you see in a satellite's record, and whether it has to be paid for in propellant
+practice:
+  - finish-the-drag-budget
+  - sso-inclination
+  - same-light-again
+  - slipping-clock
+  - time-to-come-down
+  - what-pulls-it-down
+  - read-the-records
 terms:
   - orbital-perturbation
   - j2-perturbation
@@ -80,6 +88,38 @@ solution: |
   In GEO there's no air at all. Up there the tidal pulls of the Moon and the Sun are about as big as $J_2$, and they tilt the orbit by about 0.8° a year. Sunlight pressure matters too, for satellites with large solar panels.
 ```
 
+```problem
+id: read-the-records
+type: self
+level: 2
+prompt: |
+  Three satellites have been tracked for 90 days. None of them fired a thruster in that time.
+
+  | | Orbit at the start | After 90 days |
+  |:--|:--|:--|
+  | A | circular, $420\,\text{km}$, $i = 51.6°$ | $413\,\text{km}$, same $i$, the node has gone west by more than a full turn |
+  | B | circular, $20{,}200\,\text{km}$, $i = 55°$ | same height, same $i$, node $3.5°$ further west |
+  | C | geostationary, $i = 0$ | same height, $i = 0.2°$ |
+
+  For each change in the table, say which force made it. Then say which of these satellites need propellant regularly to do their job, and what for. A manager has seen that the force that turns A's node is ten thousand times stronger than the one that lowers it, and asks why the propellant budget has a line for the weak one and none for the strong one. Answer that too.
+rubric:
+  - "A: drag takes the $7\\,\\text{km}$, and the Earth's bulge ($J_2$) turns the node"
+  - "B: the bulge again, far weaker at that height, and no drag at all"
+  - "C: the tides of the Moon and the Sun, which tilt a geostationary orbit by about $0.8°$ a year"
+  - A needs propellant against drag and C against the tilt. The turning of a node takes no energy out of the orbit, so it's planned for instead of fought
+  - "To the manager: drag always acts against the motion, so its small effect adds up and in the end the satellite comes down"
+solution: |
+  Satellite A lost $7\,\text{km}$ of height. Only drag does that, because of all these forces it's the only one that takes energy out of the orbit on every lap. At about $78\,\text{m}$ a day it's an ordinary rate for this height. Its node went west because of the Earth's bulge, at the familiar $5°$ a day or so, which makes some $450°$ in 90 days.
+
+  Satellite B is far above the air, so its height stayed put. Its node moved for the same reason as A's. The effect fades as $(R/a)^{3.5}$, and at four Earth radii only about $0.04°$ a day is left, which is $3.5°$ in 90 days.
+
+  Satellite C is tilting. In geostationary orbit that's the work of the Moon and the Sun, at about $0.8°$ a year, so $0.2°$ in a quarter of a year.
+
+  A has to be pushed back up every so often, and C needs about $50\,\text{m/s}$ a year to stay over the equator. B has little to pay for.
+
+  To the manager I'd say: "The strong force only turns the orbit. We know the rate, so we plan around it, and by itself it would leave the satellite just as high at the end of the year as at the start. The weak one works against the motion on every single lap and never gives anything back. If we don't pay for it, the satellite comes down."
+```
+
 ## The bulge that turns orbits
 
 The Earth spins once a day, and so it's flattened: its equatorial radius is 6,378 km and its polar radius 21 km less. That leaves a slight ring of extra mass around the equator, and a satellite in low orbit passes a few hundred kilometers above it twice on every lap, about thirty times a day.
@@ -110,13 +150,35 @@ It must also vanish at two tilts. An equatorial orbit lies in the bulge's plane 
 
 $$\tau \sim \frac{J_2\,\mu R^2}{a^3}\sin i\cos i$$
 
-Now the angular momentum. At the [[circular-orbit-speed]] $v = \sqrt{\mu/a}$ it's $h = av = \sqrt{\mu a}$ per unit mass, or, with the [[mean-motion]] $n = \sqrt{\mu/a^3}$ from [Kepler's equation](lesson:keplers-equation), $h = na^2$ (since $\sqrt{\mu/a^3}\,a^2 = \sqrt{\mu a}$). Only part of it has to move. $\mathbf h$ is tilted from the spin axis by $i$ and swings around that axis on a cone, so its component along the axis, $h\cos i$, stays put and only $h\sin i$ goes around. The node turns at the torque divided by that:
+Now the angular momentum. At the [[circular-orbit-speed]] $v = \sqrt{\mu/a}$ it's $h = av = \sqrt{\mu a}$ per unit mass, or, with the [[mean-motion]] $n = \sqrt{\mu/a^3}$ from [Kepler's equation](lesson:keplers-equation), $h = na^2$ (since $\sqrt{\mu/a^3}\,a^2 = \sqrt{\mu a}$). It's tilted from the spin axis by $i$ and swings around that axis on a cone, so one part of it has to go around and another part doesn't.
+
+:::think
+So how fast does the node turn? Divide the torque by the part of $\mathbf h$ that has to go around, and use $n^2 = \mu/a^3$ to get rid of $\mu$. Leave out the number in front, as we have so far.
+
+```formula
+lhs: \dot\Omega
+answer: J2 * (R / a)^2 * n * cos(i)
+vars: [J2, R, a, n, i]
+symbols: {J2: J_2}
+catch:
+  - answer: J2 * (R / a)^2 * n * sin(i) * cos(i)
+    say: You've divided by the whole angular momentum. The part of it along the spin axis stays where it is.
+  - answer: J2 * (R / a)^2 * n * sin(i)
+    say: You've divided by the part along the spin axis. That's the part that stays put.
+  - answer: J2 * (R / a)^2 * n^2 * cos(i)
+    say: Check the units. The rate should come out per second, once.
+```
+
+---
+
+The component of $\mathbf h$ along the spin axis, $h\cos i$, stays put, and only $h\sin i$ goes around. The node turns at the torque divided by that:
 
 $$\dot\Omega \sim \frac{\tau}{h\sin i} = \frac{J_2\,\mu R^2\sin i\cos i/a^3}{na^2\sin i}$$
 
 The $\sin i$ cancels, and to tidy what's left, split off $\mu/a^3$, which is $n^2$ by the definition of $n$:
 
 $$\begin{aligned} \dot\Omega &\sim \frac{J_2 R^2\cos i}{na^2}\cdot\frac{\mu}{a^3} = \frac{J_2 R^2\cos i}{na^2}\,n^2 \\ &= J_2\left(\frac{R}{a}\right)^2 n\cos i \end{aligned}$$
+:::
 
 Look at what happened to the inclination. The torque vanishes for an equatorial orbit, but so does the part of $\mathbf h$ that has to swing around, and the two zeros cancel. That's why only $\cos i$ is left, and why the drift is fastest for orbits close to the equator. The number in front and the sign need the average done properly, which for a circular orbit takes a few more lines.
 
@@ -147,6 +209,8 @@ Here $R$ is the equatorial radius, $p = a(1 - e^2)$ the [[semi-latus-rectum]] an
 :::
 
 $J_2$ and $(R/p)^2$ are pure numbers, so the rate has the units of $n$, radians per second. It fades fast with height: $(R/a)^2$ times an $n$ that goes as $a^{-3/2}$ makes $(R/a)^{3.5}$. It's largest near the equator and zero for polar orbits ($\cos i = 0$). And for a retrograde orbit ($i > 90°$) the cosine is negative, so the node moves eastward.
+
+## The space station's node
 
 Try it on the space station: a circular orbit at 400 km, so $a = 6{,}778\,\text{km}$, inclined at $51.64°$. Then $n = \sqrt{\mu/a^3} = 1.131\times10^{-3}\,\text{rad/s}$, $(R/a)^2 = (6{,}378/6{,}778)^2 = 0.8855$ and $\cos 51.64° = 0.6206$, so
 
@@ -247,11 +311,17 @@ An orbit plane fixed in space faces the Sun squarely in one season and is edge-o
 
 ::figure[Seen from above the Earth's orbit, at four points in the year: a plane fixed in space (left) and a Sun-synchronous plane (right), which turns once a year with the Earth.]{src="figures/perturbations-sun-sync.svg" alt="Two views from above the Earth's orbit, each showing the Earth at four points of its year around the Sun with a satellite's orbit plane seen edge-on. On the left the plane is fixed in space: it faces the Sun squarely in one season and is edge-on to it a quarter of a year later. On the right, a Sun-synchronous plane turns by about one degree a day, once a year, and so keeps the same angle to the Sun in every season."}
 
-Can the bulge supply that? The regression rate for a circular orbit,
+Can the bulge supply that? Here's its rate for a circular orbit again:
 
 $$\dot\Omega = -\frac32 J_2\left(\frac{R}{a}\right)^2 n\cos i$$
 
-is westward for every prograde orbit, so to get an eastward drift we need $\cos i < 0$: a retrograde orbit, going around slightly against the Earth's spin. How far past 90°? The station gives a guess. At 400 km its node moved 5.0° a day with $\cos i = 0.6206$, so with $|\cos i| = 1$ it would move about $5.0/0.6206 \approx 8°$ a day. We want about 1°, an eighth of that, so $\cos i \approx -1/8$ and $i \approx 97°$.
+:::think
+What sort of inclination would do it? Get a rough number without going back to $J_2$ at all. At 400 km the space station's node moves 5.0° a day westward, with $\cos 51.64° = 0.6206$.
+
+---
+
+The rate is westward for every prograde orbit, so to get an eastward drift we need $\cos i < 0$: a retrograde orbit, going around slightly against the Earth's spin. How far past 90°? At 400 km its node moved 5.0° a day with $\cos i = 0.6206$, so with $|\cos i| = 1$ it would move about $5.0/0.6206 \approx 8°$ a day. We want about 1°, an eighth of that, so $\cos i \approx -1/8$ and $i \approx 97°$.
+:::
 
 To do it properly, set $\dot\Omega$ equal to the Sun's rate in radians per second, $\dot\Omega_\text{SSO} = 2\pi/(365.24 \times 86{,}400\,\text{s}) = 1.991\times10^{-7}\,\text{rad/s}$, and solve for $\cos i$:
 
@@ -265,6 +335,8 @@ In the figure below, pick an altitude and slide the inclination until the plane 
 What inclination makes a circular orbit at 700 km Sun-synchronous?
 
 ---
+
+The calendar fixes how fast the node must move, and the altitude fixes everything else except the inclination, so that's what we solve for.
 
 Measured from the center, $a = 6{,}378 + 700 = 7{,}078\,\text{km}$, so with $\mu$ in km³/s² the mean motion is $n = \sqrt{398{,}600/7{,}078^3} = 1.060\times10^{-3}\,\text{rad/s}$, and $(R/a)^2 = (6{,}378/7{,}078)^2 = 0.8120$. Then
 
@@ -313,6 +385,121 @@ solution: |
   The cosine is negative, so the orbit is slightly retrograde, which it has to be for the node to move eastward. (Mars, with its longer year and larger $J_2$, needs only a few degrees beyond polar.)
 ```
 
+```problem
+id: same-light-again
+level: 3
+params:
+  z: {range: [350, 500], step: 10}
+  i: {range: [30, 65], step: 1}
+  D: {range: [46, 70], step: 1}
+derived:
+  a: 6378 + z
+  n: sqrt(398600 / a^3)
+  q: (6378 / a)^2
+  K: deg(1.5 * 0.0010826 * q * n) * 86400
+  W: K * cosd(i)
+  s: 0.9856
+  sum: W + s
+  days: 360 / sum
+  need: 360 / D
+  Wn: need - s
+  ci: Wn / K
+  inew: acosd(ci)
+require: [ci < 0.95, ci > 0.3, abs(D - days) > 3]
+prompt: |
+  The crew of a space laboratory plan their dockings and spacewalks around the light. What matters is the angle between the orbit's plane and the Sun, because it decides how long the nights are and where the shadows fall. The orbit is circular and prograde, so its node moves west. We'd like to know how long it is before the same light comes back. (The Sun also moves north and south with the seasons. Leave that out.)
+steps:
+  - ask: |
+      Let the node move west at $W$ degrees a day, and let the direction to the Sun move east at $s$ degrees a day. How many days pass before the node is back in the same place relative to the Sun?
+    lhs: \text{days}
+    answer: 360 / (W + s)
+    vars: {W: [2, 8], s: [0.5, 1.5]}
+    catch:
+      - {answer: 360 / W, say: "That's how long the plane takes to go once around against the stars. The Sun has moved in the meantime."}
+      - {answer: 360 / (W - s), say: "Which way does each of them go? Do they meet sooner or later for it?"}
+      - {answer: 1 / (W + s), say: "The rates are in degrees a day. How many degrees make a full turn?"}
+    hints:
+      - Watch the angle between the two. How fast does it change?
+    solution: |
+      One goes west at $W$ and the other east at $s$, so the angle between them changes at $W + s$ degrees a day. The same light is back when that has added up to a full turn:
+
+      $$\frac{360°}{W + s}$$
+  - ask: |
+      The laboratory is at ${{z}}\,\text{km}$ with $i = {{i}}°$. How many days is it? ($R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $J_2 = 1.0826\times10^{-3}$, and $s = 0.9856°$ a day.)
+    answer: days
+    unit: days
+    solution: |
+      The node first. With $a = {{a}}\,\text{km}$ the mean motion is $n = {{n:e4}}\,\text{rad/s}$ and $(R/a)^2 = {{q:4}}$, so the full rate, before the cosine, is
+
+      $$\tfrac32\,J_2\left(\frac Ra\right)^2 n \approx {{K:4}}°\text{ a day}$$
+
+      and $W = {{K:4}} \times \cos {{i}}° \approx {{W:4}}°$ a day. Then
+
+      $$\frac{360}{ {{W:4}} + 0.9856} \approx {{days:3}}\text{ days}$$
+  - ask: |
+      The planners of the next laboratory want the same light every ${{D}}$ days, to match their cargo flights. It will fly at the same height. What inclination should it have, in degrees?
+    answer: inew
+    unit: °
+    abs: 0.6
+    hints:
+      - How fast must the node move for that?
+    solution: |
+      The angle to the Sun has to change by $360/{{D}} \approx {{need:4}}°$ a day. The Sun supplies $0.9856$ of that by itself, so the node must go west at ${{Wn:4}}°$ a day. The full rate at this height is ${{K:4}}°$ a day, so
+
+      $$\cos i = \frac{ {{Wn:4}} }{ {{K:4}} } \approx {{ci:4}} \quad\Longrightarrow\quad i \approx {{inew:3}}°$$
+
+      I'd check that against the launch site before going further. A site can't launch straight into an inclination below its own latitude, and Florida's is 28.5°.
+```
+
+```problem
+id: slipping-clock
+level: 3
+cases:
+  - {dir: later, s: 1, side: too large, way: east too fast}
+  - {dir: earlier, s: -1, side: too small, way: east too slowly}
+params:
+  z: {range: [500, 800], step: 20}
+  slip: {range: [30, 60], step: 2}
+  N: {range: [200, 360], step: 20}
+derived:
+  a: 6378 + z
+  n: sqrt(398600 / a^3)
+  q: (6378 / a)^2
+  K: deg(1.5 * 0.0010826 * q * n) * 86400
+  sun: 0.9856
+  c0: -sun / K
+  i0: acosd(c0)
+  extra: slip / 4 / N
+  rate: sun + s * extra
+  c1: -rate / K
+  i1: acosd(c1)
+  off: i1 - i0
+  turned: slip / 4
+prompt: |
+  An Earth-imaging satellite was meant to cross the equator at 10:30 in the morning, local solar time, on every daytime pass, all year. It's in a circular orbit at ${{z}}\,\text{km}$, exactly as planned. But ${{N}}$ days after launch it's crossing ${{slip}}$ minutes {{dir}} than it did at the start, and the slip has been steady.
+
+  You suspect the inclination. By how many degrees does it miss the value it should have? Make it positive if the inclination is too large. ($R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $J_2 = 1.0826\times10^{-3}$.)
+answer: off
+unit: °
+tolerance: 0.08
+hints:
+  - The Sun's hour hand goes around the sky once in 24 hours. How many degrees has the orbit's plane slipped against the Sun?
+  - The node was meant to move $0.9856°$ east every day. How fast has it really been moving?
+  - Find the inclination that goes with each of the two rates, and keep four decimals in the cosines, because you're about to subtract.
+solution: |
+  A clock time on the ground is an angle to the Sun, 15° for each hour, or a degree for every 4 minutes. So in ${{N}}$ days the plane has slipped ${{slip}}/4 = {{turned}}°$ against the Sun, which is ${{extra:4}}°$ a day.
+
+  Local time runs later toward the east. A crossing that comes {{dir}} means that the node has been moving {{way}}: at ${{rate:5}}°$ a day, and not at $0.9856°$.
+
+  Now the bulge. At this height $n = {{n:e4}}\,\text{rad/s}$ and $(R/a)^2 = {{q:4}}$, so $\tfrac32 J_2 (R/a)^2 n = {{K:5}}°$ a day, and the node's rate is $-{{K:5}}\cos i$. The rate we wanted and the rate we've got give
+
+  $$\cos i = -\frac{0.9856}{ {{K:5}} } \approx {{c0:.5f}}, \qquad \cos i = -\frac{ {{rate:5}} }{ {{K:5}} } \approx {{c1:.5f}}$$
+
+  which are $i = {{i0:.2f}}°$ and ${{i1:.2f}}°$. The difference is ${{off:.2f}}°$, so the inclination is {{side}}.
+
+  A few tenths of a degree takes some tens of meters per second to put right. Operators often aim a little to one side on purpose, so that the time drifts one way and then, as the Sun slowly tilts the orbit, back again.
+```
+
 ## Drag, decay and station-keeping
 
 Now the force that actually ends satellites' lives. From [aerodynamic forces](lesson:aero-forces), drag decelerates a body at
@@ -326,11 +513,23 @@ $$\dot\varepsilon = -\frac{q}{\beta}\,v = -\frac{\rho v^3}{2\beta}$$
 The obvious guess is that this slows the satellite down until it falls.
 
 :::think
-For a nearly circular orbit the [[specific-orbital-energy]] is $\varepsilon = -\mu/2a$ (from [vis-viva](lesson:vis-viva)) and $v^2 = \mu/a$. Find $da/dt$. Then decide: as drag takes energy away, does the satellite slow down or speed up?
+For a nearly circular orbit the [[specific-orbital-energy]] is $\varepsilon = -\mu/2a$ (from [vis-viva](lesson:vis-viva)) and $v^2 = \mu/a$. Find how fast $a$ changes, in terms of $\rho$, $\mu$, $a$ and $\beta$. Then decide: as drag takes energy away, does the satellite slow down or speed up?
+
+```formula
+lhs: \frac{da}{dt}
+answer: -rho * sqrt(mu * a) / beta
+vars: [rho, mu, a, beta]
+symbols: {rho: \rho, mu: \mu, beta: \beta}
+catch:
+  - answer: rho * sqrt(mu * a) / beta
+    say: That orbit grows. Check the sign when you differentiate the energy, and the sign of the loss.
+  - answer: -rho * sqrt(mu * a) / (2 * beta)
+    say: There's a factor of 2 in the drag loss and another in the energy. See what they do to each other.
+```
 
 ---
 
-Differentiate the energy with respect to time. The derivative of $-1/a$ is $+\dot a/a^2$, so
+Differentiate the energy with respect to time. The derivative of $-1/a$ is $+\dot a/a^2$ (with $\dot a$ for $da/dt$), so
 
 $$\dot\varepsilon = \frac{\mu}{2a^2}\,\dot a \qquad\Longrightarrow\qquad \dot a = \frac{2a^2}{\mu}\,\dot\varepsilon$$
 
@@ -374,12 +573,189 @@ That's tiny, but it never stops, and over a year ($3.16\times10^7\,\text{s}$) it
 Holding an orbit against a slow drift with small, regular burns is called [[station-keeping]]. Satellites in the large low-orbit constellations do it almost continuously, with electric thrusters. GEO satellites do it all their working lives, mostly against the tilt from the Moon and the Sun, and a GEO satellite is usually retired when its station-keeping propellant runs out.
 
 ```problem
+id: finish-the-drag-budget
+level: 1
+cases:
+  - {z: 350, rho: 8e-12}
+  - {z: 400, rho: 3e-12}
+  - {z: 450, rho: 1.2e-12}
+params:
+  beta: {range: [40, 100], step: 5}
+  m: {range: [250, 700], step: 50}
+  F: {range: [15, 60], step: 5}
+  x: {range: [3, 6], step: 0.5}
+derived:
+  v: sqrt(3.986e14 / ((6378 + z) * 1000))
+  aD: rho * v^2 / (2 * beta)
+  aF: F / 1000 / m
+  act: x * aD
+  hrs: 24 * act / aF
+  mid: hrs / x
+require: [hrs < 18, hrs > 0.5]
+prompt: |
+  This one is half done, and you finish it.
+
+  An Earth-imaging satellite of ${{m}}\,\text{kg}$ is to hold a circular orbit at ${{z}}\,\text{km}$. Its ballistic coefficient is ${{beta}}\,\text{kg/m}^2$ and it has an electric thruster that gives ${{F}}\,\text{mN}$. The thruster takes so much power that the camera has to be off while it runs, so everybody wants to know how long that is.
+
+  **First,** the drag. In the middle of the Sun's cycle the density up there is about ${{rho:e1}}\,\text{kg/m}^3$, and at $v = {{v:4}}\,\text{m/s}$ that slows the satellite at
+
+  $$a_D = \frac{\rho v^2}{2\beta} = \frac{ {{rho:e1}} \times {{v:4}}^2 }{2 \times {{beta}} } \approx {{aD:e2}}\,\text{m/s}^2$$
+
+  **Second,** the thruster. While it runs, it pushes the satellite forward at $F/m = {{aF:e2}}\,\text{m/s}^2$.
+
+  **Third,** the satellite will also have to live through the years when the Sun is active and the air up there is ${{x}}$ times denser than that. How many hours a day will the thruster have to run then?
+answer: hrs
+unit: h
+tolerance: 0.03
+hints:
+  - Drag works all day, and the thruster only while it's on. What has to be equal at the end of the day?
+solution: |
+  Drag goes up with the density, so with an active Sun it's ${{x}} \times {{aD:e2}} \approx {{act:e2}}\,\text{m/s}^2$, for all 24 hours. The thruster has to give back in its running time what drag takes in a day:
+
+  $$ {{aF:e2}} \times t = {{act:e2}} \times 24\,\text{h} \quad\Longrightarrow\quad t \approx {{hrs:3}}\,\text{h}$$
+
+  Somebody who had looked only at the middle of the cycle would have planned for ${{mid:3}}$ hours a day, and the camera's schedule would have come apart a few years later.
+```
+
+```problem
+id: time-to-come-down
+level: 3
+cases:
+  - {z: 450, rho: 1.2e-12, H: 57}
+  - {z: 500, rho: 5e-13, H: 60}
+  - {z: 550, rho: 2.2e-13, H: 63}
+  - {z: 600, rho: 1e-13, H: 66}
+params:
+  beta: {range: [40, 160], step: 5}
+derived:
+  a: (6378 + z) * 1000
+  sq: sqrt(3.986e14 * a)
+  Hm: 1000 * H
+  t: beta * Hm / (rho * sq)
+  yrs: t / 3.156e7
+  first: rho * sq / beta * 86400
+  low: H * ln(yrs / 5)
+  drop: max(0, low)
+  fine: if(yrs < 5, 1, 0)
+require: abs(yrs - 5) > 0.4
+prompt: |
+  A satellite in a circular low orbit has died, and nobody will ever push it up again. We want to know how long it stays up there. The orbit shrinks at
+
+  $$\frac{da}{dt} = -\frac{\rho\sqrt{\mu a}}{\beta}$$
+
+  and the trouble is that $\rho$ grows as the satellite sinks: it goes up by a factor of $e$ for every scale height $H$, just as in [the lower atmosphere](lesson:atmosphere), though up here $H$ is about 60 km. By comparison $\sqrt{\mu a}$ hardly changes, so treat it as constant.
+steps:
+  - ask: |
+      Call the density at the starting height $\rho_0$. How long does the satellite take to come all the way down?
+    lhs: t
+    answer: beta * H / (rho0 * sqrt(mu * a))
+    vars: {beta: [30, 200], H: [50000, 70000], rho0: [1e-13, 1e-11], mu: [3e14, 5e14], a: [6.6e6, 7.2e6]}
+    symbols: {beta: \beta, rho0: \rho_0, mu: \mu}
+    catch:
+      - {answer: beta / (rho0 * sqrt(mu * a)), say: "That's the time for the first meter. What adds up all the others?"}
+      - {answer: a * beta / (rho0 * sqrt(mu * a)), say: "That's the time to sink to the center of the Earth through air that never gets denser."}
+    hints:
+      - Let $x$ be how far it has sunk, so that $\rho = \rho_0\,e^{x/H}$. Get all the $x$ on one side and integrate.
+      - The integral of $e^{-x/H}$ from zero to a depth of many scale heights is just $H$.
+    solution: |
+      Let $x$ be the distance it has sunk. The density is $\rho_0\,e^{x/H}$ there, so
+
+      $$\frac{dx}{dt} = \frac{\rho_0\sqrt{\mu a}}{\beta}\,e^{x/H}$$
+
+      Separate the variables, as in [first-order equations](lesson:first-order-odes), and integrate from the start to the ground, which is many scale heights down:
+
+      $$\frac{\rho_0\sqrt{\mu a}}{\beta}\,t = \int_0^\infty e^{-x/H}\,dx = H \quad\Longrightarrow\quad t = \frac{\beta H}{\rho_0\sqrt{\mu a}}$$
+
+      That's how long it would take to sink a single scale height at the rate it starts with. But the air gets thicker so quickly on the way that by then it has come down the whole way.
+  - ask: |
+      The satellite has $\beta = {{beta}}\,\text{kg/m}^2$ and is at ${{z}}\,\text{km}$, where $\rho_0 \approx {{rho:e1}}\,\text{kg/m}^3$ on average over the Sun's cycle and $H = {{H}}\,\text{km}$. How many years does it have? ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}378\,\text{km}$, one year $= 3.156\times10^7\,\text{s}$.)
+    answer: yrs
+    unit: years
+    tolerance: 0.03
+    solution: |
+      In SI units, with $a = {{a:e4}}\,\text{m}$, we have $\sqrt{\mu a} \approx {{sq:e3}}\,\text{m}^2/\text{s}$, and
+
+      $$t = \frac{ {{beta}} \times {{Hm}} }{ {{rho:e1}} \times {{sq:e3}} } \approx {{t:e3}}\,\text{s}$$
+
+      which is ${{yrs:3}}$ years. It starts out losing only ${{first:3}}\,\text{m}$ a day.
+  - ask: |
+      The operator has a second one just like it at the same height, still working. By the rules it's licensed under, a satellite must be down within 5 years of the end of its mission. By how many kilometers should it lower its circular orbit before they switch it off? If it can stay where it is, answer 0.
+    answer: drop
+    unit: km
+    abs: 2
+    hints:
+      - The time left is proportional to $1/\rho_0$. How does it change when the orbit is lowered by one scale height?
+    solution: |
+      Lowering the orbit by $x$ multiplies the density by $e^{x/H}$ and so divides the time by the same factor. We need ${{yrs:3}}\,e^{-x/H} = 5$, which gives
+
+      $$x = {{H}} \times \ln\frac{ {{yrs:3}} }{5} \approx {{low:3}}\,\text{km}$$
+
+      If that comes out negative, it would be down in time from where it is, and the answer is 0.
+
+      The density is an average, and it can be several times less for years on end while the Sun is quiet. An operator who cares goes lower than this.
+```
+
+```problem
+id: what-pulls-it-down
+level: 3
+cases:
+  - {leak: 0}
+  - {leak: 1}
+params:
+  z: {choice: [550, 600]}
+  beta: {range: [60, 140], step: 10}
+  m: {range: [500, 900], step: 50}
+  F0: {range: [80, 250], step: 10}
+  w: {choice: [0.8, 0.85, 1.15, 1.2]}
+derived:
+  rho: if(z == 550, 2.2e-13, 1e-13)
+  a: (6378 + z) * 1000
+  sq: sqrt(3.986e14 * a)
+  n: sqrt(3.986e14 / a^3)
+  drag: rho * sq / beta * 86400
+  add: 2 * F0 * 1e-6 / (m * n) * 86400
+  obs: round(drag * w + leak * add, 1)
+  over: obs - drag
+  Fex: m * n * over / 86400 / 2 * 1e6
+  F: leak * Fex
+  overs: over / 86400
+require: [leak * add >= 1.8 * drag * leak]
+prompt: |
+  A satellite of ${{m}}\,\text{kg}$ with a ballistic coefficient of ${{beta}}\,\text{kg/m}^2$ is on a circular orbit at ${{z}}\,\text{km}$. Its thrusters have been switched off for weeks, and it's losing ${{obs:.1f}}\,\text{m}$ of height a day. One of its thrusters fires forward, so that it pushes against the motion, and somebody wonders whether its valve is leaking. This month's model of the upper air gives a density of ${{rho:e1}}\,\text{kg/m}^3$ at that height, and can be trusted to about 25%.
+
+  If there's a leak, how hard is it pushing, in micronewtons? If the air is enough to explain what you see, answer 0. ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}378\,\text{km}$.)
+answer: F
+unit: µN
+abs: 2.5
+hints:
+  - How much height should the air take in a day, by itself?
+  - Any force $F$ against the motion takes energy from each kilogram at the rate $(F/m)\,v$, and a circular orbit's energy is $-\mu/2a$.
+solution: |
+  Start with what the air should do. It takes $\rho\sqrt{\mu a}/\beta$ of height per second, and with $\sqrt{\mu a} \approx {{sq:e3}}\,\text{m}^2/\text{s}$ that's
+
+  $$\frac{ {{rho:e1}} \times {{sq:e3}} }{ {{beta}} } \times 86{,}400 \approx {{drag:3}}\,\text{m a day}$$
+
+  The satellite is losing ${{obs:.1f}}\,\text{m}$, a difference of ${{over:.1f}}\,\text{m}$ a day. If that's within the 25% that the density is uncertain by, there's nothing to find and the answer is 0.
+
+  Otherwise something else is pushing. A force $F$ against the motion changes the energy at $\dot\varepsilon = -(F/m)\,v$, and $\dot a = (2a^2/\mu)\,\dot\varepsilon$ as for drag. With $v = na$ and $\mu = n^2a^3$ that tidies up to $|\dot a| = 2F/(mn)$. With $n = {{n:e4}}\,\text{rad/s}$ and the difference in meters per second, $F = \tfrac12\,m\,n\,|\dot a|$ comes to ${{Fex:3}}\,\text{µN}$.
+
+  So the push that counts here is ${{F:3}}\,\text{µN}$. A leak of a hundred micronewtons is something like ten grams of gas a day, far too little for a tank gauge to show, and at this height it does more to the orbit than the air does.
+```
+
+```problem
 id: decay-formula
 type: expression
 level: 2
 vars: {rho: [1e-13, 1e-11], mu: [3e14, 5e14], a: [6.6e6, 7.5e6], beta: [20, 300]}
 prompt: |
-  For a near-circular orbit, drag removes energy per unit mass at $\dot\varepsilon = -\rho v^3/(2\beta)$, the energy is $\varepsilon = -\mu/2a$, and $v^2 = \mu/a$. Using these, write the rate of change of the semi-major axis, $da/dt$, in terms of `rho`, `mu`, `a` and `beta`.
+  For a near-circular orbit, drag removes energy per unit mass at $\dot\varepsilon = -\rho v^3/(2\beta)$, the energy is $\varepsilon = -\mu/2a$, and $v^2 = \mu/a$. Using these, write the rate of change of the semi-major axis, $da/dt$, in terms of $\rho$, $\mu$, $a$ and $\beta$.
+lhs: \frac{da}{dt}
+symbols: {rho: \rho, mu: \mu, beta: \beta}
+catch:
+  - answer: rho * sqrt(mu * a) / beta
+    say: That orbit grows. Check the signs.
+  - answer: -rho * sqrt(mu * a) / (2 * beta)
+    say: There's a factor of 2 in the drag loss and another in the energy. See what they do to each other.
 answer: -rho * sqrt(mu * a) / beta
 answerTex: -\rho\sqrt{\mu a}/\beta
 solution: |

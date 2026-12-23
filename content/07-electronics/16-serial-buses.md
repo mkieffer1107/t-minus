@@ -2,15 +2,27 @@
 id: serial-buses
 title: "Serial Buses: UART, I²C, SPI and CAN"
 summary: Four ways for chips to pass bytes to each other, what each one costs in wires and in time, and how to pick one.
-minutes: 36
+minutes: 100
 prereqs:
   - microcontrollers
+exercises:
+  - microcontrollers
+  - digital-logic
+  - kirchhoff-dividers
 objectives:
   - Describe a UART frame, work out bytes per second from the baud rate, and say how closely the two clocks have to agree
-  - Explain I²C addressing, acknowledgment, open-drain lines and pull-ups, and size a pull-up from the bus capacitance
+  - Explain I²C addressing, acknowledgment, open-drain lines and pull-ups, find a fault in an address byte, and size a pull-up from the bus capacitance
   - Explain SPI's clock and chip select, and compare its speed and wire count with I²C's
   - Explain differential signaling and why vehicle harnesses use CAN or RS-485
-  - Pick a bus for a given sensor, data rate and distance
+  - Pick a bus for a given sensor, data rate and distance, and say with numbers why another won't do
+practice:
+  - finish-the-pull-up
+  - gps-uart-load
+  - before-dawn
+  - nobody-answers
+  - magnetometer-on-a-boom
+  - second-imu
+  - spi-down-the-harness
 terms:
   - uart
   - i2c-bus
@@ -109,14 +121,33 @@ solution: |
 
 ## How well the clocks have to agree
 
-I said the two ends just agree on a baud rate, and you might wonder how good that agreement has to be, since no two clocks run at exactly the same rate. The receiver lines its clock up with the transmitter's only once per frame, at the start edge. After that it's on its own, and any difference in rate piles up. If the two clocks differ by a fraction $\epsilon$, a sample that was meant to come $n$ bit times after the edge comes $n\epsilon$ bit times early or late.
+I said the two ends just agree on a baud rate, and you might wonder how good that agreement has to be, since no two clocks run at exactly the same rate. The receiver lines its clock up with the transmitter's only once per frame, at the start edge. After that it's on its own, and any difference in rate piles up. If the two clocks differ by a fraction $\epsilon$, a sample that was meant to come $k$ bit times after the edge comes $k\epsilon$ bit times early or late.
 
 :::think
-The last sample of the frame is the one in the stop bit, $9.5$ bit times after the start edge. How large can $\epsilon$ be before that sample lands in the wrong bit? Guess first: a part in a thousand, a percent, ten percent?
+Take a frame with $n$ data bits, plus its start bit and one stop bit. The receiver aims every sample at the middle of a bit. How large can $\epsilon$ be before the last sample of the frame lands in the wrong bit? And guess, before you put $n = 8$ in: will it be a part in a thousand, a percent, ten percent?
+
+```formula
+lhs: \epsilon_{\max}
+answer: 0.5 / (n + 1.5)
+vars: [n]
+catch:
+  - answer: 1 / (n + 1.5)
+    say: You have the right instant. But the sample starts out in the middle of its bit, so how far is it to the edge?
+  - answer: 0.5 / n
+    say: The start bit and the stop bit take time as well.
+  - answer: 0.5 / (n + 2)
+    say: That's the time to the end of the stop bit. Where in the bit is it sampled?
+  - answer: 0.5 / (n + 0.5)
+    say: That's the middle of the last data bit. There's one more sample after it.
+```
 
 ---
 
-By then the sample point has drifted $9.5\,\epsilon$ bit times. It was aimed at the middle of its bit, half a bit from either boundary, so it stays in the right bit as long as $9.5\,\epsilon < 0.5$:
+The last sample is the one in the stop bit. The start bit and the $n$ data bits go by first, and then half of the stop bit, so it comes $n + 1.5$ bit times after the start edge. By then it has drifted $(n + 1.5)\,\epsilon$ bit times. It was aimed at the middle of its bit, half a bit from either boundary, so it stays in the right bit as long as $(n + 1.5)\,\epsilon < 0.5$:
+
+$$\epsilon < \frac{0.5}{n + 1.5}$$
+
+With 8 data bits that's
 
 $$\epsilon < \frac{0.5}{9.5} \approx 5.3\,\%$$
 
@@ -148,6 +179,44 @@ solution: |
   $$\epsilon < \frac{0.5}{ {{stop}} } = {{eps:3}}\,\%$$
 
   Longer frames are less tolerant, because the two clocks have more time to drift apart before the next start edge lines them up again.
+```
+
+```problem
+id: before-dawn
+level: 3
+params:
+  d: {choice: [0.05, 0.06, 0.07, 0.08, 0.1]}
+  k: {choice: [8, 16]}
+derived:
+  fast: 100 * (117647 / 115200 - 1)
+  late: 1 / k
+  room: 0.5 - late
+  eps: 100 * room / 9.5
+  slow: eps - fast
+  dT: slow / d
+  T: 25 - dT
+prompt: |
+  A flight computer sends telemetry to a radio modem over an 8N1 UART that's meant to run at 115,200 baud. It can't divide its clock down to exactly that, so it really sends at 117,647 baud.
+
+  The modem times the bits with a cheap oscillator of its own. That one is exactly right at $25\,^\circ\text{C}$, and it runs slow by ${{d}}\,\%$ for every degree below that. The modem looks at the line {{k}} times in each bit time, so it can be up to 1/{{k}} of a bit late in noticing the start edge, and then every sample of that byte is late by as much.
+
+  On the bench the link never drops a byte. The launch is from a high desert in winter, before dawn. How cold can the modem get, in °C, before it may start to drop bytes?
+answer: T
+unit: °C
+abs: 3
+hints:
+  - Which sample goes wrong first, and how far can it move before it's in the wrong bit?
+  - Three things push that sample in the same direction. One of them is there however well the clocks agree.
+solution: |
+  The two clocks may only differ by so much, so we need to know how much is allowed and how much is already used up.
+
+  The sample that goes wrong first is the last one, in the stop bit, 9.5 bit times after the start edge. It has half a bit of room, and noticing the edge late can take 1/{{k}} of a bit out of that. What's left for the clocks is ${{room}}$ of a bit, so together they may be off by
+
+  $$\epsilon = \frac{ {{room}} }{9.5} = {{eps:3}}\,\%$$
+
+  The flight computer uses up part of it. It sends $117{,}647/115{,}200$ times as fast as it should, which is ${{fast:3}}\,\%$ too fast. The modem's clock runs slow in the cold, so its samples come later still, and the two errors add. The modem may be slow by ${{eps:3}} - {{fast:3}} \approx {{slow:3}}\,\%$, which at ${{d}}\,\%$ a degree is about ${{dT:3}}$ degrees below 25, or ${{T:.0f}}\,^\circ\text{C}$.
+
+  A lower baud rate that the flight computer can divide down to exactly would give back its {{fast:2}}%, and that's the cheapest cure.
 ```
 
 ## I²C: many chips, two wires
@@ -205,6 +274,42 @@ solution: |
   of every period. Above 100% the loop can't run at that rate at all. Well below it, the rest of the bus time is free for other sensors. Reading all 14 bytes of an IMU a thousand times a second takes over a third of the time on a 400 kHz bus, which is why fast IMUs are usually read over SPI.
 ```
 
+```problem
+id: nobody-answers
+level: 2
+cases:
+  - {part: barometer, hex: '76', a: 118, hi: '0111', lo: '0110', sh: '3B', w: 'EC'}
+  - {part: barometer, hex: '77', a: 119, hi: '0111', lo: '0111', sh: '3B', w: 'EE'}
+  - {part: IMU, hex: '68', a: 104, hi: '0110', lo: '1000', sh: '34', w: 'D0'}
+  - {part: IMU, hex: '6A', a: 106, hi: '0110', lo: '1010', sh: '35', w: 'D4'}
+  - {part: magnetometer, hex: '1E', a: 30, hi: '0001', lo: '1110', sh: '0F', w: '3C'}
+  - {part: temperature sensor, hex: '48', a: 72, hi: '0100', lo: '1000', sh: '24', w: '90'}
+derived:
+  ans: 2 * a
+  got: floor(a / 2)
+prompt: |
+  A new {{part}} won't talk. Its data sheet gives its I²C address as 0x{{hex}}, the wiring is right, the pull-ups are right, and the chip has power. The driver is supposed to begin by writing a register number to it. You put a logic analyzer on the bus and see this after the START:
+
+  | SDA, one bit for each clock | Ninth clock |
+  |:--:|:--:|
+  | {{hi}} {{lo}} | SDA stays high |
+
+  The controller gives up there. What should those eight bits have been? Answer with their value as an ordinary decimal number. (In the bit that says which way the data will go, 0 means write.)
+answer: ans
+abs: 0.1
+hints:
+  - What does a high on the ninth clock tell you?
+  - Work out from the eight bits which address the controller was calling. The address is only seven of them.
+solution: |
+  A high on the ninth clock means that nobody pulled SDA low, so no chip on the bus recognized the address. With good wiring and a live chip, look at which address was called.
+
+  The first seven bits on the wire are the address and the eighth is the direction. Here the eight bits, {{hi}} {{lo}}, are 0x{{hex}}, so somebody put the address straight into the byte. Read the way a chip reads it, that calls the seven-bit address 0x{{sh}}, which is {{got}}, and there's no such chip.
+
+  The address has to be moved up by one place, which doubles it, to make room for the direction bit, and that's a 0 for a write. $2 \times {{a}} = {{ans}}$, which is 0x{{w}}.
+
+  Some data sheets and libraries quote the seven-bit address and others the byte with the direction bit in it. When a chip won't answer, that's the first thing I'd check.
+```
+
 ## What the pull-up costs
 
 The pull-up makes sharing safe, and we pay for it in speed. Pulling the line low is quick, because a transistor does it. But when a chip lets go, only the resistor $R$ is there to bring the line back up, and before the voltage can rise the resistor has to charge the capacitance of all the wires and pins hanging on the line, $C_{\text{bus}}$. That's the RC charge from [the lesson on capacitors and RC circuits](lesson:capacitors-rc), with [[rc-time-constant|time constant]] $RC$. Starting from 0 V, the line climbs toward the supply $V_{DD}$ as
@@ -213,7 +318,27 @@ $$V(t) = V_{DD}\left(1 - e^{-t/RC}\right)$$
 
 quickly at first and then more and more slowly.
 
-How long does the rise take? Strictly, forever, so we have to say between which two levels. The I²C specification measures the rise time between 30% and 70% of the supply, the band in which a logic input changes its mind from low to high. So we want the time at which the line crosses each of those levels. Let's find the time to reach any fraction $x$ of the supply. Set the bracket equal to $x$ and move things around until $t$ is alone:
+How long does the rise take? Strictly, forever, so we have to say between which two levels. The I²C specification measures the rise time between 30% and 70% of the supply, the band in which a logic input changes its mind from low to high.
+
+:::think
+The figure in the last section gave this time as about $0.85\,RC$. Where does that number come from? Work out how long the line takes to get from 30% to 70% of the supply, and leave the logarithm in the answer.
+
+```formula
+lhs: t_r
+answer: R * C * ln(7 / 3)
+vars: [R, C]
+catch:
+  - answer: R * C * ln(3 / 7)
+    say: That's negative. Which of the two levels does the line reach later?
+  - answer: -R * C * ln(0.3)
+    say: That's the whole climb from zero up to 70%. The clock starts at 30%.
+  - answer: 0.4 * R * C
+    say: That would be right for a line that went on climbing as fast as it started. This one slows down as it goes.
+```
+
+---
+
+We want the time at which the line crosses each of the two levels, so let's find the time to reach any fraction $x$ of the supply. Set the bracket equal to $x$ and move things around until $t$ is alone:
 
 $$1 - e^{-t/RC} = x \quad\Longrightarrow\quad e^{-t/RC} = 1 - x$$
 
@@ -226,6 +351,7 @@ Put in the two levels. For $x = 0.3$ that's $-RC\ln 0.7 = 0.357\,RC$, and for $x
 $$t_r = RC\ln\frac{1-0.3}{1-0.7} = RC\ln\frac{7}{3} \approx 0.85\,RC$$
 
 where I've used $\ln a - \ln b = \ln(a/b)$ to put the two logarithms together. (To three figures it's $0.847\,RC$, and that's the number we'll calculate with.)
+:::
 
 So the rise time is a fixed fraction of the time constant, and it grows in proportion to the resistor and to the capacitance. Double the number of chips on the bus, and so roughly its capacitance, and the rise takes twice as long.
 
@@ -253,12 +379,50 @@ A 3.3 V bus with four sensors has about $150\,\text{pF}$ of capacitance. Which p
 
 ---
 
-Start with the ceiling, which comes from the rise time. At 400 kHz the line has $300\,\text{ns}$, so $R_{\max} = 300\,\text{ns} / (0.847 \times 150\,\text{pF}) = 2.36\,\text{k}\Omega$.
+Two things limit the resistor, so we'll find both limits and see what lies between them. Start with the ceiling, which comes from the rise time. At 400 kHz the line has $300\,\text{ns}$, so $R_{\max} = 300\,\text{ns} / (0.847 \times 150\,\text{pF}) = 2.36\,\text{k}\Omega$.
 
 The floor comes from the sink current: $R_{\min} = (3.3 - 0.4)\,\text{V} / 3\,\text{mA} = 967\,\Omega$.
 
 So anything from about 1 kΩ to 2.2 kΩ works, and 4.7 kΩ is well above the ceiling. How bad is it? With 4.7 kΩ the rise time is $0.847 \times 4.7\,\text{k}\Omega \times 150\,\text{pF} = 597\,\text{ns}$, twice the limit. The bus may still work on the bench, since chips often do better than the specification promises. But it's out of specification, and it'll be the first thing to fail when the wires get longer or one more sensor joins the bus. At 100 kHz, where the line has $1{,}000\,\text{ns}$ to rise, 4.7 kΩ is comfortable.
 :::
+
+```problem
+id: finish-the-pull-up
+level: 2
+params:
+  k: {choice: [2, 3, 4]}
+  rb: {choice: [4.7, 10]}
+  cb: {range: [120, 320], step: 20}
+derived:
+  rmax: 300 / (0.847 * cb)
+  rpar: rb / k
+  radd: 1 / (1 / rmax - 1 / rpar)
+require: [rpar > 1.3 * rmax]
+prompt: |
+  This one is half done, and you finish it.
+
+  You've plugged {{k}} sensor boards into one $3.3\,\text{V}$ I²C bus. Each board has its own ${{rb}}\,\text{k}\Omega$ pull-up on SDA, and the line's capacitance is about ${{cb}}\,\text{pF}$. You want to run it at 400 kHz, where the rise may take $300\,\text{ns}$.
+
+  **First,** the rise time puts a ceiling on the resistance between the line and the supply:
+
+  $$R_{\max} = \frac{300\,\text{ns}}{0.847 \times {{cb}}\,\text{pF}} = {{rmax}}\,\text{k}\Omega$$
+
+  **Second,** the boards' pull-ups all go from the same line to the same supply, so they're in parallel, and together they make ${{rb}}/{{k}} = {{rpar}}\,\text{k}\Omega$. That's above the ceiling, so the bus is too slow as it stands.
+
+  **Third,** you can solder one more resistor from SDA to the supply. What's the largest that will do?
+answer: radd
+unit: kΩ
+tolerance: 0.03
+hints:
+  - The new one is in parallel with the ones that are already there.
+  - For resistors in parallel it's the reciprocals that add.
+solution: |
+  All of them together have to come to ${{rmax}}\,\text{k}\Omega$, and in parallel the [reciprocals add](lesson:kirchhoff-dividers). So the new resistor has to supply the difference:
+
+  $$\frac{1}{R} = \frac{1}{ {{rmax}} } - \frac{1}{ {{rpar}} } \qquad\Longrightarrow\qquad R \approx {{radd:3}}\,\text{k}\Omega$$
+
+  Take the next standard value below that. The floor isn't in the way: $(3.3 - 0.4)\,\text{V}/3\,\text{mA}$ is just under $1\,\text{k}\Omega$, and the total is still above it. SCL needs the same treatment.
+```
 
 ```problem
 id: i2c-pullup-min
@@ -309,7 +473,11 @@ type: expression
 level: 2
 vars: {R: [1000, 10000], C: [50, 400]}
 prompt: |
-  A released I²C line, starting from 0 V, rises toward the supply as a pull-up `R` charges a bus capacitance `C`. Write the time it takes to go from 30% to 70% of the supply.
+  A released I²C line, starting from 0 V, rises toward the supply as a pull-up $R$ charges a bus capacitance $C$. Write the time it takes to go from 30% to 70% of the supply.
+lhs: t_r
+catch:
+  - {answer: R * C * ln(3 / 7), say: "That's negative. Which level is reached later?"}
+  - {answer: -R * C * ln(0.3), say: "That's the time from zero to 70%. The clock starts at 30%."}
 answer: R * C * ln(7 / 3)
 answerTex: RC\ln\tfrac{7}{3}
 hints:
@@ -318,6 +486,61 @@ solution: |
   Find the time to reach any fraction $x$ first. Setting $1 - e^{-t/RC} = x$ gives $e^{-t/RC} = 1 - x$, and taking the logarithm, $t = -RC\ln(1 - x)$. Now subtract the time for $x = 0.3$ from the time for $x = 0.7$:
 
   $$t_{70} - t_{30} = -RC\ln 0.3 + RC\ln 0.7 = RC\ln\frac{0.7}{0.3} = RC\ln\frac{7}{3} \approx 0.847\,RC$$
+```
+
+```problem
+id: magnetometer-on-a-boom
+level: 3
+params:
+  vdd: {choice: [3.3, 5]}
+  c0: {range: [60, 120], step: 10}
+  cm: {choice: [50, 60, 80, 100]}
+derived:
+  vr: vdd - 0.4
+  cmax: 300e-9 * 0.003 / (log(7 / 3) * vr) * 1e12
+  left: cmax - c0
+  L: left / cm
+prompt: |
+  A magnetometer has to sit well away from the rocket's motors and batteries, whose currents make magnetic fields of their own, and somebody would like to run the flight computer's I²C bus out to it. We'll find out how far that can go. You're free to change the pull-up.
+steps:
+  - ask: |
+      A pin can sink a current $I$ while it holds the line at $V_{OL}$. The supply is $V_{DD}$, and the rise from 30% to 70% may take a time $t_r$. What's the largest bus capacitance for which there's any pull-up at all that satisfies both?
+    lhs: C_{\max}
+    answer: tr * I / (ln(7 / 3) * (VDD - VOL))
+    vars: {tr: [1, 5], I: [1, 5], VDD: [3, 5], VOL: [0.2, 0.8]}
+    symbols: {tr: t_r, VDD: "V_{DD}", VOL: "V_{OL}"}
+    catch:
+      - {answer: tr * I / (ln(7 / 3) * VDD), say: "Close. When the pin holds the line low, how much of the supply is across the resistor?"}
+      - {answer: tr * I / (VDD - VOL), say: "That takes the rise time to be a full RC. What is it between 30% and 70%?"}
+    hints:
+      - One limit is a floor on $R$ and the other is a ceiling. What happens to the ceiling as the capacitance grows?
+      - At the largest capacitance the floor and the ceiling are the same resistor.
+    solution: |
+      The sink current gives the floor, $R_{\min} = (V_{DD} - V_{OL})/I$. The rise time gives the ceiling, $R_{\max} = t_r/(C\ln\tfrac73)$. As $C$ grows the ceiling comes down, and when it reaches the floor there's just one resistor left that will do. Set them equal and solve for $C$:
+
+      $$\frac{t_r}{C\ln\frac73} = \frac{V_{DD} - V_{OL}}{I} \qquad\Longrightarrow\qquad C_{\max} = \frac{t_r\,I}{\ln\frac73\,(V_{DD} - V_{OL})}$$
+  - ask: |
+      The bus runs from ${{vdd}}\,\text{V}$ at 400 kHz, so $t_r$ is $300\,\text{ns}$. The pins sink $3\,\text{mA}$ at $0.4\,\text{V}$. How much capacitance is that, in picofarads?
+    answer: cmax
+    unit: pF
+    tolerance: 0.02
+    solution: |
+      $$C_{\max} = \frac{300\times10^{-9} \times 3\times10^{-3}}{0.8473 \times ({{vdd}} - 0.4)} \approx {{cmax:3}}\times10^{-12}\,\text{F}$$
+
+      or ${{cmax:3}}\,\text{pF}$. The current that can charge the line is limited by what a pin can pull down, and that's all there is to charge the capacitance with.
+  - ask: |
+      The bus already has ${{c0}}\,\text{pF}$ on it, with the magnetometer counted in. The cable you'd use adds ${{cm}}\,\text{pF}$ for every meter. At 400 kHz, what's the longest cable that could possibly work?
+    answer: L
+    unit: m
+    tolerance: 0.04
+    hints:
+      - How much of the allowance is left once the board has had its share?
+    solution: |
+      The board has used ${{c0}}\,\text{pF}$, which leaves ${{cmax:4}} - {{c0}} \approx {{left:4}}\,\text{pF}$ for the cable:
+
+      $$\frac{ {{left:4}} }{ {{cm}} } \approx {{L:3}}\,\text{m}$$
+
+      And that's with a pull-up sitting exactly on both of its limits, so nobody would build it. I'd want at most half of that at 400 kHz. A magnetometer is a slow sensor, though, and at 100 kHz the line may take more than three times as long to rise.
 ```
 
 ## SPI: a clock, two data lines and a select
@@ -348,6 +571,48 @@ solution: |
   The transfer is the address byte and the data, ${{nb}} + 1 = {{bytes}}$ bytes. With no acknowledge, each one is just 8 clocks, and the time is the number of clocks divided by the clock rate:
 
   $$t = \frac{8 \times {{bytes}}}{ {{fm}}\times10^6\,\text{Hz} } = {{tus:3}}\times10^{-6}\,\text{s} = {{tus:3}}\,\mu\text{s}$$
+```
+
+```problem
+id: second-imu
+level: 3
+params:
+  nb: {choice: [12, 14]}
+  comp: {choice: [100, 130, 180, 240, 300, 350, 400]}
+derived:
+  bytes: 3 + nb
+  clocks: 9 * bytes + 3
+  one: clocks * 2.5
+  both: 2 * one
+  left: 1000 - both - comp
+  sb: nb + 1
+  spi: 2 * sb
+  lspi: 1000 - spi - comp
+require: abs(left) > 25
+prompt: |
+  A flight computer's loop runs 1,000 times a second. In each pass it reads ${{nb}}$ bytes from its IMU over a 400 kHz I²C bus, and then it runs the control code, which takes ${{comp}}\,\mu\text{s}$ and can't start until the readings are in.
+
+  After a scare with a bad IMU, the team wants a second one, read in every pass as well. The cheapest way is to hang it on the same bus at the chip's other address. To read an IMU the controller calls it and writes one register number, sends a second START, calls it again and reads the data. Each START and each STOP takes about one clock.
+
+  Will it do? Answer with the time left over in each pass, in microseconds, and make it negative if the work doesn't fit.
+answer: left
+unit: µs
+abs: 16
+hints:
+  - List every byte that goes over the bus in one reading, the ones that aren't data as well.
+  - How many clocks does a byte take on I²C, and how long is a clock at 400 kHz?
+solution: |
+  We have a millisecond to spend, and we need to know what each job takes. Count what goes over the bus for one IMU: the address and the register number, then the address again, then ${{nb}}$ bytes of data. That's ${{bytes}}$ bytes at 9 clocks each, and two STARTs and a STOP besides:
+
+  $$9 \times {{bytes}} + 3 = {{clocks}}\ \text{clocks}, \qquad {{clocks}} \times 2.5\,\mu\text{s} = {{one}}\,\mu\text{s}$$
+
+  Two IMUs take ${{both}}\,\mu\text{s}$, and then comes the control code:
+
+  $$1{,}000 - {{both}} - {{comp}} = {{left}}\,\mu\text{s}$$
+
+  A negative answer means the loop can't keep its rate. A small positive one isn't much comfort either, since nothing is left for the other sensors or for a pass that runs long.
+
+  Over SPI at 8 MHz each reading would be ${{sb}}$ bytes of 8 clocks, or ${{sb}}\,\mu\text{s}$. The two would take ${{spi}}\,\mu\text{s}$ and leave ${{lspi}}$. It costs one more chip select, and on one board I'd pay that gladly.
 ```
 
 ## Long wires and choosing a bus
@@ -398,6 +663,29 @@ solution: |
   The slow on-board sensors (barometer, magnetometer) go on I²C. Two wires serve both chips by address, and a few bytes each at 50 Hz is a tiny fraction of even a 100 kHz bus.
 
   Anything at the far end of a harness, whether it's 20 m away in the engine bay or 1.5 m away in the tail beside a motor, needs a differential bus, usually CAN (or RS-485). Interference and ground offsets are the same on both wires of the pair and cancel, and CAN adds checksums and acknowledgments on top. Single-ended I²C and SPI are made for centimeters of circuit board, not for meters of wire.
+```
+
+```problem
+id: spi-down-the-harness
+type: self
+level: 3
+prompt: |
+  The engine controller sits at the bottom of a stage, at the far end of $12\,\text{m}$ of harness from the flight computer. The harness runs past two pump motors. The flight computer has to send it a throttle setting, and get back eight measurements of two bytes each, 200 times a second.
+
+  A colleague writes: "SPI is the fastest thing we've got and we already use it for the IMU at 8 MHz. Let's just make the cable longer."
+
+  Write the reply you'd send. A signal takes about $5\,\text{ns}$ to travel a meter of cable. Work out what that does to a bit that the engine controller sends back, give two other reasons, and say what you'd use, with a number to show that it's fast enough.
+rubric:
+  - The clock takes 60 ns to get there and the data 60 ns to come back, 120 ns in all, while the controller samples MISO only half a clock (about 62 ns) after the edge that sent for it
+  - SPI is single-ended, so ground offsets and motor noise go straight into the signal
+  - SPI has no acknowledgment or checksum, so a broken or corrupted link looks like data
+  - Uses CAN or RS-485, and compares the need (a few thousand bytes a second, some tens of kbit/s) with what it carries
+solution: |
+  SPI at 8 MHz won't work down that cable, even with no noise at all. The flight computer sends a clock edge, which takes $12 \times 5 = 60\,\text{ns}$ to arrive. The engine controller puts out its bit, which takes another 60 ns to come back. But the flight computer reads the line half a clock after the edge that asked for the bit, and at 8 MHz that's $62.5\,\text{ns}$. The bit isn't there yet, so it reads the one before. The clock would have to come down below about 4 MHz for the timing alone.
+
+  Then there are the pump motors. SPI's signals are voltages measured against ground, and with motor currents about, the ground at the engine isn't the ground at the flight computer. The long wires pick up noise from the same currents. And SPI has no acknowledgment and no checksum. If the connector comes loose, we'd go on reading numbers, and we'd steer an engine by them.
+
+  We don't need the speed. Eight measurements of two bytes, 200 times a second, is 3,200 bytes a second, and the throttle setting adds a few hundred more. That's about 30 kbit/s of data. Even if the addresses, checksums and so on triple it, it's around a tenth of what CAN carries at 1 Mbit/s. CAN runs on a twisted pair, so the noise and the ground offset cancel, and every message is checked and acknowledged. I'd use that.
 ```
 
 :::recap

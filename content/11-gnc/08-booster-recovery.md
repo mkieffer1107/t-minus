@@ -2,21 +2,31 @@
 id: booster-recovery
 title: "Booster Recovery: Boostback, Entry and Landing"
 summary: The burns and maneuvers that bring a first stage back for reuse, and what carrying the propellant for them costs in payload.
-minutes: 36
+minutes: 100
 prereqs:
   - powered-descent
   - reentry
   - staging
 exercises:
+  - rocket-equation
+  - delta-v-budgets
   - staging
   - reentry
   - powered-descent
 objectives:
-  - Describe what the boostback, entry and landing burns are for, and their rough Δv
-  - Explain why the entry burn exists, using the way heating and dynamic pressure scale with speed
-  - Explain how grid fins and body lift steer a stage with its engines off
+  - Say what the boostback, entry and landing burns are for, estimate the Δv of each, and turn them into a propellant reserve
+  - Explain why the entry burn exists, and size one from limits on heating and dynamic pressure
+  - Explain how grid fins and body lift steer a stage with its engines off, and how far they can move it
   - Compute the payload penalty of reserving propellant for recovery
-  - Compare return-to-launch-site, downrange ship and tower-catch recovery
+  - Compare return-to-launch-site, downrange ship and tower-catch recovery, with numbers
+practice:
+  - finish-the-reserve
+  - what-the-webcast-shows
+  - size-the-entry-burn
+  - arrive-without-drift
+  - can-it-come-home
+  - legs-or-tower
+  - work-on-the-landing-burn
 terms:
   - boostback-burn
   - entry-burn
@@ -54,13 +64,29 @@ Which of the two gets flown is decided mission by mission. In [[return-to-launch
 This figure is a simulation of a point-mass booster over a round Earth, with drag, a 25.6 t dry mass and engines like the Merlin. I should say plainly that its starting states are rough reconstructions from figures shown on public launch webcasts, so its numbers are approximately right and no more; they aren't flight data. The pattern in them holds up anyway, and the biggest piece of it is something you can predict yourself.
 
 :::think
-Run the RTLS case. In the simulation the boostback alone burns more propellant than the entry and landing burns put together, about 29 t against 10 t. Let's see whether we should have expected that. At separation the RTLS stage is moving at 1.65 km/s, climbing at 40° above the horizontal. What's the *least* Δv a boostback could possibly need? And why does the real one need more?
+Run the RTLS case. In the simulation the boostback alone burns more propellant than the entry and landing burns put together, about 29 t against 10 t. Let's see whether we should have expected that. The stage is a distance $x$ downrange, moving at speed $v$ on a path that climbs at an angle $\gamma$ above the horizontal. After the burn it will coast up and over for a time $T$, and it should come down on the site. Treat the burn as a quick horizontal kick. How much Δv does it need?
+
+```formula
+lhs: \Delta v
+answer: v * cos(gam) + x / T
+vars: [v, gam, x, T]
+symbols: {gam: \gamma}
+catch:
+  - answer: v * cos(gam)
+    say: That stops the stage over the sea, and it falls straight down from there. What does it need to get home?
+  - answer: v + x / T
+    say: Does the whole of the velocity have to go? Part of it isn't taking the stage away from the site.
+  - answer: x / T
+    say: That's the speed it needs on the way back. It has to lose the speed it has first.
+```
 
 ---
 
-What carries the stage away from the site is the horizontal part of its velocity, $1.65 \cos 40° \approx 1.26\,\text{km/s}$, and just stopping that costs 1.26 km/s. The vertical part can be left alone, since gravity will turn it around during the coast.
+What carries the stage away from the site is the horizontal part of its velocity, $v\cos\gamma$, and just stopping that costs as much. The vertical part can be left alone, since gravity will turn it around during the coast. But a stopped stage would fall straight down into the sea. So the burn also has to send it back, fast enough to cover $x$ in the time $T$:
 
-But a stopped stage, 60–100 km downrange, would simply fall straight down into the sea where it is. So the burn also has to send it back, fast enough to cover that distance in the few minutes it spends coasting over apogee. Covering 80 km in four minutes, for instance, takes $80{,}000\,\text{m}/240\,\text{s} \approx 330\,\text{m/s}$. Add the two together and the boostback needs something like 1.5–2 km/s, far more than anything else in the recovery.
+$$\Delta v = v\cos\gamma + \frac{x}{T}$$
+
+In the simulation the RTLS stage separates at 1.65 km/s, climbing at 40°, so the first part is $1.65 \cos 40° \approx 1.26\,\text{km/s}$. It has 60–100 km to go back and a few minutes to do it in. Covering 80 km in four minutes, for instance, takes $80{,}000\,\text{m}/240\,\text{s} \approx 330\,\text{m/s}$. Add the two together and the boostback needs something like 1.5–2 km/s, far more than anything else in the recovery.
 :::
 
 Here's what the simulation gets for each burn. The boostback comes out where the estimate put it, 1.26 plus a few hundred meters per second:
@@ -113,6 +139,110 @@ solution: |
   Set that next to a booster that weighs about 26 t empty. It's a big load, and every kilogram of it has to be carried all the way up to separation first.
 ```
 
+```problem
+id: finish-the-reserve
+level: 2
+params:
+  v: {range: [1500, 1900], step: 50}
+  gam: {range: [35, 45], step: 1}
+  x: {range: [70, 100], step: 5}
+  T: {range: [220, 280], step: 10}
+  dve: {range: [300, 600], step: 50}
+  vl: {range: [260, 330], step: 10}
+  tb: {range: [14, 22], step: 1}
+  md: {range: [22, 28], step: 0.5}
+  mk: {range: [1.5, 3], step: 0.5}
+derived:
+  vh: v * cosd(gam)
+  back: 1000 * x / T
+  dvb: vh + back
+  gl: 9.81 * tb
+  dvl: vl + gl
+  tot: dvb + dve + dvl
+  mt: md + mk
+  R: exp(tot / 2900)
+  k: R - 1
+  mr: mt * k
+  total: mr + mk
+prompt: |
+  This one is half done, and you finish it.
+
+  A first stage has to fly back to the pad it left. It has a dry mass of ${{md}}\,\text{t}$, and it must touch down with ${{mk}}\,\text{t}$ of propellant still aboard, so that the engine never swallows gas. How much propellant must be in its tanks at separation? Take an average exhaust velocity of $2{,}900\,\text{m/s}$ for all of its burns.
+
+  **First,** the boostback. The stage separates at ${{v}}\,\text{m/s}$, ${{gam}}°$ above the horizontal, and it will have to cover ${{x}}\,\text{km}$ on the way home in ${{T}}\,\text{s}$ of coasting, so it needs
+
+  $$ {{v}} \cos {{gam}}° + \frac{ {{x}} \times 1{,}000 }{ {{T}} } \approx {{dvb:4}}\,\text{m/s}$$
+
+  **Second,** the entry burn. The aerodynamics group wants ${{dve}}\,\text{m/s}$.
+
+  **Third,** the landing burn. It starts at ${{vl}}\,\text{m/s}$, straight down, and lasts ${{tb}}\,\text{s}$. Find what it costs, and then the propellant for the whole trip.
+answer: total
+unit: t
+tolerance: 0.02
+hints:
+  - The landing burn has to take off the speed, and it also has to hold the stage up for as long as it lasts.
+  - You know the mass at the end of the trip and not at the start. All three burns have the same exhaust velocity, so their Δv's can simply be added.
+solution: |
+  The landing burn cancels the speed and pays gravity for every second it lasts, ${{vl}} + 9.81 \times {{tb}} \approx {{dvl:4}}\,\text{m/s}$. That makes
+
+  $$\Delta v = {{dvb:4}} + {{dve}} + {{dvl:4}} \approx {{tot:4}}\,\text{m/s}$$
+
+  for the three burns together. They can be added because they share one exhaust velocity and nothing is dropped between them, so the rocket equation runs straight through from separation to touchdown.
+
+  The mass we know is the one at the end, ${{md}} + {{mk}} = {{mt}}\,\text{t}$. The propellant burned is
+
+  $$m_p = {{mt}} \times \left(e^{ {{tot:4}}/2{,}900 } - 1\right) \approx {{mr:3}}\,\text{t}$$
+
+  and with the ${{mk}}\,\text{t}$ that stays in the tanks, the stage has to separate with ${{total:3}}\,\text{t}$ aboard. That's more than the stage itself weighs. Look at what the last ton is doing, too. It isn't burned, but it's carried through every burn, so it costs ${{k:3}}$ tons of its own.
+```
+
+```problem
+id: what-the-webcast-shows
+level: 3
+cases:
+  - {f: 1, verdict: "That's all three engines at full thrust, to within what these readings can tell."}
+  - {f: 0.8, verdict: "Three engines at full thrust would give 2,742 kN, so this is about four fifths of it. All three can have run, but not at full thrust."}
+  - {f: 0.6667, verdict: "Three engines at full thrust would give 2,742 kN, and this is two thirds of it, which is what two would give. I'd ask whether the third one ever lit."}
+params:
+  m0: {range: [48, 56], step: 1}
+  v1: {range: [2150, 2400], step: 50}
+  gam: {range: [30, 40], step: 1}
+  t: {range: [14, 18], step: 1}
+derived:
+  F0: 2742 * f
+  m1t: m0 - F0 * t / 3050
+  v2: round(v1 - 3050 * ln(m0 / m1t) + 9.81 * sind(gam) * t, -1)
+  drop: v1 - v2
+  gl: 9.81 * sind(gam) * t
+  dv: drop + gl
+  m1: m0 * exp(-dv / 3050)
+  mp: m0 - m1
+  md: mp / t
+  F: 3050 * md
+prompt: |
+  On the webcast of a landing at sea you can read the first stage's speed and its height. The entry burn begins with the speed at ${{v1}}\,\text{m/s}$ and ends ${{t}}\,\text{s}$ later at ${{v2}}\,\text{m/s}$. From the heights you work out that the stage was coming down at about ${{gam}}°$ below the horizontal all the while. You estimate that it weighed ${{m0}}\,\text{t}$ when the burn began.
+
+  The commentator says that three engines are burning. Each one gives $914\,\text{kN}$ at full thrust this high up, with an exhaust velocity of $3{,}050\,\text{m/s}$. What thrust was the stage really getting, on average? The air is thin enough to leave out, and $g = 9.81\,\text{m/s}^2$.
+answer: F
+unit: kN
+tolerance: 0.03
+hints:
+  - The speed didn't fall by all that the engines gave. What was pulling the other way?
+  - Thrust is flow times exhaust velocity. To get the flow, find how much lighter the stage was at the end.
+solution: |
+  The speed fell by ${{v1}} - {{v2}} = {{drop}}\,\text{m/s}$, and the engines did more than that, because the stage was going downhill. Gravity was adding $g\sin {{gam}}°$ to its speed every second, just as it takes that much away from a rocket on its way up ([Δv budgets](lesson:delta-v-budgets)). Over ${{t}}\,\text{s}$ that's ${{gl:3}}\,\text{m/s}$, so the engines gave $\Delta v \approx {{dv:4}}\,\text{m/s}$.
+
+  The mass changes a lot during the burn, so $F = ma$ with the starting mass won't do. The rocket equation gives the mass at the end:
+
+  $$m_f = {{m0}} \times e^{-{{dv:4}}/3{,}050} \approx {{m1:4}}\,\text{t}$$
+
+  So ${{mp:3}}\,\text{t}$ went in ${{t}}\,\text{s}$, a flow of about ${{md:3}}$ metric tons a second, and
+
+  $$F = v_e\,\dot m \approx {{F:3}}\,\text{kN}$$
+
+  {{verdict}} The weakest number in this is the starting mass, and an error of 5% in that makes an error of 5% in the thrust.
+```
+
 ## Why an entry burn?
 
 A stage landing on a ship needs no boostback at all. It just carries on along its arc and comes down near the ship. So why light three engines on the way down?
@@ -125,7 +255,39 @@ where $\rho$ is the density of the air and $r_n$ is the radius of the nose. That
 
 Now follow a booster down from a 140 km apogee. It reaches the upper atmosphere at well over 2 km/s, heading down at about 30° into air that gets denser exponentially as it falls. Left alone, it would arrive in the dense air at close to full speed.
 
-The cube is what makes the burn worth its propellant. Take 40% off the speed, and at the same density what's left of the heating rate is $0.6^3 \approx 22\%$. And the slowing down now happens high up, in the burn itself, where the air is thin, so the stage never meets the dense air at high speed at all. The two effects together are large. In the simulated ship landing, switching the entry burn off raises the peak dynamic pressure about threefold and the peak heating index four- to fivefold. The stage doesn't even land then: it's still doing about 1.7 km/s when the landing burn lights, and it hits the surface at about 180 m/s.
+How hard would the air press on it then? We have what we need to find out. In [reentry](lesson:reentry) we followed a body that falls into the atmosphere at speed $v_E$, at an angle $\gamma$ below the horizontal, with nothing but drag to slow it, and the peak deceleration came out as
+
+$$a_{\max} = \frac{v_E^2\sin\gamma}{2eH}$$
+
+with $H \approx 7\,\text{km}$ the scale height of the air and $e$ the base of the natural logarithm. The mass wasn't in it. For the stage's skin, though, it's the pressure that counts.
+
+:::think
+What's the greatest dynamic pressure on the way down? The drag is $q\,C_DA$, and you'll want the ballistic coefficient $\beta = m/(C_DA)$.
+
+```formula
+lhs: q_{\max}
+answer: beta * vE^2 * sin(gam) / (2 * exp(1) * H)
+vars: [beta, vE, gam, H]
+symbols: {beta: \beta, vE: v_E, gam: \gamma}
+catch:
+  - answer: vE^2 * sin(gam) / (2 * exp(1) * H)
+    say: That's still the deceleration. How do you get from there to a pressure?
+  - answer: vE^2 * sin(gam) / (2 * exp(1) * H * beta)
+    say: Upside down, I think. Which stage does the air have to press on harder to slow it, a heavy one or a light one?
+```
+
+---
+
+The deceleration is the drag divided by the mass, $a = q\,C_DA/m = q/\beta$. So $q = \beta a$, and the two peak together:
+
+$$q_{\max} = \beta\,a_{\max} = \frac{\beta\,v_E^2\sin\gamma}{2eH}$$
+
+Here $\beta$ doesn't drop out. A heavy, slender stage gets down to denser air before it slows, and it pays for that in pressure.
+
+Now some numbers. A stage of 40 t with $C_DA \approx 12.6\,\text{m}^2$ has $\beta \approx 3{,}200\,\text{kg/m}^2$. Coming in at 2,300 m/s and 35° it would meet $3{,}200 \times 2{,}300^2 \times \sin 35°/(2e \times 7{,}000) \approx 255{,}000\,\text{Pa}$, or 255 kPa, against the 30 to 35 kPa that a rocket meets at Max-Q on the way up. Slowed to 1,400 m/s before it gets to the dense air, it would meet about 95 kPa. (These are on the low side. The formula leaves gravity out, and gravity bends a real path down more steeply. The simulation in the figure gets about 450 kPa and 160 kPa. The ratio hardly changes.)
+:::
+
+The heating falls faster still, because it goes as the cube, and that's what makes the burn worth its propellant. Take 40% off the speed, and at the same density what's left of the heating rate is $0.6^3 \approx 22\%$. And the slowing down now happens high up, in the burn itself, where the air is thin, so the stage never meets the dense air at high speed at all. The effects together are large. In the simulated ship landing, switching the entry burn off raises the peak dynamic pressure about threefold and the peak heating index four- to fivefold. The stage doesn't even land then: it's still doing about 1.7 km/s when the landing burn lights, and it hits the surface at about 180 m/s.
 
 The heating matters a great deal, because a first stage has nothing like a capsule's heat shield. What leads the way down is the engine end, nozzles and plumbing, and that has to come through intact if the stage is going to fly again. The entry burn has a second use there, because its plume sits out in front of the stage, between the engines and the oncoming air, and helps to shield them.
 
@@ -163,6 +325,78 @@ solution: |
   $$\frac{\dot q_2}{\dot q_1} = \left(\frac{ {{v2}} }{ {{v1}} }\right)^3 = {{pct:3}}\,\%$$
 
   A modest cut in speed makes a much bigger cut in heating, and that's what the propellant spent on the way down is buying.
+```
+
+```problem
+id: size-the-entry-burn
+level: 3
+params:
+  beta: {range: [2600, 3400], step: 100}
+  gam: {range: [30, 40], step: 1}
+  v1: {range: [2100, 2500], step: 50}
+  qk: {range: [75, 115], step: 5}
+  m: {range: [44, 54], step: 1}
+  pct: {range: [12, 40], step: 2}
+derived:
+  v2: sqrt(38056 * 1000 * qk / (beta * sind(gam)))
+  dv: v1 - v2
+  k: 1 - exp(-dv / 3050)
+  mp: m * k
+  left: 100 * (v2 / v1)^3
+  v3: v1 * (pct / 100)^(1/3)
+  more: max(0, v2 - v3)
+  gap: abs(v2 - v3)
+require: [dv > 500, gap > 60, v3 > 900]
+prompt: |
+  A stage is on its way to a ship at sea, and you have to say how big its entry burn should be. Two groups have given you a limit each. The structures group worries about the dynamic pressure and the thermal group about the heating at the engine end.
+
+  Use the ballistic model from [reentry](lesson:reentry) for what happens after the burn, with $H = 7\,\text{km}$, and use the ballistic coefficient of the stage as it is after the burn throughout.
+steps:
+  - ask: |
+      The structure can stand a dynamic pressure of $q_{\lim}$. The stage falls at an angle $\gamma$ below the horizontal and has a ballistic coefficient $\beta$. What's the highest speed at which it may be let go into the air after the burn?
+    lhs: v
+    answer: sqrt(2 * exp(1) * H * q / (beta * sin(gam)))
+    vars: {q: [50000, 150000], beta: [2000, 4000], gam: [0.4, 0.8], H: [6500, 7500]}
+    symbols: {q: "q_{\\lim}", beta: \beta, gam: \gamma}
+    catch:
+      - {answer: 2 * exp(1) * H * q / (beta * sin(gam)), say: "That's the square of it."}
+      - {answer: sqrt(2 * exp(1) * H * q / sin(gam)), say: "Check the units. Pressure and deceleration differ by the ballistic coefficient."}
+    hints:
+      - "The greatest dynamic pressure on the way down is $\\beta v_E^2\\sin\\gamma/(2eH)$."
+    solution: |
+      The greatest dynamic pressure is the ballistic coefficient times the greatest deceleration, $\beta v^2\sin\gamma/(2eH)$. Set it equal to the limit and solve for the speed:
+
+      $$v = \sqrt{\frac{2eH\,q_{\lim}}{\beta\sin\gamma}}$$
+  - ask: |
+      The stage arrives at ${{v1}}\,\text{m/s}$, ${{gam}}°$ below the horizontal, with a mass of ${{m}}\,\text{t}$. After the burn it will have $\beta = {{beta}}\,\text{kg/m}^2$. The structure can stand ${{qk}}\,\text{kPa}$, and the exhaust velocity is $3{,}050\,\text{m/s}$. How much propellant does the entry burn need? It's short enough to leave gravity out.
+    answer: mp
+    unit: t
+    tolerance: 0.03
+    hints:
+      - Find the speed it must be down to, and then what it takes to get there.
+    solution: |
+      The formula wants the pressure in pascals and $H$ in meters:
+
+      $$v = \sqrt{\frac{2e \times 7{,}000 \times {{qk}}\times10^3 }{ {{beta}} \times \sin {{gam}}° }} \approx {{v2:4}}\,\text{m/s}$$
+
+      So the burn has to take off ${{v1}} - {{v2:4}} \approx {{dv:3}}\,\text{m/s}$, and the rocket equation gives
+
+      $$m_p = {{m}} \times \left(1 - e^{-{{dv:3}}/3{,}050}\right) \approx {{mp:3}}\,\text{t}$$
+  - ask: |
+      The thermal group says that the peak heating must be no more than ${{pct}}\,\%$ of what the stage would meet with no entry burn at all. How many meters per second must be added to the burn you've sized to satisfy them as well? Answer 0 if it already does.
+    answer: more
+    unit: m/s
+    abs: 25
+    hints:
+      - With the same stage and the same angle, how does the peak heating go with the speed?
+    solution: |
+      For one stage at one angle the peak heating goes as the cube of the speed. The burn as it stands leaves
+
+      $$\left(\frac{ {{v2:4}} }{ {{v1}} }\right)^3 \approx {{left:3}}\,\%$$
+
+      of the heating, against the ${{pct}}\,\%$ that's allowed. To get down to exactly ${{pct}}\,\%$ the stage has to leave the burn at ${{v1}} \times \sqrt[3]{ {{pct}}/100 } \approx {{v3:4}}\,\text{m/s}$.
+
+      If that's below ${{v2:4}}\,\text{m/s}$, the difference has to be added to the burn, and if it's above, the structure is the harder one to please and nothing has to be added. Here the answer is ${{more:3}}\,\text{m/s}$. The pressure limit asks for the same speed however fast the stage arrives. The heating limit is a share of what it would have met, so the slower the stage arrives, the lower the speed it asks for.
 ```
 
 ## Steering without engines: grid fins and body lift
@@ -212,6 +446,42 @@ solution: |
   That's steering for no propellant at all, and it's what cleans up the errors left by the boostback and entry burns, so that the landing burn has only a small divert to make.
 ```
 
+```problem
+id: arrive-without-drift
+level: 2
+params:
+  ld: {range: [0.12, 0.3], step: 0.01}
+  t: {range: [45, 70], step: 1}
+  X: {range: [0.6, 3.2], step: 0.1}
+derived:
+  a: ld * 9.81
+  half: t / 2
+  reach: 0.25 * a * t^2 / 1000
+  naive: 0.5 * a * t^2 / 1000
+  vside: a * t / 2
+  left: max(0, X - reach)
+  gap: abs(X - reach)
+require: gap > 0.15
+prompt: |
+  When its entry burn ends, a stage is on course to come down ${{X}}\,\text{km}$ to one side of its ship. It has ${{t}}\,\text{s}$ of falling to do before the landing burn, close to terminal speed. Tilted as far as is safe it gets a lift-to-drag ratio of ${{ld}}$, in any direction it likes, and you can ignore the time it takes to change the tilt.
+
+  The landing burn is planned for a stage that's above the ship and not moving sideways. How many kilometers off to the side will the stage still have to be, at best, if it arrives with no sideways speed? Answer 0 if it can make up the whole distance. Use $g = 9.81\,\text{m/s}^2$.
+answer: left
+unit: km
+abs: 0.06
+hints:
+  - Pushing toward the ship all the way down leaves the stage moving sideways fast. What has to happen to that speed?
+  - It pushes toward the ship for half the time and away from it for the other half.
+solution: |
+  Near terminal speed the drag is about the weight, so the sideways push is $(L/D)\,g = {{ld}} \times 9.81 \approx {{a:3}}\,\text{m/s}^2$.
+
+  If the stage held that all the way down it would move $\tfrac12at^2 \approx {{naive:3}}\,\text{km}$, and it would go past the ship's position with a great deal of sideways speed. To arrive without any, it has to use the second half of the fall to undo what it did in the first. In ${{half}}\,\text{s}$ it gets up to ${{vside:3}}\,\text{m/s}$ sideways, and in the next ${{half}}\,\text{s}$ it loses that again, so its average is half of it:
+
+  $$s = \tfrac14at^2 = \tfrac14 \times {{a:3}} \times {{t}}^2 \approx {{reach:3}}\times10^3\,\text{m}$$
+
+  The stage has ${{X}}\,\text{km}$ to make up, so what's left over is ${{left:.2f}}\,\text{km}$. Anything more than a small distance is bad news, because the landing burn would have to make it up in a few seconds with propellant that wasn't meant for it. I'd rather find the error during the entry burn, when a slight tilt of three engines can still correct it.
+```
+
 ## The payload price of coming home
 
 Now we can go back to the question we started with. Every kilogram of propellant set aside for recovery, the [[recovery-propellant-reserve]], is still in the first stage's tanks when it separates. As far as the climb to orbit is concerned it's dead weight. It adds to the stage's burnout mass, which lowers the stage's [mass ratio](lesson:rocket-equation), so the stage reaches separation going more slowly. The second stage has to make up the missing speed, and the only way it can is by carrying a lighter payload.
@@ -220,11 +490,35 @@ To put numbers on that we need the [[rocket-equation|rocket equation]], from [it
 
 $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 
-Apply it to the first stage, with exhaust velocity $v_{e1}$, starting mass $m_0$ and burnout mass $m_f$. Here $m_f$ is everything still there when the first stage's engines cut off: the stage's own dry mass plus the whole loaded upper stage and its payload sitting on top. Now hold back a reserve $m_r$. The starting mass doesn't change, because the reserve was loaded on the pad like the rest of the propellant; it just doesn't get burned. So the burnout mass becomes $m_f + m_r$, and the Δv we lose is the difference between the two cases:
+Apply it to the first stage, with exhaust velocity $v_{e1}$, starting mass $m_0$ and burnout mass $m_f$. Here $m_f$ is everything still there when the first stage's engines cut off: the stage's own dry mass plus the whole loaded upper stage and its payload sitting on top. Now hold back a reserve $m_r$. The starting mass doesn't change, because the reserve was loaded on the pad like the rest of the propellant; it just doesn't get burned. So the burnout mass becomes $m_f + m_r$.
+
+:::think
+How much Δv does the first stage lose by it? Tidy the answer until there's one logarithm.
+
+```formula
+lhs: \Delta v_{\text{lost}}
+answer: ve * ln(1 + mr / mf)
+vars: [ve, mr, mf, m0]
+symbols: {ve: "v_{e1}", mr: m_r, mf: m_f}
+catch:
+  - answer: ve * ln(m0 / (mf + mr))
+    say: That's what the stage still gives. How much more did it give without the reserve?
+  - answer: -ve * ln(1 + mr / mf)
+    say: That's the change, which is negative. The loss is the size of it.
+  - answer: ve * ln(m0 / mr)
+    say: Two logarithms can be combined when they're subtracted, but their arguments get divided and not subtracted.
+```
+
+---
+
+The Δv we lose is the difference between the two cases:
 
 $$\Delta v_{\text{lost}} = v_{e1}\ln\frac{m_0}{m_f} - v_{e1}\ln\frac{m_0}{m_f + m_r} = v_{e1}\ln\left(1 + \frac{m_r}{m_f}\right)$$
 
-The second step uses the rule that a difference of two logarithms is the logarithm of a ratio. Both fractions have $m_0$ on top, so in their ratio $m_0$ cancels, leaving $(m_f + m_r)/m_f$, which is $1 + m_r/m_f$. The starting mass has dropped out completely, and the loss depends only on the reserve as a fraction of the burnout mass.
+The second step uses the rule that a difference of two logarithms is the logarithm of a ratio. Both fractions have $m_0$ on top, so in their ratio $m_0$ cancels, leaving $(m_f + m_r)/m_f$, which is $1 + m_r/m_f$.
+:::
+
+The starting mass has dropped out completely, and the loss depends only on the reserve as a fraction of the burnout mass.
 
 When the reserve is small next to $m_f$ there's a simpler form still. For small $x$, $\ln(1 + x) \approx x$, so $\Delta v_{\text{lost}} \approx v_{e1}\,m_r/m_f$, and the loss is just proportional to the reserve. Now look at what the reserve is being compared with. It's the burnout mass, which includes the entire loaded upper stage, well over a hundred metric tons on a Falcon 9, and that's why a reserve of tens of metric tons costs only a few metric tons of payload.
 
@@ -234,7 +528,12 @@ type: expression
 level: 1
 vars: {ve: [2500, 3200], mf: [100, 200], mr: [5, 60]}
 prompt: |
-  When it is expended, a first stage burns out with mass `mf` (the dry stage plus everything above it). Recovery leaves an extra mass `mr` unburned. With exhaust velocity `ve`, write the $\Delta v$ that stage 1 loses.
+  When it is expended, a first stage burns out with mass $m_f$ (the dry stage plus everything above it). Recovery leaves an extra mass $m_r$ unburned. With exhaust velocity $v_e$, write the $\Delta v$ that stage 1 loses.
+lhs: \Delta v_{\text{lost}}
+symbols: {ve: v_e, mf: m_f, mr: m_r}
+catch:
+  - answer: ve * mr / mf
+    say: That's the approximation for a small reserve. Write the exact one.
 answer: ve * ln(1 + mr / mf)
 answerTex: v_e \ln\!\left(1 + \frac{m_r}{m_f}\right)
 solution: |
@@ -334,6 +633,65 @@ solution: |
   That's ${{loss:3}}\,\text{t}$ less than the expendable payload, so each metric ton kept in stage 1 cost about ${{loss:3}}/{{mr}} = {{pert:2}}\,\text{t}$ of payload.
 ```
 
+```problem
+id: can-it-come-home
+level: 3
+params:
+  P1: {range: [280, 330], step: 10}
+  D1: {range: [18, 23], step: 1}
+  P2: {range: [70, 85], step: 5}
+  D2: {range: [4, 5], step: 0.5}
+  L: {range: [8, 14], step: 0.5}
+  tot: {range: [9100, 9300], step: 50}
+  db: {range: [1500, 1800], step: 50}
+  de: {range: [300, 500], step: 50}
+  dl: {range: [450, 550], step: 50}
+derived:
+  m02: P2 + D2 + L
+  mf2: D2 + L
+  dv2: 3400 * ln(m02 / mf2)
+  dv1: tot - dv2
+  m01: P1 + D1 + m02
+  R1: exp(dv1 / 2900)
+  mb: m01 / R1
+  empty: D1 + m02
+  have: mb - empty
+  home: db + de + dl
+  need: D1 * (exp(home / 2900) - 1)
+  left: have - need
+  far: abs(left)
+require: [have > 8, far > 2.5, left < 35]
+prompt: |
+  A customer wants ${{L}}\,\text{t}$ taken to an orbit that needs ${{tot}}\,\text{m/s}$ of ideal Δv. The rocket has two stages.
+
+  | | Propellant | Dry mass | Average exhaust velocity |
+  |:--|:--:|:--:|:--:|
+  | First stage | ${{P1}}\,\text{t}$ | ${{D1}}\,\text{t}$ | $2{,}900\,\text{m/s}$ |
+  | Second stage | ${{P2}}\,\text{t}$ | ${{D2}}\,\text{t}$ | $3{,}400\,\text{m/s}$ |
+
+  The ship is in dock for repairs, so it's back to the launch site or not at all. Flying home takes the first stage ${{db}}\,\text{m/s}$ of boostback, ${{de}}\,\text{m/s}$ of entry burn and ${{dl}}\,\text{m/s}$ of landing burn, all at $2{,}900\,\text{m/s}$ of exhaust velocity too. If you promise the customer this flight, the first stage will let go with some propellant left in its tanks. By how many metric tons is that more than the trip home needs? If it's less, give the shortfall as a negative number.
+answer: left
+unit: t
+abs: 0.9
+hints:
+  - The second stage burns everything it has. How much of the job does that leave to the first?
+  - What the first stage hasn't burned when it lets go is what it has to fly home on. How much does the trip need?
+solution: |
+  The trip home is paid for with whatever the first stage doesn't have to burn on the way up. So there are two amounts to find, what it has at separation and what it needs.
+
+  The second stage goes from ${{m02}}$ to ${{mf2}}\,\text{t}$, which gives $3{,}400 \times \ln({{m02}}/{{mf2}}) \approx {{dv2:4}}\,\text{m/s}$. The first stage has to supply the other ${{dv1:4}}\,\text{m/s}$. It starts at ${{m01}}\,\text{t}$, so it may let go when the whole rocket is down to
+
+  $$ {{m01}} \times e^{-{{dv1:4}}/2{,}900} \approx {{mb:4}}\,\text{t}$$
+
+  Empty, it would be ${{D1}} + {{m02}} = {{empty}}\,\text{t}$. So it has ${{have:3}}\,\text{t}$ of propellant left at separation.
+
+  Going home costs ${{db}} + {{de}} + {{dl}} = {{home}}\,\text{m/s}$, now with nothing but the stage itself to push, and the stage has to end the trip at ${{D1}}\,\text{t}$:
+
+  $$ {{D1}} \times \left(e^{ {{home}}/2{,}900 } - 1\right) \approx {{need:3}}\,\text{t}$$
+
+  So the margin at separation is ${{have:3}} - {{need:3}} \approx {{left:.1f}}\,\text{t}$. If it's negative I'd tell the customer to wait for the ship or pay for a new first stage. And I wouldn't promise a flight home on a margin of only a ton or two. An error of 1% in the exhaust velocities is worth more than that.
+```
+
 ## Three ways home
 
 Three kinds of recovery are flown today, and each trades payload against something else:
@@ -365,6 +723,79 @@ solution: |
   Going back to the launch site needs a boostback burn that cancels well over a kilometer per second of downrange velocity and then adds a return velocity, of order 1.5–2 km/s in all, on top of the entry and landing burns. All of that propellant is still aboard at staging. It lowers the first stage's mass ratio, and stage 2 can make up the lost $\Delta v$ only by carrying less payload. A ship landing needs no boostback, so its reserve is much smaller.
 
   At 16 t the payload is close to the ship-landing limit of about 17.5 t, so RTLS, with its much larger penalty, is out. The realistic choices are a ship landing or, if there's no margin left, expending the booster. For light payloads, though, RTLS is attractive anyway: the stage lands next to its hangar, there's no ship to send out, and the turnaround is the quickest.
+```
+
+```problem
+id: legs-or-tower
+level: 3
+params:
+  md: {range: [180, 260], step: 10}
+  lg: {range: [6, 22], step: 1}
+  th: {range: [8, 30], step: 1}
+  dv: {range: [2200, 2800], step: 100}
+derived:
+  E: exp(dv / 3300)
+  ml: (md + lg) * E
+  hov: 9.81 * th
+  dv2: dv + hov
+  E2: exp(dv2 / 3300)
+  mt: md * E2
+  save: ml - mt
+  far: abs(save)
+  gross: lg * E
+  hprop: mt - md * E
+require: far > 4
+prompt: |
+  A very large booster can be brought home in two ways, and you're asked which makes it lighter when it separates. That's the mass the ascent has to pay for.
+
+  Without any legs the booster has a dry mass of ${{md}}\,\text{t}$. Landing legs would add ${{lg}}\,\text{t}$. Either way its burns on the way home add up to ${{dv}}\,\text{m/s}$, up to the moment when it's hanging motionless over the place where it will come down. With legs it can be put on the ground at once. With the tower it has to stay there on its engines for ${{th}}\,\text{s}$ more, while it's lined up between the arms.
+
+  The exhaust velocity is $3{,}300\,\text{m/s}$, and the tanks are empty at the end. How many metric tons does the booster save at separation by using the tower? Make it negative if legs are the better choice. Use $g = 9.81\,\text{m/s}^2$.
+answer: save
+unit: t
+abs: 1.5
+hints:
+  - Hanging still costs propellant. How much Δv does a second of it use up?
+  - Work out the mass at separation for each, starting from what's left at the end.
+solution: |
+  Both boosters end with empty tanks, so start from the end and work back to separation.
+
+  With legs the booster ends at ${{md}} + {{lg}}\,\text{t}$ and has given ${{dv}}\,\text{m/s}$:
+
+  $$({{md}} + {{lg}}) \times e^{ {{dv}}/3{,}300 } \approx {{ml:4}}\,\text{t}$$
+
+  With the tower it ends at ${{md}}\,\text{t}$, but holding still for ${{th}}\,\text{s}$ is pure gravity loss, $9.81 \times {{th}} \approx {{hov:3}}\,\text{m/s}$ on top of the rest:
+
+  $$ {{md}} \times e^{ {{dv2:4}}/3{,}300 } \approx {{mt:4}}\,\text{t}$$
+
+  So the tower saves ${{save:.1f}}\,\text{t}$. If that's negative, the wait in front of the tower costs more than the legs would.
+
+  The legs weigh ${{lg}}\,\text{t}$ on the ground and ${{gross:3}}\,\text{t}$ at separation, because the propellant to carry them home has to be there too. The wait costs ${{hprop:3}}\,\text{t}$. That's why it's worth so much effort to come in between the arms quickly.
+```
+
+```problem
+id: work-on-the-landing-burn
+type: self
+level: 2
+prompt: |
+  A booster comes back to its launch site. The flight records say it used 29 t of propellant for the boostback, 3 t for the entry burn and 6.5 t for the landing burn. It weighs 25.6 t empty. The landing burn began at about 380 m/s, lasted some 16 s and had an effective exhaust velocity of about 2,800 m/s.
+
+  A colleague writes: "Recovery costs us too much payload. The landing burn is the hard part, so let's put our effort there. If we land on three engines, the burn is over in a third of the time and we get most of the propellant back."
+
+  Write your reply. Put a number on the most that could be saved on the landing burn this way, and say where you'd look for the payload.
+rubric:
+  - A shorter landing burn can only save its gravity loss, about 160 m/s of roughly 540, and the 380 m/s of speed has to be taken off in any case
+  - "A number for the saving: about 1.5 t of propellant at touchdown mass, perhaps 2 t, out of nearly 40 t aboard at separation"
+  - The boostback is where the propellant goes, so look at separating slower or steeper, or at landing on a ship downrange
+  - (Bonus) Three engines leave less time to correct errors, and a much higher deceleration near the ground
+solution: |
+  Three engines won't get us most of it. The landing burn needs $\Delta v = v + g\,t_b$, from [powered descent](lesson:powered-descent). The $380\,\text{m/s}$ has to be taken off however many engines do it. All that a shorter burn can save is the gravity loss, $9.81 \times 16 \approx 160\,\text{m/s}$. Take away the whole of it, which no real burn can do, and the propellant goes from
+
+  $$25.6 \times \left(e^{540/2{,}800} - 1\right) \approx 5.4\,\text{t} \qquad\text{to}\qquad 25.6 \times \left(e^{380/2{,}800} - 1\right) \approx 3.7\,\text{t}$$
+
+  (The record says 6.5 and not 5.4, because the stage lands with something left in its tanks, but the difference between the two is what we're after.) So the most there is to gain is about 1.7 t, of the 38.5 t that the three burns used. A third of the burn time would get us about two thirds of that. In return the stage would be stopping at about 7 $g$, all the way to the ground.
+
+  The 29 t is where I'd look. The boostback has to cancel the horizontal speed at separation and then buy a trip home, so anything that lowers that speed or shortens that trip pays off twice: letting go a little earlier, or climbing more steeply first. That has a price on the way up, so somebody has to work the whole flight through. And if the payload matters more than having the stage back the same day, the ship does away with the boostback altogether.
 ```
 
 :::recap

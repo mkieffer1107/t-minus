@@ -4,19 +4,29 @@ title: "Project: Size a Methane–Oxygen Engine"
 summary: Start from one thrust requirement, choose a mixture ratio, a chamber pressure and an expansion ratio for
   a methane–oxygen engine, and work out the engine those choices give you.
 kind: project
-minutes: 55
+minutes: 105
 prereqs:
   - nozzle-performance
   - combustion
+  - engine-cycles
 exercises:
   - nozzle-performance
-  - nozzle-flow
   - combustion
+  - engine-cycles
+  - newtons-laws
 objectives:
-  - Go from a thrust requirement to the mass flow, throat area and exit area
+  - Go from a thrust requirement to the mass flow, throat area and exit area, and back again
   - Predict the sea-level and vacuum $I_{sp}$ for a chosen expansion ratio
-  - Check the design against flow separation and limits on size
+  - Choose a chamber pressure and an expansion ratio that respect flow separation, the room there is and the power of the pumps
+  - Refit a chamber for vacuum, and work out what the upper stage then asks of the engine
   - Explain each design choice and what it cost
+practice:
+  - finish-the-chain
+  - room-for-seven
+  - what-the-pumps-allow
+  - pick-the-bell
+  - same-chamber-upstairs
+  - design-review
 terms:
   - design-point
   - sea-level-isp
@@ -60,6 +70,32 @@ $$I_{sp} = \frac{c^*\,C_F}{g_0}, \qquad A_t = \frac{F}{C_F\,p_c}, \qquad \dot m 
 
 There's less here than it looks. All four follow from the two definitions, $F = C_F\,p_c A_t$ and $\dot m = p_c A_t/c^*$. The second one is the mass flow as it stands. Turn the first around, dividing both sides by $C_F\,p_c$, and you have the throat area. And if you divide the first by the second, the $p_c A_t$ cancels and you're left with the effective exhaust velocity, $F/\dot m = c^* C_F$. That's the chamber's contribution times the nozzle's, and dividing it by $g_0$ gives the $I_{sp}$. The exit area is just the definition of $\varepsilon$.
 
+:::think
+What has to fit on the vehicle is the exit's diameter. Write $D_e$ in terms of the thrust you were asked for and the choices you've made.
+
+```formula
+lhs: D_e
+answer: sqrt(4 * eps * F / (pi * CF * pc))
+vars: [eps, F, CF, pc]
+symbols: {eps: \varepsilon, CF: C_F, pc: p_c}
+catch:
+  - answer: sqrt(4 * F / (pi * CF * pc))
+    say: That's the throat. How much more area does the exit have?
+  - answer: eps * sqrt(4 * F / (pi * CF * pc))
+    say: The expansion ratio compares areas. What does that do to the diameters?
+  - answer: eps * F / (CF * pc)
+    say: That's the area of the exit. What diameter does a circle of that area have?
+```
+
+---
+
+The throat area is $F/(C_F\,p_c)$, the exit area is $\varepsilon$ times that, and a circle of area $A_e$ has a diameter $\sqrt{4A_e/\pi}$:
+
+$$D_e = \sqrt{\frac{4\,\varepsilon F}{\pi\,C_F\,p_c}}$$
+
+Everything is under the square root, so sizes move slowly. An engine with four times the thrust has an exit twice as wide.
+:::
+
 Box 4 is the check, and it's what stops us from making the bell as big as we like. A nozzle that over-expands too far at sea level suffers [[flow-separation]]: the exhaust comes away from the wall inside the bell. A common rule of thumb, due to Summerfield, puts the onset at roughly $p_e \approx 0.25$ to $0.4\,p_a$. I'll take the cautious end and use $p_e \geq 0.4\,p_a$ as our design limit.
 
 :::think
@@ -83,7 +119,7 @@ Size a methane–oxygen engine for $1{,}000\,\text{kN}$ at sea level, with $p_c 
 
 ---
 
-We go down the chain in order, and the gas comes first. Its specific gas constant is $R = 8{,}314.5/22.4 = 371.2\,\text{J/(kg·K)}$. For $\Gamma$ we need the exponent, $(\gamma+1)/(2(\gamma-1)) = 2.128/0.256 = 8.31$, and then $\Gamma = \sqrt{1.128}\,(2/2.128)^{8.31} = 1.062 \times 0.597 = 0.634$. So
+The thrust sets the size, but we can't use it until we know $C_F$ and $c^*$, and those come from the nozzle and the gas. So we go down the chain in order, and the gas comes first. Its specific gas constant is $R = 8{,}314.5/22.4 = 371.2\,\text{J/(kg·K)}$. For $\Gamma$ we need the exponent, $(\gamma+1)/(2(\gamma-1)) = 2.128/0.256 = 8.31$, and then $\Gamma = \sqrt{1.128}\,(2/2.128)^{8.31} = 1.062 \times 0.597 = 0.634$. So
 
 $$c^* = \frac{\sqrt{371.2 \times 3{,}678}}{0.634} \approx \frac{1{,}168}{0.634} \approx 1{,}842\,\text{m/s}$$
 
@@ -107,6 +143,52 @@ Last, the check. The exit pressure is $p_e = 4.91\times10^{-3} \times 200 = 0.98
 
 I should say that these are *ideal* figures. A real engine loses a few percent to friction, to the divergence of the flow leaving the nozzle and to incomplete combustion. Raptor's quoted sea-level $I_{sp}$ of about 327 s, at roughly 300 bar, is about 95% of what this model gives at that pressure.
 :::
+
+```problem
+id: finish-the-chain
+level: 1
+cases:
+  - {eps: 20, cfv: 1.887}
+  - {eps: 25, cfv: 1.915}
+  - {eps: 30, cfv: 1.937}
+  - {eps: 35, cfv: 1.955}
+params:
+  md: {range: [200, 600], step: 20}
+  pc: {range: [140, 280], step: 10}
+derived:
+  At: md * 1842 / (pc * 1e5)
+  Dt: 100 * sqrt(4 * At / pi)
+  pen: eps * 1.013 / pc
+  cfs: cfv - pen
+  F: cfs * pc * 1e5 * At / 1000
+  ve: 1842 * cfs
+prompt: |
+  This one is half done, and you finish it.
+
+  In the example the thrust was given and the flow came out. Here it's the other way around. Another team has a finished set of pumps that delivers ${{md}}\,\text{kg/s}$ of methane and oxygen and can hold a chamber at ${{pc}}\,\text{bar}$. The gas has $c^* = 1{,}842\,\text{m/s}$, and you'd like to use a nozzle with $\varepsilon = {{eps}}$, whose vacuum thrust coefficient is ${{cfv}}$.
+
+  **First,** the throat has to be the size that holds the chamber at that pressure with that flow:
+
+  $$A_t = \frac{\dot m\,c^*}{p_c} = \frac{ {{md}} \times 1{,}842 }{ {{pc}}\times10^5 } \approx {{At:4}}\,\text{m}^2$$
+
+  which is a circle ${{Dt:3}}\,\text{cm}$ across.
+
+  **Second,** the air on the pad takes $\varepsilon\,p_a/p_c = {{eps}} \times 1.013/{{pc}} \approx {{pen:3}}$ off the thrust coefficient.
+
+  **Third,** what thrust would this engine give on the pad, in kilonewtons?
+answer: F
+unit: kN
+hints:
+  - Take the penalty off the vacuum coefficient first. Then go back to what a thrust coefficient is.
+solution: |
+  On the pad the thrust coefficient is ${{cfv}} - {{pen:3}} \approx {{cfs:4}}$, and the thrust is that times $p_c A_t$:
+
+  $$F = C_F\,p_c A_t = {{cfs:4}} \times {{pc}}\times10^5 \times {{At:4}} \approx {{F:3}}\times10^3\,\text{N}$$
+
+  or ${{F:3}}\,\text{kN}$.
+
+  You didn't have to go through the throat at all. Since $p_c A_t = \dot m\,c^*$, the thrust is $\dot m\,c^*C_F$, and $c^*C_F = {{ve:4}}\,\text{m/s}$ is the exhaust velocity on the pad. The pumps' flow and that one number fix the thrust. The chamber pressure only came in through the penalty.
+```
 
 ```problem
 id: cstar-from-gas
@@ -331,6 +413,197 @@ Then check the workbook by hand. Compute $A_t = F/(C_F p_c)$ and $D_t$ from your
 ::measure{id="de" label="Exit diameter" unit="m"}
 ::::
 
+```problem
+id: room-for-seven
+level: 3
+cases:
+  - {eps: 25, cfv: 1.915, pr: 0.004911}
+  - {eps: 30, cfv: 1.937, pr: 0.003932}
+  - {eps: 35, cfv: 1.955, pr: 0.003260}
+params:
+  B: {range: [3.8, 5], step: 0.1}
+  T: {range: [5, 11], step: 0.5}
+derived:
+  D: B / 3.4
+  Ae: pi * D ^ 2 / 4
+  At: Ae / eps
+  F: T / 7
+  push: F / At
+  air: eps * 0.1013
+  pc: (push + air) / cfv
+  bar: 10 * pc
+  pe: bar * pr
+require: bar > 125 && bar < 300
+prompt: |
+  A booster will have seven engines at its base, one in the middle and six in a ring around it. The base is ${{B:.1f}}\,\text{m}$ across, and no part of a nozzle may stick out beyond it. Each engine has to be able to swing on its gimbal, so the centers of neighboring engines must be at least 1.2 exit diameters apart.
+
+  Together the seven have to give ${{T:.1f}}\,\text{MN}$ at sea level ($p_a = 1.013\,\text{bar}$). You've settled on $\varepsilon = {{eps}}$, which has a vacuum thrust coefficient of ${{cfv}}$.
+
+  What's the lowest chamber pressure, in bar, that will do it?
+answer: bar
+unit: bar
+tolerance: 0.03
+hints:
+  - How wide can one nozzle be? In a ring of six around one, each engine is as far from its neighbors in the ring as it is from the middle.
+  - You have the exit area now, and so the throat. What pressure makes that throat give the thrust you need, on the pad?
+solution: |
+  The thrust can be had from a big engine at a low pressure or a small one at a high pressure, and what stops the engine from being big is the room. So start with the room.
+
+  Six around one is a neat case, because the ring's radius is the same as the spacing of the engines in it, which is $1.2\,D_e$. From the middle of the base out to the far edge of a nozzle is $1.2\,D_e + 0.5\,D_e = 1.7\,D_e$, and that has to fit in half of ${{B:.1f}}\,\text{m}$:
+
+  $$D_e = \frac{ {{B:.1f}} }{2 \times 1.7} = {{D}}\,\text{m}$$
+
+  The exit area is then ${{Ae}}\,\text{m}^2$, and the throat is a ${{eps}}$th of it, $A_t \approx {{At}}\,\text{m}^2$.
+
+  Each engine has to give ${{T:.1f}}/7 = {{F}}\,\text{MN}$ on the pad. Write the sea-level thrust with the air's share in it, $F = C_{F,\text{vac}}\,p_c A_t - p_a\,\varepsilon A_t$, and solve for the pressure:
+
+  $$p_c = \frac{F/A_t + \varepsilon p_a}{C_{F,\text{vac}} } = \frac{ {{push}} + {{air}} }{ {{cfv}} } \approx {{pc:3}}\,\text{MPa}$$
+
+  which is ${{bar:3}}\,\text{bar}$. The exhaust leaves at about ${{pe:.2f}}\,\text{bar}$, so it stays on the wall.
+
+  A pressure like that has consequences. A gas generator engine runs at around 100 bar, so that cycle is probably out already, and all we were told was how wide the booster is.
+```
+
+```problem
+id: what-the-pumps-allow
+level: 3
+params:
+  F: {range: [800, 1500], step: 50}
+  isp: {range: [325, 340], step: 1}
+  of: {range: [3.4, 3.8], step: 0.1}
+  pc: {range: [220, 300], step: 10}
+  k: {range: [0.65, 0.85], step: 0.05}
+derived:
+  ve: isp * 9.807
+  rho: (1 + of) / (of / 1141 + 1 / 422)
+  sum: 1 + of
+  dp: 1.6 * pc / 10
+  md: F * 1000 / ve
+  Pw: F * 1000 * dp * 1e6 / (ve * rho * 0.7)
+  MW: Pw / 1e6
+  T: round(MW * k, 1)
+  dpm: T * 1e6 * ve * rho * 0.7 / (F * 1000) / 1e6
+  pmax: dpm * 10 / 1.6
+prompt: |
+  The workbook lets you have any chamber pressure you like. The pumps don't. Let's find out what a chamber pressure costs in pump power, and then what a given engine can afford.
+steps:
+  - ask: |
+      An engine has a thrust $F$ and an effective exhaust velocity $v_e$. Its pumps, with efficiency $\eta$, raise all of the propellant through a pressure rise $\Delta p$, and the propellant's average density is $\rho$. Write the power the pumps need.
+    lhs: P
+    answer: F * dp / (ve * rho * eta)
+    vars: [F, dp, ve, rho, eta]
+    symbols: {dp: \Delta p, ve: v_e, rho: \rho, eta: \eta}
+    catch:
+      - {answer: F * dp / (ve * rho), say: "That's what perfect pumps would need."}
+      - {answer: F * dp * eta / (ve * rho), say: "Does a poor pump need more power than a perfect one, or less?"}
+      - {answer: F * dp / (ve * eta), say: "Check the units. The work of pumping goes by volume, and you have kilograms."}
+    hints:
+      - Pushing a volume $V$ up through a pressure rise $\Delta p$ takes work $V\,\Delta p$. How many cubic meters go through each second?
+    solution: |
+      The flow is $\dot m = F/v_e$ kilograms a second, which is $F/(v_e\,\rho)$ cubic meters. Each cubic meter takes work $\Delta p$, and the shaft has to supply more than that because only a fraction $\eta$ of its work goes into the pressure:
+
+      $$P = \frac{F\,\Delta p}{v_e\,\rho\,\eta}$$
+  - ask: |
+      Your engine is to give ${{F}}\,\text{kN}$ at sea level with an $I_{sp}$ of ${{isp}}\,\text{s}$, at a chamber pressure of ${{pc}}\,\text{bar}$. It burns ${{of:.1f}}\,\text{kg}$ of oxygen ($1{,}141\,\text{kg/m}^3$) for every kilogram of methane ($422\,\text{kg/m}^3$). The lines, the cooling channels and the injector all take their share of the pressure, so the pumps have to give 1.6 times the chamber pressure. Their efficiency is 0.7. How many megawatts do they need?
+    answer: MW
+    unit: MW
+    tolerance: 0.03
+    hints:
+      - The density is that of the two liquids together. What volume do ${{of:.1f}}\,\text{kg}$ of oxygen and 1 kg of methane take up?
+    solution: |
+      The density comes first. ${{of:.1f}}\,\text{kg}$ of oxygen and $1\,\text{kg}$ of methane take up ${{of:.1f}}/1{,}141 + 1/422$ cubic meters between them, so
+
+      $$\rho = \frac{ {{sum:.1f}} }{ {{of:.1f}}/1{,}141 + 1/422 } \approx {{rho:4}}\,\text{kg/m}^3$$
+
+      The pressure rise is $1.6 \times {{pc}}\,\text{bar}$, or ${{dp:3}}\,\text{MPa}$, and $v_e = {{isp}} \times 9.807 \approx {{ve:4}}\,\text{m/s}$. So
+
+      $$P = \frac{ {{F}}\times10^3 \times {{dp:3}}\times10^6 }{ {{ve:4}} \times {{rho:4}} \times 0.7 } \approx {{Pw:e2}}\,\text{W}$$
+
+      which is ${{MW:3}}\,\text{MW}$, for a machine that has to fit beside the chamber.
+  - ask: |
+      The turbine people come back and say that the cycle you've chosen can give the pumps ${{T}}\,\text{MW}$ and no more. The thrust stays as it is. What's the highest chamber pressure you can have, in bar? (The $I_{sp}$ falls a little too, but leave it at ${{isp}}\,\text{s}$.)
+    answer: pmax
+    unit: bar
+    tolerance: 0.03
+    hints:
+      - In your formula, what does the power do when only the pressure changes?
+    solution: |
+      With everything else fixed the power is proportional to the pressure rise, and so to the chamber pressure:
+
+      $$p_c = {{pc}} \times \frac{ {{T}} }{ {{MW:4}} } \approx {{pmax:3}}\,\text{bar}$$
+
+      So the pressure you wanted isn't there to be had. At this lower one the throat has to be larger for the same thrust, and the bell has to be shorter if the flow is to stay on its wall. That sends you back to the expansion ratio, and around the chain again.
+```
+
+```problem
+id: pick-the-bell
+level: 3
+params:
+  F: {range: [700, 1400], step: 50}
+  pc: {range: [140, 300], step: 10}
+  Dm: {range: [1, 1.75], step: 0.05}
+derived:
+  pl: 0.4 * 1.013
+  p1: pc * 0.004911
+  p2: pc * 0.003260
+  p3: pc * 0.002119
+  p4: pc * 0.001415
+  d1: sqrt(4 * 25 * F / (pi * (1.915 - 25 * 1.013 / pc) * pc * 100))
+  d2: sqrt(4 * 35 * F / (pi * (1.955 - 35 * 1.013 / pc) * pc * 100))
+  d3: sqrt(4 * 50 * F / (pi * (1.994 - 50 * 1.013 / pc) * pc * 100))
+  d4: sqrt(4 * 70 * F / (pi * (2.028 - 70 * 1.013 / pc) * pc * 100))
+  ok2: if(p2 >= pl && d2 <= Dm, 1, 0)
+  ok3: if(p3 >= pl && d3 <= Dm, 1, 0)
+  ok4: if(p4 >= pl && d4 <= Dm, 1, 0)
+  eps: if(ok4 == 1, 70, if(ok3 == 1, 50, if(ok2 == 1, 35, 25)))
+  cfv: if(ok4 == 1, 2.028, if(ok3 == 1, 1.994, if(ok2 == 1, 1.955, 1.915)))
+  isp: 1842 * cfv / 9.807
+  m1: abs(d1 - Dm)
+  m2: abs(d2 - Dm)
+  m3: abs(d3 - Dm)
+  m4: abs(d4 - Dm)
+  g3: abs(p3 - pl)
+  g4: abs(p4 - pl)
+  np: if(p4 >= pl, 4, if(p3 >= pl, 3, 2))
+  nw: if(d4 <= Dm, 4, if(d3 <= Dm, 3, if(d2 <= Dm, 2, 1)))
+  split: abs(np - nw)
+require: [d1 < Dm, m1 > 0.02, m2 > 0.02, m3 > 0.02, m4 > 0.02, g3 > 0.012, g4 > 0.012, split > 0.5]
+prompt: |
+  A booster engine must give ${{F}}\,\text{kN}$ on the pad ($p_a = 1.013\,\text{bar}$). Its chamber runs at ${{pc}}\,\text{bar}$ with $c^* = 1{,}842\,\text{m/s}$, and there's room on the vehicle for a nozzle up to ${{Dm:.2f}}\,\text{m}$ wide. Four bells have been worked out for this gas:
+
+  | $\varepsilon$ | $C_{F,\text{vac}}$ | $p_e/p_c$ |
+  |:--:|:--:|:--:|
+  | 25 | 1.915 | 0.00491 |
+  | 35 | 1.955 | 0.00326 |
+  | 50 | 1.994 | 0.00212 |
+  | 70 | 2.028 | 0.00142 |
+
+  The booster does most of its burning high up, where the air is thin, so you'd like all the vacuum performance you can have without risking the engine on the pad. Which bell would you build? Answer with the vacuum $I_{sp}$ that your engine will have.
+answer: isp
+unit: s
+abs: 2
+hints:
+  - Two things can rule a bell out. One depends on the pressure at its exit, and the other on its width.
+  - The width comes from the thrust on the pad, so the sea-level thrust coefficient is the one that sizes the throat.
+solution: |
+  The vacuum $I_{sp}$ rises with $\varepsilon$, so we want the largest bell that passes two tests on the pad. The exhaust has to stay on the wall, $p_e \geq 0.4\,p_a = {{pl:3}}\,\text{bar}$, and the exit has to fit, $D_e \leq {{Dm:.2f}}\,\text{m}$.
+
+  For the first, multiply $p_e/p_c$ by ${{pc}}\,\text{bar}$. For the second, take $\varepsilon\,p_a/p_c$ off the vacuum coefficient, find the throat from $A_t = F/(C_F\,p_c)$, and then $D_e = \sqrt{4\,\varepsilon A_t/\pi}$:
+
+  | $\varepsilon$ | $p_e$ (bar) | $D_e$ (m) |
+  |:--:|:--:|:--:|
+  | 25 | ${{p1:.2f}}$ | ${{d1:.2f}}$ |
+  | 35 | ${{p2:.2f}}$ | ${{d2:.2f}}$ |
+  | 50 | ${{p3:.2f}}$ | ${{d3:.2f}}$ |
+  | 70 | ${{p4:.2f}}$ | ${{d4:.2f}}$ |
+
+  The largest that passes both is $\varepsilon = {{eps}}$, and in vacuum it gives
+
+  $$I_{sp} = \frac{c^*C_{F,\text{vac}} }{g_0} = \frac{1{,}842 \times {{cfv}} }{9.807} \approx {{isp:4}}\,\text{s}$$
+
+  Look at which test stopped the next bell up. If it was the pressure, a higher $p_c$ would let you have it. If it was only the width, you could also talk to whoever laid out the base of the vehicle.
+```
+
 ## From numbers to a part
 
 The workbook has given us the numbers that describe the nozzle: a throat diameter, an expansion ratio and, through them, an exit diameter. But a machinist can't make a part from three numbers. Somebody has to say what the wall does in between, all the way from the throat to the exit.
@@ -374,6 +647,54 @@ Switch "thrust is quoted at" to **vacuum**, keep your chamber pressure and O/F, 
 ::::step[Defend your design]
 Write three or four sentences that explain your choices of $p_c$, O/F and $\varepsilon$ for the sea-level engine, and what each one cost you. Then compare what you wrote with the model answer to a problem in this lesson's practice that asks for the same summary.
 ::::
+
+```problem
+id: same-chamber-upstairs
+level: 3
+cases:
+  - {e1: 25, c1: 1.915}
+  - {e1: 30, c1: 1.937}
+  - {e1: 35, c1: 1.955}
+params:
+  F: {range: [600, 1200], step: 50}
+  pc: {range: [140, 280], step: 10}
+  mf: {range: [8, 18], step: 0.5}
+  k: {range: [3.5, 5], step: 0.5}
+derived:
+  pen: e1 * 1.013 / pc
+  cs: c1 - pen
+  Fv: F * 2.079 / cs
+  Fm: k * mf * 9.807
+  thr: 100 * Fm / Fv
+  wrong: 100 * Fm / F
+require: thr < 90 && thr > 20
+prompt: |
+  The booster engine is finished. It gives ${{F}}\,\text{kN}$ on the pad at ${{pc}}\,\text{bar}$, with a bell of $\varepsilon = {{e1}}$ whose vacuum thrust coefficient is ${{c1}}$. To save the cost of a second engine, you'd like to put the same chamber and throat on the upper stage, with a bell of $\varepsilon = 120$ that has a vacuum thrust coefficient of 2.079.
+
+  Upper stage and payload together will weigh ${{mf}}\,\text{t}$ when the last of the propellant goes. The people who built the payload won't have it feel more than ${{k}}\,g_0$.
+
+  How far down will the engine have to throttle by the end of the burn? Answer in percent of its full thrust in space.
+answer: thr
+unit: "%"
+tolerance: 0.03
+hints:
+  - The engine won't give ${{F}}\,\text{kN}$ up there. What stays the same when the bell is changed and the air is gone?
+  - The payload feels thrust divided by mass, and the mass is smallest at the end.
+solution: |
+  First find what this engine does in space. The bell and the air are different, but the chamber isn't, so $p_c A_t$ is the same in both places, and the thrust goes as $C_F$. On the pad the coefficient was
+
+  $$C_F = {{c1}} - {{e1}} \times \frac{1.013}{ {{pc}} } \approx {{cs:5}}$$
+
+  and in space, with the new bell, it's 2.079. So the thrust there is ${{F}} \times 2.079/{{cs:5}} \approx {{Fv:4}}\,\text{kN}$.
+
+  In free space the payload feels the thrust divided by the mass, and that's worst just before the tanks run dry. The most the engine may push with then is
+
+  $$F = {{k}} \times 9.807 \times {{mf}} \approx {{Fm:4}}\,\text{kN}$$
+
+  which is ${{Fm:4}}/{{Fv:4}} \approx {{thr:3}}\%$ of full thrust. Working from the thrust on the pad would have given ${{wrong:3}}\%$, and the payload would have felt more than it can take.
+
+  Whether the engine can go that low is a question about its injector ([throttling](lesson:throttling-gimbaling)). In space there's no air to pull the flow off the wall, so at least the nozzle won't mind.
+```
 
 ```problem
 id: design-review

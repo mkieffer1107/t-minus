@@ -3,19 +3,30 @@ id: lab-tvc-hopper
 title: "Lab: Fly the Test Rocket"
 summary: Steer a simulated rocket with its own engine, hold it upright, hold it in place and hop it to a pad, then find out how it copes with wind, noise and lag.
 kind: lab
-minutes: 65
+minutes: 130
 prereqs:
   - tvc-control
   - lqr
+  - rocket-equation
 exercises:
   - tvc-control
   - lqr
   - pid-control
+  - rocket-equation
 objectives:
-  - Stabilize attitude with a PD loop on gimbal angle
-  - Add an outer position loop and explain why it has to be the slower of the two
-  - Compare hand-tuned PD with LQR
-  - Test robustness with Monte-Carlo runs over wind, noise and actuator lag
+  - Stabilize attitude with a PD loop on gimbal angle, with gains that hold as the thrust and the mass change
+  - Add an outer position loop, and explain why it has to be the slower of the two
+  - Predict where the rocket will hover when its controller has the mass or the wind wrong
+  - Compare hand-tuned PD with LQR, and say what a row of LQR gains will do before flying it
+  - Test robustness with Monte-Carlo runs over wind, noise and actuator lag, and say how much a clean run proves
+practice:
+  - finish-the-stiffest-hold
+  - how-long-has-it-hovered
+  - gain-for-a-slow-computer
+  - pad-in-the-wind
+  - what-the-row-will-do
+  - enough-flights
+  - explain-time-scale
 terms: []
 notes: "SIM LAB. Widget hopper-lab (src/widgets/labs/hopper-lab.tsx; helpers _hopper-sim.ts, _hopper-jax.ts; prop
   stage=1..5). 2-D rigid body, test rocket numbers, I and l_cg held constant, mass burns (ṁ = F/(I_sp g₀)), wind side force
@@ -189,6 +200,83 @@ Choose **Stage 3** in the same figure. Now the flight plan is to climb to 10 m, 
 ::::
 
 ```problem
+id: finish-the-stiffest-hold
+level: 1
+params:
+  m: {range: [1250, 1600], step: 50}
+  kpt: {range: [1.2, 2.6], step: 0.1}
+  k: {choice: [5, 6]}
+derived:
+  F: m * 9.81
+  muc: F * 3 / 9000
+  wa: sqrt(muc * kpt)
+  wx: wa / k
+  kpx: wx^2
+prompt: |
+  This one is half done, and you finish it.
+
+  The test rocket is near the end of a long hover, down to ${{m}}\,\text{kg}$, with its attitude gain still at $K_{p\theta} = {{kpt}}$. You'd like it to hold its place over the pad as stiffly as possible, but with the attitude loop still ${{k}}$ times as fast as the position loop. How far can you raise $K_{px}$?
+
+  **First,** in a hover the thrust carries the weight, $F = {{m}} \times 9.81 = {{F:5}}\,\text{N}$.
+
+  **Second,** that thrust sets the control effectiveness, $\mu_c = F\,l_{cg}/I = {{F:5}} \times 3.0/9{,}000 \approx {{muc}}\,\text{s}^{-2}$.
+
+  **Third,** find how fast the attitude loop is now, and from that the position loop you may have.
+answer: kpx
+unit: 1/s²
+hints:
+  - The attitude loop has $\omega_n = \sqrt{\mu_c K_{p\theta}}$.
+  - The position loop's natural frequency is $\sqrt{K_{px}}$.
+solution: |
+  The attitude loop runs at $\omega_n = \sqrt{\mu_c K_{p\theta}} = \sqrt{ {{muc}} \times {{kpt}} } \approx {{wa}}\,\text{rad/s}$. The position loop may have a ${{k}}\text{th}$ of that:
+
+  $$\omega_n = \frac{ {{wa}} }{ {{k}} } \approx {{wx}}\,\text{rad/s}$$
+
+  and since its natural frequency is $\sqrt{K_{px}}$,
+
+  $$K_{px} = {{wx}}^2 \approx {{kpx:3}}\,\text{s}^{-2}$$
+
+  In a hover the attitude loop slows down as the rocket gets lighter, so it's the end of the flight that sets this limit.
+```
+
+```problem
+id: how-long-has-it-hovered
+level: 3
+params:
+  Kp: {range: [0.6, 1.5], step: 0.1}
+  t0: {range: [30, 100], step: 5}
+derived:
+  e: round(9.81 * (1 - exp(-t0 / 250)) / Kp, 2)
+  a: Kp * e
+  fr: 1 - a / 9.81
+  m: 2000 * fr
+  used: 2000 - m
+  t: 250 * ln(2000 / m)
+  lin: used / 8
+prompt: |
+  You're standing at the simulator with the rocket in a hover. **Flight computer knows its mass** is switched off, so the controller believes in $2{,}000\,\text{kg}$, which was right at liftoff. $K_{iz}$ is at zero and $K_{pz} = {{Kp}}\,\text{s}^{-2}$. The rocket has been drifting upward very slowly, and by now it's ${{e}}\,\text{m}$ above the height it was told to hold.
+
+  You forgot to start a watch. For how long has the engine been running? Count the whole time as hovering, with $I_{sp} = 250\,\text{s}$ and $g = 9.81\,\text{m/s}^2$, and take the altitude to be settled at every moment.
+answer: t
+unit: s
+tolerance: 0.03
+hints:
+  - What does the height error tell you about the rocket's mass?
+  - The rocket needs less thrust as it gets lighter, so it doesn't burn the same amount every second. How does the mass fall with time?
+  - "Hovering for a time $t$ costs a velocity change of $gt$. [The rocket equation](lesson:rocket-equation) turns that into a mass."
+solution: |
+  The height error weighs the rocket for us. The controller asks for the acceleration $a_z = -K_{pz} \times {{e}} = -{{a}}\,\text{m/s}^2$ and turns it into thrust with the wrong mass, and the rocket is at rest, so that thrust is the true weight:
+
+  $$mg = 2{,}000 \times (g + a_z) \quad\Longrightarrow\quad m = 2{,}000 \times \left(1 - \frac{ {{a}} }{9.81}\right) \approx {{m}}\,\text{kg}$$
+
+  Now the time. In a hover $F = mg$ and $\dot m = -F/(I_{sp}\,g_0)$, so with $g_0 \approx g$ the mass obeys $\dot m = -m/I_{sp}$. It falls exponentially, with $I_{sp}$ as its time constant. That's [the rocket equation](lesson:rocket-equation) with $\Delta v = gt$ and $v_e = I_{sp}\,g_0$. So
+
+  $$t = I_{sp}\ln\frac{2{,}000}{m} = 250 \times \ln\frac{2{,}000}{ {{m}} } \approx {{t:3}}\,\text{s}$$
+
+  Dividing the ${{used:3}}\,\text{kg}$ that has gone by the $8\,\text{kg/s}$ of the liftoff would have given ${{lin:3}}\,\text{s}$, which is too short, because the flow falls along with the weight.
+```
+
+```problem
 id: explain-time-scale
 type: self
 level: 3
@@ -294,6 +382,126 @@ solution: |
   The attitude loop has to react well inside that time. The minimum-bandwidth rule from [thrust vector control](lesson:tvc-control) asks for a crossover of at least about $2\sqrt{\mu_\alpha}$, twice the rate at which the error grows. The test rocket in a hover has $\mu_\alpha \approx 0$ and so no such lower limit, which is why it puts up with slow gains until the wind arrives.
 ```
 
+```problem
+id: gain-for-a-slow-computer
+level: 3
+params:
+  dms: {range: [40, 80], step: 5}
+  fa: {range: [6, 12], step: 1}
+  lead: {range: [68, 74], step: 1}
+  pm: {range: [30, 40], step: 5}
+  m: {range: [1250, 1500], step: 50}
+  kp: {range: [0.7, 2.4], step: 0.1}
+derived:
+  ta: 1 / (2 * pi * fa)
+  lag: dms / 1000 + ta
+  room: lead - pm
+  roomr: rad(room)
+  wc: roomr / lag
+  kd: wc / 10
+  mul: m * 9.81 * 3 / 9000
+  wn: sqrt(mul * kp)
+  zeta: mul * kd / (2 * wn)
+  truelead: deg(atan(wc * kd / kp))
+require: abs(truelead - lead) < 5
+prompt: |
+  The flight computer of the test rocket is to be replaced by a cheaper and slower one. You have to choose the rate gain $K_{d\theta}$ again before anybody flies with it. More rate gain holds the rocket better against gusts, so you want as much as the slower computer allows.
+steps:
+  - ask: |
+      Where the rate term dominates, the pitch loop crosses over at about $\omega_c = \mu_c K_{d\theta}$. There the controller's lead is $\varphi$. The computer takes away $\omega_c\tau$ for its delay $\tau$, and the actuator about $\omega_c\tau_a$. You want a phase margin of $\phi_m$ to be left, with all the angles in radians. What is the largest rate gain you can have?
+    lhs: K_{d\theta}
+    answer: (phi - pm) / (muc * (tau + ta))
+    vars: {phi: [1.1, 1.4], pm: [0.4, 0.8], muc: [4, 10], tau: [0.02, 0.1], ta: [0.01, 0.03]}
+    symbols: {phi: \varphi, pm: \phi_m, muc: \mu_c, tau: \tau, ta: \tau_a}
+    catch:
+      - {answer: (phi - pm) / (tau + ta), say: "That's the crossover frequency. One more step takes you to the gain."}
+      - {answer: phi / (muc * (tau + ta)), say: "This one uses up all of the lead and leaves no margin."}
+    hints:
+      - Write the margin that's left, lead minus lags, and set it equal to $\phi_m$.
+    solution: |
+      What's left of the lead after the two lags has to be the margin:
+
+      $$\varphi - \omega_c(\tau + \tau_a) = \phi_m \quad\Longrightarrow\quad \omega_c = \frac{\varphi - \phi_m}{\tau + \tau_a}$$
+
+      Put in $\omega_c = \mu_c K_{d\theta}$ and divide by $\mu_c$:
+
+      $$K_{d\theta} = \frac{\varphi - \phi_m}{\mu_c\,(\tau + \tau_a)}$$
+  - ask: |
+      The new computer brings the delay to ${{dms}}\,\text{ms}$, sampling included, and the actuator has a bandwidth of ${{fa}}\,\text{Hz}$. Count on a lead of ${{lead}}^\circ$ and keep ${{pm}}^\circ$ of margin. One gain has to serve for the whole flight, which runs from liftoff at $2{,}000\,\text{kg}$ down to ${{m}}\,\text{kg}$, sometimes hovering and sometimes at the full $30\,\text{kN}$. What's the largest $K_{d\theta}$ you'd allow?
+    answer: kd
+    unit: s
+    tolerance: 0.03
+    hints:
+      - The gain that's safe at one $\mu_c$ may not be at another. Where in this flight is the limit lowest?
+      - $\tau_a = 1/(2\pi f)$, and the angles go in as radians.
+    solution: |
+      The formula has $\mu_c$ underneath, so the limit is lowest where $\mu_c$ is largest. The inertia and the arm are held fixed, so that's at full thrust, $\mu_c = 30{,}000 \times 3.0/9{,}000 = 10\,\text{s}^{-2}$, whatever the mass.
+
+      The actuator's time constant is $1/(2\pi \times {{fa}}) \approx {{ta:3}}\,\text{s}$, so the lags come to ${{lag}}\,\text{s}$ together, and the lead has ${{lead}} - {{pm}} = {{room}}^\circ = {{roomr}}\,\text{rad}$ to spare:
+
+      $$K_{d\theta} = \frac{ {{roomr}} }{10 \times {{lag}} } \approx {{kd:3}}\,\text{s}$$
+  - ask: |
+      You fly with that rate gain and $K_{p\theta} = {{kp}}$. What is the damping ratio of the attitude loop at the other end, hovering at ${{m}}\,\text{kg}$? Leave the lags out of this one.
+    answer: zeta
+    tolerance: 0.03
+    hints:
+      - What is $\mu_c$ in that hover?
+    solution: |
+      In a hover the thrust is only the weight, so $\mu_c = {{m}} \times 9.81 \times 3.0/9{,}000 \approx {{mul}}\,\text{s}^{-2}$, less than half of what we designed for. Then
+
+      $$\omega_n = \sqrt{ {{mul}} \times {{kp}} } \approx {{wn}}\,\text{rad/s}, \qquad \zeta = \frac{\mu_c K_{d\theta}}{2\,\omega_n} = \frac{ {{mul}} \times {{kd:3}} }{2 \times {{wn}} } \approx {{zeta:3}}$$
+
+      The largest $\mu_c$ of the flight sets how much rate gain you may have, and the smallest one has to live with it. The lesson's next section shows how a light rocket with $\zeta \approx 0.5$ here can be left with hardly any damping once the position loop is closed, so I'd look hard at any value near that. If it's too low, the way out is to schedule the gains with $\mu_c$.
+```
+
+```problem
+id: pad-in-the-wind
+level: 3
+params:
+  m: {range: [1300, 1900], step: 50}
+  kpt: {range: [1, 2.4], step: 0.1}
+  off: {choice: [-4, -3, -2, 1, 2, 3, 4]}
+derived:
+  muc: m * 9.81 * 3 / 9000
+  wa: sqrt(muc * kpt)
+  kpx: muc * kpt / 25
+  Fmax: 1.5 * kpx * m
+  c: 0.5 * 1.225 * 0.8 * 9.6
+  w: sqrt(Fmax / c)
+  W: round(w - off)
+  margin: w - W
+require: abs(margin) > 0.6
+prompt: |
+  Tomorrow the test rocket is to hop to a pad and touch down within $1.5\,\text{m}$ of its center. The forecast is a steady wind of ${{W}}\,\text{m/s}$ from the side. At touchdown the rocket will weigh ${{m}}\,\text{kg}$ and be as good as hovering.
+
+  Its attitude loop has $K_{p\theta} = {{kpt}}$ and stays as it is. The position loop is a PD loop without an integral, and you may choose its gains overnight, but the rule at your site is that the attitude loop must be at least 5 times as fast as the position loop.
+
+  Would you fly? Answer with the strongest steady wind you could land in, minus the forecast, in m/s, negative if you'd stay on the ground. The rocket shows the wind $9.6\,\text{m}^2$ of side with $C_D = 0.8$, and the air is $1.225\,\text{kg/m}^3$. Take the wind as a plain push through the center of mass, and the lean as exactly what the position loop asks for.
+answer: margin
+unit: m/s
+abs: 0.3
+hints:
+  - In a steady wind the rocket comes to rest downwind of the target. What decides how far?
+  - A stiffer position loop helps. What stops you from making it as stiff as you like?
+  - Work from the rule about the two loops to $K_{px}$, from there to the side force you can hold at $1.5\,\text{m}$, and from there to a wind.
+solution: |
+  With no integral term, the only thing that can hold the rocket against a steady wind is a standing error, $K_{px}\,e = F_w/m$. So the wind you can land in depends on $K_{px}$, and you'd make that as large as the rule allows.
+
+  The attitude loop at touchdown has $\mu_c = {{m}} \times 9.81 \times 3.0/9{,}000 \approx {{muc}}\,\text{s}^{-2}$, so it runs at $\sqrt{ {{muc}} \times {{kpt}} } \approx {{wa}}\,\text{rad/s}$. The position loop may have a fifth of that, and its natural frequency is $\sqrt{K_{px}}$:
+
+  $$K_{px} = \left(\frac{ {{wa}} }{5}\right)^2 \approx {{kpx}}\,\text{s}^{-2}$$
+
+  An error of $1.5\,\text{m}$ then holds a side force of
+
+  $$F_w = m\,K_{px}\,e = {{m}} \times {{kpx}} \times 1.5 \approx {{Fmax}}\,\text{N}$$
+
+  and the wind that pushes that hard is
+
+  $$w = \sqrt{\frac{2F_w}{\rho C_D A}} = \sqrt{\frac{ {{Fmax}} }{ {{c}} }} \approx {{w:3}}\,\text{m/s}$$
+
+  Against a forecast of ${{W}}\,\text{m/s}$ that's a margin of ${{margin:.1f}}\,\text{m/s}$. In the lab the real limit comes sooner, because the wind also twists the rocket and the offset grows by about half.
+```
+
 ## LQR: letting the Riccati equation choose
 
 Tuning the cascade by hand meant choosing four gains, $K_{p\theta}$, $K_{d\theta}$, $K_{px}$ and $K_{dx}$, with a rule of thumb about time scales and a good deal of flying. [[linear-quadratic-regulator|LQR]] chooses all four at once. For that it needs the sideways motion written as one linear system. Take the lateral state $\mathbf x = [x, \dot x, \theta, \omega]$ and linearize about a hover at mass $m$, where $F \approx mg$ and every angle is small.
@@ -327,7 +535,21 @@ Choose **Stage 4**. The table shows the hand-tuned cascade written as a full-sta
 ::::
 
 :::think
-The cascade is $\delta = K_{p\theta}(\theta_\text{cmd} - \theta) - K_{d\theta}\omega$ with $\theta_\text{cmd} = (K_{px}e_x - K_{dx}\dot x)/g$. Write it in the form $\delta = -K\mathbf x$. Can every LQR gain row be flown as a cascade?
+The cascade is $\delta = K_{p\theta}(\theta_\text{cmd} - \theta) - K_{d\theta}\omega$ with $\theta_\text{cmd} = (K_{px}e_x - K_{dx}\dot x)/g$. LQR gives you four numbers instead, for $\delta = -K\mathbf x$ with $K = [K_1, K_2, K_3, K_4]$. Suppose you want to fly LQR's numbers and all you have is the cascade. Which $K_{px}$ would you type in? And can every LQR gain row be flown this way?
+
+```formula
+lhs: K_{px}
+answer: g * K1 / K3
+vars: [g, K1, K2, K3, K4]
+symbols: {K1: K_1, K2: K_2, K3: K_3, K4: K_4}
+catch:
+  - answer: K1 / K3
+    say: Nearly. The outer loop also divides by something, to turn an acceleration into a lean.
+  - answer: K1 * K3 / g
+    say: That's the way from the cascade to the row. You're going back.
+  - answer: g * K1
+    say: What the outer loop asks for is multiplied by the attitude gain before it reaches the gimbal.
+```
 
 ---
 
@@ -346,15 +568,87 @@ type: expression
 level: 2
 vars: {kpt: [0.5, 4], kpx: [0.1, 1], g: [9, 10]}
 prompt: |
-  Write the cascaded controller of the test rocket as a single full-state gain row, $\delta = -K[x - x_\text{ref}, \dot x, \theta, \omega]$. Give the first entry $K_1$, the gain on position error, in terms of the attitude gain $K_{p\theta}$ (write `kpt`), the position gain $K_{px}$ (write `kpx`) and `g`.
+  Write the cascaded controller of the test rocket as a single full-state gain row, $\delta = -K[x - x_\text{ref}, \dot x, \theta, \omega]$. Give the first entry $K_1$, the gain on position error, in terms of the attitude gain $K_{p\theta}$, the position gain $K_{px}$ and $g$.
+symbols: {kpt: "K_{p\\theta}", kpx: "K_{px}"}
+lhs: K_1
 answer: kpt * kpx / g
-answerTex: K_1 = \frac{K_{p\theta}K_{px}}{g}
+answerTex: \frac{K_{p\theta}K_{px}}{g}
+catch:
+  - {answer: kpt * kpx, say: "The position loop works out an acceleration. What turns that into a lean?"}
 solution: |
   The position loop asks for $\theta_\text{cmd} = K_{px}(x_\text{ref} - x)/g + \dots$, and the attitude loop multiplies whatever it's asked for by $K_{p\theta}$:
 
   $$\delta = K_{p\theta}\,\frac{K_{px}}{g}(x_\text{ref} - x) + \dots \quad\Longrightarrow\quad K_1 = \frac{K_{p\theta}K_{px}}{g}$$
 
   Gains multiply as they pass through a cascade, and the factor $1/g$ is what turns a commanded acceleration into a lean.
+```
+
+```problem
+id: what-the-row-will-do
+level: 3
+cases:
+  - {m: 2000, d: 3, x: 2, K1: 0.0262, K2: 0.092, K3: 1.344, K4: 0.795, verdict: "That's comfortably more than 5, so treating the lean as instantaneous is a fair approximation."}
+  - {m: 2000, d: 3, x: 1, K1: 0.0524, K2: 0.135, K3: 1.603, K4: 0.910, verdict: "That's still more than 5, so treating the lean as instantaneous is a fair approximation."}
+  - {m: 1800, d: 3, x: 0.7, K1: 0.0748, K2: 0.172, K3: 1.871, K4: 1.079, verdict: "That's just above 5, so the position loop is about as quick as the rule of thumb would let you make it by hand."}
+  - {m: 1600, d: 2, x: 0.7, K1: 0.0499, K2: 0.124, K3: 1.466, K4: 0.968, verdict: "That's a little under 5, quicker than you'd dare by hand. LQR can go there because it had the coupling between the loops in its model."}
+  - {m: 1700, d: 2, x: 0.6, K1: 0.0582, K2: 0.136, K3: 1.522, K4: 0.966, verdict: "That's a little under 5, quicker than you'd dare by hand. LQR can go there because it had the coupling between the loops in its model."}
+  - {m: 1600, d: 2, x: 1.5, K1: 0.0233, K2: 0.077, K3: 1.125, K4: 0.799, verdict: "That's still more than 5, so treating the lean as instantaneous is a fair approximation."}
+  - {m: 1800, d: 5, x: 2, K1: 0.0436, K2: 0.149, K3: 2.101, K4: 1.133, verdict: "That's comfortably more than 5, so treating the lean as instantaneous is a fair approximation."}
+  - {m: 1500, d: 4, x: 2.5, K1: 0.0279, K2: 0.110, K3: 1.743, K4: 1.086, verdict: "That's comfortably more than 5, so treating the lean as instantaneous is a fair approximation."}
+derived:
+  kpx: 9.81 * K1 / K3
+  muc: m * 9.81 * 3 / 9000
+  wa: sqrt(muc * K3)
+  wx: sqrt(kpx)
+  ratio: wa / wx
+  first: 4 * d / x
+  over: first - 8
+prompt: |
+  A row of LQR gains is only four numbers, and you'd like to know what the rocket will do with them before you press **Fly**. The weights came from Bryson's rule, with $\delta_\text{max}$ as the gimbal angle and $x_\text{max}$ as the position error you'd put up with.
+steps:
+  - ask: |
+      The first gain, the one on position, can be had without a computer. Look at the top-left entry of the Riccati equation, $A^\mathsf{T}P + PA - PBR^{-1}B^\mathsf{T}P + Q = 0$. The first column of $A$ is all zeros, so the two terms with $A$ in them have nothing there. With $K = R^{-1}B^\mathsf{T}P$, find the size of $K_1$ from the weights.
+    lhs: K_1
+    answer: dm / xm
+    vars: {dm: [0.03, 0.1], xm: [0.5, 3]}
+    symbols: {dm: "\\delta_\\text{max}", xm: "x_\\text{max}"}
+    catch:
+      - {answer: dm^2 / xm^2, say: "That's the ratio of the weights. In the equation the gain is squared."}
+      - {answer: xm / dm, say: "Check the units. The gain turns meters into an angle."}
+    hints:
+      - Write $B^\mathsf{T}P$ as $RK$. The third term is then $-K^\mathsf{T}RK$, and its top-left entry is $-RK_1^2$.
+    solution: |
+      Since $B^\mathsf{T}P = RK$, the third term is $-K^\mathsf{T}RK$, and its top-left entry is $-RK_1^2$. The terms with $A$ give nothing there, so all that's left of that entry is
+
+      $$-RK_1^2 + Q_{11} = 0 \quad\Longrightarrow\quad K_1 = \sqrt{\frac{Q_{11}}{R}} = \sqrt{\frac{1/x_\text{max}^2}{1/\delta_\text{max}^2}} = \frac{\delta_\text{max}}{x_\text{max}}$$
+
+      It says that at the position error you'd just put up with, the position term asks for the gimbal you'd just put up with. The mass of the rocket isn't in it.
+  - ask: |
+      The row was made with $\delta_\text{max} = {{d}}^\circ$ and $x_\text{max} = {{x}}\,\text{m}$. The rocket hovers upright and at rest when the target jumps to a pad 20 m away, and the position error that reaches the gains is clipped at 4 m, as in the lab. How far beyond its $8^\circ$ stop does the controller ask the gimbal to go at that instant? Answer in degrees, negative if it stays inside.
+    answer: over
+    unit: °
+    abs: 0.15
+    hints:
+      - At that instant only one of the four states isn't zero.
+    solution: |
+      Only the position error isn't zero, so the command is $K_1$ times 4 m:
+
+      $$\delta = \frac{ {{d}}^\circ}{ {{x}}\,\text{m}} \times 4\,\text{m} \approx {{first:3}}^\circ, \qquad {{first:3}}^\circ - 8^\circ \approx {{over:.2f}}^\circ$$
+
+      If that's positive, the gimbal sits against its stop for the first moments of the hop. Bryson's $\delta_\text{max}$ is a price and never a limit.
+  - ask: |
+      At a mass of ${{m}}\,\text{kg}$ the solver returned $K = [{{K1}},\ {{K2}},\ {{K3}},\ {{K4}}]$. Flown as a cascade, how many times faster would its attitude loop be than its position loop? Use $g = 9.81\,\text{m/s}^2$ and hover thrust.
+    answer: ratio
+    tolerance: 0.03
+    hints:
+      - Turn the row back into $K_{p\theta}$ and $K_{px}$.
+      - The two natural frequencies are $\sqrt{\mu_cK_{p\theta}}$ and $\sqrt{K_{px}}$.
+    solution: |
+      As a cascade the row has $K_{p\theta} = K_3 = {{K3}}$ and $K_{px} = gK_1/K_3 = 9.81 \times {{K1}}/{{K3}} \approx {{kpx}}\,\text{s}^{-2}$. In a hover $\mu_c = {{m}} \times 9.81 \times 3.0/9{,}000 \approx {{muc}}\,\text{s}^{-2}$, so
+
+      $$\frac{\sqrt{\mu_c K_{p\theta}}}{\sqrt{K_{px}}} = \frac{\sqrt{ {{muc}} \times {{K3}} }}{\sqrt{ {{kpx}} }} \approx \frac{ {{wa}} }{ {{wx}} } \approx {{ratio:3}}$$
+
+      {{verdict}}
 ```
 
 ## Two hundred and fifty-six bad days
@@ -382,11 +676,38 @@ Choose **Stage 5** and run the Monte-Carlo with the reference gains. Read the sc
 :::
 ::::
 
-:::rule[What engineers do with a Monte-Carlo run]
-Fly hundreds to thousands of dispersed cases, study the failures rather than the average, and fix the design rather than the dispersions. A typical requirement is a probability of success with a stated confidence, such as 99% at 90% confidence. With 256 flights and no failures, we can claim only about 99.1% at 90% confidence, which is why real campaigns fly thousands. The number comes from asking how bad the design could be and still pass. If each flight fails with probability $p$, all 256 succeed with probability $(1-p)^{256}$. Set that equal to 0.1, take the 256th root of both sides and solve for $p$: $p = 1 - 0.1^{1/256} \approx 0.009$. A design any worse than that would come through a clean run less than one time in ten, so a clean run rules it out at 90% confidence.
+The reference gains land about 89% of their flights, and the failures touch down 1.5 to 2 m downwind, just outside the limit, which is the steady-wind offset from step 4 again. Stiffening the position loop, or asking LQR for a smaller position error (0.7 m, say), raises the rate to about 98%. Now keep that LQR design and raise the delay. Up to 140 ms hardly anything happens, at 160 ms the rate is down to about 92%, and at 200 ms it's about 35%. The design's robustness is a margin. Worse conditions use it up, and you may not notice until it's gone.
+
+Suppose, though, that every flight had landed. It's tempting to call such a design perfect, but a poor one can have a lucky day.
+
+:::think
+You fly $N$ of these flights and they all land. Say the design really fails with a probability $p$ on each flight, independently of the others. How large would $p$ have to be for a clean run like yours to come up only one time in ten?
+
+```formula
+lhs: p
+answer: 1 - 0.1^(1 / N)
+vars: [N]
+catch:
+  - answer: 0.1^(1 / N)
+    say: That's the chance that one flight goes well. You want the chance that it fails.
+  - answer: 1 - 0.9^(1 / N)
+    say: A design that bad would still come through clean nine times in ten. You want one time in ten.
+  - answer: 0.1 / N
+    say: Start from the chance that all N flights go well, and set that equal to 0.1.
+```
+
+---
+
+One flight goes well with probability $1 - p$, so all $N$ go well with probability $(1-p)^N$. Set that equal to 0.1, take the $N$th root of both sides and solve for $p$:
+
+$$(1-p)^N = 0.1 \quad\Longrightarrow\quad p = 1 - 0.1^{1/N}$$
+
+For our 256 flights that's $1 - 0.1^{1/256} \approx 0.009$. A design any worse than that would come through a clean run less than one time in ten, so a clean run rules it out at 90% confidence. What we may claim is a success rate of about 99.1%, at 90% confidence, and no more.
 :::
 
-The reference gains land about 89% of their flights, and the failures touch down 1.5 to 2 m downwind, just outside the limit, which is the steady-wind offset from step 4 again. Stiffening the position loop, or asking LQR for a smaller position error (0.7 m, say), raises the rate to about 98%. Now keep that LQR design and raise the delay. Up to 140 ms hardly anything happens, at 160 ms the rate is down to about 92%, and at 200 ms it's about 35%. The design's robustness is a margin. Worse conditions use it up, and you may not notice until it's gone.
+:::rule[What engineers do with a Monte-Carlo run]
+Fly hundreds to thousands of dispersed cases, study the failures rather than the average, and fix the design rather than the dispersions. A typical requirement is a probability of success with a stated confidence, such as 99% at 90% confidence. With 256 flights and no failures we can only just claim that, which is why real campaigns fly thousands.
+:::
 
 :::recap
 - The test rocket's pitch obeys $\ddot\theta = \mu_c\delta$ with $\mu_c = F l_{cg}/I$: 10 s⁻² at full thrust, about 6.5 in a hover and falling as propellant burns, so a loop with fixed gains drifts.
@@ -395,3 +716,38 @@ The reference gains land about 89% of their flights, and the failures touch down
 - With too little attitude gain, gusts win; with too much, lag and delay make the loop oscillate and diverge.
 - A Monte-Carlo run over mass, wind, lag and noise turns "it flew once" into a probability of success.
 :::
+
+```problem
+id: enough-flights
+level: 2
+params:
+  Rp: {choice: [99, 99.5, 99.7]}
+  Cp: {choice: [90, 95]}
+  N: {choice: [128, 256, 512]}
+derived:
+  qp: 100 - Cp
+  q: qp / 100
+  R: Rp / 100
+  exact: ln(q) / ln(R)
+  need: ceil(exact)
+  more: max(0, need - N)
+  lnq: ln(q)
+  lnR: ln(R)
+prompt: |
+  Your landing design has just come through ${{N}}$ Monte-Carlo flights without a single failure. The customer's requirement says that at least ${{Rp}}\%$ of flights must succeed, and that this must be shown with ${{Cp}}\%$ confidence.
+
+  How many more flights, all of them clean, do you need before you can say so? Answer 0 if you have enough already.
+answer: more
+abs: 6
+hints:
+  - Take a design that only just misses the requirement. How likely is it to come through $N$ flights without a failure?
+  - ${{Cp}}\%$ confidence means that such a design would get through clean at most ${{qp}}\%$ of the time.
+solution: |
+  Take a design that just fails to meet the requirement, with a success rate of ${{R}}$. It comes through $N$ flights clean with probability ${{R}}^N$. To rule it out with ${{Cp}}\%$ confidence, that has to be ${{q}}$ or less. Take logarithms:
+
+  $${{R}}^N \le {{q}} \quad\Longrightarrow\quad N \ge \frac{\ln {{q}} }{\ln {{R}} } = \frac{ {{lnq}} }{ {{lnR}} } \approx {{exact:int}}$$
+
+  So the campaign needs ${{need}}$ clean flights in all. You have ${{N}}$, which leaves ${{more}}$ to fly.
+
+  And that's if they all succeed. A single failure would mean a different formula and a longer campaign.
+```

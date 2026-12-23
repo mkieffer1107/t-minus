@@ -3,18 +3,28 @@ id: circuit-analysis
 title: Node Analysis, Thévenin and Superposition
 summary: A method that solves any linear circuit by turning the crank, and the theorem that lets you replace a whole
   network by one source and one resistor.
-minutes: 40
+minutes: 100
 prereqs:
   - kirchhoff-dividers
   - linear-algebra
+  - approximations
 exercises:
   - kirchhoff-dividers
-  - linear-algebra
+  - {id: linear-algebra, w: 0.25}
+  - {id: approximations, w: 0.25}
 objectives:
   - Write node-voltage equations as a linear system and solve them
   - Use superposition to split a circuit with several sources into simpler ones
   - Find the Thévenin and Norton equivalents of a network, and measure a battery's internal resistance
-  - Explain source and load impedance, and why the Wheatstone bridge is the standard front end for resistive sensors
+  - Work out how much a load disturbs the source that drives it, and read a resistive sensor with a Wheatstone bridge
+practice:
+  - finish-the-loaded-bridge
+  - how-many-servos
+  - short-and-open
+  - how-dry-is-the-connector
+  - hot-wire-cutter
+  - display-reads-wrong
+  - stop-the-resets
 terms:
   - node-voltage-method
   - thevenin-equivalent
@@ -42,12 +52,46 @@ So we want a method that works without spotting anything, and it's called the [[
 
 Now we need one equation per unknown, and [[kirchhoffs-current-law|KCL]] hands them to us: charge doesn't pile up at a node, so the currents leaving it add up to zero. At each unknown node we go around its resistors one by one and write the current leaving through each. For a resistor that runs from node $n$ to node $m$, that current is $(V_n - V_m)/R$. Set the sum to zero and that's the node's equation. Do it at every unknown node and we have as many linear equations as unknowns, and solving those is arithmetic.
 
+Try it first on a circuit you've already solved the other way, the loaded divider of the last lesson. $R_1$ runs from the supply, $V_{\text{in}}$, to the output, and $R_2$ and the load $R_L$ both run from the output to ground. Last time we merged $R_2$ with $R_L$ before we did anything else. This time, merge nothing.
+
+:::think
+There's one unknown node, the output. Write the currents that leave it through its three resistors, set their sum to zero, and solve for $V_{\text{out}}$.
+
+```formula
+lhs: V_{\text{out}}
+answer: (Vin / R1) / (1 / R1 + 1 / R2 + 1 / RL)
+vars: [Vin, R1, R2, RL]
+symbols: {Vin: 'V_{\text{in}}', RL: R_L}
+catch:
+  - answer: Vin * R2 / (R1 + R2)
+    say: That's the output with nothing connected. Three resistors meet at this node, so there are three currents.
+  - answer: (Vin / R1) / (1 / R2 + 1 / RL)
+    say: The current through R1 depends on V_out as well, because V_out is at one end of it.
+```
+
+---
+
+The current leaving through $R_1$ is $(V_{\text{out}} - V_{\text{in}})/R_1$, since the supply is at its far end. The other two go to ground:
+
+$$\frac{V_{\text{out}} - V_{\text{in}}}{R_1} + \frac{V_{\text{out}}}{R_2} + \frac{V_{\text{out}}}{R_L} = 0$$
+
+Collect the $V_{\text{out}}$ terms on the left, move $V_{\text{in}}/R_1$ to the right, and divide:
+
+$$V_{\text{out}} = \frac{V_{\text{in}}/R_1}{1/R_1 + 1/R_2 + 1/R_L}$$
+
+On the simulator's numbers from last time, 9 V and three resistors of 10 kΩ, that's $0.9\,\text{mA}/0.3\,\text{mS} = 3.0\,\text{V}$, as it was then.
+:::
+
+## More than one node
+
+There was only one unknown in that circuit. With two, the currents at each node depend on the voltage of the other one, so we can't finish with either node by itself.
+
 :::example[Two nodes]
 A 12 V source feeds node 1 through $R_1 = 1\,\text{k}\Omega$. Node 1 has $R_2 = 2\,\text{k}\Omega$ to ground and $R_3 = 1\,\text{k}\Omega$ to node 2. Node 2 has $R_4 = 1\,\text{k}\Omega$ to ground. Find $V_1$ and $V_2$.
 
 ---
 
-Let's work in kilohms and milliamps, because volts divided by kilohms comes out in milliamps and we never have to write a power of ten.
+There are two nodes at voltages we don't know, so we'll write KCL twice, once at each. Let's work in kilohms and milliamps, because volts divided by kilohms comes out in milliamps and we never have to write a power of ten.
 
 Stand at node 1. Three resistors meet there. $R_1$ goes to the source, which holds its far end at 12 V, $R_2$ goes to ground at 0 V, and $R_3$ goes to node 2. The currents leaving through the three of them have to add up to zero:
 
@@ -205,6 +249,48 @@ solution: |
   Notice that the value of $R$ never came into it, only the fact that the three are equal. $V_X$ is the average of the three end voltages ${{V1}}$, ${{V2}}$ and 0.
 ```
 
+```problem
+id: how-dry-is-the-connector
+level: 3
+params:
+  Vs: {choice: [3.3, 5]}
+  R1: {choice: [4.7, 10, 22]}
+  R2: {choice: [4.7, 10, 22]}
+  d: {choice: [2, 3, 5, 8, 10]}
+derived:
+  V0: Vs * R2 / (R1 + R2)
+  Rp: R1 * R2 / (R1 + R2)
+  rest: 28 - V0
+  Rk: Rp * (1000 * rest / d - 1)
+  RM: Rk / 1000
+require: V0 > 1
+prompt: |
+  In a connector on the side of a rocket, the pin that carries a sensor's signal sits next to a pin at $28\,\text{V}$. When the connector gets damp, a little current creeps across the plastic from one pin to the other.
+
+  The sensor's circuit is a divider on ${{Vs}}\,\text{V}$, ${{R1}}\,\text{k}\Omega$ on top and ${{R2}}\,\text{k}\Omega$ below, with the signal taken from the middle. Everything shares one ground. The reading mustn't shift by more than ${{d}}\,\text{mV}$ because of the leak.
+
+  Before every launch a technician measures the insulation resistance between the two pins. What's the lowest value they may accept, in megohms?
+answer: RM
+unit: MΩ
+tolerance: 0.03
+hints:
+  - Draw the leak as a resistor from 28 V to the signal pin. Now the circuit has two sources.
+  - Switched off, a source is a wire. Take them one at a time, and remember that the leak resistor is still there when it's the 28 V that's off.
+  - Or write the currents at the signal node.
+solution: |
+  The leak is a resistor $R_x$ from the $28\,\text{V}$ pin to the signal node, and the node now has two sources pulling on it. The divider alone holds it at ${{Vs}} \times {{R2}}/({{R1}} + {{R2}}) \approx {{V0}}\,\text{V}$, behind a resistance of ${{R1}} \parallel {{R2}} \approx {{Rp}}\,\text{k}\Omega$. Call those $V_0$ and $R_p$.
+
+  Take the sources one at a time. With the 28 V off, $R_x$ goes to ground and loads the divider, so the node gets $V_0R_x/(R_x + R_p)$. With the divider's supply off, the 28 V drives $R_x$ over $R_p$ and adds $28\,R_p/(R_x + R_p)$. Add the two, take away $V_0$, and the shift is
+
+  $$\frac{V_0R_x + 28R_p}{R_x + R_p} - V_0 = (28 - V_0)\,\frac{R_p}{R_x + R_p}$$
+
+  That makes sense: what drives the leak is the *difference* between the two pins, ${{rest}}\,\text{V}$. Set the shift to ${{d}}\,\text{mV}$ and solve:
+
+  $$R_x = R_p\left(\frac{28 - V_0}{\text{shift}} - 1\right) = {{Rp}}\,\text{k}\Omega \times \left(\frac{ {{rest}} }{ {{d}}\times10^{-3} } - 1\right) \approx {{RM:3}}\,\text{M}\Omega$$
+
+  Clean, dry connectors measure in the gigohms, so a reading anywhere near this limit already says that water has got in.
+```
+
 ## Thévenin's theorem
 
 Now for the thing I promised at the start, which I still find a little surprising. Take any network of resistors and sources, as tangled as you like, and pick two of its terminals. What does the network look like to whatever we connect there?
@@ -215,11 +301,31 @@ Linearity says it isn't. Imagine the load replaced by a test source that draws a
 
 For the first piece, switch the test current off. Then $I = 0$, the terminals are open, and the network's own sources produce some voltage across them. That's the open-circuit voltage, $V_{\text{oc}}$.
 
-For the second piece, switch the network's sources off and leave the test current on. What's left inside is nothing but resistors, and from the outside a network of resistors is just one resistance, the one you'd measure looking into the terminals. Call it $R_{\text{th}}$. Drawing $I$ out through it lowers the terminal voltage by $R_{\text{th}}I$, which is [[ohms-law|Ohm's law]].
+For the second piece, switch the network's sources off and leave the test current on. What's left inside is nothing but resistors, and from the outside a network of resistors is just one resistance, the one you'd measure looking into the terminals. Call it $R_{\text{th}}$.
 
-Add the two pieces:
+:::think
+What does the current $I$, drawn out through that one resistance, do to the terminal voltage by itself? Get its sign right, and then add the two pieces.
+
+```formula
+lhs: V
+answer: Voc - Rth * I
+vars: [Voc, Rth, I]
+symbols: {Voc: 'V_{\text{oc}}', Rth: 'R_{\text{th}}'}
+catch:
+  - answer: Voc + Rth * I
+    say: With that sign, the harder you load the network, the higher its voltage climbs. Which way does current run through a resistor, uphill or downhill?
+  - answer: -Rth * I
+    say: That's the second piece. The network's own sources are still there.
+  - answer: Rth * I
+    say: That's the size of the second piece. Does it raise the terminals or lower them? And the first piece has to be added.
+```
+
+---
+
+The current runs out through $R_{\text{th}}$ to get to the terminal, and current runs downhill in a resistor, so with the sources off the terminal sits $R_{\text{th}}I$ *below* zero, by [[ohms-law|Ohm's law]]. The second piece is $-R_{\text{th}}I$, and the sum is
 
 $$V = V_{\text{oc}} - R_{\text{th}}\,I$$
+:::
 
 That's a straight line in the $(I, V)$ plane, and two numbers fix it. Now think of the simplest thing that has the same line. A battery of voltage $V_{\text{oc}}$ in series with a resistor $R_{\text{th}}$ does: with no current its terminals show $V_{\text{oc}}$, and a current $I$ drops $R_{\text{th}}I$ across the resistor. A load only ever experiences the network through the voltage and current at the terminals, so if the two obey the same line, no load can tell them apart.
 
@@ -283,6 +389,40 @@ solution: |
   $$V_L = {{Vth:4}} \times \frac{ {{RL}} }{ {{RL}} + {{Rth:4}} } \approx {{VL:3}}\,\text{V}$$
 ```
 
+```problem
+id: short-and-open
+level: 2
+params:
+  Voc: {range: [2.8, 4.8], step: 0.1}
+  Isc: {range: [0.6, 2.4], step: 0.05}
+  Ra: {choice: [22, 33, 47]}
+  Rb: {choice: [10, 15, 27]}
+derived:
+  Rth: Voc / Isc
+  Rl: Ra * Rb / (Ra + Rb)
+  V: Voc * Rl / (Rl + Rth)
+  low: 100 * (1 - V / Voc)
+prompt: |
+  A pressure sensor has turned up without its data sheet. On the bench, at a steady pressure, a $10\,\text{M}\Omega$ voltmeter across its output reads ${{Voc:.1f}}\,\text{V}$. Then somebody picks up the meter with the red lead still in the mA jack and touches it to the same two terminals. This time nothing blows, and it reads ${{Isc:.2f}}\,\text{mA}$.
+
+  In the rocket, two boxes will be connected to that output side by side: a recorder with an input resistance of ${{Ra}}\,\text{k}\Omega$, and a telemetry unit with ${{Rb}}\,\text{k}\Omega$. What voltage will they see at that same pressure? (Take whatever is inside the sensor to be sources and resistors.)
+answer: V
+unit: V
+hints:
+  - An ammeter is almost a wire. So what two facts about the sensor do you have?
+  - What does a network look like from two of its terminals?
+solution: |
+  You can't see inside the sensor, and you don't need to. From its two terminals it's one source behind one resistance, and the two readings give you both. The voltmeter draws next to nothing, so it read the open-circuit voltage. The ammeter is nearly a wire, so by accident somebody has measured the short-circuit current:
+
+  $$R_{\text{th}} = \frac{V_{\text{oc}}}{I_{\text{sc}}} = \frac{ {{Voc:.1f}}\,\text{V} }{ {{Isc:.2f}}\,\text{mA} } \approx {{Rth}}\,\text{k}\Omega$$
+
+  The two boxes are in parallel, so together they load it with ${{Ra}} \parallel {{Rb}} \approx {{Rl}}\,\text{k}\Omega$, and that forms a divider with $R_{\text{th}}$:
+
+  $$V = {{Voc:.1f}} \times \frac{ {{Rl}} }{ {{Rl}} + {{Rth}} } \approx {{V:3}}\,\text{V}$$
+
+  That's ${{low:2}}\,\%$ low, so both boxes would report a pressure that's wrong by a good deal. They need a buffer in front of them, or a calibration done with both of them connected.
+```
+
 ## A battery as a Thévenin source
 
 The Thévenin equivalent you'll meet most often is a battery, and it's the one we began with. Every cell behaves like an ideal voltage $E$ behind an [[internal-resistance]] $R_{\text{int}}$, so when it delivers a current $I$ its terminal voltage is $E - IR_{\text{int}}$. That's the Thévenin line again, with $E$ as $V_{\text{oc}}$.
@@ -305,7 +445,31 @@ $$\begin{aligned} \frac{dP_L}{dR_L} &= \frac{E^2}{(R_L + R_{\text{int}})^2} - \f
 
 This is zero when the numerator is, $(R_L + R_{\text{int}}) - 2R_L = 0$, so $R_L = R_{\text{int}}$.
 
-At that point the two resistances split $E$ evenly, so the terminal voltage is $E/2$. The current is $E/2R_{\text{int}}$, half of the short-circuit current $E/R_{\text{int}}$. Multiply them and $P_{\max} = E^2/4R_{\text{int}}$, where the 4 is the two halves. For 3.7 V and 50 mΩ that's $3.7^2/(4 \times 0.05) = 68\,\text{W}$. The simulator showed 67 W, a bit less because its load is 51 mΩ and the switch has a small resistance of its own.
+:::think
+So what's the most power this source can give to any load at all?
+
+```formula
+lhs: P_{\max}
+answer: E^2 / (4 * Rint)
+vars: [E, Rint]
+symbols: {Rint: 'R_{\text{int}}'}
+catch:
+  - answer: E^2 / Rint
+    say: That's a dead short, and all of that heat is inside the cell. What are the voltage and the current when the load is matched?
+  - answer: E^2 / (2 * Rint)
+    say: That's everything the cell gives out. The load gets only its share.
+```
+
+---
+
+At that point the two resistances split $E$ evenly, so the terminal voltage is $E/2$. The current is $E/2R_{\text{int}}$, half of the short-circuit current $E/R_{\text{int}}$. Multiply them and
+
+$$P_{\max} = \frac{E^2}{4R_{\text{int}}}$$
+
+where the 4 is the two halves.
+:::
+
+For 3.7 V and 50 mΩ that's $3.7^2/(4 \times 0.05) = 68\,\text{W}$. The simulator showed 67 W, a bit less because its load is 51 mΩ and the switch has a small resistance of its own.
 
 The same current flows through an equal resistance inside the source, so an equal power is spent there. Matching the load gets you the most power and an efficiency of only one half, which is a poor bargain for a battery.
 
@@ -337,6 +501,140 @@ solution: |
   Two practical points. Read the loaded voltage quickly, before the pack warms up and its chemistry shifts. And use as large a current as the pack safely allows, because the drop you're measuring is small and the meter's resolution is what limits the accuracy.
 ```
 
+```problem
+id: how-many-servos
+level: 2
+params:
+  E: {range: [7.6, 8.2], step: 0.05}
+  r: {range: [45, 90], step: 1}
+  I1: {range: [1.2, 1.8], step: 0.1}
+  Is: {range: [2, 3], step: 0.1}
+  Vmin: {choice: [6.8, 7]}
+derived:
+  I2: I1 + Is
+  V1: round(E - I1 * r / 1000, 3)
+  V2: round(E - I2 * r / 1000, 3)
+  dV: V1 - V2
+  R: dV / Is
+  RmO: 1000 * R
+  E1: V1 + I1 * R
+  Imax: (E1 - Vmin) / R
+  each: (Imax - I1) / Is
+  n: floor(each)
+require: [each > 1.15, each < 7.9, each - floor(each) > 0.15, each - floor(each) < 0.85]
+prompt: |
+  The rocket from the start of the lesson is on the bench. You'd like to know what its pack has inside it, but you can't take a reading with nothing connected, because the flight computer has to stay on. So you take two readings at the pack's terminals, with two different currents.
+steps:
+  - ask: |
+      With a current $I_1$ the terminals read $V_1$. With a larger current $I_2$ they read $V_2$. What's the pack's internal resistance?
+    lhs: R_{\text{int}}
+    answer: (V1 - V2) / (I2 - I1)
+    vars: {V1: [7.6, 8], V2: [7, 7.5], I1: [1, 2], I2: [3, 5]}
+    catch:
+      - {answer: (V1 - V2) / I2, say: "The pack was already delivering a current when you took the first reading."}
+      - {answer: (V2 - V1) / (I2 - I1), say: "That comes out negative. Which of the two voltages is the higher?"}
+      - {answer: (I2 - I1) / (V1 - V2), say: "Upside down. Check the units."}
+    hints:
+      - Write the pack's line, $V = E - IR_{\text{int}}$, twice. You don't know $E$, so get rid of it.
+    solution: |
+      Both readings lie on the pack's line, $V_1 = E - I_1R_{\text{int}}$ and $V_2 = E - I_2R_{\text{int}}$. Subtract the second from the first, and the unknown $E$ goes:
+
+      $$V_1 - V_2 = (I_2 - I_1)\,R_{\text{int}} \qquad\Longrightarrow\qquad R_{\text{int}} = \frac{V_1 - V_2}{I_2 - I_1}$$
+  - ask: |
+      The computer and the video transmitter by themselves draw ${{I1:.1f}}\,\text{A}$, and the terminals read ${{V1:.3f}}\,\text{V}$. Then you hold one fin so that its servo stalls. The current goes up to ${{I2:.1f}}\,\text{A}$ and the terminals drop to ${{V2:.3f}}\,\text{V}$. What's the internal resistance, in milliohms?
+    answer: RmO
+    unit: mΩ
+    tolerance: 0.03
+    solution: |
+      $$R_{\text{int}} = \frac{ {{V1:.3f}} - {{V2:.3f}} }{ {{I2:.1f}} - {{I1:.1f}} } = \frac{ {{dV:.3f}}\,\text{V} }{ {{Is:.1f}}\,\text{A} } \approx {{RmO:3}}\,\text{m}\Omega$$
+  - ask: |
+      The computer resets if the pack's terminals fall below ${{Vmin:.1f}}\,\text{V}$. Every stalled servo takes as much current as the one you held. How many could stall at the same moment without resetting the computer? (Go by what the pack can stand, even if that's more servos than the rocket has.)
+    answer: n
+    abs: 0.1
+    hints:
+      - What current brings the terminals down to the limit? The computer and the transmitter take some of it.
+      - Your two readings give you $E$ as well.
+    solution: |
+      Run the line back to zero current for the pack's $E$, which is ${{V1:.3f}} + {{I1:.1f}} \times {{R}} \approx {{E1:.2f}}\,\text{V}$. The terminals reach ${{Vmin:.1f}}\,\text{V}$ when
+
+      $$I = \frac{ {{E1:.2f}} - {{Vmin:.1f}} }{ {{R}} } \approx {{Imax:3}}\,\text{A}$$
+
+      The computer and the transmitter take ${{I1:.1f}}\,\text{A}$ of that, and the rest is enough for ${{each:3}}$ servos at ${{Is:.1f}}\,\text{A}$ each. So ${{n}}$ of them may stall together.
+
+      This rocket has four, and at launch they can all move at once. If your number is below four you know why it resets on the pad. If it's only just four or five I still wouldn't fly it, because the pack's voltage falls as it runs down, and its resistance goes up in the cold.
+```
+
+```problem
+id: hot-wire-cutter
+level: 3
+params:
+  r: {range: [1.5, 2.2], step: 0.1}
+  P: {range: [5, 8], step: 0.5}
+  w: {range: [40, 80], step: 5}
+derived:
+  b: 81 / P - 2 * r
+  disc: b^2 - 4 * r^2
+  big: (b + sqrt(disc)) / 2
+  small: (b - sqrt(disc)) / 2
+  cm: 100 * big / w
+  cms: 100 * small / w
+  Vbig: 9 * big / (big + r)
+  Vsmall: 9 * small / (small + r)
+require: [disc > 1, Vbig > 5.4]
+prompt: |
+  A small rocket lets go of its parachute line by melting it. A piece of resistance wire is wound around the line and connected across a 9 V battery, and it has to give off ${{P}}\,\text{W}$ to do the job.
+
+  The battery is at $9.0\,\text{V}$ with nothing connected, and it has ${{r:.1f}}\,\Omega$ inside it. The wire comes on a reel, at ${{w}}\,\Omega$ per meter. The same battery also runs the altimeter, which stops working if its supply falls below $5\,\text{V}$.
+
+  How long a piece do you cut, in centimeters?
+answer: cm
+unit: cm
+tolerance: 0.03
+hints:
+  - Write the power in the wire in terms of its resistance. The battery's own resistance is in the loop too.
+  - You'll get a quadratic. What does each of its two answers do to the battery's terminals?
+solution: |
+  The wire, $R$, and the battery's own ${{r:.1f}}\,\Omega$ are in one loop, so the current is $9/(R + {{r:.1f}})$ and the wire gets $I^2R$. We want that to be ${{P}}\,\text{W}$:
+
+  $$\frac{81\,R}{(R + {{r:.1f}})^2} = {{P}}$$
+
+  Multiply out and divide by ${{P}}$, and it's a quadratic, $R^2 - {{b}}\,R + {{r:.1f}}^2 = 0$. Its two solutions are
+
+  $$R \approx {{big}}\,\Omega \qquad\text{and}\qquad R \approx {{small}}\,\Omega$$
+
+  There are two because the power is zero for a short and zero for an open circuit, with a top in between, so every smaller power is reached once on the way up and once on the way down. Both wires get ${{P}}\,\text{W}$. They don't treat the battery alike. With the small one the terminals drop to $9 \times {{small}}/({{small}} + {{r:.1f}}) \approx {{Vsmall:2}}\,\text{V}$, the altimeter goes dead, and most of the heat is inside the battery. With the large one they stay at ${{Vbig:2}}\,\text{V}$. So cut the long piece:
+
+  $$\frac{ {{big}}\,\Omega }{ {{w}}\,\Omega/\text{m} } \times 100 \approx {{cm:3}}\,\text{cm}$$
+
+  Then test it with a battery that's cold and half used, because the resistance inside it will have gone up.
+```
+
+```problem
+id: stop-the-resets
+type: self
+level: 3
+prompt: |
+  A rocket's flight computer resets whenever all four servos move. You've measured this much:
+
+  - The pack reads $8.1\,\text{V}$ when almost no current is flowing.
+  - With all four servos straining, the current from the pack is $10\,\text{A}$, and the voltage at the *computer's* supply pins is $6.6\,\text{V}$. It needs $6.8\,\text{V}$.
+  - The pack's label gives its internal resistance as $40\,\text{m}\Omega$.
+  - From the pack, one pair of wires runs through a connector and a switch to the board that feeds the computer and the servos.
+
+  A colleague wants to order an expensive pack with half the internal resistance. Write your recommendation. Say what the new pack would do for the voltage at the computer, with a number, what you'd do instead and what voltage that would give, and one measurement that would show whether you're right before anybody spends money.
+rubric:
+  - The pack accounts for only 0.4 V of the 1.5 V that's lost. The other 1.1 V, or about 110 mΩ, is in the shared wires, connector and switch
+  - A 20 mΩ pack gives back 0.2 V, which brings the computer to 6.8 V and leaves no margin
+  - Gives the computer its own pair of wires from the pack's terminals (or shortens and thickens the shared path), and predicts about 7.7 V there
+  - Measures the voltage at the pack's own terminals with the servos straining. It should read about 7.7 V
+solution: |
+  "I wouldn't order the pack yet. We lose $8.1 - 6.6 = 1.5\,\text{V}$ at 10 A, so there are $150\,\text{m}\Omega$ between the source inside the pack and the computer. The pack is 40 of those and takes $0.4\,\text{V}$. The other $110\,\text{m}\Omega$, and $1.1\,\text{V}$, must be in the wires, the connector and the switch. A pack with half the resistance gives back $10 \times 0.02 = 0.2\,\text{V}$. That puts the computer at $6.8\,\text{V}$, exactly on its limit.
+
+  "The trouble is that the computer shares those $110\,\text{m}\Omega$ with the servos, so it feels their current. Give it a separate pair of thin wires, straight from the pack's terminals. Its own current is small and drops next to nothing in them, so it would see what the terminals have, about $8.1 - 0.4 = 7.7\,\text{V}$, with the servos straining as hard as they like. The servos go on losing their 1.1 V, and I'd still find out where, because at 10 A that's 11 W of heat, and a connector may be cooking.
+
+  "To check, put a meter right on the pack's terminals and strain the servos. I expect about $7.7\,\text{V}$. If it reads close to $6.6\,\text{V}$, I'm wrong, the pack is far worse than its label, and you should order the new one."
+```
+
 ## Input and output impedance, and the bridge
 
 Thévenin's theorem turns every connection between two circuits into the same picture. Whatever is doing the driving is a source $V_{\text{th}}$ behind some resistance, which we call its [[output-impedance]] $R_{\text{out}}$. Whatever is being driven is a load of some resistance, its [[input-impedance]] $R_{\text{in}}$. The two make a divider, and the load sees
@@ -353,11 +651,35 @@ $$V_a = V_s\,\frac{R_2}{R_1 + R_2}, \qquad V_b = V_s\,\frac{R_T}{R_3 + R_T}$$
 
 and the output is the difference of the two. The fractions are equal when the ratios match, $R_1/R_2 = R_3/R_T$. Then the bridge is **balanced** and the output is exactly zero, and it's zero whatever the supply voltage is, since both midpoints are the same fraction of the same $V_s$.
 
-Now let the sensor change a little. Say all four arms are equal to $R$ and the sensor becomes $R(1 + \Delta)$. Its divider fraction is
+Now let the sensor change a little. Say all four arms are equal to $R$ and the sensor becomes $R(1 + \Delta)$. The fixed side stays at exactly half the supply.
+
+:::think
+Find the midpoint of the sensor's side, and then the size of the output when $\Delta$ is small. Keep only the first power of $\Delta$.
+
+```formula
+lhs: V_b - V_a
+answer: Vs * D / 4
+vars: [Vs, D]
+symbols: {Vs: V_s, D: \Delta}
+catch:
+  - answer: Vs * D / (2 * (2 + D))
+    say: That's exact, and you're nearly there. Now let Δ be small compared with 2.
+  - answer: Vs * D / 2
+    say: The sensor is in the bottom of its fraction too, so the total resistance has gone up as well.
+  - answer: Vs / 2 + Vs * D / 4
+    say: That's the midpoint of the sensor's side. Take off the fixed side.
+```
+
+---
+
+The sensor's divider fraction is
 
 $$\begin{aligned} \frac{R(1 + \Delta)}{R + R(1 + \Delta)} &= \frac{1 + \Delta}{2 + \Delta} = \frac12\cdot\frac{1 + \Delta}{1 + \Delta/2} \\[6pt] &\approx \frac12\,(1 + \Delta)\left(1 - \frac{\Delta}{2}\right) \\[6pt] &\approx \frac12 + \frac{\Delta}{4} \end{aligned}$$
 
-where I've used $1/(1+x) \approx 1 - x$ for small $x$ and dropped the $\Delta^2$ term. The fixed side is still at exactly $\tfrac12$, so the output has a size of about $V_s\,\Delta/4$. It's proportional to the fractional change in the sensor and to the supply, and it's centered on zero, so an amplifier can magnify it without magnifying any 2.5 V along with it.
+where I've used $1/(1+x) \approx 1 - x$ for small $x$ and dropped the $\Delta^2$ term. The fixed side is still at exactly $\tfrac12$, so the output has a size of about $V_s\,\Delta/4$.
+:::
+
+So the output is about $V_s\,\Delta/4$. It's proportional to the fractional change in the sensor and to the supply, and it's centered on zero, so an amplifier can magnify it without magnifying any 2.5 V along with it.
 
 ::widget{name="circuit-lab" circuit="wheatstone-bridge"}
 
@@ -409,6 +731,101 @@ solution: |
   A single divider's midpoint sits near half the supply, and the signal is a change of millivolts on top of that. To resolve it you'd have to measure 2.5 V to a precision of microvolts, and any change in the supply voltage would look exactly like strain.
 
   The bridge subtracts a matching fixed divider, so the output is near zero and contains only the change, which an [[instrumentation-amplifier]] can then amplify a thousandfold. At balance the output is zero whatever the supply is, so supply drift largely cancels. And if you put an identical but unstrained gauge in the neighboring arm, the two gauges respond to temperature together and that cancels as well.
+```
+
+```problem
+id: finish-the-loaded-bridge
+level: 2
+params:
+  Vs: {choice: [3.3, 5, 10]}
+  pct: {range: [10, 40], step: 5}
+  Rm: {choice: [1.5, 2, 3, 5]}
+derived:
+  RT: 1 + pct / 100
+  g: 1 / Rm
+  ga: 2 + g
+  gb: 1 + 1 / RT + g
+  det: ga * gb - g^2
+  Va: Vs * (gb + g) / det
+  Vb: Vs * (ga + g) / det
+  out: 1000 * (Vb - Va)
+  open: 1000 * Vs * (RT / (1 + RT) - 0.5)
+prompt: |
+  This one is half done, and you finish it.
+
+  A Wheatstone bridge has a ${{Vs}}\,\text{V}$ supply, three arms of $1\,\text{k}\Omega$, and a sensor of ${{RT}}\,\text{k}\Omega$ as the lower arm on the right. Somebody has connected an old moving-needle indicator across the middle, from midpoint a on the left to midpoint b on the right, and its resistance is only ${{Rm}}\,\text{k}\Omega$. You want to know what it will show.
+
+  With the indicator in place no two resistors are in series or in parallel, so there's nothing to merge.
+
+  **First,** the currents leaving node a, in milliamps, with the resistances in kilohms:
+
+  $$\frac{V_a - {{Vs}} }{1} + \frac{V_a}{1} + \frac{V_a - V_b}{ {{Rm}} } = 0$$
+
+  **Second,** the same at node b:
+
+  $$\frac{V_b - {{Vs}} }{1} + \frac{V_b}{ {{RT}} } + \frac{V_b - V_a}{ {{Rm}} } = 0$$
+
+  **Third,** finish it. What's the voltage across the indicator, $V_b - V_a$, in millivolts? (The two are close together, so keep five figures until you've subtracted.)
+answer: out
+unit: mV
+tolerance: 0.03
+hints:
+  - Collect the terms first. Each equation has a multiple of $V_a$ and a multiple of $V_b$ on the left and the supply on the right.
+  - Solve one equation for $V_a$ and put it into the other, or use Cramer's rule.
+solution: |
+  Collect the terms. In each equation the node's own voltage is multiplied by the total conductance at that node, and the other one by minus the conductance of the indicator, $1/{{Rm}} \approx {{g}}$:
+
+  $$\begin{bmatrix} {{ga:5}} & -{{g:5}} \\ -{{g:5}} & {{gb:5}} \end{bmatrix} \begin{bmatrix} V_a \\ V_b \end{bmatrix} = \begin{bmatrix} {{Vs}} \\ {{Vs}} \end{bmatrix}$$
+
+  The determinant is ${{ga:5}} \times {{gb:5}} - {{g:5}}^2 \approx {{det:5}}$, and Cramer's rule gives
+
+  $$V_a = \frac{ {{Vs}} \times ({{gb:5}} + {{g:5}})}{ {{det:5}} } \approx {{Va:5}}\,\text{V}, \qquad V_b = \frac{ {{Vs}} \times ({{ga:5}} + {{g:5}})}{ {{det:5}} } \approx {{Vb:5}}\,\text{V}$$
+
+  So the indicator has $V_b - V_a \approx {{out:3}}\,\text{mV}$ across it.
+
+  With nothing connected across the middle the two midpoints would be ${{open:3}}\,\text{mV}$ apart, so the indicator has pulled its own reading down by loading the bridge. An amplifier with an input of many megohms wouldn't.
+```
+
+```problem
+id: display-reads-wrong
+level: 3
+params:
+  T0: {range: [-80, 120], step: 5}
+  Vs: {choice: [2.5, 3.3, 5]}
+derived:
+  x: 0.00385 * T0
+  V: round(1000 * Vs * x / (2 * (2 + x)), 1)
+  Td: 4 * V / 1000 / Vs / 0.00385
+  D: 0.00385 * Td
+  xt: 2 * D / (2 - D)
+  T: xt / 0.00385
+  off: Td - T
+require: abs(T0) >= 40
+prompt: |
+  A tank thermometer is a Pt1000, $1{,}000\,\Omega$ at $0\,^\circ\text{C}$ and $3.85\,\Omega$ more for each degree. It's one arm of a bridge whose other three arms are $1{,}000\,\Omega$, on ${{Vs}}\,\text{V}$. The display takes the bridge's output $V$, positive when the sensor is above $1{,}000\,\Omega$, and works out
+
+  $$T = \frac{4V}{V_s \times 0.00385}$$
+
+  In a test near freezing it agreed with a reference thermometer to a tenth of a degree. Now the bridge puts out ${{V:.1f}}\,\text{mV}$, the display says ${{Td:.1f}}\,^\circ\text{C}$, and the reference thermometer says something else. The wiring and the sensor have been checked, and they're fine.
+
+  What is the temperature of the tank?
+answer: T
+unit: °C
+abs: 0.8
+hints:
+  - Where does the display's formula come from, and what was assumed on the way to it?
+  - The formula keeps the first power of a small quantity, as in [the approximations lesson](lesson:approximations). How small is it here?
+  - Go back to the sensor's divider fraction, before anything was dropped, and solve that for the resistance.
+solution: |
+  The display's formula is $V = V_s\,\Delta/4$ turned around, and that holds only while $\Delta$, the fractional change in the sensor, is small. Near freezing it was. Here ${{Td:.1f}}$ degrees would already mean a $\Delta$ of ${{D:3}}$, and that isn't small enough to drop its square. So go back to the step before the approximation:
+
+  $$\frac{V}{V_s} = \frac{1 + \Delta}{2 + \Delta} - \frac12 = \frac{\Delta}{2(2 + \Delta)}$$
+
+  Write $D$ for $4V/V_s$, which is the display's idea of $\Delta$, about ${{D:4}}$. Then $D(2 + \Delta) = 2\Delta$, and
+
+  $$\Delta = \frac{2D}{2 - D} \approx {{xt:4}}, \qquad T = \frac{ {{xt:4}} }{0.00385} \approx {{T:3}}\,^\circ\text{C}$$
+
+  The display is ${{off:.1f}}$ degrees out. It always reads low, too cool for a warm tank and too cold for a cold one, because the output of a bridge isn't a straight line. The cure costs nothing: put the exact formula in the display.
 ```
 
 :::recap

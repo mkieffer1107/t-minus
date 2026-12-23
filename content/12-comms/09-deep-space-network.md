@@ -2,17 +2,26 @@
 id: deep-space-network
 title: The Deep Space Network
 summary: How three ground stations, with dishes up to 70 m across and receivers cooled to within about 15 kelvin of absolute zero, talk to and track spacecraft across the solar system.
-minutes: 34
+minutes: 95
 prereqs:
   - link-budget
   - error-correction
 exercises:
   - link-budget
+  - vectors-kinematics
 objectives:
-  - Explain where the DSN's very high receive sensitivity comes from
-  - Compute how the data rate falls with distance
-  - Explain two-way Doppler and ranging as navigation measurements
-  - Compute the light-time delay and say what it means for how a mission is run
+  - Work out a receiving station's sensitivity from its dishes and its noise, and say which part of the chain sets it
+  - Compute how the data rate falls with distance, and how much data that leaves you with
+  - Turn a two-way Doppler shift, a round-trip time or a delta-DOR delay into a speed, a distance or a position, and say which motion each one misses
+  - Compute the light-time delay and decide what a spacecraft has to do without the ground
+practice:
+  - spare-amplifier
+  - which-station
+  - last-years
+  - empty-the-recorder
+  - short-burn
+  - delta-dor-error
+  - watch-the-burn
 terms:
   - deep-space-network
   - low-noise-amplifier
@@ -79,9 +88,33 @@ How can a whole receiving system be as cold as 20 K, when the dish stands out in
 
 Most of those lines are set by nature or by the shape of the dish. The one an engineer can go after directly is the amplifier, and it decides the matter. The [[low-noise-amplifier|low-noise amplifier]] (LNA) sits at the very front of the receiving chain. Why should the first stage matter so much more than the ones after it?
 
-Suppose the LNA has gain $G_1$ and adds noise equivalent to a temperature $T_1$ at its input, and the stage after it adds $T_2$ at *its* input. By the time anything reaches the second stage, the signal has been amplified $G_1$ times, and so has all the noise that came in with it. The second stage's own noise hasn't been amplified at all. Compared with the signal it's $G_1$ times less important than it would be if that stage sat right at the antenna, so if we refer everything back to the antenna, the two stages together add
+Suppose the LNA has gain $G_1$ and adds noise equivalent to a temperature $T_1$ at its input, and the stage after it adds $T_2$ at *its* input. We'd like one temperature for the pair, so that it can go into the table next to the sky and the feed. That means asking what a single source of noise at the antenna would have to be, with two noiseless stages behind it, to leave the same noise at the far end.
 
-$$T_1 + \frac{T_2}{G_1}$$
+:::think
+Find that temperature $T$. It helps to stand at the input of the second stage and add up the noise that's there.
+
+```formula
+lhs: T
+answer: T1 + T2 / G1
+vars: [T1, T2, G1]
+symbols: {T1: T_1, T2: T_2, G1: G_1}
+catch:
+  - answer: T1 + T2
+    say: The second stage's noise comes in behind the amplifier, and a source at the antenna sits in front of it. What does the amplifier do to one and not to the other?
+  - answer: G1 * T1 + T2
+    say: That's the noise at the input of the second stage. Now carry it back to the antenna.
+  - answer: T1 + G1 * T2
+    say: This says that a stronger amplifier makes the second stage's noise matter more. Which way should it go?
+```
+
+---
+
+At the input of the second stage there's the LNA's noise, amplified, which is $G_1T_1$, and the second stage's own, $T_2$, which hasn't been amplified at all. A source $T$ at the antenna would arrive there as $G_1T$, so to do the same job it needs
+
+$$G_1T = G_1T_1 + T_2 \qquad\Longrightarrow\qquad T = T_1 + \frac{T_2}{G_1}$$
+
+The second stage's noise counts $G_1$ times less than it would if that stage sat right at the antenna, because by the time it comes in, the signal is already $G_1$ times bigger.
+:::
 
 Put numbers in. An LNA gain of a thousand or so is ordinary, and a later stage at several hundred kelvin, say $T_2 = 300\,\text{K}$, then adds $300/1{,}000 = 0.3\,\text{K}$, well under a kelvin. So the LNA sets the noise of the whole receiver, and it's the part worth cooling. DSN receivers use transistor amplifiers cooled to roughly 10 to 20 K by closed-cycle helium refrigerators; in the past they used masers, cooled to a few kelvin. The noise from the sky is a floor that no receiver can get below, and the cooled amplifier brings everything else down to about the same size.
 
@@ -115,12 +148,68 @@ solution: |
   The rate goes as $1/T_{\text{sys}}$, so it falls by the ratio of the two temperatures. In decibels, $\Delta = 10\log_{10}(T_{\text{rain}}/T_{\text{clear}}) = 10\log_{10}({{t2}}/{{t1}}) = {{loss:3}}\,\text{dB}$. That leaves the link ${{keep:3}}\%$ of its clear-sky rate.
 ```
 
+```problem
+id: spare-amplifier
+level: 1
+params:
+  R: {choice: [60, 80, 120, 150, 200]}
+  Ta: {range: [10, 14], step: 1}
+  T1: {range: [5, 9], step: 1}
+  T2: {range: [400, 900], step: 50}
+  gb: {range: [14, 19], step: 1}
+derived:
+  a1: T2 / 10 ^ 3.5
+  told: Ta + T1 + a1
+  k: 10 ^ (gb / 10)
+  a2: T2 / k
+  tnew: Ta + T1 + a2
+  rate: R * told / tnew
+prompt: |
+  This one is half done, and you finish it.
+
+  A 34 m station is taking ${{R}}\,\text{kbit/s}$ from a Mars orbiter, and that's as fast as the link will go. The sky and the dish send ${{Ta}}\,\text{K}$ of noise into the receiver. The cooled amplifier at the front adds ${{T1}}\,\text{K}$ and has a gain of $35\,\text{dB}$, and behind it stands an ordinary receiver that adds ${{T2}}\,\text{K}$ at its own input.
+
+  Then the amplifier fails. The spare is just as quiet, but it has a gain of only ${{gb}}\,\text{dB}$. How fast can the orbiter send until the good one is repaired?
+
+  **First,** a gain of $35\,\text{dB}$ is a factor of $10^{3.5} \approx 3{,}160$. Seen from the antenna, the ordinary receiver used to add ${{T2}}/3{,}160 \approx {{a1:2}}\,\text{K}$, and the whole system stood at ${{told:.1f}}\,\text{K}$.
+
+  **Second,** the spare's ${{gb}}\,\text{dB}$ is a factor of ${{k}}$.
+
+  **Third,** find where the system temperature stands now, and what that does to the rate.
+answer: rate
+unit: kbit/s
+hints:
+  - Three things add up in the system temperature, and the spare has changed only one of them.
+  - The rate goes as $G/T_{\text{sys}}$, and the dish hasn't changed.
+solution: |
+  With the spare in place the ordinary receiver adds ${{T2}}/{{k}} \approx {{a2}}\,\text{K}$ at the antenna, so
+
+  $$T_{\text{sys}} = {{Ta}} + {{T1}} + {{a2}} \approx {{tnew}}\,\text{K}$$
+
+  The dish and the spacecraft are the same as before, so the rate goes as $1/T_{\text{sys}}$:
+
+  $$ {{R}} \times \frac{ {{told:.1f}} }{ {{tnew}} } \approx {{rate:3}}\,\text{kbit/s}$$
+
+  The spare is as quiet as the amplifier it replaces, and the station still got worse. A front amplifier has two jobs. It mustn't add much noise of its own, and it has to lift the signal clear of the noise behind it.
+```
+
 ## When one dish is not enough: arraying
 
 For the farthest spacecraft even a 70 m dish doesn't collect enough. Rather than build a bigger one, the DSN can listen with several at once and add what they hear, which is called [[antenna-arraying|arraying]]. Every dish receives the same waveform from the spacecraft, arriving at slightly different times because the dishes are in different places. Delay each signal to make up the difference, line up the phases, and the spacecraft's waveform from every dish can be added *coherently*, with the voltages in step. The noise is another matter. Each dish's noise is independent of the others', so no delay lines it up, and it adds only in power.
 
 :::think
-Take $N$ equal dishes, each delivering a signal voltage $V$ and a noise power $P_n$. Add their outputs with the signals in step. How many times better is the signal-to-noise ratio than one dish gives?
+Take $N$ equal dishes, each delivering a signal voltage $V$ and a noise power $P_n$. Add their outputs with the signals in step. How many times better is the ratio of signal power to noise power than one dish gives?
+
+```formula
+lhs: \frac{(S/N)_{\text{array}}}{(S/N)_{\text{one}}}
+answer: N
+vars: [N]
+catch:
+  - answer: N ^ 2
+    say: That's what happens to the signal's power. The noise has grown too.
+  - answer: sqrt(N)
+    say: That's the ratio of the voltages. You want the ratio of the powers.
+```
 
 ---
 
@@ -162,6 +251,64 @@ solution: |
   Sensitivity goes with collecting area, and area with $D^2$, so compare the total area with the 70 m dish's: $(70^2 + {{n}}\times34^2)/70^2 = {{ratio:4}}$.
 
   In decibels that's $10\log_{10}({{ratio:4}}) = {{G:3}}\,\text{dB}$.
+```
+
+```problem
+id: which-station
+level: 3
+params:
+  R: {range: [800, 1600], step: 100}
+  n: {choice: [2, 3]}
+  A: {range: [0.1, 0.5], step: 0.05}
+  h1: {range: [6, 8], step: 0.5}
+  h2: {range: [5, 8], step: 0.5}
+derived:
+  Tr: round(20 + 275 * (1 - 10 ^ (-A / 10)))
+  att: 10 ^ (-A / 10)
+  fa: att * 20 / Tr
+  fb: n * 34 ^ 2 / 70 ^ 2
+  ra: R * fa
+  rb: R * fb
+  da: ra * h1 * 3600 / 1e6
+  db: rb * h2 * 3600 / 1e6
+  gain: db - da
+require: abs(gain) > 1.2
+prompt: |
+  A Mars orbiter has a full recorder, and you're booking tonight's pass. In clear weather, with the system at $20\,\text{K}$, a 70 m dish can take ${{R}}\,\text{kbit/s}$ from it. Two bookings are open.
+
+  | | Canberra | Goldstone |
+  |:--|:--:|:--:|
+  | Antennas | one 70 m | ${{n}}$ × 34 m, arrayed |
+  | Time on the spacecraft | ${{h1}}\,\text{h}$ | ${{h2}}\,\text{h}$ |
+  | Weather | rain | clear |
+  | Signal lost in the rain | ${{A}}\,\text{dB}$ | none |
+  | System temperature | ${{Tr}}\,\text{K}$ | $20\,\text{K}$ |
+
+  The dishes are all equally efficient, the array combines without loss, and the orbiter will send as fast as the station can take it.
+
+  Which do you book? Answer with the extra data you'd get, in gigabits, by choosing Goldstone, and make it negative if Canberra brings down more.
+answer: gain
+unit: Gbit
+abs: 0.3
+hints:
+  - Turn each booking into a data rate first. You know one rate already, and what it was for.
+  - The rain does two separate things to the rate at Canberra.
+solution: |
+  What we want is data, a rate times a time, so we need the rate at each station. The one we're given is for a dry 70 m dish at $20\,\text{K}$, and everything can be compared with that.
+
+  At Canberra the dish is right but the rain weakens the signal by ${{A}}\,\text{dB}$, a factor of ${{att:4}}$, and raises the noise from 20 to ${{Tr}}\,\text{K}$:
+
+  $$ {{R}} \times {{att:4}} \times \frac{20}{ {{Tr}} } \approx {{ra}}\,\text{kbit/s}$$
+
+  Over ${{h1}}$ hours that's ${{da:.2f}}\,\text{Gbit}$.
+
+  At Goldstone the noise is right but the area is smaller:
+
+  $$ {{R}} \times \frac{ {{n}} \times 34^2}{70^2} \approx {{rb}}\,\text{kbit/s}$$
+
+  Over ${{h2}}$ hours that's ${{db:.2f}}\,\text{Gbit}$.
+
+  So choosing Goldstone changes the night's data by about ${{gain:.2f}}\,\text{Gbit}$. Most of the damage at Canberra comes from the noise. A loss of ${{A}}\,\text{dB}$ sounds like nothing, and a receiver at room temperature would hardly notice, but this one is so cold that the glow of the rain swamps it.
 ```
 
 ## Rate falls as 1/r²
@@ -225,6 +372,125 @@ solution: |
   In decibels, the signal changes by $20\log_{10}({{r1}}/{{r2}}) = {{db:3}}\,\text{dB}$: negative when the spacecraft is farther away, positive when it's closer.
 ```
 
+```problem
+id: last-years
+level: 2
+params:
+  d: {range: [120, 175], step: 5}
+  v: {range: [3, 3.6], step: 0.1}
+  M: {range: [1, 2.6], step: 0.1}
+  P: {range: [220, 260], step: 5}
+  f: {range: [3.5, 4.5], step: 0.5}
+derived:
+  grow: 10 ^ (M / 20)
+  dmax: d * grow
+  yl: (dmax - d) / v
+  yp: (P - 200) / f
+  years: min(yl, yp)
+require: abs(yl - yp) > 1
+prompt: |
+  An old probe on its way out of the solar system is ${{d}}\,\text{AU}$ away and gets ${{v}}\,\text{AU}$ farther every year. It sends its data at $160\,\text{bit/s}$, the slowest rate its computer has, to a 70 m dish. The latest link budget for that rate closed with a margin of ${{M}}\,\text{dB}$.
+
+  Its radioisotope generator gives ${{P}}\,\text{W}$ today and loses ${{f}}\,\text{W}$ a year. With every instrument that can be spared switched off, the transmitter, the computer and the heaters still need $200\,\text{W}$.
+
+  The station's other dishes are busy with other missions, and nothing bigger is going to be built. For how many more years can we count on getting data from it?
+answer: years
+unit: years
+tolerance: 0.03
+hints:
+  - Two separate things are running out.
+  - A margin in decibels is a factor in received power. How much farther away can the probe be before that factor is used up?
+solution: |
+  Two things are running out, the signal and the electricity, and whichever goes first decides.
+
+  Take the signal. The margin is what [the link budget](lesson:link-budget) has left over, and the received power falls as $1/d^2$, so the distance can grow until $20\log_{10}(d_{\max}/d) = {{M}}$:
+
+  $$d_{\max} = {{d}} \times 10^{ {{M}}/20} \approx {{dmax}}\,\text{AU}$$
+
+  At ${{v}}\,\text{AU}$ a year that takes ${{yl:3}}$ years.
+
+  Now the electricity. There are ${{P}} - 200$ watts to lose, at ${{f}}\,\text{W}$ a year, so it lasts ${{yp:3}}$ years.
+
+  The smaller of the two is the answer, about ${{years:3}}$ years. If it's the signal that goes first, freeing another dish to array with the 70 m would buy more time. If it's the power, nothing on the ground will.
+```
+
+```problem
+id: empty-the-recorder
+level: 3
+params:
+  d0: {range: [30, 38], step: 1}
+  v: {range: [2.6, 3.2], step: 0.1}
+  R0: {range: [1.6, 3], step: 0.2}
+  M: {range: [40, 70], step: 5}
+  h: {choice: [10, 12]}
+  h2: {choice: [5, 6, 7]}
+  Y: {range: [2.5, 4], step: 0.5}
+derived:
+  r1: R0 * 1000 * h * 3600 * 365.25 / 1e9
+  r2: R0 * 1000 * h2 * 3600 * 365.25 / 1e9
+  top: M * d0
+  bot: r1 * d0 - M * v
+  T: top / bot
+  naive: M / r1
+  sent: r2 * d0 * Y / (d0 + v * Y)
+  left: max(M - sent, 0)
+  gap: M - sent
+require: [T < 4, abs(gap) > 2]
+prompt: |
+  A probe has just flown past a small body at the edge of the solar system, much as New Horizons did at Pluto in 2015. Its recorder is full, and it's still flying outward, so every day that you spend listening the link gets a little slower. We'll find out how long it takes to get the data home.
+steps:
+  - ask: |
+      Today the probe is at a distance $d_0$ and can send at a rate $R_0$. It moves away at a steady speed $v$. Suppose for the moment that it sends without a break. How much data $D$ has reached us after a time $T$?
+    lhs: D
+    answer: R0 * d0 * T / (d0 + v * T)
+    vars: {R0: [1, 10], d0: [10, 40], v: [1, 5], T: [1, 8]}
+    symbols: {R0: R_0, d0: d_0}
+    catch:
+      - {answer: R0 * T, say: "That would be right if the rate stayed where it is today."}
+      - {answer: R0 * T * (d0 / (d0 + v * T)) ^ 2, say: "That's the rate at the very end, used for the whole time. The rate was higher before that, so you'll have to add it up."}
+      - {answer: R0 * (d0 / (d0 + v * T)) ^ 2, say: "That's the rate at the time T. How much has come in up to then?"}
+    hints:
+      - Write the rate at a time $t$ first. The distance is then $d_0 + vt$.
+      - The integral of $1/(d_0 + vt)^2$ is $-\dfrac{1}{v\,(d_0 + vt)}$.
+    solution: |
+      At a time $t$ the distance is $d_0 + vt$, and the rate goes as one over its square, so it's $R_0\,d_0^2/(d_0 + vt)^2$. Add it up from 0 to $T$:
+
+      $$D = R_0 d_0^2\int_0^T\frac{dt}{(d_0 + vt)^2} = \frac{R_0d_0^2}{v}\left(\frac{1}{d_0} - \frac{1}{d_0 + vT}\right)$$
+
+      Put the bracket over one denominator and it's $vT/[d_0(d_0 + vT)]$, so the $v$ in front and one $d_0$ cancel:
+
+      $$D = \frac{R_0\,d_0\,T}{d_0 + vT}$$
+
+      For a short time that's just $R_0T$, as it should be. For a very long one it levels off at $R_0d_0/v$, so there's a limit to what this probe could ever send home.
+  - ask: |
+      The recorder holds ${{M}}\,\text{Gbit}$. The probe is at ${{d0}}\,\text{AU}$, receding at ${{v}}\,\text{AU}$ a year, and it can send ${{R0}}\,\text{kbit/s}$ today. The network can listen to it for ${{h}}$ hours a day. How many years until the recorder is empty?
+    answer: T
+    unit: years
+    tolerance: 0.03
+    hints:
+      - Use the average over a whole day for $R_0$, and turn it into gigabits a year.
+      - Then set $D$ equal to what the recorder holds and solve for $T$.
+    solution: |
+      Averaged over the day, ${{h}}$ hours at ${{R0}}\,\text{kbit/s}$ comes to ${{r1}}\,\text{Gbit}$ in a year of 365.25 days, at today's distance. Now turn the formula around. From $D\,(d_0 + vT) = R_0d_0T$,
+
+      $$T = \frac{D\,d_0}{R_0d_0 - D\,v} = \frac{ {{M}} \times {{d0}} }{ {{r1}} \times {{d0}} - {{M}} \times {{v}} } \approx {{T:3}}\,\text{years}$$
+
+      Had the probe stood still it would have been ${{naive:3}}$ years.
+  - ask: |
+      Before the plan is signed, the network says that other missions need the antennas, and you can have only ${{h2}}$ hours a day. The mission is paid for until ${{Y}}$ years after the flyby. How much data, in gigabits, will still be on the recorder when the money runs out? Answer 0 if everything gets home.
+    answer: left
+    unit: Gbit
+    abs: 0.7
+    hints:
+      - This time you know $T$ and want $D$.
+    solution: |
+      At ${{h2}}$ hours a day today's rate comes to ${{r2}}\,\text{Gbit}$ a year, so by the end
+
+      $$D = \frac{ {{r2}} \times {{d0}} \times {{Y}} }{ {{d0}} + {{v}} \times {{Y}} } \approx {{sent:3}}\,\text{Gbit}$$
+
+      could have been sent. The recorder holds ${{M}}\,\text{Gbit}$, so ${{left:3}}\,\text{Gbit}$ would be left on it. It's worth knowing that number before the first bit is sent, because then you can choose what goes first.
+```
+
 ## Doppler and ranging: the same signal is a ruler
 
 The link that carries the data also tells us where the spacecraft is. From the radio signal alone the DSN makes two measurements, one of how far away a probe is and one of how fast that distance is changing. Start with the second, which comes from the Doppler shift.
@@ -235,11 +501,34 @@ $$\Delta f \approx f\,\frac{v}{c}$$
 
 That's only the first-order term in $v/c$, but for a spacecraft $v/c$ is about $10^{-4}$ or less, so first order is all we need.
 
-To use that shift we'd have to know exactly what frequency the spacecraft sent, which is a lot to ask of the oscillator on board. [[doppler-tracking|Two-way tracking]] gets around this. The ground station transmits a carrier at frequency $f$, and the spacecraft's transponder locks onto it and sends it back (at a fixed turn-around ratio, which we'll ignore). The spacecraft is receding, so it hears the uplink already lowered, at $f(1 - v/c)$. It retransmits exactly that frequency, and because it's still receding, the station hears the downlink lowered once more:
+To use that shift we'd have to know exactly what frequency the spacecraft sent, which is a lot to ask of the oscillator on board. [[doppler-tracking|Two-way tracking]] gets around this. The ground station transmits a carrier at frequency $f$, and the spacecraft's transponder locks onto it and sends back whatever frequency it hears (at a fixed turn-around ratio, which we'll ignore).
+
+:::think
+The spacecraft is moving away at $v$. The station compares the carrier that comes back with the $f$ it sent. How far below $f$ is it, to first order in $v/c$?
+
+```formula
+lhs: \Delta f
+answer: 2 * f * v / c
+vars: [f, v, c]
+catch:
+  - answer: f * v / c
+    say: That's how much lower the spacecraft hears it. The signal still has to come home.
+  - answer: f * (1 - 2 * v / c)
+    say: That's the frequency that comes back. How far below f is it?
+  - answer: f * (1 - (1 - v / c) ^ 2)
+    say: That's right, and you've kept more than you need. Drop the square of v/c, which is a part in a hundred million.
+```
+
+---
+
+The spacecraft is receding, so it hears the uplink already lowered, at $f(1 - v/c)$. It retransmits exactly that frequency, and because it's still receding, the station hears the downlink lowered once more:
 
 $$f\left(1 - \frac{v}{c}\right)^2 = f\left(1 - \frac{2v}{c} + \frac{v^2}{c^2}\right) \approx f\left(1 - \frac{2v}{c}\right)$$
 
-The square of $v/c$ is a part in $10^8$, and we drop it. So the shift is applied twice, once on the uplink and once on the downlink:
+The square of $v/c$ is a part in $10^8$, and we drop it. So the shift is applied twice, once on the uplink and once on the downlink, and it comes to $\Delta f \approx 2fv/c$.
+:::
+
+Turn that around and the shift gives us the speed:
 
 $$\Delta f \approx \frac{2 f\,v}{c} \qquad\Longrightarrow\qquad v = \frac{c\,\Delta f}{2 f}$$
 
@@ -290,6 +579,46 @@ solution: |
   $$v = \frac{c\,\Delta f}{2f} = \frac{2.998\times10^{8} \times {{df}}}{2 \times {{fg}}\times10^{9}} \approx {{v:4}}\,\text{m/s}$$
 ```
 
+```problem
+id: short-burn
+level: 2
+params:
+  dvp: {range: [8, 20], step: 0.5}
+  ang: {range: [30, 60], step: 5}
+  k: {choice: [0.92, 0.94, 0.96, 1.03, 1.05]}
+  au: {choice: [0.8, 1.2, 1.6]}
+derived:
+  df: round(2 * 7.2e9 * dvp * k * cosd(ang) / 299792458, 1)
+  vl: df * 299792458 / (2 * 7.2e9)
+  cs: cosd(ang)
+  dva: vl / cs
+  short: dvp - dva
+prompt: |
+  A probe ${{au}}\,\text{AU}$ from the Earth has fired its engine to correct its course. The plan was a velocity change of ${{dvp}}\,\text{m/s}$, in a direction ${{ang}}^\circ$ away from the line that runs from the Earth out through the probe. The probe can hold its direction well. Whether the engine gave its full push is another matter, and it carries no instrument that would tell you.
+
+  A station was tracking it the whole time, with a $7.2\,\text{GHz}$ carrier that the probe sends straight back. Allowing for the motion the probe had anyway, the returning carrier is ${{df:.1f}}\,\text{Hz}$ lower after the burn than it was before.
+
+  How much velocity still has to be added by a second burn in the same direction? Make it negative if the first one gave too much.
+answer: short
+unit: m/s
+abs: 0.06
+hints:
+  - What speed does the shift stand for, and in which direction?
+  - The station sees only the part of the velocity change that lies along its line of sight.
+solution: |
+  The only witness is the Doppler shift, so turn it into a speed. The carrier went out and back, so it was shifted twice:
+
+  $$v = \frac{c\,\Delta f}{2f} = \frac{2.998\times10^{8} \times {{df:.1f}} }{2 \times 7.2\times10^{9}} \approx {{vl}}\,\text{m/s}$$
+
+  That's only the component along our line of sight. The burn made an angle of ${{ang}}^\circ$ with that line, so its full size is the component [divided by the cosine](lesson:vectors-kinematics):
+
+  $$\Delta v = \frac{ {{vl}} }{\cos {{ang}}^\circ} \approx {{dva}}\,\text{m/s}$$
+
+  The plan was ${{dvp}}\,\text{m/s}$, so ${{short:.2f}}\,\text{m/s}$ is still to come. The distance didn't matter, except that the news was some minutes old when it reached us.
+
+  All of this leans on the probe having pointed the right way. A burn at right angles to our line of sight would hardly have moved the carrier at all.
+```
+
 ## Where on the sky: delta-DOR
 
 Doppler and ranging both measure *along the line of sight*: how far away the spacecraft is, and how fast that distance is changing. Neither one says where the spacecraft lies on the sky. Over several days the changing geometry, as the Earth rotates and the spacecraft moves, fills in the rest. For a sharper answer the DSN uses [[delta-dor|delta differential one-way ranging]] (delta-DOR). Two stations on different continents record the spacecraft's signal at the same time, and then both observe a quasar, an extragalactic radio source whose direction is known extremely well. The *difference* in the arrival time of the spacecraft's signal at the two stations gives the angle between the baseline and the spacecraft.
@@ -300,11 +629,35 @@ $$\tau = \frac{B\cos\theta}{c}$$
 
 ::figure[Delta-DOR geometry. A flat wavefront from a distant source reaches one station before the other; the extra path $B\cos\theta$, divided by $c$, is the delay the stations measure.]{src="figures/deep-space-network-delta-dor.svg" alt="Two stations a baseline B apart receive the same plane wavefront from a distant source arriving at angle theta to the baseline. The wavefront reaches station 2 first; to reach station 1 it must travel an extra path B cos theta, so the delay between the stations measures the angle."}
 
-If the timing is uncertain by a small amount $\delta\tau$, how uncertain is $\theta$? Differentiate: a small change $\delta\theta$ changes the delay by $\delta\tau = -B\sin\theta\,\delta\theta/c$. The minus sign only says which way the delay moves, so take the sizes and solve for the angle:
+:::think
+The timing is uncertain by a small amount $\delta\tau$. How large an uncertainty $\delta\theta$ does that leave in the angle? Give its size, without worrying about the sign.
 
-$$\delta\theta = \frac{c\,\delta\tau}{B\sin\theta} \approx \frac{c\,\delta\tau}{B}$$
+```formula
+lhs: \delta\theta
+answer: c * dt / (B * sin(theta))
+vars: [c, dt, B, theta]
+symbols: {dt: \delta\tau, theta: \theta}
+catch:
+  - answer: c * dt / (B * cos(theta))
+    say: You've divided by the cosine. What do you get when you differentiate it?
+  - answer: c * dt / B
+    say: That's right for a source square to the baseline. What if it isn't?
+  - answer: B * sin(theta) * dt / c
+    say: You have the derivative right. It gives the change in delay for a change in angle, and here you want it the other way around.
+```
 
-The last form drops the geometric factor $\sin\theta$, which is near 1 unless the source lies close to the direction of the baseline. What it says is that the angle error is the timing error turned into a distance, $c\,\delta\tau$, divided by the baseline. A longer baseline gives a finer angle, and that's why the two stations are on different continents. With $B \approx 10^4\,\text{km}$, a tenth of a nanosecond of timing gives
+---
+
+Differentiate $\tau = B\cos\theta/c$: a small change $\delta\theta$ changes the delay by $\delta\tau = -B\sin\theta\,\delta\theta/c$. The minus sign only says which way the delay moves, so take the sizes and solve for the angle:
+
+$$\delta\theta = \frac{c\,\delta\tau}{B\sin\theta}$$
+:::
+
+Unless the source is close to the direction of the baseline, that's roughly
+
+$$\delta\theta \approx \frac{c\,\delta\tau}{B}$$
+
+which drops the geometric factor $\sin\theta$. What it says is that the angle error is the timing error turned into a distance, $c\,\delta\tau$, divided by the baseline. A longer baseline gives a finer angle, and that's why the two stations are on different continents. With $B \approx 10^4\,\text{km}$, a tenth of a nanosecond of timing gives
 
 $$\delta\theta \approx \frac{(3\times10^{8}\,\text{m/s})(10^{-10}\,\text{s})}{10^{7}\,\text{m}} = 3\times10^{-9}\,\text{rad}$$
 
@@ -325,14 +678,15 @@ derived:
   nrad: dth * 1e9
   pos: dth * r * AU
 prompt: |
-  A delta-DOR measurement uses two stations ${{B}}\,\text{km}$ apart, and the delay difference (after quasar calibration) is known to ${{dt}}\,\text{ns}$. Taking $\delta\theta = c\,\delta\tau/B$ (and ignoring geometry factors), how large is the corresponding position error across the line of sight for a spacecraft ${{r}}\,\text{AU}$ away? Give it in meters.
+  Two stations ${{B}}\,\text{km}$ apart have both listened to a spacecraft ${{r}}\,\text{AU}$ away and then to a quasar beside it on the sky. With the shared errors taken out, the difference in arrival time at the two stations is known to ${{dt}}\,\text{ns}$, and the spacecraft lies nearly square to the line between them. The navigators want to know how far off, in meters, their idea of where the spacecraft is could be.
 answer: pos
 unit: m
 tolerance: 0.03
 hints:
+  - What does a pair of stations measure, a distance or a direction?
   - Find the angular error in radians first, then multiply by the distance.
 solution: |
-  First the angle. The timing error times $c$ is a distance, and dividing by the baseline turns it into radians: $\delta\theta = \dfrac{c\,\delta\tau}{B} = \dfrac{2.998\times10^{8}\times {{dt}}\times10^{-9}}{ {{B}}\times10^{3}} \approx {{dth:4}}\,\text{rad}$, which is ${{nrad:3}}\,\text{nrad}$.
+  Two stations measure a direction, so what we get first is an angle. The timing error times $c$ is a distance, and dividing by the baseline turns it into radians: $\delta\theta = \dfrac{c\,\delta\tau}{B} = \dfrac{2.998\times10^{8}\times {{dt}}\times10^{-9}}{ {{B}}\times10^{3}} \approx {{dth:4}}\,\text{rad}$, which is ${{nrad:3}}\,\text{nrad}$.
 
   Then the angle becomes a distance across the line of sight when we multiply it by the range: $r\,\delta\theta = {{r}} \times 1.496\times10^{11} \times {{dth:4}} \approx {{pos:3}}\,\text{m}$.
 
@@ -406,6 +760,29 @@ solution: |
   One AU is about 499 s of light time, so for the lander at 1.3 AU the delay is about $649\,\text{s}$, or $10.8\,\text{min}$. That's longer than the whole 7-minute landing. By the time the first sign of atmospheric entry reaches Earth, the lander is already down or lost. So the landing has to be fully pre-programmed and autonomous: the spacecraft senses its own state, deploys the parachute and fires the descent engines on its own timetable. All the ground team can do is watch the telemetry as it arrives, late.
 
   For the rover at 2.0 AU the one-way delay is $998\,\text{s}$, about $16.6\,\text{min}$. The team learns that it has stopped 16.6 min after the event, and a new command sent at once takes effect another 16.6 min later, more than half an hour in all (longer if the response has to be planned). So the rover has to detect hazards itself, stop safely and wait, and routine operations become a daily cycle of planning, uploading, executing and downloading.
+```
+
+```problem
+id: watch-the-burn
+type: self
+level: 2
+prompt: |
+  A spacecraft is about to go into orbit around Mars. It has to brake with a single burn of 26 minutes, and if it doesn't lose enough speed it will fly on past the planet. The last ranging signal before the burn came back to the station $1{,}500\,\text{s}$ after it was sent.
+
+  The flight director writes: "I'll have our best engine specialist at the console. If the thrust comes out low, say three minutes into the burn, we'll see it on the screen, and we'll send a command to burn longer."
+
+  Write the reply you'd send. Say when the fault would appear on the screen and when the earliest command could take effect, and say what you'd have on the spacecraft instead.
+rubric:
+  - Halves the round trip to get a one-way light time of 750 s, or 12.5 min
+  - The fault shows 15.5 min after the burn began, and a command sent that instant arrives at 28 min, after the planned burn is over
+  - The spacecraft has to do it alone, for example by ending the burn on the speed it has measured with its accelerometers and not on the clock
+  - (Bonus) Says what the ground can usefully do, such as rehearse the faults beforehand and have the next commands ready
+solution: |
+  The $1{,}500\,\text{s}$ is there and back, so the light time is $750\,\text{s}$, or 12.5 minutes (which puts Mars about $1.5\,\text{AU}$ away). A fault three minutes into the burn reaches the screen at 15.5 minutes. If somebody had a command ready and sent it that very second, it would get there at 28 minutes, and the planned burn ended at 26. Nobody would send it that quickly, either. So the person at the console would be watching something that nobody can change anymore.
+
+  What I'd have on board is a burn that ends when the job is done. The spacecraft carries accelerometers. Let it add up the speed it has lost and shut the engine down when that reaches the planned figure, with a longest time as a backstop, so that a weak engine simply burns longer. I'd also want it to go over to a backup by itself if the thrust stops altogether, and to restart the burn if its computer resets in the middle.
+
+  The engine specialist is still worth having, a few months earlier. That's when the faults can be tried out in simulation and the responses loaded.
 ```
 
 :::recap

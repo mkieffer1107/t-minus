@@ -1,19 +1,29 @@
 ---
 id: gravitation
 title: Universal Gravitation
-summary: Newton's law of gravitation, the potential energy −μm/r, and the two speeds it sets at every radius, the speed of a circular orbit and the speed of escape.
-minutes: 34
+summary: Newton's law of gravitation, the potential energy that goes with it, and the two speeds it sets at every radius, the speed of a circular orbit and the speed of escape.
+minutes: 95
 prereqs:
   - work-energy
   - circular-motion
+  - momentum-impulse
 exercises:
+  - momentum-impulse
   - work-energy
   - circular-motion
 objectives:
   - Compute the gravitational force and $g$ at any altitude, measuring $r$ from the planet's center
   - Use the gravitational parameter $\mu = GM$ in place of $G$ and $M$ separately
-  - Derive the circular orbit speed and the escape velocity
-  - Use the potential energy $-\mu m/r$ in energy-conservation problems
+  - Derive the circular orbit speed and the escape velocity, and use them to say where a spacecraft will go
+  - Use the exact potential energy, in place of $mgh$, for long climbs and for the energy an orbit loses or gains
+practice:
+  - finish-the-repeating-orbit
+  - hover-over-the-asteroid
+  - launcher-on-the-moon
+  - what-the-air-took
+  - will-it-come-back
+  - where-to-leave-from
+  - lower-is-not-slower
 terms:
   - inverse-square-law
   - gravitational-parameter
@@ -85,7 +95,7 @@ On this scale, low orbits are right next to the ground. The figure draws the Ear
 ::figure[The Earth and the space station's orbit, drawn to scale. Because $r$ is measured from the center, 400 km of altitude changes it by only 6%, and gravity at the station is still 89% of its value at the surface.]{src="figures/gravitation-radius-to-scale.svg" alt="The Earth drawn to scale with the orbit of the International Space Station, 400 kilometers up, a thin line hugging the surface. The distance r runs from the center of the Earth. Two arrows compare gravity at the surface, 9.82 meters per second squared, with gravity at the station, 8.69, about 89 percent as long."}
 
 :::think
-The ISS orbits about 400 km above the ground. Work out $g$ there as a fraction of its value at the surface. Then, if gravity is still that strong, why do the crew float?
+Suppose you built a tower 400 km tall, put a bathroom scale at the top and stood on it. What would it read? And what would a scale read in the space station, at the same height, if one of the crew put her feet on it? If the two are different, say why.
 
 ---
 
@@ -93,9 +103,9 @@ Measured from the center, the station is at $r = 6{,}371 + 400 = 6{,}771\,\text{
 
 $$\frac{g}{g_\text{surface}} = \left(\frac{6{,}371}{6{,}771}\right)^2 = 0.885$$
 
-That's about $8.7\,\text{m/s}^2$, only 11% weaker than on the ground. If you could build a tower 400 km tall and stand on top of it, you'd weigh 89% of what you weigh now, and you'd certainly feel it.
+That's about $8.7\,\text{m/s}^2$, only 11% weaker than on the ground. So on top of the tower the scale would show 89% of what it shows at home, and you'd certainly feel your weight.
 
-The crew float because they're *falling*. The station and everything in it are in free fall together, all accelerating toward the Earth at $8.7\,\text{m/s}^2$. Since everything falls at the same rate, nothing presses on anything else: the floor doesn't push up on anyone's feet, so there's no [[normal-force]], and that push from the floor is what we feel as weight. It's what you'd feel in an elevator whose cable had snapped. The difference is that the station never reaches the ground, and what keeps it from getting there is its sideways speed, which is the next section.
+In the station it reads zero. The crew float because they're *falling*. The station and everything in it are in free fall together, all accelerating toward the Earth at $8.7\,\text{m/s}^2$. Since everything falls at the same rate, nothing presses on anything else: the floor doesn't push up on anyone's feet, so there's no [[normal-force]], and that push from the floor is what we feel as weight. It's what you'd feel in an elevator whose cable had snapped. The difference is that the station never reaches the ground, and what keeps it from getting there is its sideways speed, which is the next section.
 :::
 
 :::note
@@ -162,6 +172,52 @@ solution: |
   We never needed $\mu$. The *fraction* depends only on the geometry, on how many planet radii out you are.
 ```
 
+```problem
+id: hover-over-the-asteroid
+level: 2
+cases:
+  - {body: Ryugu, mu: 30, R: 450}
+  - {body: Bennu, mu: 4.9, R: 245}
+  - {body: Itokawa, mu: 2.3, R: 165}
+params:
+  m: {range: [400, 700], step: 50}
+  ve: {range: [2000, 2300], step: 50}
+  T: {range: [100, 300], step: 20}
+  mp: {choice: [4, 6, 8, 10, 15, 20, 25, 30]}
+derived:
+  t: T * 86400
+  J: mp * ve
+  F: J / t
+  FmN: 1000 * F
+  r: sqrt(mu * m / F)
+  h: r - R
+require: [r > 2 * R, h < 3500, h > 300]
+prompt: |
+  A probe is going to study the small asteroid {{body}}, which has a radius of about ${{R}}\,\text{m}$ and $\mu \approx {{mu}}\,\text{m}^3/\text{s}^2$. It won't orbit. It'll hang still in space off one side, with its thrusters pushing just hard enough to stop it from falling, and it has to stay there for ${{T}}$ days.
+
+  The probe is ${{m}}\,\text{kg}$. It can spend ${{mp}}\,\text{kg}$ of propellant on this, and its thrusters have an exhaust speed of ${{ve}}\,\text{m/s}$. The camera team wants to be as close as it can. What's the lowest altitude you can offer them?
+
+  (Leave out the Sun, and treat the probe's mass as constant.)
+answer: h
+unit: m
+tolerance: 0.03
+hints:
+  - The propellant holds a fixed amount of push, and it has to last. What steady thrust can the probe afford? [Momentum and impulse](lesson:momentum-impulse) has the total impulse of a load of propellant.
+  - At what distance does the asteroid pull on the probe with exactly that force?
+solution: |
+  Closer in, the pull is stronger and the thrusters use more. So the propellant decides how strong a pull the probe can hold out against, and that decides the distance.
+
+  The propellant is worth a total impulse of $m_p v_e = {{mp}}\times{{ve}} = {{J}}\,\text{N·s}$. Spread that over ${{T}}$ days, which is ${{t}}\,\text{s}$, and the thrust it can keep up is
+
+  $$F = \frac{ {{J}} }{ {{t}} } \approx {{F:e3}}\,\text{N}$$
+
+  or ${{FmN:3}}$ thousandths of a newton. Set the pull equal to that and solve for the distance:
+
+  $$\frac{\mu m}{r^2} = F \qquad\Longrightarrow\qquad r = \sqrt{\frac{\mu m}{F}} = \sqrt{\frac{ {{mu}}\times{{m}} }{ {{F:e3}} }} \approx {{r:4}}\,\text{m}$$
+
+  That's from the center of the asteroid, so the altitude is ${{r:4}} - {{R}} \approx {{h:3}}\,\text{m}$. Going twice as close to the center would take four times the propellant for the same stay.
+```
+
 ## Falling around the planet
 
 Newton's own picture is still the clearest one. Put a cannon on top of a very tall mountain, above the air, and fire a ball horizontally. It falls as it travels and lands some way off. Fire it faster and it lands farther away. But the Earth is round, so the farther the ball goes, the more the ground curves away beneath it, and at some speed the ball falls toward the ground no faster than the ground drops away. Then it never lands. It keeps falling and keeps missing, all the way around the planet and back to the mountain. That's an orbit: free fall in which the falling body continually misses the planet.
@@ -177,13 +233,26 @@ and gravity is the only force there is to supply it.
 Before we solve, let's guess what should happen. The pull weakens with distance, so a satellite farther out has less force bending its path, and it can only stay on its circle if it's going more slowly. The speed should fall as $r$ grows.
 
 :::think
-Set the gravitational acceleration, $\mu/r^2$, equal to the centripetal acceleration and solve for the speed. What's become of the satellite's mass?
+So how fast does it have to go? And what's become of the satellite's mass?
+
+```formula
+lhs: v
+answer: sqrt(mu / r)
+vars: [mu, r]
+catch:
+  - answer: mu / r
+    say: That's the square of it. The units give it away.
+  - answer: sqrt(mu) / r
+    say: One power of the radius cancels between the two sides. This has it once too often.
+  - answer: sqrt(2 * mu / r)
+    say: There's a 2 too many. Set what gravity supplies equal to what the circle needs, and nothing else.
+```
 
 ---
 
 Gravity supplies $\mu/r^2$ and the circle needs $v^2/r$. Set them equal and multiply both sides by $r$:
 
-$$\frac{\mu}{r^2} = \frac{v^2}{r} \qquad\Longrightarrow\qquad v^2 = \frac{\mu}{r}$$
+$$\frac{\mu}{r^2} = \frac{v^2}{r} \qquad\Longrightarrow\qquad v^2 = \frac{\mu}{r} \qquad\Longrightarrow\qquad v = \sqrt{\frac{\mu}{r}}$$
 
 The satellite's mass dropped out before we even started, back when we divided the force by $m$ to get $g$. So a bolt that drifts away from a space station follows the same orbit, at the same speed, as the station.
 :::
@@ -280,13 +349,97 @@ solution: |
   You can get the same thing in one step from $T = 2\pi\sqrt{r^3/\mu}$.
 ```
 
+```problem
+id: finish-the-repeating-orbit
+level: 1
+cases:
+  - {body: the Earth, mu: 3.986e14, R: 6371, day: 86164}
+  - {body: Mars, mu: 4.283e13, R: 3390, day: 88643}
+params:
+  k: {choice: [2, 3, 4, 6, 8]}
+derived:
+  T: day / k
+  r3: mu * T^2 / (4 * pi^2)
+  rm: cbrt(r3)
+  r: rm / 1000
+  h: r - R
+prompt: |
+  This one is half done, and you finish it.
+
+  One turn of {{body}} takes ${{day}}\,\text{s}$. A satellite that goes around exactly ${{k}}$ times in that time flies over the same ground again every day, which is handy if you're watching for changes. How high does it have to fly, on a circular orbit? ($\mu = {{mu:e3}}\,\text{m}^3/\text{s}^2$, radius ${{R}}\,\text{km}$.)
+
+  **First,** the time for one trip around:
+
+  $$T = \frac{ {{day}} }{ {{k}} } = {{T:5}}\,\text{s}$$
+
+  **Second,** in that time it covers the circumference, so its speed is $v = 2\pi r/T$.
+
+  **Third,** at each radius only one speed gives a circular orbit. Set the two speeds equal, find $r$, and turn it into an altitude.
+answer: h
+unit: km
+hints:
+  - The other speed is $\sqrt{\mu/r}$. Square both sides before you do anything else.
+  - You should get $r^3$ by itself on one side. The answer wanted is the altitude, and $r$ starts at the center.
+solution: |
+  The orbit has to have the speed that the timing asks for and the speed that gravity asks for, so set them equal and square both sides:
+
+  $$\frac{4\pi^2 r^2}{T^2} = \frac{\mu}{r} \qquad\Longrightarrow\qquad r^3 = \frac{\mu T^2}{4\pi^2} = \frac{({{mu:e3}})({{T:5}})^2}{4\pi^2} \approx {{r3:e3}}\,\text{m}^3$$
+
+  The cube root is ${{rm:e3}}\,\text{m}$, or about ${{r:.0f}}\,\text{km}$. That's measured from the center. Take off the radius of ${{R}}\,\text{km}$ and the altitude is about ${{h:.0f}}\,\text{km}$.
+```
+
+```problem
+id: lower-is-not-slower
+type: self
+level: 2
+prompt: |
+  A satellite takes pictures of the ground from a circular orbit $700\,\text{km}$ up. The pictures are smeared, because the ground slides past while the shutter is open. A colleague suggests the next one should fly at $350\,\text{km}$: "A lower orbit has less energy, so the satellite will be going slower, and the smear will shrink."
+
+  Write the reply. Give the two speeds, say what happens to the smear, and say which part of the colleague's reasoning is right. ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+rubric:
+  - The lower satellite is faster, about 7.70 km/s against 7.51 km/s, because the circular speed goes as one over the square root of the radius
+  - The smear gets worse, by roughly 3 to 8% in meters on the ground (8% if you allow for the ground being closer to the center than the satellite)
+  - The colleague is right that the lower orbit has less total energy, but the kinetic part goes up while the potential part goes down by twice as much
+  - (Bonus) Names something else that changes, such as more drag from the air, a narrower strip in view, or finer detail from the same camera
+solution: |
+  Going lower makes it worse. The circular speed is $\sqrt{\mu/r}$, so the lower orbit is the faster one: at $700\,\text{km}$, $r = 7{,}071\,\text{km}$ and the speed is $7.51\,\text{km/s}$, and at $350\,\text{km}$, $r = 6{,}721\,\text{km}$ and it's $7.70\,\text{km/s}$.
+
+  What smears the picture is how fast the spot below the satellite runs along the ground. The ground is closer to the center than the satellite is, so that's $v R/r$: about $6.77\,\text{km/s}$ from the high orbit and $7.30\,\text{km/s}$ from the low one. With the same shutter time the smear grows by 8%.
+
+  You're right that the lower orbit has less energy. Per kilogram the total is $v^2/2 - \mu/r$, which goes from $-28.2$ to $-29.7\,\text{MJ/kg}$. But the potential energy goes down by twice that much, and half of it turns up as extra speed.
+
+  The lower orbit would still show finer detail with the same camera, so it may be worth having. The smear then needs a shorter exposure, or a camera that turns to follow the ground. And there's more air at $350\,\text{km}$, so it'll need propellant to stay up.
+```
+
 ## The gravity well
 
 Near the ground, lifting a mass $m$ through a height $h$ stores $mgh$ of [[potential-energy]]. But that formula assumes $g$ stays the same all the way up, and we've just seen that it doesn't: by the height of the space station it has already dropped 11%. For spaceflight we need the exact version. Fortunately we know the force at every radius, so we can get it the honest way, by adding up the work.
 
-Carry a mass $m$ outward from radius $r_1$ to radius $r_2$. At each radius on the way we have to push against a gravitational force $\mu m/r^2$, and over a short step $dr$ that push does work $(\mu m/r^2)\,dr$. Adding up the steps is an integral, and the antiderivative of $1/r^2$ is $-1/r$:
+Carry a mass $m$ outward from radius $r_1$ to radius $r_2$. At each radius on the way we have to push against a gravitational force $\mu m/r^2$, and over a short step $dr$ that push does work $(\mu m/r^2)\,dr$.
+
+:::think
+Add up the steps. How much work does the whole trip take, from $r_1$ out to $r_2$?
+
+```formula
+lhs: W
+answer: mu * m * (1 / r1 - 1 / r2)
+vars: [mu, m, r1, r2]
+symbols: {r1: r_1, r2: r_2}
+catch:
+  - answer: mu * m * (1 / r2 - 1 / r1)
+    say: Look at the sign. Going outward makes this negative, and carrying something away from a planet costs work.
+  - answer: mu * m * (r2 - r1) / r1^2
+    say: That takes the force at the start and keeps it all the way. The pull gets weaker as you go.
+```
+
+---
+
+Adding up the steps is an integral, and the antiderivative of $1/r^2$ is $-1/r$:
 
 $$W = \int_{r_1}^{r_2} \frac{\mu m}{r^2}\,dr = \mu m\left[-\frac{1}{r}\right]_{r_1}^{r_2} = \mu m\left(\frac{1}{r_1} - \frac{1}{r_2}\right)$$
+
+The bracket is positive when $r_2$ is the larger, so going outward costs work, as it should.
+:::
 
 Now look at what happens when we carry the mass farther and farther, letting $r_2$ grow. The $1/r_2$ shrinks toward zero, and the work doesn't grow without limit. It approaches $\mu m/r_1$, a finite amount, and that's the whole energy it takes to carry the mass from $r_1$ out to any distance you like. That's surprising the first time you see it. Gravity reaches out forever, and yet a finite amount of work gets you away from it, because the force falls off fast enough that the far-off part of the trip costs almost nothing.
 
@@ -402,6 +555,125 @@ solution: |
   As a check, that's a climb of ${{climb:3}}\,\text{km}$ above burnout. The constant-$g$ estimate $v_0^2/2g$ gives only ${{flat:3}}\,\text{km}$, and the true climb is larger because gravity weakens on the way up.
 ```
 
+```problem
+id: launcher-on-the-moon
+level: 3
+params:
+  h: {range: [200, 600], step: 50}
+  p: {choice: [3, 4, 5]}
+derived:
+  R: 1737
+  r1: R + h
+  Rm: R * 1000
+  rm: r1 * 1000
+  w: 4.903e12 / Rm - 4.903e12 / rm
+  v: sqrt(2 * w)
+  vflat: sqrt(2 * 4.903e12 / Rm^2 * h * 1000)
+  vb: v * (1 + p / 100)
+  eb: vb^2 / 2
+  wR: 4.903e12 / Rm
+  rest: wR - eb
+  rb: 4.903e12 / rest / 1000
+  more: rb - r1
+prompt: |
+  There's no air on the Moon, so a load can be thrown off it without a rocket. An electric launcher on the ground would fling a container of ore straight up, and a tug, hovering on its engine at the top of the climb, would catch it at the moment it stops.
+steps:
+  - ask: |
+      The Moon has a radius $R$ and gravitational parameter $\mu$. How fast does the container have to leave the ground to stop at an altitude $h$? Don't assume that $h$ is small.
+    lhs: v
+    answer: sqrt(2 * mu * (1 / R - 1 / (R + h)))
+    vars: [mu, R, h]
+    symbols: {mu: \mu}
+    catch:
+      - {answer: sqrt(2 * mu * h) / R, say: "That's right if gravity is as strong at the top as on the ground. It isn't."}
+      - {answer: sqrt(2 * mu / R), say: "At that speed it never stops. What's left of the potential energy term at the top?"}
+      - {answer: sqrt(2 * mu * (1 / R - 1 / h)), say: "Where do you measure the distance from at the top?"}
+      - {answer: mu * (1 / R - 1 / (R + h)), say: "That's the energy per kilogram it needs. One more step to the speed."}
+    hints:
+      - The engine is the launcher, and it's on the ground. After that only gravity acts, so something stays constant.
+      - At the top the speed is zero.
+    solution: |
+      Once it has left the launcher only gravity acts, so the energy per kilogram is the same on the ground and at the top, where the speed is zero:
+
+      $$\frac{v^2}{2} - \frac{\mu}{R} = -\frac{\mu}{R + h} \qquad\Longrightarrow\qquad v = \sqrt{2\mu\left(\frac1R - \frac{1}{R + h}\right)}$$
+  - ask: |
+      The tug hovers ${{h}}\,\text{km}$ up. What speed do you set the launcher to? (For the Moon, $\mu = 4.903\times10^{12}\,\text{m}^3/\text{s}^2$ and $R = 1{,}737\,\text{km}$.)
+    answer: v
+    unit: m/s
+    hints:
+      - Put the distances in meters. The top is $1{,}737 + {{h}}$ kilometers from the center.
+    solution: |
+      The top of the climb is $1{,}737 + {{h}} = {{r1}}\,\text{km}$ from the center, so
+
+      $$v = \sqrt{2(4.903\times10^{12})\left(\frac{1}{1.737\times10^{6}} - \frac{1}{ {{rm:e3}} }\right)} \approx {{v:.0f}}\,\text{m/s}$$
+
+      With the Moon's surface gravity taken all the way up you'd have set it to ${{vflat:.0f}}\,\text{m/s}$, and the container would have sailed past.
+  - ask: |
+      On the first shot the launcher runs ${{p}}\%$ too fast. How far above the tug does the container go?
+    answer: more
+    unit: km
+    tolerance: 0.05
+    hints:
+      - The new speed fixes a new energy per kilogram, and that fixes a new highest point.
+      - The answer is a small difference between two large distances, so keep at least five figures on the way.
+    solution: |
+      The container now leaves at ${{vb:5}}\,\text{m/s}$. Its energy per kilogram at the ground gives the distance at which it stops:
+
+      $$\frac{\mu}{r} = \frac{\mu}{R} - \frac{v^2}{2} = {{wR:e4}} - {{eb:e4}} \approx {{rest:e4}}\,\text{J/kg} \qquad\Longrightarrow\qquad r \approx {{rb:5}}\,\text{km}$$
+
+      The tug is ${{r1}}\,\text{km}$ from the center, so the container goes about ${{more:3}}\,\text{km}$ past it. That's a good deal more than ${{p}}\%$ of the climb. The energy goes as $v^2$, so ${{p}}\%$ too much speed is about twice that in energy, and the last part of the climb is through weaker gravity. The tug had better be able to move.
+```
+
+```problem
+id: what-the-air-took
+level: 3
+params:
+  m: {range: [200, 800], step: 50}
+  h1: {range: [360, 440], step: 10}
+  drop: {range: [10, 30], step: 5}
+  N: {range: [20, 60], step: 5}
+derived:
+  h2: h1 - drop
+  r1: 6371 + h1
+  r2: 6371 + h2
+  e1: -3.986e14 / (2 * r1 * 1000)
+  e2: -3.986e14 / (2 * r2 * 1000)
+  e1m: e1 / 1e6
+  e2m: e2 / 1e6
+  de: e1 - e2
+  E: m * de
+  v: sqrt(3.986e14 / ((r1 + r2) / 2 * 1000))
+  v1: sqrt(3.986e14 / (r1 * 1000))
+  v2: sqrt(3.986e14 / (r2 * 1000))
+  up: v2 - v1
+  t: N * 86400
+  s: v * t
+  D: 1000 * E / s
+prompt: |
+  A satellite of ${{m}}\,\text{kg}$ lost its engine. Tracking had it in a circular orbit ${{h1}}\,\text{km}$ up, and ${{N}}$ days later the orbit was still circular but only ${{h2}}\,\text{km}$ up. There's a little air even at that height.
+
+  The team building the next satellite has to size a thruster that can hold it up, and they ask what force the air was putting on this one, on average. What do you tell them? ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+answer: D
+unit: mN
+tolerance: 0.05
+hints:
+  - You know where the satellite was at the start and at the end, and nothing about the force in between. What did the drag take from it?
+  - Work out the energy per kilogram of each orbit, kinetic and potential together. The two are nearly equal, so keep six figures or more.
+  - The drag did that work along the whole path the satellite flew, thousands of kilometers for every kilometer it sank.
+solution: |
+  Two orbits and a time are all we have, so compare the energies of the orbits, and then spread the difference over the distance flown.
+
+  On a circular orbit $v^2 = \mu/r$, so the energy per kilogram is $v^2/2 - \mu/r = -\mu/2r$. At $r = {{r1}}\,\text{km}$ and $r = {{r2}}\,\text{km}$ that's
+
+  $$\varepsilon_1 = {{e1m:.4f}}\,\text{MJ/kg}, \qquad \varepsilon_2 = {{e2m:.4f}}\,\text{MJ/kg}$$
+
+  The satellite lost ${{de:3}}\,\text{J}$ for each of its ${{m}}\,\text{kg}$, or $E \approx {{E:e2}}\,\text{J}$ in all. Its speed was close to ${{v:.0f}}\,\text{m/s}$ the whole time, so in ${{N}}$ days it flew ${{v:.0f}}\times{{t}} \approx {{s:e2}}\,\text{m}$. The work done by the drag is force times that distance, so
+
+  $$D = \frac{ {{E:e2}} }{ {{s:e2}} }\,\text{N} \approx {{D:3}}\times10^{-3}\,\text{N}$$
+
+  Less than a hundredth of a newton brought it down ${{drop}}\,\text{km}$. And the satellite ended up about ${{up:2}}\,\text{m/s}$ *faster* than it began, because the lower orbit is the quicker one. If you counted only the potential energy it lost, your answer came out twice too big: half of that went into the extra speed.
+```
+
 ## Escape velocity
 
 How fast does something have to be moving to coast away from a planet and never come back?
@@ -409,7 +681,20 @@ How fast does something have to be moving to coast away from a planet and never 
 Never coming back means getting all the way out to $r \to \infty$, with some speed left over when it gets there, or, in the marginal case, none at all. Look at what $\varepsilon$ is out there in that marginal case. The potential term $-\mu/r$ has gone to zero because $r$ is enormous, and the kinetic term is zero because there's no speed left. So $\varepsilon = 0$ at infinity. And $\varepsilon$ doesn't change during a coast, so it must have been zero all along, right back at the start.
 
 :::think
-Set $\varepsilon = 0$ at radius $r$ and solve for the speed. How does it compare with the circular orbit speed at the same radius?
+So how fast must it be moving when it's at radius $r$? Then compare that with the circular orbit speed at the same radius.
+
+```formula
+lhs: v
+answer: sqrt(2 * mu / r)
+vars: [mu, r]
+catch:
+  - answer: sqrt(mu / r)
+    say: That's the speed of the circular orbit. Did the ½ in the kinetic energy get lost?
+  - answer: 2 * mu / r
+    say: That's the square of it.
+  - answer: sqrt(mu / (2 * r))
+    say: The 2 has ended up on the wrong side. This is slower than a circular orbit.
+```
 
 ---
 
@@ -441,19 +726,119 @@ Second, the direction doesn't matter. We got it from an energy balance, and ener
 
 Third, it's about coasting. A rocket under thrust keeps adding energy for as long as the engine burns, so it never needs to reach 11.2 km/s near the ground. In principle it could leave at walking pace, climbing steadily the whole way. It would run out of propellant long before it got anywhere, for reasons we'll come to in [Δv budgets](lesson:delta-v-budgets).
 
-What if an object leaves faster than escape speed? Then it arrives far away with something left, and energy conservation tells us how much. At radius $r$ the energy per kilogram is $v^2/2 - \mu/r$. Far away the potential term has vanished and only the kinetic term $v_\infty^2/2$ is left. The two are equal, so multiply both by 2:
+What if an object leaves faster than escape speed? Then it arrives far away with something left.
+
+:::think
+Say it leaves radius $r$ at a speed $v$, and the escape speed at that radius is $v_\text{esc}$. How fast is it still going when it's a very long way off? Call that speed $v_\infty$.
+
+```formula
+lhs: v_\infty
+answer: sqrt(v^2 - vesc^2)
+vars: [v, vesc]
+symbols: {vesc: 'v_\text{esc}'}
+catch:
+  - answer: v - vesc
+    say: Speeds aren't what's conserved. Do the subtraction with the thing that is.
+  - answer: v^2 - vesc^2
+    say: That's the square of it.
+```
+
+---
+
+At radius $r$ the energy per kilogram is $v^2/2 - \mu/r$. Far away the potential term has vanished and only the kinetic term $v_\infty^2/2$ is left. The two are equal, so multiply both by 2:
 
 $$v^2 - \frac{2\mu}{r} = v_\infty^2$$
 
 and $2\mu/r$ is just $v_\text{esc}^2$, so
 
-$$v_\infty^2 = v^2 - v_\text{esc}^2$$
+$$v_\infty^2 = v^2 - v_\text{esc}^2 \qquad\Longrightarrow\qquad v_\infty = \sqrt{v^2 - v_\text{esc}^2}$$
+:::
 
 The speeds don't subtract; their squares do, and that makes a big difference. A spacecraft that leaves a 400 km orbit at 11.24 km/s, only 0.39 km/s above the local escape speed, still has
 
 $$v_\infty = \sqrt{11.24^2 - 10.85^2} = 2.9\,\text{km/s}$$
 
 left when it's far from the Earth. That's roughly the departure speed a trip to Mars needs, and we'll use it again in [interplanetary transfers](lesson:interplanetary).
+
+```problem
+id: will-it-come-back
+level: 2
+params:
+  h: {range: [2000, 16000], step: 500}
+  g: {range: [20, 70], step: 5}
+  x: {choice: [-0.6, -0.5, -0.4, -0.3, -0.2, 0.2, 0.3, 0.4, 0.5, 0.6]}
+derived:
+  r: 6371 + h
+  rm: r * 1000
+  ve: sqrt(2 * 3.986e14 / rm) / 1000
+  v: round(ve - x, 2)
+  need: ve - v
+prompt: |
+  A probe was leaving the Earth when its engine quit early. Tracking has it ${{h}}\,\text{km}$ above the ground, coasting outward at ${{v:.2f}}\,\text{km/s}$ on a path ${{g}}^\circ$ above the horizontal.
+
+  Everyone wants to know whether it's coming back. How much more speed would it need, right now, to get away for good? Make it negative if it has speed to spare. ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$. Count only the Earth's gravity.)
+answer: need
+unit: km/s
+abs: 0.02
+hints:
+  - The $11.2\,\text{km/s}$ you may remember belongs to the Earth's surface, and the probe isn't there.
+  - Does the direction it's moving in matter?
+solution: |
+  With the engine dead the probe is coasting, so what decides it is whether its energy per kilogram is above or below zero, and that comes down to the escape speed where the probe is now. It's $6{,}371 + {{h}} = {{r}}\,\text{km}$ from the center, so
+
+  $$v_\text{esc} = \sqrt{\frac{2\mu}{r}} = \sqrt{\frac{2(3.986\times10^{14})}{ {{rm:e3}} }} \approx {{ve:.2f}}\times10^3\,\text{m/s}$$
+
+  It's doing ${{v:.2f}}\,\text{km/s}$, so it's short by ${{ve:.2f}} - {{v:.2f}} \approx {{need:.2f}}\,\text{km/s}$, and if that's negative it's on its way out and won't be back. The ${{g}}^\circ$ doesn't come into it. Energy doesn't care which way you're going, as long as the path doesn't run into the ground, and this one is heading up.
+```
+
+```problem
+id: where-to-leave-from
+level: 3
+cases:
+  - {dest: Mars, vinf: 2.9, verdict: "For Mars you'd want the high depot, if somebody else pays the tugs. From up there the ship has much less of a climb left, and that beats the higher speed it had down below. Somebody does pay the tugs, though, and getting everything up to the depot costs far more than you save here, which is why ships leave from low orbit."}
+  - {dest: Venus, vinf: 2.5, verdict: "For Venus you'd want the high depot, if somebody else pays the tugs. From up there the ship has much less of a climb left, and that beats the higher speed it had down below. Somebody does pay the tugs, though, and getting everything up to the depot costs far more than you save here, which is why ships leave from low orbit."}
+  - {dest: Jupiter, vinf: 8.8, verdict: "For Jupiter the low orbit is the better place, even with the whole well still to climb. When you need this much speed far away, it pays to burn where you're already moving fast."}
+  - {dest: Saturn, vinf: 10.3, verdict: "For Saturn the low orbit is the better place, even with the whole well still to climb. When you need this much speed far away, it pays to burn where you're already moving fast."}
+params:
+  h1: {range: [300, 600], step: 50}
+  h2: {range: [25000, 60000], step: 5000}
+derived:
+  ra: 6371 + h1
+  rb: 6371 + h2
+  ca: sqrt(3.986e14 / (ra * 1000)) / 1000
+  cb: sqrt(3.986e14 / (rb * 1000)) / 1000
+  ea: sqrt(2) * ca
+  eb: sqrt(2) * cb
+  na: sqrt(vinf^2 + ea^2)
+  nb: sqrt(vinf^2 + eb^2)
+  da: na - ca
+  db: nb - cb
+  save: db - da
+prompt: |
+  A ship is being planned for {{dest}}. To get there it has to be moving at ${{vinf}}\,\text{km/s}$ relative to the Earth once it's far away, and it'll do that with one short burn along its direction of motion.
+
+  It could leave from a circular orbit ${{h1}}\,\text{km}$ up. Or tugs could haul the ship and its propellant to a depot in a circular orbit ${{h2}}\,\text{km}$ up, out of most of the Earth's gravity, and it could leave from there. The tugs are on somebody else's budget, so what matters to you is the size of the ship's own burn.
+
+  How much $\Delta v$ does the ship save by leaving from the low orbit? Make it negative if the depot is better. ($\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+answer: save
+unit: km/s
+abs: 0.04
+hints:
+  - For each orbit there are two speeds to find, the one the ship has before the burn and the one it needs just after it.
+  - Just after the burn it's still at the same radius, and $v^2 = v_\infty^2 + v_\text{esc}^2$ there.
+solution: |
+  Two things work against each other here. From the depot there's less of a climb left, but the ship is moving more slowly to begin with. I can't see from the formulas which one wins, so work out both burns. Each is the speed needed just after the burn, $\sqrt{v_\infty^2 + v_\text{esc}^2}$, less the circular speed the ship already has, and $v_\text{esc}$ is $\sqrt2$ times that circular speed.
+
+  From the low orbit, $r = {{ra}}\,\text{km}$, the circular speed is ${{ca:.3f}}\,\text{km/s}$ and the escape speed ${{ea:.3f}}\,\text{km/s}$:
+
+  $$\Delta v = \sqrt{ {{vinf}}^2 + {{ea:.3f}}^2 } - {{ca:.3f}} \approx {{da:.2f}}\,\text{km/s}$$
+
+  From the depot, $r = {{rb}}\,\text{km}$, they're ${{cb:.3f}}$ and ${{eb:.3f}}\,\text{km/s}$:
+
+  $$\Delta v = \sqrt{ {{vinf}}^2 + {{eb:.3f}}^2 } - {{cb:.3f}} \approx {{db:.2f}}\,\text{km/s}$$
+
+  So the low orbit saves ${{save:.2f}}\,\text{km/s}$. {{verdict}}
+```
 
 :::aside[Halfway to anywhere]
 The science-fiction writer Robert Heinlein is credited with the remark that once you're in low Earth orbit you're halfway to anywhere in the solar system. In energy it's close to literally true: the 33 MJ/kg it takes to reach a 400 km orbit is 53% of the 62.6 MJ/kg it takes to leave the Earth altogether.
@@ -473,7 +858,12 @@ type: expression
 level: 2
 vars: {v: [12000, 16000], mu: [3.5e14, 4.2e14], r: [6.6e6, 9e6]}
 prompt: |
-  A probe at distance `r` from the center of a planet with gravitational parameter `mu` is moving at speed `v`, faster than the local escape velocity, with its engine off. Write an expression for its speed once it's very far from the planet.
+  A probe at a distance $r$ from the center of a planet with gravitational parameter $\mu$ is moving at speed $v$, faster than the local escape velocity, with its engine off. Write its speed once it's very far from the planet.
+lhs: v_\infty
+symbols: {mu: \mu}
+catch:
+  - {answer: v - sqrt(2 * mu / r), say: "Speeds aren't what's conserved. Work with the energy per kilogram."}
+  - {answer: sqrt(v^2 - mu / r), say: "Close. Watch the ½ in the kinetic energy."}
 answer: sqrt(v^2 - 2*mu/r)
 answerTex: \sqrt{v^2 - \frac{2\mu}{r}}
 hints:

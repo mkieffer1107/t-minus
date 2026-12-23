@@ -2,19 +2,26 @@
 id: state-feedback
 title: "State-Space Control: Controllability and Pole Placement"
 summary: Feeding back the whole state to put the closed-loop poles where we choose, and the conditions under which the system lets us.
-minutes: 36
+minutes: 100
 prereqs:
   - stability-poles
   - nonlinear-linearization
 exercises:
   - state-space
-  - eigenvalues
-  - nonlinear-linearization
+  - stability-poles
 objectives:
   - Form the closed-loop matrix A − BK and find its characteristic polynomial
   - Place poles for a second-order system by matching coefficients
-  - Test controllability with the controllability matrix
-  - Explain the role of an observer when states are not measured
+  - Test controllability with the controllability matrix, and say what can't be controlled when the test fails
+  - Explain how an observer estimates states that aren't measured, and what its gains do
+practice:
+  - finish-the-valve
+  - fast-costs-gimbal
+  - heater-for-two-tanks
+  - how-far-to-throttle
+  - what-the-air-did
+  - the-gap-that-stays
+  - rate-gyro-only
 terms:
   - state-feedback
   - controllability
@@ -59,7 +66,21 @@ The closed-loop poles are the eigenvalues of $A - BK$, so choosing $K$ means cho
 :::
 
 :::think
-Write out $A - BK$ for the pitch model and find its characteristic polynomial, $\det(sI - (A - BK))$. How does it compare with the PD control of [PID control](lesson:pid-control)?
+Write out $A - BK$ for the pitch model and find its characteristic polynomial. Then set it beside the one that PD control gave in [PID control](lesson:pid-control). What's the same, and what's new?
+
+```formula
+lhs: \det\big(sI - (A - BK)\big)
+answer: s^2 + muc * Kw * s + muc * Kt - mua
+vars: [s, muc, mua, Kt, Kw]
+symbols: {muc: \mu_c, mua: \mu_\alpha, Kt: K_\theta, Kw: K_\omega}
+catch:
+  - answer: s^2 + muc * Kw * s + muc * Kt + mua
+    say: Check the sign of the air's term. Does the air help to hold the rocket upright?
+  - answer: s^2 - muc * Kw * s - muc * Kt - mua
+    say: That's the loop with the feedback pushing the wrong way, A + BK. The minus sign is in the control law.
+  - answer: s^2 + muc * Kt * s + muc * Kw - mua
+    say: The two gains have changed places. Which one multiplies the rate?
+```
 
 ---
 
@@ -126,17 +147,91 @@ solution: |
   The rate gain doesn't come into it, because it only sets the damping. And part of the angle gain, $\mu_\alpha/\mu_c = {{used:3}}$, went into canceling the instability before any of it stiffened the loop.
 ```
 
+```problem
+id: what-the-air-did
+level: 3
+params:
+  muc0: {range: [8, 11], step: 0.5}
+  Kt: {range: [1, 1.4], step: 0.05}
+  Kw: {range: [0.1, 0.15], step: 0.01}
+  mua0: {range: [2.5, 6], step: 0.5}
+  th1: {range: [2.5, 4], step: 0.5}
+derived:
+  sg0: muc0 * Kw / 2
+  wn20: muc0 * Kt - mua0
+  wd0: sqrt(wn20 - sg0^2)
+  P: round(2 * pi / wd0, 2)
+  th2: round(th1 * exp(-sg0 * 2 * pi / wd0), 2)
+  lnr: ln(th1 / th2)
+  sg: round(lnr / P, 4)
+  muc: round(2 * sg / Kw, 3)
+  wd: round(2 * pi / P, 3)
+  wn2: round(wd^2 + sg^2, 3)
+  grip: muc * Kt
+  mua: grip - wn2
+require: [wn20 > 4, th2 > 0.4, mua > 2, sg^2 > 0.065 * mua]
+prompt: |
+  A small rocket without fins flew with its gains turned well down, $\delta = -K_\theta\theta - K_\omega\dot\theta$ with $K_\theta = {{Kt}}$ and $K_\omega = {{Kw}}\,\text{s}$. Near its highest speed a gust hit it, and once the gust had passed, the pitch record showed the nose swinging and settling. One peak was ${{th1:.2f}}°$ from the flight direction. The next peak on the same side came ${{P:.2f}}\,\text{s}$ later and was ${{th2:.2f}}°$.
+
+  The thrust wasn't measured, and nobody trusts the wind-tunnel figure for how strongly the air turned the rocket over. The aerodynamics group asks you for $\mu_\alpha$, from the flight.
+answer: mua
+unit: 1/s²
+tolerance: 0.06
+hints:
+  - The record gives a period and a rate of decay. The closed-loop polynomial has two coefficients, and you know both gains.
+  - The swing dies away as $e^{-\sigma t}$, and for $s^2 + a_1 s + a_0$ the decay rate is $\sigma = a_1/2$. The rate term will give you $\mu_c$.
+  - The natural frequency isn't the frequency of the swing. $\omega_n^2 = \omega_d^2 + \sigma^2$, from [the stability lesson](lesson:stability-poles).
+solution: |
+  What we know is how the closed loop moved, and what we want is a number inside it, so start from its polynomial, $s^2 + \mu_c K_\omega\,s + (\mu_c K_\theta - \mu_\alpha)$. The gains are known. The record has to supply $\mu_c$ as well as $\mu_\alpha$, and there are two things in it to use.
+
+  Take the decay first. In one period the swing shrank from ${{th1:.2f}}°$ to ${{th2:.2f}}°$, so $e^{-\sigma P} = {{th2:.2f}}/{{th1:.2f}}$ and
+
+  $$\sigma = \frac{\ln({{th1:.2f}}/{{th2:.2f}})}{ {{P:.2f}} } \approx {{sg:.4f}}\,\text{s}^{-1}$$
+
+  The real part of the poles is half the coefficient of $s$, so $\mu_c K_\omega = 2\sigma$, and the engine's leverage in flight was
+
+  $$\mu_c = \frac{2 \times {{sg:.4f}} }{ {{Kw}} } \approx {{muc:.3f}}\,\text{s}^{-2}$$
+
+  Now the period. The swing runs at $\omega_d = 2\pi/{{P:.2f}} \approx {{wd:.3f}}\,\text{rad/s}$, and [the poles' distance from the origin](lesson:stability-poles) gives
+
+  $$\omega_n^2 = \omega_d^2 + \sigma^2 = {{wd:.3f}}^2 + {{sg:.4f}}^2 \approx {{wn2:.3f}}\,\text{s}^{-2}$$
+
+  That's the constant term, what's left of the spring after the air has taken its part. So
+
+  $$\mu_\alpha = \mu_c K_\theta - \omega_n^2 = {{muc:.3f}} \times {{Kt}} - {{wn2:.3f}} \approx {{mua:3}}\,\text{s}^{-2}$$
+
+  It's a difference of two larger numbers, so a small error in reading the record makes a bigger one here. I'd do the same with several swings before arguing with the wind tunnel.
+```
+
 ## Pole placement
 
 Now turn it around. Decide where the poles should go, write out the polynomial they make, and match its coefficients against ours. That's [[pole-placement]].
 
-Two poles with natural frequency $\omega_n$ and [[damping-ratio|damping ratio]] $\zeta$ are the roots of $s^2 + 2\zeta\omega_n s + \omega_n^2$. Set our closed-loop polynomial, $s^2 + \mu_c K_\omega s + (\mu_c K_\theta - \mu_\alpha)$, equal to it. Equal polynomials have equal coefficients, so the $s$ terms give one equation and the constants another, each with just one gain in it:
+Two poles with natural frequency $\omega_n$ and [[damping-ratio|damping ratio]] $\zeta$ are the roots of $s^2 + 2\zeta\omega_n s + \omega_n^2$. Set our closed-loop polynomial, $s^2 + \mu_c K_\omega s + (\mu_c K_\theta - \mu_\alpha)$, equal to it. Equal polynomials have equal coefficients, so the $s$ terms give one equation and the constants another, each with just one gain in it.
+
+:::think
+Which angle gain puts the poles at the natural frequency we want? Before you write it down, guess how it'll differ from the vacuum design's $K_p = \omega_n^2/\mu_c$.
+
+```formula
+lhs: K_\theta
+answer: (wn^2 + mua) / muc
+vars: [wn, mua, muc]
+symbols: {wn: \omega_n, mua: \mu_\alpha, muc: \mu_c}
+catch:
+  - answer: wn^2 / muc
+    say: That's the gain for a vacuum. Here part of it gets used up before there's any spring.
+  - answer: (wn^2 - mua) / muc
+    say: This one asks for less gain in air than in a vacuum. Which way does the air push?
+  - answer: wn^2 + mua
+    say: That's the angular acceleration you need per radian of tilt. How much gimbal does it take?
+```
+
+---
+
+It has to be larger, because the air is pushing the rocket over and the engine must beat that first. The constant terms say $\mu_c K_\theta - \mu_\alpha = \omega_n^2$. Move $\mu_\alpha$ across and divide by $\mu_c$, and that's the gain. The $s$ terms give the other one, $\mu_c K_\omega = 2\zeta\omega_n$, with nothing of the air in it.
+:::
 
 :::key[Pole placement for the inverted pendulum]
-$$\mu_c K_\omega = 2\zeta\omega_n, \qquad \mu_c K_\theta - \mu_\alpha = \omega_n^2$$
-
-so
-
 $$K_\theta = \frac{\omega_n^2 + \mu_\alpha}{\mu_c}, \qquad K_\omega = \frac{2\zeta\omega_n}{\mu_c}$$
 :::
 
@@ -206,8 +301,13 @@ id: k-theta-symbolic
 type: expression
 level: 1
 vars: {wn: [0.5, 8], mua: [0, 10], muc: [2, 20]}
+symbols: {wn: \omega_n, mua: \mu_\alpha, muc: \mu_c}
+lhs: K_\theta
+catch:
+  - {answer: wn^2 / muc, say: "That's the gain for a vacuum. The air has to be canceled as well."}
+  - {answer: (wn^2 - mua) / muc, say: "Check the sign of the air's term in the closed-loop polynomial."}
 prompt: |
-  The pitch model $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$ is closed with $\delta = -K_\theta\theta - K_\omega\dot\theta$. Write the angle gain $K_\theta$ that gives a closed-loop natural frequency `wn`, in terms of `wn`, `mua` and `muc`.
+  The pitch model $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$ is closed with $\delta = -K_\theta\theta - K_\omega\dot\theta$. Write the angle gain $K_\theta$ that gives a closed-loop natural frequency $\omega_n$, in terms of $\omega_n$, $\mu_\alpha$ and $\mu_c$.
 answer: (wn^2 + mua) / muc
 answerTex: \frac{\omega_n^2 + \mu_\alpha}{\mu_c}
 solution: |
@@ -241,6 +341,173 @@ solution: |
   $$\theta_0 < \frac{\mu_c\,\delta_{\max}}{\mu_\alpha} = \frac{ {{muc}} \times {{dmax}} }{ {{mua}} } = {{th:3}}^\circ$$
 
   Throttling down shrinks this boundary in proportion. The boundary is the vehicle's control authority, and we'll meet it again in [thrust vector control](lesson:tvc-control).
+```
+
+```problem
+id: finish-the-valve
+level: 1
+params:
+  wv: {range: [8, 15], step: 1}
+  zv: {choice: [0.2, 0.3, 0.4]}
+  b: {range: [60, 200], step: 20}
+  wn: {range: [25, 40], step: 5}
+  zeta: {choice: [0.7, 0.8]}
+derived:
+  a0: wv^2
+  a1: round(2 * zv * wv, 1)
+  want: 2 * zeta * wn
+  K1: (wn^2 - a0) / b
+  K2: (want - a1) / b
+prompt: |
+  This one is half done, and you finish it.
+
+  The throttle valve of an engine is turned by an electric motor against a return spring. With $\theta$ its angle away from where we want it and $u$ the motor voltage, tests gave
+
+  $$\ddot\theta = -{{a0}}\,\theta - {{a1}}\,\dot\theta + {{b}}\,u$$
+
+  in radians, seconds and volts. On its own it's slow, and it rings. We want $\omega_n = {{wn}}\,\text{rad/s}$ and $\zeta = {{zeta}}$.
+
+  **First,** the state equation, with $\mathbf{x} = [\theta,\ \dot\theta]^\mathsf{T}$:
+
+  $$A = \begin{bmatrix} 0 & 1 \\ -{{a0}} & -{{a1}} \end{bmatrix}, \qquad B = \begin{bmatrix} 0 \\ {{b}} \end{bmatrix}$$
+
+  **Second,** close the loop with $u = -K_1\theta - K_2\dot\theta$:
+
+  $$A - BK = \begin{bmatrix} 0 & 1 \\ -{{a0}} - {{b}}K_1 & -{{a1}} - {{b}}K_2 \end{bmatrix}$$
+
+  **Third,** find its characteristic polynomial, match it with the one you want, and give the rate gain $K_2$ (in volts per radian per second).
+answer: K2
+unit: V·s
+tolerance: 0.03
+hints:
+  - The polynomial is $\det(sI - A + BK)$. For a matrix with a top row of $[0\ \ 1]$ the bottom row, with its signs changed, gives the coefficients.
+  - The valve already has some damping of its own. The gain only has to supply the rest.
+solution: |
+  The determinant of $sI - A + BK$ is
+
+  $$s^2 + ({{a1}} + {{b}}K_2)\,s + ({{a0}} + {{b}}K_1)$$
+
+  and we want $s^2 + 2\zeta\omega_n s + \omega_n^2$, whose middle coefficient is $2 \times {{zeta}} \times {{wn}} = {{want}}$. Match the terms in $s$:
+
+  $${{a1}} + {{b}}K_2 = {{want}} \quad\Longrightarrow\quad K_2 = \frac{ {{want}} - {{a1}} }{ {{b}} } \approx {{K2:3}}$$
+
+  The constant terms give the other gain the same way, $K_1 = ({{wn}}^2 - {{a0}})/{{b}} \approx {{K1:3}}$ volts per radian. Here the plant's own spring and friction are on our side, so both are subtracted. The rocket's $\mu_\alpha$ was a spring pushing the wrong way, and it had to be added.
+```
+
+```problem
+id: fast-costs-gimbal
+level: 2
+params:
+  muc: {range: [7, 10], step: 0.5}
+  mua: {range: [2, 5], step: 0.5}
+  dmax: {choice: [6, 7, 8]}
+  th0: {range: [2, 5], step: 0.5}
+  zeta: {choice: [0.7, 0.8]}
+  ts: {range: [1, 2], step: 0.1}
+derived:
+  acc: muc * dmax / th0
+  wn2: acc - mua
+  wn: sqrt(wn2)
+  wr: 4 / (zeta * ts)
+  wr2: wr^2
+  thm: muc * dmax / (wr2 + mua)
+  lost: muc * dmax / mua
+prompt: |
+  A rocket's pitch obeys $\ddot\theta = \mu_\alpha\theta + \mu_c\delta$, and it's held by the state feedback $\delta = -K_\theta\theta - K_\omega\dot\theta$. A gust has left it at rest, tilted by $\theta_0$. From there the controller asks for the most gimbal at the very first instant, and the gimbal has stops at $\pm\delta_{\max}$. If it hits them, the poles you placed no longer describe what happens.
+steps:
+  - ask: |
+      You'd like the loop as fast as possible. Find the highest natural frequency you can place without the gimbal reaching its stop.
+    lhs: \omega_n
+    answer: sqrt(muc * dmax / th0 - mua)
+    vars: {muc: [8, 12], dmax: [0.1, 0.2], th0: [0.03, 0.1], mua: [1, 5]}
+    symbols: {muc: \mu_c, dmax: "\\delta_{\\max}", th0: \theta_0, mua: \mu_\alpha}
+    catch:
+      - {answer: sqrt(muc * dmax / th0), say: "That would do in a vacuum. Part of the angle gain is spent on the air."}
+      - {answer: sqrt(muc * dmax / th0 + mua), say: "Check the sign. Does the air leave you more gimbal for the spring, or less?"}
+      - {answer: muc * dmax / th0 - mua, say: "That's the square of it."}
+    hints:
+      - At the first instant the rate is zero. What does the control law ask for?
+      - Put in $K_\theta = (\omega_n^2 + \mu_\alpha)/\mu_c$, and solve for $\omega_n$.
+    solution: |
+      At the first instant $\dot\theta = 0$, so the command is $K_\theta\theta_0$ in size, and it has to stay within $\delta_{\max}$. Put in the gain that places the poles:
+
+      $$\frac{\omega_n^2 + \mu_\alpha}{\mu_c}\,\theta_0 \le \delta_{\max} \quad\Longrightarrow\quad \omega_n \le \sqrt{\frac{\mu_c\,\delta_{\max}}{\theta_0} - \mu_\alpha}$$
+
+      Let the tilt grow until the square root is zero and you're at $\theta_0 = \mu_c\delta_{\max}/\mu_\alpha$, the point of no return.
+  - ask: |
+      Try it with $\mu_c = {{muc}}\,\text{s}^{-2}$, $\mu_\alpha = {{mua}}\,\text{s}^{-2}$, a gimbal that stops at $\pm{{dmax}}°$ and a tilt of ${{th0}}°$. How high can $\omega_n$ go?
+    answer: wn
+    unit: rad/s
+    solution: |
+      Both angles are in degrees, so their ratio is fine as it is:
+
+      $$\omega_n = \sqrt{\frac{ {{muc}} \times {{dmax}} }{ {{th0}} } - {{mua}} } = \sqrt{ {{wn2:4}} } \approx {{wn:3}}\,\text{rad/s}$$
+  - ask: |
+      The guidance group wants a promise: after a gust, the rocket is back within 2% of upright in ${{ts}}\,\text{s}$. You'll use $\zeta = {{zeta}}$. Up to what tilt, in degrees, can you promise that without touching the gimbal's stops?
+    answer: thm
+    unit: °
+    tolerance: 0.03
+    hints:
+      - The 2% settling time is about $4/(\zeta\omega_n)$, from [the stability lesson](lesson:stability-poles).
+      - Now $\omega_n$ is fixed by the promise, and the tilt is the unknown.
+    solution: |
+      This turns the question around. The promise fixes the poles: [settling to 2%](lesson:stability-poles) in ${{ts}}\,\text{s}$ takes
+
+      $$\omega_n = \frac{4}{\zeta\,t_s} = \frac{4}{ {{zeta}} \times {{ts}} } \approx {{wr:4}}\,\text{rad/s}$$
+
+      and the stops then fix the tilt. Solve the same condition for $\theta_0$:
+
+      $$\theta_0 \le \frac{\mu_c\,\delta_{\max}}{\omega_n^2 + \mu_\alpha} = \frac{ {{muc}} \times {{dmax}}° }{ {{wr:4}}^2 + {{mua}} } \approx {{thm:3}}°$$
+
+      The rocket isn't lost until ${{lost:3}}°$, so between the two it can still be brought back, only more slowly than we promised.
+```
+
+```problem
+id: how-far-to-throttle
+level: 3
+cases:
+  - {c: 1}
+  - {c: 2}
+params:
+  mua: {range: [3, 6], step: 0.5}
+  Kt: {range: [1.2, 1.5], step: 0.1}
+  Kw: {choice: [0.4, 0.42, 0.45]}
+  wmin: {range: [1.4, 2.4], step: 0.2}
+  thg: {range: [6, 15], step: 1}
+  dmax: {choice: [7, 8]}
+derived:
+  m1: (wmin^2 + mua) / Kt
+  m2: mua * thg / dmax
+  mneed: max(m1, m2)
+  f1: 10 * m1
+  f2: 10 * m2
+  ans: max(f1, f2)
+require: ["ans < 95", "min(f1, f2) > 35", "abs(f1 - f2) > 5", "if(c == 1, f1 > f2, f2 > f1)", "ans > 42"]
+prompt: |
+  Many rockets throttle down while the air load on them is greatest. You're asked how far this one may go. In that part of the flight the air gives $\mu_\alpha = {{mua}}\,\text{s}^{-2}$. The engine's leverage is $\mu_c = 10\,\text{s}^{-2}$ at full thrust and goes in proportion to the thrust. The gimbal stops at $\pm{{dmax}}°$. The gains are fixed, $K_\theta = {{Kt}}$ and $K_\omega = {{Kw}}\,\text{s}$.
+
+  There are two requirements. The natural frequency of the pitch loop mustn't fall below ${{wmin}}\,\text{rad/s}$, or the rocket can't follow its guidance. And a gust can leave the rocket at rest with a tilt of ${{thg}}°$ from its direction of flight, and the engine has to be able to turn it back from there.
+
+  What's the lowest throttle setting that meets both, in percent of full thrust?
+answer: ans
+unit: "%"
+hints:
+  - Each requirement sets a smallest $\mu_c$ of its own.
+  - For the gust, forget the gains. Put the gimbal hard over and ask which way the rocket turns.
+solution: |
+  Throttling down lowers $\mu_c$, and each requirement needs a certain $\mu_c$, so find both and see which one bites first.
+
+  For the pitch loop, $\omega_n^2 = \mu_c K_\theta - \mu_\alpha$ has to be at least ${{wmin}}^2$:
+
+  $$\mu_c \ge \frac{ {{wmin}}^2 + {{mua}} }{ {{Kt}} } \approx {{m1:3}}\,\text{s}^{-2}$$
+
+  For the gust, the gains don't matter. With the gimbal hard over the rocket turns back only if $\mu_c\delta_{\max}$ is more than $\mu_\alpha\theta_0$:
+
+  $$\mu_c > \frac{ {{mua}} \times {{thg}}° }{ {{dmax}}° } \approx {{m2:3}}\,\text{s}^{-2}$$
+
+  The larger of the two decides, ${{mneed:3}}\,\text{s}^{-2}$. Full thrust gives 10, so the throttle can go down to about ${{ans:3}}\,\%$.
+
+  If the pitch loop is what stops you, a larger $K_\theta$ at low thrust would help, and that's a change in software. If it's the gust, no gain will help, and you need more gimbal travel or less air load. I'd want to know which of the two it was before the meeting.
 ```
 
 ## Controllability: can the input reach every state?
@@ -310,6 +577,75 @@ solution: |
   $$\det\begin{bmatrix} {{b1}} & {{b2}} \\ {{b2}} & {{ab2}} \end{bmatrix} = {{b1}} \times ({{ab2}}) - {{b2}}^2 = {{detc}}$$
 ```
 
+```problem
+id: heater-for-two-tanks
+level: 3
+params:
+  M1: {range: [60, 120], step: 5}
+  M2: {range: [40, 100], step: 5}
+  f0: {choice: [30, 35, 40, 45]}
+derived:
+  tot: M1 + M2
+  bad: 100 * M1 / tot
+  g0: 100 - f0
+  Mx: M2 * f0 / g0
+require: [abs(bad - 50) > 3, abs(bad - f0) > 5, Mx < M1 - 10]
+prompt: |
+  A spacecraft carries its hydrazine in two tanks, side by side. To keep it from freezing there's a single heater, one long wire on one switch, with part of the wire wound around tank 1 and the rest around tank 2. The tanks are well wrapped, and a little heat leaks from the warmer one to the cooler one. With $u$ the heater's power,
+
+  $$\dot T_1 = -k_1(T_1 - T_2) + b_1 u, \qquad \dot T_2 = -k_2(T_2 - T_1) + b_2 u$$
+
+  You'd like the flight computer to be able to steer both temperatures.
+steps:
+  - ask: |
+      Take $[T_1,\ T_2]^\mathsf{T}$ as the state and find the determinant of the controllability matrix $[\,B \;\; AB\,]$.
+    lhs: \det\mathcal{C}
+    answer: (b1 - b2) * (k2 * b1 + k1 * b2)
+    vars: {b1: [1, 3], b2: [0.3, 0.9], k1: [0.5, 2], k2: [0.5, 2]}
+    symbols: {b1: b_1, b2: b_2, k1: k_1, k2: k_2}
+    catch:
+      - {answer: (b2 - b1) * (k2 * b1 + k1 * b2), say: "The size is right and the sign isn't. B is the first column and AB the second."}
+      - {answer: (b1 - b2) * (k2 * b1 - k1 * b2), say: "Check the signs in A. Its diagonal entries are negative and the other two are positive."}
+    hints:
+      - $A = \begin{bmatrix} -k_1 & k_1 \\ k_2 & -k_2 \end{bmatrix}$.
+      - $AB$ has the difference $b_2 - b_1$ in both of its entries.
+    solution: |
+      Read $A$ off the two equations and multiply it into $B$:
+
+      $$AB = \begin{bmatrix} -k_1 & k_1 \\ k_2 & -k_2 \end{bmatrix}\begin{bmatrix} b_1 \\ b_2 \end{bmatrix} = \begin{bmatrix} k_1(b_2 - b_1) \\ k_2(b_1 - b_2) \end{bmatrix}$$
+
+      Then the determinant is the diagonal product minus the other one:
+
+      $$\det\begin{bmatrix} b_1 & k_1(b_2 - b_1) \\ b_2 & k_2(b_1 - b_2) \end{bmatrix} = b_1k_2(b_1 - b_2) + b_2k_1(b_1 - b_2) = (b_1 - b_2)(k_2b_1 + k_1b_2)$$
+
+      The second bracket can't be zero, because everything in it is positive. The first can.
+  - ask: |
+      Tank 1 holds ${{M1}}\,\text{kg}$ of hydrazine and tank 2 holds ${{M2}}\,\text{kg}$. The heat per degree of each is in proportion to what's in it (leave out the tanks themselves). Somebody has to decide how much of the wire goes around tank 1. Which percentage must they avoid?
+    answer: bad
+    unit: "%"
+    hints:
+      - When is the determinant zero, and what does that say about how fast the two tanks warm up?
+      - A tank with a share $f$ of the wire and a mass $M$ of propellant warms at a rate proportional to $f/M$.
+    solution: |
+      The determinant is zero when $b_1 = b_2$, that is, when the heater warms both tanks at the same rate. Then it can move the two temperatures only together, and it can't touch the difference between them. It's the two brooms on one tray again.
+
+      The rate goes as the share of the wire over the mass, so with a fraction $f$ around tank 1 the trouble comes when $f/{{M1}} = (1 - f)/{{M2}}$:
+
+      $$f = \frac{ {{M1}} }{ {{M1}} + {{M2}} } = \frac{ {{M1}} }{ {{tot}} } \approx {{bad:3}}\,\%$$
+
+      That's the split most people would choose first, since it looks the fairest.
+  - ask: |
+      It was built with ${{f0}}\%$ of the wire around tank 1 and ${{g0}}\%$ around tank 2. In flight, tank 1 is emptied first, while tank 2 stays at ${{M2}}\,\text{kg}$. At what mass left in tank 1 does the flight computer lose its hold on the temperature difference?
+    answer: Mx
+    unit: kg
+    solution: |
+      The wire doesn't change but the masses do, so the two warming rates can become equal on the way. That happens when ${{f0}}/M_1 = {{g0}}/{{M2}}$:
+
+      $$M_1 = \frac{ {{f0}} \times {{M2}} }{ {{g0}} } \approx {{Mx:3}}\,\text{kg}$$
+
+      Near that mass the heater has very little say in the difference, and on the other side of it the same heating pushes the difference the other way. If the software doesn't know about the change of sign, its feedback will drive the tanks apart. A second switch, so that each tank has its own heater, takes the whole trouble away.
+```
+
 ## Observers: when not every state is measured
 
 State feedback needs the whole state, and a rocket doesn't hand it over. Its gyros measure angular rate. Its angle comes from integrating that rate, with help from other sensors. Its angle of attack, slosh and bending are hardly measured at all. A state that isn't measured has to be inferred.
@@ -332,6 +668,40 @@ $$\dot{\mathbf{e}} = A\mathbf{e} - \mathbf{l}H\mathbf{e} = (A - \mathbf{l}H)\,\m
 
 That's the same shape as $A - BK$. The observer gain $\mathbf{l}$ places the poles of the error just as $K$ placed those of the controller.
 
+Let's see it do that. Take the pitch model again, with only the angle measured, so that $H = [1\ \ 0]$. The observer has two gains, $\mathbf{l} = [l_1,\ l_2]^\mathsf{T}$, the first correcting the estimated angle and the second the estimated rate.
+
+:::think
+Write out $A - \mathbf{l}H$ and find the characteristic polynomial of the estimation error.
+
+```formula
+lhs: \det\big(sI - (A - \mathbf{l}H)\big)
+answer: s^2 + l1 * s + l2 - mua
+vars: [s, l1, l2, mua]
+symbols: {l1: l_1, l2: l_2, mua: \mu_\alpha}
+catch:
+  - answer: s^2 + l1 * s + l2 + mua
+    say: Check the sign of the air's term. Left uncorrected, with both gains at zero, the error should grow like the tilt does.
+  - answer: s^2 + l2 * s + l1 - mua
+    say: The two gains have changed places. The column l times the row H puts both of them in the first column.
+  - answer: s^2 + l1 * s + l2
+    say: That's right for a vacuum. What does the copy of the model know about the air?
+```
+
+---
+
+$\mathbf{l}$ is a column and $H$ a row, so $\mathbf{l}H$ is a matrix, with both gains in its first column:
+
+$$A - \mathbf{l}H = \begin{bmatrix} 0 & 1 \\ \mu_\alpha & 0 \end{bmatrix} - \begin{bmatrix} l_1 & 0 \\ l_2 & 0 \end{bmatrix} = \begin{bmatrix} -l_1 & 1 \\ \mu_\alpha - l_2 & 0 \end{bmatrix}$$
+
+The determinant of $sI$ minus that is $(s + l_1)\,s - (-1)(l_2 - \mu_\alpha)$, so
+
+$$\det(sI - A + \mathbf{l}H) = s^2 + l_1 s + (l_2 - \mu_\alpha)$$
+
+The gain on the angle does the damping here, and the gain on the rate makes the spring.
+:::
+
+So we place these poles as we placed the others. For a natural frequency $\omega_o$ and a damping ratio $\zeta_o$, $l_1 = 2\zeta_o\omega_o$ and $l_2 = \omega_o^2 + \mu_\alpha$. With $\mu_\alpha = 4\,\text{s}^{-2}$, an observer at $12\,\text{rad/s}$ and $\zeta_o = 0.7$ takes $l_1 = 16.8\,\text{s}^{-1}$ and $l_2 = 148\,\text{s}^{-2}$. It finds the pitch rate without anything on board that measures a rate.
+
 Now feed back the estimate, $u = -K\hat{\mathbf{x}} = -K(\mathbf{x} - \mathbf{e})$. The vehicle obeys $\dot{\mathbf{x}} = (A - BK)\mathbf{x} + BK\mathbf{e}$, and together with the error,
 
 $$\begin{bmatrix} \dot{\mathbf{x}} \\ \dot{\mathbf{e}} \end{bmatrix} = \begin{bmatrix} A - BK & BK \\ 0 & A - \mathbf{l}H \end{bmatrix}\begin{bmatrix} \mathbf{x} \\ \mathbf{e} \end{bmatrix}$$
@@ -339,6 +709,53 @@ $$\begin{bmatrix} \dot{\mathbf{x}} \\ \dot{\mathbf{e}} \end{bmatrix} = \begin{bm
 The zero in the lower left says the error doesn't care what the state is doing. A block-triangular matrix like this has the eigenvalues of its diagonal blocks, so for a linear model the closed-loop poles are the controller's and the observer's together. That's the separation principle, and it lets the controller and the observer be designed separately. Observer poles are usually made a few times faster than the controller's, so that the estimate has settled before the controller relies on it.
 
 With noisy sensors, the best choice of $\mathbf{l}$ becomes a statistical question: pull hard toward the sensors and their noise comes into the estimate, pull gently and you're trusting a model that may be wrong. Its answer is the [Kalman filter](lesson:kalman-filter).
+
+```problem
+id: the-gap-that-stays
+level: 3
+params:
+  I: {range: [800, 2000], step: 100}
+  l2: {range: [0.02, 0.06], step: 0.005}
+  gap: {range: [20, 60], step: 2}
+  r: {range: [0.8, 1.6], step: 0.1}
+derived:
+  l1: round(1.5 * sqrt(l2), 2)
+  e: gap / 3600 * pi / 180
+  d: l2 * e
+  tq: I * d
+  F: 1000 * tq / r
+  Fs: tq / r
+require: [F > 2, F < 40]
+prompt: |
+  A satellite is holding still, pointing at a fixed star. Its rate gyro has failed, so an observer like the one in this lesson runs on the star tracker alone, which measures the angle. Its model is the satellite in vacuum, $\ddot\theta = u$, where $u$ is the angular acceleration that the reaction wheels are told to give. Its gains are $l_1 = {{l1}}\,\text{s}^{-1}$ and $l_2 = {{l2}}\,\text{s}^{-2}$.
+
+  For the last half hour the star tracker has read ${{gap}}$ arcseconds more than the observer's estimate of the angle. The gap doesn't change. The tracker has been checked against a second one, and the wheels do exactly what they're told. Everybody suspects a thruster valve that doesn't quite close. The thruster pushes at right angles to its lever arm, ${{r}}\,\text{m}$ from the center of mass, and the satellite's moment of inertia is ${{I}}\,\text{kg·m}^2$.
+
+  How hard is the leak pushing, in millinewtons?
+answer: F
+unit: mN
+tolerance: 0.03
+hints:
+  - The observer's copy knows about the wheels. What doesn't it know about?
+  - Write the equations for the errors in the angle and in the rate, with an extra angular acceleration $d$ in the real satellite. Then ask what they say when nothing is changing anymore.
+  - An arcsecond is $1/3{,}600$ of a degree.
+solution: |
+  With a perfect model the gap would have died away, whatever the wheels did. It hasn't, so the real satellite is feeling something that the copy isn't. Call it an extra angular acceleration $d$, and put it into the error equations. With $e_1$ the error in the angle and $e_2$ the error in the rate,
+
+  $$\dot e_1 = e_2 - l_1 e_1, \qquad \dot e_2 = -l_2 e_1 + d$$
+
+  The gap isn't changing, so both left sides are zero, and the second equation gives $d = l_2 e_1$. The observer pushes its rate estimate by $l_2 e_1$ all the time, and that's exactly what it takes to keep up with a push it was never told about.
+
+  The gap in radians is ${{gap}}/3{,}600 \times \pi/180 \approx {{e:e3}}\,\text{rad}$. So
+
+  $$d = {{l2}} \times {{e:e3}} \approx {{d:e3}}\,\text{rad/s}^2$$
+
+  The torque is $I d = {{I}} \times {{d:e3}} \approx {{tq:4}}\,\text{N·m}$, and the force behind it is
+
+  $$F = \frac{ {{tq:4}} }{ {{r}} } \approx {{Fs:3}}\,\text{N} = {{F:3}}\,\text{mN}$$
+
+  That's the weight of a few grams at most. The wheels have been speeding up all this time to hold the satellite against it, so their speed gives you a second way to measure the same leak. The gain $l_1$ wasn't needed. It says how wrong the estimated rate is, $e_2 = l_1 e_1$, which matters to the controller and not to us.
+```
 
 ```problem
 id: rate-gyro-only

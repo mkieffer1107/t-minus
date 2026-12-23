@@ -4,7 +4,7 @@ title: "Lab: Desktop Thrust Vector Control"
 summary: Close a control loop from an IMU through a servo to a rocket's gimbal, tune it to a specification, break it on purpose,
   and see what a real gimbaled engine adds.
 kind: lab
-minutes: 80
+minutes: 145
 prereqs:
   - lab-imu
   - actuators-power
@@ -12,12 +12,22 @@ prereqs:
 exercises:
   - pid-control
   - sensors
+  - serial-buses
   - actuators-power
 objectives:
-  - Close a control loop from measured tilt to a servo-driven gimbal, with a separate servo supply and a fixed-rate loop
-  - Tune proportional and derivative gains to a specification, and provoke instability with too much gain or too much latency
-  - Measure the loop rate, the latency and the servo's own limits, and retune for a slower loop
+  - Close a control loop from measured tilt to a servo-driven gimbal, and find a calibration or timing fault in it from its readings
+  - Choose proportional and derivative gains that meet a specification, and tune them on the rig
+  - Work out how much latency a loop can stand, and retune it for a slower computer
+  - Predict the largest disturbance a gimbal at its limit can catch, and choose a servo and lever for a given load
   - Relate the desktop rig to a gimbaled rocket engine, and say what it leaves out
+practice:
+  - gains-for-another-rocket
+  - horn-falls-short
+  - what-will-the-meter-say
+  - how-late-can-it-be
+  - knock-at-touchdown
+  - which-servo-which-lever
+  - desk-to-engine
 terms: []
 notes: "Sim: servo-gimbal-rig widget (batch e6): test-rocket-like pitch axis θ̈ = μc δ with μc = 10, servo τ = 40 ms, 300°/s,
   ±8°. Achievements gimbal-tuned, gimbal-unstable, gimbal-slow-retuned, gimbal-bump. Bench: hardware in the loop,
@@ -134,7 +144,7 @@ prompt: |
   A servo is commanded to 1,300 µs and then to 1,700 µs, and the IMU on its horn shows that it turned through ${{dang}}^\circ$. Assuming that the pulse-to-angle map is linear and centered at 1,500 µs, what pulse width (in µs) puts the horn ${{want}}^\circ$ from center, toward the 1,700 µs side?
 answer: pulse
 unit: µs
-abs: 2
+abs: 5
 solution: |
   Between the two commands the pulse changed by $1{,}700 - 1{,}300 = 400\,\mu\text{s}$ and the horn turned ${{dang}}^\circ$, so each degree takes $400\,\mu\text{s} / {{dang}}^\circ = {{usdeg:3}}\,\mu\text{s}$. The map is centered at 1,500 µs, so to go ${{want}}^\circ$ toward the 1,700 µs side we add ${{want}}$ degrees' worth of pulse to the center value:
 
@@ -173,13 +183,35 @@ There's one more piece of the bench loop to look at before we close it. The horn
 
 $$\hat\theta_k = \beta\big(\hat\theta_{k-1} + \omega_k T\big) + (1-\beta)\,\theta_{\text{acc},k}$$
 
-Each tick it takes the last estimate and adds the rotation the gyro saw since then, $\omega_k T$, and then it pulls the result a small fraction $1 - \beta$ of the way toward the accelerometer's angle, $\theta_{\text{acc}}$. How small a fraction? To see what it means in time, subtract $\hat\theta_{k-1}$ from both sides. On the right, $\beta\hat\theta_{k-1} - \hat\theta_{k-1} = -(1-\beta)\,\hat\theta_{k-1}$, and that joins the accelerometer term:
+Each tick it takes the last estimate and adds the rotation the gyro saw since then, $\omega_k T$, and then it pulls the result a small fraction $1 - \beta$ of the way toward the accelerometer's angle, $\theta_{\text{acc}}$. How small a fraction? I'd rather choose a time than a fraction, namely how long the accelerometer takes to win.
+
+:::think
+Hold the horn still, so the gyro reads zero, and suppose the estimate starts out wrong. Every tick, $T$ seconds apart, closes a fraction $1 - \beta$ of the gap that's left. With $\beta$ close to 1 that's a [first-order lag](lesson:first-order-odes) chopped into small steps. What's its time constant?
+
+```formula
+lhs: \tau
+answer: T / (1 - beta)
+vars: [T, beta]
+symbols: {beta: \beta}
+catch:
+  - answer: T * (1 - beta)
+    say: That's shorter than one tick. If each tick closes only a small part of the gap, does it take fewer ticks or more?
+  - answer: -T / ln(beta)
+    say: That's the exact one. Now use that beta is close to 1, so that its logarithm is close to beta less 1.
+  - answer: T / beta
+    say: That's about one tick. How much of the gap does one tick close?
+```
+
+---
+
+We may as well keep the gyro in and see the whole thing. Subtract $\hat\theta_{k-1}$ from both sides. On the right, $\beta\hat\theta_{k-1} - \hat\theta_{k-1} = -(1-\beta)\,\hat\theta_{k-1}$, and that joins the accelerometer term:
 
 $$\hat\theta_k - \hat\theta_{k-1} = \beta\,\omega_k T + (1-\beta)\big(\theta_{\text{acc},k} - \hat\theta_{k-1}\big)$$
 
-Now divide by $T$. The left side becomes the rate at which the estimate changes. The factor $(1-\beta)/T$ in front of the gap is one over a time, which we'll call $\tau$. And with $\beta$ close to 1, the first term on the right is just the gyro's rate $\omega$:
+Now divide by $T$. The left side becomes the rate at which the estimate changes. The factor $(1-\beta)/T$ in front of the gap is one over a time, and that time is $\tau$. And with $\beta$ close to 1, the first term on the right is just the gyro's rate $\omega$:
 
 $$\dot{\hat\theta} \approx \omega + \frac{\theta_{\text{acc}} - \hat\theta}{\tau}, \qquad \tau = \frac{T}{1-\beta}$$
+:::
 
 The estimate turns at the gyro's rate and is drawn toward the accelerometer's angle with time constant $\tau$, a first-order lag again. So $\beta$ depends on two things: the time constant we want and the rate the filter runs at.
 
@@ -357,6 +389,128 @@ $$\ddot\theta = -\mu_c K_p\,\theta$$
 
 That's a frictionless oscillator, a mass on a spring with no damper, swinging at $\sqrt{\mu_c K_p}$ radians per second. For $K_p = 0.9$ that's $\sqrt{10 \times 0.9} = 3$ rad/s, about one swing every two seconds. Nothing in it takes energy out, so even a perfect P loop would swing forever, balanced on the edge, and any lag tips it over. Taking energy out needs a damper, a push against the rotation rate, and in our law that's the derivative term, $-K_d\dot\theta$, the only part that removes energy.
 
+How much of it does it take? We can find the least that will do. Lump all the lags of the loop into one short delay $\tau$, so that the gimbal answers to where the rocket was a time $\tau$ ago, $\theta(t - \tau) \approx \theta - \tau\dot\theta$.
+
+:::think
+Put that into $\delta = -K_p\,\theta(t-\tau) - K_d\,\dot\theta$ and collect what multiplies $\dot\theta$. (The rate is late too, but on a small term that hardly matters, so leave it.) What $K_d$ makes the swing neither grow nor die away?
+
+```formula
+lhs: K_d
+answer: Kp * tau
+vars: [Kp, tau, muc]
+symbols: {Kp: K_p, tau: \tau, muc: \mu_c}
+catch:
+  - answer: -Kp * tau
+    say: Check the sign of the term the delay makes. Which way does it push while the rocket is turning, and what has to oppose it?
+  - answer: muc * Kp * tau
+    say: That's the strength of the push the delay makes on the rocket. The gimbal's share of it doesn't have the control effectiveness in it.
+  - answer: Kp / tau
+    say: Check it against no delay at all. How much derivative gain should that need?
+```
+
+---
+
+Put the delayed tilt in and sort the terms:
+
+$$\delta \approx -K_p(\theta - \tau\dot\theta) - K_d\dot\theta = -K_p\theta - (K_d - K_p\tau)\,\dot\theta$$
+
+So the delay works like a negative derivative gain of size $K_p\tau$. It pushes along with the rotation, and that's what makes the swing grow. The derivative term has to cancel it before it can do any damping at all:
+
+$$K_d = K_p\,\tau$$
+
+Try it in the simulator. Its lags are the servo's 40 ms and half of a 20 ms sample, 50 ms together, so $K_p = 0.9$ should need $K_d = 0.9 \times 0.05 = 0.045\,\text{s}$. Set 0.02 and the swings still grow. Set 0.1 and they die away, slowly.
+:::
+
+That's only the edge. A swing that takes a minute to die away isn't much use on a rocket, so we need a good deal more than $K_p\tau$, and the next section says how much.
+
+```problem
+id: horn-falls-short
+level: 2
+params:
+  u0: {range: [8, 11], step: 0.1}
+  g: {choice: [0.72, 0.78, 0.84, 0.88, 1.14, 1.2, 1.26, 1.32]}
+  z: {choice: [-1.3, -1, -0.7, 0.7, 1, 1.3]}
+derived:
+  up: round(6 * g + z, 2)
+  dn: round(-6 * g + z, 2)
+  span: up - dn
+  gain: span / 12
+  u: u0 / gain
+  zero: (up + dn) / 2
+  servo: 3 * abs(zero)
+  one: u0 * 6 / up
+prompt: |
+  The bench rig's response doesn't look like the simulator's, and you suspect the servo's calibration. So you stop the control law and send the gimbal two fixed commands. You let the horn settle each time and read the log. (The measured angle comes from the IMU on the horn, and it's the log's last column but one. You've checked the IMU, and the lever ratio of 3 is right.)
+
+  | Gimbal command | Measured gimbal angle |
+  |:--:|:--:|
+  | $+6.00^\circ$ | ${{up:.2f}}^\circ$ |
+  | $-6.00^\circ$ | ${{dn:.2f}}^\circ$ |
+
+  In the sketch, `US_PER_DEG` is set to {{u0}}. What should it be?
+answer: u
+unit: µs/°
+tolerance: 0.02
+hints:
+  - Two things are wrong at once. One of them shifts both readings the same way.
+  - How far did the gimbal really move between the two commands, and how far did you ask it to?
+solution: |
+  The two readings aren't equal and opposite, so there's a shift as well as a wrong scale, like the [bias and scale-factor error](lesson:sensors) of a sensor, and one reading alone can't tell them apart. The difference between them can, because a shift drops out of it. We asked for a move of $12^\circ$ and got
+
+  $$ {{up:.2f}} - ({{dn:.2f}}) = {{span:.2f}}^\circ$$
+
+  which is ${{gain:.3f}}$ of it. The pulse has to change by $1/{{gain:.3f}}$ as much for each degree:
+
+  $$\frac{ {{u0}} }{ {{gain:.3f}} } \approx {{u:3}}\,\mu\text{s}/^\circ$$
+
+  From the $+6^\circ$ reading by itself you'd have got ${{one:3}}$. The shift is the average of the two, ${{zero:.2f}}^\circ$ at the gimbal. That's a separate fault. At 1,500 µs the horn is now about ${{servo:.1f}}^\circ$ away, at the servo, from where it was when the sketch started and recorded `hornZero`, so I'd look for a horn that has slipped on its shaft or an IMU that has come loose.
+
+  A wrong scale here matters to the control loop too, because it multiplies $K_p$ and $K_d$ by the same factor.
+```
+
+```problem
+id: what-will-the-meter-say
+level: 2
+cases:
+  - {ch: 45, f: 200, baud: 115200, slow: 0}
+  - {ch: 40, f: 200, baud: 115200, slow: 0}
+  - {ch: 90, f: 100, baud: 115200, slow: 0}
+  - {ch: 80, f: 200, baud: 115200, slow: 1}
+  - {ch: 65, f: 250, baud: 115200, slow: 1}
+  - {ch: 75, f: 250, baud: 115200, slow: 1}
+  - {ch: 70, f: 100, baud: 57600, slow: 1}
+  - {ch: 80, f: 200, baud: 57600, slow: 1}
+params:
+  extra: {int: [-3, 3]}
+derived:
+  n: ch + extra
+  tl: 10000 * n / baud
+  tick: 1000 / f
+  real: if(slow, 1000 / tl, f)
+  m: real / 2
+  full: f / 2
+prompt: |
+  Somebody has improved your sketch. The control law now runs on every tick, the tick has been set to ${{tick}}\,\text{ms}$ for a rate of ${{f}}\,\text{Hz}$, and the log has more columns, so that each line is ${{n}}$ characters long with its line ending. A line is printed on every tick, at ${{baud}}$ baud. Reading the IMU and doing the arithmetic takes $1.5\,\text{ms}$.
+
+  Before you trust the new rate, you put the multimeter on pin 13, which the control law toggles each time it runs. What frequency will it show, once the sketch has been running for a few seconds?
+answer: m
+unit: Hz
+tolerance: 0.03
+hints:
+  - Each character takes ten bits on the wire. How long does one line take to send, and how often is there a new one?
+  - "`print` returns at once for as long as there's room in its small buffer. What happens when lines arrive faster than they leave?"
+solution: |
+  The loop can only keep its rate if each line has gone out before the next one is printed. A line is ${{n}}$ characters of [ten bits each](lesson:serial-buses), and it takes
+
+  $$\frac{ {{n}} \times 10}{ {{baud}} }\,\text{s} \approx {{tl:3}}\,\text{ms}$$
+
+  to send, against a tick of ${{tick}}\,\text{ms}$. If that's shorter than the tick, the hardware clears each line in the background and the loop runs at ${{f}}\,\text{Hz}$. If it's longer, the 64-byte buffer fills up within a few ticks, `print` has to wait, and from then on the loop runs at the speed of the serial line and no faster.
+
+  Here the control law runs ${{real:3}}$ times a second. The pin goes high on one update and low on the next, so a full cycle takes two updates, and the meter shows ${{m:3}}\,\text{Hz}$.
+
+  The way to tell a loop that's late from one that's on time is to compare this reading with ${{full}}\,\text{Hz}$. The code itself says ${{f}}\,\text{Hz}$ either way.
+```
+
 ## Designing the gains
 
 So we need $K_d$, and rather than guess at it, let's design both gains. Put the PD law into the equation of motion. With $\delta = -\big(K_p(\theta - \theta_{\text{ref}}) + K_d\dot\theta\big)$,
@@ -422,6 +576,51 @@ solution: |
   $$\sqrt{1 - {{z}}^2} = {{r:3}}, \qquad M_p = e^{-\pi \times {{z}} / {{r:3}} } = {{frac:3}} = {{os:3}}\,\%$$
 
   The rig won't match this exactly, because the servo's 40 ms lag isn't in the formula. For $\zeta$ up to 0.7 the lag eats into the phase margin and the simulator overshoots by somewhat more: with $\zeta = 0.7$ and $\omega_n = 6$ the ideal 4.6% becomes about 5.6%. At $\zeta = 0.8$ it goes the other way. The lag hardly changes the damping there, it slows the last part of the approach a little, and the simulator comes in under the ideal 1.5%. On the bench it'll be different again, a little more or a little less, because your servo isn't exactly a 40 ms lag.
+```
+
+```problem
+id: gains-for-another-rocket
+level: 2
+params:
+  F: {range: [40, 120], step: 10}
+  l: {range: [2.5, 5], step: 0.5}
+  I: {range: [20, 60], step: 5}
+  ts: {range: [0.9, 1.6], step: 0.1}
+derived:
+  muc: F * l / I
+  wn: 3 / ts / 0.7
+  kp: wn^2 / muc
+  kd: 2 * 0.7 * wn / muc
+require: [muc > 4, muc < 14, kp > 0.4, kp < 4]
+prompt: |
+  This one is half done, and you finish it.
+
+  You've been given the same loop to set up on a bigger rocket. Its engine gives ${{F}}\,\text{kN}$, the gimbal is ${{l}}\,\text{m}$ below the center of gravity, and the pitch moment of inertia is ${{I}}\times10^3\,\text{kg·m}^2$. A step command should overshoot by no more than about 5%, and be within 5% of its final value after ${{ts}}\,\text{s}$.
+
+  **First,** the control effectiveness:
+
+  $$\mu_c = \frac{Fl}{I} = \frac{ {{F}} \times {{l}} }{ {{I}} } \approx {{muc:3}}\,\text{s}^{-2}$$
+
+  **Second,** the overshoot fixes the damping, and $\zeta = 0.7$ gives about 5%.
+
+  **Third,** the swing dies away inside an envelope $e^{-\zeta\omega_n t}$, and to be on the safe side we'll ask the envelope to be down to 5% by then. Use that to turn the settling time into a natural frequency, and find the proportional gain $K_p$ to start from.
+answer: kp
+tolerance: 0.03
+hints:
+  - The envelope has to be down to 5% at ${{ts}}\,\text{s}$, and $e^{-3} \approx 0.05$.
+  - Once you have $\omega_n$, the stiffness of the loop, $\mu_c K_p$, is $\omega_n^2$.
+solution: |
+  An exponential is down to 5% after three time constants, because $e^{-3} \approx 0.05$. So we need $\zeta\omega_n \times {{ts}} = 3$, which gives
+
+  $$\omega_n = \frac{3}{0.7 \times {{ts}} } \approx {{wn:3}}\,\text{rad/s}$$
+
+  The stiffness term of the loop is $\mu_c K_p = \omega_n^2$, so
+
+  $$K_p = \frac{ {{wn:3}}^2 }{ {{muc:3}} } \approx {{kp:3}}$$
+
+  and the derivative gain to go with it is $K_d = 2\zeta\omega_n/\mu_c \approx {{kd:3}}\,\text{s}$. There's no lag in this calculation, so these gains are where the tuning starts.
+
+  The envelope is a cautious guide. With $\zeta = 0.7$ the overshoot itself stays inside the 5% band, so the response is in to stay well before the envelope says so. Our rig's gentle design settled in 0.9 s, where the envelope gives $3/2.1 \approx 1.4\,\text{s}$. If the gimbal turns out to be working too hard, there's room to come down.
 ```
 
 ::::step[Add D and meet the spec]{auto="gimbal-tuned"}
@@ -503,6 +702,73 @@ solution: |
   The tuned rig ($K_p = 3.6$, $K_d = 0.84$) crosses over near $9\,\text{rad/s}$ with roughly 40° of margin to spend, which is why 80 ms of latency, about 41° there, is enough to break it.
 ```
 
+```problem
+id: how-late-can-it-be
+level: 3
+params:
+  ph: {range: [45, 65], step: 5}
+  wc: {range: [5, 9], step: 0.5}
+  f: {choice: [50, 100]}
+  f2: {choice: [20, 25]}
+  L2: {range: [30, 60], step: 5}
+derived:
+  phr: rad(ph)
+  tot: phr / wc
+  hold: 0.5 / f
+  L: 1000 * (tot - hold)
+  hold2: 0.5 / f2
+  t2: L2 / 1000 + 0.5 / f2
+  sp: ph - 30
+  spr: rad(ph - 30)
+  wn: spr / t2
+  now: deg(wc * t2)
+require: [L > 40, wn < 0.9 * wc]
+prompt: |
+  You have a loop that works, and you want to know how much delay it can stand before you add anything to it. Its gain crosses one at the frequency $\omega_c$. With the servo's lag counted, but not the hold and not any added latency, the phase margin there is $\phi$, in radians.
+steps:
+  - ask: |
+      The control law runs at $f$ updates a second, and each command is held until the next one. What's the longest latency that can be added before the margin is gone?
+    lhs: \tau_{\max}
+    answer: phi / wc - 1 / (2 * f)
+    vars: {phi: [0.7, 1.2], wc: [4, 10], f: [20, 100]}
+    symbols: {phi: \phi, wc: \omega_c}
+    catch:
+      - {answer: phi / wc, say: "That's all the delay the loop can stand. The hold has already used some of it."}
+      - {answer: phi / wc - 1 / f, say: "The hold runs behind by less than a whole sample, on average. By how much?"}
+      - {answer: phi * wc - 1 / (2 * f), say: "Check the units of the first term. A faster crossover should leave less time."}
+    hints:
+      - A delay $\tau$ costs $\omega_c\tau$ radians at the crossover.
+      - The hold acts like a delay of half a sample.
+    solution: |
+      Every second of delay costs $\omega_c$ radians, so the margin is gone when the delays add up to $\phi/\omega_c$. The hold is already there and acts like half a sample, $1/(2f)$. What's left is for the latency:
+
+      $$\tau_{\max} = \frac{\phi}{\omega_c} - \frac{1}{2f}$$
+  - ask: |
+      The margin is $\phi = {{ph}}^\circ$, the crossover is at ${{wc}}\,\text{rad/s}$ and the loop runs at ${{f}}\,\text{Hz}$. How much latency breaks it, in milliseconds?
+    answer: L
+    unit: ms
+    tolerance: 0.03
+    hints:
+      - The formula wants the margin in radians.
+    solution: |
+      In radians the margin is ${{phr:3}}$, so
+
+      $$\tau_{\max} = \frac{ {{phr:3}} }{ {{wc}} } - \frac{1}{2 \times {{f}} } \approx {{tot:.4f}} - {{hold}} \approx {{L:3}} \times 10^{-3}\,\text{s} = {{L:3}}\,\text{ms}$$
+  - ask: |
+      The project now moves to a cheaper processor. The control law will run at ${{f2}}\,\text{Hz}$, and the filter on the gyro will add ${{L2}}\,\text{ms}$ of latency. The loop still has to have $30^\circ$ of margin left with everything counted. You'll have to lower the gains. Where must the crossover go, in rad/s? Take the ${{ph}}^\circ$ as unchanged when the crossover moves.
+    answer: wn
+    unit: rad/s
+    tolerance: 0.03
+    hints:
+      - How many degrees may the hold and the latency use up between them?
+    solution: |
+      Of the ${{ph}}^\circ$ we have to keep 30, so the delays may use ${{sp}}^\circ = {{spr:.4f}}\,\text{rad}$. The delays are now ${{L2}}\,\text{ms}$ and half of a sample at ${{f2}}\,\text{Hz}$, $ {{t2:.4f}}\,\text{s}$ together. So
+
+      $$\omega_c = \frac{ {{spr:.4f}} }{ {{t2:.4f}} } \approx {{wn:3}}\,\text{rad/s}$$
+
+      At the old ${{wc}}\,\text{rad/s}$ these delays would have cost ${{now:3}}^\circ$. So the cheaper processor is paid for with a slower response, and whether that's acceptable depends on how fast the rocket falls over by itself.
+```
+
 ::::step[Slow the loop, then retune]{auto="gimbal-slow-retuned"}
 Now the third way to break it. A slower loop holds each command for longer, and by the rule above that's more delay. So slow the brisk design down until it misbehaves, then find gains that work at the slow rate.
 
@@ -549,6 +815,48 @@ Then try a *physical* disturbance, by flicking the servo horn lightly with a fin
 :::
 ::::
 
+```problem
+id: knock-at-touchdown
+level: 3
+params:
+  p: {range: [40, 80], step: 5}
+  lim: {range: [4, 8], step: 0.5}
+  td: {choice: [30, 40, 50]}
+derived:
+  mu: p / 10
+  A: 8 * mu
+  At: 8 * mu * td / 1000
+  root: sqrt(At^2 + 2 * A * lim)
+  w: root - At
+  early: w * td / 1000
+  late: w^2 / (2 * A)
+  naive: sqrt(2 * A * lim)
+prompt: |
+  The test rocket is about to touch down. It's upright and not turning, its engine is throttled to ${{p}}\%$ of full thrust, and its moment of inertia is still $9{,}000\,\text{kg·m}^2$. At full thrust its control effectiveness is $\mu_c = 10\,\text{s}^{-2}$. The gimbal goes to $\pm 8^\circ$, and the gains are high enough that any hard knock sends it straight to its stop. That takes a moment, and you can count it as ${{td}}\,\text{ms}$ in which nothing happens and then the full angle at once.
+
+  A gust or a bump can set the rocket turning all of a sudden. If it leans more than ${{lim}}^\circ$ a leg comes down badly. What's the largest rate of turn, in degrees per second, that it can be given and still be caught in time?
+answer: w
+unit: °/s
+tolerance: 0.03
+hints:
+  - Once the gimbal is on its stop, the gains don't matter. How fast can the engine slow the rotation at this throttle?
+  - The rocket leans by some amount before the gimbal gets there and by some more while it's being stopped. The two together may be ${{lim}}^\circ$.
+solution: |
+  With the gimbal on its stop the engine slows the rotation at a steady rate, whatever the gains are. The control effectiveness is proportional to the thrust, so it's down to ${{mu}}\,\text{s}^{-2}$, and at $8^\circ$ of gimbal the rotation slows by
+
+  $$\alpha = {{mu}} \times 8^\circ = {{A}}\,^\circ/\text{s}^2$$
+
+  Now follow the lean. A knock to a rate $\omega_0$ carries the rocket through $\omega_0 t_d$ before anything pushes back, and then through $\omega_0^2/2\alpha$ while it's stopped, as with a braking car. Set the sum equal to ${{lim}}^\circ$:
+
+  $$\omega_0 \times {{td}}\times10^{-3} + \frac{\omega_0^2}{2 \times {{A}} } = {{lim}}$$
+
+  Solve the quadratic and keep the positive root:
+
+  $$\omega_0 = -\alpha t_d + \sqrt{(\alpha t_d)^2 + 2\alpha \times {{lim}} } = -{{At:3}} + {{root:4}} \approx {{w:3}}\,^\circ/\text{s}$$
+
+  Of the ${{lim}}^\circ$, ${{early:2}}^\circ$ goes by before the gimbal is there. No tuning gets around this limit. To be able to take a harder knock you'd need more thrust at touchdown, a gimbal that goes further, or legs that forgive more.
+```
+
 ## From the desk to the engine
 
 Every part of the desk rig has a counterpart on a gimbaled engine.
@@ -569,20 +877,77 @@ Start with the vehicle. In flight a rocket is usually aerodynamically unstable (
 Then there's the engine. Swinging a heavy engine pushes back on the vehicle, because whatever pushes the engine one way is pushed the other way itself. It's called the "tail-wags-dog" reaction, and a massless desk gimbal never shows it. On top of that a real vehicle has two axes plus roll, an accelerometer that reads thrust instead of gravity, vibration, and a computer that has to be [fault-tolerant](lesson:flight-computers). [The test-rocket flight lab](lesson:lab-tvc-hopper) puts several of these back in.
 
 ```problem
+id: which-servo-which-lever
+level: 3
+cases:
+  - {Ta: 0.2, sa: 0.08, Tb: 0.4, sb: 0.2}
+  - {Ta: 0.5, sa: 0.22, Tb: 0.18, sb: 0.07}
+  - {Ta: 0.42, sa: 0.2, Tb: 0.2, sb: 0.08}
+  - {Ta: 0.2, sa: 0.07, Tb: 0.45, sb: 0.18}
+params:
+  M: {range: [0.32, 0.8], step: 0.02}
+derived:
+  ha: Ta / 2
+  hb: Tb / 2
+  ra: 60 / sa
+  rb: 60 / sb
+  na: M / ha
+  nb: M / hb
+  nmax: 45 / 8
+  low: min(na, nb)
+  ga: ra / na
+  gb: rb / nb
+  oka: if(na < nmax, 1, 0)
+  okb: if(nb < nmax, 1, 0)
+  best: max(ga * oka, gb * okb)
+  aswing: 8 * na
+  bswing: 8 * nb
+  winner: if(ga * oka > gb * okb, 1, 2)
+require: [abs(na / nmax - 1) > 0.05, abs(nb / nmax - 1) > 0.05, low < 0.95 * nmax, abs(ga / gb - 1) > 0.08]
+prompt: |
+  For the next version of the rig, the gimbal will carry a real fan, and it takes up to ${{M}}\,\text{N·m}$ to swing it. The gimbal has to reach $\pm 8^\circ$. You have two servos to choose from, and you can make the lever between servo and gimbal in any ratio you like.
+
+  | | Servo 1 | Servo 2 |
+  |:--|:--:|:--:|
+  | Stall torque | {{Ta}} N·m | {{Tb}} N·m |
+  | Time for 60° | {{sa}} s | {{sb}} s |
+  | Travel | ±45° | ±45° |
+
+  So that the servo doesn't overheat or slow down much, you won't ask for more than half its stall torque. Within that, the gimbal should be as quick as you can make it. Choose a servo and a lever. How fast will the gimbal turn, in degrees per second? Use the speed on the data sheet.
+answer: best
+unit: °/s
+tolerance: 0.03
+hints:
+  - A lever that turns the servo $n$ degrees for each degree of gimbal multiplies the torque by $n$. What does it do to the speed?
+  - For each servo find the smallest $n$ that gives enough torque, and check that the servo can turn far enough to use it.
+solution: |
+  Let the servo turn $n$ degrees for each degree of gimbal. Like [the gears inside the servo](lesson:actuators-power), that multiplies the torque by $n$ and divides the speed by $n$. So we want the smallest $n$ that's strong enough. There's a second limit: at $8^\circ$ of gimbal the servo has to be at $8n$ degrees, and it can't pass 45, so $n$ mustn't be above $45/8 \approx {{nmax:3}}$.
+
+  Servo 1 may give {{ha:3}} N·m, so it needs $n = {{M}}/{{ha:3}} = {{na:3}}$, and that means a travel of ${{aswing:3}}^\circ$. Its ${{ra:3}}\,^\circ/\text{s}$ would become ${{ga:3}}\,^\circ/\text{s}$ at the gimbal.
+
+  Servo 2 may give {{hb:3}} N·m, so it needs $n = {{M}}/{{hb:3}} = {{nb:3}}$, a travel of ${{bswing:3}}^\circ$, and gives ${{rb:3}}/{{nb:3}} \approx {{gb:3}}\,^\circ/\text{s}$.
+
+  A servo whose travel comes out above $45^\circ$ is ruled out, however quick it looks. Of what's left, take the quicker, servo {{winner}}, at ${{best:3}}\,^\circ/\text{s}$.
+
+  What decides the speed is torque times rate, which is power, and no lever changes that. The lever only trades one for the other, until the servo runs out of travel.
+```
+
+```problem
 id: desk-to-engine
 type: self
 level: 3
 prompt: |
-  Someone who has watched the desk rig hold a 5° step command says: "So that's thrust vector control. Scale up the servo and it would fly a rocket." In a short paragraph, say which parts of the rig really do carry over to a gimbaled engine, and name at least three things a real vehicle adds that the rig doesn't test.
+  Someone who has watched the desk rig hold a 5° step command says: "So that's thrust vector control. Scale up the servo and it would fly a rocket." In a short paragraph, say which parts of the rig really do carry over to a gimbaled engine, and name at least three things a real vehicle adds that the rig doesn't test. For one of the three, give a number that shows why it matters.
 rubric:
   - The loop structure carries over (sense, estimate, PD law, actuator with its own position loop), as do the role of gimbal and rate limits and the effect of latency and loop rate on phase margin
   - Aerodynamic instability ($\mu_\alpha > 0$) giving a minimum bandwidth, and changing thrust, mass and inertia needing gain scheduling
   - Structural bending and slosh that need filtering; the engine's inertia reacting on the vehicle (tail-wags-dog)
   - Two axes plus roll, sensors under thrust and vibration, actuator force limits, and redundancy and fault tolerance
+  - A number with a reason, such as a tilt that doubles in a third of a second in a fast dash, against the 0.7 s the tuned rig takes to settle, or $\mu_c$ falling to 40% when the engine throttles to 40%
 solution: |
   The *structure* carries over directly. A fixed-rate loop reads the attitude and the rate, a PD law turns the error into a gimbal command, and an actuator with its own position loop moves the engine within its angle and rate limits. Every lag in that chain eats phase margin, so the loop rate, the latency and the gains trade off against each other exactly as they did on the desk.
 
-  But the rig's vehicle is the simplest one there could be: neutrally stable, constant, rigid, and confined to one axis. A real rocket is aerodynamically unstable for much of its flight, and that sets a minimum bandwidth. Its thrust, mass and inertia change through the burn, so the gains have to be scheduled. It bends and its propellant sloshes, so the controller needs notch filters to keep from exciting those modes. A heavy engine swinging on its gimbal pushes back on the vehicle. And there are two axes plus roll, accelerometers that read thrust instead of gravity, vibration, actuators that have to deliver kilonewtons, and flight computers that have to survive failures. A bigger servo deals with none of these.
+  But the rig's vehicle is the simplest one there could be: neutrally stable, constant, rigid, and confined to one axis. A real rocket is aerodynamically unstable for much of its flight, and that sets a minimum bandwidth. In a fast dash the test rocket's tilt doubles in about a third of a second, and our tuned rig needs 0.7 s to settle. The thrust, mass and inertia change through the burn, so the gains have to be scheduled. The rocket bends and its propellant sloshes, so the controller needs notch filters to keep from exciting those modes. A heavy engine swinging on its gimbal pushes back on the vehicle. And there are two axes plus roll, accelerometers that read thrust instead of gravity, vibration, actuators that have to deliver kilonewtons, and flight computers that have to survive failures. A bigger servo deals with none of these.
 ```
 
 :::recap

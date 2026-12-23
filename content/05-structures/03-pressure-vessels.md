@@ -1,19 +1,32 @@
 ---
 id: pressure-vessels
 title: Pressure Vessels and Propellant Tanks
-summary: The stress in the wall of a thin tank, found by cutting the tank in half, how thick that makes the wall, and why a tank's mass depends only on its pressure, its volume and the specific strength of its metal.
-minutes: 40
+summary: The stress in the wall of a thin tank, found by cutting the tank in half, how thick that makes the wall, and what a tank has to weigh for what it holds.
+minutes: 100
 prereqs:
   - stress-strain
   - fluids
+  - thermo-gases
+  - rocket-equation
 exercises:
   - stress-strain
   - fluids
+  - thermo-gases
+  - rocket-equation
 objectives:
   - Derive the hoop and axial stresses in a thin-walled cylinder and sphere
   - Size a tank wall for a given pressure, radius and material
-  - Show that tank mass scales with pV and inversely with specific strength
-  - Explain why pressure-fed vehicles carry heavier tanks
+  - Work out what a tank has to weigh, from what it holds, its pressure and its metal
+  - Judge from a test, or from how a tank failed, whether it's good enough
+  - Explain why pressure-fed vehicles carry heavier tanks, and decide when the pumps are worth having
+practice:
+  - thinnest-wall-they-make
+  - price-of-helium
+  - split-around
+  - bottom-of-the-tank
+  - pumps-or-pressure
+  - pressure-fed-dv-loss
+  - a-little-more-pressure
 terms:
   - hoop-stress
   - pressure-vessel
@@ -39,11 +52,27 @@ Take a long cylinder of radius $r$ with a wall of thickness $t$, and fill it wit
 Before we calculate anything, what should the answer look like? More pressure has to mean more stress. A bigger radius should too, since there's more area for the pressure to push on, and a thicker wall should mean less, since there's more metal to share the load. The length of the tank shouldn't matter at all, because every ring of the cylinder is in the same situation as the ring next to it.
 
 :::think
-Slice the cylinder lengthwise, right through its axis, and keep the upper half over some length $\ell$ (the left side of the figure below). The pressure pushes this half upward with some total force. How big is it? And what holds the half down, if the stress in the wall is $\sigma_h$? Set the two equal.
+Slice the cylinder lengthwise, right through its axis, and keep the upper half over some length $\ell$. Draw it seen end-on, an arch of wall cut at both feet. The pressure pushes this half upward, and the metal you cut through holds it down, with a stress $\sigma_h$. Set the two forces equal and find $\sigma_h$.
+
+For the push, take the pressure times the flat rectangle you'd see looking straight down at the cut. That's on trust for a moment, and we'll come back to it.
+
+```formula
+lhs: \sigma_h
+answer: p * r / t
+vars: [p, r, t, l]
+symbols: {l: \ell}
+catch:
+  - answer: 2 * p * r / t
+    say: Count the places where you cut through the wall. Each one pulls.
+  - answer: p * r / (2 * t)
+    say: How wide is that rectangle? It goes right across the tank.
+  - answer: p * r * l / t
+    say: The wall you cut through is that long too, so its area has a length in it as well.
+```
 
 ---
 
-I'll take the pressure force on trust for a moment and say it's the pressure times the flat rectangle you'd see looking straight down at the cut, which is $2r$ wide and $\ell$ long:
+The flat rectangle is $2r$ wide and $\ell$ long, so the pressure pushes with
 
 $$F_{\text{pressure}} = p \cdot 2r\ell$$
 
@@ -56,13 +85,13 @@ The half isn't going anywhere, so these are equal, $2\sigma_h t\ell = 2pr\ell$. 
 $$\sigma_h = \frac{p\,r}{t}$$
 :::
 
-Now the step I took on trust. The pressure doesn't push straight up on the half. It pushes at right angles to the curved wall, so every patch of wall gets a push in a different direction. Let's add them up. The sideways parts cancel in pairs, the push on a patch to the left of center against the push on its mirror image on the right, and only the upward parts are left. Take a narrow strip of wall at an angle $\theta$ around from the cut. Its width along the arc is $r\,d\theta$ and its length is $\ell$, so its area is $r\,d\theta\,\ell$. The pressure pushes on it with $p\,r\,d\theta\,\ell$, of which the upward part is $p \sin\theta\, r\,d\theta\,\ell$. Sum that over the half, from $\theta = 0$ to $\pi$. The integral of $\sin\theta$ over that range is 2, so the total is $p \cdot 2r\ell$, the pressure times the flat rectangle.
+Now the step we took on trust. The pressure doesn't push straight up on the half. It pushes at right angles to the curved wall, so every patch of wall gets a push in a different direction. Let's add them up. The sideways parts cancel in pairs, the push on a patch to the left of center against the push on its mirror image on the right, and only the upward parts are left. Take a narrow strip of wall at an angle $\theta$ around from the cut. Its width along the arc is $r\,d\theta$ and its length is $\ell$, so its area is $r\,d\theta\,\ell$. The pressure pushes on it with $p\,r\,d\theta\,\ell$, of which the upward part is $p \sin\theta\, r\,d\theta\,\ell$. Sum that over the half, from $\theta = 0$ to $\pi$. The integral of $\sin\theta$ over that range is 2, so the total is $p \cdot 2r\ell$, the pressure times the flat rectangle.
 
 That shortcut works for a surface of any shape: the net push of a uniform pressure in some direction is the pressure times the area you'd see looking along that direction. We'll use it again in a minute.
 
 ::figure[The two cuts. Cut lengthwise (left), the pressure on a half-cylinder is held by the hoop stress in the two cut edges. Cut across (right), the pressure on the end is held by the axial stress in a ring of wall. The wall is drawn much thicker than it is.]{src="figures/pressure-vessels-two-cuts.svg" alt="Left: a pressurized cylinder cut lengthwise, seen end-on. The pressure pushes the upper half outward with a net force p times 2r times the length; the two cut edges of the wall pull it back, each with the hoop stress times the wall's cut area t times the length. Right: the cylinder cut across, seen from the side. The pressure on the end cap pushes with p times pi r squared; the ring of wall, of area 2 pi r t, pulls back with the axial stress."}
 
-The stress $\sigma_h$ runs around the circumference, the way a hoop runs around a barrel, and it's called the [[hoop-stress]].
+The stress $\sigma_h$ runs around the circumference, the way a hoop runs around a barrel, and it's called the *hoop stress*.
 
 Look at what $pr/t$ is made of. It's a pressure, which has the units of a stress already, multiplied by the pure number $r/t$. For a thin tank that number is in the hundreds, and that's how a few bar of pressure, hardly more than a car tire holds, turns into a hundred megapascals or more in the metal.
 
@@ -70,11 +99,30 @@ Look at what $pr/t$ is made of. It's a pressure, which has the units of a stress
 
 The wall is also being pulled along the length of the tank, because the pressure is trying to blow the ends off. To find that stress, cut the cylinder the other way, straight across its axis, and keep one end (the right side of the figure).
 
-The pressure pushes on the end with a force $p\,\pi r^2$. That's our shortcut again: whatever shape the end cap is, domed or flat, what counts is the circle you see looking along the axis. Holding the end on is the wall we cut through, which this time is a thin ring. Its circumference is $2\pi r$ and its thickness $t$, so its area is $2\pi r t$, and if it carries an axial stress $\sigma_a$ then
+Our shortcut works again: whatever shape the end cap is, domed or flat, what counts is the circle you see looking along the axis. Holding the end on is the wall we cut through, which this time is a thin ring.
+
+:::think
+Guess first whether the stress along the tank will come out bigger or smaller than the hoop stress. Then balance the forces on the end and find it.
+
+```formula
+lhs: \sigma_a
+answer: p * r / (2 * t)
+vars: [p, r, t]
+catch:
+  - answer: p * r / t
+    say: That's the hoop stress again. Write down the area of this circle and the area of this ring, and divide one by the other.
+  - answer: 2 * p * r / t
+    say: Check the division. The circle has an area of pi times r squared, and the ring is its own circumference long.
+```
+
+---
+
+The pressure pushes on the end with a force $p\,\pi r^2$. The ring is $2\pi r$ around and $t$ thick, so its area is $2\pi r t$, and if it carries a stress $\sigma_a$ then
 
 $$p\,\pi r^2 = \sigma_a\,2\pi r t \qquad\Longrightarrow\qquad \sigma_a = \frac{p\,r}{2t}$$
 
 after dividing both sides by $2\pi r t$.
+:::
 
 That's exactly half the hoop stress, and it's worth seeing where the half comes from. In each cut, the stress is the pressure times a ratio: the area the pressure pushes on, over the area of metal that holds it.
 
@@ -88,7 +136,7 @@ A sphere costs us no new work. Cut it through its center in any direction you li
 :::key[Thin-wall stresses]
 $$\begin{aligned} \text{Cylinder: } & \sigma_{\text{hoop}} = \frac{p\,r}{t}, \quad \sigma_{\text{axial}} = \frac{p\,r}{2t} \\ \text{Sphere: } & \sigma = \frac{p\,r}{2t} \end{aligned}$$
 
-The hoop stress in a cylinder is twice the axial stress, which is why a hot dog splits along its length and not around it. A sphere needs half the wall thickness of a cylinder of the same radius.
+The [[hoop-stress]] in a cylinder is twice the axial stress, which is why a hot dog splits along its length and not around it. A sphere needs half the wall thickness of a cylinder of the same radius.
 :::
 
 So the stress did what we guessed it would. It goes up with the pressure, and up with the radius, because a bigger tank gives the pressure more area to push on for each meter of wall that holds it, and it goes down with the thickness. Notice that the radius and the thickness only ever appear as the ratio $r/t$. Double the radius of a tank and double its wall, and the stress doesn't change.
@@ -218,13 +266,152 @@ solution: |
   With a burst factor of 1.4, the operating pressure (MEOP) that goes with it is about ${{pmeop:3}}\,\text{bar}$.
 ```
 
+```problem
+id: split-around
+level: 3
+cases:
+  - {mat: "aluminum–lithium 2195", sy: 550, su: 590}
+  - {mat: "titanium Ti-6Al-4V", sy: 880, su: 950}
+  - {mat: "cold-rolled 301 stainless", sy: 965, su: 1275}
+params:
+  r: {range: [0.4, 1.8], step: 0.1}
+  t: {range: [2, 5], step: 0.5}
+  f: {range: [0.28, 0.46], step: 0.02}
+  len: {range: [3, 6], step: 0.5}
+derived:
+  pb: round(20 * su * t * f / (1000 * r), 1)
+  sa: pb * r * 100 / (2 * t)
+  sh: 2 * sa
+  weld: 100 * sa / su
+  half: 100 * sh / su
+  pfull: su * t / (100 * r)
+require: sh < 0.98 * sy
+prompt: |
+  A test tank has been pumped up with water until it failed, at ${{pb:.1f}}\,\text{bar}$ gauge. It was a closed cylinder ${{len}}\,\text{m}$ long and ${{r}}\,\text{m}$ in radius, welded together from ${{t}}\,\text{mm}$ sheet of {{mat}} with an ultimate strength of ${{su}}\,\text{MPa}$. The tear goes all the way around the tank, along the weld that joins the barrel to one of its domes. The sheet on both sides is undamaged.
+
+  The welding shop would like to know how good its weld was. What percentage of the sheet's strength did it have? Leave out the weight of the water.
+answer: weld
+unit: "%"
+tolerance: 0.03
+hints:
+  - The tear is a cut, and you know how to balance the forces across a cut. Which of the two cuts is it?
+solution: |
+  The tear tells us which stress did it. It goes around the tank, so what pulled the weld apart was the pull along the tank, trying to take the dome off. That's the axial stress, $pr/2t$, and at the moment of failure it was
+
+  $$\sigma_a = \frac{p\,r}{2t} = \frac{ {{pb:.1f}} \times 10^5 \times {{r}} }{2 \times {{t}} \times 10^{-3} } = {{sa:4}} \times 10^6\,\text{Pa} = {{sa:4}}\,\text{MPa}$$
+
+  The weld gave way there, so that was its strength, and as a share of the sheet's it's
+
+  $$\frac{ {{sa:4}} }{ {{su}} } \approx {{weld:3}}\,\%$$
+
+  The hoop stress was twice as large, ${{half:3}}\,\%$ of the sheet's strength, and the sheet held. A sound tank would have gone on to ${{pfull:3}}\,\text{bar}$ and then split along its length. A weld around a tank only has to be half as strong as the sheet to outlast it, and this one wasn't, so I'd have it cut up and looked at under a microscope. (The wall also bends a little where it meets a dome. We've left that out, and I'd check it before blaming the welder.)
+```
+
+```problem
+id: bottom-of-the-tank
+level: 3
+params:
+  pu: {range: [1.5, 3], step: 0.25}
+  r: {range: [1.5, 2.6], step: 0.1}
+  h1: {range: [16, 26], step: 1}
+  n1: {range: [1.25, 1.6], step: 0.05}
+  k: {choice: [0.45, 0.55, 0.6, 0.65, 0.7]}
+  n2: {range: [1.9, 3], step: 0.1}
+derived:
+  h2: round(h1 * k)
+  d1: 1141 * 9.81 * n1 * h1 / 100000
+  d2: 1141 * 9.81 * n2 * h2 / 100000
+  p1: pu + d1
+  p2: pu + d2
+  pm: max(p1, p2)
+  sw: 590 / 1.4
+  t: pm * 100000 * r / (sw * 1000)
+  tu: pu * 100000 * r / (sw * 1000)
+  tk: t / 1000
+require: abs(d1 / d2 - 1) > 0.12
+prompt: |
+  A rocket has a core stage with solid boosters strapped to its sides, and the core's engines and the boosters all light on the pad. The core's liquid-oxygen tank is a cylinder of radius ${{r}}\,\text{m}$. Liquid oxygen has a density of $1{,}141\,\text{kg/m}^3$, and the gas above it is kept at ${{pu:.2f}}\,\text{bar}$ gauge all through the flight. Two moments have been picked out from the trajectory:
+
+  | | Liquid above the barrel's lower end (m) | g-load |
+  |:--|:--:|:--:|
+  | Leaving the pad | {{h1}} | {{n1:.2f}} |
+  | Just before the boosters burn out | {{h2}} | {{n2:.1f}} |
+
+  The metal is aluminum–lithium 2195, $\sigma_y = 550\,\text{MPa}$ and $\sigma_u = 590\,\text{MPa}$, with the usual factors of 1.25 and 1.4. How thick does the pressure need the barrel to be at its lower end?
+answer: t
+unit: mm
+tolerance: 0.03
+hints:
+  - The wall at the bottom feels more than the gas pressure. What else is pressing there?
+  - At a g-load of $n$ a liquid of depth $h$ adds $\rho\,n g_0 h$. ([Fluids](lesson:fluids) has the argument.) Work it out at both moments.
+solution: |
+  The wall at the bottom has the gas pressure on it and the weight of the liquid as well, and in flight the liquid presses harder by the g-load. So the first job is to find the highest pressure the bottom ever sees, and it isn't obvious when that is, because the depth goes down while the g-load goes up. (In a first stage that flies by itself at a steady thrust, the depth falls faster than the g-load climbs, and the pad is the worst of it. Here the boosters do most of the pushing, and what they burn doesn't come out of this tank.) So we work out both:
+
+  $$\rho\,n_1 g_0 h_1 = 1{,}141 \times {{n1:.2f}} \times 9.81 \times {{h1}} \approx {{d1:3}} \times 10^5\,\text{Pa}, \qquad \rho\,n_2 g_0 h_2 = 1{,}141 \times {{n2:.1f}} \times 9.81 \times {{h2}} \approx {{d2:3}} \times 10^5\,\text{Pa}$$
+
+  That's ${{d1:3}}$ and ${{d2:3}}\,\text{bar}$. Take the larger and add the ${{pu:.2f}}\,\text{bar}$ of gas, and the wall has to hold ${{pm:3}}\,\text{bar}$.
+
+  The working stress is the lower of $550/1.25 = 440$ and $590/1.4 \approx 421\,\text{MPa}$, so
+
+  $$t = \frac{p\,r}{\sigma_{\text{allow}}} = \frac{ {{pm:3}} \times 10^5 \times {{r}} }{421 \times 10^6} \approx {{tk:3}}\,\text{m}, \qquad \text{which is } {{t:3}}\,\text{mm}$$
+
+  The gas pressure alone would have asked for ${{tu:3}}\,\text{mm}$. That's enough near the top of the tank, and it's why some tanks are made with walls that get thicker toward the bottom.
+```
+
+```problem
+id: a-little-more-pressure
+type: self
+level: 3
+prompt: |
+  A flight tank of aluminum–lithium 2195 ($\sigma_y = 550\,\text{MPa}$, $\sigma_u = 590\,\text{MPa}$) has a radius of $1.83\,\text{m}$ and a wall $2.0\,\text{mm}$ thick. Its MEOP is $3.5\,\text{bar}$, and it passed its proof test at $3.85\,\text{bar}$. Now the engine's pumps are short of inlet pressure, and a colleague writes:
+
+  "Let's run the tank at 4.2 bar. It passed the proof test, and it doesn't burst until 6.4 bar, so there's plenty of room."
+
+  Write your reply. Check the wall against the usual factors at the new pressure, say whether the proof test helps your colleague's case, and say what you'd want done before you agreed.
+rubric:
+  - At 4.2 bar the hoop stress is about 384 MPa, which leaves factors of about 1.43 on yield and 1.54 on ultimate, so on paper the wall meets 1.25 and 1.4
+  - The proof test was at 3.85 bar, below the new pressure, so it shows nothing about a flaw that would fail at 4.2
+  - Asks for a new proof test above the new MEOP, about 4.4 to 4.6 bar for a factor of 1.05 to 1.1
+  - (Bonus) Something else also sees the pressure or the change, such as domes, welds, fittings and valves, or the liquid's weight at the bottom of the tank
+solution: |
+  "The wall can take it, I think. At 4.2 bar the hoop stress is
+
+  $$\sigma = \frac{p\,r}{t} = \frac{4.2 \times 10^5 \times 1.83}{2.0 \times 10^{-3} } \approx 384 \times 10^6\,\text{Pa} = 384\,\text{MPa}$$
+
+  and $550/384 \approx 1.43$ on yield and $590/384 \approx 1.54$ on ultimate are both above the 1.25 and 1.4 we have to meet. The limit would be about $6.4/1.4 \approx 4.6\,\text{bar}$, so there's less room than 6.4 makes it sound.
+
+  But the proof test doesn't help us. The calculation is for sound metal, and the test is there to find the tank whose metal isn't sound. We stopped at 3.85 bar. If there's a crack that lets go at 4.0, we haven't met it yet, and we'd meet it in flight.
+
+  So before I agree I'd want this tank proof-tested again, to about $1.1 \times 4.2 \approx 4.6\,\text{bar}$. That puts the wall at about 420 MPa, still well below yield, so the test won't hurt a good tank. I'd also want somebody to check everything else that sees the pressure, the domes, the welds, the valves and the lines, and to say whether the 4.2 is at the top of the tank or at the bottom, where the liquid adds to it."
+```
+
 ## Tank mass depends on pressure times volume
 
-Now for what a tank weighs. Take the cylindrical wall of a tank of length $L$, and leave the ends off for the moment. Unrolled, the wall is a sheet $2\pi r$ wide and $L$ long, so its area is $2\pi r L$. Its thickness is whatever the pressure demands, $t = pr/\sigma$, where from here on I'll write $\sigma$ for the working stress $\sigma_{\text{allow}}$. The mass is the density $\rho$ of the metal times the area times the thickness:
+Now for what a tank weighs. Take the cylindrical wall of a tank of length $L$, and leave the ends off for the moment. Unrolled, the wall is a sheet $2\pi r$ wide and $L$ long, so its area is $2\pi r L$. Its thickness is whatever the pressure demands, $t = pr/\sigma$, where from here on I'll write $\sigma$ for the working stress $\sigma_{\text{allow}}$.
+
+:::think
+The metal has density $\rho$. Write the mass of the wall. Then get rid of the length: nobody orders a tank by its length, they order it by the volume $V$ it has to hold. Tidy up what's left.
+
+```formula
+lhs: m
+answer: 2 * rho * p * V / sigma
+vars: [p, V, r, rho, sigma]
+symbols: {rho: \rho, sigma: \sigma}
+catch:
+  - answer: rho * p * V / sigma
+    say: A factor has gone missing. The way around the wall is twice pi times r.
+  - answer: 2 * pi * rho * p * V / sigma
+    say: There's a pi too many. The volume has one in it already.
+```
+
+---
+
+The mass is the density times the area times the thickness:
 
 $$m = \rho\,(2\pi r L)\,\frac{p\,r}{\sigma} = 2\,\frac{\rho}{\sigma}\,p\,(\pi r^2 L) = 2\,\frac{\rho}{\sigma}\,pV$$
 
 In the middle step I've collected the $r$ from the area and the $r$ from the thickness into $\pi r^2 L$, and that's the volume $V$ of the cylinder.
+:::
 
 Look at what happened to the radius. It dropped out. All that's left of the tank's shape is its volume, so a short, wide tank and a tall, narrow one that hold the same amount at the same pressure have walls of the same mass. I wouldn't have guessed that. The reason is that two effects pull against each other and cancel exactly. A wider tank needs less wall area to enclose the same volume, but its wall has to be thicker, in the same proportion. The figure shows it for a factor of two in diameter.
 
@@ -252,8 +439,12 @@ type: expression
 level: 2
 vars: {p: [1e5, 3e6], V: [1, 400], rho: [2500, 8000], sigma: [1.5e8, 9e8]}
 prompt: |
-  A cylindrical tank of volume `V` is sized so that the hoop stress at pressure `p` equals the working stress `sigma`. Its material has density `rho`. Write the mass of the cylindrical wall, leaving out the end caps, in terms of these.
+  A cylindrical tank of volume $V$ is sized so that the hoop stress at pressure $p$ equals the working stress $\sigma$. Its material has density $\rho$. Write the mass of the cylindrical wall, leaving out the end caps, in terms of these.
+lhs: m
+symbols: {rho: \rho, sigma: \sigma}
 answer: 2 * p * V * rho / sigma
+catch:
+  - {answer: 1.5 * p * V * rho / sigma, say: "That's a sphere. This one is a cylinder."}
 answerTex: \frac{2\,p\,V\,\rho}{\sigma}
 solution: |
   The wall has to be $t = pr/\sigma$ thick, and its area is $2\pi r L$. Multiply the density by the area and the thickness, and collect $\pi r^2 L$ into the volume:
@@ -299,6 +490,53 @@ solution: |
   The shortcut gives the same thing: $\tfrac32\,pV\rho/\sigma_{\text{allow}} \approx {{m:3}}\,\text{kg}$.
 ```
 
+```problem
+id: thinnest-wall-they-make
+level: 2
+params:
+  mp: {choice: [80, 100, 150, 200, 250, 300, 400, 500, 600]}
+  p: {range: [20, 28], step: 1}
+  tm: {choice: [0.6, 0.7, 0.8]}
+derived:
+  V: 1.1 * mp / 1005
+  r: cbrt(3 * V / (4 * pi))
+  sw: 950 / 1.4
+  t: p * 1e5 * r / (2 * sw * 1e6) * 1000
+  tu: max(t, tm)
+  m: 4 * pi * r^2 * tu / 1000 * 4430
+  area: 4 * pi * r^2
+  short: 1.5 * p * 1e5 * V * 4430 / (sw * 1e6)
+require: abs(t / tm - 1) > 0.08
+prompt: |
+  This one is half done, and you finish it.
+
+  A satellite needs ${{mp}}\,\text{kg}$ of hydrazine ($1{,}005\,\text{kg/m}^3$) in a spherical titanium tank at ${{p}}\,\text{bar}$. The titanium has $\sigma_y = 880\,\text{MPa}$, $\sigma_u = 950\,\text{MPa}$ and a density of $4{,}430\,\text{kg/m}^3$. What will the tank's wall weigh?
+
+  **First,** allow a tenth more volume than the liquid fills, for the gas that pushes it out:
+
+  $$V = 1.1 \times \frac{ {{mp}} }{1{,}005} \approx {{V:4}}\,\text{m}^3, \qquad r = \left(\frac{3V}{4\pi}\right)^{1/3} \approx {{r:4}}\,\text{m}$$
+
+  **Second,** the working stress is the lower of $880/1.25 = 704$ and $950/1.4 \approx 679\,\text{MPa}$.
+
+  **Third,** find the wall. The shop that makes these can't form a half-sphere of this alloy thinner than ${{tm}}\,\text{mm}$.
+answer: m
+unit: kg
+tolerance: 0.03
+hints:
+  - A sphere's wall carries $pr/2t$. What thickness does the pressure ask for?
+  - Compare that with what the shop can make before you work out the mass.
+solution: |
+  A sphere's wall carries $pr/2t$, so the pressure asks for
+
+  $$t = \frac{p\,r}{2\,\sigma_{\text{allow}}} = \frac{ {{p}} \times 10^5 \times {{r:4}} }{2 \times 679 \times 10^6}\,\text{m} \approx {{t:3}} \times 10^{-3}\,\text{m} = {{t:3}}\,\text{mm}$$
+
+  The shop can't go below ${{tm}}\,\text{mm}$, so the wall will be the larger of the two, ${{tu:3}}\,\text{mm}$. The area is $4\pi r^2 \approx {{area:4}}\,\text{m}^2$, and
+
+  $$m = {{area:4}} \times {{tu:3}} \times 10^{-3} \times 4{,}430 \approx {{m:3}}\,\text{kg}$$
+
+  The shortcut $\tfrac32\,pV\rho/\sigma$ gives ${{short:3}}\,\text{kg}$. It assumes the pressure decides the wall, and for a small tank at a low pressure it often doesn't. The smallest wall somebody can make does.
+```
+
 ## What the metal is worth
 
 Look first at the $pV$ in that formula. A pressure times a volume has the dimensions of an energy (pascals times cubic meters are joules), and if the tank holds a gas, it sets the scale of the energy stored there. So you can read the formula as a price: so many kilograms of tank for every joule of $pV$ contained.
@@ -322,6 +560,67 @@ The carbon-fiber laminate tops the table, and that's why bottles for high-pressu
 The figure below does this whole sizing for you. Set a pressure, a radius, a volume and a material, and it gives the wall thickness and the wall's mass. Try changing the radius with everything else held: the thickness moves and the mass doesn't, just as $2\,pV\rho/\sigma$ says.
 
 ::widget{name="tank-sizing"}
+
+```problem
+id: price-of-helium
+level: 3
+params:
+  T: {range: [285, 300], step: 5}
+  mg: {range: [20, 90], step: 5}
+derived:
+  sw: 679e6
+  k: 1.5 * 4430 * 2077 * T / sw
+  mb: k * mg
+  kc: 1.5 * 4430 * 2077 * 90 / sw
+  mbc: kc * mg
+  save: mb - mbc
+  spec: sw / 4430 / 1000
+prompt: |
+  A stage pushes the propellant out of its tanks with helium, and carries the helium in spherical bottles at a few hundred bar. Before anybody designs a bottle, you'd like to know what a kilogram of helium costs in bottle.
+steps:
+  - ask: |
+      Treat the helium as an ideal gas at a temperature $T$, with its own gas constant $R$. The bottle's metal has density $\rho$ and is worked at a stress $\sigma$. Find the mass of the bottle for each kilogram of gas in it. (At this pressure you needn't worry about the difference between gauge and absolute.)
+    lhs: \frac{m_{\text{bottle}} }{m_{\text{gas}} }
+    answer: 1.5 * rho * R * T / sigma
+    vars: [rho, sigma, R, T, p]
+    symbols: {rho: \rho, sigma: \sigma}
+    catch:
+      - {answer: 2 * rho * R * T / sigma, say: "That's the factor for a cylinder. These bottles are spheres."}
+      - {answer: 1.5 * rho / (sigma * R * T), say: "A warmer gas takes up more room, so it should need more bottle. This says less."}
+      - {answer: 1.5 * rho * p / sigma, say: "That's the bottle for each cubic meter. How many kilograms are in a cubic meter?"}
+    hints:
+      - The bottle's mass goes as $pV$, and the ideal gas law has something to say about $pV$.
+      - For a gas with its own gas constant, $pV = m_{\text{gas}} R T$. ([Gases](lesson:thermo-gases) has it.)
+    solution: |
+      The bottle is a sphere, so its mass is $\tfrac32\,pV\rho/\sigma$. And the ideal gas law gives that same product, $pV = m_{\text{gas}} R T$. Put one into the other:
+
+      $$\frac{m_{\text{bottle}} }{m_{\text{gas}} } = \frac32\,\frac{\rho\,R\,T}{\sigma}$$
+
+      The pressure has gone. Squeeze the gas into half the volume and the bottle needs a wall for twice the pressure, and it weighs the same.
+  - ask: |
+      The stage needs ${{mg}}\,\text{kg}$ of helium ($R = 2{,}077\,\text{J/(kg·K)}$), stored at ${{T}}\,\text{K}$. The bottles are titanium, $\rho = 4{,}430\,\text{kg/m}^3$, worked at $679\,\text{MPa}$. What do they weigh?
+    answer: mb
+    unit: kg
+    solution: |
+      Each kilogram of helium needs
+
+      $$\frac32 \times \frac{4{,}430 \times 2{,}077 \times {{T}} }{679 \times 10^6} \approx {{k:4}}\,\text{kg}$$
+
+      of bottle, so ${{mg}}\,\text{kg}$ of it needs ${{mg}} \times {{k:4}} \approx {{mb:3}}\,\text{kg}$. That's a good deal more than the helium itself, and it's why these bottles are usually wound with carbon fiber.
+  - ask: |
+      Somebody suggests putting the bottles inside the liquid-oxygen tank, where the helium would sit at $90\,\text{K}$. How many kilograms of bottle would that save? Leave the working stress as it is.
+    answer: save
+    unit: kg
+    tolerance: 0.03
+    hints:
+      - Look at what your formula does with $T$.
+    solution: |
+      The formula is proportional to $T$, so the bottles shrink to $90/{{T}}$ of what they were:
+
+      $${{mb:4}} \times \frac{90}{ {{T}} } \approx {{mbc:4}}\,\text{kg}, \qquad \text{which saves } {{mb:4}} - {{mbc:4}} \approx {{save:3}}\,\text{kg}$$
+
+      Metals get stronger in the cold, so the real saving is a little larger still. The Saturn V's first stage and the Falcon 9 both keep helium bottles in the oxygen tank for this reason. It has a price: titanium can catch fire in liquid oxygen if it's struck, so the bottles in there have to be made of something else, and a leak in one of them is a leak into your oxygen tank.
+```
 
 ## Why pump-fed tanks are light
 
@@ -379,6 +678,57 @@ solution: |
 ```
 
 ```problem
+id: pumps-or-pressure
+level: 3
+params:
+  mp: {choice: [1, 1.5, 2, 3, 4, 5, 6, 8]}
+  pc: {range: [8, 14], step: 1}
+  dl: {choice: [3, 4, 5]}
+  mu: {range: [60, 180], step: 10}
+derived:
+  pf: pc + dl
+  dp: pf - 3
+  wall: 2 * 1e5 * 2700 / 421e6
+  per: wall + 1.1
+  a: per * pf * mp
+  b: per * 3 * mp + mu
+  gain: a - b
+  wa: wall * pf * mp
+  wb: wall * 3 * mp
+  ha: 1.1 * pf * mp
+  hb: 1.1 * 3 * mp
+  even: mu / (per * dp)
+require: abs(gain) > 0.25 * mu
+prompt: |
+  You're laying out a small upper stage that will carry ${{mp}}\,\text{t}$ of propellant, with an average density of $1{,}000\,\text{kg/m}^3$. Its engine runs at a chamber pressure of ${{pc}}\,\text{bar}$, and the lines, valves and injector between tank and chamber lose another ${{dl}}\,\text{bar}$.
+
+  One proposal has no pumps. The other has pumps that weigh ${{mu}}\,\text{kg}$, with everything that drives them, and needs only $3\,\text{bar}$ in the tanks. Either way the tanks are cylinders of aluminum–lithium ($2{,}700\,\text{kg/m}^3$, worked at $421\,\text{MPa}$), and the helium that keeps them at pressure, with its bottle, weighs $1.1\,\text{kg}$ for each bar in each cubic meter of tank.
+
+  How much lighter does the stage get if you choose the pumps? Answer in kilograms, negative if the pumps make it heavier. (Count the tank walls, the helium and the pumps. Take the tanks as just big enough for the propellant, and treat all pressures as gauge.)
+answer: gain
+unit: kg
+tolerance: 0.04
+hints:
+  - Without pumps, what pushes the propellant into the chamber? So what pressure does that tank need?
+  - Both the wall and the helium go as pressure times volume, so work out what one bar in one cubic meter costs.
+solution: |
+  Without pumps the tank itself has to push the propellant into the chamber, so it must sit at ${{pc}} + {{dl}} = {{pf}}\,\text{bar}$, against $3\,\text{bar}$ with pumps. Everything else follows from pressure times volume, so find out what one bar in one cubic meter costs. The wall takes
+
+  $$2\,\frac{\rho}{\sigma}\,pV = \frac{2 \times 2{,}700 \times 10^5}{421 \times 10^6} \approx {{wall:4}}\,\text{kg}$$
+
+  and the helium $1.1\,\text{kg}$. The propellant fills ${{mp}}\,\text{m}^3$. So
+
+  | | Tank walls (kg) | Helium and bottle (kg) | Pumps (kg) | Total (kg) |
+  |:--|:--:|:--:|:--:|:--:|
+  | No pumps | {{wa:3}} | {{ha:3}} | 0 | {{a:4}} |
+  | Pumps | {{wb:3}} | {{hb:3}} | {{mu}} | {{b:4}} |
+
+  and the pumps change the stage by ${{a:4}} - {{b:4}} \approx {{gain:3}}\,\text{kg}$, in their favor if that's positive.
+
+  The pumps weigh what they weigh, and what they save grows with the tanks. They break even here at about ${{even:2}}\,\text{t}$ of propellant. Close to that I'd leave them out, because a stage without pumps has much less in it that can go wrong.
+```
+
+```problem
 id: pressure-fed-dv-loss
 level: 3
 params:
@@ -393,6 +743,7 @@ derived:
   dv1: ve * ln((mp + mt1 + mo) / (mt1 + mo))
   dv2: ve * ln((mp + mt2 + mo) / (mt2 + mo))
   loss: dv1 - dv2
+require: mo >= 0.1 * mp
 prompt: |
   A stage has ${{mp}}\,\text{t}$ of propellant of density $1{,}000\,\text{kg/m}^3$, and ${{mo}}\,\text{t}$ of everything else (engine, payload, and structure other than the tank wall). Its tanks are cylindrical Al–Li (density $2{,}700\,\text{kg/m}^3$, working stress $421\,\text{MPa}$), and $v_e = {{ve}}\,\text{m/s}$. Compare a pump-fed version with tanks at $3\,\text{bar}$ and a pressure-fed one at ${{p2}}\,\text{bar}$, counting only the difference in tank-wall mass. By how much is the pressure-fed version's $\Delta v$ lower?
 answer: loss

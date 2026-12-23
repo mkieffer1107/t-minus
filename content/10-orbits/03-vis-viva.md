@@ -2,17 +2,29 @@
 id: vis-viva
 title: Vis-Viva and Orbital Energy
 summary: One equation for the speed at any point of any orbit, the period law that goes with it, and what it means to escape.
-minutes: 36
+minutes: 95
 prereqs:
   - conic-orbits
+  - rocket-equation
 exercises:
   - conic-orbits
   - gravitation
+  - rocket-equation
+  - momentum-impulse
+  - approximations
 objectives:
-  - Show that orbital energy depends only on the semi-major axis
+  - Show that orbital energy depends only on the semi-major axis, and use that to say what a burn has done
   - Use the vis-viva equation to find the speed at any radius on any orbit
   - Derive and use Kepler's third law
-  - Compute the hyperbolic excess velocity and the burn needed to reach it
+  - Compute the hyperbolic excess velocity, and the burn that leaves a planet with it or arrives with it
+practice:
+  - finish-the-mars-capture
+  - which-drop-off
+  - speed-up-or-slow-down
+  - drifting-off-the-slot
+  - apogee-from-period
+  - how-many-thrusters-fired
+  - room-on-the-stage
 terms:
   - vis-viva-equation
   - orbital-period
@@ -41,7 +53,7 @@ stays the same all the way around its orbit (it's the [[specific-orbital-energy]
 
 $$\varepsilon = \frac{\mu}{2r} - \frac{\mu}{r} = -\frac{\mu}{2r}$$
 
-On a circle, then, the energy is set by the radius. But an ellipse doesn't have one radius. Its distance from the planet swings between $r_p$ at periapsis and $r_a$ at apoapsis, and yet its energy is a single number, the same everywhere on it. Something about the ellipse has to stand in for $r$. If I had to guess, I'd guess some sort of average distance, and the obvious one is the [[semi-major-axis]], $a = (r_p + r_a)/2$, the average of the nearest distance and the farthest. Let's see if that's right.
+On a circle, then, the energy is set by the radius. But an ellipse doesn't have one radius. Its distance from the planet swings between $r_p$ at periapsis and $r_a$ at apoapsis, and yet its energy is a single number, the same everywhere on it. Something about the ellipse has to stand in for $r$. If I had to guess, I'd guess some sort of average distance. But there are plenty of ways to take an average, so let's work it out and see which one the energy picks.
 
 The two ends of the ellipse are the easy places to work, because there the velocity is horizontal, at right angles to the line from the planet's center. That makes the angular momentum per kilogram simply the distance times the speed. It doesn't change along the orbit (it's the [[specific-angular-momentum]] $h$ from the same lesson), so it's the same at both ends:
 
@@ -51,7 +63,28 @@ The energy is the same at both ends too:
 
 $$\frac{v_p^2}{2} - \frac{\mu}{r_p} = \frac{v_a^2}{2} - \frac{\mu}{r_a}$$
 
-That's two equations with two unknown speeds, and we only need one of the speeds, so let's get rid of $v_a$. The first equation gives $v_a = v_p\,r_p/r_a$, which makes the kinetic term at apoapsis $v_a^2/2 = (v_p^2/2)(r_p^2/r_a^2)$. Put that into the energy equation, then gather the two kinetic terms on the left and the two potential terms on the right:
+There are two speeds in there that we don't know, and we only need one of them.
+
+:::think
+Take it from here. Use the first equation to get rid of $v_a$, solve the second for the kinetic energy at periapsis, $v_p^2/2$, and then take off $\mu/r_p$ to get the total. It takes about half a page, and a factor $r_a - r_p$ cancels on the way. What is $\varepsilon$, in terms of $r_p$ and $r_a$?
+
+```formula
+lhs: \varepsilon
+answer: -mu / (rp + ra)
+vars: [mu, rp, ra]
+symbols: {rp: r_p, ra: r_a}
+catch:
+  - answer: mu * ra / (rp * (ra + rp))
+    say: That's the kinetic energy at periapsis, and it's right. Now take off the potential term.
+  - answer: mu / (rp + ra)
+    say: The size is right. Is this orbit bound?
+  - answer: -mu / (2 * (rp + ra))
+    say: Check the halves. What does this give on a circle, where the two distances are equal?
+```
+
+---
+
+The first equation gives $v_a = v_p\,r_p/r_a$, which makes the kinetic term at apoapsis $v_a^2/2 = (v_p^2/2)(r_p^2/r_a^2)$. Put that into the energy equation, then gather the two kinetic terms on the left and the two potential terms on the right:
 
 $$\frac{v_p^2}{2}\left(1 - \frac{r_p^2}{r_a^2}\right) = \mu\left(\frac{1}{r_p} - \frac{1}{r_a}\right)$$
 
@@ -62,8 +95,9 @@ $$\frac{v_p^2}{2} = \frac{\mu\,r_a}{r_p\,(r_a + r_p)}$$
 That's the kinetic energy per kilogram at periapsis. To get the total, subtract the potential term $\mu/r_p$. Both terms carry a factor $\mu/r_p$, so take it outside, and put what's left inside the bracket over the common denominator $r_a + r_p$:
 
 $$\varepsilon = \frac{\mu}{r_p}\left(\frac{r_a}{r_a + r_p} - 1\right) = \frac{\mu}{r_p}\cdot\frac{-r_p}{r_a + r_p} = -\frac{\mu}{r_p + r_a}$$
+:::
 
-The $r_p$ on top has canceled the one outside, and what's left on the bottom, $r_p + r_a$, is the whole length of the ellipse, $2a$. So the guess was right. The energy is $-\mu/2a$, the circle's formula with $a$ in place of $r$.
+What's on the bottom, $r_p + r_a$, is the whole length of the ellipse, twice the [[semi-major-axis]] $a$. So it is an average, and the plainest one there is: $a = (r_p + r_a)/2$, halfway between the nearest distance and the farthest. The energy is $-\mu/2a$, the circle's formula with $a$ in place of $r$.
 
 There's a quicker way, if you remember [the last lesson](lesson:conic-orbits). There we worked the energy out from the shape of the orbit and got
 
@@ -91,7 +125,32 @@ We now have the energy of an orbit two ways. At any point it's $v^2/2 - \mu/r$, 
 
 $$\frac{v^2}{2} - \frac{\mu}{r} = -\frac{\mu}{2a}$$
 
-and solve for the speed: add $\mu/r$ to both sides, which leaves $v^2/2 = \mu/r - \mu/2a$, and multiply through by 2.
+and the speed is one step away.
+
+:::think
+Solve for it. How fast is the spacecraft going when it's at a distance $r$ from the center?
+
+```formula
+lhs: v
+answer: sqrt(mu * (2 / r - 1 / a))
+vars: [mu, r, a]
+catch:
+  - answer: mu * (2 / r - 1 / a)
+    say: That's the square of it.
+  - answer: sqrt(mu * (1 / r - 1 / (2 * a)))
+    say: Did the ½ on the left get dealt with? Try yours on a circle, where r and a are the same.
+  - answer: sqrt(mu * (2 / r + 1 / a))
+    say: Look at the sign of the second term. A bound orbit has less energy than one that escapes, so it should be slower.
+```
+
+---
+
+Add $\mu/r$ to both sides, which leaves $v^2/2 = \mu/r - \mu/2a$, multiply through by 2, and take the root:
+
+$$v = \sqrt{\mu\left(\frac{2}{r} - \frac{1}{a}\right)}$$
+:::
+
+It's usually written for the square of the speed, and it has a name.
 
 :::key[The vis-viva equation]
 $$v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$$
@@ -205,6 +264,62 @@ solution: |
   A backward burn does all of this in reverse. $a$ shrinks, the burn point becomes the **apoapsis**, the far side of the orbit drops, and the period gets shorter. Every orbit raise, deorbit burn and rendezvous begins with one of these two moves; [orbital maneuvers](lesson:orbital-maneuvers) takes them further.
 ```
 
+```problem
+id: which-drop-off
+level: 3
+params:
+  mA: {range: [4500, 6500], step: 100}
+  zA: {range: [200, 350], step: 50}
+  zB: {range: [3000, 12000], step: 1000}
+  Isp: {range: [310, 325], step: 5}
+  d: {choice: [-0.05, -0.04, -0.03, -0.02, 0.02, 0.03, 0.04, 0.05]}
+derived:
+  mu: 398600
+  rg: 42164
+  vg: sqrt(mu / rg)
+  rA: 6371 + zA
+  rB: 6371 + zB
+  aA: (rA + rg) / 2
+  aB: (rB + rg) / 2
+  sA: sqrt(mu * (2 / rg - 1 / aA))
+  sB: sqrt(mu * (2 / rg - 1 / aB))
+  dA: 1000 * (vg - sA)
+  dB: 1000 * (vg - sB)
+  ve: Isp * 9.80665
+  mB: round(mA * exp((dB - dA) / ve) * (1 + d), -1)
+  fA: mA * exp(-dA / ve)
+  fB: mB * exp(-dB / ve)
+  gain: fB - fA
+require: abs(gain) > 50
+prompt: |
+  You're buying a launch for a communications satellite that will work in geostationary orbit, $42{,}164\,\text{km}$ from the Earth's center. Two companies have made an offer, and both fly from a pad on the equator, so the plane of the orbit is right from the start.
+
+  - Company A will release ${{mA}}\,\text{kg}$ on an orbit whose lowest point is ${{zA}}\,\text{km}$ up and whose highest point is at geostationary height.
+  - Company B uses its upper stage for longer. It'll release only ${{mB}}\,\text{kg}$, on an orbit that also reaches geostationary height but comes no lower than ${{zB}}\,\text{km}$.
+
+  Either way the satellite's own engine, with a specific impulse of ${{Isp}}\,\text{s}$, does the rest in one short burn at the top. The satellite hasn't been built yet, and its tanks will be made to suit. What earns money is the mass that's left once it's on station. How many kilograms more of that do you get from company B? Make it negative if A is better. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+answer: gain
+unit: kg
+abs: 12
+hints:
+  - The two offers can't be compared until both satellites are in the same place, doing the same thing.
+  - How fast is each one going when it reaches the top, and how fast does it have to go there?
+  - Carry the masses to four figures, because you'll be taking one from the other.
+solution: |
+  The masses on offer are at the bottom of two different jobs, so take each satellite all the way to the geostationary circle and compare them there.
+
+  At $r = 42{,}164\,\text{km}$ the circle needs $\sqrt{\mu/r} \approx {{vg:.4f}}\,\text{km/s}$. What each satellite has when it arrives depends on the size of its orbit, by vis-viva:
+
+  | | $a$ (km) | speed at the top (km/s) | $\Delta v$ (m/s) | mass left (kg) |
+  |---|:--:|:--:|:--:|:--:|
+  | A | ${{aA}}$ | ${{sA:.4f}}$ | ${{dA:.0f}}$ | ${{fA:.0f}}$ |
+  | B | ${{aB}}$ | ${{sB:.4f}}$ | ${{dB:.0f}}$ | ${{fB:.0f}}$ |
+
+  The last column is the [rocket equation](lesson:rocket-equation), $m_f = m_0\,e^{-\Delta v/v_e}$, with $v_e = {{Isp}} \times 9.80665 \approx {{ve:.0f}}\,\text{m/s}$.
+
+  So B leaves ${{gain:.0f}}\,\text{kg}$ more on station than A (fewer, if that's negative). Going by the mass at release you'd have picked A every time. Company B hands over a satellite whose orbit is already bigger, and that saves propellant you'd otherwise have to carry.
+```
+
 ## Kepler's third law
 
 On a circle the period is easy. It's the distance around divided by the speed, which we worked out in [gravitation](lesson:gravitation):
@@ -219,6 +334,19 @@ In one period the line sweeps out the whole ellipse exactly once. So the period 
 
 :::think
 You'll need three facts about the ellipse. Its area is $\pi a b$, because it's a circle of radius $a$ squashed in one direction by the factor $b/a$. Its semi-minor axis is $b = a\sqrt{1-e^2}$. And the orbit's angular momentum comes from $p = h^2/\mu$ together with $p = a(1-e^2)$. The last two are from [conic orbits](lesson:conic-orbits). Find the period $T$.
+
+```formula
+lhs: T
+answer: 2 * pi * sqrt(a^3 / mu)
+vars: [a, mu, e]
+catch:
+  - answer: pi * sqrt(a^3 / mu)
+    say: The area is swept at half of h, so a 2 comes in when you divide.
+  - answer: 2 * pi * sqrt(a^3 / mu) * sqrt(1 - e^2)
+    say: The angular momentum has a root like that in it too. Which way does it go?
+  - answer: 2 * pi * sqrt(a^3 / mu) / sqrt(1 - e^2)
+    say: The short axis has a root like that in it too. Which way does it go?
+```
 
 ---
 
@@ -350,6 +478,130 @@ solution: |
   You could have picked any perigee you liked without changing the period. Molniya satellites use exactly that freedom: their 12-hour orbit is stretched so that the long, slow passage through apogee lies over high northern latitudes.
 ```
 
+```problem
+id: drifting-off-the-slot
+level: 3
+cases:
+  - {way: east, s: -1, expl: "To get ahead to the east it has to go around faster than the Earth turns, so its period must be shorter and its orbit smaller."}
+  - {way: west, s: 1, expl: "To drop back to the west it has to go around more slowly than the Earth turns, so its period must be longer and its orbit bigger."}
+params:
+  X: {range: [4, 40], step: 2}
+  D: {range: [12, 60], step: 3}
+  N: {range: [30, 90], step: 10}
+derived:
+  a: 42164
+  rel: X / a
+  drift: 540 * X / a
+  rate: D / N
+  size: rate * a / 540
+  da: s * size
+prompt: |
+  A geostationary satellite goes around once while the Earth turns once, and so it hangs over one spot on the equator. Each one is assigned a narrow stretch of longitude, its slot, and has to stay inside it. If the orbit is a little too big, the satellite goes around a little too slowly and the Earth turns ahead of it.
+steps:
+  - ask: |
+      The orbit ought to have a semi-major axis $a$ and a period $T$. It's too big by a small amount $\delta$. By how much is the period too long? Keep only the first power of $\delta$.
+    lhs: \Delta T
+    answer: 1.5 * T * da / a
+    vars: {T: [80000, 90000], da: [50, 400], a: [30000, 50000]}
+    symbols: {da: \delta}
+    catch:
+      - {answer: T * da / a, say: "That would be right if the period grew in proportion to the size. What power of the size is it?"}
+      - {answer: T * ((1 + da / a)^1.5 - 1), say: "That's exact. Now use the fact that the error is small compared with the orbit, and keep the first term."}
+      - {answer: 3 * T * da / a, say: "That's the power for the square of the period."}
+    hints:
+      - $T$ goes as $a^{3/2}$. What does a small relative change in $a$ do to it?
+    solution: |
+      Kepler's third law says $T \propto a^{3/2}$, so with the slightly larger orbit the period is $T(1 + \delta/a)^{3/2}$. For a small $x$, $(1 + x)^{3/2} \approx 1 + \tfrac32x$, which leaves
+
+      $$\Delta T = \frac32\,\frac{\delta}{a}\,T$$
+
+      The period is out by one and a half times the relative error in the size.
+  - ask: |
+      The right orbit has $a = 42{,}164\,\text{km}$. This satellite's is ${{X}}\,\text{km}$ too big. How many degrees of longitude does it slip in a day?
+    answer: drift
+    unit: °
+    tolerance: 0.03
+    hints:
+      - By the time the satellite is back where it was, the Earth has been turning for $\Delta T$ longer than it should have. Through what fraction of a turn?
+    solution: |
+      Each time around, the satellite arrives late by $\Delta T$, and in that time the Earth turns through $360° \times \Delta T/T$. It goes around once a day, near enough, so the slip is
+
+      $$360° \times \frac32 \times \frac{ {{X}} }{42{,}164} \approx {{drift:3}}°\text{ a day}$$
+
+      toward the west. A slot is typically a tenth or two of a degree wide, so an error of a few kilometers matters within days.
+  - ask: |
+      The operator has sold the satellite's services somewhere else, and it has to be moved ${{D}}°$ to the {{way}} in ${{N}}$ days. How many kilometers bigger than $42{,}164\,\text{km}$ should the semi-major axis be made for the trip? Make it negative if it has to be smaller.
+    answer: da
+    unit: km
+    tolerance: 0.03
+    hints:
+      - Turn the last part around. How many degrees a day do you need?
+      - Then settle the sign by thinking about which way a satellite with a longer period goes.
+    solution: |
+      The move needs ${{D}}/{{N}} \approx {{rate:3}}°$ a day. Turn the last formula around for the size of the change:
+
+      $$|\delta| = \frac23 \times \frac{ {{rate:3}} }{360} \times 42{,}164 \approx {{size:3}}\,\text{km}$$
+
+      {{expl}} So $\delta \approx {{da:3}}\,\text{km}$. At the other end a second burn puts the orbit back. That's really how these satellites are moved, and a slower move takes less propellant.
+```
+
+```problem
+id: how-many-thrusters-fired
+level: 3
+params:
+  z: {range: [390, 425], step: 5}
+  M: {range: [420, 450], step: 5}
+  n: {choice: [5, 6, 7, 8]}
+  tb: {range: [900, 1500], step: 50}
+  k: {choice: [0.98, 0.99, 1, 1.01, 1.02]}
+derived:
+  mu: 398600
+  a0: 6371 + z
+  T1: round(2 * pi * sqrt(a0^3 / mu), 1)
+  a1: (mu * (T1 / (2 * pi))^2)^(1/3)
+  v: sqrt(mu / a1)
+  dv0: n * 130 * k * tb / (M * 1000)
+  a2x: a1 + 2 * a1 * dv0 / (1000 * v)
+  T2: round(2 * pi * sqrt(a2x^3 / mu), 2)
+  a2: (mu * (T2 / (2 * pi))^2)^(1/3)
+  dT: T2 - T1
+  da: a2 - a1
+  e1: -mu / (2 * a1)
+  e2: -mu / (2 * a2)
+  de: 1000000 * (e2 - e1)
+  dv: de / (1000 * v)
+  F: M * 1000 * dv / tb
+  cnt: F / 130
+prompt: |
+  A cargo ship docked to a space station has just pushed it into a higher orbit. The ship has eight thrusters for this, of $130\,\text{N}$ each, and they're supposed to fire together. They ran for ${{tb}}\,\text{s}$, straight along the direction of motion. But something looked odd on the video, and the crew asks whether all eight were lit.
+
+  The thrusters have no pressure gauges. What you do have is tracking. Before the burn the station was on a circular orbit with a period of ${{T1:.2f}}\,\text{s}$. Now its period is ${{T2:.2f}}\,\text{s}$. The station and the ship together have a mass of ${{M}}$ metric tons.
+
+  How many thrusters were firing? ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$. Treat the push as a single kick, and carry all the figures your calculator has, because the change is small.)
+answer: n
+abs: 0.35
+hints:
+  - Each period tells you something about the size of the orbit, and the size tells you its energy.
+  - The burn added kinetic energy at a place where the station was already doing nearly $7.7\,\text{km/s}$. How much speed is that?
+  - Force times time is mass times the change in speed.
+solution: |
+  Work backward from the orbit to the force. A period gives a semi-major axis, a semi-major axis gives an energy, and the change in energy says how much speed was added.
+
+  Kepler's third law turned around, $a = (\mu\,(T/2\pi)^2)^{1/3}$, gives ${{a1:.3f}}\,\text{km}$ before and ${{a2:.3f}}\,\text{km}$ after. With $\varepsilon = -\mu/2a$, the energy went from ${{e1:.5f}}$ to ${{e2:.5f}}\,\text{km}^2/\text{s}^2$. That's a gain of about ${{de:.0f}}\,\text{J}$ for each kilogram.
+
+  The station didn't move noticeably during the kick, so all of the gain is kinetic. It was moving at $\sqrt{\mu/a} \approx {{v:.4f}}\,\text{km/s}$, and for a small change the kinetic energy per kilogram goes up by $v\,\Delta v$:
+
+  $$\Delta v = \frac{ {{de:.0f}} }{ {{v:.4f}} \times 1{,}000 } \approx {{dv:3}}\,\text{m/s}$$
+
+  From [momentum and impulse](lesson:momentum-impulse), the force was
+
+  $$F = \frac{M\,\Delta v}{t} = \frac{ {{M}} \times 1{,}000 \times {{dv:3}} }{ {{tb}} } \approx {{F:3}}\,\text{N}$$
+
+  and ${{F:3}}/130 \approx {{cnt:.1f}}$. So ${{n}}$ of them were firing. A thruster is never exactly at its rated thrust, so don't expect a whole number.
+
+  If you'd rather not carry so many figures, work with the changes. $T \propto a^{3/2}$, so $\Delta a \approx \tfrac23 a\,\Delta T/T$, with $\Delta T = {{dT:.2f}}\,\text{s}$, and the rest follows the same way.
+```
+
 ## Escape: orbits with positive energy
 
 A period only makes sense for an orbit that comes back, and that means $\varepsilon < 0$. At $\varepsilon = 0$ the orbit is a parabola, the $a \to \infty$ case we tried on the vis-viva equation. Its speed at every point is exactly the local escape speed, so the spacecraft gets "to infinity" with no speed left at all. For $\varepsilon > 0$ the orbit is a hyperbola. Then $\varepsilon = -\mu/2a$ says that $a$ has to be negative, which is odd for a length but is just what the conic formulas needed in [the last lesson](lesson:conic-orbits), and the spacecraft keeps some speed however far it goes.
@@ -452,6 +704,103 @@ solution: |
   $$e = 1 - \frac{r_p}{a} = 1 + \frac{r_p v_\infty^2}{\mu} = {{e:4}}$$
 
   The asymptotes lie where $\cos\nu = -1/e$, so the probe's direction of travel is turned through $2\arcsin(1/e) \approx {{turn:3}}°$. Slow, close passes turn the path the most, and that turning is what a [gravity assist](lesson:gravity-assist) uses.
+```
+
+```problem
+id: finish-the-mars-capture
+level: 2
+params:
+  vinf: {range: [2.4, 3.4], step: 0.05}
+  z: {range: [250, 500], step: 10}
+  Th: {range: [12, 48], step: 3}
+derived:
+  mu: 42830
+  rp: 3390 + z
+  T: Th * 3600
+  a: (mu * (T / (2 * pi))^2)^(1/3)
+  vo: sqrt(mu * (2 / rp - 1 / a))
+  ve2: 2 * mu / rp
+  vi: sqrt(vinf^2 + ve2)
+  dv: vi - vo
+  dvm: 1000 * dv
+prompt: |
+  This one is half done, and you finish it.
+
+  A spacecraft is coming in to Mars. While it's still far away it's moving at ${{vinf}}\,\text{km/s}$ relative to the planet, and it's aimed to pass ${{z}}\,\text{km}$ above the ground at its closest. There it'll fire its engine against its motion, in one short burn, and drop into an orbit that takes ${{Th}}$ hours to go around. How big is the burn? ($\mu = 42{,}830\,\text{km}^3/\text{s}^2$, $R = 3{,}390\,\text{km}$.)
+
+  **First,** the orbit we want. Its period fixes its size:
+
+  $$a = \left(\mu\left(\frac{T}{2\pi}\right)^2\right)^{1/3} \approx {{a:.0f}}\,\text{km}$$
+
+  **Second,** the burn point is on that orbit too, at $r = 3{,}390 + {{z}} = {{rp}}\,\text{km}$, so just *after* the burn the spacecraft must be doing
+
+  $$v = \sqrt{\mu\left(\frac{2}{r} - \frac1a\right)} \approx {{vo:.4f}}\,\text{km/s}$$
+
+  **Third,** find how fast it's going just *before* the burn, and finish.
+answer: dvm
+unit: m/s
+tolerance: 0.02
+hints:
+  - It isn't going at ${{vinf}}\,\text{km/s}$ anymore. It has been falling toward Mars for days.
+  - Its energy per kilogram is still what it was far away.
+solution: |
+  Before the burn the spacecraft is on its hyperbola, and its energy per kilogram is still the $\tfrac12v_\infty^2$ it had far out. So at $r = {{rp}}\,\text{km}$ its speed is
+
+  $$v = \sqrt{v_\infty^2 + \frac{2\mu}{r}} = \sqrt{ {{vinf}}^2 + \frac{2 \times 42{,}830}{ {{rp}} } } \approx {{vi:.4f}}\,\text{km/s}$$
+
+  and the burn has to take off ${{vi:.4f}} - {{vo:.4f}}$, or about ${{dvm:.0f}}\,\text{m/s}$.
+
+  That's well under the ${{vinf}}\,\text{km/s}$ it arrived with. It doesn't have to stop, and the slowing down is done where it's moving fastest. Asking for a longer orbit makes the burn smaller still.
+```
+
+```problem
+id: room-on-the-stage
+level: 3
+cases:
+  - {dest: Mars, vinf: 2.95}
+  - {dest: Venus, vinf: 2.6}
+  - {dest: an asteroid, vinf: 4.2}
+params:
+  z: {range: [200, 400], step: 20}
+  ms: {range: [2000, 2800], step: 100}
+  mp: {range: [14000, 20000], step: 500}
+  Isp: {range: [445, 460], step: 5}
+  d: {choice: [-900, -700, -500, -300, 300, 500, 700, 900]}
+derived:
+  mu: 398600
+  r: 6371 + z
+  vc: sqrt(mu / r)
+  ve2: 2 * mu / r
+  vb: sqrt(vinf^2 + ve2)
+  dv: 1000 * (vb - vc)
+  c: Isp * 9.80665
+  q: exp(dv / c)
+  mf: mp / (q - 1)
+  m: mf - ms
+  now: round(m - d, -2)
+  room: m - now
+prompt: |
+  An upper stage is going to send a probe toward {{dest}} from a circular orbit ${{z}}\,\text{km}$ above the Earth. Empty, the stage has a mass of ${{ms}}\,\text{kg}$. It'll have ${{mp}}\,\text{kg}$ of propellant left for the departure, which it burns in one go, with a specific impulse of ${{Isp}}\,\text{s}$. To get where it's going the probe must still be doing ${{vinf}}\,\text{km/s}$, relative to the Earth, when it's far away.
+
+  The scientists keep asking for more instruments, and the probe has reached ${{now}}\,\text{kg}$. How many kilograms can they still add? Make it negative if some have to come off. ($\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}371\,\text{km}$.)
+answer: room
+unit: kg
+abs: 80
+hints:
+  - Which $\Delta v$ does the departure take? The probe's mass isn't in that question.
+  - Then the [rocket equation](lesson:rocket-equation) says how heavy everything may be at the end of the burn. Keep four figures.
+solution: |
+  The trip sets the $\Delta v$, and the $\Delta v$ sets how much mass this much propellant can push. So start with the trip.
+
+  At $r = {{r}}\,\text{km}$ the circular speed is $\sqrt{\mu/r} \approx {{vc:.4f}}\,\text{km/s}$. Just after the burn the stage is still at $r$, and it has to pay for the climb and have ${{vinf}}\,\text{km/s}$ left over:
+
+  $$v = \sqrt{v_\infty^2 + \frac{2\mu}{r}} \approx {{vb:.4f}}\,\text{km/s}, \qquad \Delta v \approx {{dv:.0f}}\,\text{m/s}$$
+
+  Now the rocket equation. The exhaust velocity is ${{Isp}} \times 9.80665 \approx {{c:.0f}}\,\text{m/s}$, so the mass ratio is $e^{ {{dv:.0f}}/{{c:.0f}} } \approx {{q:.4f}}$. The propellant is what's there before and not after, $m_p = m_f\,({{q:.4f}} - 1)$, so what's left at the end can be at most
+
+  $$m_f = \frac{ {{mp}} }{ {{q:.4f}} - 1 } \approx {{mf:.0f}}\,\text{kg}$$
+
+  Of that, ${{ms}}\,\text{kg}$ is the empty stage, which leaves ${{m:.0f}}\,\text{kg}$ for the probe. It's at ${{now}}\,\text{kg}$ now, so there's room for about ${{room:.0f}}\,\text{kg}$ more, and if that's negative, that much has to come off.
 ```
 
 :::recap

@@ -2,16 +2,26 @@
 id: thermo-processes
 title: Adiabatic Flow, Entropy and Heat Engines
 summary: How a gas expanding with no heat exchanged cools in step with its pressure, what the second law forbids, and how a nozzle turns the random thermal motion of a gas into directed speed.
-minutes: 38
+minutes: 95
 prereqs:
   - thermo-gases
+  - momentum-impulse
 exercises:
   - thermo-gases
+  - momentum-impulse
 objectives:
-  - Derive and apply the isentropic relations between p, T and ρ
-  - State the second law and say what entropy measures
+  - Derive the isentropic relations between p, T and ρ, and use them on bottles, turbines and nozzles
+  - Say what entropy measures, and use the second law to tell whether a process is possible
   - Compute the Carnot efficiency and explain what keeps real engines below it
   - Work out the exhaust speed of an expanding gas from its enthalpy drop
+practice:
+  - fast-bottle
+  - modules-for-the-rover
+  - turbine-for-the-pump
+  - chamber-pressure-gain
+  - cold-air-for-nothing
+  - enough-nitrogen
+  - pressure-came-back
 terms:
   - adiabatic-process
   - isentropic-process
@@ -48,7 +58,28 @@ $$du = \delta q - p\,dv$$
 
 where $v = 1/\rho$ is the volume that one kilogram takes up, its *specific volume*. (Later on $v$ will be a velocity again, and I'll say when.)
 
-Adiabatic means $\delta q = 0$, so $du = -p\,dv$: every joule of work the gas does comes straight out of its internal energy. Two more things from the last lesson turn this into an equation in $T$ and $v$ alone. An ideal gas has $u = c_v T$, so $du = c_v\,dT$. And the gas law $p = \rho R T$, with $\rho = 1/v$, says $p = RT/v$. Put both in:
+Adiabatic means $\delta q = 0$, so $du = -p\,dv$: every joule of work the gas does comes straight out of its internal energy. Two more things from the last lesson turn this into an equation in $T$ and $v$ alone: the internal energy of an ideal gas and the gas law.
+
+:::think
+Bring them in. As the gas expands, how does its temperature change with its volume? Write the slope with $T$, $v$ and $\gamma$.
+
+```formula
+lhs: \frac{dT}{dv}
+answer: -(gamma - 1) * T / v
+vars: [gamma, T, v]
+symbols: {gamma: \gamma}
+catch:
+  - answer: (gamma - 1) * T / v
+    say: That gas gets hotter as it expands. Where does the energy for the work come from?
+  - answer: -T / v
+    say: Nearly. There's still a ratio R/c_v to turn into γ, and it isn't 1.
+  - answer: -T / (v * (gamma - 1))
+    say: Look at R/c_v again. Last lesson had c_v = R/(γ - 1).
+```
+
+---
+
+An ideal gas has $u = c_v T$, so $du = c_v\,dT$. And the gas law $p = \rho R T$, with $\rho = 1/v$, says $p = RT/v$. Put both in:
 
 $$c_v\,dT = -\frac{RT}{v}\,dv$$
 
@@ -58,9 +89,12 @@ $$\frac{dT}{T} = -\frac{R}{c_v}\,\frac{dv}{v}$$
 
 and the ratio $R/c_v$ is one we already know. Last lesson we found $c_v = R/(\gamma - 1)$, which turned around says $R/c_v = \gamma - 1$. So
 
-$$\frac{dT}{T} = -(\gamma - 1)\,\frac{dv}{v}$$
+$$\frac{dT}{T} = -(\gamma - 1)\,\frac{dv}{v} \qquad\text{or}\qquad \frac{dT}{dv} = -(\gamma - 1)\,\frac{T}{v}$$
 
-That's a separable first-order equation (the kind worked through in [first-order ODEs](lesson:first-order-odes)), and an easy one: both sides have the form $dx/x$, which integrates to a logarithm. With a constant of integration on the right,
+The minus sign says that it cools as it expands.
+:::
+
+With all the temperatures on one side and all the volumes on the other, it reads $dT/T = -(\gamma-1)\,dv/v$. That's a separable first-order equation (the kind worked through in [first-order ODEs](lesson:first-order-odes)), and an easy one: both sides have the form $dx/x$, which integrates to a logarithm. With a constant of integration on the right,
 
 $$\ln T = -(\gamma - 1)\ln v + \text{const}$$
 
@@ -74,7 +108,31 @@ $$\frac{pv}{R}\,v^{\gamma-1} = \frac{p\,v^{\gamma}}{R} = \text{const}$$
 
 $R$ is a constant and can be folded into the constant on the right, which leaves $p\,v^{\gamma} = \text{const}$. Finally, swap $v$ for $1/\rho$, because in a flowing gas there's no container to point to, and density is what we can talk about at a point. Then $v^\gamma = \rho^{-\gamma}$ and $v^{\gamma-1} = \rho^{1-\gamma}$, and the two relations become $p\,\rho^{-\gamma} = \text{const}$ and $T\,\rho^{1-\gamma} = \text{const}$.
 
-The one we'll use most ties temperature straight to pressure. Compare any state with a starting state labeled 0. The first relation says $p/p_0 = (\rho/\rho_0)^{\gamma}$, and the second says $T/T_0 = (\rho/\rho_0)^{\gamma-1}$. Take the first to the power $1/\gamma$ to get $\rho/\rho_0 = (p/p_0)^{1/\gamma}$, and put that into the second. The density is gone, and $T/T_0 = (p/p_0)^{(\gamma-1)/\gamma}$.
+The one we'll use most ties temperature straight to pressure, and those two relations have it in them.
+
+:::think
+Compare any state with a starting state labeled 0, and write $x = p/p_0$ for how far the pressure has fallen. Get rid of the density. What is $T/T_0$?
+
+```formula
+lhs: \frac{T}{T_0}
+answer: x ^ ((gamma - 1) / gamma)
+vars: [x, gamma]
+symbols: {gamma: \gamma}
+catch:
+  - answer: x ^ (gamma - 1)
+    say: That's the exponent that goes with the density. The pressure falls by a larger factor than the density does.
+  - answer: x ^ (gamma / (gamma - 1))
+    say: The exponent is upside down. Should the temperature fall faster than the pressure, or more slowly?
+  - answer: x ^ (1 / gamma)
+    say: That's the density ratio. One more step.
+```
+
+---
+
+The first relation says $p/p_0 = (\rho/\rho_0)^{\gamma}$, and the second says $T/T_0 = (\rho/\rho_0)^{\gamma-1}$. Take the first to the power $1/\gamma$ to get $\rho/\rho_0 = (p/p_0)^{1/\gamma}$, and put that into the second. The density is gone:
+
+$$\frac{T}{T_0} = \left[\left(\frac{p}{p_0}\right)^{1/\gamma}\right]^{\gamma - 1} = \left(\frac{p}{p_0}\right)^{\frac{\gamma-1}{\gamma}}$$
+:::
 
 I slipped something in at the start, though. Writing the work as $p\,dv$ assumes the gas pushes smoothly, with its own pressure, and that none of the work is lost along the way to friction, turbulence or shock waves. A process like that is called *reversible*, so these relations hold only for one that is adiabatic *and* reversible, which is called an [[isentropic-process]], for a reason that will come out when we get to entropy.
 
@@ -118,11 +176,15 @@ type: expression
 level: 2
 vars: {T0: [300, 4000], pr: [2, 200], gamma: [1.1, 1.67]}
 prompt: |
-  A gas at temperature `T0` expands isentropically through a pressure ratio $p_0/p_e = $ `pr` (greater than 1). Write its final temperature in terms of `T0`, `pr` and `gamma`.
+  A gas at temperature $T_0$ expands isentropically through a pressure ratio $r = p_0/p_e$ (greater than 1). Write its final temperature in terms of $T_0$, $r$ and $\gamma$.
 answer: T0 * pr ^ (-(gamma - 1) / gamma)
-answerTex: T_0\,\left(\frac{p_e}{p_0}\right)^{\frac{\gamma-1}{\gamma}}
+answerTex: T_0\,r^{-\frac{\gamma-1}{\gamma}}
+symbols: {T0: T_0, pr: r, gamma: \gamma}
+lhs: T_e
+catch:
+  - {answer: T0 * pr ^ ((gamma - 1) / gamma), say: "This gas gets hotter. Which way up is the pressure ratio here?"}
 solution: |
-  Start from the isentropic relation, $T_e/T_0 = (p_e/p_0)^{(\gamma-1)/\gamma}$. The ratio we're given is the other way up, $p_0/p_e = \text{pr}$, so $p_e/p_0 = 1/\text{pr}$, and raising $1/\text{pr}$ to a power is the same as raising $\text{pr}$ to minus that power. So $T_e = T_0\,\text{pr}^{-(\gamma-1)/\gamma}$.
+  Start from the isentropic relation, $T_e/T_0 = (p_e/p_0)^{(\gamma-1)/\gamma}$. The ratio we're given is the other way up, $r = p_0/p_e$, so $p_e/p_0 = 1/r$, and raising $1/r$ to a power is the same as raising $r$ to minus that power. So $T_e = T_0\,r^{-(\gamma-1)/\gamma}$.
 ```
 
 ## Adiabatic against isothermal
@@ -150,6 +212,68 @@ That's a drop of about 180 K, and the valves, seals and lines have to be designe
 
 I should say that 119 K is a bound rather than a prediction. A real bottle trades some heat with its walls, so the gas ends up somewhere between the isothermal case, where it stays at 300 K, and this isentropic one.
 :::
+
+```problem
+id: fast-bottle
+level: 1
+params:
+  V: {range: [0.1, 0.3], step: 0.05}
+  p1: {choice: [280, 300, 320]}
+  T1: {choice: [290, 300]}
+  p2: {choice: [40, 50, 60, 80]}
+derived:
+  m1: p1 * 1e5 * V / (2077 * T1)
+  T2: T1 * (p2 / p1) ^ 0.4
+  m2: p2 * 1e5 * V / (2077 * T2)
+  out: m1 - m2
+  slow: m1 * (1 - p2 / p1)
+prompt: |
+  This one is half done, and you finish it.
+
+  A helium bottle of ${{V}}\,\text{m}^3$ at ${{p1}}\,\text{bar}$ and ${{T1}}\,\text{K}$ has to fill a tank in a hurry, and it's down to ${{p2}}\,\text{bar}$ (all absolute) before any heat gets in through its walls. How many kilograms of helium did it deliver? Helium has $\gamma = 5/3$ and $R = 2{,}077\,\text{J/(kg·K)}$.
+
+  **First,** the bottle held at the start
+
+  $$m_1 = \frac{pV}{RT} = \frac{ {{p1}} \times 10^5 \times {{V}} }{2{,}077 \times {{T1}} } \approx {{m1}}\,\text{kg}$$
+
+  **Second,** the helium that's still in the bottle at the end has expanded isentropically, with $(\gamma-1)/\gamma = 0.4$, so it has cooled to
+
+  $$T_2 = {{T1}} \times \left(\frac{ {{p2}} }{ {{p1}} }\right)^{0.4} \approx {{T2}}\,\text{K}$$
+
+  **Third,** how much helium is that, and so how much has left?
+answer: out
+unit: kg
+hints:
+  - Use the gas law again, for the gas that's still in the bottle. Which of $p$, $V$ and $T$ have changed?
+solution: |
+  What's left fills the same bottle at ${{p2}}\,\text{bar}$ and ${{T2}}\,\text{K}$:
+
+  $$m_2 = \frac{ {{p2}} \times 10^5 \times {{V}} }{2{,}077 \times {{T2}} } \approx {{m2}}\,\text{kg}$$
+
+  So ${{m1}} - {{m2}} \approx {{out:3}}\,\text{kg}$ came out. If the bottle had been emptied slowly enough to stay at ${{T1}}\,\text{K}$, it would have given ${{slow:3}}\,\text{kg}$ by the time it reached the same pressure. Cold gas is dense, and what's dense stays behind. That's one more reason to make a pressurant bottle larger than the first estimate says.
+```
+
+```problem
+id: pressure-came-back
+type: self
+level: 2
+prompt: |
+  In a test, a helium bottle at 300 bar and 300 K was opened, emptied quickly down to 100 bar, and shut again. (The pressures are absolute.) An hour later it read 145 bar with every valve closed. A colleague writes:
+
+  "The bottle is filling itself. The valve from the main supply must be leaking into it. I've stopped the test and I'm taking the valve out."
+
+  Write the reply you'd send. Is there another explanation, does it account for 145 bar, and what reading would have made you agree with your colleague?
+rubric:
+  - The gas left in the bottle was cold after the fast expansion, and warmed up again through the walls, so the pressure rose with no gas coming in
+  - Puts a number on it, about 193 K at the end if no heat got in, and so at most about 155 bar once it's back at 300 K
+  - Says 145 bar fits, and that a reading above about 155 bar, or one that kept climbing after the gas reached 300 K, would point to a leak
+solution: |
+  Leave the valve where it is for now. I think the bottle did this by itself.
+
+  When it was emptied quickly, the helium that stayed inside had to push the rest out, and with no time for heat to come in it paid for that work by cooling. If no heat got in at all, it ended at $300 \times (100/300)^{0.4} \approx 193\,\text{K}$. Then we shut it, and for an hour the walls and the room warmed it. The volume and the mass didn't change, so the pressure went up with the absolute temperature, and at 300 K it would reach $100 \times 300/193 \approx 155\,\text{bar}$.
+
+  That's the most it can do without help. We've got 145, which fits: some heat came in while it was emptying, so it didn't get quite as cold as 193 K, or it hasn't quite warmed up yet. If it had gone past 155 bar, I'd agree that something was feeding it. The way to be sure is to read the temperature along with the pressure for another hour. If $p/T$ stays the same, nothing is getting in.
+```
 
 ## Entropy and the second law
 
@@ -189,7 +313,61 @@ $$\frac{T_2}{T_1} = \left(\frac{p_2}{p_1}\right)^{R/c_p}$$
 
 and with $c_p = \gamma R/(\gamma - 1)$ the exponent $R/c_p$ is $(\gamma-1)/\gamma$. That's the isentropic relation from the first section, arrived at from the other direction. A reversible adiabatic expansion is exactly one in which the entropy stays the same, which is where the name comes from.
 
-The formula also shows what goes wrong in a real nozzle. Friction and shocks create entropy, so $\Delta s$ comes out positive. Hold the two pressures fixed and make $\Delta s$ positive, and the formula says $T_2$ has to come out *higher* than in the isentropic case. A hotter exit means less of the enthalpy has turned into speed, so from the same pressure ratio a real engine gets a lower exhaust speed than the ideal one.
+Look at $\Delta s = c_p\ln(T_2/T_1) - R\ln(p_2/p_1)$ once more, this time for a real nozzle, where there's some friction and there may be shocks.
+
+:::think
+Two nozzles take the same gas from the same chamber to the same exit pressure. One has no friction, and the other has some. Whose gas comes out hotter, and what does that do to its speed?
+
+---
+
+Friction and shocks create entropy, so $\Delta s$ comes out positive. Hold the two pressures fixed and make $\Delta s$ positive, and the formula says $T_2$ has to come out *higher* than in the isentropic case. A hotter exit means less of the enthalpy has turned into speed, so from the same pressure ratio a real engine gets a lower exhaust speed than the ideal one.
+:::
+
+```problem
+id: cold-air-for-nothing
+level: 3
+cases:
+  - {p1: 1.04, lo: 75}
+  - {p1: 1.06, lo: 75}
+  - {p1: 1.08, lo: 80}
+  - {p1: 1.5, lo: 55}
+  - {p1: 2.5, lo: 45}
+  - {p1: 6, lo: 35}
+params:
+  u: {int: [0, 4]}
+  T: {choice: [290, 295, 300]}
+derived:
+  d: lo + 5 * u
+  Tc: T - d
+  Th: T + d
+  sc: 1005 * ln(Tc / T)
+  sh: 1005 * ln(Th / T)
+  st: (sc + sh) / 2
+  sp: 287 * ln(p1)
+  ds: st + sp
+prompt: |
+  The electronics bay of a test stand runs hot, and somebody has found a supplier for the cure: a metal tube with no moving parts and no power supply. Air goes in at ${{p1}}\,\text{bar}$ (absolute) and ${{T}}\,\text{K}$. Half of it comes out of one end at ${{Tc}}\,\text{K}$, and that end you point at the electronics. The other half comes out of the other end at ${{Th}}\,\text{K}$. Both ends blow into the room, at 1 bar.
+
+  The energy adds up. Could it work? Answer with the entropy that each kilogram of air gains on its way through, on average, and make it negative if it loses some. Take $c_p = 1{,}005$ and $R = 287\,\text{J/(kg·K)}$, and assume no heat goes in or out through the wall of the tube.
+answer: ds
+unit: J/(kg·K)
+abs: 1.5
+hints:
+  - The lesson has $\Delta s$ for a gas that goes from one temperature and pressure to another. Here it goes to two places at once.
+  - Take half a kilogram each way, and add.
+solution: |
+  Energy can't settle it, because half the air is ${{d}}\,\text{K}$ warmer and half is ${{d}}\,\text{K}$ colder and that balances for any box you like. What's left to ask is whether the entropy went down, since nothing else is around to take it up.
+
+  For each kilogram, $\Delta s = c_p\ln(T_2/T_1) - R\ln(p_2/p_1)$. The pressure term is the same for both halves, $-287 \times \ln(1/{{p1}}) \approx {{sp:4}}\,\text{J/(kg·K)}$. The temperature terms are
+
+  $$1{,}005 \times \ln\frac{ {{Tc}} }{ {{T}} } \approx {{sc:4}} \qquad\text{and}\qquad 1{,}005 \times \ln\frac{ {{Th}} }{ {{T}} } \approx {{sh:4}}$$
+
+  and their average is ${{st:3}}$. That's always negative: sorting air into a hot half and a cold half lowers its entropy, and it doesn't happen on its own. The drop in pressure has to pay for it.
+
+  $$\Delta s \approx {{st:3}} + {{sp:4}} \approx {{ds:3}}\,\text{J/(kg·K)}$$
+
+  If that's negative, the tube can't exist and I wouldn't ask for a sample. If it's positive, the second law allows it, which isn't yet a promise that it works. Such things are sold, in fact. They're called vortex tubes, and they need a good supply of compressed air.
+```
 
 ## A rocket is a heat engine
 
@@ -227,6 +405,49 @@ solution: |
   Real engines fall short of this, because the processes they run on are irreversible and create entropy.
 ```
 
+```problem
+id: modules-for-the-rover
+level: 2
+params:
+  need: {range: [100, 150], step: 5}
+  y: {range: [8, 14], step: 1}
+  Th: {range: [790, 850], step: 10}
+  Tc: {range: [440, 480], step: 10}
+  k: {choice: [14, 15, 16]}
+derived:
+  car: 1 - Tc / Th
+  eta: k / 100 * car
+  pc: 100 * eta
+  left: 250 * 0.992 ^ y
+  each: eta * left
+  raw: need / each
+  num: ceil(raw)
+  off: raw - floor(raw)
+  fresh: ceil(need / (250 * eta))
+  waste: num * 250 * (1 - eta)
+require: [off > 0.12, off < 0.88, fresh < num]
+prompt: |
+  A rover will get its electricity from the heat of decaying plutonium. The fuel comes in modules that each give 250 W of heat when new, and lose 0.8% of what they have left every year. Thermocouples turn the heat into electricity. Their hot side runs at ${{Th}}\,\text{K}$ and their cold side, on the cooling fins, at ${{Tc}}\,\text{K}$, and thermocouples of this kind reach about ${{k}}\%$ of the best that could be done between those temperatures.
+
+  The rover needs ${{need}}\,\text{W}$ of electricity for ${{y}}$ years after the fuel is made. How many modules do you ask for?
+answer: num
+unit: modules
+abs: 0.01
+hints:
+  - What's the best that could be done between two temperatures?
+  - When in the ${{y}}$ years is it hardest to deliver the power?
+solution: |
+  The number of modules follows from how much electricity one of them is worth, and that has to be asked at the end of the mission, when it's worth least. After ${{y}}$ years a module still gives $250 \times 0.992^{ {{y}} } \approx {{left:4}}\,\text{W}$ of heat.
+
+  The most any engine could make of heat between ${{Th}}$ and ${{Tc}}\,\text{K}$ is the Carnot share, $1 - {{Tc}}/{{Th}} \approx {{car:4}}$. The thermocouples get ${{k}}\%$ of that, which is ${{pc:3}}\%$ of the heat, so a module is worth about ${{each:4}}\,\text{W}$ at the end. Then
+
+  $$\frac{ {{need}} }{ {{each:4}} } \approx {{raw:3}}$$
+
+  and since modules come whole, ask for ${{num}}$.
+
+  When new they give off ${{waste:3}}\,\text{W}$ of heat that doesn't become electricity, and the rover has to live with that too. Thermocouples fall so far short of Carnot because heat leaks straight through them from the hot side to the cold side and does no work on the way. They're used all the same, because nothing in them moves. (They also wear with age, which we've left out, so a real design asks for some margin.)
+```
+
 ## From enthalpy to exhaust speed
 
 Now we can join the pieces. Gas flows steadily through a nozzle, with no shaft or turbine doing work on it and hardly any heat exchanged. Draw a [[control-volume|control volume]] from the chamber to any station downstream, the way we did in [the last lesson](lesson:thermo-gases), and follow the energy. Each kilogram that comes in brings its enthalpy $h$ and its kinetic energy $\tfrac12 v^2$, and each kilogram that leaves at the far side takes the same two things out. (From here on $v$ is a speed again.) The flow is steady, so nothing piles up inside, and with no heat or work crossing the boundary, what goes out has to equal what came in. So each kilogram carries a total that doesn't change as it travels:
@@ -249,11 +470,35 @@ The figure draws this budget to scale for the kerosene engine we'll work through
 
 ::figure[The energy of each kilogram of gas at three stations along a nozzle, drawn to scale. The total stays at $h_0$; what the gas loses in enthalpy, and so in temperature, it gains as kinetic energy.]{src="figures/thermo-processes-nozzle-energy.svg" alt="A nozzle with three stations, chamber, throat and exit, and below each a stacked bar of the same total height, 7.94 megajoules per kilogram. In the chamber it is all enthalpy. At the throat 0.72 is kinetic energy and 7.22 enthalpy. At the exit 4.25 is kinetic energy and 3.68 enthalpy, with the gas at 1,625 kelvin moving at 2.92 kilometers per second."}
 
-That formula wants the exit temperature, but what a designer actually chooses is the exit pressure. If the expansion is isentropic, $T/T_0 = (p/p_0)^{(\gamma-1)/\gamma}$ connects the two. First pull $T_0$ out of the parentheses, $T_0 - T = T_0(1 - T/T_0)$, so that the ratio $T/T_0$ appears. Then replace that ratio with the pressure ratio, and replace $c_p$ with $\gamma R/(\gamma - 1)$ from the last lesson, so that everything is in terms of the gas's $R$ and $\gamma$:
+That formula wants the exit temperature, but what a designer actually chooses is the exit pressure. If the expansion is isentropic, $T/T_0 = (p/p_0)^{(\gamma-1)/\gamma}$ connects the two.
+
+:::think
+Put it together. The gas starts at $T_0$ and is expanded until its pressure is a fraction $x = p_e/p_0$ of the chamber's. How fast does it leave? Write it with the gas's $R$ and $\gamma$ and not with $c_p$, because $R$ and $\gamma$ are what one looks up.
+
+```formula
+lhs: v_e
+answer: sqrt(2 * gamma / (gamma - 1) * R * T0 * (1 - x ^ ((gamma - 1) / gamma)))
+vars: [gamma, R, T0, x]
+symbols: {gamma: \gamma, T0: T_0}
+catch:
+  - answer: sqrt(2 / (gamma - 1) * R * T0 * (1 - x ^ ((gamma - 1) / gamma)))
+    say: That has c_v in it. The energy of a flowing gas is counted with c_p.
+  - answer: sqrt(gamma / (gamma - 1) * R * T0 * (1 - x ^ ((gamma - 1) / gamma)))
+    say: The half in the kinetic energy has gone missing.
+  - answer: sqrt(2 * gamma / (gamma - 1) * R * T0 * x ^ ((gamma - 1) / gamma))
+    say: That uses the temperature the gas has left. The speed comes from the temperature it has lost.
+```
+
+---
+
+First pull $T_0$ out of the parentheses, $T_0 - T = T_0(1 - T/T_0)$, so that the ratio $T/T_0$ appears. Then replace that ratio with the pressure ratio, and replace $c_p$ with $\gamma R/(\gamma - 1)$ from the last lesson, so that everything is in terms of the gas's $R$ and $\gamma$:
 
 $$v = \sqrt{2\,c_p\,T_0\left(1 - \frac{T}{T_0}\right)} = \sqrt{\frac{2\gamma R}{\gamma - 1}\,T_0\left[1 - \left(\frac{p}{p_0}\right)^{\frac{\gamma-1}{\gamma}}\right]}$$
 
-At the exit $p = p_e$, and that's the formula we've been after:
+At the exit $p/p_0$ is $x$.
+:::
+
+With $x$ written out, that's the formula we've been after:
 
 :::key[Ideal exhaust velocity]
 $$v_e = \sqrt{\frac{2\gamma}{\gamma - 1}\,R\,T_0\left[1 - \left(\frac{p_e}{p_0}\right)^{\frac{\gamma-1}{\gamma}}\right]}$$
@@ -279,6 +524,123 @@ solution: |
   The kinetic energy comes from the *drop* in enthalpy, $c_p(T_0 - T_e)$. The gas leaves at a finite temperature $T_e$, so it still holds enthalpy $c_p T_e$, and that goes off in the plume unused. Bringing $T_e$ down toward zero would mean expanding to zero pressure, which takes an infinitely long nozzle. So even an ideal nozzle converts only the fraction $1 - T_e/T_0$, which has the same form as the Carnot efficiency. Real nozzles do worse than that. Friction in the boundary layers and chemistry that can't keep up with the expansion create entropy and lower the exhaust speed, and flow that diverges instead of leaving straight back wastes part of its speed sideways.
 ```
 
+```problem
+id: turbine-for-the-pump
+level: 3
+params:
+  P: {range: [3, 9], step: 0.5}
+  T0: {range: [850, 950], step: 25}
+  x: {range: [12, 18], step: 1}
+  gam: {choice: [1.12, 1.14, 1.16]}
+  M: {choice: [24, 25, 26]}
+  eff: {range: [0.5, 0.7], step: 0.05}
+derived:
+  cp: round(gam / (gam - 1) * 8314 / M, -1)
+  k: (gam - 1) / gam
+  Ts: T0 * x ^ (-k)
+  drop: T0 - Ts
+  w: cp * drop / 1e6
+  md: P / w
+  Tm: round(T0 - eff * drop)
+  dreal: T0 - Tm
+  mr: P * 1e6 / (cp * dreal)
+  got: 100 * dreal / drop
+prompt: |
+  The pumps of a rocket engine are driven by a turbine: hot gas from a small burner blows through a wheel with blades and turns it. The gas goes in slowly, comes out slowly, and loses hardly any heat through the casing. So whatever each kilogram doesn't carry out with it has gone into the shaft.
+steps:
+  - ask: |
+      Gas goes in at $T_0$ and its pressure falls by a factor $x$ (greater than 1) on the way through. At best, how much work does each kilogram give the shaft?
+    lhs: w
+    answer: cp * T0 * (1 - x ^ (-(gamma - 1) / gamma))
+    vars: {cp: [1000, 3000], T0: [600, 1200], x: [2, 25], gamma: [1.1, 1.4]}
+    symbols: {cp: c_p, T0: T_0, gamma: \gamma}
+    catch:
+      - {answer: cp * T0 * (1 - x ^ ((gamma - 1) / gamma)), say: "This comes out negative. Is the pressure ratio the right way up?"}
+      - {answer: cp * T0 * x ^ (-(gamma - 1) / gamma), say: "That's what the gas still carries when it leaves. The shaft got the rest."}
+    hints:
+      - Draw a boundary around the turbine. Each kilogram brings in $c_p T$ and takes out $c_p T$, at two different temperatures.
+      - At best means without creating any entropy, so the isentropic relation gives the temperature at the exit.
+    solution: |
+      Each kilogram brings in $c_p T_0$ and takes $c_p T$ out, and the difference went into the shaft: $w = c_p\,(T_0 - T)$. The best case has no friction in it, so the gas goes through isentropically and leaves at $T = T_0\,(1/x)^{(\gamma-1)/\gamma}$. So
+
+      $$w = c_p T_0\left[1 - x^{-\frac{\gamma-1}{\gamma}}\right]$$
+
+      It's the bracket from the exhaust speed again. A nozzle turns the enthalpy drop into speed and a turbine turns it into shaft work.
+  - ask: |
+      The pumps take ${{P}}\,\text{MW}$. The gas comes in at ${{T0}}\,\text{K}$, about as hot as the blades can stand, and its pressure falls by a factor of ${{x}}$. It has $c_p = {{cp}}\,\text{J/(kg·K)}$ and $\gamma = {{gam}}$. How many kilograms of it does the turbine need each second, at best?
+    answer: md
+    unit: kg/s
+    tolerance: 0.025
+    solution: |
+      The exponent is $({{gam}} - 1)/{{gam}} \approx {{k:5}}$, so the gas would leave at ${{T0}} \times {{x}}^{-{{k:5}}} \approx {{Ts:5}}\,\text{K}$, and each kilogram gives
+
+      $$w = {{cp}} \times ({{T0}} - {{Ts:5}})\,\text{J/kg} \approx {{w:4}}\,\text{MJ/kg}$$
+
+      The pumps want ${{P}}\,\text{MJ}$ every second, and that takes ${{P}}/{{w:4}} \approx {{md:3}}\,\text{kg/s}$.
+  - ask: |
+      On the test stand, a thermometer behind the turbine reads ${{Tm}}\,\text{K}$, with the same gas, the same pressures and the same ${{P}}\,\text{MW}$. How many kilograms a second is it really using?
+    answer: mr
+    unit: kg/s
+    tolerance: 0.025
+    hints:
+      - The energy balance didn't assume anything about friction. Only the isentropic relation did.
+    solution: |
+      The gas comes out hotter than ${{Ts:4}}\,\text{K}$, so it has given up less. The energy balance holds with friction or without, so use the measured temperature:
+
+      $$\dot m = \frac{ {{P}} \times 10^6}{ {{cp}} \times ({{T0}} - {{Tm}})} \approx {{mr:3}}\,\text{kg/s}$$
+
+      The turbine is getting about {{got:2}}% of the work it could at best, and the rest left as heat, because friction on the blades made entropy. Turbines for rocket pumps often do no better than that. In many engines this gas is dumped overboard afterward, so every extra kilogram a second is propellant that makes hardly any thrust.
+```
+
+```problem
+id: enough-nitrogen
+level: 3
+params:
+  M: {range: [150, 250], step: 10}
+  dv: {range: [15, 30], step: 1}
+  V: {range: [20, 40], step: 2}
+  p: {choice: [180, 200, 220]}
+  reg: {choice: [5, 8, 10]}
+derived:
+  net: p - reg
+  have: net * 1e5 * (V / 1000) / (297 * 290)
+  cp: 1.4 * 297 / 0.4
+  ve: sqrt(2 * cp * 200)
+  use: M * dv / ve
+  left: have - use
+  size: abs(left)
+require: [size > 0.4, size < 4]
+prompt: |
+  A small satellite steers with cold gas: nitrogen from a bottle, let out through little nozzles, with no flame anywhere. The satellite has a mass of ${{M}}\,\text{kg}$, and over its life it will have to change its speed by ${{dv}}\,\text{m/s}$ altogether, in many small pushes. The bottle holds ${{V}}$ liters at ${{p}}\,\text{bar}$ (absolute), and a regulator passes the gas on at ${{reg}}\,\text{bar}$ until the bottle itself has dropped to that. Everything sits at $290\,\text{K}$, and between pushes the bottle has time to warm up again.
+
+  You may make the nozzles as long as you like, except that the nitrogen mustn't get colder than $90\,\text{K}$ in them, which keeps it well clear of condensing.
+
+  Is the bottle large enough? Answer with the nitrogen you could still use at the end, in kilograms, and make it negative if the bottle falls short. Nitrogen has $R = 297\,\text{J/(kg·K)}$ and $\gamma = 1.4$. Treat the satellite's mass as constant, and leave out the last bit of push from the pressure at the nozzle's exit.
+answer: left
+unit: kg
+abs: 0.1
+hints:
+  - How fast can the gas leave, if it may cool from 290 to 90 K and no further?
+  - The satellite's change of momentum is the momentum of the gas thrown out, as in [momentum and impulse](lesson:momentum-impulse).
+  - The bottle can't give up everything it holds. What's in it when the regulator stops stays there.
+solution: |
+  Two masses to compare: what the job needs and what the bottle can deliver. The job is stated as a change of speed, so it takes momentum, and to know how much a kilogram of gas carries off we need its speed.
+
+  The speed comes from the drop in temperature, and we've been told how far that may go. With $c_p = \gamma R/(\gamma - 1) = 1{,}039.5\,\text{J/(kg·K)}$,
+
+  $$v_e = \sqrt{2 c_p (T_0 - T_e)} = \sqrt{2 \times 1{,}039.5 \times (290 - 90)} \approx {{ve:4}}\,\text{m/s}$$
+
+  The gas that's thrown out has to carry off as much momentum as the satellite gains, $m v_e = M\,\Delta v$, so
+
+  $$m = \frac{ {{M}} \times {{dv}} }{ {{ve:4}} } \approx {{use:4}}\,\text{kg}$$
+
+  The bottle starts at ${{p}}\,\text{bar}$, and whatever is in it at ${{reg}}\,\text{bar}$ stays there. So it can deliver
+
+  $$\frac{\Delta p\,V}{RT} = \frac{({{p}} - {{reg}}) \times 10^5 \times {{V}} \times 10^{-3}}{297 \times 290} \approx {{have:4}}\,\text{kg}$$
+
+  That leaves ${{have:4}} - {{use:4}} \approx {{left:.2f}}\,\text{kg}$. If it's negative you need a larger bottle, or a heater on the gas. I'd want some nitrogen to spare in any case, because every bottle and valve leaks a little over the years.
+```
+
 ## A kerosene engine, worked through
 
 :::example[A kerosene and oxygen nozzle]
@@ -287,6 +649,8 @@ Take $M = 22\,\text{g/mol}$, $\gamma = 1.2$, a chamber temperature $T_0 = 3{,}50
 ---
 
 What should we expect? In the last lesson this same gas carried $h_0 \approx 7.9\,\text{MJ/kg}$, which would make $\sqrt{2h_0} \approx 4\,\text{km/s}$ if every bit of it turned into speed. Here the expansion stops at 1 bar, so the answer should come out somewhat below that.
+
+How do we know where to start? The speed comes from the temperature drop, and we've been given a pressure drop. The isentropic relation turns the one into the other, so the exit temperature is what to go for.
 
 First the gas's own constants. $R = 8.314/0.022 = 378\,\text{J/(kg·K)}$, and then $c_p = \gamma R/(\gamma-1) = (1.2/0.2)\times378 = 6\times378 = 2{,}268\,\text{J/(kg·K)}$.
 

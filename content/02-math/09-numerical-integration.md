@@ -2,14 +2,26 @@
 id: numerical-integration
 title: Numerical Integration and How Simulators Work
 summary: How the Euler, Runge–Kutta and symplectic methods turn a differential equation into a trajectory one small step at a time, why the way the step is taken matters so much, and how to choose among them.
-minutes: 42
+minutes: 100
 prereqs:
   - state-space
+  - gravitation
+exercises:
+  - second-order-odes
+  - gravitation
 objectives:
   - Write forward Euler and explain where its error comes from
-  - Explain what "fourth order" means and why RK4 is the usual choice in engineering
+  - Explain what "fourth order" means, use a method's order to judge how far off a run is, and say why RK4 is the usual choice in engineering
   - Choose a time step from the fastest dynamics in the system, and test it by halving
   - Explain energy drift, and why long orbit simulations use symplectic or adaptive methods
+practice:
+  - half-a-step-behind
+  - how-far-off
+  - flipping-gimbal
+  - bending-mode-in-euler
+  - which-modes-stay
+  - month-in-orbit
+  - choose-an-integrator
 terms:
   - euler-method
   - runge-kutta
@@ -54,12 +66,26 @@ repeat until t reaches the end:
 
 Look at what isn't in the loop. Nothing in it knows what $f$ is. A falling ball, a pendulum and a rocket with six degrees of freedom all go through the same five lines, and the only thing that changes from one to the next is the function that returns the rates. That's the payoff for all the work of getting a system into state-space form.
 
-So how good is it? The honest way to find out is to try it on an equation whose answer we already know, and the decay from [the first-order lesson](lesson:first-order-odes) is the natural choice:
+So how good is it? The honest way to find out is to try it on a problem whose answer we already know, and the decay from [the first-order lesson](lesson:first-order-odes) is the natural choice:
 
 $$\dot x = -\frac{x}{\tau}, \qquad x(t) = x_0e^{-t/\tau}$$
 
 :::think
-Write $x_n$ for the value after $n$ steps. Take one Euler step on $\dot x = -x/\tau$ and write $x_{n+1}$ in terms of $x_n$. Then ask what the exact solution does over the same step, and what the first thing is that Euler leaves out.
+Write $x_n$ for the value after $n$ steps, and take one Euler step on $\dot x = -x/\tau$. What's the value after the next one? (While you're there, ask yourself what the exact solution does over the same step.)
+
+```formula
+lhs: x_{n+1}
+answer: x * (1 - dt / tau)
+vars: [x, dt, tau]
+symbols: {x: x_n, dt: \Delta t, tau: \tau}
+catch:
+  - answer: -x * dt / tau
+    say: That's how much the value changes in the step. What is the value itself afterward?
+  - answer: x * (1 + dt / tau)
+    say: This one grows. Which way does the rate point when x is positive?
+  - answer: x * exp(-dt / tau)
+    say: That's what the exact solution does. Euler only knows the rate at the start of the step, and holds it.
+```
 
 ---
 
@@ -74,7 +100,7 @@ $$e^{-\Delta t/\tau} = 1 - \frac{\Delta t}{\tau} + \frac{1}{2}\left(\frac{\Delta
 and you can see exactly what Euler has done. It kept the first two terms and threw away the rest. With $\Delta t = 0.1\tau$ it multiplies by $0.9$ where the true factor is $0.9048$. That's an error of about half a percent on every step, and it's always in the same direction: Euler's decay runs a little fast.
 :::
 
-Chain the steps together. Each one multiplies by the same factor, so after $n$ of them Euler gives $x_n = x_0(1 - \Delta t/\tau)^n$. I'd keep that formula in view for the rest of the lesson, because everything we'll have to say about accuracy, and about the stranger business of stability, is sitting in that one factor $1 - \Delta t/\tau$.
+A whole run is a chain of these steps, and every one of them multiplies by the same factor. I'd keep that factor, $1 - \Delta t/\tau$, in view for the rest of the lesson, because everything we'll have to say about accuracy, and about the stranger business of stability, is sitting in it.
 
 ```problem
 id: euler-two-steps
@@ -119,9 +145,16 @@ id: euler-n-steps
 type: expression
 level: 2
 vars: {x0: [1, 5], dt: [0.01, 0.5], tau: [1, 5], n: [1, 20]}
+symbols: {x0: x_0, dt: \Delta t, tau: \tau}
+lhs: x_n
 prompt: |
-  Forward Euler with step `dt` is applied to $\dot x = -x/\tau$, starting from `x0`. Write the value after `n` steps in terms of `x0`, `dt`, `tau` and `n`.
+  Forward Euler with step $\Delta t$ is applied to $\dot x = -x/\tau$, starting from $x_0$. Write the value after $n$ steps.
 answer: x0*(1 - dt/tau)^n
+catch:
+  - answer: x0 * (1 - n * dt / tau)
+    say: That's one giant step, with every rate taken at the start. Each step should use the value the last one left.
+  - answer: x0 * exp(-n * dt / tau)
+    say: That's the exact solution at the same time. What does Euler multiply by on each step?
 answerTex: x_0\left(1 - \frac{\Delta t}{\tau}\right)^{n}
 hints:
   - Work out what one step does to $x_n$. Every step does the same thing.
@@ -135,17 +168,41 @@ solution: |
 
 ## Error and order
 
-Half a percent per step, always the same way. Where does that come from in general, for any equation and not only the decay? Expand the true solution about the start of the step, the way we just expanded the exponential:
+Half a percent per step, always the same way. Where does that come from in general, for any system and not only the decay? Expand the true solution about the start of the step, the way we just expanded the exponential:
 
 $$x(t + \Delta t) = x(t) + \Delta t\,\dot x(t) + \tfrac{1}{2}\Delta t^2\,\ddot x(t) + \dots$$
 
 Euler gets the first two terms exactly: the value now, plus the slope now times the step. Everything from $\tfrac12\Delta t^2\ddot x$ onward it never sees. That leftover is the [[truncation-error]], and since its biggest piece is the $\Delta t^2$ term, the error of one Euler step is proportional to $\Delta t^2$.
 
-That makes Euler sound better than it is, because a simulation doesn't take one step. To cover a fixed stretch of time $T$ it takes $T/\Delta t$ of them, and the errors pile up:
+That makes Euler sound better than it is, because a simulation doesn't take one step, it takes a great many, and the errors pile up. Call the error of one step $C\,\Delta t^2$, where $C$ is about half the size of $\ddot x$, and suppose the errors simply add. (They don't quite, because the equation goes on acting on an error made early, but that changes the size of the total and not how it depends on the step.)
 
-$$\text{total error} \;\sim\; \underbrace{\frac{T}{\Delta t}}_{\text{steps}} \times \underbrace{\Delta t^2}_{\text{error per step}} \;\propto\; \Delta t$$
+:::think
+How big has the error become once the simulation has covered a stretch of time $T$?
 
-One power of $\Delta t$ goes into the number of steps, and we're left with one. So halving the step halves the error, and it doubles the work. That's a poor trade, and it's what people mean when they call Euler a first-order method.
+```formula
+lhs: \text{total error}
+answer: C * T * dt
+vars: [C, T, dt]
+symbols: {dt: \Delta t}
+catch:
+  - answer: C * dt^2
+    say: That's one step's worth. How many steps does it take to cover the time T?
+  - answer: C * T * dt^2
+    say: You've multiplied by the time covered. Multiply by the number of steps.
+  - answer: C * T^2
+    say: That's the error of a single step as long as the whole run. Here the steps are short and there are many.
+```
+
+---
+
+Covering a time $T$ takes $T/\Delta t$ steps, and each one is wrong by $C\,\Delta t^2$:
+
+$$\text{total error} \;\approx\; \underbrace{\frac{T}{\Delta t}}_{\text{steps}} \times \underbrace{C\,\Delta t^2}_{\text{error per step}} \;=\; C\,T\,\Delta t$$
+
+One power of $\Delta t$ goes into the number of steps, and we're left with one.
+:::
+
+So halving the step halves the error, and it doubles the work. That's a poor trade, and it's what people mean when they call Euler a first-order method.
 
 :::key[Order of accuracy]
 A method has [[order-of-accuracy|order]] $p$ if its error at a fixed time is proportional to $\Delta t^p$. Halving the step divides the error by $2^p$.
@@ -210,6 +267,83 @@ solution: |
 ```
 
 ```problem
+id: half-a-step-behind
+level: 1
+params:
+  dt: {choice: [0.05, 0.1, 0.2, 0.25, 0.5]}
+  T: {range: [10, 30], step: 5}
+derived:
+  per: 9.81 * dt^2 / 2
+  N: T / dt
+  miss: per * N
+  v: 9.81 * T
+  half: dt / 2
+prompt: |
+  This one is half done, and you finish it.
+
+  A capsule is let go from rest, high above a test range, and a simulation follows it down with forward Euler and a step of ${{dt}}\,\text{s}$. Leave the air out of it, so the speed grows at a steady $g = 9.81\,\text{m/s}^2$. After ${{T}}\,\text{s}$, how many meters is the simulated capsule behind the real one?
+
+  **First,** the speed. Its rate of change really is constant, so holding the rate for a whole step costs nothing, and Euler has the speed exactly right at the end of every step.
+
+  **Second,** the position. A capsule that begins a step at speed $v$ really falls $v\,\Delta t + \tfrac12 g\,\Delta t^2$ in it. Euler holds the speed it had at the start, so it moves the capsule $v\,\Delta t$.
+
+  **Third,** say how much is missing from each step, and add it up over the fall.
+answer: miss
+unit: m
+hints:
+  - The missing piece doesn't depend on $v$, so it's the same in every step.
+  - How many steps are there in the fall?
+solution: |
+  Each step is short by $\tfrac12 g\,\Delta t^2$, whatever the speed is, and there are ${{T}}/{{dt}} = {{N}}$ steps:
+
+  $$\tfrac12 \times 9.81 \times {{dt}}^2 \times {{N}} \approx {{miss:3}}\,\text{m}$$
+
+  In symbols that's $\tfrac12 g\,\Delta t^2 \times T/\Delta t = gT \times \tfrac12\Delta t$, the final speed times half a step. So the simulated capsule is about where the real one was half a step ago. Halve the step and it's half as far behind, which is what first order means.
+```
+
+```problem
+id: how-far-off
+level: 2
+cases:
+  - {method: a second-order Runge–Kutta method, p: 2, K: 3, note: "The second run was already three times closer to the truth than the gap between the runs suggests."}
+  - {method: a third-order Runge–Kutta method, p: 3, K: 7, note: "The second run was already seven times closer to the truth than the gap between the runs suggests."}
+  - {method: RK4, p: 4, K: 15, note: "The second run was already fifteen times closer to the truth than the gap between the runs suggests, so halving again just because the runs differ would be wasted work."}
+params:
+  dt: {choice: [0.2, 0.4, 0.5, 1]}
+  hb: {range: [61000, 88000], step: 7}
+  D: {range: [12, 60], step: 4}
+  X: {choice: [2, 4, 5, 10]}
+derived:
+  ha: hb + D
+  dtb: dt / 2
+  E: D / K
+  ratio: X / E
+  need: dtb * ratio^(1 / p)
+prompt: |
+  An ascent simulation is run twice. With a step of ${{dt}}\,\text{s}$ it puts the first stage's burnout at ${{ha}}\,\text{m}$, and with a step of ${{dtb}}\,\text{s}$ at ${{hb}}\,\text{m}$. It steps with {{method}} (order ${{p}}$), and both steps are small enough for the error to behave as the order says.
+
+  The guidance team needs the altitude good to ${{X}}\,\text{m}$. What's the longest step you'd let them use?
+answer: need
+unit: s
+tolerance: 0.03
+hints:
+  - You don't know the true altitude, so call the second run's error $E$. How big was the first run's error, in terms of $E$?
+  - The gap between the two runs is the difference of their errors, and that you do know.
+solution: |
+  Nobody has told us the true altitude, but the two runs know something about it. Say the second run is off by $E$. The first had twice the step, so with order ${{p}}$ it's off by $2^{ {{p}} }E$, in the same direction. The gap between them is the difference,
+
+  $$2^{ {{p}} }E - E = {{K}}\,E = {{ha}} - {{hb}} = {{D}}\,\text{m} \qquad\Longrightarrow\qquad E \approx {{E:4}}\,\text{m}$$
+
+  {{note}}
+
+  Now we know how far off a step of ${{dtb}}\,\text{s}$ leaves us, and the error goes as $\Delta t^{ {{p}} }$, so an error of ${{X}}\,\text{m}$ belongs to a step of
+
+  $$\Delta t = {{dtb}} \times \left(\frac{ {{X}} }{ {{E:4}} }\right)^{1/{{p}}} \approx {{need:3}}\,\text{s}$$
+
+  I'd take a step a little shorter than that and run it once more, to see that the answer really has settled.
+```
+
+```problem
 id: euler-versus-rk4-cost
 level: 3
 params:
@@ -246,7 +380,31 @@ solution: |
 
 ## Stability and the largest usable step
 
-Let's go back to Euler on the decay, $x_{n+1} = (1 - \Delta t/\tau)\,x_n$, and get greedy. Bigger steps mean less work, so how big can we make them? Watch the factor as $\Delta t$ grows past $\tau$, where it goes negative.
+Let's go back to Euler on the decay, $x_{n+1} = (1 - \Delta t/\tau)\,x_n$, and get greedy. Bigger steps mean less work, so how big can we make them?
+
+:::think
+The real $x$ dies away whatever we do. What's the longest step for which the simulated one doesn't grow?
+
+```formula
+lhs: \Delta t_{\max}
+answer: 2 * tau
+vars: [tau]
+symbols: {tau: \tau}
+catch:
+  - answer: tau
+    say: At that step the factor is zero, and the value lands on zero and stays there. That's wrong, but it isn't growing. Try a longer step still.
+```
+
+---
+
+The simulated value grows when the factor $1 - \Delta t/\tau$ is bigger than 1 in size. It can't get above $+1$, because $\Delta t$ is positive. But as the step gets longer the factor falls through zero and goes negative, and it reaches $-1$ when
+
+$$1 - \frac{\Delta t}{\tau} = -1 \qquad\Longrightarrow\qquad \Delta t = 2\tau$$
+
+Any longer than that and each step leaves the value bigger than it found it, with its sign flipped.
+:::
+
+Here's what happens on the way there and beyond.
 
 | $\Delta t/\tau$ | Factor per step | What the simulation does |
 |:--:|:--:|---|
@@ -258,20 +416,79 @@ Let's go back to Euler on the decay, $x_{n+1} = (1 - \Delta t/\tau)\,x_n$, and g
 
 The true solution decays smoothly in every one of these rows. Euler does something different in each. With a step of one time constant it drops to zero in a single step and stays there, which is wrong but harmless. Past that the factor is negative, so the simulated value flips sign on every step, which no cooling part has ever done. And once $\Delta t$ passes $2\tau$ the factor is bigger than 1 in size, and the simulation grows without bound while the real thing dies away. That's [[numerical-stability|numerical instability]]. The answer is now wrong in kind as well as in size, and the whole of the error is made by the method, with nothing in the physics to cause it.
 
-So for Euler on a decaying mode the limit is $\Delta t < 2\tau$. That would be easy to live with if a system had only one time constant. Real ones have many, and the fastest of them sets the limit, even when the slow behavior is all you care about. A rocket's trajectory unfolds over tens of seconds. But a typical engine-gimbal actuator has a bandwidth of about 10 Hz, and a first-order lag with bandwidth $f$ has the time constant
+A limit of $\Delta t < 2\tau$ would be easy to live with if a system had only one time constant. Real ones have many, and the fastest of them sets the limit, even when the slow behavior is all you care about. A rocket's trajectory unfolds over tens of seconds. But a typical engine-gimbal actuator has a bandwidth of about 10 Hz, and a first-order lag with bandwidth $f$ has the time constant
 
 $$\tau = \frac{1}{2\pi f} = \frac{1}{2\pi \times 10\,\text{Hz}} \approx 0.016\,\text{s} = 16\,\text{ms}$$
 
 Now take an Euler step of 50 ms, which would be fine for following the trajectory. It's more than twice 16 ms, so the actuator model diverges, although the rocket itself is doing nothing fast. One small, quick part of the model has decided the step for all of it. A model like this, with time scales far apart, is called a [[stiff-system|stiff]] system.
 
-Oscillations come off worse. In [state-space](lesson:state-space) terms each mode of a linear system obeys
+```problem
+id: flipping-gimbal
+level: 2
+params:
+  th0: {choice: [2, 3, 4, 5]}
+  r: {range: [0.4, 1.9], step: 0.1}
+  dt: {choice: [20, 25, 40, 50]}
+derived:
+  a1: -r * th0
+  a2: r^2 * th0
+  a3: -r^3 * th0
+  t2: 2 * dt
+  t3: 3 * dt
+  den: 1 + r
+  tau: dt / den
+require: abs(r - 1) > 0.15
+prompt: |
+  A flight simulation steps everything with forward Euler, and the engine's gimbal actuator is in it as a first-order lag. To test the model, somebody starts the gimbal at ${{th0}}^\circ$, commands it to zero, and prints the angle at every step.
+
+  | Time (ms) | Gimbal angle (degrees) |
+  |:--:|:--:|
+  | 0 | ${{th0:.3f}}$ |
+  | {{dt}} | ${{a1:.3f}}$ |
+  | {{t2}} | ${{a2:.3f}}$ |
+  | {{t3}} | ${{a3:.3f}}$ |
+
+  A real actuator swings back to zero and stops there. The engine gives $845\,\text{kN}$ and the ascent being simulated lasts about $500\,\text{s}$. A colleague thinks there's a wrong sign in the actuator model.
+
+  What's the longest step, in milliseconds, for which the printed angle would come to rest without ever changing sign?
+answer: tau
+unit: ms
+tolerance: 0.03
+hints:
+  - What does each step multiply the angle by?
+  - That number tells you how the step compares with the actuator's time constant, which nobody has given you.
+solution: |
+  Every line of the printout is the one before it times ${{a1:.3f}}/{{th0}} = -{{r}}$. For Euler on a first-order lag that factor is $1 - \Delta t/\tau$, so the printout tells us the time constant in the model:
+
+  $$1 - \frac{ {{dt}} }{\tau} = -{{r}} \qquad\Longrightarrow\qquad \tau = \frac{ {{dt}} }{1 + {{r}}} \approx {{tau:3}}\,\text{ms}$$
+
+  The angle changes sign when the factor is negative, which is when the step is longer than $\tau$. So ${{tau:3}}\,\text{ms}$ is the longest step that never does.
+
+  The model's signs are fine. With a wrong one the factor would be $1 + \Delta t/\tau$, and the angle would run away in one direction without ever flipping. An angle that flips on every step is the mark of a step that's too long. To follow the actuator properly, and not merely without flipping, I'd go to something like a tenth of $\tau$, and I'd use RK4.
+```
+
+## Oscillations, and choosing a step
+
+Oscillations come off worse than decays. In [state-space](lesson:state-space) terms each mode of a linear system obeys
 
 $$\dot z = \lambda z$$
 
 with $\lambda$ an eigenvalue of the system matrix. That's our decay again with $-1/\tau$ replaced by $\lambda$, so one Euler step multiplies the mode by $1 + \lambda\Delta t$. For an undamped oscillator at angular frequency $\omega$ the eigenvalues are imaginary, $\lambda = \pm j\omega$, and the factor becomes a complex number.
 
 :::think
-One Euler step multiplies an undamped oscillation by $1 + j\omega\Delta t$. What's the magnitude of that complex number, and what does it do to the simulated amplitude?
+One Euler step multiplies an undamped oscillation by $1 + j\omega\Delta t$. What's the magnitude of that complex number? Once you have it, say what it does to the simulated amplitude, and whether a smaller step would cure it.
+
+```formula
+lhs: "|1 + j\\omega\\Delta t|"
+answer: sqrt(1 + (w * dt)^2)
+vars: [w, dt]
+symbols: {w: \omega, dt: \Delta t}
+catch:
+  - answer: 1 + w * dt
+    say: The two parts are at right angles in the complex plane, so their sizes don't simply add.
+  - answer: 1 + (w * dt)^2
+    say: That's the square of the magnitude.
+```
 
 ---
 
@@ -328,6 +545,152 @@ solution: |
   $$\frac{ {{T}} }{ {{dt}} } \approx {{steps:4}}\ \text{steps}$$
 
   For comparison, forward Euler would go unstable above $\Delta t = 2\tau = {{dtmaxms:3}}\,\text{ms}$. Either way it's the fastest part of the model that sets the cost of the whole simulation.
+```
+
+```problem
+id: which-modes-stay
+level: 3
+cases:
+  - {f1: 0.5, f2: 2, f3: 3.8, f4: 7, f5: 13, f6: 24}
+  - {f1: 0.7, f2: 2.6, f3: 5, f4: 9.5, f5: 17, f6: 31}
+  - {f1: 0.4, f2: 1.7, f3: 3.2, f4: 6, f5: 11, f6: 20}
+params:
+  c: {choice: [0.3, 0.4, 0.6, 0.8, 1, 1.5, 2]}
+derived:
+  work: 4 * c
+  dt: 8 * c
+  lim: 1000 / (20 * dt)
+  best: if(lim > f6, f6, if(lim > f5, f5, if(lim > f4, f4, if(lim > f3, f3, if(lim > f2, f2, f1)))))
+require:
+  - abs(ln(lim / f6)) > 0.1
+  - abs(ln(lim / f5)) > 0.1
+  - abs(ln(lim / f4)) > 0.1
+  - abs(ln(lim / f3)) > 0.1
+  - abs(ln(lim / f2)) > 0.1
+prompt: |
+  A simulator on a test bench feeds made-up sensor readings to a real flight computer, so it has to keep up with the clock on the wall. It steps with RK4. On its processor, working out all the rates once takes ${{c}}\,\text{ms}$, and no more than half of the processor's time may go into that.
+
+  These oscillations have been requested for the vehicle model, all of them lightly damped:
+
+  | Motion | Frequency (Hz) |
+  |:--|:--:|
+  | Propellant slosh | {{f1}} |
+  | First bending mode | {{f2}} |
+  | Second bending mode | {{f3}} |
+  | Third bending mode | {{f4}} |
+  | Fourth bending mode | {{f5}} |
+  | Engine on its mounts | {{f6}} |
+
+  Going by the lesson's rule of thumb for the step, how far down the table can they go? Answer with the frequency, in Hz, of the fastest motion you'd keep.
+answer: best
+unit: Hz
+abs: 0.05
+hints:
+  - How long does the processor need for one step, and how much flight time must that step cover if it's to keep up?
+  - RK4 works out the rates four times in every step.
+solution: |
+  Two things push on the step from opposite sides. The clock wants it long, so that the processor can keep up, and the fastest motion wants it short.
+
+  Start with the clock. One RK4 step works out the rates four times, which takes $4 \times {{c}} = {{work}}\,\text{ms}$. That may be at most half of the time the step covers, so the step can't be shorter than $2 \times {{work}} = {{dt}}\,\text{ms}$.
+
+  Now the motion. The rule of thumb wants about 20 steps in each cycle, so the shortest cycle we can follow lasts $20 \times {{dt}}\,\text{ms}$, and the highest frequency is
+
+  $$\frac{1{,}000}{20 \times {{dt}}} \approx {{lim:3}}\,\text{Hz}$$
+
+  The fastest motion in the table below that is the one at ${{best}}\,\text{Hz}$. Anything faster has to come out of the model, or it would set the step for everything else. That's usually a fair thing to do, since a stiff part that moves much faster than what you're studying can be treated as rigid. If the question is about that fast part, buy a faster processor.
+```
+
+```problem
+id: bending-mode-in-euler
+level: 3
+params:
+  f: {range: [2, 8], step: 0.5}
+  zeta: {choice: [0.005, 0.01, 0.015, 0.02]}
+  dtr: {choice: [0.5, 1, 2, 3]}
+  T: {choice: [5, 10, 20]}
+derived:
+  w: 2 * pi * f
+  lim: 1000 * 2 * zeta / w
+  wdt: w * dtr / 1000
+  small: wdt^2 - 2 * zeta * wdt
+  q: 1 + small
+  N: 1000 * T / dtr
+  halfN: N / 2
+  growth: q^halfN
+require: [dtr > 1.5 * lim, growth > 2, growth < 200]
+prompt: |
+  A launch vehicle in flight bends a little, like a beam, and its first bending mode is in the simulation as
+
+  $$\ddot x + 2\zeta\omega\,\dot x + \omega^2 x = 0$$
+
+  with a small damping ratio $\zeta$. We know that Euler makes an undamped oscillation grow whatever the step. A real structure has some damping, so perhaps a short enough step would do.
+steps:
+  - ask: |
+      Each Euler step multiplies the mode by $1 + \lambda\Delta t$, where $\lambda$ is either of its two eigenvalues. Find the square of the magnitude of that factor, and tidy it.
+    lhs: "|1 + \\lambda\\Delta t|^2"
+    answer: 1 - 2 * zeta * w * dt + (w * dt)^2
+    vars: {zeta: [0.05, 0.9], w: [0.5, 3], dt: [0.1, 1]}
+    symbols: {zeta: \zeta, w: \omega, dt: \Delta t}
+    catch:
+      - {answer: 1 + (w * dt)^2, say: "That's the undamped oscillation. The damping gives the eigenvalue a real part as well."}
+      - {answer: (1 - zeta * w * dt)^2 + (w * dt)^2, say: "Very close. With damping, the mode turns a little slower than ω, and once you use the right frequency the sum gets simpler."}
+      - {answer: (1 - zeta * w * dt)^2, say: "That's the real part's share. The imaginary part counts too."}
+    hints:
+      - The eigenvalues are the roots of $s^2 + 2\zeta\omega s + \omega^2 = 0$, which you found in [second-order ODEs](lesson:second-order-odes).
+      - They are $-\zeta\omega \pm j\omega\sqrt{1 - \zeta^2}$. Square the real part and the imaginary part of $1 + \lambda\Delta t$ and add.
+    solution: |
+      The eigenvalues are the characteristic roots, $\lambda = -\zeta\omega \pm j\omega\sqrt{1 - \zeta^2}$. So the factor has the real part $1 - \zeta\omega\Delta t$ and the imaginary part $\pm\omega\Delta t\sqrt{1 - \zeta^2}$. Add the squares:
+
+      $$|1 + \lambda\Delta t|^2 = 1 - 2\zeta\omega\Delta t + \zeta^2\omega^2\Delta t^2 + \omega^2\Delta t^2\,(1 - \zeta^2) = 1 - 2\zeta\omega\Delta t + \omega^2\Delta t^2$$
+
+      The two $\zeta^2$ terms cancel. What's left is a contest: the damping takes a little off, and Euler puts a little on.
+  - ask: |
+      What's the longest step for which the simulated mode doesn't grow?
+    lhs: \Delta t_{\max}
+    answer: 2 * zeta / w
+    vars: [zeta, w]
+    symbols: {zeta: \zeta, w: \omega}
+    catch:
+      - {answer: 2 / (zeta * w), say: "That's the limit for a plain decay at the rate ζω. This mode also turns. Use the factor you've just found."}
+      - {answer: zeta / w, say: "Check the factor of two. When do the two small terms cancel?"}
+      - {answer: 2 * zeta * w, say: "Check the units. It has to come out as a time."}
+    hints:
+      - The mode holds its size when the factor's magnitude is exactly 1.
+    solution: |
+      The mode doesn't grow as long as $|1 + \lambda\Delta t|^2 \le 1$, which means $\omega^2\Delta t^2 \le 2\zeta\omega\Delta t$. Divide by $\omega^2\Delta t$:
+
+      $$\Delta t \le \frac{2\zeta}{\omega}$$
+
+      With no damping that's zero, which is the result in the lesson. For a structure, where $\zeta$ is around one percent, it isn't much better.
+  - ask: |
+      The mode is at ${{f}}\,\text{Hz}$ and has $\zeta = {{zeta}}$. How long is that step, in milliseconds?
+    answer: lim
+    unit: ms
+    hints:
+      - The formula wants $\omega$ in radians per second.
+    solution: |
+      In radians per second the mode is at $\omega = 2\pi \times {{f}} = {{w}}\,\text{rad/s}$, so
+
+      $$\Delta t = \frac{2 \times {{zeta}} }{ {{w}} }\,\text{s} \approx {{lim:3}}\,\text{ms}$$
+
+      At that step the simulated mode only just stops growing, and it still doesn't decay the way the real one does.
+  - ask: |
+      The team runs at ${{dtr}}\,\text{ms}$, which suits everything else in the model. Somebody knocks the simulated vehicle, and it starts to vibrate. By what factor has the vibration grown ${{T}}\,\text{s}$ later?
+    answer: growth
+    tolerance: 0.05
+    hints:
+      - Your first result is the square of what one step does to the amplitude. How many steps are there?
+      - The factor is very close to 1 and gets raised to a large power, so keep six or seven decimals.
+    solution: |
+      Put the numbers into the first result, with $\omega\Delta t = {{w:5}} \times {{dtr}}/1{,}000 \approx {{wdt:5}}$:
+
+      $$|1 + \lambda\Delta t|^2 = 1 - 2 \times {{zeta}} \times {{wdt:5}} + {{wdt:5}}^2 \approx {{q:8}}$$
+
+      There are ${{T}} \times 1{,}000/{{dtr}} = {{N}}$ steps, and each multiplies the amplitude by the square root of that number, so
+
+      $${{q:8}}^{ {{halfN}} } \approx {{growth:3}}$$
+
+      Anybody reading the plot would say that something is driving the bending mode, and go looking for it in the control system. The real structure would have settled down. That's a good reason to run the halving test before believing an instability.
 ```
 
 ```problem
@@ -536,6 +899,56 @@ One more idea completes the toolkit. Raise the eccentricity in the figure and al
 - **Very long runs of frictionless dynamics** (planetary systems, many-body problems): symplectic methods.
 - **Rarely worth it:** forward Euler. With a very small step it can be accurate enough, but RK4 almost always gives more accuracy for less work.
 :::
+
+```problem
+id: month-in-orbit
+level: 3
+cases:
+  - {h: 400, a: 55.2, b: 1.72, c: 0.226}
+  - {h: 550, a: 47.8, b: 1.49, c: 0.196}
+  - {h: 800, a: 38.0, b: 1.18, c: 0.156}
+params:
+  days: {choice: [20, 30, 45, 60, 90]}
+  L: {choice: [5, 10, 20, 50]}
+derived:
+  r: 6371 + h
+  P: 2 * pi * sqrt((r * 1000)^3 / 3.986e14)
+  Pmin: P / 60
+  N: days * 1440 / Pmin
+  each: L / N
+  ratio: b / a
+  fold: a / b
+  shrink: each / b
+  dt: 60 * shrink^0.2
+prompt: |
+  A team wants to know how quickly the thin air at ${{h}}\,\text{km}$ brings a satellite down. Before they switch the drag on, they run their simulation without it, for a circular orbit, where the altitude shouldn't change at all. It steps with RK4, and they try three steps.
+
+  | Step (s) | Altitude lost per orbit (m) |
+  |:--:|:--:|
+  | 120 | {{a}} |
+  | 60 | {{b}} |
+  | 40 | {{c}} |
+
+  The real run will cover ${{days}}$ days, and they don't want the integrator to be responsible for more than ${{L}}\,\text{m}$ of whatever altitude is lost. What's the longest step you'd let them use?
+answer: dt
+unit: s
+tolerance: 0.04
+hints:
+  - How many times does the satellite go around in that many days? You know its altitude, and [gravitation](lesson:gravitation) gives you the period.
+  - Don't assume how the loss depends on the step. The table shows you.
+solution: |
+  The limit is on the whole run and the table is per orbit, so first count the orbits. At $r = 6{,}371 + {{h}} = {{r}}\,\text{km}$ the [circular orbit](lesson:gravitation) takes
+
+  $$2\pi\sqrt{\frac{r^3}{\mu}} \approx {{Pmin:3}}\,\text{minutes}$$
+
+  and ${{days}}$ days hold about ${{N:3}}$ of those. So each orbit may lose ${{L}}/{{N:3}} \approx {{each:3}}\,\text{m}$.
+
+  Next, how does the loss depend on the step? Doubling it from 60 to 120 s multiplies the loss by ${{a}}/{{b}} \approx {{fold:3}}$, which is $2^5$. So this loss goes as the fifth power of the step. (RK4's error over a fixed time goes as the fourth. The energy it loses is one power better.) From the 60 s row,
+
+  $$\Delta t = 60 \times \left(\frac{ {{each:3}} }{ {{b}} }\right)^{1/5} \approx {{dt:3}}\,\text{s}$$
+
+  The fifth power is kind to us: a loss a hundred times smaller only costs a step 2.5 times shorter. If they were going to run for years I'd stop shaving the step and change to a method that doesn't drift.
+```
 
 You'll use all of this directly in [the orbit sandbox](lesson:lab-orbit-sandbox), where you can switch the integrator from RK4 to Euler and watch the orbit grow, and again when [propagating attitude](lesson:angular-velocity-kinematics).
 

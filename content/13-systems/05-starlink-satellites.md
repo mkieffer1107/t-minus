@@ -2,7 +2,7 @@
 id: starlink-satellites
 title: The Life of a Starlink Satellite
 summary: One satellite followed from the factory to its burn-up, to see why it's flat, how a stack of them is let go, how it climbs into the right plane, and how it comes down.
-minutes: 40
+minutes: 115
 prereqs:
   - satellite-networks
   - rendezvous
@@ -10,14 +10,23 @@ prereqs:
   - electric-propulsion
 exercises:
   - rendezvous
-  - perturbations
   - aero-forces
+  - atmosphere
+  - electric-propulsion
 objectives:
-  - Say whether a launch is limited by lift or by room, and what that does to a satellite's shape
-  - Predict how a stack of satellites comes apart after it's let go from a turning stage
-  - Find the largest area a thruster can hold up against the drag at a given height
-  - Use the Earth's bulge to spread one launch over several orbital planes
-  - Estimate how hard a surviving fragment lands
+  - Say whether a launch is limited by lift or by room, and choose between designs that trade one for the other
+  - Predict how a stack of satellites comes apart after it's let go from a turning stage, and tell from the result when something went wrong
+  - Set the thrust of a satellite against the drag, and find the lowest height it can be let go at
+  - Use the Earth's bulge to spread one launch over several orbital planes, and choose where a group should wait
+  - Estimate how hard a surviving fragment lands, and what that asks of a part
+practice:
+  - largest-lump
+  - gaps-doubled
+  - leave-the-dispenser
+  - short-train
+  - how-low-to-let-go
+  - where-to-wait
+  - make-it-last
 terms:
   - free-molecular-flow
   - demisability
@@ -46,9 +55,30 @@ Let's put that into symbols. Say the rocket can lift a payload of mass $M$, and 
 
 $$N = \min\!\left(\frac{M}{m},\ \frac{H}{t}\right)$$
 
-If $M/m$ is the smaller, there's empty space left in the nose, and if $H/t$ is, we've paid for a bigger rocket than we're using. The best satellite runs out of both at the same moment. So set the two equal and solve for the thickness:
+If $M/m$ is the smaller, there's empty space left in the nose, and if $H/t$ is, we've paid for a bigger rocket than we're using. The best satellite runs out of both at the same moment.
+
+:::think
+How thick is that satellite, if its mass is $m$?
+
+```formula
+lhs: t
+answer: H * m / M
+vars: [M, m, H]
+catch:
+  - answer: H * M / m
+    say: Try it on a heavier satellite. Fewer of them can go up, so should each get more of the nose or less?
+  - answer: M / m
+    say: That's how many the rocket can lift. How much of the height H does each of them get?
+```
+
+---
+
+Set the two numbers equal and solve for the thickness:
 
 $$\frac{M}{m} = \frac{H}{t} \quad\Longrightarrow\quad t = \frac{H}{M}\,m$$
+
+The rocket has so many meters of nose for every ton it can lift, $H/M$, and each satellite may take its share by mass.
+:::
 
 On a Falcon 9 the fairing is straight-sided for about 6.7 m, and above that it narrows so gently at first that the slabs can go on for another half meter or so, to about 7.3 m. One of these satellites, the lighter version of the model called V2 Mini, has a mass of 575 kg. With $M = 17\,\text{t}$ that makes
 
@@ -66,7 +96,7 @@ Here's what one Falcon 9 has carried, for three versions of the satellite:
 
 (The first ones were small enough to go up in two piles, side by side, which is how sixty of them fit.) In the last two rows the total hardly changes, so those stacks are limited by lift, and then every kilogram the engineers take out of the satellite comes back as more satellites. Take 225 kg out of each of the 21, and you've freed 4.7 t, which is the mass of eight more of the lighter ones. That's how 21 became 29.
 
-The formula says how much of the nose each satellite may fill, and it doesn't say in what shape. Four boxes to a layer, each four times as thick, would use up the lift and the room just as well. What the slab has over them is its big face. A satellite that's there to send beams down needs all the face it can get.
+So $t = (H/M)\,m$ says how much of the nose each satellite may fill, and it doesn't say in what shape. Four boxes to a layer, each four times as thick, would use up the lift and the room just as well. What the slab has over them is its big face. A satellite that's there to send beams down needs all the face it can get.
 
 What you won't find in that stack is a frame. OneWeb's tower was a dispenser, with a release mechanism for every passenger, and it rode all the way to orbit as dead weight. These satellites just lie on top of one another, with four long rods clamping the stack down. But a frame carries loads, and without one the loads have to go somewhere else.
 
@@ -121,6 +151,60 @@ solution: |
   Whichever runs out first decides, and nobody flies part of a satellite, so it's ${{N}}$. To carry more, you'd have to work on that one and not the other: make the satellite lighter if the lift ran out, or thinner if the room did.
 ```
 
+```problem
+id: leave-the-dispenser
+level: 2
+params:
+  M: {range: [13, 18], step: 0.5}
+  H: {range: [6, 7.5], step: 0.1}
+  m: {range: [400, 800], step: 20}
+  t: {range: [20, 32], step: 1}
+  Md: {range: [800, 1800], step: 100}
+  g: {range: [3, 8], step: 1}
+  dm: {range: [50, 150], step: 10}
+derived:
+  Mkg: 1000 * M
+  Hcm: 100 * H
+  Mn: Mkg - Md
+  tg: t + g
+  mh: m + dm
+  a1: Mn / m
+  b1: Hcm / tg
+  a2: Mkg / mh
+  b2: Hcm / t
+  l1: min(a1, b1)
+  l2: min(a2, b2)
+  N1: floor(l1)
+  N2: floor(l2)
+  gain: N2 - N1
+require:
+  - l1 - N1 > 0.05
+  - l1 - N1 < 0.95
+  - l2 - N2 > 0.05
+  - l2 - N2 < 0.95
+prompt: |
+  You're packing flat satellites into a rocket that can lift ${{M}}\,\text{t}$ and has room for a stack ${{H}}\,\text{m}$ tall. A satellite has a mass of ${{m}}\,\text{kg}$ and is ${{t}}\,\text{cm}$ thick. There are two proposals.
+
+  - Take a dispenser along, a frame of ${{Md}}\,\text{kg}$ in which every satellite has a slot of its own. With the slot's mechanism, each satellite then takes up ${{g}}\,\text{cm}$ more of the height.
+  - Leave the frame at home and lay the satellites on one another. Each of them then has to be stiff enough to carry the others, which adds ${{dm}}\,\text{kg}$ to every one.
+
+  How many more satellites go up in a launch without the dispenser? Make it negative if there are fewer.
+answer: gain
+unit: satellites
+abs: 0.4
+hints:
+  - For each proposal, find what runs out first.
+  - The dispenser's mass comes off the lift once. The stiffening is paid for with every satellite.
+solution: |
+  Each proposal can run out of lift or of room, so there are four numbers to find.
+
+  With the dispenser there are ${{Mkg}} - {{Md}} = {{Mn}}\,\text{kg}$ left for satellites, enough for ${{Mn}}/{{m}} \approx {{a1:3}}$ of them. Each takes up ${{tg}}\,\text{cm}$, so there's room for ${{Hcm}}/{{tg}} \approx {{b1:3}}$. The smaller number counts, and only whole satellites fly, so that's ${{N1}}$.
+
+  Without it each satellite weighs ${{mh}}\,\text{kg}$, and the rocket can lift ${{Mkg}}/{{mh}} \approx {{a2:3}}$. There's room for ${{Hcm}}/{{t}} \approx {{b2:3}}$. That makes ${{N2}}$.
+
+  So leaving the dispenser at home changes the number by ${{N2}} - {{N1}} = {{gain}}$. When it's the lift that runs out, light satellites make that bargain look worse, because there are more of them to stiffen. A frame also gives every satellite a proper push of its own, which a designer might want even at the price of a satellite or two.
+```
+
 ## What unfolds
 
 In orbit the slab opens, and most of what comes out is solar array. The drawing shows a V2 Mini to scale, first lying in the stack and then spread out. Each of its two wings is about 52 m², the whole thing measures some 30 m from tip to tip, and in the middle sits the body, a plate of about 4.1 m by 2.7 m.
@@ -130,6 +214,28 @@ In orbit the slab opens, and most of what comes out is solar array. The drawing 
 What does it need all that power for? For its antennas, above all. The side that faces the ground is nearly all antenna, five [[phased-array|phased arrays]] for the users and three more antennas for the gateways, because sending beams down is what the satellite is for. The rest has to fit in around them: three [laser terminals](lesson:optical-comms), a [[hall-thruster]] that runs on argon, and the [batteries](lesson:space-power) that see it through the dark part of every orbit. It keeps itself pointed with a [[star-tracker]] and four [[reaction-wheel|reaction wheels]], where three would do.
 
 The fourth wheel is a spare. A big satellite over the equator carries a spare of nearly everything, because if it dies a few hundred million dollars die with it, and nothing is there to take over. Ours doesn't have to, because it's allowed to fail. If two in a hundred die young, the network is 2% thinner until the next launch, and hardly anybody on the ground notices, because other satellites are in view. That's the redundancy of [the systems lesson](lesson:systems-engineering), moved from inside the satellite to outside it. I think it's also what lets the satellite be built largely from ordinary parts, changed from one batch to the next, and replaced after five years. (It had better not die up there, though, where a dead satellite is debris. When SpaceX sees trouble coming, it brings the satellite down while it can still be steered.)
+
+```problem
+id: make-it-last
+type: self
+level: 3
+prompt: |
+  A colleague writes: "Every year we launch a fifth of the constellation just to stand still. Let's build the satellites to last ten years and not five. With spare parts and more argon each one grows from 575 kg to about 800 kg, and we'd need only half the launches."
+
+  Take the masses as right, 11,171 working satellites, and a rocket that lifts about 17 t of them. Write the reply. Say what the plan really does to the number of launches in a year, name something important that this sum leaves out, and say what you'd recommend.
+hints:
+  - How many satellites have to be replaced every year under each plan, and how many go up at a time?
+rubric:
+  - About 77 launches a year now and about 53 with the plan, so it saves roughly a third, and not half, because fewer of the heavier ones fit on a rocket
+  - Names something real on the other side, such as ten-year-old technology in half the fleet, more lost with each early failure, or a factory that builds half as many and pays more for each
+  - Makes a recommendation that follows from the numbers and says what it depends on
+solution: |
+  Five years means replacing $11{,}171/5 \approx 2{,}230$ satellites a year. At 575 kg a rocket takes $17{,}000/575 = 29.6$, so 29, and that's 77 launches. Ten years means about 1,120 a year. At 800 kg a rocket takes 21, and that's 53 launches. So the plan saves about 24 launches a year, or a third. The colleague halved the number of satellites and forgot that each rocket would carry fewer of them.
+
+  A third is still a lot, so I wouldn't laugh it off. What the sum leaves out is what the satellites do. One that's ten years old carries ten-year-old electronics, and if a new model can do two or three times the work of an old one, a fleet that turns over in five years gets the benefit twice as soon. Those that die young also take more down with them, 800 kg and a set of spares each. And half as many satellites a year makes each one dearer to build. On the other side, half as many would burn up in the atmosphere.
+
+  I'd say no as long as each new model is much better than the last. Once the design stops improving, the reply changes, and I'd want the cost of a launch and of a satellite before I sent it.
+```
 
 ## Letting go of the stack
 
@@ -147,11 +253,31 @@ It has to be end over end. Look at where the centers of the satellites are. If t
 If the stage turns end over end at a rate $\omega$, a satellite whose center is a distance $r$ from the center of the turning moves sideways at $v = \omega r$, and the ones on the other side of that center go the other way. No two have the same velocity, and once nothing holds them, those differences take the stack apart.
 :::
 
-Now let's work out what the stack does. The stage and the stack turn about the center of mass of the two together, so put the origin there and float along with it. We're all in free fall, and for the next few minutes nothing worth mentioning pulls on anything. For as long as the rods hold, a satellite whose center is a distance $r$ out along the stack goes around in a circle at speed $\omega r$. When they let go there's no force on it anymore, so it goes straight on at that speed, at right angles to the stack. A time $\tau$ later it's still $r$ out along the direction the stack had at the release, and it has gone $\omega r\tau$ sideways. Pythagoras gives its distance from the center,
+Now let's work out what the stack does. The stage and the stack turn about the center of mass of the two together, so put the origin there and float along with it. We're all in free fall, and for the next few minutes nothing worth mentioning pulls on anything. For as long as the rods hold, a satellite whose center is a distance $r$ out along the stack goes around in a circle at speed $\omega r$. When they let go there's no force on it anymore, so it goes straight on at that speed, at right angles to the stack.
+
+:::think
+How far from the center is it a time $\tau$ after the release? Make a sketch first. When you have the distance, look at your sketch once more and find the angle by which the line from the center to the satellite has turned.
+
+```formula
+lhs: r'
+answer: r * sqrt(1 + (w * tau)^2)
+vars: [r, w, tau]
+symbols: {w: \omega, tau: \tau}
+catch:
+  - answer: r + w * r * tau
+    say: It moves at right angles to the stack, and not outward along it. How do two lengths at right angles add?
+  - answer: w * r * tau
+    say: That's how far it has gone since the release. It started a distance r from the center.
+```
+
+---
+
+It's still $r$ out along the direction the stack had at the release, and it has gone $\omega r\tau$ sideways. Pythagoras gives its distance from the center,
 
 $$r' = \sqrt{r^2 + (\omega r\tau)^2} = r\,\sqrt{1 + (\omega\tau)^2}$$
 
 and the line from the center to it has turned away from the stack's old direction by an angle whose tangent is $\omega r\tau/r = \omega\tau$.
+:::
 
 Look at what's become of $r$. In the angle it has dropped out, so at any moment all the satellites are on one straight line through the center. And in the distance it's only a factor in front, so every distance along that line has grown in the same proportion, and nobody has changed places.
 
@@ -187,8 +313,14 @@ type: expression
 level: 2
 vars: {w: [0.005, 0.1]}
 prompt: |
-  A stack of flat satellites is let go from a stage that's turning end over end at a rate `w` (in rad/s). How long after the release has the distance between the centers of every two neighbors doubled? Write the time in terms of `w`.
+  A stack of flat satellites is let go from a stage that's turning end over end at a rate $\omega$ (in rad/s). How long after the release has the distance between the centers of every two neighbors doubled?
+lhs: \tau
+symbols: {w: \omega}
 answer: sqrt(3) / w
+catch:
+  - {answer: 1 / w, say: "At that moment the distances have grown by √2. Did you square both sides?"}
+  - {answer: 3 / w, say: "That's one square root short."}
+  - {answer: 2 / w, say: "By then each satellite has gone twice its distance sideways, but it started some way out already."}
 answerTex: \frac{\sqrt3}{\omega}
 hints:
   - Every distance along the stack has grown by the factor $\sqrt{1 + (\omega\tau)^2}$ a time $\tau$ after the release.
@@ -251,6 +383,71 @@ solution: |
 ```
 
 ```problem
+id: short-train
+level: 3
+params:
+  H: {range: [5, 8], step: 0.5}
+  wd: {choice: [2, 3, 4]}
+  hrs: {choice: [24, 36, 48]}
+  ph: {range: [28, 66], step: 2}
+derived:
+  w: rad(wd)
+  w4: sig(w, 4)
+  sec: 3600 * hrs
+  dv: w4 * H
+  L0: 3 * dv * sec / 1000
+  Lm: sig(L0 * cosd(ph), 3)
+  ratio: Lm / L0
+  ang: acosd(ratio)
+  late: ang / wd
+prompt: |
+  You're watching a launch like the one in the lesson. The stage turns flat, like a compass needle, and its rods should let go just as the stack points straight across the track. Afterward the satellites coast for a day or two before anybody fires a thruster. Leave the drag out of it.
+steps:
+  - ask: |
+      Suppose the rods let go late, when the stack has already turned an angle $\varphi$ too far. In the stack the centers of the first and the last satellite are $H$ apart, and the stage turns at $\omega$. How long is the train a time $\tau$ later, many orbits after the release?
+    lhs: L
+    answer: 3 * w * H * tau * cos(phi)
+    vars: {w: [0.01, 0.1], H: [3, 9], tau: [1000, 100000], phi: [0.2, 1.3]}
+    symbols: {w: \omega, tau: \tau, phi: \varphi}
+    catch:
+      - {answer: 3 * w * H * tau, say: "That's the train when the rods let go on time. How much of the speed still points along the track?"}
+      - {answer: w * H * tau * cos(phi), say: "That's how far they'd coast apart in empty space. What does an orbit do to a push along the track?"}
+      - {answer: 3 * w * H * tau * sin(phi), say: "Try φ = 0, the release that goes as planned. This gives no train at all."}
+    hints:
+      - The two ends leave with speeds that differ by $\omega H$, at right angles to the stack. Split that into a part along the track and a part across it.
+      - A difference $\Delta v$ along the track grows into $3T\,\Delta v$ in every orbit. [The rendezvous lesson](lesson:rendezvous) has it.
+    solution: |
+      The two ends leave at right angles to the stack, with velocities that differ by $\omega H$. If the stack has turned $\varphi$ too far, so have the velocities, and only $\omega H\cos\varphi$ of the difference points along the track. The part across the track tilts the orbits a little and brings the satellites back every half lap, so it doesn't make a train.
+
+      Along the track, [a push grows](lesson:rendezvous) by $3T\,\Delta v$ in every orbit, and there are $\tau/T$ orbits. The period cancels:
+
+      $$L = 3T\,\omega H\cos\varphi\times\frac{\tau}{T} = 3\,\omega H\tau\cos\varphi$$
+  - ask: |
+      This stage turns at ${{wd}}°$ per second, and the first and last centers are ${{H}}\,\text{m}$ apart. How long should the train be after ${{hrs}}$ hours, if the rods let go on time?
+    answer: L0
+    unit: km
+    solution: |
+      On time means $\varphi = 0$. With $\omega = {{wd}}° = {{w4}}\,\text{rad}$ per second and ${{hrs}}$ hours, or ${{sec}}\,\text{s}$,
+
+      $$L = 3\times{{w4}}\times{{H}}\times{{sec}} \approx {{L0:4}}\times10^3\,\text{m}$$
+
+      which is ${{L0:3}}\,\text{km}$.
+  - ask: |
+      After ${{hrs}}$ hours the radars find a train only ${{Lm}}\,\text{km}$ long. The stage's gyros say that it was turning at the planned rate, and its telemetry shows that the rods stuck for a while and then let go, before the stack had made another quarter turn. How many seconds late were they?
+    answer: late
+    unit: s
+    tolerance: 0.03
+    hints:
+      - What does the ratio of the two lengths tell you?
+    solution: |
+      Everything but the angle is as planned, so the ratio of the lengths is its cosine:
+
+      $$\cos\varphi = \frac{ {{Lm}} }{ {{L0:4}} } \approx {{ratio:4}} \quad\Longrightarrow\quad \varphi \approx {{ang:3}}°$$
+
+      At ${{wd}}°$ per second the stage takes ${{late:3}}\,\text{s}$ to turn that far. The cosine is flat near zero, so a second or two would hardly have shown in the length. A train that's clearly too short means that something stuck for a good while.
+```
+
+```problem
 id: when-to-let-go
 type: self
 level: 2
@@ -307,7 +504,7 @@ How many? Kinetic theory says that in a gas with $n$ molecules per cubic meter a
 
 $$D = 2S\times\tfrac14 n\bar c\times m_1 v = \tfrac12\rho\,\bar c\,v\,S$$
 
-because $n m_1$ is the density $\rho$. To compare it with the ordinary kind of drag, ask what area $A$ held broadside would feel the same force:
+because $n m_1$ is the density $\rho$. To compare it with ordinary drag, ask what area $A$ held broadside would feel the same force:
 
 $$\tfrac12\rho v^2 C_D A = \tfrac12\rho\,\bar c\,v\,S \quad\Longrightarrow\quad A = \frac{\bar c}{v}\,\frac{S}{C_D}$$
 
@@ -340,7 +537,7 @@ prompts:
   - |
     At ${{h}}\,\text{km}$ the air has a density of ${{rho}}\,\text{kg/m}^3$ and a satellite moves at ${{v}}\,\text{m/s}$. With a thruster of ${{F}}\,\text{mN}$ and $C_D = 2.2$, what's the largest area, in m², whose drag the thruster can balance?
 answer: A
-unit: m^2
+unit: m²
 hints:
   - Set the drag, $\tfrac12\rho v^2 C_D A$, equal to the thrust, and mind the millinewtons.
 solution: |
@@ -353,6 +550,58 @@ solution: |
   $$A = \frac{F}{\tfrac12\rho v^2 C_D} = \frac{ {{Fn}}\,\text{N} }{ {{q:4}}\,\text{Pa}\times2.2 } \approx {{A:3}}\,\text{m}^2$$
 
   A V2 Mini has 116 m² broadside and shows something like 8 m² edge-on, so you can tell from this whether it could stay up at all with such a thruster, and which way it would have to face.
+```
+
+```problem
+id: how-low-to-let-go
+level: 3
+params:
+  m: {range: [450, 700], step: 25}
+  A: {range: [7, 14], step: 0.5}
+  F: {range: [130, 220], step: 10}
+  rho: {choice: [1.8e-10, 2.0e-10, 2.2e-10]}
+  hs: {range: [36, 42], step: 1}
+  k: {choice: [30, 40, 50, 60]}
+  left: {choice: [25, 30, 35, 40]}
+derived:
+  v: 7770
+  q: 0.5 * rho * v ^ 2
+  D0: 1000 * q * 2.2 * A
+  kf: 1 + k / 100
+  Ds: D0 * kf
+  lf: 1 - left / 100
+  Dm: F * lf
+  ratio: Ds / Dm
+  up: hs * ln(ratio)
+  h: 210 + up
+require: [ratio > 1.12]
+prompt: |
+  The rocket can carry more of your satellites the lower it's allowed to let them go, so the launch people keep asking how low that may be. You have these numbers.
+
+  - A satellite has a mass of ${{m}}\,\text{kg}$. Flown edge-on it has as much drag as a plate of ${{A}}\,\text{m}^2$ held broadside, with $C_D = 2.2$.
+  - Its thruster gives ${{F}}\,\text{mN}$.
+  - On an ordinary day the air at $210\,\text{km}$ has a density of ${{rho}}\,\text{kg/m}^3$, and at these heights it gets thinner by a factor of $e$ for every ${{hs}}\,\text{km}$ you go up. A magnetic storm can make it ${{k}}\%$ denser at every height.
+  - Your rule is that even in such a storm a satellite must have ${{left}}\%$ of its thrust left over to climb with.
+
+  Take circular orbits and a speed of $7{,}770\,\text{m/s}$, which hardly changes over these heights. What's the lowest height you can allow?
+answer: h
+unit: km
+abs: 1.5
+hints:
+  - How large may the drag be, at most? And how large would it be at $210\,\text{km}$ in a storm?
+  - The density falls off as $e^{-(h - 210)/H}$, with $H$ the ${{hs}}\,\text{km}$. [The atmosphere lesson](lesson:atmosphere) has it.
+solution: |
+  The rule is about the thrust that's left over, so turn it into a drag first. If ${{left}}\%$ has to be left, the drag may take ${{lf}}\times{{F}} = {{Dm}}\,\text{mN}$ and no more.
+
+  What would it take at $210\,\text{km}$? On an ordinary day
+
+  $$D = \tfrac12\rho v^2 C_D A = \tfrac12\times{{rho}}\times7{,}770^2\times2.2\times{{A}} \approx {{D0:3}}\times10^{-3}\,\text{N}$$
+
+  or ${{D0:3}}\,\text{mN}$, and in a storm ${{kf}}$ times that, ${{Ds:4}}\,\text{mN}$. That's ${{ratio:4}}$ times too much, so we have to go up until the air is thinner by that factor. It thins by a factor of $e$ in every ${{hs}}\,\text{km}$:
+
+  $$h = 210 + {{hs}}\times\ln {{ratio:4}} \approx {{h:.0f}}\,\text{km}$$
+
+  The ${{m}}\,\text{kg}$ weren't needed. The mass decides how fast the satellite climbs with the thrust that's left, and whether it can climb at all is a matter of forces.
 ```
 
 ## Into the right plane
@@ -429,6 +678,61 @@ solution: |
   The closer the two heights are, the smaller the difference in their rates, and the longer you wait.
 ```
 
+```problem
+id: where-to-wait
+level: 3
+params:
+  hi: {choice: [480, 550]}
+  P: {choice: [36, 72]}
+  d3: {range: [8, 14], step: 1}
+  pick: {choice: [0, 1, 2]}
+derived:
+  r1: round(deg(1.5 * 0.0010826 * (6378 / 6668) ^ 2 * sqrt(398600 / 6668 ^ 3) * cosd(53)) * 86400, 2)
+  r2: round(deg(1.5 * 0.0010826 * (6378 / 6698) ^ 2 * sqrt(398600 / 6698 ^ 3) * cosd(53)) * 86400, 2)
+  r3: round(deg(1.5 * 0.0010826 * (6378 / 6728) ^ 2 * sqrt(398600 / 6728 ^ 3) * cosd(53)) * 86400, 2)
+  ah: 6378 + hi
+  rh: round(deg(1.5 * 0.0010826 * (6378 / ah) ^ 2 * sqrt(398600 / ah ^ 3) * cosd(53)) * 86400, 2)
+  d2: round(1.8 * d3)
+  d1: round(3.4 * d3)
+  dO: 360 / P
+  x1: r1 - rh
+  x2: r2 - rh
+  x3: r3 - rh
+  w1: dO / x1
+  w2: dO / x2
+  w3: dO / x3
+  c1: d1 / 1000 * w1 * 86400 / 24500
+  c2: d2 / 1000 * w2 * 86400 / 24500
+  c3: d3 / 1000 * w3 * 86400 / 24500
+  G: round(if(pick == 0, 1.2 * c1, if(pick == 1, sqrt(c1 * c2), sqrt(c2 * c3))), 2)
+  wait: if(pick == 0, w1, if(pick == 1, w2, w3))
+prompt: |
+  A rocket lets go of a batch of satellites, all in one plane. Their shell is at ${{hi}}\,\text{km}$ and has ${{P}}$ planes, evenly spaced around the equator. Half the batch climbs to the shell at once. The other half belongs in the next plane, so it stays where it is for a while and then makes the same climb.
+
+  The launch people can let the batch go at any of three heights. While the second half waits there, its thrusters have to make up for the drag. They use argon, with an exhaust velocity of $24{,}500\,\text{m/s}$, and each satellite can spare ${{G}}\,\text{kg}$ of it for the wait.
+
+  | Height (km) | Its plane swings west by (° a day) | Drag on a satellite (mN) |
+  |:--:|:--:|:--:|
+  | 290 | ${{r1:.2f}}$ | ${{d1}}$ |
+  | 320 | ${{r2:.2f}}$ | ${{d2}}$ |
+  | 350 | ${{r3:.2f}}$ | ${{d3}}$ |
+  | ${{hi}}$ | ${{rh:.2f}}$ | next to nothing |
+
+  You'd like the second half in service as soon as possible. What's the shortest wait you can afford, in days?
+answer: wait
+unit: days
+tolerance: 0.03
+hints:
+  - The angle between the two planes grows only as fast as the two rates differ.
+  - A thrust kept up for a time $t$ uses $Ft/v_e$ kilograms of propellant. Find that for each height.
+solution: |
+  Neighboring planes are $360°/{{P}} = {{dO}}°$ apart. The first half is up at ${{hi}}\,\text{km}$ and swings at ${{rh:.2f}}°$ a day, so what counts is how much faster the waiting half goes. And to hold its height it has to push as hard as the drag, which takes $Dt/v_e$ of argon over a wait $t$.
+
+  At $290\,\text{km}$ it gains ${{x1:.2f}}°$ a day, so it waits ${{dO}}/{{x1:.2f}} \approx {{w1:3}}$ days and uses ${{c1:.2f}}\,\text{kg}$. At $320\,\text{km}$ it gains ${{x2:.2f}}°$ a day, waits ${{w2:3}}$ days and uses ${{c2:.2f}}\,\text{kg}$. At $350\,\text{km}$ it gains ${{x3:.2f}}°$ a day, waits ${{w3:3}}$ days and uses ${{c3:.2f}}\,\text{kg}$.
+
+  Lower down the wait is shorter and costs more. With ${{G}}\,\text{kg}$ to spend, the shortest one you can pay for is ${{wait:3}}$ days.
+```
+
 ## Coming down
 
 What our satellite does with its years at its post, passing on packets and dodging whatever comes its way, is [the next lesson](lesson:constellation-operations). Here we'll skip to the end. After five years or so it's told to leave. Its thruster brings it down the way it took it up, slowly, on about 1% of its mass in argon, as we worked out in [the satellite networks lesson](lesson:satellite-networks). What I skipped there is the very last part. Once the constellation has stopped growing, as many will come down as go up, six a day by our sum at the beginning, and everybody would like to be sure that none of them lands on anyone.
@@ -439,9 +743,29 @@ Is a sliver dangerous? By the time it reaches us it has long stopped flying and 
 
 $$\tfrac12\rho v^2 C_D A = mg$$
 
-We don't even need $v$ itself. What we're after is the kinetic energy, which has $v^2$ in it, and the equation hands us $v^2 = 2mg/(\rho C_D A)$. So
+What hurts is the kinetic energy, and for that we don't even need $v$ itself.
+
+:::think
+With how much kinetic energy does a fragment land? Leave $v$ out of the answer.
+
+```formula
+lhs: E
+answer: m^2 * g / (rho * CD * A)
+vars: [m, g, rho, CD, A]
+symbols: {rho: \rho, CD: C_D}
+catch:
+  - answer: 2 * m * g / (rho * CD * A)
+    say: That's the square of the speed. One more step.
+  - answer: 2 * m^2 * g / (rho * CD * A)
+    say: There's a half in the drag and another in the kinetic energy. What became of them?
+```
+
+---
+
+The kinetic energy has $v^2$ in it, and the balance of drag and weight hands us that directly, $v^2 = 2mg/(\rho C_D A)$. So
 
 $$E = \tfrac12 mv^2 = \frac{m^2 g}{\rho\,C_D A}$$
+:::
 
 For a given area it goes as the square of the mass. The United States counts a fragment as dangerous above 15 J, which is roughly what a hailstone a little over 4 cm across brings with it, and SpaceX designs for less than 3. A piece of bare solar cell 5 cm square is about 0.17 mm thick and has a mass of 1 g. Down here the air flows around things again, so $C_D$ is back to the 1.2 of a flat plate, and in the air at sea level, $\rho = 1.225\,\text{kg/m}^3$, the piece comes down with
 
@@ -449,7 +773,7 @@ $$E = \frac{(0.001\,\text{kg})^2\times9.81\,\text{m/s}^2}{1.225\,\text{kg/m}^3\t
 
 which means that it drifts down at 2.3 m/s, about as fast as a person jogs. You'd hardly feel it.
 
-It hasn't always gone as planned. In August 2024 an aluminum lid of 2.5 kg was found on a farm in Saskatchewan. It had come from one of the 20 satellites lost that July, and the standard programs had said that it would burn up. The newspapers compared it to a laptop. Take it as 30 cm square, and the formula says that it landed with 460 J, thirty times the limit. A few months later SpaceX called it the only piece it knew of that had come through against the prediction.
+It hasn't always gone as planned. In August 2024 an aluminum lid of 2.5 kg was found on a farm in Saskatchewan. It had come from one of the 20 satellites lost that July, and the standard programs had said that it would burn up. The newspapers compared it to a laptop. Take it as 30 cm square, and $m^2 g/(\rho\,C_D A)$ says that it landed with 460 J, thirty times the limit. A few months later SpaceX called it the only piece it knew of that had come through against the prediction.
 
 So the last safeguard is to choose the place. Down to about 125 km, a satellite that's brought down on purpose still controls which way it faces, and by turning its array flat to the wind or edge-on it can come down a little faster or a little slower. That's enough to place the end of its last orbit to within about a tenth of a lap, some 4,000 km. It sounds like a poor aim, but it's good enough to hit an ocean.
 
@@ -484,6 +808,52 @@ solution: |
   $$E = \frac{ {{mk}}^2\times9.81 }{1.225\times1.2\times{{A:3}}} = {{E:3}}\,\text{J}$$
 
   That's ${{ok:2}}$ times the 15 J that count as the limit. Cut the same piece into two equal halves, and each has half the mass and half the area, so each lands with half the energy. That's why designers like parts that break up small.
+```
+
+```problem
+id: largest-lump
+level: 2
+cases:
+  - {mat: titanium, dens: 4430}
+  - {mat: stainless steel, dens: 7900}
+params:
+  Mp: {range: [1, 4], step: 0.5}
+  lim: {choice: [8, 10, 15]}
+  cd: {choice: [0.9, 1.0, 1.1]}
+derived:
+  s4: lim * 1.225 * cd / (dens ^ 2 * 9.81)
+  s: s4 ^ 0.25
+  smm: 1000 * s
+  mc: dens * s ^ 3
+  mg: 1000 * mc
+  N: Mp / mc
+  Nc: ceil(N)
+prompt: |
+  This one is half done, and you finish it.
+
+  The rotor of a reaction wheel is made of {{mat}} (${{dens}}\,\text{kg/m}^3$) and has a mass of ${{Mp}}\,\text{kg}$. It won't burn up. One proposal is to build it so that it comes apart high up into equal cubes, each small enough to land with no more than ${{lim}}\,\text{J}$. Into how many pieces, at least?
+
+  **First,** a piece that falls at its terminal velocity lands with $E = m^2 g/(\rho\,C_D A)$.
+
+  **Second,** a cube with a side $s$ has a mass $m = {{dens}}\,s^3$ and shows the air an area $A = s^2$. Take $C_D = {{cd:.1f}}$, with $\rho = 1.225\,\text{kg/m}^3$ and $g = 9.81\,\text{m/s}^2$.
+
+  **Third,** put the second line into the first, find the largest cube that's allowed, and see how many of them make up the rotor.
+answer: N
+unit: pieces
+tolerance: 0.05
+hints:
+  - The mass is squared, so there's an $s^6$ on top and an $s^2$ underneath.
+  - From $s$ in meters, find the mass of one cube.
+solution: |
+  With $m = {{dens}}\,s^3$ and $A = s^2$ the energy goes as the fourth power of the side:
+
+  $$E = \frac{ {{dens}}^2\,s^6\,g}{\rho\,C_D\,s^2} = \frac{ {{dens}}^2\,g}{\rho\,C_D}\,s^4$$
+
+  Set that to ${{lim}}\,\text{J}$ and solve for the side:
+
+  $$s = \left(\frac{ {{lim}}\times1.225\times{{cd:.1f}} }{ {{dens}}^2\times9.81}\right)^{1/4} \approx {{smm:3}}\times10^{-3}\,\text{m}$$
+
+  That's a cube about ${{smm:.0f}}\,\text{mm}$ on a side, with a mass of ${{dens}}\,s^3 \approx {{mg:3}}\,\text{g}$, and it takes at least ${{Nc}}$ of them to make ${{Mp}}\,\text{kg}$. I'd take that number to the people who design the wheel and ask for another metal. Aluminum melts at a temperature so much lower that a rotor made of it has a good chance of not arriving at all.
 ```
 
 :::recap

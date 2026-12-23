@@ -3,15 +3,25 @@ id: microcontrollers
 title: Microcontrollers
 summary: A computer on a single chip, the GPIO, ADC, timers and interrupts that make it fit to fly a rocket, and the
   fixed-rate loop that every flight computer runs on it.
-minutes: 40
+minutes: 100
 prereqs:
   - digital-logic
   - lab-bench-basics
+exercises:
+  - digital-logic
 objectives:
-  - Describe the peripherals of a typical microcontroller and what each does on a flight computer
+  - Describe the peripherals of a typical microcontroller and put the right one to a job on a flight computer
   - Compute ADC resolution and quantization error, and convert counts to volts and then to physical units
-  - Explain timers, PWM generation (frequency against resolution), and interrupts against polling
-  - Structure firmware as a fixed-rate sense, compute and actuate loop, and explain jitter, overflow, and fixed versus floating point
+  - Set up a timer for PWM or for timing an event, and explain when to use an interrupt and when to poll
+  - Structure firmware as a fixed-rate sense, compute and actuate loop, and find the timing and overflow faults in one that misbehaves
+practice:
+  - finish-the-valve-timer
+  - adc-bits-needed
+  - two-recorders
+  - count-or-time
+  - turntable-reads-low
+  - proof-test-goes-negative
+  - review-the-loop
 terms:
   - microcontroller
   - gpio
@@ -71,17 +81,36 @@ $$\text{LSB} = \frac{V_\text{ref}}{2^N}, \qquad \text{code} = \left\lfloor \frac
 
 Put numbers in. A 12-bit ADC with $V_\text{ref} = 3.3\,\text{V}$ has $2^{12} = 4{,}096$ steps, so one LSB is $3.3\,\text{V}/4{,}096 = 0.806\,\text{mV}$.
 
-Rounding to a step is called [[quantization]], and it throws something away. The true voltage is somewhere inside the step and we no longer know where, so if we report the bottom of the step we can be wrong by up to one LSB, and if we report the middle we're wrong by at most ±½ LSB. When the signal is busy, moving across many steps from one reading to the next, this error behaves like a little added noise with an RMS value of $\text{LSB}/\sqrt{12}$, a bit under a third of a step. For our converter that's $0.806/\sqrt{12} = 0.23\,\text{mV}$.
+Rounding to a step throws something away. The true voltage is somewhere inside the step and we no longer know where, so if we report the bottom of the step we can be wrong by up to one LSB, and if we report the middle we're wrong by at most ±½ LSB. When the signal is busy, moving across many steps from one reading to the next, where it lands inside a step is as good as random, and no position is more likely than another. So the error behaves like a little added noise, and we can say how much.
 
-:::derivation[Where the $\sqrt{12}$ comes from]
-When the input moves around by many steps, where it lands inside a step is as good as random, and no position is more likely than another. So take the error $e$, the true value minus the middle of the step, to be spread uniformly between $-q/2$ and $+q/2$, where $q$ is one LSB. Its mean is zero, and its mean square is the average of $e^2$ over that interval:
+:::think
+Write $q$ for one LSB and report the middle of the step. The error $e$ is then spread evenly between $-q/2$ and $+q/2$. What's its RMS value, the square root of the average of $e^2$?
+
+```formula
+lhs: e_{\text{rms}}
+answer: q / sqrt(12)
+vars: [q]
+catch:
+  - answer: q / 2
+    say: That's the worst it can be. Most of the time it's smaller.
+  - answer: q^2 / 12
+    say: That's the average of the square. One step left.
+  - answer: q / 4
+    say: That's the average size of the error. For the RMS, square it first, then average, then take the root.
+```
+
+---
+
+The mean of $e$ is zero, and its mean square is the average of $e^2$ over that interval:
 
 $$\overline{e^2} = \frac{1}{q}\int_{-q/2}^{q/2} e^2\,de = \frac{1}{q}\cdot\frac{2}{3}\left(\frac{q}{2}\right)^3 = \frac{q^2}{12}$$
 
 The integral of $e^2$ is $e^3/3$, and the two limits each give $\tfrac{1}{3}(q/2)^3$. The RMS error is the square root, $q/\sqrt{12} \approx 0.29\,q$. So the 12 is the 3 from integrating $e^2$ times the 4 from squaring half a step.
+:::
+
+That's the noise of [[quantization]], a bit under a third of a step. For our 12-bit converter it's $0.806/\sqrt{12} = 0.23\,\text{mV}$.
 
 The argument breaks down for a signal that sits still. Then the error is a fixed offset somewhere inside the step, and averaging many readings doesn't shrink it, unless there's some noise present to push the input back and forth across a step boundary.
-:::
 
 ```problem
 id: adc-code-to-volts
@@ -218,6 +247,44 @@ solution: |
   The fix is an analog (or in-sensor) low-pass filter below ${{fs}}/2$, and it has to come before sampling, because no processing afterward can tell this alias from real motion.
 ```
 
+```problem
+id: two-recorders
+level: 3
+params:
+  f: {int: [131, 490]}
+derived:
+  k1: round(f / 200)
+  a: abs(f - 200 * k1)
+  k2: round(f / 250)
+  b: abs(f - 250 * k2)
+  a2: 200 - a
+  a3: 200 + a
+  a4: 400 - a
+  a5: 400 + a
+  b2: 250 - b
+  b3: 250 + b
+  b4: 500 - b
+require: [a > 3, b > 3, abs(a - b) > 3, "mod(f, 25) != 0"]
+prompt: |
+  An accelerometer was bolted to a pump for a hot-fire test, and its signal went to two recorders. One took 200 samples a second and the other took 250. Neither had a filter in front of it. Afterward the first recorder shows a steady vibration at ${{a}}\,\text{Hz}$ and the second shows one at ${{b}}\,\text{Hz}$. Each blames the other for being broken.
+
+  Both are working, and both were watching the same vibration. The people who built the pump tell you that nothing in it shakes at $500\,\text{Hz}$ or above. What's the real frequency?
+answer: f
+unit: Hz
+abs: 0.6
+hints:
+  - Could the true frequency be one that neither recorder can represent?
+  - Write down every frequency below 500 Hz that the first recorder would show as ${{a}}\,\text{Hz}$. Then do the same for the second.
+solution: |
+  Two healthy recorders disagree about one vibration, so at least one of them is showing an alias, and perhaps both. Either one by itself can't tell us which frequency it came from, but it can give us a short list.
+
+  The first shows ${{a}}\,\text{Hz}$, so the truth is ${{a}}\,\text{Hz}$ away from some multiple of 200. Below 500 Hz, that leaves {{a}}, {{a2}}, {{a3}}, {{a4}} or {{a5}} Hz.
+
+  The second shows ${{b}}\,\text{Hz}$, so the truth is that far from some multiple of 250: {{b}}, {{b2}}, {{b3}} or {{b4}} Hz.
+
+  Only one frequency is on both lists, and it's **{{f}} Hz**. (Without the word of the pump's builders we'd have had to go on, because the two lists agree again above 500 Hz.)
+```
+
 ## Timers and PWM
 
 A [[hardware-timer]] is a counter. The system clock drives it, sometimes through a prescaler that divides the clock by 8, or 64, or some other fixed number, so that the counter ticks more slowly. It counts up to a value we choose, called *top*, and then wraps to zero and starts again. Because it's hardware, it goes on counting whatever the program happens to be doing.
@@ -228,7 +295,33 @@ We get three things out of it. Read the count and we have a timestamp. Ask for a
 
 The drawing shows a timer with a very small top value, 11, so that you can see every tick. The count climbs one step per tick, wraps, and climbs again, and the pin is high while the count is below the compare value of 4.
 
-There are two numbers we want from this picture: how often the pattern repeats, and how finely we can set the fraction of each period the pin spends high. We can get both just by counting ticks. The count takes every value from 0 to top before it wraps, and that's $\text{top} + 1$ values, not top, so one period lasts $\text{top} + 1$ ticks. In the drawing that's twelve. One tick lasts $\text{prescaler}/f_\text{clk}$ seconds, so a period lasts $\text{prescaler}\times(\text{top}+1)/f_\text{clk}$, and the PWM frequency is one over that. As for the fineness, the compare value can be any whole number of ticks, so the high time can be any of $\text{top} + 1$ fractions of the period.
+There are two numbers we want from this picture: how often the pattern repeats, and how finely we can set the fraction of each period the pin spends high. We can get both just by counting ticks.
+
+:::think
+The clock runs at $f_\text{clk}$ and the prescaler divides it by $P$. The counter runs from 0 up to top, wraps to 0 and goes again. How many times a second does the pattern repeat?
+
+```formula
+lhs: f_{\text{PWM}}
+answer: fclk / (P * (top + 1))
+vars: [fclk, P, top]
+symbols: {fclk: "f_{\\text{clk}}", top: "\\text{top}"}
+catch:
+  - answer: fclk / (P * top)
+    say: Nearly. Count the ticks in the drawing, where top is 11.
+  - answer: P * (top + 1) / fclk
+    say: That's how long one period lasts.
+  - answer: fclk * P / (top + 1)
+    say: The prescaler makes the counter tick more slowly. Should the pattern repeat faster?
+```
+
+---
+
+The count takes every value from 0 to top before it wraps, and that's $\text{top} + 1$ values, not top, so one period lasts $\text{top} + 1$ ticks. In the drawing that's twelve. One tick lasts $P/f_\text{clk}$ seconds, so a period lasts $P\,(\text{top}+1)/f_\text{clk}$, and the PWM frequency is one over that:
+
+$$f_\text{PWM} = \frac{f_\text{clk}}{P\,(\text{top} + 1)}$$
+:::
+
+As for the fineness, the compare value can be any whole number of ticks, so the high time can be any of $\text{top} + 1$ fractions of the period. The two results together are
 
 $$f_\text{PWM} = \frac{f_\text{clk}}{\text{prescaler} \times (\text{top} + 1)}, \qquad \text{duty steps} = \text{top} + 1$$
 
@@ -247,6 +340,47 @@ Start with the tick. The timer ticks at $16\,\text{MHz}/8 = 2\,\text{MHz}$, so a
 
 A 1.0 ms pulse is 2,000 ticks and a 2.0 ms pulse is 4,000. That leaves 2,000 steps across the servo's travel, far finer than the servo itself can resolve. Servo control comes back in [actuators and power](lesson:actuators-power).
 :::
+
+```problem
+id: finish-the-valve-timer
+level: 1
+params:
+  fclk: {choice: [16, 48, 72]}
+  fp: {choice: [20, 25, 40, 50]}
+derived:
+  t1: fclk * 1e6 / fp
+  t8: t1 / 8
+  t64: t1 / 64
+  P: if(t8 <= 65536, 8, 64)
+  ticks: t1 / P
+  top: ticks - 1
+  tick: P / fclk
+  pms: 1000 / fp
+prompt: |
+  This one is half done, and you finish it.
+
+  A small thruster's valve is pulsed ${{fp}}$ times a second, and the time it stays open in each pulse sets the thrust. A microcontroller clocked at ${{fclk}}\,\text{MHz}$ makes the pulses with a 16-bit timer, whose top value can't be more than 65,535. The prescaler can be set to 1, 8, 64 or 256. You'd like to set the open time as finely as this timer allows. How finely is that, in microseconds?
+
+  **First,** the period is $1/{{fp}}\,\text{s} = {{pms}}\,\text{ms}$. With a prescaler of 1 that's ${{t1}}$ ticks.
+
+  **Second,** a 16-bit count has only $2^{16} = 65{,}536$ values, so a period of ${{t1}}$ ticks doesn't fit, and the timer has to be slowed down.
+
+  **Third,** choose the prescaler, and see what one tick is worth.
+answer: tick
+unit: µs
+tolerance: 0.02
+hints:
+  - With a prescaler of 8 the period is ${{t8}}$ ticks, and with 64 it's ${{t64}}$. Which of those fit?
+  - The open time can only change by whole ticks.
+solution: |
+  A bigger prescaler makes a longer tick, and a longer tick is a coarser open time. So we want the smallest prescaler that lets the period fit into 65,536 counts. With 8 the period is ${{t8}}$ ticks, and with 64 it's ${{t64}}$, so we take **{{P}}** and set top to ${{ticks}} - 1 = {{top}}$.
+
+  The open time changes by one tick at the least, and a tick lasts
+
+  $$\frac{ {{P}} }{ {{fclk}}\,\text{MHz} } = {{tick:3}}\,\mu\text{s}$$
+
+  A valve takes a millisecond or more to open and close, so this is far finer than the valve can follow.
+```
 
 ```problem
 id: pwm-resolution
@@ -268,6 +402,88 @@ solution: |
   $$\text{steps} = \frac{f_\text{clk}}{f_\text{PWM}} = \frac{ {{fclk}}\,\text{MHz} }{ {{fpwm}}\,\text{kHz} } = {{steps}}$$
 
   That's about as good as ${{bits:3}}$ bits of duty-cycle resolution. Double the PWM frequency and you halve the steps, which costs exactly one bit each time.
+```
+
+```problem
+id: count-or-time
+level: 3
+params:
+  Tms: {choice: [50, 100, 200]}
+  ps: {choice: [64, 256]}
+  f: {choice: [200, 300, 500, 900, 1800, 2500, 3500, 5000]}
+derived:
+  T: Tms / 1000
+  ft: 16e6 / ps
+  ftk: ft / 1000
+  fx: sqrt(ft / T)
+  prod: ft / T
+  ea: 100 / (f * T)
+  eb: 100 * f / ft
+  best: min(ea, eb)
+  which: if(f < fx, 1, 0)
+  r: f / fx
+require: r < 0.8 || r > 1.25
+prompt: |
+  A turbine flow meter in a propellant line gives one short pulse each time a blade of its rotor goes past a pickup, so the pulse rate $f$ tells you the flow. The flow computer has to come up with a fresh figure every $T$ seconds, and there are two ways a microcontroller could do it. It can count the pulses that arrive in $T$. Or it can let a hardware timer, ticking $f_t$ times a second, time the gap from one pulse to the next.
+steps:
+  - ask: |
+      Say the count comes out wrong by one pulse, which it can, because the pulses don't line up with the start and the end of the interval. What fraction of the reading is that?
+    lhs: \varepsilon_{\text{count}}
+    answer: 1 / (f * T)
+    vars: [f, T]
+    catch:
+      - {answer: f * T, say: "That's how many pulses you count. One of them is what fraction of it?"}
+      - {answer: 1 / f, say: "That's the time between two pulses."}
+    hints:
+      - How many pulses arrive in the interval?
+    solution: |
+      In $T$ seconds there are $fT$ pulses, so one pulse too many or too few is
+
+      $$\varepsilon_\text{count} = \frac{1}{fT}$$
+
+      of the reading. The slower the flow, the worse it gets.
+  - ask: |
+      Now time a single gap, and say the timer's count comes out wrong by one tick. What fraction of the reading is that?
+    lhs: \varepsilon_{\text{time}}
+    answer: f / ft
+    vars: [f, ft]
+    symbols: {ft: f_t}
+    catch:
+      - {answer: ft / f, say: "That's how many ticks fit into the gap. One of them is what fraction of it?"}
+      - {answer: 1 / ft, say: "That's one tick in seconds. Compare it with the length of the gap."}
+    hints:
+      - The gap lasts $1/f$. How many ticks is that?
+    solution: |
+      The gap lasts $1/f$ seconds and holds $f_t/f$ ticks. One tick out of those is
+
+      $$\varepsilon_\text{time} = \frac{f}{f_t}$$
+
+      This one goes the other way. It gets worse as the flow gets faster, because the gap gets shorter.
+  - ask: |
+      The flow computer reports every ${{Tms}}\,\text{ms}$. Its timer runs from a $16\,\text{MHz}$ clock through a prescaler of ${{ps}}$. At what pulse rate are the two methods equally good?
+    answer: fx
+    unit: Hz
+    tolerance: 0.03
+    hints:
+      - Set the two fractions equal and solve for $f$.
+      - The tick rate is the clock over the prescaler.
+    solution: |
+      The timer ticks at $16\,\text{MHz}/{{ps}} = {{ftk}}\,\text{kHz}$. Set the two fractions equal:
+
+      $$\frac{1}{fT} = \frac{f}{f_t} \qquad\Longrightarrow\qquad f = \sqrt{\frac{f_t}{T}} = \sqrt{\frac{ {{ft}} }{ {{T}} }} \approx {{fx:4}}\,\text{Hz}$$
+
+      Below that, time the gap. Above it, count.
+  - ask: |
+      At full thrust the meter gives ${{f}}$ pulses a second. Pick the better method for that. How large can its error be, in percent of the reading?
+    answer: best
+    unit: "%"
+    tolerance: 0.03
+    hints:
+      - Which side of the crossover are you on?
+    solution: |
+      At ${{f}}\,\text{Hz}$, counting can be off by $1/({{f}} \times {{T}})$, which is ${{ea:3}}\,\%$, and timing can be off by ${{f}}/{{ft}}$, which is ${{eb:3}}\,\%$. Take the smaller, ${{best:3}}\,\%$.
+
+      A flow computer that has to work from chilldown to full thrust often does both at once. It counts the pulses in the interval and also times how long that whole number of pulses took.
 ```
 
 ## Interrupts against polling
@@ -393,6 +609,49 @@ solution: |
   The remedy is to measure $dt$ from a hardware timer on each iteration or, better, to keep the loop on time.
 ```
 
+```problem
+id: turntable-reads-low
+level: 3
+cases:
+  - {g: 0, late: 1.5, verdict: "So the gyro is healthy, and all of the shortfall belongs to the loop. A correction factor on the gyro would hide that until the day somebody made the loop faster."}
+  - {g: 0, late: 3, verdict: "So the gyro is healthy, and all of the shortfall belongs to the loop. A correction factor on the gyro would hide that until the day somebody made the loop faster."}
+  - {g: -1.5, late: 0, verdict: "So the loop is keeping time, and the gyro really does read low. Here a correction factor is the right cure."}
+  - {g: -2.5, late: 1.5, verdict: "So there are two faults, and each needs its own cure. The gyro gets a correction factor, and the loop has to be brought back on time."}
+  - {g: 1.2, late: 4, verdict: "So the gyro reads high, and the slow loop was hiding it. The one factor your colleague wanted would have pushed the gyro further from the truth."}
+  - {g: -1, late: 2.5, verdict: "So there are two faults, and each needs its own cure. The gyro gets a correction factor, and the loop has to be brought back on time."}
+params:
+  T: {choice: [40, 50, 60, 72, 80]}
+derived:
+  w: 3600 / T
+  N: round(T * 500 / (1 + late / 100))
+  plan: T * 500
+  X: round(3600 * (1 + g / 100) * N / plan, 1)
+  short: 3600 - X
+  tint: N * 0.002
+  wm: X / tint
+  ans: 100 * (wm / w - 1)
+  shown: if(abs(ans) < 0.05, 0, ans)
+  factor: 3600 / X
+prompt: |
+  You're testing an attitude computer on a turntable. The table turns it steadily through exactly ten turns, $3{,}600\,^\circ$, in ${{T}}\,\text{s}$. The firmware adds up (gyro reading) × (2 ms) once in every pass of its loop, which is meant to run at 500 Hz. When the table stops, the computer says it has turned ${{X:5}}\,^\circ$, and its pass counter has gone up by ${{N}}$.
+
+  A colleague proposes multiplying every gyro reading by $3{,}600/{{X:5}} = {{factor:4}}$ and moving on. Before you agree, find out how wrong the gyro itself is. By what percentage are its readings off? Make it negative if they're low, and answer 0 if the gyro is fine.
+answer: ans
+unit: "%"
+abs: 0.12
+hints:
+  - How many passes should there have been in ${{T}}$ seconds?
+  - The angle the firmware reports is the average gyro reading, times the number of passes, times 2 ms. You know two of those and the result.
+solution: |
+  Two different things could make the angle wrong: a gyro that misreads the rate, or a loop that doesn't run when the firmware thinks it does. The pass counter lets us separate them.
+
+  At 500 Hz there should have been ${{T}} \times 500 = {{plan}}$ passes, and there were ${{N}}$. The firmware counted each as 2 ms, so as far as it knows the test lasted ${{N}} \times 0.002 = {{tint:5}}\,\text{s}$. The gyro reading it was adding up must have averaged
+
+  $$\frac{ {{X:5}} }{ {{tint:5}} } \approx {{wm:4}}\,\text{°/s}$$
+
+  and the table was really turning at $3{,}600/{{T}} = {{w:4}}\,\text{°/s}$. The gyro is off by ${{shown:.1f}}\,\%$. {{verdict}}
+```
+
 ## Two traps in the arithmetic
 
 The loop above has a strange-looking comparison in it, `(int32_t)(micros() - next) < 0`, where you'd have expected `micros() < next`. It's there because of the first of two numerical traps, and both of them bite time variables first.
@@ -400,6 +659,83 @@ The loop above has a strange-looking comparison in it, `(int32_t)(micros() - nex
 The first is integer overflow. An $N$-bit unsigned counter doesn't go on forever. It wraps from $2^N - 1$ to 0. Arduino's `micros()` is a 32-bit count of microseconds, so it wraps every $2^{32}\,\mu\text{s} \approx 71.6\,\text{min}$, and `millis()`, a 32-bit count of milliseconds, wraps every 49.7 days. Now think about a test written as `now > deadline`. Just before the wrap the deadline is a small number, because it's already past the wrap, and `now` is a huge one, so the test says the deadline has passed when it hasn't. Subtract first, as the loop does, and the wrap cancels out of the difference, so the comparison keeps working. The same trap is waiting in sums of sensor readings. A signed 16-bit sum overflows past 32,767, so we sum into a 32-bit variable.
 
 The second comes with the choice between fixed and floating point. Integers are exact and fast, but we have to keep track of the scale ourselves. We might store millivolts where we'd have said volts, or use *fixed point*, in which an integer is understood to mean its value times a fixed power of two, often $2^{-15}$. A 32-bit `float` looks after the scale for us, and the price is that it carries only 24 bits of precision. Once a time variable in microseconds passes $2^{24}$, which is about 16.8 s, neighboring floats are 2 µs apart, so adding 1 µs to it either does nothing or adds 2, and the gaps go on doubling from there. So keep time as an integer count, and use floats for the physics over short intervals. And on a chip without a floating-point unit, floats are emulated in software, many times more slowly.
+
+```problem
+id: proof-test-goes-negative
+level: 3
+params:
+  n: {choice: [10, 12, 16, 20, 24]}
+  pmax: {choice: [40, 60, 100, 250, 400]}
+derived:
+  cmax: 32767 / n
+  v: cmax * 5 / 4096
+  p: (v - 0.5) / 4 * pmax
+prompt: |
+  A tank is about to be proof-tested with water, up to ${{pmax}}\,\text{bar}$. The pressure transducer gives $0.5\,\text{V}$ at zero pressure and $4.5\,\text{V}$ at ${{pmax}}\,\text{bar}$, in a straight line, and a 12-bit ADC with a $5\,\text{V}$ reference reads it. To quiet the noise, the firmware averages a number of readings. In the code below, `N` is ${{n}}$ and `P_MAX` is ${{pmax}}$.
+
+  ~~~cpp
+  int16_t sum = 0;                  // a signed 16-bit integer
+  for (int i = 0; i < N; i++) sum += readAdc();
+  float code  = (float)sum / N;
+  float volts = code * 5.0f / 4096;
+  float bar   = (volts - 0.5f) / 4.0f * P_MAX;
+  ~~~
+
+  It was tried out at low pressure and agreed with a dial gauge. You've been asked to look it over before the test. Is there a pressure at which it stops telling the truth? If so, which?
+answer: p
+unit: bar
+tolerance: 0.03
+hints:
+  - What's the largest number `sum` can hold?
+  - Turn the fault around. Which ADC code brings the sum to its limit, what voltage is that, and what pressure?
+solution: |
+  The conversions are right, so look at the variables. A signed 16-bit integer goes up to 32,767 and then wraps around to large negative numbers. A 12-bit code can be as large as 4,095, and ${{n}}$ of those make a sum well past that. So there's a code at which it wraps:
+
+  $$\frac{32{,}767}{ {{n}} } \approx {{cmax:4}}$$
+
+  Follow that back to a pressure. One count is $5\,\text{V}/4{,}096$, so the voltage there is ${{cmax:4}} \times 5/4{,}096 \approx {{v:4}}\,\text{V}$, and
+
+  $$p = \frac{ {{v:4}} - 0.5 }{4} \times {{pmax}} \approx {{p:3}}\,\text{bar}$$
+
+  Above about ${{p:3}}\,\text{bar}$ the display jumps to a large negative pressure while somebody is still pumping. Making `sum` a 32-bit integer cures it. A trial at low pressure could never have found this, and that's a reason to feed the ADC its full voltage range from a bench supply before trusting it with a tank.
+```
+
+```problem
+id: review-the-loop
+type: self
+level: 3
+prompt: |
+  A colleague has written the main loop for a sounding rocket's flight computer and asks you to look it over.
+
+  ~~~cpp
+  void loop() {
+    readImu();                          // 0.3 ms
+    updateEstimateAndControl(0.002);    // 0.6 ms, takes dt in seconds
+    writeServos();                      // 0.1 ms
+    if (digitalRead(BREAKWIRE) == HIGH && !launched) {
+      launched = true;
+      tLiftoff = micros();              // wanted to within 0.1 ms
+    }
+    logToCard();                        // 0.4 ms, now and then 9 ms
+    delay(2);                           // so it runs at 500 Hz
+  }
+  ~~~
+
+  The times are measured. It has run for an hour on the bench without crashing. Write your review. Say how fast this loop really runs and what that does to an angle integrated from the gyro, say what happens to the liftoff time, and say what you'd have them change, with a reason for each change.
+rubric:
+  - The work takes 1.4 ms and the delay comes on top, so a pass takes about 3.4 ms (about 290 Hz), and about 11 or 12 ms when the card is slow
+  - With a dt of 2 ms the integrated angle comes out at about 60% of the truth (2/3.4), and worse when the card stalls
+  - The breakwire is looked at once per pass, so the liftoff time can be 3.4 ms late, or about 12 ms late, and it needs an interrupt that reads the timer
+  - Pace the loop from a hardware timer with a schedule that adds the period to the last ideal time, and move the logging out of the way of the control work
+solution: |
+  The `delay(2)` waits two milliseconds after the work is done. It doesn't make the pass last two. The work adds up to $0.3 + 0.6 + 0.1 + 0.4 = 1.4\,\text{ms}$, so a pass takes $3.4\,\text{ms}$ and the loop runs at about 290 Hz. When the card is slow, a pass takes $0.3 + 0.6 + 0.1 + 9 + 2 = 12\,\text{ms}$.
+
+  The estimator is told that every pass is 2 ms. So it adds up $2/3.4$, about 59%, of the angle the rocket really turns through, and less than that whenever the card stalls. A rocket that has pitched over by 10° would be steered as if it had gone 6°.
+
+  The breakwire is only looked at once in a pass. If it snaps just after a look, the time written down is up to 3.4 ms late, and up to 12 ms on a bad pass. We wanted 0.1 ms.
+
+  I'd ask for three changes. Take out the delay and wait for a deadline from the microsecond timer, moving the deadline on by 2,000 µs from its last ideal value each time, so that the work fits inside the period and lateness doesn't pile up. Put the breakwire on an interrupt whose routine reads the timer into a `volatile` variable and does nothing else. And have the control loop put its log records in a buffer in memory, to be written to the card in the time that's left over or by a lower-priority task, because a 9 ms write can't fit into a 2 ms period wherever you put it. The loop should count its overruns too, so that next time an hour on the bench tells us something.
+```
 
 :::recap
 - A microcontroller is a CPU together with the peripherals that make real-time control possible: GPIO, an ADC, timers and PWM, serial ports and interrupts.

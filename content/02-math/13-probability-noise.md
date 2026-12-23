@@ -2,14 +2,27 @@
 id: probability-noise
 title: Probability, Noise and Least Squares
 summary: How to put a number on scatter, the Gaussian and its one-, two- and three-sigma bands, why independent errors add as squares, and how to draw the best line through noisy points.
-minutes: 40
+minutes: 90
 prereqs:
   - linear-algebra
+  - thermo-gases
+  - approximations
+exercises:
+  - thermo-gases
+  - approximations
 objectives:
   - Compute mean, variance and standard deviation
   - Use the Gaussian distribution and the one-, two- and three-sigma rules
   - Combine independent errors (root-sum-square) and propagate uncertainty through a formula
-  - Fit a line by least squares and read its residuals
+  - Fit a line by least squares, read its residuals, and say how well the slope is known
+practice:
+  - finish-the-scatter
+  - one-bad-point
+  - which-instrument
+  - false-shutdown
+  - three-firings
+  - check-the-data-sheet
+  - is-it-leaking
 terms:
   - random-variable
   - gaussian-distribution
@@ -85,6 +98,55 @@ solution: |
   From the table, ${{pct}}\%$ is the band out to $\pm{{k}}\sigma$. So the upper end sits ${{k}}\sigma$ above the mean, at $\mu + {{k}}\sigma = {{mu}} + {{k}}\times{{sigma}} = {{hi}}$ (and the lower end is at {{lo}}).
 ```
 
+```problem
+id: false-shutdown
+level: 3
+cases:
+  - {k: 2, inside: 95.4, p: 0.0228}
+  - {k: 3, inside: 99.7, p: 0.00135}
+params:
+  T0: {range: [900, 1000], step: 10}
+  sn: {range: [5, 12], step: 1}
+  rate: {choice: [50, 100, 200]}
+  burn: {range: [120, 180], step: 10}
+  odds: {choice: [100, 1000, 10000]}
+derived:
+  red: T0 + k * sn
+  pc: 100 * p
+  M: rate * burn
+  hits: M * p
+  need: odds * M
+  raw: ln(need) / (-ln(p))
+  two: ceil(ln(need) / (-ln(2 * p)))
+  n: ceil(raw)
+  wait: n / rate
+  low: n - 1
+  expl: M * p^(n - 1)
+  expn: M * p^n
+require: [raw - floor(raw) > 0.15, raw - floor(raw) < 0.85, two > n]
+prompt: |
+  The gas driving an engine's turbine normally reads ${{T0}}\,\text{K}$, on a sensor whose noise is Gaussian with $\sigma = {{sn}}\,\text{K}$. Its turbine blades aren't made to run for long much above ${{red}}\,\text{K}$, so that's where the shutdown limit has been set. The sensor is read ${{rate}}$ times a second, and the noise is independent from one reading to the next. A burn lasts ${{burn}}\,\text{s}$.
+
+  The limit can't be moved, but the computer can be told to wait until several readings in a row are over it before it stops the engine. Nobody wants to lose a flight to noise. The program will accept one healthy engine shut down by mistake in ${{odds}}$ burns.
+
+  How many readings in a row should it wait for? Give the smallest number that will do.
+answer: n
+abs: 0.1
+hints:
+  - Start with a single reading. How often is a healthy engine's reading over the limit, counting one side only?
+  - If one reading is over the limit with probability $p$, how likely is it that $n$ particular readings in a row all are? And how many places in the burn could such a run begin?
+solution: |
+  Everything hangs on how often one healthy reading goes over the limit, so get that first. The limit is ${{red}} - {{T0}} = {{k}} \times {{sn}}\,\text{K}$ above normal, which is ${{k}}\sigma$. The table says ${{inside}}\%$ of readings fall inside $\pm{{k}}\sigma$. Only the high side matters, and that's half of what's outside: $p \approx {{pc:3}}\%$.
+
+  A burn has ${{rate}} \times {{burn}} = {{M}}$ readings, so with no waiting we'd have about ${{hits:3}}$ false alarms in every burn. Independent readings multiply, so $n$ particular ones in a row are all over the limit with probability $p^n$. There are about ${{M}}$ places for such a run to begin, so we expect ${{M}}\,p^n$ false shutdowns in a burn, and that has to be less than one in ${{odds}}$:
+
+  $${{M}}\,p^n < \frac{1}{ {{odds}} } \qquad\Longrightarrow\qquad n > \frac{\ln({{M}} \times {{odds}})}{-\ln p} \approx {{raw:3}}$$
+
+  So wait for ${{n}}$. With ${{low}}$ we'd expect ${{expl:2}}$ false shutdowns in a burn, and with ${{n}}$ only ${{expn:2}}$.
+
+  The price is that a real overheating goes on for ${{n}}/{{rate}} = {{wait:3}}\,\text{s}$ before anything is done about it. And I'd check the word "independent" against recorded data. Noise that comes in slow waves puts several readings over the limit together, and then this number is far too small.
+```
+
 ## Combining errors
 
 A star tracker's reading is off a little because of noise in its detector, and off a little more because the tracker isn't mounted quite straight. Say each error has a standard deviation of 10 arcseconds. What do the two come to together?
@@ -101,9 +163,31 @@ This is the [[root-sum-square]], RSS for short, and people also say the errors a
 
 Error budgets are built this way. Take a pointing budget with contributions of 10, 20 and 15 arcseconds from three independent sources. The RSS is $\sqrt{100+400+225} = 27$ arcseconds, where adding the worst cases would have given 45. Look under the root, though: the 20 contributes 400 of the 725. The largest term dominates an RSS, so shrinking the 10 arcsecond contribution would buy almost nothing.
 
-Averaging follows from the same rule. Take $N$ independent readings, each with variance $\sigma^2$. Their sum has variance $N\sigma^2$, since variances add. The mean is the sum divided by $N$, and dividing a quantity by $N$ divides its variance by $N^2$ (variance is a squared thing). So the mean has variance $N\sigma^2/N^2 = \sigma^2/N$, and its standard deviation is
+The same rule tells us what averaging is worth. Take $N$ independent readings, each with standard deviation $\sigma$, add them up and divide by $N$.
+
+:::think
+What's the standard deviation of that average? Do the sum first, and then ask what dividing by $N$ does to it.
+
+```formula
+lhs: \sigma_{\bar x}
+answer: sigma / sqrt(N)
+vars: [sigma, N]
+symbols: {sigma: \sigma}
+catch:
+  - answer: sigma / N
+    say: That would be right if the sum scattered no more than a single reading does. How much does the sum scatter?
+  - answer: sigma * sqrt(N)
+    say: That's the scatter of the sum. The average is the sum divided by N.
+  - answer: sigma^2 / N
+    say: That's its variance, and you're one step away.
+```
+
+---
+
+The variances add, so the sum of the $N$ readings has variance $N\sigma^2$. The mean is that sum divided by $N$, and dividing a quantity by $N$ divides its variance by $N^2$ (variance is a squared thing). So the mean has variance $N\sigma^2/N^2 = \sigma^2/N$, and its standard deviation is
 
 $$\sigma_{\bar x} = \frac{\sigma}{\sqrt N}$$
+:::
 
 Average 100 readings and the result is 10 times steadier than one reading.
 
@@ -147,6 +231,7 @@ params:
 derived:
   nraw: (s / t)^2
   N: ceil(nraw)
+require: nraw < 999
 prompt: |
   Each reading from a sensor carries independent noise of $\sigma = {{s}}$ (in the sensor's own units). How many readings do you have to average to get the standard deviation of the average down to ${{t}}$?
 answer: N
@@ -170,6 +255,56 @@ solution: |
   Averaging $N$ frames brings independent noise down to $\sigma/\sqrt N = 10/100 = 0.1$ arcsec, but that's the only part of the error it touches. A fixed bias, a mounting misalignment for instance, is the same in every frame, so the average has all of it. Slow drift (thermal drift, say) is correlated from one frame to the next, so the frames aren't independent and in effect fewer of them count. The total error is then the RSS of whatever is left. A bias has to be calibrated out, and more samples won't do it.
 ```
 
+```problem
+id: finish-the-scatter
+level: 1
+params:
+  W: {range: [4000, 6000], step: 100}
+  off: {range: [4, 12], step: 1}
+  d1: {int: [-6, 6]}
+  d2: {int: [-6, 6]}
+  d3: {int: [-6, 6]}
+  d4: {int: [-6, 6]}
+derived:
+  d5: -(d1 + d2 + d3 + d4)
+  m: W + off
+  r1: m + d1
+  r2: m + d2
+  r3: m + d3
+  r4: m + d4
+  r5: m + d5
+  SS: d1^2 + d2^2 + d3^2 + d4^2 + d5^2
+  sr: sqrt(SS / 4)
+  sm: sr / sqrt(5)
+  z: off / sm
+require: [abs(d5) <= 8, SS >= 40]
+prompt: |
+  This one is half done, and you finish it.
+
+  Before an engine test, the load cell that will measure the thrust is checked. A weight of exactly ${{W}}\,\text{N}$ is hung on it five times, and it reads ${{r1}}$, ${{r2}}$, ${{r3}}$, ${{r4}}$ and ${{r5}}\,\text{N}$. The average is a little high. Is that just scatter, or does the cell really read high?
+
+  **First,** the average of the five readings is ${{m}}\,\text{N}$, which is ${{off}}\,\text{N}$ too much.
+
+  **Second,** each reading's distance from that average, squared, and all five added up, comes to ${{SS}}\,\text{N}^2$.
+
+  **Third,** get from there to the standard deviation of one reading, and then to the standard deviation of the average of five. How many of the latter is the average away from the true weight?
+answer: z
+tolerance: 0.03
+hints:
+  - The average was worked out from the same five readings, so divide the sum of squares by 4 and not by 5.
+  - An average of $N$ readings scatters by $\sigma/\sqrt N$.
+solution: |
+  One reading scatters by
+
+  $$\sigma \approx \sqrt{\frac{ {{SS}} }{5 - 1}} \approx {{sr}}\,\text{N}$$
+
+  and the average of five by less than that:
+
+  $$\sigma_{\bar x} = \frac{\sigma}{\sqrt 5} \approx {{sm}}\,\text{N}$$
+
+  The average is ${{off}}\,\text{N}$ from the truth, which is ${{off}}/{{sm}} \approx {{z:3}}$ of its own standard deviations. Within about 2 there's nothing to explain. Beyond 3 or so, chance is a poor explanation, and I'd correct the cell for the offset. With only five readings our value of $\sigma$ is itself rough, so for anything in between, hang the weight a few more times.
+```
+
 ## Errors that move together, and errors passed through a formula
 
 Go back to the cross term we threw away. When two errors tend to move together, the product $\delta x\,\delta y$ is positive more often than negative, and it no longer averages to zero. Its average has a name, the [[covariance]],
@@ -188,7 +323,33 @@ So far the errors were simply added. More often you put measured quantities thro
 
 $$\delta f \approx \sum_i \frac{\partial f}{\partial x_i}\,\delta x_i$$
 
-and now we're back to a sum of errors, each multiplied by a constant weight, its partial derivative. A weight multiplies the standard deviation, so it squares in the variance, and for independent inputs the variances add as before:
+and now we're back to a sum of errors, each multiplied by a constant weight, its partial derivative.
+
+:::think
+Say there are just two inputs, $x$ and $y$, with independent errors of standard deviation $\sigma_x$ and $\sigma_y$. Write $f_x$ and $f_y$ for the two slopes, $\partial f/\partial x$ and $\partial f/\partial y$. What's the variance of $f$?
+
+```formula
+lhs: \sigma_f^2
+answer: fx^2 * sx^2 + fy^2 * sy^2
+vars: [fx, sx, fy, sy]
+symbols: {fx: f_x, fy: f_y, sx: \sigma_x, sy: \sigma_y}
+catch:
+  - answer: (fx * sx + fy * sy)^2
+    say: That has the two errors always pushing the same way. What did independence do to the cross term?
+  - answer: fx * sx^2 + fy * sy^2
+    say: If a slope of 3 makes an error three times as big, how much bigger does it make the square of the error?
+  - answer: sqrt(fx^2 * sx^2 + fy^2 * sy^2)
+    say: That's the standard deviation. The left side is its square.
+```
+
+---
+
+The error in $f$ is $\delta f \approx f_x\,\delta x + f_y\,\delta y$. Square it and average. The cross term, $2f_xf_y\,\delta x\,\delta y$, averages to zero because the errors are independent. What's left is two variances, and each slope has been squared along with its error:
+
+$$\sigma_f^2 = f_x^2\,\sigma_x^2 + f_y^2\,\sigma_y^2$$
+:::
+
+With more inputs there's one such term for each:
 
 $$\sigma_f^2 = \sum_i \left(\frac{\partial f}{\partial x_i}\right)^2\sigma_i^2$$
 
@@ -203,7 +364,7 @@ The [rocket equation](lesson:rocket-equation) gives a stage's velocity change fr
 
 ---
 
-We need the two partial derivatives, and they're easier to take if the logarithm of the ratio is split into a difference, $\Delta v = v_e(\ln m_0 - \ln m_f)$. The derivative of $\ln m$ is $1/m$, so $\partial\Delta v/\partial m_0 = v_e/m_0$ and $\partial\Delta v/\partial m_f = -v_e/m_f$. The minus sign goes away when we square, and $v_e$ comes out of the root:
+The masses go into $\Delta v$ through a formula, so this is the rule we've just found, with one term for each uncertain input. We need the two partial derivatives, and they're easier to take if the logarithm of the ratio is split into a difference, $\Delta v = v_e(\ln m_0 - \ln m_f)$. The derivative of $\ln m$ is $1/m$, so $\partial\Delta v/\partial m_0 = v_e/m_0$ and $\partial\Delta v/\partial m_f = -v_e/m_f$. The minus sign goes away when we square, and $v_e$ comes out of the root:
 
 $$\begin{aligned} \sigma_{\Delta v} &= v_e\sqrt{\left(\frac{\sigma_{m_0}}{m_0}\right)^2 + \left(\frac{\sigma_{m_f}}{m_f}\right)^2} \\ &= 3{,}413\sqrt{(0.00395)^2 + (0.00526)^2} \\ &= 3{,}413\times0.00658 = 22\,\text{m/s} \end{aligned}$$
 
@@ -261,6 +422,136 @@ solution: |
   With no correlation it would have been $\sqrt2\sigma$. The part of the error the two receivers share cancels when you subtract, and that's how differential GPS works.
 ```
 
+```problem
+id: which-instrument
+level: 2
+params:
+  F: {range: [600, 900], step: 20}
+  ve: {range: [2700, 3100], step: 50}
+  rF: {range: [0.25, 0.4], step: 0.05}
+  rm: {range: [0.7, 1], step: 0.1}
+derived:
+  md: round(1000 * F / ve)
+  v: 1000 * F / md
+  rt: sqrt(rF^2 + rm^2)
+  sv: v * rt / 100
+  need: sqrt(0.25 - rF^2)
+prompt: |
+  A test stand finds an engine's exhaust velocity by measuring the thrust $F$ with a load cell and the propellant flow $\dot m$ with a flow meter, and dividing, $v_e = F/\dot m$. The errors of the two instruments are independent.
+steps:
+  - ask: |
+      The makers of instruments quote errors as fractions. Write $r_F = \sigma_F/F$ for the load cell and $r_m = \sigma_{\dot m}/\dot m$ for the flow meter. Find the fractional error of $v_e$.
+    lhs: \frac{\sigma_{v_e}}{v_e}
+    answer: sqrt(rF^2 + rm^2)
+    vars: {rF: [0.001, 0.01], rm: [0.001, 0.01]}
+    symbols: {rF: r_F, rm: r_m}
+    catch:
+      - {answer: rF + rm, say: "That's the worst case, with both errors pushing the same way every time. These two are independent."}
+      - {answer: sqrt(rF^2 - rm^2), say: "The minus sign from differentiating one over the flow doesn't survive. What happens to it on the way to a variance?"}
+      - {answer: rF^2 + rm^2, say: "That's the square of what's asked for."}
+    hints:
+      - The two slopes are $\partial v_e/\partial F = 1/\dot m$ and $\partial v_e/\partial\dot m = -F/\dot m^2$.
+      - Divide the variance through by $v_e^2 = F^2/\dot m^2$.
+    solution: |
+      The slopes are $1/\dot m$ and $-F/\dot m^2$. Square each, multiply by its variance, and add:
+
+      $$\sigma_{v_e}^2 = \frac{\sigma_F^2}{\dot m^2} + \frac{F^2\sigma_{\dot m}^2}{\dot m^4}$$
+
+      Now divide by $v_e^2 = F^2/\dot m^2$, and nearly everything cancels:
+
+      $$\left(\frac{\sigma_{v_e}}{v_e}\right)^2 = \frac{\sigma_F^2}{F^2} + \frac{\sigma_{\dot m}^2}{\dot m^2} = r_F^2 + r_m^2$$
+
+      So for a quotient the fractional errors add as squares, and the same goes for a product.
+  - ask: |
+      The stand reads $F = {{F}}\,\text{kN}$ and $\dot m = {{md}}\,\text{kg/s}$. Its load cell is good to ${{rF}}\%$ and its flow meter to ${{rm}}\%$, both $1\sigma$. How many meters per second is the $1\sigma$ error of the exhaust velocity?
+    answer: sv
+    unit: m/s
+    tolerance: 0.015
+    solution: |
+      The exhaust velocity is ${{F}} \times 1{,}000/{{md}} \approx {{v}}\,\text{m/s}$, and its fractional error is
+
+      $$\sqrt{ {{rF}}^2 + {{rm}}^2 } \approx {{rt:3}}\,\%$$
+
+      which is ${{sv:3}}\,\text{m/s}$.
+  - ask: |
+      The customer wants the exhaust velocity to within $0.5\%$ ($1\sigma$), and there's money for one new instrument. Decide which one to replace, and give the largest error, in percent, that the new one may have.
+    answer: need
+    unit: "%"
+    tolerance: 0.03
+    hints:
+      - Suppose the load cell were perfect. Would that be enough?
+    solution: |
+      Even a perfect load cell would leave us with the flow meter's ${{rm}}\%$, which is already over the limit. So it has to be the flow meter. With the load cell staying at ${{rF}}\%$,
+
+      $${{rF}}^2 + r_m^2 = 0.5^2 \qquad\Longrightarrow\qquad r_m = \sqrt{0.5^2 - {{rF}}^2} \approx {{need:3}}\,\%$$
+```
+
+```problem
+id: three-firings
+type: self
+level: 2
+prompt: |
+  An engine has been fired three times on the same stand, and its exhaust velocity came out as $3{,}041$, $3{,}046$ and $3{,}036\,\text{m/s}$. A colleague puts "$3{,}041 \pm 3\,\text{m/s}$" in the report, from a scatter of $5\,\text{m/s}$ divided by $\sqrt3$.
+
+  All three firings used the same load cell, whose calibration is good to $0.2\%$, and the same flow meter, whose calibration is good to $0.5\%$ (both $1\sigma$, and both stay the same from one firing to the next).
+
+  Write the reply you'd send. Say what you'd print after the $\pm$, what ten more firings would do to it, and what you'd do instead if the customer needs a smaller number.
+rubric:
+  - The $\pm$ should be about 17 m/s, from calibration errors of 0.5% and 0.2% combined as a root-sum-square with the 3 m/s
+  - The three firings share their calibration errors, so the scatter between them can't show those errors and averaging can't reduce them
+  - Ten more firings would shrink only the 3 m/s and leave the total practically where it is
+  - The remedy is a better calibration, of the flow meter first
+solution: |
+  Your $3\,\text{m/s}$ says how well the three firings agree with each other. It doesn't say how close they are to the truth, because all three went through the same two instruments. If the flow meter reads 0.5% low, it reads 0.5% low every time, and all three answers are too high together.
+
+  The calibration errors combine to $\sqrt{0.2^2 + 0.5^2} \approx 0.54\%$, which is about $16\,\text{m/s}$ on $3{,}041$. Add the $3\,\text{m/s}$ of scatter in quadrature and it hardly shows: $\sqrt{16.4^2 + 2.9^2} \approx 17$. So I'd print $3{,}041 \pm 17\,\text{m/s}$.
+
+  Ten more firings would bring the $2.9$ down to about $1.4$, and the total would still be about 16. They'd cost a lot of propellant for nothing. To do better we have to calibrate the flow meter again, or put a second one of a different kind in the line, since that 0.5% is nearly all of the error.
+```
+
+```problem
+id: check-the-data-sheet
+level: 3
+params:
+  c: {choice: [0.1, 0.12, 0.15, 0.2]}
+  q: {range: [0.7, 1.5], step: 0.05}
+  w: {range: [0.4, 0.8], step: 0.1}
+derived:
+  sn: c * q
+  SA: round(sqrt(w^2 + sn^2), 2)
+  SB: SA
+  dd: sig(sn * sqrt(2), 3)
+  one: dd / sqrt(2)
+  over: 100 * (one / c - 1)
+require: abs(over) > 6
+prompt: |
+  The data sheet of a pressure transducer promises noise of no more than ${{c}}\,\text{kPa}$ ($1\sigma$), and you've been asked to check that before forty of them are bought. The only pressure you have to try them on is a tank's, and it never holds still, because the tank warms and cools with the day.
+
+  So you screw two of the transducers into the same fitting and record both for an hour. Then you work out some standard deviations:
+
+  | | Standard deviation |
+  |:--|:--:|
+  | Record A | ${{SA:.2f}}\,\text{kPa}$ |
+  | Record B | ${{SB:.2f}}\,\text{kPa}$ |
+  | A minus B, reading by reading | ${{dd}}\,\text{kPa}$ |
+
+  By how many percent does the noise of one transducer exceed the promise? Make it negative if the transducer is better than promised.
+answer: over
+unit: "%"
+abs: 1.5
+hints:
+  - What is in both records, and what is in only one of them?
+  - The difference contains two noises, and they're independent.
+solution: |
+  Each record on its own scatters by far more than the promise, but that isn't the transducer's doing. It's mostly the tank. The real pressure is the same in both records at every moment, so it drops out when we subtract, and the difference contains only the two noises.
+
+  Those are independent, so their variances add, for a difference just as for a sum. With the same $\sigma$ for both,
+
+  $$\sigma_{A-B}^2 = 2\sigma^2 \qquad\Longrightarrow\qquad \sigma = \frac{ {{dd}} }{\sqrt 2} \approx {{one:3}}\,\text{kPa}$$
+
+  Against the promised ${{c}}\,\text{kPa}$ that's a difference of ${{over:.1f}}\%$. If it's negative the transducer is as good as its data sheet says. If it's positive I'd send these numbers to the maker before buying forty.
+```
+
 ## Least squares
 
 Suppose a radar has tracked a vehicle and given three range readings, $1.1$, $2.9$ and $5.2\,\text{km}$ at $t = 0, 1, 2\,\text{s}$. If the speed is steady the points ought to lie on a straight line, and they don't quite: the range grew by 1.8 km in the first second and 2.3 km in the next. No line goes through all three. Which line is the best one, and what speed does it give?
@@ -283,11 +574,37 @@ $$A^TA\,\hat{\mathbf{p}} = A^T\mathbf{y}$$
 
 The hat marks $\hat{\mathbf{p}}$ as an estimate. This is the [[least-squares]] solution. $A^TA$ is square, here $2\times2$, so the impossible system has turned into an ordinary one we can solve with the methods of [linear algebra](lesson:linear-algebra). There's a picture in it, too. $A^T(\mathbf{y} - A\hat{\mathbf{p}}) = 0$ says the residual is perpendicular to every column of $A$, so $A\hat{\mathbf{p}}$ is the projection of $\mathbf{y}$ onto those columns: the nearest point to the data that the model can reach. "Normal" here means perpendicular. (Numerical software doesn't invert $A^TA$. It solves these equations through a factorization that's more stable.)
 
-Now the numbers. Multiplying out with our three rows,
+Now let's solve them for our three times. I'll call the readings $y_1$, $y_2$ and $y_3$ for a moment, so that we can see what each of them does. Multiplying out with the three rows,
 
-$$A^TA = \begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}, \qquad A^T\mathbf{y} = \begin{bmatrix}9.2\\ 13.3\end{bmatrix}$$
+$$A^TA = \begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}, \qquad A^T\mathbf{y} = \begin{bmatrix}y_1 + y_2 + y_3\\ y_2 + 2y_3\end{bmatrix}$$
 
-The determinant is $3\cdot5 - 3\cdot3 = 6$, and the formula for a $2\times2$ inverse gives $a = (5\cdot9.2 - 3\cdot13.3)/6 = 1.02$ and $b = (3\cdot 13.3 - 3\cdot 9.2)/6 = 2.05$. So the fitted speed is $2.05\,\text{km/s}$, between the 1.8 and the 2.3 we started with. The residuals are $(+0.08, -0.17, +0.08)$, and before rounding they sum to zero. That's the first of our two conditions, and it holds whenever the model has a constant term.
+:::think
+Solve $A^TA\,\hat{\mathbf{p}} = A^T\mathbf{y}$ for the slope $b$, and simplify it as far as it goes.
+
+```formula
+lhs: b
+answer: (y3 - y1) / 2
+vars: [y1, y2, y3]
+symbols: {y1: y_1, y2: y_2, y3: y_3}
+catch:
+  - answer: (y1 - y3) / 2
+    say: With this one, a range that grows would give a negative speed.
+  - answer: 3 * y3 - 3 * y1
+    say: You're nearly there. The inverse of a matrix has its determinant underneath.
+  - answer: y3 - y1
+    say: That's how much the readings grow over the whole two seconds. The slope is per second.
+```
+
+---
+
+The determinant is $3\cdot5 - 3\cdot3 = 6$, and the second row of the inverse is $(-3,\ 3)/6$. So
+
+$$b = \frac{3\,(y_2 + 2y_3) - 3\,(y_1 + y_2 + y_3)}{6} = \frac{3y_3 - 3y_1}{6} = \frac{y_3 - y_1}{2}$$
+
+The middle reading has dropped out. That's odd at first sight, but think of the line as a plank that can tilt about its middle. Push it up at the middle and the whole plank rises without tilting. Only the outer readings can turn it.
+:::
+
+For the radar that's $b = (5.2 - 1.1)/2 = 2.05$, and the first row of the same inverse, $(5,\ -3)/6$, gives $a = (5\cdot9.2 - 3\cdot13.3)/6 = 1.02$, where $9.2$ and $13.3$ are the two sums in $A^T\mathbf{y}$. So the fitted speed is $2.05\,\text{km/s}$, between the 1.8 and the 2.3 we started with. The residuals are $(+0.08, -0.17, +0.08)$, and before rounding they sum to zero. That's the first of our two conditions, and it holds whenever the model has a constant term.
 
 ::figure[The three range readings and the least-squares line through them, drawn to scale on the left. On the right are the residuals, magnified ten times. The line is placed so that the sum of the squared residuals is as small as it can be, and the residuals add to zero.]{src="figures/probability-noise-least-squares.svg" alt="Left: points at 1.1, 2.9 and 5.2 kilometers at 0, 1 and 2 seconds with the fitted line of slope 2.05 kilometers per second. Right: the residuals magnified ten times, plus 0.08, minus 0.17 and plus 0.08."}
 
@@ -316,6 +633,72 @@ solution: |
   The prediction is $a + 3b = {{pred:4}}\,\text{km}$.
 ```
 
+```problem
+id: one-bad-point
+level: 2
+cases:
+  - {i0: 1, i1: 0, i2: 0, i3: 0, i4: 0, Lb: 0}
+  - {i0: 0, i1: 1, i2: 0, i3: 0, i4: 0, Lb: 2}
+  - {i0: 0, i1: 0, i2: 0, i3: 0, i4: 1, Lb: 8}
+params:
+  a0: {range: [0.1, 0.6], step: 0.05}
+  b0: {range: [2.1, 2.9], step: 0.02}
+  D: {choice: [-1, -0.9, -0.8, -0.7, 0.7, 0.8, 0.9, 1]}
+  e0: {choice: [-0.02, -0.01, 0, 0.01, 0.02]}
+  e1: {choice: [-0.02, -0.01, 0, 0.01, 0.02]}
+  e2: {choice: [-0.02, -0.01, 0, 0.01, 0.02]}
+  e3: {choice: [-0.02, -0.01, 0, 0.01, 0.02]}
+  e4: {choice: [-0.02, -0.01, 0, 0.01, 0.02]}
+derived:
+  y0: round(a0 + e0 + i0 * D, 2)
+  y1: round(a0 + 2 * b0 + e1 + i1 * D, 2)
+  y2: round(a0 + 4 * b0 + e2, 2)
+  y3: round(a0 + 6 * b0 + e3 + i3 * D, 2)
+  y4: round(a0 + 8 * b0 + e4 + i4 * D, 2)
+  bA: (-4 * y0 - 2 * y1 + 2 * y3 + 4 * y4) / 40
+  aA: (y0 + y1 + y2 + y3 + y4) / 5 - 4 * bA
+  r0: y0 - aA
+  r1: y1 - aA - 2 * bA
+  r2: y2 - aA - 4 * bA
+  r3: y3 - aA - 6 * bA
+  r4: y4 - aA - 8 * bA
+  tb: (20 - Lb) / 4
+  tb2: tb^2
+  yb: (y0 + y1 + y2 + y3 + y4 - i0 * y0 - i1 * y1 - i3 * y3 - i4 * y4) / 4
+  Stt: 120 - Lb^2 - 4 * tb2
+  Sty: 2 * y1 + 4 * y2 + 6 * y3 + 8 * y4 - 2 * i1 * y1 - 6 * i3 * y3 - 8 * i4 * y4 - 4 * tb * yb
+  b: Sty / Stt
+  a: yb - b * tb
+  ybad: i0 * y0 + i1 * y1 + i3 * y3 + i4 * y4
+  miss: ybad - a - b * Lb
+prompt: |
+  A load cell has been calibrated by hanging known loads on it and writing down its output, with a voltmeter that's good to about $0.02\,\text{mV}$:
+
+  | Load | Output |
+  |:--:|:--:|
+  | $0\,\text{kN}$ | ${{y0:.2f}}\,\text{mV}$ |
+  | $2\,\text{kN}$ | ${{y1:.2f}}\,\text{mV}$ |
+  | $4\,\text{kN}$ | ${{y2:.2f}}\,\text{mV}$ |
+  | $6\,\text{kN}$ | ${{y3:.2f}}\,\text{mV}$ |
+  | $8\,\text{kN}$ | ${{y4:.2f}}\,\text{mV}$ |
+
+  The loads have gone back to the store, so nothing can be repeated today. What sensitivity, in millivolts per kilonewton, would you write on the calibration sheet?
+answer: b
+unit: mV/kN
+tolerance: 0.006
+hints:
+  - Before you trust a fitted line, see how far each point misses it, and compare that with what the voltmeter could do.
+  - One of the readings can't be explained by $0.02\,\text{mV}$ of noise. Look at the steps from one load to the next.
+solution: |
+  Fit a line to all five and the slope comes to ${{bA:4}}\,\text{mV/kN}$. But look at the residuals before writing that down. In order of load they're ${{r0:.2f}}$, ${{r1:.2f}}$, ${{r2:.2f}}$, ${{r3:.2f}}$ and ${{r4:.2f}}\,\text{mV}$. The voltmeter is good to $0.02$, so some of these are more than ten times too big, and something other than noise has gotten in.
+
+  The steps between readings show where. All the other points agree on one slope, and the reading at ${{Lb}}\,\text{kN}$ is the one that doesn't fit. (The residuals told us that something was wrong, but they aren't a sure guide to which point it is. A bad reading drags the line toward itself, and that can make a good neighbor look just as bad.) Leave it out and fit the four that are left. Their mean load is ${{tb}}\,\text{kN}$, and the normal equations, solved for the slope, come to
+
+  $$b = \frac{\sum (L_i - \bar L)\,y_i}{\sum (L_i - \bar L)^2} = \frac{ {{Sty}} }{ {{Stt}} } \approx {{b:4}}\,\text{mV/kN}$$
+
+  Now the four miss the line by a few hundredths at most, as they should, and the bad reading misses it by ${{miss:.2f}}\,\text{mV}$. I'd write on the sheet that it was left out, and hang that load again as soon as I could get it back.
+```
+
 ## Why squares, and how good the answer is
 
 Why squares, and not the sum of the absolute misses, say? If the noise is Gaussian, there's a real reason. The probability of getting a particular residual $r_i$ is proportional to $\exp(-r_i^2/2\sigma^2)$, and for independent readings the probability of the whole set is the product, which is $\exp\big(-\sum r_i^2/2\sigma^2\big)$. That's largest exactly when $\sum r_i^2$ is smallest. So for Gaussian noise the least-squares line is also the *most probable* one.
@@ -336,7 +719,31 @@ The smallest case of all is two sensors measuring the same quantity, $x_1$ with 
 
 $$w^2\sigma_1^2 + (1 - w)^2\sigma_2^2$$
 
-Set its derivative with respect to $w$ to zero: $2w\sigma_1^2 - 2(1-w)\sigma_2^2 = 0$, which gives $w = \sigma_2^2/(\sigma_1^2 + \sigma_2^2)$. Each sensor is weighted in proportion to the *other's* variance, which is to say by the inverse of its own, so the noisier one counts for less. Put that $w$ back in and the variance comes to $\sigma_1^2\sigma_2^2/(\sigma_1^2 + \sigma_2^2)$, which is tidier upside down:
+:::think
+Find the $w$ that makes this smallest.
+
+```formula
+lhs: w
+answer: s2^2 / (s1^2 + s2^2)
+vars: [s1, s2]
+symbols: {s1: \sigma_1, s2: \sigma_2}
+catch:
+  - answer: s1^2 / (s1^2 + s2^2)
+    say: That gives the most weight to the sensor that scatters more. Remember that w goes with the first one.
+  - answer: s2 / (s1 + s2)
+    say: You have the right sensor counting for more, but the sigmas are squared in the variance. Differentiate it and see.
+```
+
+---
+
+At the smallest value the derivative with respect to $w$ is zero:
+
+$$2w\sigma_1^2 - 2(1-w)\,\sigma_2^2 = 0 \qquad\Longrightarrow\qquad w = \frac{\sigma_2^2}{\sigma_1^2 + \sigma_2^2}$$
+
+Each sensor is weighted in proportion to the *other's* variance, which is to say by the inverse of its own, so the noisier one counts for less.
+:::
+
+Put that $w$ back in and the variance comes to $\sigma_1^2\sigma_2^2/(\sigma_1^2 + \sigma_2^2)$, which is tidier upside down:
 
 $$\frac{1}{\sigma^2} = \frac{1}{\sigma_1^2} + \frac{1}{\sigma_2^2}$$
 
@@ -359,6 +766,68 @@ solution: |
 
   $$\frac{1}{\sigma^2} = \frac{1}{ {{s1}}^2 } + \frac{1}{ {{s2}}^2 }\quad\Rightarrow\quad \sigma = {{sf:4}}\,\text{m}$$
   That's smaller than either input.
+```
+
+```problem
+id: is-it-leaking
+level: 3
+params:
+  P0: {range: [180, 220], step: 5}
+  T1: {range: [291, 295], step: 1}
+  da: {range: [2, 5], step: 1}
+  dbb: {range: [1, 3], step: 1}
+  L: {range: [0, 0.25], step: 0.05}
+  sg: {choice: [0.2, 0.3]}
+  e1: {choice: [-0.2, -0.1, 0, 0.1, 0.2]}
+  e2: {choice: [-0.2, -0.1, 0, 0.1, 0.2]}
+  e3: {choice: [-0.2, -0.1, 0, 0.1, 0.2]}
+derived:
+  T2: T1 - da
+  T3: T2 - dbb
+  p1: round(P0 * T1 / 293 + e1, 1)
+  p2: round((P0 - 6 * L) * T2 / 293 + e2, 1)
+  p3: round((P0 - 12 * L) * T3 / 293 + e3, 1)
+  c1: p1 * 293 / T1
+  c2: p2 * 293 / T2
+  c3: p3 * 293 / T3
+  raw: (p1 - p3) / 12
+  leak: (c1 - c3) / 12
+  sb: sg / sqrt(72)
+  worst: leak + 3 * sb
+  margin: 0.2 - worst
+require: abs(margin) > 0.025
+prompt: |
+  A helium bottle has been filled for a launch and shut off. To see whether it leaks, somebody has read its gauge and its temperature through the night:
+
+  | Time | Pressure | Temperature |
+  |:--:|:--:|:--:|
+  | $0\,\text{h}$ | ${{p1:.1f}}\,\text{bar}$ | ${{T1}}\,\text{K}$ |
+  | $6\,\text{h}$ | ${{p2:.1f}}\,\text{bar}$ | ${{T2}}\,\text{K}$ |
+  | $12\,\text{h}$ | ${{p3:.1f}}\,\text{bar}$ | ${{T3}}\,\text{K}$ |
+
+  The gauge has independent noise of $\sigma = {{sg}}\,\text{bar}$, and the thermometer is as good as exact. The bottle may lose at most $0.2\,\text{bar}$ an hour, referred to $293\,\text{K}$. The rule for signing it off is that the leak found from all the readings, plus three standard deviations of the error in it, must be under that limit.
+
+  By how much does it pass? Answer in bar per hour, and make it negative if it fails. Treat helium as an ideal gas.
+answer: margin
+unit: bar/h
+abs: 0.01
+hints:
+  - A closed bottle that isn't leaking at all will still show a falling pressure as the night cools. What stays constant instead?
+  - Once the three pressures are referred to the same temperature, the leak is a slope, and the lesson has a formula for how well a slope is known.
+solution: |
+  The gauge has dropped by ${{raw:3}}\,\text{bar}$ an hour, but the night has been getting cooler, and gas in a closed bottle loses pressure when it cools. So the first job is to take the temperature out. At a fixed volume and amount, $p/T$ is constant ([the ideal gas law](lesson:thermo-gases)), so multiply each reading by $293/T$ to see what it would have been at $293\,\text{K}$: ${{c1:.2f}}$, ${{c2:.2f}}$ and ${{c3:.2f}}\,\text{bar}$.
+
+  Whatever still falls is the leak. Fit a line. For three evenly spaced times the slope is the last reading less the first, over the whole span, so the leak is
+
+  $$\frac{ {{c1:.2f}} - {{c3:.2f}} }{12} \approx {{leak:.3f}}\,\text{bar/h}$$
+
+  How well do we know it? The times are $-6$, $0$ and $+6$ hours from their mean, and the squares of those add to 72:
+
+  $$\sigma_b = \frac{\sigma}{\sqrt{\sum(t_i - \bar t)^2}} = \frac{ {{sg}} }{\sqrt{72}} \approx {{sb:.4f}}\,\text{bar/h}$$
+
+  So the most we have to allow for is ${{leak:.3f}} + 3 \times {{sb:.4f}} \approx {{worst:.3f}}\,\text{bar/h}$, and the margin is $0.2 - {{worst:.3f}} \approx {{margin:.3f}}\,\text{bar/h}$.
+
+  A bottle can fail this rule without leaking too much, simply because we don't know its leak well enough. The cure for that is time. The error of a slope falls in proportion to the span, so leaving the bottle for a day instead of half a day would halve it.
 ```
 
 :::recap

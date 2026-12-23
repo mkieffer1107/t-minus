@@ -2,14 +2,25 @@
 id: linear-algebra
 title: Matrices and Linear Systems
 summary: A matrix as a way of moving the whole plane, and what that picture gives us for multiplying matrices, solving linear systems, determinants, inverses and rotations.
-minutes: 40
+minutes: 90
 prereqs:
   - vectors-kinematics
+  - rotational-dynamics
+exercises:
+  - rotational-dynamics
 objectives:
   - Multiply matrices and read the product as one transformation followed by another
   - Solve a small linear system and recognize when it has no unique solution
   - Compute 2×2 and 3×3 determinants and say what they measure
   - Build a 2-D rotation matrix and use it to turn a vector from body axes to world axes
+practice:
+  - cross-talk
+  - thruster-allocation
+  - blind-spot
+  - two-engines
+  - rescue-the-log
+  - how-far-to-cant
+  - tiny-determinant
 terms:
   - matrix
   - linear-system
@@ -100,11 +111,33 @@ solution: |
 
 When the plane is turned counterclockwise through an angle $\theta$, where do the unit vectors go? We've just seen that the columns of a matrix are where the unit vectors land, so answering that question writes the matrix down for us.
 
-Take $\hat{\mathbf x}$ first. It has length 1, and after the turn it makes the angle $\theta$ with the horizontal. That's the definition of cosine and sine: it arrives at $(\cos\theta, \sin\theta)$. Now $\hat{\mathbf y}$. It started a quarter turn ahead of $\hat{\mathbf x}$, and turning both by the same amount keeps it a quarter turn ahead, at the angle $\theta + 90^\circ$. So it arrives at
+Take $\hat{\mathbf x}$ first. It has length 1, and after the turn it makes the angle $\theta$ with the horizontal. That's the definition of cosine and sine: it arrives at $(\cos\theta, \sin\theta)$. Now $\hat{\mathbf y}$. It started a quarter turn ahead of $\hat{\mathbf x}$, and turning both by the same amount keeps it a quarter turn ahead.
+
+:::think
+Sketch the two arrows before and after the turn. What's the horizontal component of $\hat{\mathbf y}$ once it has been turned?
+
+```formula
+lhs: \text{horizontal part}
+answer: -sin(theta)
+vars: [theta]
+symbols: {theta: \theta}
+catch:
+  - answer: sin(theta)
+    say: The size is right. When the first arrow swings up, which way does the second one swing?
+  - answer: cos(theta)
+    say: That's the vertical part. Check it at an angle of zero, where this arrow points straight up.
+```
+
+---
+
+It now points at the angle $\theta + 90^\circ$, so it arrives at
 
 $$\big(\cos(\theta + 90^\circ),\ \sin(\theta + 90^\circ)\big) = (-\sin\theta,\ \cos\theta)$$
 
-Shifting an angle by a quarter turn trades the cosine for minus the sine, and the sine for the cosine. You can see it in the figure: as $\hat{\mathbf x}$ swings up, $\hat{\mathbf y}$ swings to the left, which is where the minus sign comes from. Those two landing points are the two columns:
+Shifting an angle by a quarter turn trades the cosine for minus the sine, and the sine for the cosine. On your sketch, as $\hat{\mathbf x}$ swings up, $\hat{\mathbf y}$ swings to the left, which is where the minus sign comes from.
+:::
+
+Those two landing points are the two columns:
 
 ::figure[Where a rotation sends the unit vectors. The turned $\hat{\mathbf x}$ has components $\cos\theta$ and $\sin\theta$. The turned $\hat{\mathbf y}$, a quarter turn ahead of it, has $-\sin\theta$ and $\cos\theta$. Written side by side as columns, these four numbers are the rotation matrix.]{src="figures/linear-algebra-rotation.svg" alt="The unit vectors x-hat and y-hat, drawn dashed, and the same two vectors turned counterclockwise through an angle theta. The turned x-hat has components cosine theta across and sine theta up; the turned y-hat has components minus sine theta across and cosine theta up. These two pairs are the columns of the rotation matrix."}
 
@@ -128,11 +161,35 @@ Now we can answer the question we started with. Attach a pair of axes to the veh
 
 $$\mathbf v_w = R(\theta)\,\mathbf v_b$$
 
-An engine gimbaled at an angle $\delta$ from the body axis pushes along a direction $\delta$ away from $x_b$, so in body axes its thrust is $F(\cos\delta, \sin\delta)$. Rotate that into the world:
+An engine gimbaled at an angle $\delta$ from the body axis pushes along a direction $\delta$ away from $x_b$, so in body axes its thrust is $F(\cos\delta, \sin\delta)$.
+
+:::think
+Turn that into world axes. How much of the thrust is holding the vehicle up? Get it down to one trigonometric function.
+
+```formula
+lhs: F_{\text{up}}
+answer: F * sin(theta + delta)
+vars: [F, theta, delta]
+symbols: {theta: \theta, delta: \delta}
+catch:
+  - answer: F * cos(theta + delta)
+    say: That's the part along the ground. Which row of the matrix gives the vertical?
+  - answer: F * sin(theta) * cos(delta)
+    say: That's the first of two products. The sideways part of the thrust has a vertical component as well.
+  - answer: F * sin(theta - delta)
+    say: One sign has gone wrong. The vertical comes from the second row of R, and both of its entries are positive here.
+```
+
+---
+
+The matrix does the bookkeeping, row times vector, and then each row closes up into a single cosine or sine of $\theta + \delta$, as it did when we multiplied two rotations:
 
 $$\mathbf F_w = R(\theta)\,F\begin{bmatrix}\cos\delta \\ \sin\delta\end{bmatrix} = F\begin{bmatrix}\cos\theta\cos\delta - \sin\theta\sin\delta \\ \sin\theta\cos\delta + \cos\theta\sin\delta\end{bmatrix} = F\begin{bmatrix}\cos(\theta + \delta) \\ \sin(\theta + \delta)\end{bmatrix}$$
 
-The middle step is just row times vector, and the last step is the angle-addition formulas again. The angles add, which is what you'd expect: the thrust points $\delta$ beyond a body axis that already points $\theta$ above the horizon. Try it with $F = 30\,\text{kN}$, $\theta = 70^\circ$ and $\delta = 5^\circ$. The thrust points $75^\circ$ above the horizon, so its vertical part is $30\sin75^\circ = 29.0\,\text{kN}$ and its horizontal part $30\cos75^\circ = 7.8\,\text{kN}$.
+The lower entry is the vertical part, $F\sin(\theta + \delta)$.
+:::
+
+The angles add, which is what you'd expect: the thrust points $\delta$ beyond a body axis that already points $\theta$ above the horizon. Try it with $F = 30\,\text{kN}$, $\theta = 70^\circ$ and $\delta = 5^\circ$. The thrust points $75^\circ$ above the horizon, so its vertical part is $30\sin75^\circ = 29.0\,\text{kN}$ and its horizontal part $30\cos75^\circ = 7.8\,\text{kN}$.
 
 Flight software does exactly this, in three dimensions, with $3\times3$ rotation matrices (or with quaternions). And it's easy to get wrong. Using the transpose where you meant the matrix, or the other way around, turns from world to body when you wanted body to world, and that's a well-known way of steering a vehicle in the wrong direction. The [reference frames](lesson:reference-frames) lesson goes through this carefully.
 
@@ -191,6 +248,49 @@ solution: |
   $$\mathbf F_w = R(\theta)\begin{bmatrix}F\cos\delta\\F\sin\delta\end{bmatrix} = F\begin{bmatrix}\cos(\theta+\delta)\\\sin(\theta+\delta)\end{bmatrix}$$
 
   so the thrust simply points at $\theta + \delta$ above the horizontal, and its vertical part is $F_y = {{F}}\sin({{th}}^\circ + {{dl}}^\circ) = {{fy:4}}\,\text{kN}$. The horizontal part is $F_x = {{fx:4}}\,\text{kN}$.
+```
+
+```problem
+id: rescue-the-log
+level: 3
+params:
+  th: {range: [20, 60], step: 5}
+  V: {range: [80, 200], step: 10}
+  a: {choice: [-8, -6, 6, 8]}
+derived:
+  lx: round(V * cosd(a - th), 1)
+  ly: round(V * sind(a - th), 1)
+  bx: lx * cosd(th) - ly * sind(th)
+  by: lx * sind(th) + ly * cosd(th)
+  t2: 2 * th
+  tx: lx * cosd(t2) - ly * sind(t2)
+  ty: lx * sind(t2) + ly * cosd(t2)
+  flip: -ly
+prompt: |
+  A rocket measures its velocity in body axes, $x_b$ toward the nose and $y_b$ a quarter turn counterclockwise from it. The flight computer turns that into world axes, $x$ along the ground and $y$ up, using the pitch angle $\theta$ of the nose above the horizontal.
+
+  After the flight somebody notices that the log has the rocket going down while the cameras show it going up. The program had multiplied by $R(\theta)^T$ where it should have multiplied by $R(\theta)$. The body-axis measurements weren't kept. For one moment the log has a pitch of ${{th}}^\circ$, which is correct, and a world velocity of $({{lx}}, {{ly}})\,\text{m/s}$, which isn't.
+
+  What was the rocket's real vertical speed at that moment?
+answer: ty
+unit: m/s
+hints:
+  - Can you get back the body-axis velocity the program started from? What undoes a multiplication by $R(\theta)^T$?
+  - Then do what the program should have done.
+solution: |
+  Nothing has been lost, because a rotation can always be undone. The program computed $\mathbf v_{\text{log}} = R(\theta)^T\,\mathbf v_b$, and the transpose is the inverse, so multiplying the log by $R(\theta)$ gives back the measurement:
+
+  $$\mathbf v_b = R(\theta)\,\mathbf v_{\text{log}}$$
+
+  For ${{th}}^\circ$ that's $({{bx:4}}, {{by:4}})\,\text{m/s}$, nearly all of it along the nose, as it should be for a rocket. Now do it right:
+
+  $$\mathbf v_w = R(\theta)\,\mathbf v_b = R(\theta)R(\theta)\,\mathbf v_{\text{log}} = R(2\theta)\,\mathbf v_{\text{log}}$$
+
+  Two turns by $\theta$ are one turn by $2\theta = {{t2}}^\circ$. The vertical speed is the second row of that matrix dotted with the log:
+
+  $$v_y = {{lx}}\,\sin {{t2}}^\circ + ({{ly}})\cos {{t2}}^\circ \approx {{ty:4}}\,\text{m/s}$$
+
+  So every line of the log can be put right the same way. Just changing the sign of the logged vertical speed would have given ${{flip}}\,\text{m/s}$, which is wrong, because the rocket wasn't flying exactly nose first.
 ```
 
 ## Determinants: the scaling of area
@@ -274,15 +374,83 @@ solution: |
   $$\det = ({{a}})\,({{m1}}) - ({{b}})\,({{m2}}) + ({{c}})\,({{m3}}) = {{det}}$$
 ```
 
+```problem
+id: blind-spot
+level: 2
+params:
+  a1: {int: [1, 3]}
+  a2: {int: [0, 2]}
+  a3: {int: [-2, 2]}
+  b1: {int: [0, 2]}
+  b2: {int: [1, 3]}
+  b3: {int: [-2, 3]}
+  c1: {int: [1, 3]}
+  c2: {int: [1, 3]}
+derived:
+  m: a1 * b2 - b1 * a2
+  k1: a1 * c2 * b3
+  k2: b1 * c2 * a3
+  m3: a2 * b3 - b2 * a3
+  k3: c1 * m3
+  rhs: k1 - k2 - k3
+  p: rhs / m
+require: [abs(m) >= 1, abs(p) > 0.3, abs(p) < 9, abs(a3) + abs(b3) > 1]
+prompt: |
+  A gyro measures how fast a spacecraft turns about the gyro's own axis, and tells you nothing about turning around any direction at right angles to it. You have three of them, and from the three readings the flight computer has to work out the spacecraft's whole rotation.
+
+  Two are already bolted down, with their axes along $({{a1}}, {{a2}}, {{a3}})$ and $({{b1}}, {{b2}}, {{b3}})$. (Only the directions matter, so nobody has made these unit vectors.) The bracket for the third can be bent to point it along $({{c1}}, {{c2}}, p)$, for any $p$ you like. There's one value of $p$ you must stay away from, because it leaves a rotation that none of the three can see. Which?
+answer: p
+hints:
+  - For a rotation to be invisible to all three, its axis has to be at right angles to all three arrows. When can one direction be at right angles to three arrows?
+  - When they lie in one plane. What's the volume of the box they span then?
+solution: |
+  A rotation that no gyro sees is about an axis at right angles to all three of theirs. In space that can happen only if the three axes lie in one plane, and then the box they span is flat and has no volume. The volume is the determinant, so put the three arrows in as columns and ask for zero:
+
+  $$\det\begin{bmatrix}{{a1}}&{{b1}}&{{c1}}\\{{a2}}&{{b2}}&{{c2}}\\{{a3}}&{{b3}}&p\end{bmatrix} = 0$$
+
+  Expand along the top row:
+
+  $$({{a1}})\,({{b2}}\,p - ({{c2}})({{b3}})) - ({{b1}})\,({{a2}}\,p - ({{c2}})({{a3}})) + ({{c1}})\,({{m3}}) = 0$$
+
+  and collect the terms with $p$. That leaves ${{m}}\,p = {{rhs}}$, so $p = {{p:3}}$.
+
+  I'd keep well away from that value, and not only off it. If the three axes nearly lie in a plane, the rotation about the direction they can hardly see has to be worked out from small differences between the readings, and the noise in them swamps it.
+```
+
 ## Inverses and linear systems
 
 A transformation that doesn't squash the plane flat can be run backward. The [[matrix-inverse]] $A^{-1}$ is the matrix that undoes $A$, so that doing one and then the other leaves everything where it was: $A^{-1}A = AA^{-1} = I$. For a $2\times2$ matrix we can build it by hand.
 
-The entries of $A^{-1}A$ are the rows of $A^{-1}$ dotted with the columns of $A$, by the multiplication rule. We want the off-diagonal entries to be zero, so the first row of $A^{-1}$ has to be perpendicular to the second column of $A$, which is $(b, d)$. One vector perpendicular to $(b, d)$ is $(d, -b)$, since their dot product is $bd - db = 0$. In the same way the second row has to be perpendicular to the first column, $(a, c)$, and $(-c, a)$ is. Let's try those as rows and see what we get:
+The entries of $A^{-1}A$ are the rows of $A^{-1}$ dotted with the columns of $A$, by the multiplication rule. We want the off-diagonal entries to be zero, so the first row of $A^{-1}$ has to be perpendicular to the second column of $A$, which is $(b, d)$. One vector perpendicular to $(b, d)$ is $(d, -b)$, since their dot product is $bd - db = 0$. In the same way the second row has to be perpendicular to the first column, $(a, c)$, and $(-c, a)$ is. Those fix the directions of the two rows and leave their lengths open, so the first row is $p\,(d, -b)$ for some number $p$.
+
+:::think
+The top-left entry of $A^{-1}A$ has to be 1. What does that make $p$?
+
+```formula
+lhs: p
+answer: 1 / (a * d - b * c)
+vars: [a, b, c, d]
+catch:
+  - answer: a * d - b * c
+    say: That's what you get with p left out. What must p be to bring it to 1?
+  - answer: 1 / (a * d + b * c)
+    say: Look at the sign of the second entry of the row.
+  - answer: 1 / (a * d)
+    say: The first column of A has two entries, a and c, and both of them count.
+```
+
+---
+
+The top-left entry is the first row dotted with the first column of $A$, which is $(a, c)$. That's $p\,(da - bc)$, and it has to be 1, so $p = 1/(ad - bc)$. The determinant has turned up by itself.
+
+The second row needs the same factor. Here are both of them at once, with the factor still to come:
 
 $$\begin{bmatrix}d & -b \\ -c & a\end{bmatrix}\begin{bmatrix}a & b \\ c & d\end{bmatrix} = \begin{bmatrix}da - bc & db - bd \\ -ca + ac & -cb + ad\end{bmatrix} = \begin{bmatrix}ad - bc & 0 \\ 0 & ad - bc\end{bmatrix} = (ad - bc)\,I$$
 
-The zeros came out as planned, and the diagonal entries are both the determinant. So we haven't quite got the identity, but we've got the identity multiplied by the determinant, and dividing by the determinant finishes the job:
+The zeros came out as planned, and the diagonal entries are both the determinant.
+:::
+
+So dividing by the determinant finishes the job:
 
 $$A^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d & -b \\ -c & a\end{bmatrix}$$
 
@@ -359,8 +527,16 @@ type: expression
 level: 2
 vars: {a: [3, 6], b: [0.5, 2], c: [0.5, 2], d: [3, 6]}
 prompt: |
-  For $A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$, write the **top-left** entry of $A^{-1}$ in terms of `a`, `b`, `c`, `d`.
+  For $A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$, write the **top-left** entry of $A^{-1}$.
 answer: d / (a * d - b * c)
+lhs: (A^{-1})_{11}
+catch:
+  - answer: a / (a * d - b * c)
+    say: Try it on a diagonal matrix. Undoing a stretch by a should shrink by a.
+  - answer: 1 / a
+    say: That's right only when the matrix is diagonal. Inverting a matrix isn't inverting its entries.
+  - answer: d
+    say: One factor is missing. What do you divide by?
 answerTex: \frac{d}{ad - bc}
 solution: |
   The inverse swaps the diagonal entries, changes the sign of the off-diagonal ones and divides by the determinant:
@@ -368,6 +544,196 @@ solution: |
   $$A^{-1} = \dfrac{1}{ad - bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$
 
   so its top-left entry is $\dfrac{d}{ad - bc}$. Check it on $A = I$: there $d = 1$ and $ad - bc = 1$, which gives $1$, and the inverse of the identity is the identity, as it should be.
+```
+
+```problem
+id: cross-talk
+level: 1
+params:
+  a: {choice: [0.98, 0.99, 1.01, 1.02]}
+  b: {range: [0.02, 0.05], step: 0.01}
+  c: {range: [0.03, 0.06], step: 0.01}
+  d: {choice: [0.97, 0.98, 1.02, 1.03]}
+  Fa: {range: [20, 30], step: 1}
+  Fs: {range: [1, 2.4], step: 0.2}
+derived:
+  r1: round(a * Fa + b * Fs, 2)
+  r2: round(c * Fa + d * Fs, 3)
+  det: a * d - b * c
+  top: a * r2 - c * r1
+  ans: top / det
+  leak: r2 - d * ans
+prompt: |
+  This one is half done, and you finish it.
+
+  A small engine is bolted into a test stand with two load cells, one meant to measure the thrust along the engine's axis and one meant to measure the force to the side. No stand is perfect, and each cell picks up a little of the other force. Pulling on the stand with known forces has shown that the readings $r_1$ and $r_2$ depend on the axial force $F_a$ and the side force $F_s$ like this:
+
+  $$r_1 = {{a}}\,F_a + {{b}}\,F_s, \qquad r_2 = {{c}}\,F_a + {{d}}\,F_s$$
+
+  During a firing the cells read $r_1 = {{r1}}\,\text{kN}$ and $r_2 = {{r2}}\,\text{kN}$. How large was the side force?
+
+  **First,** write it as one matrix equation:
+
+  $$\begin{bmatrix}{{a}}&{{b}}\\{{c}}&{{d}}\end{bmatrix}\begin{bmatrix}F_a\\F_s\end{bmatrix} = \begin{bmatrix}{{r1}}\\{{r2}}\end{bmatrix}$$
+
+  **Second,** the determinant is ${{a}} \times {{d}} - {{b}} \times {{c}} = {{det:5}}$. It's nowhere near zero, so there's one answer.
+
+  **Third,** you want only one of the two unknowns. Which row of the inverse gives it?
+answer: ans
+unit: kN
+tolerance: 0.03
+hints:
+  - The second row of $A^{-1}$ is $(-c,\ a)$ divided by the determinant.
+solution: |
+  The side force is the second unknown, so it comes from the second row of the inverse, $(-c, a)/\det A$, dotted with the readings:
+
+  $$F_s = \frac{-{{c}} \times {{r1}} + {{a}} \times {{r2}} }{ {{det:5}} } \approx {{ans:3}}\,\text{kN}$$
+
+  Take the side cell at its word and you'd have reported ${{r2}}\,\text{kN}$. About ${{leak:2}}\,\text{kN}$ of that is the main thrust leaking in. The leak is only a few percent, but it's a few percent of a much larger force.
+```
+
+```problem
+id: two-engines
+level: 3
+params:
+  Fmax: {range: [20, 30], step: 2}
+  u: {choice: [0.5, 0.55, 0.6, 0.65, 0.8, 0.85, 0.9]}
+  l: {range: [0.8, 1.6], step: 0.1}
+  q: {choice: [0.4, 0.5, 0.6, 0.7]}
+derived:
+  F: round(2 * u * Fmax)
+  half: F / 2
+  Fmin: 0.4 * Fmax
+  up: Fmax - half
+  down: half - Fmin
+  room: min(up, down)
+  tau: round(2 * l * room * q, 1)
+  arm: tau / l
+  F1: (F + arm) / 2
+  F2: (F - arm) / 2
+  tmax: 2 * l * room
+require: [room > 1.5, abs(up - down) > 1]
+prompt: |
+  A lander stands on two engines, one on the left and one on the right, each a distance $\ell$ from the center line, both pointing straight down. It has no gimbals. To turn, it runs one engine harder than the other. The flight computer decides on a total thrust $F$ and a torque $\tau$ about the center of gravity, which is on the center line, and counts the torque positive when the left engine is the stronger one.
+steps:
+  - ask: |
+      Which thrust $F_1$ does it have to ask of the left engine?
+    lhs: F_1
+    answer: (F + tau / l) / 2
+    vars: {F: [20, 50], tau: [1, 20], l: [0.6, 2]}
+    symbols: {tau: \tau, l: \ell}
+    catch:
+      - {answer: (F - tau / l) / 2, say: "That's the right-hand engine. Which one is stronger when the torque is positive?"}
+      - {answer: F / 2 + tau / l, say: "One engine goes up and the other comes down by the same amount. How much of the torque does each of the two changes make?"}
+      - {answer: (F + tau) / 2, say: "Check the units. A torque can't be added to a force."}
+      - {answer: tau / l, say: "That's the difference between the two engines. You also know their sum."}
+    hints:
+      - Two unknown thrusts need two equations. One says what they add up to. What does the other say?
+      - A thrust at a distance $\ell$ from the center of gravity makes a torque of $\ell$ times the thrust, and the two engines turn the lander opposite ways.
+    solution: |
+      The two thrusts have to add up to $F$, and their torques, one each way, have to add up to $\tau$:
+
+      $$\begin{bmatrix}1&1\\ \ell&-\ell\end{bmatrix}\begin{bmatrix}F_1\\F_2\end{bmatrix} = \begin{bmatrix}F\\\tau\end{bmatrix}$$
+
+      The determinant is $-2\ell$, so there's one answer for any lander whose engines aren't both on the center line. Divide the second equation by $\ell$ and add it to the first, and $F_2$ is gone: $2F_1 = F + \tau/\ell$, so
+
+      $$F_1 = \frac12\left(F + \frac{\tau}{\ell}\right)$$
+  - ask: |
+      The engines are ${{l}}\,\text{m}$ from the center line. The computer wants ${{F}}\,\text{kN}$ of thrust and ${{tau}}\,\text{kN·m}$ of torque. How hard should the **right-hand** engine push?
+    answer: F2
+    unit: kN
+    solution: |
+      The right-hand engine gives whatever the left one doesn't, which flips the sign of the torque term:
+
+      $$F_2 = \frac12\left(F - \frac{\tau}{\ell}\right) = \frac12\left({{F}} - \frac{ {{tau}} }{ {{l}} }\right) \approx {{F2:4}}\,\text{kN}$$
+  - ask: |
+      Each engine can be throttled anywhere between ${{Fmin}}$ and ${{Fmax}}\,\text{kN}$, and it mustn't be shut off. With the total held at ${{F}}\,\text{kN}$, what's the largest torque the lander has available?
+    answer: tmax
+    unit: kN·m
+    hints:
+      - Start with both engines at half the total. One goes up as the other goes down. Which of them runs out of room first?
+    solution: |
+      With no torque each engine gives ${{half}}\,\text{kN}$. To make a torque, one goes up and the other comes down by the same amount. The one going up has ${{Fmax}} - {{half}} = {{up}}\,\text{kN}$ of room, and the one coming down has ${{half}} - {{Fmin}} = {{down}}\,\text{kN}$. The smaller of the two, ${{room}}\,\text{kN}$, is all they can both do. Each engine's change makes a torque of $\ell$ times that, and the two add:
+
+      $$\tau_{\max} = 2 \times {{l}} \times {{room}} = {{tmax:3}}\,\text{kN·m}$$
+
+      So how well this lander can turn depends on how hard it happens to be braking. Near full throttle or near the lowest throttle there's hardly any torque left, and whoever plans the descent has to stay away from both.
+```
+
+```problem
+id: how-far-to-cant
+level: 3
+params:
+  Fx: {range: [60, 120], step: 10}
+  Fy: {range: [6, 36], step: 2}
+  b1: {choice: [10, 15, 20]}
+  b2: {choice: [35, 40, 45]}
+  lim: {range: [60, 110], step: 5}
+  thin: {int: [1, 24]}
+derived:
+  pa: Fx / (2 * cosd(b1))
+  qa: Fy / (2 * sind(b1))
+  a1: pa + qa
+  a2: pa - qa
+  pb: Fx / (2 * cosd(b2))
+  qb: Fy / (2 * sind(b2))
+  w1: pb + qb
+  w2: pb - qb
+  okn: if(a2 > 0 && a1 < lim, 1, 0)
+  keep: if(okn, 3, if(a2 > 0, 24, if(a1 < lim, 6, 2)))
+  suma: a1 + a2
+  sumb: w1 + w2
+  tot: if(okn, suma, sumb)
+  best: if(okn, b1, b2)
+require: [abs(a2) > 2, abs(a1 - lim) > 2.5, w2 > 2, w1 < lim - 2.5, thin <= keep]
+prompt: |
+  A spacecraft gets two small fixed thrusters at its tail. One will push along a direction $\beta$ to the left of straight ahead and the other $\beta$ to the right. Each can give anything from nothing up to ${{lim}}\,\text{N}$, and each burns propellant in proportion to its thrust.
+
+  The hardest thing they'll be asked to do is a long push of ${{Fx}}\,\text{N}$ straight ahead together with ${{Fy}}\,\text{N}$ to one side. Two mountings have been drawn, one with $\beta = {{b1}}^\circ$ and one with $\beta = {{b2}}^\circ$.
+
+  Choose the one that does the job on less propellant. What do its two thrusters give together, in newtons, during that push?
+answer: tot
+unit: N
+hints:
+  - Work out the two thrusts each mounting needs. Is there anything a thruster can't do?
+  - Take the thrusts as $F_1$ and $F_2$. Straight ahead you get $(F_1 + F_2)\cos\beta$ and sideways $(F_1 - F_2)\sin\beta$.
+solution: |
+  Before asking which mounting is cheaper, ask whether each can do it at all. Call the thrusts $F_1$ and $F_2$. Straight ahead both help, and sideways they work against each other:
+
+  $$\begin{bmatrix}\cos\beta&\cos\beta\\ \sin\beta&-\sin\beta\end{bmatrix}\begin{bmatrix}F_1\\F_2\end{bmatrix} = \begin{bmatrix}{{Fx}}\\{{Fy}}\end{bmatrix} \qquad\Longrightarrow\qquad F_{1,2} = \frac{ {{Fx}} }{2\cos\beta} \pm \frac{ {{Fy}} }{2\sin\beta}$$
+
+  | Mounting | Stronger thruster | Weaker thruster | Together |
+  |:--:|:--:|:--:|:--:|
+  | ${{b1}}^\circ$ | ${{a1:.1f}}\,\text{N}$ | ${{a2:.1f}}\,\text{N}$ | ${{suma:.1f}}\,\text{N}$ |
+  | ${{b2}}^\circ$ | ${{w1:.1f}}\,\text{N}$ | ${{w2:.1f}}\,\text{N}$ | ${{sumb:.1f}}\,\text{N}$ |
+
+  The small angle always needs less thrust in total, because less of it is spent pushing one thruster against the other. But a thruster can't pull, so a negative number rules a mounting out, and so does anything above ${{lim}}\,\text{N}$. Go through the table with that in mind and the mounting to build is the one at ${{best}}^\circ$, with ${{tot:.1f}}\,\text{N}$ in all.
+
+  The sideways force has $\sin\beta$ underneath it. Bring the thrusters close to parallel and a modest push to the side takes a very large difference between them.
+```
+
+```problem
+id: tiny-determinant
+type: self
+level: 2
+prompt: |
+  For a $2{,}000\,\text{kg}$ spacecraft with two fixed thrusters, somebody has written down the matrix that takes the two thrusts, in newtons, to the acceleration they give, in $\text{m/s}^2$:
+
+  $$A = \begin{bmatrix}4\times10^{-4} & -3\times10^{-4}\\ 3\times10^{-4} & 4\times10^{-4}\end{bmatrix}$$
+
+  A colleague's review says: "I get $\det A = 2.5\times10^{-7}$. That's zero for all practical purposes, so the layout is nearly singular, and the thrusters have to be moved."
+
+  Is your colleague right? Write the answer you'd give, and say what you'd look at to decide whether a layout is nearly singular.
+rubric:
+  - The determinant's size depends on the units, so a small number by itself says nothing (in $\text{mm/s}^2$ the same matrix has $\det A = 0.25$)
+  - The two columns are perpendicular, so this is as far from singular as two thrusters can be
+  - Gives a test that doesn't depend on units, such as the angle between the columns, or the determinant compared with the product of the columns' lengths
+solution: |
+  The arithmetic is right: $16\times10^{-8} + 9\times10^{-8} = 2.5\times10^{-7}$. The conclusion isn't. The entries are small because a newton doesn't do much to two metric tons. Write the accelerations in $\text{mm/s}^2$ and every entry is a thousand times larger, so the determinant is a million times larger, 0.25, and the thrusters haven't moved.
+
+  What makes a layout nearly singular is that the two columns point nearly the same way. Here the first column is along $(4, 3)$ and the second along $(-3, 4)$, and their dot product is $-12 + 12 = 0$. The thrusters push at right angles to each other, which is the best two thrusters can do.
+
+  To get that out of the determinant, compare it with the lengths of the columns. Each column is $5\times10^{-4}$ long, and two arrows of that length span an area of at most $(5\times10^{-4})^2 = 2.5\times10^{-7}$. That's what we have, so the ratio is 1. In general the ratio is the sine of the angle between the columns. I'd start to worry if it were 0.1, which is two thrusters within about $6^\circ$ of parallel.
 ```
 
 ```problem

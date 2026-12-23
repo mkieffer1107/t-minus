@@ -2,17 +2,27 @@
 id: eigenvalues
 title: Eigenvalues and Eigenvectors
 summary: The directions that a matrix only stretches, how to find them, and what they tell us about modes, stability and the principal axes of a spinning body.
-minutes: 38
+minutes: 85
 prereqs:
   - linear-algebra
   - complex-numbers
+  - oscillations
 exercises:
   - linear-algebra
+  - oscillations
 objectives:
   - Find the eigenvalues and eigenvectors of a 2×2 matrix
   - Interpret eigenvectors as the natural modes of a system
-  - Diagonalize a matrix and use the result to compute powers
+  - Use diagonalization to find what a matrix does when it's applied many times
   - Explain what complex eigenvalues mean in terms of rotation and oscillation
+practice:
+  - what-is-left
+  - matrix-power
+  - two-boxes
+  - filter-cycles
+  - ring-down
+  - tilted-axis
+  - eigenvalue-list
 terms:
   - eigenvalue
   - eigenvector
@@ -53,9 +63,35 @@ So the matrix $A - \lambda I$ sends a nonzero vector to zero. We saw in [the las
 
 $$\det(A - \lambda I) = 0$$
 
-For a $2\times2$ matrix the determinant is $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$. Subtracting $\lambda I$ takes $\lambda$ off the two diagonal entries, so we multiply out $(a - \lambda)(d - \lambda)$, take away $bc$, and collect the powers of $\lambda$. That gives the [[characteristic-polynomial]]:
+For a $2\times2$ matrix that's one equation for one unknown, and you can write it down.
 
-$$\det\begin{bmatrix}a - \lambda & b\\ c & d - \lambda\end{bmatrix} = (a - \lambda)(d - \lambda) - bc = \lambda^2 - (a + d)\lambda + (ad - bc) = 0$$
+:::think
+Take $A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$. What is $A - \lambda I$, and what's its determinant?
+
+```formula
+lhs: \det(A - \lambda I)
+answer: (a - l) * (d - l) - b * c
+vars: [a, b, c, d, l]
+symbols: {l: \lambda}
+catch:
+  - answer: a * d - b * c - l
+    say: That takes λ off the determinant. It has to come off the matrix first. Which entries does λ times the identity change?
+  - answer: (a - l) * (d - l) - (b - l) * (c - l)
+    say: The identity has zeros off the diagonal, so two of the four entries don't change.
+  - answer: (a - l) * (d - l) + b * c
+    say: Check the sign of the second product in a determinant.
+```
+
+---
+
+Subtracting $\lambda I$ takes $\lambda$ off the two diagonal entries and leaves the others alone. The determinant of a $2\times2$ matrix is the product down the diagonal less the product of the other two:
+
+$$\det\begin{bmatrix}a - \lambda & b\\ c & d - \lambda\end{bmatrix} = (a - \lambda)(d - \lambda) - bc$$
+:::
+
+Multiply out the brackets, collect the powers of $\lambda$, and set the whole thing to zero. That gives the [[characteristic-polynomial]]:
+
+$$(a - \lambda)(d - \lambda) - bc = \lambda^2 - (a + d)\lambda + (ad - bc) = 0$$
 
 Look at the coefficients of this quadratic. The constant term, $ad - bc$, is $\det A$ itself, and $a + d$, the sum of the diagonal entries, has a name of its own, the trace. So the whole thing is built from two numbers you can read off the matrix at a glance.
 
@@ -166,8 +202,15 @@ type: expression
 level: 1
 vars: {a: [-3, 5], b: [-3, 5], c: [-3, 5], d: [-3, 5], l: [-4, 6]}
 prompt: |
-  Write the characteristic polynomial $\det(A - \lambda I)$ of $A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$ as an expression in `a`, `b`, `c`, `d` and `l` (for $\lambda$).
+  Write the characteristic polynomial $\det(A - \lambda I)$ of $A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$.
 answer: (a - l) * (d - l) - b * c
+lhs: \det(A - \lambda I)
+symbols: {l: \lambda}
+catch:
+  - answer: a * d - b * c - l
+    say: λ has to come off the matrix before you take the determinant. Which entries does it change?
+  - answer: (a - l) * (d - l) + b * c
+    say: Check the sign of the second product in a determinant.
 answerTex: (a - \lambda)(d - \lambda) - bc
 solution: |
   Subtracting $\lambda I$ takes $\lambda$ off the two diagonal entries, so $A - \lambda I = \begin{bmatrix}a - \lambda & b\\ c & d - \lambda\end{bmatrix}$. The determinant of a $2\times2$ matrix is (top-left)(bottom-right) $-$ (top-right)(bottom-left), which here is $(a - \lambda)(d - \lambda) - bc$. Multiplied out, that's $\lambda^2 - (a+d)\lambda + (ad - bc)$.
@@ -189,11 +232,36 @@ Read it from right to left, the order in which the three act on a vector. $P^{-1
 
 That pays off in powers. Write $A^n$ as $n$ copies of $P\Lambda P^{-1}$ in a row, $A^n = P\Lambda P^{-1}P\Lambda P^{-1}\cdots = P\Lambda^nP^{-1}$, because every $P^{-1}P$ where two copies meet is the identity and drops out. And $\Lambda^n$ is easy, since a diagonal matrix is raised to a power by raising each eigenvalue to it. A hundred matrix multiplications have become two numbers raised to the hundredth power.
 
-In a small case we can do it by eye. For our $A = \begin{bmatrix}2&1\\1&2\end{bmatrix}$, write $(1, 0) = \tfrac12(1,1) + \tfrac12(1,-1)$, which is the job $P^{-1}$ would do. Each application of $A$ multiplies the first piece by 3 and the second by $1$, so after $n$ of them
+In a small case we can do it by eye. Take our $A = \begin{bmatrix}2&1\\1&2\end{bmatrix}$ and apply it $n$ times to $(1, 0)$. That vector isn't an eigenvector, but it's a sum of two, $(1, 0) = \tfrac12(1,1) + \tfrac12(1,-1)$, and splitting it up like this is the job $P^{-1}$ would do. The eigenvalues are 3 for $(1, 1)$ and 1 for $(1, -1)$.
+
+:::think
+What's the first component of $A^n(1, 0)$?
+
+```formula
+lhs: \text{first component}
+answer: (3^n + 1) / 2
+vars: [n]
+catch:
+  - answer: 3^n
+    say: Only half of the vector is the piece that gets multiplied by 3. What happens to the other half?
+  - answer: (3^n - 1) / 2
+    say: That's the second component. Look at the signs in the two pieces.
+  - answer: 3^n / 2
+    say: You've left out the other piece. It doesn't grow, but it doesn't go away.
+  - answer: 3^n + 1
+    say: Each piece came with a half in front.
+```
+
+---
+
+Each application of $A$ multiplies the first piece by 3 and the second by 1, so after $n$ of them
 
 $$A^n\begin{bmatrix}1\\0\end{bmatrix} = \tfrac12\,3^n\begin{bmatrix}1\\1\end{bmatrix} + \tfrac12\begin{bmatrix}1\\-1\end{bmatrix}$$
 
-For $n = 5$, $3^5 = 243$ and this is $\tfrac12(243 + 1,\ 243 - 1) = \tfrac12(244, 242) = (122, 121)$. Here's the slow way, multiplying by $A$ five times, to check:
+and the first component is $\tfrac12(3^n + 1)$.
+:::
+
+For $n = 5$, $3^5 = 243$ and the whole vector is $\tfrac12(243 + 1,\ 243 - 1) = \tfrac12(244, 242) = (122, 121)$. Here's the slow way, multiplying by $A$ five times, to check:
 
 | $n$ | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -229,6 +297,49 @@ solution: |
   $$A^{ {{n}} }\begin{bmatrix}1\\0\end{bmatrix} = \tfrac12\,{{s}}^{ {{n}} }\begin{bmatrix}1\\1\end{bmatrix} + \tfrac12\,{{dd}}^{ {{n}} }\begin{bmatrix}1\\-1\end{bmatrix}$$
 
   The first component is $\tfrac12({{s}}^{ {{n}} } + {{dd}}^{ {{n}} }) = {{v1}}$, and the second is ${{v2}}$.
+```
+
+```problem
+id: filter-cycles
+level: 2
+params:
+  s: {choice: [0.9, 0.92, 0.94, 0.95, 0.96]}
+  g: {choice: [0.2, 0.3, 0.4, 0.5]}
+  e0: {range: [20, 80], step: 10}
+  lim: {choice: [0.5, 1, 2]}
+  rate: {choice: [10, 20, 50]}
+derived:
+  p: (s + g) / 2
+  q: (s - g) / 2
+  half: e0 / 2
+  r: lim / half
+  n: ln(r) / ln(s)
+  t: n / rate
+require: n > 30
+prompt: |
+  A lander's navigation filter works out its height and its sideways position together. Every time it takes in a new measurement, the errors in the two, $e_1$ and $e_2$, shrink and mix a little:
+
+  $$\begin{bmatrix}e_1\\e_2\end{bmatrix}_{\text{new}} = \begin{bmatrix}{{p}}&{{q}}\\{{q}}&{{p}}\end{bmatrix}\begin{bmatrix}e_1\\e_2\end{bmatrix}$$
+
+  It does this ${{rate}}$ times a second. When the radar locks on, the height is wrong by ${{e0}}\,\text{m}$ and the sideways position is right. How long does it take until the error in height is down to ${{lim}}\,\text{m}$?
+answer: t
+unit: s
+tolerance: 0.04
+hints:
+  - You could multiply by the matrix again and again, but there's a shorter way. Which pairs of errors only shrink, without mixing?
+  - $(1, 1)$ and $(1, -1)$ do. Split the starting error into those two. Which of the two pieces is still there after a while?
+solution: |
+  The same matrix is applied over and over, so find the directions it only stretches. It has equal entries on the diagonal and equal entries off it, so those are $(1, 1)$ and $(1, -1)$ again, with eigenvalues ${{p}} + {{q}} = {{s}}$ and ${{p}} - {{q}} = {{g}}$.
+
+  The starting error is $({{e0}}, 0)$, which is ${{half}}\,(1, 1) + {{half}}\,(1, -1)$. After $n$ cycles the height is wrong by
+
+  $$e_1 = {{half}} \times {{s}}^n + {{half}} \times {{g}}^n$$
+
+  The second piece dies almost at once, so after ten cycles only the first one matters. Set it equal to ${{lim}}\,\text{m}$ and take logarithms:
+
+  $${{s}}^n = \frac{ {{lim}} }{ {{half}} } \qquad\Longrightarrow\qquad n = \frac{\ln({{lim}}/{{half}})}{\ln {{s}} } \approx {{n:3}}$$
+
+  At ${{rate}}$ cycles a second that takes ${{t:3}}\,\text{s}$. Notice what the errors look like by then. The sideways position, which was right to begin with, is now wrong by as much as the height.
 ```
 
 ## Eigenvalues and modes
@@ -292,6 +403,131 @@ solution: |
   $$\tau = \frac{1}{|\lambda|} = \frac{1}{ {{a}} - {{b}} } = {{tau:3}}\,\text{min}$$
 ```
 
+```problem
+id: what-is-left
+level: 1
+params:
+  a: {int: [2, 6]}
+  d: {int: [2, 7]}
+  b: {int: [1, 3]}
+  c: {int: [1, 3]}
+derived:
+  tr: a + d
+  dt: a * d - b * c
+  disc: tr^2 - 4 * dt
+  ls: (-tr + sqrt(disc)) / 2
+  lf: (-tr - sqrt(disc)) / 2
+  m: (ls + a) / b
+  chk: c / (ls + d)
+  num: ls + a
+require: [dt > 0.5, ls < -0.4, ls - lf > 2, m > 0.3, m < 3, abs(m - 1) > 0.08, a != d, a > b, d > c]
+prompt: |
+  This one is half done, and you finish it.
+
+  A battery and the electronics next to it both lose heat to a cold plate, and they pass heat to each other. The temperatures above the plate, $x_1$ for the battery and $x_2$ for the electronics, obey, with time in hours,
+
+  $$\dot{\mathbf x} = \begin{bmatrix}-{{a}}&{{b}}\\{{c}}&-{{d}}\end{bmatrix}\mathbf x$$
+
+  Everything is switched off while the two are at different temperatures. A few hours later both are still very slightly warmer than the plate. What's the ratio $x_2/x_1$ by then?
+
+  **First,** the eigenvalues. The trace is $-{{tr}}$ and the determinant is ${{dt}}$, so $\lambda^2 + {{tr}}\lambda + {{dt}} = 0$, which gives $\lambda = {{ls}}$ and $\lambda = {{lf}}$ per hour.
+
+  **Second,** the solution is a sum of two modes, $c_1e^{ {{ls:4}}\,t}\,\mathbf v_1 + c_2e^{ {{lf:4}}\,t}\,\mathbf v_2$.
+
+  **Third,** decide which mode is still there after a few hours, and find its shape.
+answer: m
+tolerance: 0.03
+hints:
+  - The mode with the more negative eigenvalue dies first. So the ratio you want belongs to $\lambda = {{ls}}$.
+  - Put $\mathbf v = (1, m)$ into the first row of $(A - \lambda I)\mathbf v = \mathbf 0$.
+solution: |
+  Compare the two exponentials. The one with ${{lf:4}}$ dies away faster, so after a few hours only the mode with $\lambda = {{ls}}$ is left, and the temperatures have the ratio of its eigenvector, whatever they were at the start.
+
+  Write that eigenvector as $(1, m)$ and use the first row of $(A - \lambda I)\mathbf v = \mathbf 0$:
+
+  $$(-{{a}} - \lambda) + {{b}}\,m = 0 \qquad\Longrightarrow\qquad m = \frac{ {{a}} + ({{ls}}) }{ {{b}} } \approx {{m:3}}$$
+
+  The second row has to agree: $m = {{c}}/({{d}} + ({{ls}})) \approx {{chk:3}}$. It does. From then on both cool with the same time constant and keep this ratio.
+```
+
+```problem
+id: two-boxes
+level: 3
+params:
+  m: {range: [8, 20], step: 2}
+  k: {range: [200, 600], step: 50}
+  s: {range: [100, 400], step: 50}
+  fp: {choice: [40, 50, 60]}
+derived:
+  k2: k + 2 * s
+  w1: sqrt(1000 * k / m)
+  f1: w1 / (2 * pi)
+  w2: sqrt(1000 * k2 / m)
+  f2: w2 / (2 * pi)
+  ft: 1.2 * fp
+  wt: 2 * pi * ft
+  kt: m * wt^2 / 1000
+  need: (kt - k) / 2
+require: [f1 < 0.8 * fp, f2 > 0.84 * fp, f2 < 1.12 * fp, f2 > f1 * 1.15, need > s * 1.1]
+prompt: |
+  Two identical avionics boxes, each of mass $m$, sit side by side on a panel. Each stands on its own bracket, which acts as a spring of stiffness $k$, and a cross brace of stiffness $s$ ties one box to the other. With $x_1$ and $x_2$ for how far each has moved,
+
+  $$m\ddot x_1 = -kx_1 - s\,(x_1 - x_2), \qquad m\ddot x_2 = -kx_2 - s\,(x_2 - x_1)$$
+
+  or, with both in one vector,
+
+  $$m\ddot{\mathbf x} = -\begin{bmatrix}k+s&-s\\-s&k+s\end{bmatrix}\mathbf x$$
+steps:
+  - ask: |
+      The pair can vibrate in two ways, each at its own frequency. Find the angular frequency of the **faster** one.
+    lhs: \omega
+    answer: sqrt((k + 2 * s) / m)
+    vars: {k: [200, 600], s: [100, 400], m: [5, 20]}
+    catch:
+      - {answer: sqrt(k / m), say: "That's the other one, where the boxes move together and the brace isn't stretched."}
+      - {answer: sqrt((k + s) / m), say: "That would be right if one box were held still. When the boxes move opposite ways, how much is the brace stretched?"}
+      - {answer: (k + 2 * s) / m, say: "That's the square of it. Check the units."}
+      - {answer: sqrt(k + 2 * s), say: "You have the eigenvalue of the stiffness matrix. The mass comes in too."}
+    hints:
+      - Try a fixed shape that swings, $\mathbf x = \mathbf v\cos\omega t$. What does the equation turn into?
+      - You know the eigenvectors of a matrix with this pattern without calculating anything.
+    solution: |
+      Try a shape that keeps its proportions and swings, $\mathbf x = \mathbf v\cos\omega t$. Two derivatives bring down $-\omega^2$, and what's left is an eigenvalue problem for the stiffness matrix, call it $K$:
+
+      $$K\mathbf v = m\omega^2\,\mathbf v$$
+
+      The matrix has the pattern of our symmetric one, so the eigenvectors are $(1, 1)$ and $(1, -1)$. For $(1, 1)$ the first row gives $k + s - s = k$: the boxes move together and the brace does nothing. For $(1, -1)$ it gives $k + s + s = k + 2s$. So
+
+      $$\omega_1 = \sqrt{\frac km}, \qquad \omega_2 = \sqrt{\frac{k + 2s}{m}}$$
+
+      and the second is the faster.
+  - ask: |
+      Each box is ${{m}}\,\text{kg}$, each bracket ${{k}}\,\text{kN/m}$ and the brace ${{s}}\,\text{kN/m}$. What's that faster frequency, in hertz?
+    answer: f2
+    unit: Hz
+    hints:
+      - The stiffnesses are in kilonewtons per meter, and $\omega$ is in radians per second.
+    solution: |
+      $$f_2 = \frac{1}{2\pi}\sqrt{\frac{({{k}} + 2 \times {{s}}) \times 1{,}000}{ {{m}} }} = {{f2:3}}\,\text{Hz}$$
+
+      The slower one, with the boxes in step, is at ${{f1:3}}\,\text{Hz}$.
+  - ask: |
+      A coolant pump on the same panel runs at ${{fp}}\,\text{Hz}$. The rule is that no natural frequency may come within 20% of it. The brackets can't be changed, but the brace can. What's the smallest stiffness, in kN/m, that would put the faster frequency safely above the pump's?
+    answer: need
+    unit: kN/m
+    tolerance: 0.03
+    hints:
+      - Twenty percent above ${{fp}}\,\text{Hz}$ is ${{ft}}\,\text{Hz}$.
+    solution: |
+      The slower mode, at ${{f1:3}}\,\text{Hz}$, is well below the pump, and the brace doesn't affect it. The faster one has to be at ${{ft}}\,\text{Hz}$ or more. Turn its formula around:
+
+      $$k + 2s = m\,(2\pi f)^2 = {{m}} \times (2\pi \times {{ft}})^2 \approx {{kt:4}} \times 10^3\,\text{N/m}$$
+
+      $$s = \frac{ {{kt:4}} - {{k}} }{2} \approx {{need:3}}\,\text{kN/m}$$
+
+      A brace that stiff has a mass of its own, which we've left out. The other way to go is to soften the brace until both frequencies are well below the pump, and then it gets lighter instead of heavier.
+```
+
 ## What the eigenvalues say: decay, growth, oscillation
 
 Each mode goes as $e^{\lambda t}$, the function [the first-order lesson](lesson:first-order-odes) takes apart properly, so how a mode behaves is all in its eigenvalue. A **real, negative** $\lambda$ gives decay, with [[time-constant|time constant]] $\tau = -1/\lambda$, as in the thermal example. A **real, positive** $\lambda$ gives exponential growth, and the system is unstable.
@@ -315,6 +551,31 @@ $\dot{\mathbf x} = A\mathbf x$ returns to zero from any starting state if and on
 The $2\times2$ form comes from the sum and product, $\lambda_1 + \lambda_2 = \operatorname{tr}A$ and $\lambda_1\lambda_2 = \det A$. If the eigenvalues are real, $\det A > 0$ says they have the same sign and $\operatorname{tr}A < 0$ says that sign is minus. If they're a complex pair $\sigma \pm j\omega$, their product $\sigma^2 + \omega^2$ is positive anyway, and their sum is $2\sigma$, so a negative trace is exactly a negative real part.
 
 You've met one case of this before. A mass on a spring with a damper, with $m = 1$, obeys $\ddot x + c\dot x + kx = 0$. Give the velocity its own name, $v = \dot x$, and the one second-order equation becomes two first-order ones, $\dot x = v$ and $\dot v = -kx - cv$, or $\frac{d}{dt}(x, v) = \begin{bmatrix}0&1\\-k&-c\end{bmatrix}(x, v)$. That matrix has trace $-c$ and determinant $k$, so its characteristic polynomial is $\lambda^2 + c\lambda + k = 0$, the characteristic equation of a [second-order ODE](lesson:second-order-odes), which gets a lesson of its own shortly. Complex roots mean oscillation, and the sign of $c$ decides whether the oscillation dies away.
+
+:::think
+Say the damping is light, so the mass rings. At what angular frequency does it swing? Get it from the eigenvalues.
+
+```formula
+lhs: \omega
+answer: sqrt(k - c^2 / 4)
+vars: [k, c]
+catch:
+  - answer: sqrt(k)
+    say: That's the frequency with no damping at all. What does the formula for the roots of a quadratic say when c isn't zero?
+  - answer: sqrt(4 * k - c^2)
+    say: Nearly. In the formula for the roots, everything is divided by 2.
+  - answer: c / 2
+    say: That's the size of the real part, and it says how fast the ringing dies away.
+```
+
+---
+
+The roots of $\lambda^2 + c\lambda + k = 0$ are
+
+$$\lambda = -\frac c2 \pm \sqrt{\frac{c^2}{4} - k} = -\frac c2 \pm j\sqrt{k - \frac{c^2}{4}}$$
+
+where I've turned the root around because light damping means $c^2/4 < k$. The imaginary part is the frequency, $\omega = \sqrt{k - c^2/4}$. With $c = 0$ it's $\sqrt k$, the $\sqrt{k/m}$ of [oscillations](lesson:oscillations) with $m = 1$, and damping makes it a little slower. The real part, $-c/2$, is the rate at which the swings die away.
+:::
 
 ```problem
 id: oscillation-frequency
@@ -359,6 +620,99 @@ solution: |
   The solution is a sum of modes $e^{\lambda t}\mathbf v$, one for each eigenvalue, so it dies away only if every mode does. A real $\lambda$ gives $e^{\lambda t}$, which decays when $\lambda < 0$. A complex pair $\sigma \pm j\omega$ gives two modes that combine into a sinusoid at $\omega$ inside an envelope $e^{\sigma t}$, which decays when $\sigma < 0$. Either way the real part decides, and a single mode with a positive real part is enough to make the whole response grow.
 
   With eigenvalues $-0.5 \pm 3j$, a disturbance sets off a sinusoid at $\omega = 3\,\text{rad/s}$, which is a period of $2\pi/3$, about $2.1\,\text{s}$, inside a decaying envelope $e^{-0.5t}$. How quickly it decays is set by the real part. The envelope's time constant is $1/0.5 = 2\,\text{s}$, so the oscillation stays visible for roughly five time constants, about $10\,\text{s}$, and then it's gone.
+```
+
+```problem
+id: ring-down
+level: 3
+cases:
+  - {kf: 1, stiff: 0, verdict: "The spring is as good as it ever was. The slower ringing comes from the damper, which is dragging much harder than before, so I'd look for thickened oil or a seal that rubs."}
+  - {kf: 1, stiff: 0, verdict: "The spring is as good as it ever was, and the damper has become much stiffer to move. I'd take the damper apart and leave the spring alone."}
+  - {kf: 0.8, stiff: 1, verdict: "So it has lost stiffness, and I'd look for a crack before anybody jumps on it again."}
+  - {kf: 0.85, stiff: 1, verdict: "So it has lost stiffness, and I'd look for a crack before anybody jumps on it again."}
+params:
+  m: {range: [300, 600], step: 50}
+  f0: {range: [2, 4], step: 0.2}
+  z0: {choice: [0.1, 0.12, 0.15]}
+  z1: {choice: [0.4, 0.45, 0.5]}
+derived:
+  wn: 2 * pi * f0
+  wnb: wn * sqrt(kf)
+  sa: z0 * wn
+  sb: if(stiff, sa, z1 * wn)
+  fa: round(wn * sqrt(1 - z0^2) / (2 * pi), 2)
+  fb: round(sqrt(wnb^2 - sb^2) / (2 * pi), 2)
+  ta: round(ln(2) / sa, 3)
+  tb: round(ln(2) / sb, 3)
+  Sa: ln(2) / ta
+  Sb: ln(2) / tb
+  Wa: 2 * pi * fa
+  Wb: 2 * pi * fb
+  Ka: Sa^2 + Wa^2
+  Kb: Sb^2 + Wb^2
+  loss: 100 * (1 - Kb / Ka)
+  ans: stiff * loss
+prompt: |
+  Each leg of a lander has a spring and a damper in it, and carries ${{m}}\,\text{kg}$. To check a leg you push it down, let go, and record how the lander's corner bobs up and down as it settles. Here is one leg before and after a hard landing test:
+
+  | | Before | After |
+  |:--|:--:|:--:|
+  | Frequency of the bobbing | ${{fa:.2f}}\,\text{Hz}$ | ${{fb:.2f}}\,\text{Hz}$ |
+  | Time for the swings to fall to half, from a curve fitted to the record | ${{ta:.3f}}\,\text{s}$ | ${{tb:.3f}}\,\text{s}$ |
+
+  The technician points at the lower frequency and says the spring must be cracked. By what percentage has the stiffness of the spring gone down? (If you find it hasn't changed, answer 0. The leg obeys $m\ddot x + c\dot x + kx = 0$.)
+answer: ans
+unit: "%"
+abs: 2.5
+hints:
+  - A bob that swings and dies away is a pair of eigenvalues $\sigma \pm j\omega$. Each row of the table gives you one of the two numbers.
+  - The product of the two eigenvalues is the determinant. What's the determinant of this system in terms of $k$ and $m$?
+solution: |
+  The lower frequency could have two causes. A softer spring swings more slowly, but so does the same spring with a stronger damper. The frequency can't tell them apart, so we need the second row of the table as well.
+
+  Divide the equation by $m$, and the matrix has trace $-c/m$ and determinant $k/m$. The eigenvalues are $\sigma \pm j\omega$, and their product is the determinant:
+
+  $$\frac km = \sigma^2 + \omega^2$$
+
+  The record gives both. The envelope $e^{\sigma t}$ falls to half in a time $\ln 2/|\sigma|$, and $\omega = 2\pi f$.
+
+  Before: $|\sigma| = \ln 2/{{ta:.3f}} = {{Sa:4}}\,\text{s}^{-1}$ and $\omega = {{Wa:4}}\,\text{rad/s}$, so $k/m \approx {{Ka:4}}\,\text{s}^{-2}$.
+
+  After: $|\sigma| = \ln 2/{{tb:.3f}} = {{Sb:4}}\,\text{s}^{-1}$ and $\omega = {{Wb:4}}\,\text{rad/s}$, so $k/m \approx {{Kb:4}}\,\text{s}^{-2}$.
+
+  The mass hasn't changed, so the stiffness is down by ${{ans:.0f}}\,\%$. {{verdict}}
+```
+
+```problem
+id: eigenvalue-list
+type: self
+level: 2
+prompt: |
+  The program that analyzes a launch vehicle's upper stage prints the eigenvalues of $\dot{\mathbf x} = A\mathbf x$ for the stage under its autopilot, in $1/\text{s}$:
+
+  | Eigenvalues |
+  |:--:|
+  | $-12$ |
+  | $-3 \pm 4j$ |
+  | $-0.05 \pm 2j$ |
+  | $+0.004$ |
+
+  A colleague says: "There's one positive one, but it's tiny. The one to worry about is $-12$, because it's by far the largest."
+
+  The engine burns for 150 s, and after that the stage coasts for an hour with the same autopilot running. Write what you'd tell your colleague. For each of the four, say what a disturbance would look like in the flight data, and then say what has to be fixed.
+rubric:
+  - The $-12$ is the most harmless of all, because it's gone in a fraction of a second
+  - The $+0.004$ grows, by a factor of about 1.8 over the burn but without any useful limit over an hour (about $e^{14}$), so it has to be fixed for the coast
+  - The $-0.05 \pm 2j$ is stable but rings for a long time, with a period of about 3 s and a time constant of 20 s
+  - The real part decides whether a mode dies away, and how fast, and the size of the eigenvalue doesn't
+solution: |
+  Each eigenvalue is a mode that goes as $e^{\lambda t}$, so take them one at a time.
+
+  The $-12$ has a time constant of $1/12$ of a second. Whatever sets it off, it's gone before anyone sees it, and it's the last one I'd worry about. The pair $-3 \pm 4j$ dies with a time constant of a third of a second while it would take $2\pi/4 \approx 1.6$ seconds to swing once, so it shows up as one quick lurch and no more.
+
+  The pair $-0.05 \pm 2j$ is stable, but only just. It swings once every $2\pi/2 \approx 3.1$ seconds and its envelope has a time constant of 20 seconds, so every bump leaves the stage rocking for about a minute. If something shakes the stage near that frequency, sloshing propellant for example, it'll build up. I'd want more damping there.
+
+  The $+0.004$ grows. Over the 150 s of the burn a disturbance is multiplied by $e^{0.6} \approx 1.8$, and you could live with that. Over an hour it would be $e^{0.004 \times 3{,}600} = e^{14.4}$, which is about two million, and long before that the stage has turned around. So this is the one that has to be fixed before the coast. Small only means slow, and here there's an hour for it.
 ```
 
 ## Principal axes: eigenvectors of symmetric matrices
@@ -420,3 +774,50 @@ solution: |
 - The real parts of the eigenvalues set decay or growth ($\tau = -1/\operatorname{Re}\lambda$), and the imaginary parts set oscillation. The system is stable when every real part is negative.
 - Symmetric matrices, such as the inertia matrix, have real eigenvalues and perpendicular eigenvectors, which for inertia are the principal moments and principal axes.
 :::
+
+```problem
+id: tilted-axis
+level: 3
+params:
+  Ix: {range: [120, 200], step: 10}
+  gap: {range: [20, 60], step: 5}
+  P: {range: [0.4, 3.2], step: 0.2}
+  lim: {choice: [1, 1.5, 2]}
+derived:
+  Iy: Ix - gap
+  two: 2 * P / gap
+  th: deg(atan(two)) / 2
+  mean: (Ix + Iy) / 2
+  rad2: (gap / 2)^2 + P^2
+  lam: mean + sqrt(rad2)
+  lamd: lam - Ix
+  slope: lamd / P
+  over: th - lim
+require: [abs(over) > 0.3, th < 5]
+prompt: |
+  A satellite will be spun up about its $x$-axis, the axis its antenna is lined up with, and then left to spin freely. A machine that measures the mass properties gives, for the plane of $x$ and $y$,
+
+  $$I = \begin{bmatrix}{{Ix}}&{{P}}\\{{P}}&{{Iy}}\end{bmatrix}\ \text{kg·m}^2$$
+
+  Everything about the third axis is as it should be. Left to itself, a body spins steadily only about a principal axis, so if that axis is tilted from $x$ the antenna will sweep around a cone. The antenna can stand a tilt of ${{lim}}^\circ$ and no more.
+
+  By how many degrees is this satellite over the limit? Make it negative if it's inside. If it's over, somebody will have to bolt on balance weights.
+answer: over
+unit: °
+abs: 0.12
+hints:
+  - Which direction does this matrix only stretch? You want the one that's close to $x$.
+  - With the larger eigenvalue in hand, an eigenvector $(1, m)$ points at an angle $\arctan m$ from the $x$-axis. Keep enough figures, because $\lambda$ is very close to ${{Ix}}$.
+solution: |
+  The principal axes are the eigenvectors of $I$, and the one near $x$ belongs to the larger eigenvalue. Half the trace is ${{mean}}$, so
+
+  $$\lambda = {{mean}} + \sqrt{\left(\frac{ {{Ix}} - {{Iy}} }{2}\right)^2 + {{P}}^2} \approx {{lam:.3f}}\,\text{kg·m}^2$$
+
+  which is only ${{lamd:3}}$ more than the ${{Ix}}$ in the corner of the matrix. Put $(1, m)$ into the first row of $(I - \lambda I_d)\mathbf v = \mathbf 0$ and
+
+  $$m = \frac{\lambda - {{Ix}} }{ {{P}} } = \frac{ {{lamd:3}} }{ {{P}} } \approx {{slope:2}}$$
+
+  which is an angle of about ${{th:.2f}}^\circ$. Against a limit of ${{lim}}^\circ$ that's ${{over:.2f}}^\circ$ over, or inside if it's negative.
+
+  When the tilt is small there's a quicker way. The second row says ${{P}} + ({{Iy}} - \lambda)\,m = 0$, and $\lambda$ is very nearly ${{Ix}}$, so the tilt in radians is about ${{P}}/({{Ix}} - {{Iy}})$, the product of inertia over the difference of the moments. A satellite that's nearly as easy to spin about one axis as the other gets a large tilt from a very small imbalance.
+```

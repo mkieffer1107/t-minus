@@ -2,19 +2,28 @@
 id: interplanetary
 title: "Interplanetary Transfers: Patched Conics"
 summary: How a trajectory from one planet to another is built from three two-body problems (a departure hyperbola, an ellipse around the Sun and an arrival hyperbola), and when such a trajectory can be flown.
-minutes: 37
+minutes: 100
 prereqs:
   - oberth-plane-changes
   - keplers-equation
 exercises:
   - orbital-maneuvers
-  - oberth-plane-changes
   - vis-viva
+  - oberth-plane-changes
+  - rocket-equation
 objectives:
-  - Find a planet's sphere of influence and split a trip into the three pieces of a patched conic
-  - Compute a heliocentric Hohmann transfer and its $v_\infty$ at each end
-  - Compute the departure burn from a parking orbit and explain the saving from the Oberth effect
-  - Explain the phase angle and the synodic period, and why Mars launch windows come every 26 months
+  - Find a body's sphere of influence, and split a trip into the three pieces of a patched conic
+  - Compute a heliocentric Hohmann transfer, its $v_\infty$ at each end, and the burn that captures the spacecraft
+  - Compute the departure burn from a parking orbit, what a given stage can send, and why it pays to burn deep in the well
+  - Work out from the phase angle and the synodic period when the next launch window comes
+practice:
+  - finish-the-arrival
+  - hohmann-vinf
+  - orbit-an-asteroid
+  - next-window
+  - room-on-the-stage
+  - stopped-early
+  - station-up-high
 terms:
   - patched-conics
   - sphere-of-influence
@@ -58,13 +67,36 @@ Near the planet that's tiny, and it grows quickly, as $r^3$, as we move out. Far
 
 $$\frac{Gm/r^2}{GM/a^2} = \frac{m}{M}\left(\frac{a}{r}\right)^2$$
 
-and that one is large near the planet and dies away as $1/r^2$. One error grows with distance and the other shrinks, so somewhere they cross, and that's where we switch. Set them equal,
+and that one is large near the planet and dies away as $1/r^2$. One error grows with distance and the other shrinks, so somewhere they cross, and that's where we switch.
+
+:::think
+Find the distance from the planet where the two errors are equal.
+
+```formula
+lhs: r_\text{SOI}
+answer: a * (m / M)^(2/5)
+vars: [a, m, M]
+catch:
+  - answer: a * (m / M)^(1/2)
+    say: That's where the two pulls are equal. Set the two errors equal instead.
+  - answer: a * (M / m)^(2/5)
+    say: That's farther from the planet than the Sun is. Check which mass went on top.
+  - answer: a * (m / M)^(1/3)
+    say: That's where the first error reaches 1. Set it equal to the second one.
+  - answer: a * (m / M)^(2/3)
+    say: Collect the powers of r again. There are three on one side, and two come over from the other.
+```
+
+---
+
+Set them equal,
 
 $$\frac{M}{m}\left(\frac{r}{a}\right)^3 = \frac{m}{M}\left(\frac{a}{r}\right)^2$$
 
 and multiply both sides by $(m/M)(r/a)^2$, which gathers every $r/a$ on the left and every mass ratio on the right: $(r/a)^5 = (m/M)^2$. Take the fifth root and multiply by $a$:
 
 $$r_\text{SOI} \approx a\left(\frac{m}{M}\right)^{2/5}$$
+:::
 
 The odd power is the fifth root of a square, and the fifth root is there because the two errors run in opposite directions, one as $r^3$ and the other as $r^{-2}$.
 
@@ -103,6 +135,51 @@ solution: |
   That sounds like a long way, but it's only ${{frac:2}}\,\%$ of the planet's distance from the Sun, and that's why the heliocentric leg can be treated as running from the center of one planet to the center of the other.
 ```
 
+```problem
+id: orbit-an-asteroid
+level: 2
+params:
+  D: {range: [2, 16], step: 1}
+  rho: {range: [1500, 2700], step: 100}
+  aa: {range: [1.4, 3.0], step: 0.1}
+derived:
+  Rm: 500 * D
+  m: 4 / 3 * pi * Rm^3 * rho
+  ratio: m / 1.989e30
+  soi: aa * 1.496e8 * ratio^0.4
+  r: soi / 2
+  rm: r * 1000
+  gm: 6.674e-11 * m
+  T: 2 * pi * sqrt(rm^3 / gm)
+  days: T / 86400
+  Rk: D / 2
+require: r > 1.5 * Rk
+prompt: |
+  A mission is going to a small asteroid and wants to go into orbit around it. The asteroid is a rough ball about ${{D}}\,\text{km}$ across. From its color people guess that it's made of rock with a density of about ${{rho}}\,\text{kg/m}^3$. It goes around the Sun at ${{aa}}\,\text{AU}$.
+
+  To be safe, the mission's rule is that the orbit may reach out to half the distance at which the Sun takes over, and no farther. How many days does one lap take in the widest circular orbit they're allowed? (The Sun's mass is $1.989\times10^{30}\,\text{kg}$, $G = 6.674\times10^{-11}\,\text{N\,m}^2/\text{kg}^2$ and $1\,\text{AU} = 1.496\times10^8\,\text{km}$.)
+answer: days
+unit: days
+tolerance: 0.04
+hints:
+  - You need the asteroid's mass first, and you have what it takes to estimate it.
+  - The distance at which the Sun takes over is the sphere of influence.
+solution: |
+  Everything here depends on the asteroid's mass. It's a ball of radius ${{Rm:int}}\,\text{m}$, so
+
+  $$m = \tfrac43\pi \times {{Rm:int}}^3 \times {{rho}} \approx {{m:e3}}\,\text{kg}$$
+
+  which is ${{ratio:e3}}$ of the Sun's. The Sun takes over at the edge of the sphere of influence,
+
+  $$r_\text{SOI} = a\left(\frac mM\right)^{2/5} = {{aa}} \times 1.496\times10^8 \times ({{ratio:e3}})^{0.4} \approx {{soi:4}}\,\text{km}$$
+
+  so the widest orbit allowed has a radius of ${{r:4}}\,\text{km}$. Kepler's third law, with that radius in meters and $Gm = {{gm:4}}\,\text{m}^3/\text{s}^2$, gives
+
+  $$T = 2\pi\sqrt{\frac{r^3}{Gm}} \approx {{T:e3}}\,\text{s} = {{days:3}}\,\text{days}$$
+
+  The radius is measured from the middle of the asteroid, whose surface is at ${{Rk}}\,\text{km}$. For a small spacecraft with big solar panels I'd stay well inside this, because the pressure of sunlight pulls at it too, and our rule doesn't know about that.
+```
+
 ## Three two-body problems in a row
 
 With the boundaries drawn, the trip to Mars comes apart into three two-body problems, each of a kind we already know how to solve. This is the method of [[patched-conics]], and the figure shows the pieces. First there's a [[departure-hyperbola]] around the Earth, from the burn in the parking orbit out to the edge of the sphere of influence. Then a [[heliocentric-orbit]], an ellipse around the Sun, from the Earth's orbit out to that of Mars. Last comes a hyperbola around Mars, which ends in a [[capture-burn]] into orbit or in a landing.
@@ -136,7 +213,9 @@ We want the spacecraft's $v_\infty$ when it leaves the Earth and when it reaches
 
 ---
 
-First the ellipse. It reaches from the Earth's orbit on one side of the Sun to the orbit of Mars on the other, so its long axis is $r_E + r_M$ and its semi-major axis is half of that: $a_t = (r_E + r_M)/2 = 1.888\times10^8\,\text{km}$, or 1.262 AU.
+We need the planets' speeds and the spacecraft's, and vis-viva gives them all once we know how big the ellipse is.
+
+So first the ellipse. It reaches from the Earth's orbit on one side of the Sun to the orbit of Mars on the other, so its long axis is $r_E + r_M$ and its semi-major axis is half of that: $a_t = (r_E + r_M)/2 = 1.888\times10^8\,\text{km}$, or 1.262 AU.
 
 Now the Earth end, where the spacecraft is at perihelion. The Earth itself goes around at its circular speed, $\sqrt{\mu_\odot/r_E} = 29.78\,\text{km/s}$. The transfer ellipse, at the same radius, needs
 
@@ -200,11 +279,37 @@ solution: |
 
 So the spacecraft has to leave the Earth's sphere of influence with 2.94 km/s to spare. You might expect that to be the size of the burn, and it isn't. The spacecraft starts in a parking orbit 400 km up, already moving at 7.67 km/s, and it needs a hyperbola that comes out at 2.94 km/s.
 
-The energy connects the speed at the burn with the speed far away. Once the engine is off, the energy per kilogram, $v^2/2 - \mu/r$, stays the same all along the hyperbola (this is vis-viva with $a < 0$). Just after the burn the spacecraft is at radius $r$ with speed $v_p$; far away the potential term has gone to zero and only $v_\infty^2/2$ is left. Set the two equal, multiply by 2 and take the square root:
+The energy connects the speed at the burn with the speed far away. Once the engine is off, the energy per kilogram, $v^2/2 - \mu/r$, stays the same all along the hyperbola (this is vis-viva with $a < 0$). Just after the burn the spacecraft is at radius $r$ with speed $v_p$; far away the potential term has gone to zero and only $v_\infty^2/2$ is left.
+
+:::think
+How big is the burn that takes a spacecraft from a circular parking orbit of radius $r$ to a hyperbola with the excess speed $v_\infty$?
+
+```formula
+lhs: \Delta v
+answer: sqrt(vinf^2 + 2 * mu / r) - sqrt(mu / r)
+vars: [vinf, mu, r]
+symbols: {vinf: v_\infty, mu: \mu}
+catch:
+  - answer: sqrt(vinf^2 + 2 * mu / r)
+    say: That's the speed it needs just after the burn. It wasn't standing still before.
+  - answer: vinf + sqrt(2 * mu / r) - sqrt(mu / r)
+    say: Energies add, and speeds don't. Write the energy down at both ends first.
+  - answer: sqrt(vinf^2 + mu / r) - sqrt(mu / r)
+    say: Nearly. Multiply every term of the energy equation by 2.
+```
+
+---
+
+Set the two energies equal, multiply by 2 and take the square root:
 
 $$\frac{v_p^2}{2} - \frac{\mu}{r} = \frac{v_\infty^2}{2} \quad\Longrightarrow\quad v_p = \sqrt{v_\infty^2 + \frac{2\mu}{r}}$$
 
-Launch-vehicle engineers call $v_\infty^2$ (twice the energy per kilogram on the right-hand side) $C_3$, the [[characteristic-energy]], and quote a launch vehicle's payload as a function of it. For the Hohmann trip to Mars, $C_3 = v_\infty^2 \approx 8.67\,\text{km}^2/\text{s}^2$, using the unrounded $v_\infty$ of 2.945 km/s.
+That's the speed it needs, and it already has the speed of the parking orbit, $\sqrt{\mu/r}$. The burn is the difference:
+
+$$\Delta v = \sqrt{v_\infty^2 + \frac{2\mu}{r}} - \sqrt{\frac{\mu}{r}}$$
+:::
+
+Launch-vehicle engineers call $v_\infty^2$ (twice the energy per kilogram that the spacecraft leaves with) $C_3$, the [[characteristic-energy]], and quote a launch vehicle's payload as a function of it. For the Hohmann trip to Mars, $C_3 = v_\infty^2 \approx 8.67\,\text{km}^2/\text{s}^2$, using the unrounded $v_\infty$ of 2.945 km/s.
 
 :::think
 At $r = 6{,}378 + 400 = 6{,}778\,\text{km}$, with $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ for the Earth, work out the [[trans-mars-injection]] burn $\Delta v = v_p - v_\text{circ}$. Then compare it with a naive plan: first burn up to escape speed, coast out of the Earth's gravity well, and only then add the 2.94 km/s. Which plan is cheaper, and by how much?
@@ -266,6 +371,130 @@ solution: |
 ```
 
 ```problem
+id: room-on-the-stage
+level: 2
+params:
+  C3: {range: [9, 25], step: 0.5}
+  mp: {range: [8, 15], step: 0.5}
+  ms: {range: [2.1, 2.5], step: 0.1}
+  q: {choice: [0.8, 0.86, 0.92, 1.08, 1.14, 1.2]}
+derived:
+  r: 6578
+  vc: sqrt(398600 / r)
+  vp: sqrt(C3 + 2 * 398600 / r)
+  dv: vp - vc
+  R: exp(dv / 4.4)
+  mf: mp / (R - 1)
+  top: mf - ms
+  sc: round(top * q, 1)
+  room: top - sc
+prompt: |
+  An upper stage is waiting in a circular parking orbit at 200 km with a probe on its nose. It has ${{mp}}\,\text{t}$ of propellant left, and it weighs ${{ms}}\,\text{t}$ empty. Its engine gives $100\,\text{kN}$ with an exhaust velocity of $4.4\,\text{km/s}$. The probe's trajectory asks for $C_3 = {{C3}}\,\text{km}^2/\text{s}^2$.
+
+  The probe weighs ${{sc:.1f}}\,\text{t}$ at the moment, and its builders would like to know whether they have room to add anything. How much heavier could it be, in metric tons? Make it negative if it's too heavy already. ($R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$. Treat the burn as a single kick.)
+answer: room
+unit: t
+abs: 0.12
+hints:
+  - The trajectory is stated as an energy and the stage as kilograms. What do they both turn into?
+  - Find the burn from $C_3$, and then the mass that the stage can still have when its propellant is gone.
+solution: |
+  The trajectory comes as an energy and the stage as kilograms, and they meet in a $\Delta v$. In the parking orbit, at $r = 6{,}578\,\text{km}$, the stage is moving at ${{vc:.3f}}\,\text{km/s}$, and it needs
+
+  $$v_p = \sqrt{C_3 + \frac{2\mu}{r}} = \sqrt{ {{C3}} + \frac{2 \times 398{,}600}{6{,}578} } \approx {{vp:.3f}}\,\text{km/s}$$
+
+  so the burn is ${{dv:.3f}}\,\text{km/s}$. By [the rocket equation](lesson:rocket-equation) that takes a mass ratio of
+
+  $$e^{ {{dv:.3f}}/4.4 } \approx {{R:.3f}}$$
+
+  The propellant is ${{mp}}\,\text{t}$, so what's left at the end may weigh ${{mp}}/({{R:.3f}} - 1) \approx {{mf:.2f}}\,\text{t}$. The empty stage is ${{ms}}\,\text{t}$ of that, which leaves ${{top:.2f}}\,\text{t}$ for the probe. It weighs ${{sc:.1f}}$ now, so there's room for ${{room:.2f}}\,\text{t}$, and if that's negative, it's that much too heavy.
+
+  The thrust didn't matter here. A real planner would also hold back some propellant for a stage that performs a little worse than promised.
+```
+
+```problem
+id: stopped-early
+level: 3
+params:
+  C3: {range: [8, 16], step: 0.5}
+  z: {range: [180, 500], step: 20}
+  s: {range: [4, 14], step: 1}
+  b: {range: [15, 40], step: 1}
+derived:
+  r: 6378 + z
+  vinf: sqrt(C3)
+  vp: sqrt(C3 + 2 * 398600 / r)
+  g: vp / vinf
+  loss: s * g
+  tol: b / g
+prompt: |
+  A probe has just left for Mars, and the stage that sent it cut off a little early. We'd like to know what a small error in the departure burn does to the speed that's left once the probe has climbed away from the Earth.
+steps:
+  - ask: |
+      Let the speed just after the burn be $v_p$ and the excess speed $v_\infty$. If $v_p$ comes out short by a small amount, by how many times that amount is $v_\infty$ short?
+    lhs: \frac{\delta v_\infty}{\delta v_p}
+    answer: vp / vinf
+    vars: {vp: [10.8, 13], vinf: [2, 6]}
+    symbols: {vp: v_p, vinf: v_\infty}
+    catch:
+      - {answer: vinf / vp, say: "Turn it over. Differentiate the energy equation and see which speed multiplies which change."}
+      - {answer: "vp / vp", say: "The energies differ by a constant, and the speeds don't. Differentiate the energy equation."}
+    hints:
+      - The probe burned at a fixed height, so in $v_p^2 - 2\mu/r = v_\infty^2$ only the two speeds change.
+    solution: |
+      The burn happens at one height, so $2\mu/r$ is fixed in $v_\infty^2 = v_p^2 - 2\mu/r$. A small change on each side ([as in approximations](lesson:approximations)) gives
+
+      $$2v_\infty\,\delta v_\infty = 2v_p\,\delta v_p \quad\Longrightarrow\quad \frac{\delta v_\infty}{\delta v_p} = \frac{v_p}{v_\infty}$$
+
+      It's the Oberth effect again. Every meter per second at the bottom of the well is worth several at the top, and so is every one that's missing.
+  - ask: |
+      The probe was supposed to leave a ${{z}}\,\text{km}$ parking orbit with $C_3 = {{C3}}\,\text{km}^2/\text{s}^2$, and the burn came out ${{s}}\,\text{m/s}$ short. How much is missing from $v_\infty$? ($R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.)
+    answer: loss
+    unit: m/s
+    tolerance: 0.035
+    solution: |
+      The two speeds are $v_\infty = \sqrt{ {{C3}} } \approx {{vinf:4}}\,\text{km/s}$ and
+
+      $$v_p = \sqrt{ {{C3}} + \frac{2 \times 398{,}600}{ {{r}} } } \approx {{vp:4}}\,\text{km/s}$$
+
+      so the error grows by a factor of ${{vp:4}}/{{vinf:4}} \approx {{g:3}}$, to ${{loss:3}}\,\text{m/s}$.
+  - ask: |
+      The next probe leaves the same parking orbit with the same $C_3$, and you're writing the requirement on its stage. The probe can correct its speed once it's far from the Earth, and it has ${{b}}\,\text{m/s}$ of its own set aside for that. How far off may the stage's burn be, at most?
+    answer: tol
+    unit: m/s
+    tolerance: 0.03
+    solution: |
+      It's the same factor, used backward:
+
+      $$\frac{ {{b}} }{ {{g:3}} } \approx {{tol:3}}\,\text{m/s}$$
+
+      The whole burn is about three and a half kilometers per second, so that's one part in several hundred. If a probe can turn its own thrusters on within minutes of the cutoff, while it's still low and fast, it saves most of this. Usually nobody knows the error well enough by then.
+```
+
+```problem
+id: station-up-high
+type: self
+level: 3
+prompt: |
+  A colleague is planning a filling station for ships to Mars and wants it in a circular orbit $100{,}000\,\text{km}$ from the Earth's center. "The Earth hardly pulls on you up there," they write. "From the station it takes only $2.1\,\text{km/s}$ to leave for Mars, and from low orbit it takes $3.6$. So every ship should go up to the station first, fill up, and leave from there."
+
+  Write your reply. Check the $2.1$, work out what a ship starting from a 400 km orbit spends altogether by going through the station, and say what you'd tell them. ($v_\infty = 2.94\,\text{km/s}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $R = 6{,}378\,\text{km}$.)
+rubric:
+  - The $2.1\,\text{km/s}$ is right
+  - Getting from the 400 km orbit up to the station costs about $4.1\,\text{km/s}$ (a Hohmann transfer), so the whole way costs about $6.2$ against $3.6$
+  - Gives the reason. The ship pays to stop at the top of the well, and loses the benefit of burning where it's fast
+  - Recommends filling up in low orbit, or says under what condition the high station could still make sense
+solution: |
+  "Your $2.1$ is right. At $100{,}000\,\text{km}$ the station goes around at $1.996\,\text{km/s}$, and a ship needs $\sqrt{2.94^2 + 2 \times 398{,}600/100{,}000} \approx 4.08\,\text{km/s}$ to leave with enough to spare, so the burn is about $2.08\,\text{km/s}$.
+
+  "But the ship has to get to you first. From 400 km up to your station is a Hohmann transfer, with burns of $2.83$ and $1.29\,\text{km/s}$, or $4.1$ in all. Then comes the $2.1$, and that makes $6.2\,\text{km/s}$. A ship that burns once, in low orbit, needs $3.6$.
+
+  "The second of those three burns is the worst of it. It's spent on settling into the station's orbit, and the ship has to pay to leave again. And the last burn is made where the ship is slow, so each meter per second adds little energy. Low down it's doing $7.7\,\text{km/s}$ and the same meter per second is worth about three times as much.
+
+  "So I'd put the station in low orbit. A high one could make sense for a ship too heavy to push out of low orbit with one tankful, or if the propellant came from the Moon, but then we'd have to count what it costs to bring the propellant there."
+```
+
+```problem
 id: oberth-saving
 level: 3
 params:
@@ -293,6 +522,60 @@ solution: |
   Plan B pays for escape first and then for the whole of $v_\infty$ on top: $({{vesc:5}} - {{vc:5}}) + {{vinf}} \approx {{naive:4}}\,\text{km/s}$.
 
   So plan A saves ${{saving:3}}\,\text{km/s}$. That's the Oberth effect: speed added deep in the well, where the spacecraft is already moving fast, buys more energy for each meter per second.
+```
+
+```problem
+id: finish-the-arrival
+level: 2
+cases:
+  - {planet: Mars, mu: 42830, R: 3390, r2: 2.2795e8}
+  - {planet: Venus, mu: 324860, R: 6052, r2: 1.082e8}
+params:
+  z: {range: [250, 500], step: 25}
+  A: {range: [20000, 60000], step: 5000}
+derived:
+  mus: 1.327e11
+  r1: 1.496e8
+  at: (r1 + r2) / 2
+  vs: sqrt(mus * (2 / r2 - 1 / at))
+  vp: sqrt(mus / r2)
+  vinf: abs(vs - vp)
+  r: R + z
+  ra: R + A
+  a: (r + ra) / 2
+  vh: sqrt(vinf^2 + 2 * mu / r)
+  ve: sqrt(mu * (2 / r - 1 / a))
+  dv: vh - ve
+  vc: sqrt(mu / r)
+  dvc: vh - vc
+prompt: |
+  This one is half done, and you finish it.
+
+  An orbiter is on its way to {{planet}} along a Hohmann transfer. It's going to brake at the lowest point of its arrival, ${{z}}\,\text{km}$ up, just enough to be left on a long ellipse that climbs to ${{A}}\,\text{km}$ above the surface. How big is the burn?
+
+  **First,** the ellipse around the Sun. It reaches from $1.496\times10^8\,\text{km}$ to ${{r2:e4}}\,\text{km}$, and at the {{planet}} end vis-viva gives a speed of ${{vs:.3f}}\,\text{km/s}$, seen from the Sun.
+
+  **Second,** {{planet}} itself goes around the Sun at ${{vp:.3f}}\,\text{km/s}$, in the same direction.
+
+  **Third,** from here on only {{planet}} pulls. Its radius is ${{R}}\,\text{km}$ and its $\mu$ is ${{mu}}\,\text{km}^3/\text{s}^2$. Take it from there.
+answer: dv
+unit: km/s
+tolerance: 0.025
+hints:
+  - How fast is the orbiter moving as {{planet}} sees it, while it's still far away?
+  - At the low point you need two speeds, the one it arrives with and the one the ellipse has there. The ellipse's semi-major axis comes from its two ends, measured from the planet's center.
+solution: |
+  Seen from {{planet}}, the orbiter comes in with the difference of the two speeds, $v_\infty = |{{vs:.3f}} - {{vp:.3f}}| \approx {{vinf:.3f}}\,\text{km/s}$.
+
+  It falls to $r = {{R}} + {{z}} = {{r}}\,\text{km}$, and energy conservation says how fast it's going there:
+
+  $$v = \sqrt{v_\infty^2 + \frac{2\mu}{r}} = \sqrt{ {{vinf:.3f}}^2 + \frac{2 \times {{mu}} }{ {{r}} } } \approx {{vh:.3f}}\,\text{km/s}$$
+
+  The ellipse we want runs from ${{r}}$ to ${{R}} + {{A}} = {{ra}}\,\text{km}$, so $a = {{a}}\,\text{km}$, and at its low point the speed is
+
+  $$\sqrt{\mu\left(\frac2r - \frac1a\right)} \approx {{ve:.3f}}\,\text{km/s}$$
+
+  The burn takes off the difference, ${{dv:.3f}}\,\text{km/s}$. Going straight into a circle at the same height would have taken ${{dvc:.2f}}\,\text{km/s}$, and that's why orbiters arrive on long ellipses.
 ```
 
 ```problem
@@ -335,13 +618,47 @@ That's the phase angle, and the figure draws it.
 
 ::figure[The Hohmann geometry for Mars. The spacecraft sweeps 180° while Mars moves 136°, so Mars must lead the Earth by 44° on the day of launch.]{src="figures/interplanetary-phase-angle.svg" alt="The geometry of a Hohmann launch to Mars, seen from above the Sun. At launch the Earth is at the start of a half-ellipse that reaches the orbit of Mars on the far side of the Sun, 180 degrees around. The flight takes 259 days, in which Mars moves 136 degrees along its orbit, so at launch Mars must already be 44 degrees ahead of the Earth. By the time the spacecraft arrives, the Earth has moved about 255 degrees around its own orbit."}
 
-How often does Mars lead the Earth by 44°? The Earth goes around faster and keeps gaining on Mars, and the same geometry comes back each time it has gained one full lap. That interval is the [[synodic-period]], which we met in [rendezvous](lesson:rendezvous). The Earth's angle around the Sun grows at $2\pi/T_E$ and that of Mars at $2\pi/T_M$, so the angle between them changes at the difference, and the geometry repeats when that difference has added up to a full turn: $(2\pi/T_E - 2\pi/T_M)\,T_\text{syn} = 2\pi$. Divide through by $2\pi\,T_\text{syn}$:
+How often does Mars lead the Earth by 44°? The Earth goes around faster and keeps gaining on Mars, and the same geometry comes back each time it has gained one full lap. That interval is the [[synodic-period]], which we met in [rendezvous](lesson:rendezvous).
+
+:::think
+Find it from the two years, $T_E$ for the Earth and $T_M$ for Mars.
+
+```formula
+lhs: T_\text{syn}
+answer: 1 / (1 / TE - 1 / TM)
+vars: [TE, TM]
+symbols: {TE: T_E, TM: T_M}
+catch:
+  - answer: TM - TE
+    say: That's how much longer one year is than the other. How far does the Earth gain in a day?
+  - answer: 1 / (1 / TE + 1 / TM)
+    say: That would be right if they went around in opposite directions.
+  - answer: 1 / TE - 1 / TM
+    say: That's the rate, in laps per day. How long does a whole lap take at that rate?
+```
+
+---
+
+The Earth's angle around the Sun grows at $2\pi/T_E$ and that of Mars at $2\pi/T_M$, so the angle between them changes at the difference, and the geometry repeats when that difference has added up to a full turn: $(2\pi/T_E - 2\pi/T_M)\,T_\text{syn} = 2\pi$. Divide through by $2\pi\,T_\text{syn}$:
 
 $$\begin{aligned} \frac{1}{T_\text{syn}} &= \frac{1}{T_E} - \frac{1}{T_M} = \frac{1}{365.26\,\text{d}} - \frac{1}{687.0\,\text{d}} \\ \Longrightarrow\quad T_\text{syn} &= 780\,\text{days} \end{aligned}$$
 
-That's 25.6 months, the **26-month** interval between Mars missions. (In degrees, the Earth gains $360/365.26 - 360/687.0 = 0.986 - 0.524 = 0.46°$ a day.) A mission that misses its window waits more than two years for the next one.
+That's 25.6 months.
+:::
 
-Coming home is harder to arrange. The trip back is the same ellipse flown inward, and now the Earth plays the part Mars played: while the spacecraft sweeps 180° in 259 days, the Earth covers $360° \times 259/365.26 = 255°$. So when the spacecraft leaves Mars, the Earth has to be $255° - 180° = 75°$ *behind* Mars. But on the way out the Earth did those same 255° against the spacecraft's 180°, so when the spacecraft arrived the Earth was about 75° *ahead*. Getting from 75° ahead to 75° behind means gaining $360° - 150° = 210°$ at 0.46° a day, or, before rounding, 209.7° at 0.4616° a day. That's about 454 days waiting at Mars, and $259 + 454 + 259 = 972$ days, roughly 2.7 years, for the round trip: the [[conjunction-class-mission|conjunction-class mission]] that the capstone plans.
+So here's the **26-month** interval between Mars missions from the beginning of this lesson. (In degrees, the Earth gains $360/365.26 - 360/687.0 = 0.986 - 0.524 = 0.46°$ a day.) A mission that misses its window waits more than two years for the next one.
+
+Coming home is harder to arrange. The trip back is the same ellipse flown inward, and it takes another 259 days.
+
+:::think
+How long does a crew have to wait at Mars before they can start back? Find out where the Earth has to be when they leave Mars, and where it is when they arrive. In 259 days the Earth covers $360° \times 259/365.26 = 255°$.
+
+---
+
+On the way back the Earth plays the part Mars played: while the spacecraft sweeps 180° in 259 days, the Earth covers 255°. So when the spacecraft leaves Mars, the Earth has to be $255° - 180° = 75°$ *behind* Mars. But on the way out the Earth did those same 255° against the spacecraft's 180°, so when the spacecraft arrived the Earth was about 75° *ahead*. Getting from 75° ahead to 75° behind means gaining $360° - 150° = 210°$ at 0.46° a day, or, before rounding, 209.7° at 0.4616° a day. That's about 454 days waiting at Mars.
+:::
+
+So the round trip takes $259 + 454 + 259 = 972$ days, roughly 2.7 years. It's the [[conjunction-class-mission|conjunction-class mission]] that the capstone plans.
 
 :::warning[Real windows are not identical]
 The orbit of Mars has $e = 0.093$ and is inclined 1.85° to the Earth's, so the cost differs from one window to the next. The minimum C3 runs from about 8 km²/s² in the best years to well above 10 in the worst, on a cycle of about 15 to 17 years. Real mission design replaces the Hohmann ellipse with [Lambert's problem](lesson:lamberts-porkchop), solved for every pair of departure and arrival dates.
@@ -402,6 +719,52 @@ solution: |
   Meanwhile {{planet}} keeps moving along its own orbit. Its period is $365.26 \times {{a2:.4f}}^{3/2} = {{T2:5}}\,\text{days}$, so during the transfer it covers $360° \times {{tof:5}}/{{T2:5}} = {{sweep:4}}°$.
 
   The spacecraft sweeps 180° from one end of the ellipse to the other, and the two have to meet there, so at departure {{planet}} must be $|180° - {{sweep:4}}°| = {{ans:3}}°$ {{side}} the Earth.
+```
+
+```problem
+id: next-window
+level: 3
+cases:
+  - {planet: Mars, a2: 1.5237}
+  - {planet: Jupiter, a2: 5.2029}
+  - {planet: Saturn, a2: 9.537}
+params:
+  N: {range: [20, 160], step: 5}
+derived:
+  at: (1 + a2) / 2
+  tof: 0.5 * 365.26 * at^1.5
+  T2: 365.26 * a2^1.5
+  sweep: 360 * tof / T2
+  phi: 180 - sweep
+  rE: 360 / 365.26
+  r2: 360 / T2
+  rate: rE - r2
+  back: 360 - phi
+  since: back / rate
+  pre: phi / rate
+  days: since - N
+prompt: |
+  ${{N}}$ days ago {{planet}} was in opposition: the Sun, the Earth and {{planet}} stood in a line, with the Earth in the middle. You're asked when a spacecraft can next leave the Earth for {{planet}} on the cheapest trajectory.
+
+  How many days from now is it? Take both orbits as circular and in one plane. {{planet}} is at ${{a2:.4f}}\,\text{AU}$, and the Earth's year is 365.26 days.
+answer: days
+unit: days
+tolerance: 0.02
+hints:
+  - Where does {{planet}} have to be, relative to the Earth, on the day of departure?
+  - On the day of the opposition the angle between them was zero. Which of the two is ahead since then, and how fast does the angle grow?
+solution: |
+  Two questions. Where must {{planet}} be on the day of departure, and how long does it take to get into that position?
+
+  The cheapest trajectory is a Hohmann transfer, with $a_t = (1 + {{a2:.4f}})/2 = {{at:.4f}}\,\text{AU}$, and it takes $\tfrac12 \times 365.26 \times {{at:.4f}}^{3/2} \approx {{tof:4}}$ days. {{planet}}'s year is $365.26 \times {{a2:.4f}}^{3/2} \approx {{T2:5}}$ days, so in that time it moves ${{sweep:4}}°$. At departure it must be $180° - {{sweep:4}}° \approx {{phi:4}}°$ ahead of the Earth.
+
+  At the opposition the two were side by side. Since then the Earth, on the inside, has been pulling ahead, by
+
+  $$\frac{360°}{365.26} - \frac{360°}{ {{T2:5}} } \approx {{rate:4}}°\text{ a day}$$
+
+  To have {{planet}} ${{phi:4}}°$ *ahead*, the Earth has to gain nearly a whole lap on it, all but those ${{phi:4}}°$: that's $360° - {{phi:4}}° \approx {{back:4}}°$, and it takes ${{back:4}}/{{rate:4}} \approx {{since:4}}$ days from the opposition. ${{N}}$ of them have gone by, so it's another ${{days:3}}$ days.
+
+  The last chance was ${{phi:4}}/{{rate:4}} \approx {{pre:int}}$ days *before* the opposition. By the time a planet is at its brightest in the sky, the window has closed.
 ```
 
 ```problem

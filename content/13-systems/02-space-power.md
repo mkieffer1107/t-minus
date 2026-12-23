@@ -2,19 +2,27 @@
 id: space-power
 title: "Space Power: Solar Arrays and Batteries"
 summary: Sizing solar arrays for the sunlit part of an orbit and batteries for the eclipse, and what replaces them where sunlight is too weak.
-minutes: 37
+minutes: 95
 prereqs:
   - radiation-space
   - actuators-power
   - orbit-zoo
 exercises:
-  - actuators-power
-  - orbit-zoo
+  - gravitation
+  - radiation-space
 objectives:
-  - Size a solar array for a load, including pointing, losses and degradation
-  - Compute the eclipse fraction of a circular orbit and explain the role of the beta angle
+  - Size a solar array for a load, including pointing, losses and degradation, and find out why one gives less than it should
+  - Compute the eclipse fraction of a circular orbit, and use the beta angle to say when the eclipses will stop
   - Size a battery from eclipse energy and depth of discharge, and the extra array needed to recharge it
-  - Explain when solar power stops being practical and what replaces it
+  - Decide when solar power stops being worth its mass, and size what replaces it
+practice:
+  - full-before-dark
+  - fix-it-or-turn-it
+  - one-weak-wing
+  - nights-getting-shorter
+  - why-shallow-discharge
+  - same-bus-at-mars
+  - array-or-generator
 terms:
   - solar-array
   - photovoltaic-cell
@@ -94,6 +102,58 @@ solution: |
 ```
 
 ```problem
+id: one-weak-wing
+level: 3
+cases:
+  - {slip: 1, verdict: "So the cells are fine, and the joint has slipped by about that much. The cure is a new zero for its angle sensor, sent up as a command, and nothing has been lost."}
+  - {slip: 0, verdict: "The two readings agree, to within what the instruments can tell, so the wing does point at the Sun when it says it does. The missing power is missing cells, and no command will bring it back. I'd look for a string of cells that has dropped out."}
+params:
+  W: {range: [1500, 2600], step: 50}
+  d: {range: [16, 34], step: 1}
+derived:
+  off: slip * d
+  P0: if(slip == 1, W, W * cosd(d))
+  r0: round(P0 * cosd(off))
+  rf: round(P0 * cosd(off + 30))
+  rb: round(P0 * cosd(off - 30))
+  dif: rb - rf
+  tn: dif / r0
+  raw: atand(tn)
+  del: slip * raw
+  full: r0 / cosd(raw)
+prompt: |
+  A satellite has two solar wings, built alike. Each sits on a joint that turns it to face the Sun. Today, with both joints reporting that they point straight at the Sun, the left wing makes ${{W}}\,\text{W}$ and the right one only ${{r0}}\,\text{W}$.
+
+  One engineer thinks the right wing has lost some of its cells. Another thinks its joint has slipped, so that it isn't looking where it says it is. You ask for a test. The right wing is turned $30^\circ$ one way from where it was, and then $30^\circ$ the other way.
+
+  | Joint of the right wing reports | Power (W) |
+  |:--:|:--:|
+  | $+30^\circ$ | {{rf}} |
+  | $0^\circ$ | {{r0}} |
+  | $-30^\circ$ | {{rb}} |
+
+  How many degrees off the Sun is the right wing when it reports $0^\circ$? Answer 0 if it points where it says and the cells are to blame.
+answer: del
+unit: °
+abs: 1.5
+hints:
+  - What would the two outer readings look like if the wing did point at the Sun in the middle?
+  - Say the wing is off by $\delta$ and would make $P_0$ if it faced the Sun squarely. Write down the three readings.
+solution: |
+  Say the wing makes $P_0$ when it faces the Sun squarely, and that it's really off by $\delta$ when it reports zero. Then the three readings are
+
+  $$P_0\cos(\delta + 30^\circ), \qquad P_0\cos\delta, \qquad P_0\cos(\delta - 30^\circ)$$
+
+  We know neither $P_0$ nor $\delta$, but there are three readings. Subtract the first from the last, and the difference of the cosines is $2\sin\delta\sin 30^\circ = \sin\delta$. So the difference is $P_0\sin\delta$, the middle one is $P_0\cos\delta$, and dividing gets rid of $P_0$:
+
+  $$\tan\delta = \frac{ {{rb}} - {{rf}} }{ {{r0}} } \approx {{tn:3}} \qquad\Longrightarrow\qquad \delta \approx {{raw:3}}^\circ$$
+
+  {{verdict}}
+
+  Going straight from ${{r0}}/{{W}}$ to an angle would have given the same answer for a slipped joint and for lost cells.
+```
+
+```problem
 id: power-at-distance
 level: 1
 cases:
@@ -134,7 +194,20 @@ $$\sin\rho = \frac{R}{r}$$
 ::figure[Looking down on an orbit with the Sun in its plane. The shadow is a cylinder of the Earth's radius, and the satellite is in it over the arc of half-angle ρ on either side of the anti-Sun point, where r sin ρ = R.]{src="figures/space-power-eclipse.svg" alt="Top view: sunlight arrives from the left as parallel rays. The Earth of radius R casts a shadow band of width 2R to the right. A circular orbit of radius r crosses the band; the arc inside it, centered on the anti-Sun point, spans an angle rho on each side, and a right triangle shows r sin rho equal to R."}
 
 :::think
-The satellite is in shadow over an arc of $2\rho$ out of a full circle of $2\pi$. What fraction of each orbit does it spend in the dark? Work it out for the 400 km reference orbit ($R = 6{,}371\,\text{km}$, period 92.4 minutes), as a fraction and in minutes.
+What fraction of each orbit does the satellite spend in the dark? Write it with $R$ and $r$ alone, and take the angle in radians.
+
+```formula
+lhs: f
+answer: asin(R / r) / pi
+vars: [R, r]
+catch:
+  - answer: asin(R / r) / (2 * pi)
+    say: That's the arc on one side of the anti-Sun line. It's in the dark on the other side too.
+  - answer: 2 * asin(R / r)
+    say: That's the length of the dark arc, in radians. What's it a fraction of?
+  - answer: asin(R / r) / 180
+    say: That works if your calculator gives degrees. Here the angle comes out in radians.
+```
 
 ---
 
@@ -142,7 +215,7 @@ On a circular orbit the satellite goes around at a steady rate, so the fraction 
 
 $$f = \frac{2\rho}{2\pi} = \frac{1}{\pi}\arcsin\frac{R}{r}$$
 
-For 400 km, $r = 6{,}771\,\text{km}$ and $R/r = 0.941$, so $\rho = 70.2^\circ$. In radians that's $1.225$, and
+Try it on the 400 km reference orbit, with $R = 6{,}371\,\text{km}$ and a period of 92.4 minutes. There $r = 6{,}771\,\text{km}$ and $R/r = 0.941$, so $\rho = 70.2^\circ$. In radians that's $1.225$, and
 
 $$f = \frac{1.225}{\pi} = 0.390$$
 
@@ -193,8 +266,12 @@ id: eclipse-fraction-expression
 type: expression
 level: 2
 vars: {R: [1, 2], r: [2.5, 5]}
+lhs: f
+catch:
+  - {answer: asin(R / r) / (2 * pi), say: "The satellite is in the dark on both sides of the anti-Sun line."}
+  - {answer: asin(R / r) / 180, say: "The angle comes out in radians here."}
 prompt: |
-  For a circular orbit of radius `r` around a planet of radius `R`, with the Sun in the orbit plane and a cylindrical shadow, write the fraction of each orbit spent in eclipse. (Use `asin()` and `pi`.)
+  For a circular orbit of radius $r$ around a planet of radius $R$, with the Sun in the orbit plane and a cylindrical shadow, write the fraction of each orbit spent in eclipse.
 answer: asin(R / r) / pi
 answerTex: \frac{1}{\pi}\arcsin\frac{R}{r}
 solution: |
@@ -203,12 +280,90 @@ solution: |
   $$f = \frac{2\rho}{2\pi} = \frac{1}{\pi}\arcsin\frac{R}{r}$$
 ```
 
+```problem
+id: fix-it-or-turn-it
+level: 3
+params:
+  z: {range: [450, 700], step: 50}
+  P: {range: [150, 500], step: 25}
+  q: {range: [260, 320], step: 10}
+  mj: {range: [3, 9], step: 0.5}
+  mp: {range: [3, 6], step: 0.5}
+derived:
+  r: 6371 + z
+  f: asind(6371 / r) / 180
+  lit: 1 - f
+  A1: pi * P / q
+  A2: P / (q * lit)
+  more: A1 - A2
+  ma: mp * more
+  save: mj - ma
+  win: abs(save)
+require: win > 0.8
+prompt: |
+  A small satellite flies in a circular orbit with its camera always pointing straight down, so its roof always faces straight up, away from the Earth. The Sun lies in the plane of the orbit. The solar panel was going to sit on a joint that keeps it turned to the Sun, and somebody suggests leaving out the joint and simply laying the panel flat on the roof.
+
+  The battery evens things out over the orbit, so what counts is the average over one whole turn.
+steps:
+  - ask: |
+      Facing the Sun squarely, the panel makes $P_0$. Lying on the roof, what does it make on average, over a whole orbit?
+    lhs: \bar P
+    answer: P0 / pi
+    vars: {P0: [100, 1000]}
+    symbols: {P0: P_0}
+    catch:
+      - {answer: 2 * P0 / pi, say: "That's the average over the half of the orbit when the Sun is above the roof. What does the panel make in the other half?"}
+      - {answer: P0 / 2, say: "The Sun is above the roof for half the orbit, but it's seldom straight above."}
+      - {answer: P0 / 4, say: "The 4 belongs to a sphere. What angle does the Sun make with this roof as the satellite goes around?"}
+    hints:
+      - Let $u$ be the angle between straight up and the Sun. It goes steadily around once per orbit. What does the panel make at an angle $u$?
+      - On the night side the Sun is below the roof, whether or not the satellite is in the shadow yet.
+    solution: |
+      Let $u$ be the angle between straight up and the direction of the Sun. It goes steadily through a full circle in each orbit, and the panel makes $P_0\cos u$ while the Sun is above the roof, from $u = -\pi/2$ to $\pi/2$, and nothing for the rest. (The shadow takes away nothing more, because by the time the satellite gets there the Sun is already below the roof.) So
+
+      $$\bar P = \frac{1}{2\pi}\int_{-\pi/2}^{\pi/2} P_0\cos u\,du = \frac{P_0}{2\pi} \times 2 = \frac{P_0}{\pi}$$
+  - ask: |
+      The satellite needs ${{P}}\,\text{W}$ on average. A square meter of panel that faces the Sun makes ${{q}}\,\text{W}$, with all the losses counted, the battery's included. How many square meters have to go on the roof?
+    answer: A1
+    unit: m²
+    solution: |
+      On average a square meter on the roof makes ${{q}}/\pi$ watts, so
+
+      $$A = \frac{\pi \times {{P}} }{ {{q}} } \approx {{A1:3}}\,\text{m}^2$$
+  - ask: |
+      The orbit is ${{z}}\,\text{km}$ up ($R = 6{,}371\,\text{km}$). The joint, its motor and their electronics weigh ${{mj}}\,\text{kg}$, and a square meter of panel weighs ${{mp}}\,\text{kg}$ in either design. How many kilograms does the satellite save by leaving out the joint? Make it negative if the design with the joint is lighter.
+    answer: save
+    unit: kg
+    abs: 0.25
+    hints:
+      - How big would the panel be if it faced the Sun all the time that there's any Sun to face?
+    solution: |
+      A panel that follows the Sun makes its full ${{q}}\,\text{W/m}^2$ whenever it's in sunlight. At this height the satellite is in the dark for $\arcsin(6{,}371/{{r}})/\pi \approx {{f:3}}$ of each orbit, so it's lit for ${{lit:3}}$ of it, and the panel has to be
+
+      $$\frac{ {{P}} }{ {{q}} \times {{lit:3}} } \approx {{A2:3}}\,\text{m}^2$$
+
+      The fixed panel is ${{more:3}}\,\text{m}^2$ bigger, which costs ${{more:3}} \times {{mp}} \approx {{ma:3}}\,\text{kg}$. Leaving out the joint gives back ${{mj}}\,\text{kg}$. So it saves about ${{save:.2f}}\,\text{kg}$, and if that's negative, keep the joint.
+
+      A fixed panel needs about twice the area, whatever the size of the satellite, and the joint weighs much the same on all of them. So very small satellites tend to go without one and big ones don't.
+```
+
 ## The beta angle
 
 The Sun in the orbit plane is the worst case, and usually the Sun is some way out of it. The angle between the direction to the Sun and the plane of the orbit is called the [[beta-angle]] $\beta$, and it drifts through the year, as the Earth goes around the Sun and the orbit plane slowly swings around the Earth. At $\beta = 0$ the Sun sees the orbit edge-on, as a line through the middle of the shadow. Tilt the orbit by $\beta$ and the Sun sees a narrow ellipse instead, and the satellite's path behind the Earth passes off to one side of the shadow's center.
 
 :::think
-With the Sun at an angle $\beta$ out of the orbit plane, the satellite comes closest to the shadow's axis at the point of its orbit deepest behind the Earth. How far from the axis is it there? When does it miss the shadow altogether?
+The satellite comes closest to the shadow's axis at the point of its orbit deepest behind the Earth. How far from the axis is it there? Use that to find how large $\beta$ must be for the satellite to miss the shadow altogether. (Give the smallest such angle, with $R$ and $r$ alone.)
+
+```formula
+lhs: \beta
+answer: asin(R / r)
+vars: [R, r]
+catch:
+  - answer: acos(R / r)
+    say: Try a satellite that nearly skims the ground. It should need the Sun almost straight above its orbit, and this says that hardly any tilt will do.
+  - answer: atan(R / r)
+    say: Which side of the triangle is r? The satellite is that far from the Earth's center, and not that far along the axis.
+```
 
 ---
 
@@ -243,6 +398,55 @@ You can try this in the figure below, which starts at 550 km with $\beta = 0$. S
 
 ::widget{name="power-system-sizer"}
 
+```problem
+id: nights-getting-shorter
+level: 3
+params:
+  z: {range: [450, 750], step: 50}
+  b1: {range: [44, 56], step: 1}
+  w: {range: [2, 4], step: 0.25}
+  n: {choice: [3, 4, 5]}
+derived:
+  r: 6371 + z
+  T: 2 * pi * sqrt((r * 1000)^3 / 3.986e14) / 60
+  root: sqrt(1 - (6371 / r)^2)
+  b0: b1 - w * n
+  e0: round(acosd(root / cosd(b0)) / 180 * T, 2)
+  e1: round(acosd(root / cosd(b1)) / 180 * T, 2)
+  x0: 180 * e0 / T
+  x1: 180 * e1 / T
+  g0: acosd(root / cosd(x0))
+  g1: acosd(root / cosd(x1))
+  lim: asind(6371 / r)
+  rate: (g1 - g0) / n
+  days: (lim - g1) / rate
+  slope: (e0 - e1) / n
+  lin: e1 / slope
+require: [b0 > 32, days > 2]
+prompt: |
+  The battery of a satellite has to be given a full test, which can only be done while there are no eclipses at all. The satellite is in a circular orbit ${{z}}\,\text{km}$ up. ${{n}}$ days ago it spent ${{e0}}$ minutes of each orbit in the dark, and today it's ${{e1}}$.
+
+  The operators want to know in how many days they can start. Take the Sun's angle to the orbit plane to go on changing at the rate it's changing now, with $R = 6{,}371\,\text{km}$ and $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$.
+answer: days
+unit: days
+abs: 0.5
+hints:
+  - What decides whether there's an eclipse, and what was it on each of the two days?
+  - Turn each time into a fraction of the orbit, and turn the formula for $f$ around to get $\beta$.
+solution: |
+  It's $\beta$ that moves steadily, and the minutes don't. So turn both times into angles first.
+
+  The orbit has $r = {{r}}\,\text{km}$, so its period is $2\pi\sqrt{r^3/\mu} \approx {{T:4}}\,\text{min}$. The eclipses were ${{e0}}/{{T:4}}$ and ${{e1}}/{{T:4}}$ of an orbit. In $f = \arccos(\sqrt{1-(R/r)^2}/\cos\beta)/\pi$ the angle $\pi f$ is half the dark arc, which comes to ${{x0:4}}^\circ$ and ${{x1:4}}^\circ$. Turn the formula around, with $\sqrt{1-(R/r)^2} = {{root:4}}$:
+
+  $$\cos\beta = \frac{ {{root:4}} }{\cos(\pi f)} \qquad\Longrightarrow\qquad \beta \approx {{g0:3}}^\circ \ \text{then}, \quad {{g1:3}}^\circ \ \text{today}$$
+
+  So $\beta$ is climbing by ${{rate:3}}^\circ$ a day. The eclipses stop when it reaches $\arcsin(R/r) = {{lim:3}}^\circ$, and that takes
+
+  $$\frac{ {{lim:3}} - {{g1:3}} }{ {{rate:3}} } \approx {{days:2}}\,\text{days}$$
+
+  Had we drawn a straight line through the two times instead, we'd have told them ${{lin:3}}$ days. Eclipses shorten slowly at first and then vanish in a hurry.
+```
+
 Geostationary satellites are hardly ever in the shadow. Their orbit is so big that $\arcsin(R/r)$ is only $8.7^\circ$, and since the orbit lies in the plane of the equator, its $\beta$ is just the Sun's angle north or south of the equator, which swings between $+23.4^\circ$ and $-23.4^\circ$ over the year. So they're eclipsed only around the equinoxes, during two seasons of about six weeks each, and then for at most 72 minutes a day. (Our cylinder gives 69 minutes; the blurred edge of the real shadow adds the rest.)
 
 ## Batteries, and the array to recharge them
@@ -261,13 +465,37 @@ $$C = \frac{P_\text{load}\,t_e}{\eta_d \times \text{DoD}}$$
 
 At a 30% depth of discharge, the battery holds more than three times what any one eclipse takes out of it.
 
-Now the array. Whatever the battery gave out in the dark has to be put back in sunlight, so the array has two jobs at once, running the load and recharging the battery. Let's add up the energy over one orbit. In the sunlit time $t_s$ the array makes $P_\text{array}\,t_s$. The load takes $P_\text{load}\,t_s$ of that, and the rest has to refill the battery with the $P_\text{load}\,t_e$ the load used in the eclipse. A battery gives back less than you put in, though. If the round trip, in and out again, has efficiency $\eta_b$, then getting $P_\text{load}\,t_e$ out means putting $P_\text{load}\,t_e/\eta_b$ in. So
+Now the array. Whatever the battery gave out in the dark has to be put back in sunlight, so the array has two jobs at once, running the load and recharging the battery. Call the time in sunlight $t_s$. A battery gives back less than you put in, and of every joule that goes in, only $\eta_b$ comes out again (that's its round-trip efficiency).
+
+:::think
+Add up the energy over one orbit. How much power must the array make while it's in sunlight, if the battery is to be as full at the end of the orbit as it was at the start?
+
+```formula
+lhs: "P_\\text{array}"
+answer: PL * (1 + te / (eb * ts))
+vars: [PL, te, ts, eb]
+symbols: {PL: "P_\\text{load}", te: t_e, ts: t_s, eb: \eta_b}
+catch:
+  - answer: PL * (1 + te / ts)
+    say: That would do for a battery that gives back everything you put in.
+  - answer: PL * (1 + eb * te / ts)
+    say: Check it with a poor battery, a small efficiency. It should need more array, and here it needs less.
+  - answer: PL * te / (eb * ts)
+    say: That refills the battery. Who's running the load in the meantime?
+  - answer: PL * (te + ts) / (eb * ts)
+    say: That sends all the energy through the battery. While the Sun shines, the load can take its share straight from the array.
+```
+
+---
+
+In the sunlit time $t_s$ the array makes $P_\text{array}\,t_s$. The load takes $P_\text{load}\,t_s$ of that, and the rest has to refill the battery with the $P_\text{load}\,t_e$ the load used in the eclipse. To get $P_\text{load}\,t_e$ out we have to put $P_\text{load}\,t_e/\eta_b$ in. So
 
 $$P_\text{array}\,t_s = P_\text{load}\,t_s + \frac{P_\text{load}\,t_e}{\eta_b}$$
 
 and dividing both sides by $t_s$ and taking out the common factor $P_\text{load}$,
 
 $$P_\text{array} = P_\text{load}\left(1 + \frac{t_e}{\eta_b\,t_s}\right)$$
+:::
 
 The 1 in the bracket is the array running the load the whole time it's lit. The second term is the eclipse's energy, spread over the sunlit time and grossed up for what the battery loses. The drawing shows both flows around the spacecraft's power bus, with the numbers of the example that follows.
 
@@ -278,7 +506,7 @@ A satellite draws a steady 1 kW. It flies at 550 km, with $\beta = 0$ as the des
 
 ---
 
-A guess first. The satellite will be in the dark for about 35 of its 95 minutes, so in the 60 minutes of sunlight the array has to make the energy for all 95. That's about $95/60 \approx 1.6$ times the load, and the battery's losses should push it a little higher.
+Everything here hangs on one time, the length of the eclipse. It fixes the energy the battery must hold and the time that's left to put it back, so we'll find that first. But a guess before we do. The satellite will be in the dark for about 35 of its 95 minutes, so in the 60 minutes of sunlight the array has to make the energy for all 95. That's about $95/60 \approx 1.6$ times the load, and the battery's losses should push it a little higher.
 
 Now the orbit. Measured from the center, $r = 6{,}371 + 550 = 6{,}921\,\text{km}$, and the period is $T = 2\pi\sqrt{r^3/\mu} = 5{,}730\,\text{s} = 95.5\,\text{min}$. The shadow's half-angle is $\rho = \arcsin(6{,}371/6{,}921) = 67.0^\circ$, so $f = 67.0/180 = 0.372$ (dividing by $180^\circ$ rather than $\pi$ because $\rho$ is in degrees). The eclipse lasts $t_e = 0.372 \times 95.5 = 35.5\,\text{min}$, which leaves $t_s = 60.0\,\text{min}$ of sunlight.
 
@@ -298,6 +526,52 @@ $$A = \frac{1{,}700}{1{,}361 \times 0.30 \times 0.80} = 5.2\,\text{m}^2$$
 
 So a satellite that needs 1 kW flies with 1.7 kW of array. The eclipse is paid for twice, once in 15 kg of battery and again in 70% more array to fill that battery back up.
 :::
+
+```problem
+id: full-before-dark
+level: 2
+params:
+  P: {range: [800, 3000], step: 100}
+  te: {int: [33, 36]}
+  T: {int: [94, 98]}
+  eb: {choice: [0.8, 0.85, 0.9]}
+  g: {choice: [1, 1.5, 2, 2.5]}
+  m: {range: [1.1, 1.24], step: 0.02}
+derived:
+  ts: T - te
+  E: P * te / 60
+  Ein: E / eb
+  need: P + Ein / (ts / 60)
+  back: need - P
+  A0: round(need * m, -1)
+  left: 1 - g / 100
+  ratio: need / A0
+  y: ln(ratio) / ln(left)
+prompt: |
+  This one is half done, and you finish it.
+
+  A satellite in low orbit draws a steady ${{P}}\,\text{W}$. In every orbit it has ${{te}}$ minutes of darkness and ${{ts}}$ minutes of sunlight, and its battery has a round-trip efficiency of ${{eb}}$. On the day of launch its array makes ${{A0}}\,\text{W}$ in sunlight, and each year it loses ${{g}}\%$ of what it still makes. For how many years can the battery still be filled up before the next eclipse?
+
+  **First,** in one eclipse the load uses ${{P}} \times {{te}}/60 \approx {{E:4}}\,\text{Wh}$.
+
+  **Second,** to get that out of the battery, the array has to put in ${{E:4}}/{{eb}} \approx {{Ein:4}}\,\text{Wh}$.
+
+  **Third,** find the smallest array power that still does both of its jobs in ${{ts}}$ minutes, and then the year in which the array has come down to it.
+answer: y
+unit: years
+abs: 0.35
+hints:
+  - The array runs the load the whole time it's lit, and the ${{Ein:4}}\,\text{Wh}$ comes on top of that.
+  - After $y$ years the array makes ${{A0}} \times {{left}}^y$.
+solution: |
+  Putting ${{Ein:4}}\,\text{Wh}$ back in ${{ts}}$ minutes takes ${{Ein:4}} \times 60/{{ts}} \approx {{back:4}}\,\text{W}$. The load wants its ${{P}}\,\text{W}$ at the same time, so the array can't do with less than ${{P}} + {{back:4}} \approx {{need:4}}\,\text{W}$.
+
+  Each year multiplies the array's power by ${{left}}$, and it starts from ${{A0}}\,\text{W}$. So
+
+  $$ {{A0}} \times {{left}}^y = {{need:4}} \qquad\Longrightarrow\qquad y = \frac{\ln({{need:4}}/{{A0}})}{\ln {{left}} } \approx {{y:3}}$$
+
+  After that the battery starts each night a little less full than the night before. Nothing breaks on that day. The operators have to switch something off, and a little more each year.
+```
 
 ```problem
 id: battery-capacity
@@ -374,6 +648,61 @@ solution: |
   The price in low orbit is mass. At 30% depth, the battery's capacity is more than three times the energy it actually delivers. A small battery cycled deeply on every orbit would work at first and wear out within months.
 ```
 
+```problem
+id: same-bus-at-mars
+level: 3
+params:
+  z: {range: [300, 500], step: 25}
+  Pe: {range: [2500, 5500], step: 250}
+  C: {range: [1500, 3500], step: 250}
+  dod: {choice: [25, 30, 40]}
+  etad: {choice: [0.9, 0.92]}
+  etab: {choice: [0.8, 0.85]}
+derived:
+  r: 3390 + z
+  T: 2 * pi * sqrt((r * 1000)^3 / 4.283e13) / 60
+  f: asind(3390 / r) / 180
+  te: f * T
+  ts: T - te
+  Pm: Pe / 1.524^2
+  over: 1 + te / (etab * ts)
+  La: Pm / over
+  give: C * dod / 100 * etad
+  Lb: give / (te / 60)
+  L: min(La, Lb)
+  which: if(La < Lb, 1, 2)
+  Le: round(0.95 * min(Pe / (1 + 35.7 / (etab * 58.8)), give / 0.595), -1)
+require: abs(La / Lb - 1) > 0.04
+prompt: |
+  A company has built a satellite that has done well in low Earth orbit, and it would like to sell the same one, with nothing changed, for a mapping mission at Mars. From the data sheet:
+
+  - At the Earth's distance from the Sun, and at the end of its life, the array makes ${{Pe}}\,\text{W}$ when it faces the Sun.
+  - The battery holds ${{C}}\,\text{Wh}$ and may be discharged by ${{dod}}\%$. Its discharge efficiency is ${{etad}}$ and its round-trip efficiency ${{etab}}$.
+  - In low Earth orbit the satellite has run a steady load of ${{Le}}\,\text{W}$.
+
+  At Mars it would fly in a circular orbit ${{z}}\,\text{km}$ up, and for part of the year the Sun lies in the plane of that orbit. Mars is $1.524\,\text{AU}$ from the Sun and has $R = 3{,}390\,\text{km}$ and $\mu = 4.283\times10^{13}\,\text{m}^3/\text{s}^2$.
+
+  What's the largest steady load you'd let them promise there? (The cells will be colder at Mars and a little better for it. Leave that out.)
+answer: L
+unit: W
+tolerance: 0.03
+hints:
+  - How long is the night there? For the time of one orbit, see [gravitation](lesson:gravitation).
+  - Two things on this satellite could each run out first. What load can each of them carry?
+solution: |
+  Two things can run out, the array and the battery, and both depend on how long the night is. So start with the orbit. It has $r = {{r}}\,\text{km}$, and [the period](lesson:gravitation) is $2\pi\sqrt{r^3/\mu} \approx {{T:4}}\,\text{min}$. The dark fraction is $\arcsin(3{,}390/{{r}})/\pi \approx {{f:3}}$, which makes ${{te:3}}\,\text{min}$ of night and ${{ts:3}}\,\text{min}$ of day.
+
+  Now the array. Sunlight at Mars is weaker by $1.524^2$, so it makes ${{Pe}}/1.524^2 \approx {{Pm:4}}\,\text{W}$. That has to be $1 + t_e/(\eta_b t_s) \approx {{over:4}}$ times the load, so the array can carry
+
+  $$\frac{ {{Pm:4}} }{ {{over:4}} } \approx {{La:4}}\,\text{W}$$
+
+  The battery may hand over ${{C}} \times {{dod}}/100 \times {{etad}} \approx {{give:4}}\,\text{Wh}$ in one night of ${{te:3}}/60$ hours, which is enough for
+
+  $$\frac{ {{give:4}} \times 60}{ {{te:3}} } \approx {{Lb:4}}\,\text{W}$$
+
+  The satellite has to live within the smaller of the two, ${{L:4}}\,\text{W}$. That also tells the company which part to change if the customer wants more. Enlarging the other one would gain nothing at all.
+```
+
 ## When sunlight is not enough
 
 Sometimes there isn't enough sunlight to work with. Beyond Jupiter it's too weak (at Saturn, 9.54 AU out, it's down to $1{,}361/9.54^2 \approx 15\,\text{W/m}^2$), on the night side of a slowly rotating world it's gone for days at a time, and on Mars the dust settles on the panels and darkens the sky.
@@ -381,6 +710,32 @@ Sometimes there isn't enough sunlight to work with. Beyond Jupiter it's too weak
 The standard answer is the [[radioisotope-thermoelectric-generator]], a block of plutonium-238 that keeps itself hot by its own radioactive decay, wrapped in thermocouples. A thermocouple is a junction of two different materials that gives a small voltage when one side is hotter than the other, so with the fuel on one side and cooling fins on the other, the generator turns heat straight into electricity. It has no moving parts, and it works the same wherever the Sun is.
 
 What it costs is efficiency and mass. The generator on the Curiosity and Perseverance rovers makes about 110 W of electricity from 2,000 W of heat, about 6%, and has a mass of 45 kg. That's 2.4 W/kg, against 50 or more for a solar array near the Earth.
+
+But the array's figure shrinks as we go out, and the generator's doesn't. So somewhere there must be a distance where the two are worth the same.
+
+:::think
+Say the array makes $\alpha_1$ watts for each of its kilograms at the Earth's distance, and the generator makes $\alpha_g$ anywhere. How far from the Sun, in AU, does a kilogram of array make no more than a kilogram of generator?
+
+```formula
+lhs: d
+answer: sqrt(a1 / ag)
+vars: [a1, ag]
+symbols: {a1: \alpha_1, ag: \alpha_g}
+catch:
+  - answer: a1 / ag
+    say: Sunlight falls off faster than that. What does it do when the distance doubles?
+  - answer: sqrt(ag / a1)
+    say: That would be closer to the Sun than we are.
+```
+
+---
+
+At a distance $d$ in AU the sunlight has fallen by $1/d^2$, and the array makes $\alpha_1/d^2$ for each kilogram. Set that equal to the generator's $\alpha_g$ and solve for $d$:
+
+$$\frac{\alpha_1}{d^2} = \alpha_g \qquad\Longrightarrow\qquad d = \sqrt{\frac{\alpha_1}{\alpha_g}}$$
+
+With 50 W/kg against 2.4 that's 4.6 AU, and with 100 W/kg it's 6.5. Jupiter, at 5.2, falls right in between. Juno could go there on solar wings, very large ones, and Cassini, which went on to Saturn at 9.5 AU, carried plutonium.
+:::
 
 Its output falls slowly, following the 87.7-year half-life of the fuel:
 
@@ -396,6 +751,66 @@ Two more sources complete the list: fuel cells, which combine hydrogen and oxyge
 | Radioisotope generator | outer planets, long nights, rovers | a few hundred watts; scarce fuel; mass |
 | Fuel cells | days to weeks of high power (crewed capsules) | consumes reactants |
 | Fission reactor | tens of kilowatts and up, anywhere | development, mass, politics |
+
+```problem
+id: array-or-generator
+level: 3
+cases:
+  - {place: "in the outer asteroid belt, $3.2\\,\\text{AU}$ from the Sun", d: 3.2}
+  - {place: "around Jupiter, $5.2\\,\\text{AU}$ from the Sun", d: 5.2}
+  - {place: "around Jupiter, $5.2\\,\\text{AU}$ from the Sun", d: 5.2}
+  - {place: "around Saturn, $9.5\\,\\text{AU}$ from the Sun", d: 9.5}
+params:
+  P: {range: [150, 400], step: 25}
+  Y: {int: [6, 14]}
+  a1: {range: [60, 120], step: 10}
+  k: {choice: [0.7, 0.75, 0.8]}
+  Ab: {range: [10, 24], step: 2}
+derived:
+  loss: 0.05 * 5.67e-8 * Ab * 280^4
+  heat: max(0, loss - P)
+  need: P + heat
+  aw: a1 * k / d^2
+  ma: need / aw
+  one: 110 * 0.96^Y
+  nx: P / one
+  n: ceil(nx)
+  mg: 45 * n
+  save: ma - mg
+  win: abs(save)
+  fr: nx - floor(nx)
+require: [win > 20, fr > 0.04, fr < 0.96, n < 9, abs(loss - P) > 5]
+prompt: |
+  A spacecraft is going to work {{place}}, for years on end. Its instruments and computers need ${{P}}\,\text{W}$ of electricity, all the time, up to the last day, ${{Y}}$ years after launch. There's hardly ever an eclipse out there. You have to choose its power source.
+
+  | Source | What it gives |
+  |:--|:--|
+  | **Solar array** | ${{a1}}\,\text{W/kg}$ facing the Sun at 1 AU when new, and a factor ${{k}}$ for losses and aging by the last day |
+  | **Generators** | $110\,\text{W}$ when new and $45\,\text{kg}$ each, losing $4\%$ of what's left every year, whole ones only |
+
+  There's one more thing to look after. The body of the spacecraft must be kept at $280\,\text{K}$. It has ${{Ab}}\,\text{m}^2$ of insulated outside surface, which loses heat like a surface with $\varepsilon = 0.05$. The electricity used inside warms it, and if that isn't enough the solar version needs electric heaters. A generator makes plenty of waste heat, and some of it can be led inside for nothing. Leave out the little sunlight that falls on the body.
+
+  How many kilograms do the generators save? Make it negative if the solar array is lighter.
+answer: save
+unit: kg
+abs: 5
+hints:
+  - Everything the instruments draw ends up as heat inside the body. Does it cover what the body radiates?
+  - "What a surface radiates is $\\varepsilon\\sigma A T^4$, from [the radiative balance lesson](lesson:radiation-space). At these distances you can take the sky to be at 0 K."
+  - Size both for the last day and not the first.
+solution: |
+  Both have to be sized for the last day, and first we need to know what the solar version really has to supply. The body [radiates](lesson:radiation-space)
+
+  $$\varepsilon\sigma A T^4 = 0.05 \times 5.67\times10^{-8} \times {{Ab}} \times 280^4 \approx {{loss:3}}\,\text{W}$$
+
+  All of the ${{P}}\,\text{W}$ ends up as heat inside, so the heaters have to add ${{heat:3}}\,\text{W}$ (zero, if the instruments keep it warm by themselves). The array must supply ${{need:4}}\,\text{W}$.
+
+  At ${{d}}\,\text{AU}$ on the last day, a kilogram of array makes ${{a1}} \times {{k}}/{{d}}^2 \approx {{aw:4}}\,\text{W}$, so the array weighs ${{need:4}}/{{aw:4}} \approx {{ma:4}}\,\text{kg}$.
+
+  After ${{Y}}$ years a generator is down to $110 \times 0.96^{ {{Y}} } \approx {{one:4}}\,\text{W}$. It takes ${{P}}/{{one:4}} \approx {{nx:3}}$ of them, which means ${{n}}$, at $45\,\text{kg}$ each: ${{mg}}\,\text{kg}$.
+
+  So the generators save about ${{save:3}}\,\text{kg}$, and if that's negative I'd fly the array. Mass isn't all of it, though. Plutonium-238 is made a little at a time, and a mission has to ask years ahead whether there'll be enough for it.
+```
 
 ```problem
 id: rtg-decay

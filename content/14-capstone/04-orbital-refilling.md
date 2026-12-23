@@ -4,20 +4,29 @@ title: Orbital Refilling and Depots
 summary: Refilling a ship's tanks in orbit starts the rocket equation over, and the logistics of doing it
   (how many tankers, how much boils away, how to pour a liquid that weighs nothing) decide what missions to
   the Moon and Mars cost.
-minutes: 42
+minutes: 100
 prereqs:
   - starship-architecture
   - cryogenics
   - rendezvous
+  - systems-engineering
 exercises:
   - rocket-equation
   - cryogenics
-  - rendezvous
+  - systems-engineering
 objectives:
-  - Compute the Δv of a fully refilled ship leaving low Earth orbit
-  - Estimate the number of tanker flights, including boil-off and transfer losses
-  - Explain the physics of moving cryogenic propellant in microgravity
-  - Describe a depot-based architecture and its operational risks
+  - Compute the Δv of a refilled ship leaving low Earth orbit, and the cargo it can take with the propellant it has
+  - Estimate the number of tanker flights, including boil-off and transfer losses, and say how often they have to fly
+  - Explain the physics of moving cryogenic propellant in microgravity, and size the push that settles it
+  - Choose between a depot and direct transfer, and decide how many spare tankers a campaign needs
+practice:
+  - finish-the-timetable
+  - cargo-with-what-you-have
+  - longest-gap
+  - read-the-depot-log
+  - how-hard-to-push
+  - spare-tankers
+  - depot-or-direct
 terms:
   - orbital-refilling
   - propellant-depot
@@ -124,6 +133,49 @@ solution: |
   $$\Delta v = {{ve:4}} \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dvm:3}}\,\text{m/s} = {{dv:3}}\,\text{km/s}$$
 ```
 
+```problem
+id: cargo-with-what-you-have
+level: 2
+params:
+  S: {range: [700, 1000], step: 10}
+  bp: {range: [0.2, 0.8], step: 0.1}
+  D: {range: [10, 40], step: 1}
+  dv: {range: [5400, 6200], step: 50}
+  md: {range: [115, 130], step: 5}
+  C: {range: [20, 90], step: 5}
+derived:
+  b1: 1 - bp / 100
+  Sd: S * b1^D
+  ve: 365 * g0
+  R: exp(dv / ve)
+  R1: R - 1
+  mf: Sd / R1
+  most: mf - md
+  left: most - C
+  naive: S / R1 - md - C
+require: [abs(left) > 5, most > 5]
+prompt: |
+  A ship is waiting in low orbit for its window to Mars when the news comes that the last tankers won't fly. It has ${{S}}\,\text{t}$ of propellant aboard now, and it loses ${{bp}}\%$ of what's left every day. The window opens in ${{D}}$ days.
+
+  From here the ship needs ${{dv}}\,\text{m/s}$ in all, landing included, at $I_{sp} = 365\,\text{s}$. Its dry mass is ${{md}}\,\text{t}$ and it's carrying ${{C}}\,\text{t}$ of cargo. How many metric tons of cargo does it have to spare? Make it negative if some has to be left behind, and say how much.
+answer: left
+unit: t
+abs: 1.2
+hints:
+  - How much propellant will there be on the day it leaves?
+  - You know the propellant and the Δv. What's the most that can be left when the propellant is gone?
+solution: |
+  The propellant is what's fixed here, so let it tell us how much ship and cargo it can move. By the day of departure ${{S}} \times {{b1}}^{ {{D}} } \approx {{Sd:4}}\,\text{t}$ of it is left.
+
+  The burns need a mass ratio of $e^{\Delta v/v_e} = e^{ {{dv}}/(365 \times 9.807)} \approx {{R:4}}$. The propellant is $R - 1$ times the mass at burnout, so the mass at burnout can be at most
+
+  $$m_f = \frac{ {{Sd:4}} }{ {{R1:4}} } \approx {{mf:4}}\,\text{t}$$
+
+  The ship itself is ${{md}}\,\text{t}$ of that, so it can carry ${{most:3}}\,\text{t}$. It has ${{C}}\,\text{t}$ aboard, which leaves ${{left:.1f}}\,\text{t}$ to spare, and if that's negative, that much has to come off.
+
+  Each metric ton of cargo needs ${{R1:3}}$ tons of propellant to move it. That's why one tanker that doesn't fly can take a couple of dozen tons of cargo with it.
+```
+
 ## Counting tankers
 
 A [[tanker-flight]] is a launch whose only cargo is propellant for some other vehicle. How many does one refill take? The first guess is a division:
@@ -153,7 +205,20 @@ a number a little less than 1.
 You may have noticed that I've changed the model. The cryogenics lesson gave boil-off in kilograms per second, set by the heat leak, and I'm taking a fixed *fraction* of the store per day, mainly because it keeps the arithmetic tidy. It does change one conclusion, so keep it in mind: a loss proportional to the store puts a ceiling on how much a depot can ever hold, and a fixed heat leak doesn't. With a fixed leak the loss is so many kilograms a day whatever the tank holds, and what you get is a slower fill, not a ceiling.
 
 :::think
-Call $S_n$ the mass stored just after the $n$th tanker has docked and delivered. Write $S_n$ in terms of $S_{n-1}$. Then, starting from an empty tank, find $S_n$ itself.
+Call $S_n$ the mass stored just after the $n$th tanker has docked and delivered. The tank was empty before the first one. Write $S_n$ in terms of $S_{n-1}$, or follow each delivery on its own through the gaps it has to wait. Then find $S_n$ from $d$, $r$ and $n$ alone, with no sum left in it.
+
+```formula
+lhs: S_n
+answer: d * (1 - r^n) / (1 - r)
+vars: {d: [80, 150], r: [0.8, 0.97], n: [2, 12]}
+catch:
+  - answer: d / (1 - r)
+    say: That's the sum when it never ends. Here it stops after n deliveries.
+  - answer: r * d * (1 - r^n) / (1 - r)
+    say: Every delivery in this one has lost something, even the last. We're counting just after the last tanker has docked.
+  - answer: d * (1 - r^(n - 1)) / (1 - r)
+    say: One delivery is missing. How many terms are there after n dockings?
+```
 
 ---
 
@@ -214,27 +279,173 @@ type: expression
 level: 3
 vars: {d: [50, 150], b: [0.001, 0.02], T: [1, 20]}
 prompt: |
-  Each tanker adds a mass `d` to a depot, tankers arrive every `T` days (the lesson's $T_c$), and stored propellant loses a fraction `b` per day. What is the most propellant the depot can ever hold, however many tankers fly?
+  Each tanker adds a mass $d$ to a depot, tankers arrive every $T_c$ days, and stored propellant loses a fraction $b$ per day. What is the most propellant the depot can ever hold, however many tankers fly?
+lhs: S_\infty
+symbols: {T: T_c}
+catch:
+  - {answer: d / (b * T), say: "That's the short form for a small loss. Write the exact one."}
+  - {answer: d / (1 - b)^T, say: "That's bigger than one delivery by a little. At the ceiling, what does each delivery replace?"}
+  - {answer: d / (1 - b * T), say: "Which part of the store is lost between dockings, and which part survives?"}
 answer: d / (1 - (1 - b)^T)
-answerTex: \frac{d}{1 - (1-b)^{T}}
+answerTex: \frac{d}{1 - (1-b)^{T_c}}
 hints:
-  - Write the store after each docking as $S_n = r S_{n-1} + d$, with $r = (1-b)^T$.
+  - Write the store after each docking as $S_n = r S_{n-1} + d$, with $r = (1-b)^{T_c}$.
   - At the ceiling, a docking adds exactly what was lost since the last one, so $S = rS + d$.
 solution: |
-  At the ceiling nothing changes from one docking to the next: the store just after each docking is the same every time. So it satisfies $S = rS + d$, with $r = (1-b)^T$ the fraction that survives the gap between tankers. Collect the $S$ terms on one side, $S(1 - r) = d$, and divide:
+  At the ceiling nothing changes from one docking to the next: the store just after each docking is the same every time. So it satisfies $S = rS + d$, with $r = (1-b)^{T_c}$ the fraction that survives the gap between tankers. Collect the $S$ terms on one side, $S(1 - r) = d$, and divide:
 
-  $$S_\infty = \frac{d}{1 - (1 - b)^T} \approx \frac{d}{b\,T}\quad\text{for small } bT$$
+  $$S_\infty = \frac{d}{1 - (1 - b)^{T_c}} \approx \frac{d}{b\,T_c}\quad\text{for small } b\,T_c$$
 
   The ceiling grows with the size of the tanker and shrinks with both the boil-off and the gap between launches. So how often tankers fly is part of the design of a refilling architecture, and not only a matter of convenience.
 ```
 
+```problem
+id: longest-gap
+level: 3
+params:
+  M: {range: [1000, 1500], step: 50}
+  d: {range: [95, 140], step: 5}
+  bp: {range: [0.4, 1], step: 0.05}
+  k: {range: [1.3, 2.2], step: 0.1}
+derived:
+  b: bp / 100
+  b1: 1 - b
+  x: 1 - d / M
+  Tm: ln(x) / ln(b1)
+  T: round(Tm * k)
+  bmax: 100 * (1 - x^(1 / T))
+  root: x^(1 / T)
+require: [Tm > 6, T > Tm + 2]
+prompt: |
+  Tankers can only fly so often, and somebody has to tell the launch site how often is enough.
+steps:
+  - ask: |
+      A ship needs $M$ metric tons in its tanks. Each tanker delivers $d$, and the stored propellant loses a fraction $b$ a day. What's the longest gap $T$ between tankers, in days, at which the ship could still be filled, however many of them it took?
+    lhs: T
+    answer: ln(1 - d / M) / ln(1 - b)
+    vars: {d: [80, 150], M: [500, 1500], b: [0.004, 0.02]}
+    catch:
+      - {answer: d / (b * M), say: "That's close, for a small loss. This time keep the power, and solve for the exponent."}
+      - {answer: ln(d / M) / ln(1 - b), say: "At the ceiling, d is the part that's lost in a gap. The power gives the part that survives."}
+      - {answer: ln(1 - d / M) / (1 - b), say: "Nearly. What does T multiply once you've taken the logarithm?"}
+    hints:
+      - Filling stops at the ceiling. Where does the ceiling have to be?
+    solution: |
+      The ceiling, $d/(1 - (1-b)^T)$, has to be at least $M$. At the longest gap it's equal to $M$, and then
+
+      $$(1-b)^T = 1 - \frac{d}{M} \qquad\Longrightarrow\qquad T = \frac{\ln(1 - d/M)}{\ln(1-b)}$$
+  - ask: |
+      The ship needs ${{M}}\,\text{t}$, a tanker delivers ${{d}}\,\text{t}$, and ${{bp}}\%$ boils away each day. How long is that gap?
+    answer: Tm
+    unit: days
+    tolerance: 0.03
+    solution: |
+      $$T = \frac{\ln(1 - {{d}}/{{M}})}{\ln {{b1}} } \approx {{Tm:3}}\,\text{days}$$
+
+      And that's the edge, where it would take forever. In practice you'd want to fly at least twice as often.
+  - ask: |
+      The launch site says that one tanker every ${{T}}$ days is the best it can do. So the tanks will have to be better insulated. What's the largest daily loss, in percent, at which the ship could be filled at that pace?
+    answer: bmax
+    unit: "%"
+    tolerance: 0.03
+    hints:
+      - It's the same condition. This time you know the gap and want the loss.
+    solution: |
+      The condition is the same, $(1-b)^T = 1 - d/M$, with the gap given and the loss to be found. Take the root instead of the logarithm:
+
+      $$b = 1 - \left(1 - \frac{ {{d}} }{ {{M}} }\right)^{1/{{T}} } \approx {{bmax:3}}\%$$
+
+      So the insulation has to let through less than ${{bmax:3}}\%$ a day, against ${{bp}}\%$ now. That again is the edge, so I'd ask the thermal group for half of it.
+```
+
+```problem
+id: read-the-depot-log
+level: 3
+params:
+  A: {range: [4, 24], step: 1}
+  B: {range: [0.045, 0.085], step: 0.0025}
+  S1: {range: [240, 340], step: 10}
+  S2: {range: [640, 800], step: 10}
+  T: {choice: [10, 12, 14]}
+  d: {choice: [98, 105, 110, 118]}
+derived:
+  L1: round(A + B * S1, 1)
+  L2: round(A + B * S2, 1)
+  E1: S1 - L1
+  E2: S2 - L2
+  dS: S2 - S1
+  dL: L2 - L1
+  B1: dL / dS
+  A1: L1 - B1 * S1
+  top: (d - A1) / B1
+  left: top - 1200
+  prop: d * S2 / L2
+  propleft: prop - 1200
+require: [abs(left) > 50, top > 850, top < 1800]
+prompt: |
+  A depot is being filled, one tanker every ${{T}}$ days. Its gauges were read just after two of the dockings, and again just before the tanker that came next.
+
+  | | Just after docking | Just before the next tanker |
+  |:--|:--:|:--:|
+  | Early in the campaign | ${{S1}}\,\text{t}$ | ${{E1:.1f}}\,\text{t}$ |
+  | Later | ${{S2}}\,\text{t}$ | ${{E2:.1f}}\,\text{t}$ |
+
+  Part of the heat gets in through struts and pipes, and doesn't care how full the tanks are. The rest goes with the amount of propellant stored. Each tanker delivers ${{d}}\,\text{t}$, and $1{,}200\,\text{t}$ have been promised to a customer.
+
+  If the campaign goes on like this for as long as it takes, how far above the promised amount will the depot get? Make it negative if it never gets there.
+answer: left
+unit: t
+abs: 20
+hints:
+  - The lesson's model has a loss proportional to the store. Do these two readings fit it?
+  - With a steady part and a part that grows with the store, the loss in one gap is a straight line in what's stored. You have two points on it.
+  - The filling stops when a gap loses as much as a tanker brings.
+solution: |
+  In one gap the depot lost ${{L1}}\,\text{t}$ out of ${{S1}}$, and later ${{L2}}\,\text{t}$ out of ${{S2}}$. If the loss went purely with the store the two would be in the same proportion, and they aren't. So take a steady part $A$ and a part $BS$, and fit them to the two readings:
+
+  $$B = \frac{ {{L2}} - {{L1}} }{ {{S2}} - {{S1}} } \approx {{B1:4}}, \qquad A = {{L1}} - {{B1:4}} \times {{S1}} \approx {{A1:3}}\,\text{t}$$
+
+  The store stops growing when a gap loses what a tanker brings, $A + BS = d$:
+
+  $$S = \frac{ {{d}} - {{A1:3}} }{ {{B1:4}} } \approx {{top:.0f}}\,\text{t}$$
+
+  That's ${{left:.0f}}\,\text{t}$ above the $1{,}200\,\text{t}$ promised (short of it, if it's negative). The later reading alone, taken as a proportion, would have put the ceiling at ${{prop:.0f}}\,\text{t}$.
+
+  Getting close to a ceiling takes a great many tankers, so if there's only a little room above 1,200 t I'd still go looking for a way to fly more often. And the readings say where the insulation should go: the steady part comes in along the struts and pipes.
+```
+
 ## How many flights it really takes
 
-To find how many tankers it takes to reach a target $M$, we set $S_N = M$ and solve for $N$. Multiplying both sides by $(1-r)/d$ gives
+We know what's in the tank after $n$ tankers, $S_n = d\,(1 - r^n)/(1 - r)$. What we'd like to know is the other way around: how many tankers does it take to reach a target $M$?
+
+:::think
+Set $S_N = M$ and solve for $N$. Don't worry yet that it won't come out whole.
+
+```formula
+lhs: N
+answer: ln(1 - M * (1 - r) / d) / ln(r)
+vars: {M: [300, 700], d: [90, 130], r: [0.9, 0.98]}
+catch:
+  - answer: M / d
+    say: That's the count with nothing lost. It's a good check on your answer when r is close to 1.
+  - answer: ln(1 - M * (1 - r) / d)
+    say: That's the logarithm of a power of r. How does N come down from the exponent?
+  - answer: ln(1 - M * (1 - r) / d) / r
+    say: Nearly. Taking the logarithm turns the power into N times what?
+```
+
+---
+
+Multiplying both sides by $(1-r)/d$ gives
 
 $$1 - r^N = \frac{M(1-r)}{d}$$
 
-Now get the power by itself, $r^N = 1 - M(1-r)/d$, and take the logarithm of both sides, which brings $N$ down as a factor: $N \ln r = \ln\big(1 - M(1-r)/d\big)$. Divide by $\ln r$, and since a launch is a whole thing, round up:
+Now get the power by itself, $r^N = 1 - M(1-r)/d$, and take the logarithm of both sides, which brings $N$ down as a factor: $N \ln r = \ln\big(1 - M(1-r)/d\big)$. Divide by $\ln r$:
+
+$$N = \frac{\ln\big(1 - M(1-r)/d\big)}{\ln r}$$
+:::
+
+A launch is a whole thing, so round up:
 
 :::key[Tanker count with boil-off]
 $$N = \left\lceil \frac{\ln\!\big(1 - M(1-r)/d\big)}{\ln r} \right\rceil, \qquad r = (1-b)^{T_c}, \quad d = P(1-f)$$
@@ -299,6 +510,61 @@ solution: |
   rounding up, because part of a flight won't do. Without any losses it would have been $\lceil {{M}}/{{P}} \rceil = {{ideal}}$.
 ```
 
+```problem
+id: finish-the-timetable
+level: 2
+params:
+  mf: {range: [180, 240], step: 10}
+  dv: {range: [4800, 5800], step: 100}
+  P: {range: [100, 140], step: 10}
+  bp: {range: [0.3, 0.7], step: 0.1}
+  T: {range: [5, 12], step: 1}
+  W: {range: [10, 35], step: 1}
+derived:
+  R: exp(dv / (365 * g0))
+  mp: mf * (R - 1)
+  b1: 1 - bp / 100
+  M: mp / b1^W
+  d: 0.98 * P
+  r: b1^T
+  x: 1 - M * (1 - r) / d
+  nraw: ln(x) / ln(r)
+  n: ceil(nraw)
+  noloss: ceil(ln(1 - M * (1 - r) / P) / ln(r))
+  plain: ceil(M / d)
+  gaps: n - 1
+  days: gaps * T + W
+require: [x > 0.2, abs(nraw - round(nraw)) > 0.06, M < 1500, n > plain, n > noloss]
+prompt: |
+  This one is half done, and you finish it.
+
+  A ship has to leave for Mars on a fixed day, and the last tanker must be gone ${{W}}$ days before that, to leave time for checks and for bad luck. How many days before departure must the first tanker dock?
+
+  A tanker carries ${{P}}\,\text{t}$ and loses 2% in the transfer. They dock ${{T}}$ days apart, and ${{bp}}\%$ of the stored propellant boils away each day. The ship arrives empty.
+
+  **First,** the propellant on the day of departure. The burns take ${{dv}}\,\text{m/s}$ at $I_{sp} = 365\,\text{s}$, and ${{mf}}\,\text{t}$ has to be left at the end, so the ship needs ${{mf}} \times ({{R:4}} - 1) \approx {{mp:4}}\,\text{t}$.
+
+  **Second,** the tanks lose some of that during the ${{W}}$ days of waiting. So they must hold ${{mp:4}}/{{b1}}^{ {{W}} } \approx {{M:4}}\,\text{t}$ when the last tanker has delivered.
+
+  **Third,** count the tankers, and work out the date.
+answer: days
+unit: days
+abs: 0.6
+hints:
+  - Each docking adds $0.98 \times {{P}}\,\text{t}$. What fraction of the store survives from one docking to the next?
+  - "Between $N$ dockings there are $N - 1$ gaps. Then comes the wait."
+solution: |
+  A docking adds $d = 0.98 \times {{P}} = {{d:4}}\,\text{t}$, and $r = {{b1}}^{ {{T}} } \approx {{r:4}}$ of the store survives to the next one. So
+
+  $$N = \frac{\ln\big(1 - {{M:4}} \times (1 - {{r:4}})/{{d:4}}\big)}{\ln {{r:4}} } \approx {{nraw:3}}$$
+
+  which means ${{n}}$ tankers. From the first docking to the last there are ${{gaps}}$ gaps of ${{T}}$ days, and then the wait:
+
+  $$ {{gaps}} \times {{T}} + {{W}} = {{days}}\,\text{days}$$
+
+  before departure. Work it out this way around, from the window backward, because the window is the one date nobody can move. The first tanker is only the start of it, too. The ship has to be up there before that.
+```
+
 ## Moving propellant without gravity
 
 On the ground, refueling is plumbing. The liquid sits at the bottom of the tank, the outlet is at the bottom, and a pump or some gas pressure pushes it down a hose. In orbit none of that holds, because the propellant weighs nothing. Where it sits in the tank is decided by surface tension and by whatever the last thruster firing did, and the outlet may well be surrounded by vapor. The receiving tank has a problem of its own. The liquid coming in displaces the gas that was there, so that gas has to be vented, and the tank must vent *only* gas, which it can't promise if it doesn't know where its liquid is.
@@ -349,6 +615,60 @@ solution: |
   $$a = \frac{\text{Bo}\,\sigma}{\rho L^2} = \frac{ {{Bo}} \times {{st}} }{ {{rho}} \times {{R}}^2 } = {{a:4}}\,\text{m/s}^2$$
 
   The thrust has to give that acceleration to the whole stack, with its mass in kilograms: $F = m a = {{m}}\times10^3 \times {{a:4}} \approx {{F:3}}\,\text{N}$. Across the range of this problem that's, on Earth, the weight of somewhere between about half a kilogram and about 140 kg, pushing steadily on more than a thousand metric tons.
+```
+
+```problem
+id: how-hard-to-push
+level: 3
+params:
+  m: {range: [1000, 1800], step: 50}
+  Bo: {range: [15, 50], step: 5}
+  s: {range: [7, 14], step: 1}
+  tm: {range: [8, 14], step: 1}
+  X: {range: [90, 140], step: 10}
+  w: {range: [60, 160], step: 10}
+derived:
+  ab: Bo * 0.013 / (422 * 4.5^2)
+  ts: 60 * tm
+  at: 2 * s / ts^2
+  a: max(ab, at)
+  abox: Bo * 0.013 / (1141 * 4.5^2)
+  tx: 1000 * X / w
+  tt: ts + tx
+  F: m * 1000 * a
+  mp: F * tt / 2500
+  gap: abs(ab / at - 1)
+require: gap > 0.1
+prompt: |
+  A tanker and a ship are docked, ${{m}}\,\text{t}$ together, and you're planning the burn that settles their propellant while it's moved across. Every kilogram the thrusters use is a kilogram that isn't delivered, so you want the gentlest push that works.
+
+  - Both the liquid oxygen and the liquid methane have to lie flat over their outlets, with a Bond number of at least ${{Bo}}$, taken with the tank's radius. All the tanks have a radius of $4.5\,\text{m}$.
+  - The liquid may have drifted as far as ${{s}}\,\text{m}$ from the outlets. The timetable gives it ${{tm}}$ minutes to get there, and then the transfer starts.
+  - Then ${{X}}\,\text{t}$ is moved at ${{w}}\,\text{kg/s}$, with the push kept up until it's done. The thrusters have only one setting, so it's the same push from the first minute to the last.
+
+  The thrusters' exhaust leaves at $2{,}500\,\text{m/s}$. Take $\sigma = 0.013\,\text{N/m}$ for both liquids, and densities of $1{,}141\,\text{kg/m}^3$ for the oxygen and $422\,\text{kg/m}^3$ for the methane. How much propellant do the thrusters use?
+answer: mp
+unit: kg
+tolerance: 0.03
+hints:
+  - There are two reasons to push harder. What acceleration does each of them ask for?
+  - Which of the two liquids is harder to hold flat?
+solution: |
+  Two demands set the push, so work out the acceleration each one needs and take the larger.
+
+  **Lying flat.** From $\text{Bo} = \rho a L^2/\sigma$, the lighter liquid needs the harder push, so methane decides:
+
+  $$a = \frac{ {{Bo}} \times 0.013}{422 \times 4.5^2} \approx {{ab:3}}\,\text{m/s}^2$$
+
+  **Getting there in time.** Covering ${{s}}\,\text{m}$ from rest in ${{ts}}\,\text{s}$ takes
+
+  $$a = \frac{2s}{t^2} = \frac{2 \times {{s}} }{ {{ts}}^2 } \approx {{at:3}}\,\text{m/s}^2$$
+
+  The larger is ${{a:3}}\,\text{m/s}^2$, and on ${{m}}\,\text{t}$ that's a thrust of ${{F:3}}\,\text{N}$. It has to last for the ${{ts}}\,\text{s}$ of settling and the ${{X}} \times 1{,}000/{{w}} \approx {{tx:4}}\,\text{s}$ of transfer, ${{tt:4}}\,\text{s}$ together. The flow is thrust over exhaust velocity, so
+
+  $$\frac{ {{F:3}} \times {{tt:4}} }{2{,}500} \approx {{mp:3}}\,\text{kg}$$
+
+  That's next to nothing beside ${{X}}\,\text{t}$. If the settling looks shaky I'd push several times harder and not think twice about the propellant.
 ```
 
 ## Pouring from one ship into another
@@ -459,6 +779,63 @@ solution: |
   Its biggest risks are boil-off over a long campaign and the many dockings. Boil-off is reduced by cadence and thermal design, and by planning the campaign with the ceiling well above the target. The dockings are made safer by spare tankers, by docking systems that abort safely, and by flying the uncrewed tanker dockings long before a crew depends on them.
 
   The case for direct transfer is simplicity: there's no extra vehicle to develop. Either answer is fine if it's argued from these trade-offs. Neither can be settled with confidence until full-scale transfer has been demonstrated and the boil-off measured.
+```
+
+```problem
+id: spare-tankers
+level: 3
+params:
+  n: {range: [8, 15], step: 1}
+  pp: {choice: [90, 92, 94, 95, 96, 97, 98]}
+  Qp: {choice: [90, 95, 99]}
+derived:
+  p: pp / 100
+  q: 1 - p
+  c0: p^n
+  t1: c0 * n * q
+  t2: c0 * n * (n + 1) / 2 * q^2
+  t3: c0 * n * (n + 1) * (n + 2) / 6 * q^3
+  t4: c0 * n * (n + 1) * (n + 2) * (n + 3) / 24 * q^4
+  t5: c0 * n * (n + 1) * (n + 2) * (n + 3) * (n + 4) / 120 * q^5
+  c1: c0 + t1
+  c2: c1 + t2
+  c3: c2 + t3
+  c4: c3 + t4
+  c5: c4 + t5
+  Q: Qp / 100
+  k: if(c0 >= Q, 0, if(c1 >= Q, 1, if(c2 >= Q, 2, if(c3 >= Q, 3, if(c4 >= Q, 4, 5)))))
+  pc0: 100 * c0
+  pc1: 100 * c1
+  pc2: 100 * c2
+  pc3: 100 * c3
+  pc4: 100 * c4
+  expect: ceil(n / p - 1e-9) - n
+require: [abs(c0 - Q) > 0.004, abs(c1 - Q) > 0.004, abs(c2 - Q) > 0.004, abs(c3 - Q) > 0.0015, c4 > Q, k > 0]
+prompt: |
+  A ship needs ${{n}}$ full tankers before it can leave. From launch to undocking, a tanker flight works out with probability ${{p}}$, and a flight that fails delivers nothing but does no harm to the ship. Take the flights to be independent, and leave the extra boil-off out of it.
+
+  The customer wants to be at least ${{Qp}}\%$ sure that the ship gets its propellant. How many spare tankers should be standing by, over and above the ${{n}}$?
+answer: k
+abs: 0.5
+hints:
+  - With one spare, the campaign works if no flight fails, or if exactly one does and the spare makes up for it.
+  - "Suppose the delivery that fills the ship comes on flight ${{n}} + j$. Then the other $j$ failures can be anywhere among the flights before it."
+solution: |
+  Start with no spares. All ${{n}}$ flights have to work, and that happens with probability ${{p}}^{ {{n}} } \approx {{pc0:3}}\%$.
+
+  Now add spares one at a time. With one, we also succeed when exactly one of the first ${{n}}$ flights fails and the spare works. That can happen in ${{n}}$ ways, so it adds ${{n}} \times {{q}} \times {{p}}^{ {{n}} }$. With a second, two failures among the first ${{n}} + 1$ flights are allowed as well, and so on. Adding them up:
+
+  | Spares | Chance of a full ship |
+  |:--:|:--:|
+  | 0 | ${{pc0:.1f}}\%$ |
+  | 1 | ${{pc1:.1f}}\%$ |
+  | 2 | ${{pc2:.1f}}\%$ |
+  | 3 | ${{pc3:.1f}}\%$ |
+  | 4 | ${{pc4:.1f}}\%$ |
+
+  The first line that reaches ${{Qp}}\%$ has ${{k}}$. On average you'd lose only about ${{n}} \times {{q}}$ flights, but planning for the average leaves the customer waiting far too often.
+
+  All this rests on the failures being independent. If one failure grounds the whole fleet while people look for the reason, spares on the ground don't help, and what you need is time before the window.
 ```
 
 :::recap

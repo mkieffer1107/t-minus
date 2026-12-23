@@ -2,15 +2,25 @@
 id: digital-logic
 title: From Transistors to Logic
 summary: How two kinds of transistor switch make a logic gate, how gates make adders and memory, and what you have to check before you wire one real chip to another.
-minutes: 38
+minutes: 105
 prereqs:
   - transistors-mosfet
+exercises:
+  - charge-voltage-current
 objectives:
-  - Explain how a CMOS inverter and NAND gate work, and why CMOS draws almost no static power
-  - Use truth tables and basic Boolean algebra
+  - Explain how two kinds of MOSFET make a logic gate, and work out what CMOS spends energy on and what it doesn't
+  - Use truth tables and basic Boolean algebra to say what a circuit does, and how to test it
   - Convert between binary, hexadecimal and decimal, including two's complement
-  - Explain what flip-flops, registers and clocks do
+  - Explain what flip-flops, registers and clocks do, and work out how fast a register can be clocked
   - Apply logic levels, noise margins and pull-up resistors when connecting real chips
+practice:
+  - finish-the-cold-line
+  - slower-clock
+  - test-the-interlock
+  - timestamp-counter
+  - closes-when-it-opens
+  - pullup-max
+  - unplugged-harness
 terms:
   - logic-gate
   - cmos
@@ -57,9 +67,28 @@ A real gate doesn't linger there. It passes through that region in a nanosecond 
 
 ## What a transition costs
 
-How much does it cost to switch the output once? The two-switch picture is enough to work it out. Start with the output low and let it rise. The P-MOSFET closes and connects the capacitance $C$ on the output node (C1 in the simulation) to the supply. The node charges up to the supply voltage $V$, which takes a charge $Q = CV$ ([the capacitor lesson](lesson:capacitors-rc) has this). Every bit of that charge left the supply at the full voltage $V$, so the supply gave up an energy
+How much does it cost to switch the output once? The two-switch picture is enough to work it out. Start with the output low and let it rise. The P-MOSFET closes and connects the capacitance $C$ on the output node (C1 in the simulation) to the supply. The node charges up to the supply voltage $V$, which takes a charge $Q = CV$ ([the capacitor lesson](lesson:capacitors-rc) has this).
+
+:::think
+The supply sits at $V$ the whole time that charge is flowing. How much energy does it give up while the output rises once?
+
+```formula
+lhs: E_\text{supply}
+answer: C * V^2
+vars: [C, V]
+catch:
+  - answer: C * V^2 / 2
+    say: That's what the capacitor holds when it's full. Look at it from the supply's side. At what voltage does each bit of the charge leave?
+  - answer: C * V
+    say: That's the charge. How much energy goes with each coulomb of it?
+```
+
+---
+
+Every bit of the charge left the supply at the full voltage $V$, the last of it and the first of it alike, so the supply gave up
 
 $$E_\text{supply} = QV = CV^2$$
+:::
 
 But a capacitor charged to $V$ stores only $\tfrac12 CV^2$. You can see why if you follow the charge in: the first of it arrives when the capacitor is at 0 V, the last when it's nearly at $V$, so on average it's delivered against $V/2$, and the stored energy is $Q \cdot V/2 = \tfrac12 CV^2$. The other half became heat in the P-MOSFET's channel while the charge flowed through it. What I wouldn't have guessed is that the split is exactly half whatever the channel's resistance is. Nothing in the bookkeeping mentioned the resistance, and a larger one only makes the charging slower.
 
@@ -98,6 +127,80 @@ solution: |
   $$P = C V^2 f = {{cp}}\times10^{-12} \times {{v}}^2 \times {{f}}\times10^{6} = {{p:3}}\times10^{-3}\,\text{W} = {{p:3}}\,\text{mW}$$
 
   Because of the $V^2$, the same node at 1.8 V costs a little under a third of what it costs at 3.3 V.
+```
+
+```problem
+id: slower-clock
+level: 3
+params:
+  cp: {choice: [25, 30, 40, 50]}
+  k: {choice: [1, 1.5, 2, 3, 4]}
+  i0: {choice: [0.5, 0.8, 1, 1.5]}
+  f: {choice: [48, 64, 80]}
+  div: {choice: [2, 4, 8]}
+derived:
+  f2: f / div
+  esw: cp * 3.3^2 * k
+  est: 3.3 * i0 * k * 1000 / f
+  e1: esw + est
+  est2: 3.3 * i0 * k * 1000 / f2
+  more: est2 - est
+  esw3: cp * 1.8^2 * k
+  est3: 1.8 * i0 * k * 1000 / f2
+  e3: esw3 + est3
+  cut: 100 * (1 - e3 / e1)
+  t1: k * 1000 / f
+  t2: k * 1000 / f2
+require: abs(cut) > 5
+prompt: |
+  A flight recorder runs on a small battery. Once a second its microcontroller wakes up, works through a job that takes $K$ clock cycles, and goes back to sleep, when it uses next to nothing. While it's awake it does two things to the battery. In every clock cycle its gates between them charge and discharge a capacitance $C$, once up and once down. And it draws a steady current $I_0$ that has nothing to do with the clock (leakage, the oscillator, the regulator).
+steps:
+  - ask: |
+      The supply voltage is $V$ and the clock runs at $f$ cycles a second. How much energy does one job take?
+    lhs: E
+    answer: C * V^2 * K + V * I0 * K / f
+    vars: {C: [1, 5], V: [1, 5], K: [1, 5], I0: [1, 5], f: [1, 5]}
+    symbols: {I0: I_0}
+    catch:
+      - {answer: C * V^2 * f + V * I0, say: "That's the power while it's awake. How long is it awake?"}
+      - {answer: C * V^2 * K, say: "That pays for the switching. The steady current flows for the whole job as well."}
+      - {answer: C * V^2 * K + V * I0 / f, say: "The second term covers one clock cycle. The job is longer than that."}
+      - {answer: C * V^2 * K / 2 + V * I0 * K / f, say: "Check the first term. The supply pays for the half that ends up on the capacitor and for the half that turns to heat on the way."}
+    hints:
+      - Take the two separately. What does the switching cost in each cycle, and how many cycles are there?
+      - For the steady current you need a power and a time. The job lasts $K/f$.
+    solution: |
+      Each cycle takes $CV^2$ from the supply and there are $K$ of them, so the switching costs $CV^2K$. The steady current draws a power $VI_0$ for as long as the job lasts, which is $K/f$:
+
+      $$E = CV^2K + \frac{V I_0 K}{f}$$
+
+      The first term has no $f$ in it. A slow clock and a fast one do the same amount of switching.
+  - ask: |
+      The recorder runs from $3.3\,\text{V}$ at ${{f}}\,\text{MHz}$. A job is ${{k}}$ million cycles, $C = {{cp}}\,\text{pF}$ and $I_0 = {{i0}}\,\text{mA}$. To make the battery last, somebody proposes running the clock at ${{f2}}\,\text{MHz}$ and changing nothing else. By how much would that change the energy of a job? Make it negative if it saves energy.
+    answer: more
+    unit: µJ
+    tolerance: 0.03
+    hints:
+      - Which of the two terms does the clock appear in?
+    solution: |
+      Only the second term has the clock in it. At ${{f}}\,\text{MHz}$ the job takes ${{t1}}\,\text{ms}$, and at ${{f2}}\,\text{MHz}$ it takes ${{t2}}\,\text{ms}$. Volts times milliamps times milliseconds is microjoules, so the steady current's share goes from
+
+      $$3.3 \times {{i0}} \times {{t1}} \approx {{est:3}}\,\mu\text{J} \qquad\text{to}\qquad 3.3 \times {{i0}} \times {{t2}} \approx {{est2:3}}\,\mu\text{J}$$
+
+      The job costs about ${{more:3}}\,\mu\text{J}$ more than before. The chip does the same switching and then stays awake longer over it.
+  - ask: |
+      There is one thing a slow clock does allow. At ${{f2}}\,\text{MHz}$ the data sheet lets this chip run from $1.8\,\text{V}$, which isn't enough for it at full speed. Take $C$ and $I_0$ to be the same at both voltages. By what percentage would the slow clock and the low voltage together cut the energy of a job, compared with today? Make it negative if the job would cost more.
+    answer: cut
+    unit: "%"
+    abs: 1.5
+    hints:
+      - Work out the whole of $E$ twice, once as it is today and once with the new voltage and clock.
+    solution: |
+      Today a job costs $CV^2K + VI_0K/f = {{esw:4}} + {{est:4}} \approx {{e1:4}}\,\mu\text{J}$ (picofarads times volts squared times millions of cycles is microjoules too). With both changes it costs
+
+      $${{cp}} \times 1.8^2 \times {{k}} + 1.8 \times {{i0}} \times {{t2}} \approx {{esw3:4}} + {{est3:4}} \approx {{e3:4}}\,\mu\text{J}$$
+
+      That's a cut of about ${{cut:3}}\,\%$. The lower voltage takes 70% off the switching, and the longer job gives some of it back, or more than all of it if the clock has been slowed too far.
 ```
 
 ## Four switches make a NAND
@@ -176,6 +279,33 @@ solution: |
   Counting rows is a quick check on a design. The arming rule $\text{ARM}\cdot\text{CMD}\cdot\overline{\text{PAD}}$ has exactly one firing row out of eight, and that's what you want from an interlock.
 ```
 
+```problem
+id: test-the-interlock
+level: 2
+params:
+  n: {int: [5, 10]}
+derived:
+  rows: 2^n
+  a: n + 1
+prompt: |
+  The ignition interlock on a launch pad combines {{n}} conditions with AND. Each is a 1 when its condition is met, and only when all {{n}} are met does the ignition command get through. Before every launch a technician checks the interlock by hand: set the {{n}} switches some way, look at the one output, see whether it's what it should be, and go on to the next setting. The full truth table is {{rows}} settings, and nobody is going to do that.
+
+  The fault everyone worries about is one input that's stuck, at 0 or at 1, whatever its switch says. What's the smallest number of settings that is sure to catch it, whichever input it is and whichever way it's stuck?
+answer: a
+abs: 0.1
+hints:
+  - Say one input is stuck at 0. Is there a setting where the output gives that away?
+  - Now say one is stuck at 1. If any of the other inputs is a 0, the output is 0 no matter what. So how do the others have to be set for you to see it?
+solution: |
+  A setting catches a fault only if the output comes out wrong, so ask for each fault when it would.
+
+  An input stuck at 0 shows itself when everything is set to 1, because the output should be 1 and isn't. That single setting covers a 0 stuck on any of the {{n}} inputs.
+
+  An input stuck at 1 is harder. It only matters when its own switch is at 0, and then every other input has to be 1, because one more 0 anywhere holds the output at 0 and hides the fault. So the setting that tests this input has a 0 there and 1 everywhere else. It tests that input and no other, so you need one of those for each input, {{n}} in all.
+
+  That makes {{n}} + 1 = {{a}} settings, against {{rows}} in the table. The stuck 1 is the dangerous one, since it's a safety condition that no longer counts, and the all-ones test everybody thinks of first would never find it.
+```
+
 ## Binary, hexadecimal and negative numbers
 
 One wire carries one bit, and a group of $N$ wires carries an $N$-bit [[binary-number]], in which each place is worth a power of two where a decimal place is worth a power of ten. To read one, add up the places that hold a 1:
@@ -186,9 +316,32 @@ An unsigned $N$-bit number runs from 0, all zeros, to $2^N - 1$, all ones. That'
 
 Long strings of ones and zeros are hard to read, so engineers group them four bits at a time. Four bits have 16 values, and each gets one **hexadecimal** digit: 0 to 9, then A to F for ten to fifteen. In our number, 1011 is eleven, which is B, and 0110 is 6. So $1011\,0110_2 = \text{B6}_{16}$, and in code you'd write it `0xB6`. Datasheets give register contents and addresses this way (a register is a small store inside a chip that holds one number), so you'll be reading a lot of it.
 
-What about negative numbers? There's no wire for a minus sign. They're stored in **two's complement**, which looks strange at first: in $N$ bits, $-x$ is stored as the pattern for $2^N - x$. In 8 bits, where $2^N$ is 256, that makes $-1$ the pattern for $255$, which is $\text{0xFF}$, and $-128$ the pattern for $128$, which is $\text{0x80}$. The patterns with the top bit set are the negative ones, so the top bit acts as a sign bit, and the range is $-2^{N-1}$ to $2^{N-1} - 1$.
+What about negative numbers? There's no wire for a minus sign, so some of the patterns have to stand for the negative numbers, and it's up to us which ones. The choice was made to suit the adder. An $N$-bit adder has nowhere to put a carry out of its top bit, so that carry, which is worth $2^N$, is dropped, and the adder counts modulo $2^N$. In 8 bits, 200 and 100 add to 300, the dropped carry takes away 256, and the adder says 44. That looks like a defect, but we can use it to subtract.
 
-Why store them that way? Because of something the adder already does. An $N$-bit adder has nowhere to put a carry out of its top bit, so that carry, which is worth $2^N$, is dropped, and the adder counts modulo $2^N$. Adding $2^N - x$ then has exactly the effect of subtracting $x$. Try 5 and $-1$ in 8 bits. The patterns are 5 and 255, they add to 260, the dropped carry takes away 256, and what's left is 4.
+:::think
+We'd like a pattern $P$ to stand for $-x$, chosen so that an ordinary $N$-bit adder, given $y$ and $P$, comes out with $y - x$. Read as an unsigned number, what does $P$ have to be?
+
+```formula
+lhs: P
+answer: 2^N - x
+vars: [N, x]
+catch:
+  - answer: 2^(N-1) + x
+    say: That's a sign bit with x written after it, and it's a natural first idea. Add it to x with the ordinary adder. Do you get zero?
+  - answer: 2^N - 1 - x
+    say: Very close. That's x with every bit flipped. Add it to x and see what the adder says.
+```
+
+---
+
+The adder gives $y + P$, less $2^N$ if there was a carry to drop. We want what's left to be $y - x$:
+
+$$y + P - 2^N = y - x \qquad\Longrightarrow\qquad P = 2^N - x$$
+
+Try 5 and $-1$ in 8 bits. The patterns are 5 and 255, they add to 260, the dropped carry takes away 256, and what's left is 4.
+:::
+
+This way of storing negative numbers is called **two's complement**. In 8 bits, where $2^N$ is 256, it makes $-1$ the pattern for $255$, which is $\text{0xFF}$, and $-128$ the pattern for $128$, which is $\text{0x80}$. The patterns with the top bit set are the negative ones, so the top bit acts as a sign bit, and the range is $-2^{N-1}$ to $2^{N-1} - 1$.
 
 So the adder doesn't need to know whether its numbers are signed, and that's why the scheme is used everywhere.
 
@@ -265,6 +418,49 @@ solution: |
   $$a = \frac{ {{signed}} }{ {{sens}} } = {{acc:4}}\,\text{g}$$
 ```
 
+```problem
+id: finish-the-cold-line
+level: 1
+cases:
+  - {hex: 'F48C', raw: 62604, n14: 15651, s: -733}
+  - {hex: 'F4A8', raw: 62632, n14: 15658, s: -726}
+  - {hex: 'F4F6', raw: 62710, n14: 15677, s: -707}
+  - {hex: 'F408', raw: 62472, n14: 15618, s: -766}
+  - {hex: 'F73E', raw: 63294, n14: 15823, s: -561}
+  - {hex: 'FA54', raw: 64084, n14: 16021, s: -363}
+  - {hex: 'FCBA', raw: 64698, n14: 16174, s: -210}
+  - {hex: '0184', raw: 388, n14: 97, s: 97}
+  - {hex: '012A', raw: 298, n14: 74, s: 74}
+derived:
+  t: s / 4
+  neg: if(s < 0, 1, 0)
+  taken: 16384 * neg
+prompt: |
+  This one is half done, and you finish it.
+
+  A thermocouple on a liquid-oxygen line is read by a converter chip. The chip sends a 16-bit word. The top 14 bits are the temperature, as a 14-bit two's-complement number in steps of $0.25\,^\circ\text{C}$, and the bottom two bits are used for something else. While the line is being chilled you read the word **0x{{hex}}**. What's the temperature?
+
+  **First,** read as an unsigned number the word is ${{raw}}$.
+
+  **Second,** the bottom two bits aren't part of the temperature. Dropping them divides by 4 and throws away the remainder, which leaves ${{n14}}$.
+
+  **Third,** find out whether that's a negative number, and if it is, which one. Then scale it.
+answer: t
+unit: °C
+abs: 0.5
+hints:
+  - How many bits does the number have, now that two have been dropped? Half of its patterns are negative.
+  - In 14 bits, a pattern of 8,192 or more is negative, and the dropped carry is worth $2^{14} = 16{,}384$.
+solution: |
+  What's left is a 14-bit number, so the patterns run from 0 to 16,383 and the ones from 8,192 up are the negative ones. Compare ${{n14}}$ with that and take away 16,384 if it's in the upper half:
+
+  $${{n14}} - {{taken}} = {{s}}$$
+
+  Each step is a quarter of a degree, so the temperature is ${{s}} \times 0.25 = {{t:.2f}}\,^\circ\text{C}$.
+
+  Oxygen boils at $-183\,^\circ\text{C}$ at sea-level pressure, so a line that has finished chilling should read about that or a little below. If you'd taken away 65,536 out of habit, you'd have been thousands of degrees below absolute zero.
+```
+
 ## Memory and the clock
 
 Nothing we've built so far has a past. A network of gates computes a function of its inputs as they are *now*, and when the inputs change the old answer is gone. So where could memory come from, if all we have is gates?
@@ -292,6 +488,50 @@ It goes through $2^{16} = 65{,}536$ states, and each takes one clock period, whi
 
 This is a microcontroller's hardware timer, and the [next lesson](lesson:microcontrollers) uses it to keep a control loop on time.
 :::
+
+```problem
+id: timestamp-counter
+level: 3
+params:
+  f: {choice: [40, 50, 80, 100]}
+  mins: {choice: [2, 5, 10, 20, 45, 90]}
+  tb: {choice: [0.2, 0.25, 0.3, 0.4, 0.5]}
+derived:
+  per: 1000 / f
+  counts: f * 1e6 * mins * 60
+  bits: ceil(log2(counts))
+  fewer: bits - 1
+  short: 2^fewer
+  enough: 2^bits
+  carry: bits * tb
+  need: 1.2 + carry + 0.5
+  left: per - need
+require: [abs(left) > 0.3, abs(left) < 9]
+prompt: |
+  A test stand stamps every event with the value of a counter that goes up by one on each tick of a ${{f}}\,\text{MHz}$ clock. The counter starts from zero with the test, and it mustn't come back around to zero before the test ends, which can be ${{mins}}$ minutes later. It's built in a programmable-logic chip as a register and an adder, with no more bits than it needs.
+
+  The chip's data sheet gives three delays. After a clock edge the register takes $1.2\,\text{ns}$ to show its new value. The adder hands its carry along from bit to bit, and each bit takes ${{tb}}\,\text{ns}$, so the top bit can't be trusted until the carry has gone through all of them. And the register's setup time is $0.5\,\text{ns}$.
+
+  How much time is left over in each clock period? Make it negative if the counter can't keep up.
+answer: left
+unit: ns
+abs: 0.12
+hints:
+  - The number of bits isn't given. How many ticks are there in the longest test, and how many bits does it take to count that far?
+  - From one edge to the next, three things have to happen one after the other. Add them up and compare them with the clock period.
+solution: |
+  The carry has to get through the whole adder, so we need to know how long the adder is, and that depends on how far it has to count. The longest test has
+
+  $${{f}}\times10^6 \times {{mins}} \times 60 = {{counts:e2}}\ \text{ticks}$$
+
+  Now find the power of two that covers it. $2^{ {{fewer}} } \approx {{short:e2}}$ isn't enough and $2^{ {{bits}} } \approx {{enough:e2}}$ is, so the counter needs {{bits}} bits.
+
+  Between two edges the register has to show its value, the carry has to run through {{bits}} bits, and the result has to hold still for the setup time:
+
+  $$1.2 + {{bits}} \times {{tb}} + 0.5 = {{need:4}}\,\text{ns}$$
+
+  The clock allows $1{,}000/{{f}} = {{per}}\,\text{ns}$, which leaves ${{left:.2f}}\,\text{ns}$. If that's negative, the top bits are sometimes caught before they've settled and the stamps are wrong now and then, which is a miserable fault to look for. You'd slow the clock, or build the counter in two halves and let the upper half take its carry one tick late.
+```
 
 ## Logic levels: 3.3 V against 5 V
 
@@ -339,6 +579,61 @@ solution: |
   $$NM_H = V_{OH} - V_{IH} = {{voh}} - {{vih}} = {{nm:2}}\,\text{V}$$
 
   If it's positive, that's how much noise the line can pick up before a 1 might be misread. If it's zero, there's no room for noise at all. If it's negative, the receiver isn't guaranteed to see a 1, and you need a level shifter.
+```
+
+```problem
+id: closes-when-it-opens
+level: 3
+params:
+  voh: {choice: [2.8, 2.9, 3.0]}
+  i: {choice: [1, 1.5, 2, 2.5, 3]}
+  spare: {choice: [0.2, 0.3, 0.4]}
+cases:
+  - {gauge: 24, rw: 84}
+  - {gauge: 22, rw: 53}
+  - {gauge: 20, rw: 33}
+derived:
+  room: voh - 2 - spare
+  mv: i * rw
+  permeter: mv / 1000
+  L: room / permeter
+prompt: |
+  A microcontroller board opens a valve by driving a command wire high. The wire runs through a cable to a small valve board, which switches the valve's ${{i}}\,\text{A}$. The battery is at the microcontroller's end. The valve's current goes out along a heavy supply wire, and it comes back through the cable's one ground wire, which both boards use as their ground. That wire is {{gauge}} gauge, with a resistance of ${{rw}}\,\text{m}\Omega$ per meter.
+
+  Each data sheet gives its voltages relative to the ground of its own board:
+
+  | | Guaranteed |
+  |:--|:--|
+  | Microcontroller output, high | ${{voh:.1f}}\,\text{V}$ or more |
+  | Microcontroller output, low | $0.4\,\text{V}$ or less |
+  | Valve board reads a high | at $2.0\,\text{V}$ or more |
+  | Valve board reads a low | at $0.8\,\text{V}$ or less |
+
+  On the bench it all worked. In the vehicle, with a longer cable, the valve opens, closes again at once, opens, and goes on chattering for as long as the command is held high.
+
+  How long a cable would you allow, in meters, if you want to keep ${{spare}}\,\text{V}$ in hand for noise?
+answer: L
+unit: m
+tolerance: 0.03
+hints:
+  - What changes at the valve board at the moment the valve opens?
+  - The valve current flows through the ground wire, and the wire has a resistance. So are the two boards' grounds still at the same voltage?
+solution: |
+  The link is fine until the valve opens, so look at what the valve does to it. Its ${{i}}\,\text{A}$ comes home through the ground wire, and a current through a resistance needs a voltage across it. So the valve board's ground rises above the microcontroller's, by
+
+  $${{i}}\,\text{A} \times {{rw}}\,\text{m}\Omega = {{mv}}\,\text{mV}$$
+
+  for each meter of cable.
+
+  The valve board measures the command from its own ground, so it sees the high shrink by just that much. When there's too little left it reads a low and closes the valve. The current stops, the grounds come back together, the high is a high again, and around it goes.
+
+  The high has to arrive with at least $2.0 + {{spare}}$ volts, so the ground may rise by
+
+  $${{voh:.1f}} - 2.0 - {{spare}} = {{room:.1f}}\,\text{V}$$
+
+  and the cable may be ${{room:.1f}} / {{permeter:4}} \approx {{L:3}}\,\text{m}$ long. (The low is in no danger: when the command is low the valve is off and there's no current to lift anything.)
+
+  Giving the valve current a return wire of its own would take the trouble away, and that's the usual cure.
 ```
 
 ## Floating inputs and pull-ups
@@ -414,6 +709,29 @@ rubric:
   - A floating input can sit near mid-supply, turning both networks partly on and drawing continuous current (and reading as either level)
 solution: |
   Every CMOS gate has a pull-up network of P-MOSFETs and a pull-down network of N-MOSFETs, in series between the supply and ground. With the inputs at valid 0 or 1 levels one of the two networks is always fully off, so apart from leakage no current flows. Power is spent only when an output switches. It goes into charging and discharging the capacitance the output drives, $CV^2$ per cycle, plus a brief shoot-through while both networks are partly on. A floating input can drift to mid-supply and hold both networks partly on, and then the gate draws current continuously and may read as either 0 or 1.
+```
+
+```problem
+id: unplugged-harness
+type: self
+level: 3
+prompt: |
+  The firing rule at the top of this lesson, $\text{FIRE} = \text{ARM} \cdot \text{CMD} \cdot \overline{\text{PAD}}$, has been built from CMOS gates on a small board. The three inputs arrive through a connector, and there's nothing else on the board that holds them.
+
+  A colleague writes: "If the connector comes off there's no signal, so there's no 1 on any input, and it can't fire. It won't draw any current either."
+
+  Write the reply you'd send. Say what the two transistors behind an input do when nothing is connected to it, and what the board might do. Then say which way you'd pull each of the three inputs, with a resistor value. Last, say what goes wrong in flight if only the PAD wire breaks, with the resistors you've chosen.
+rubric:
+  - A floating input has no defined level, so it can drift and read as either 0 or 1, and the board can fire
+  - Near the middle of the supply both transistors are partly on, so the board does draw current
+  - ARM and CMD get pull-downs and PAD gets a pull-up, each somewhere around 10 kΩ, so an unplugged board reads as disarmed, uncommanded and on the pad
+  - With only the PAD wire broken the board thinks it's on the pad for the whole flight, and the charge never fires
+solution: |
+  No signal isn't the same as a 0. A CMOS input draws almost no current, so with the connector off nothing sets the voltage on its two gates. It drifts with whatever is nearby, and it can read as a 1. If ARM and CMD happen to drift high while PAD drifts low, the board fires. And if an input settles near the middle of the supply, its P-MOSFET and N-MOSFET are both partly on, and current runs straight through the pair from supply to ground, so the board draws current too.
+
+  So I'd put a resistor on each input that gives the safe answer when nothing else is connected. For ARM and CMD the safe answer is 0, so each gets a $10\,\text{k}\Omega$ pull-down. For PAD it's the other way around. Being on the pad is what forbids firing, so an open wire has to read as 1, and PAD gets a $10\,\text{k}\Omega$ pull-up. Now an unplugged board says disarmed, not commanded, and on the pad, and any one of those is enough to stop it.
+
+  There's a price for that. If the PAD wire breaks in flight, the board believes it's still on the pad and the parachute charge never fires. A person standing next to the rocket is worth more than the rocket, so I'd keep the pull-up, and I'd want a second sign of liftoff, such as the accelerometer, before relying on this board alone to get the parachute out.
 ```
 
 :::recap

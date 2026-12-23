@@ -2,18 +2,30 @@
 id: vibrations-modes
 title: Vibration, Modes and Pogo
 summary: How a launch vehicle shakes, from its bending modes and sloshing propellant to the noise of liftoff and pogo, the loop in which engine and structure drive each other.
-minutes: 44
+minutes: 95
 prereqs:
   - forced-response
   - beams-bending
+  - thermo-gases
 exercises:
   - forced-response
   - oscillations
+  - beams-bending
+  - thermo-gases
+  - newtons-laws
 objectives:
-  - Describe the mode shapes and natural frequencies of a slender vehicle
-  - Explain why modes must be kept away from control and engine frequencies
-  - Explain the pogo feedback loop and how accumulators suppress it
-  - Describe slosh and the random-vibration and acoustic environments
+  - Estimate the bending frequencies of a slender vehicle, and recognize them in a test record
+  - Explain why modes must be kept away from control and engine frequencies, and what it costs to move one
+  - Explain the pogo feedback loop, tell it from a forced vibration, and size the accumulator that suppresses it
+  - Estimate a slosh frequency, and compare a random-vibration test with the environment it has to cover
+practice:
+  - finish-the-accumulator
+  - tap-test
+  - slosh-and-bending
+  - pogo-or-ripple
+  - pogo-self
+  - covered-by-test
+  - stiffen-the-skin
 terms:
   - mode-shape
   - bending-mode
@@ -61,11 +73,35 @@ This is the Euler–Bernoulli beam equation. Four derivatives in space looks lik
 
 ## The ladder of frequencies
 
-Before solving anything, let's see how much we can get for nothing. What could the frequency of a mode depend on? Only the stiffness $EI$, the mass $m$ and the length $L$, because those are the only things in the problem. The stiffness has units of N·m², which is kg·m³/s². Divide it by $mL^3$, in kg·m³, and what's left is 1/s². So
+Before solving anything, let's see how much we can get for nothing. What could the frequency of a mode depend on? Only the stiffness $EI$, the mass $m$ and the length $L$, because those are the only things in the problem.
 
-$$\sqrt{\frac{EI}{mL^3}}$$
+:::think
+There's only one way to multiply and divide powers of $EI$, $m$ and $L$ and come out with the units of a frequency, 1/s. Find it, and call it $\omega_0$. ($EI$ is one quantity here, in N·m², and $m$ is the mass of the whole beam.)
 
-has units of 1/s, and it's the only combination of the three that does. Every mode frequency has to be a pure number times this. The numbers are all that the real calculation can add, and they come from what happens at the ends of the beam. If you'd like to see how, open the box.
+```formula
+lhs: \omega_0
+answer: sqrt(EI / (m * L^3))
+vars: [EI, m, L]
+symbols: {EI: EI}
+catch:
+  - answer: EI / (m * L^3)
+    say: You have the right three powers, but the units of that are 1/s², and we want 1/s.
+  - answer: sqrt(m * L^3 / EI)
+    say: That one comes out in seconds. It's a period, near enough, and we want a frequency.
+  - answer: sqrt(EI / (m * L^4))
+    say: That's right for a mass per meter, the μ of the last section. Here m is the whole beam, in kilograms.
+  - answer: sqrt(EI / m)
+    say: The kilograms have gone, but there are still meters left over.
+```
+
+---
+
+The stiffness has units of N·m², which is kg·m³/s². The seconds are only in $EI$, so it has to be there. The mass has to be underneath it to take away the kilograms, and three powers of $L$ take away the meters. Divide $EI$ by $mL^3$ and what's left is 1/s², so take the square root:
+
+$$\omega_0 = \sqrt{\frac{EI}{mL^3}}$$
+:::
+
+Every mode frequency has to be a pure number times this. The numbers are all that the real calculation can add, and they come from what happens at the ends of the beam. If you'd like to see how, open the box.
 
 :::derivation[Where the mode frequencies come from]
 We're after a standing wave, a fixed shape $\phi(x)$ that swings back and forth in time, so we try $y(x,t) = \phi(x)\cos\omega t$. Two time derivatives of $\cos\omega t$ give $-\omega^2\cos\omega t$, and the beam equation becomes
@@ -131,9 +167,14 @@ id: stretch-scaling
 type: expression
 level: 2
 vars: {f0: [0.3, 3], s: [1.1, 3]}
+symbols: {f0: f_0}
+lhs: f
 prompt: |
-  A vehicle's first bending frequency is `f0`. It's stretched in length by a factor `s`, while its mass, its stiffness $EI$ and its uniform shape stay the same. Write the new frequency.
+  A vehicle's first bending frequency is $f_0$. It's stretched in length by a factor $s$, while its mass, its stiffness $EI$ and its uniform shape stay the same. Write the new frequency.
 answer: f0 * s^(-1.5)
+catch:
+  - {answer: f0 * s^(-3), say: "The L³ is right. Look again at what it sits under."}
+  - {answer: f0 * s^1.5, say: "That says a longer beam vibrates faster. Which way should it go?"}
 answerTex: f_0\,s^{-3/2}
 solution: |
   We have $f_1 \propto \sqrt{EI/(mL^3)}$. Here $EI$ and $m$ don't change, so only the $L^3$ under the square root matters, and the frequency goes as $L^{-3/2}$. Replacing $L$ by $sL$ gives
@@ -214,7 +255,80 @@ solution: |
 
   $$f_f = {{f0}}\times{{ratio:4}} \approx {{ff:3}}\ \text{Hz}$$
 
-  So the mode rises through the flight, and on the way up it may cross other frequencies, such as a slosh mode or a mode of the payload.
+  So the mode rises through the flight. The payload's own modes stay where they are, so one that was well clear of the vehicle's at liftoff can find it on top of it later.
+```
+
+```problem
+id: tap-test
+level: 2
+params:
+  L: {range: [36, 48], step: 2}
+  m: {range: [22, 32], step: 1}
+  EI0: {range: [5, 12], step: 0.5}
+  fs: {range: [0.4, 0.7], step: 0.05}
+  dec: {range: [3.4, 4.6], step: 0.1}
+derived:
+  fr: 4.730040745^2 / (2 * pi) * sqrt(EI0 * 1e9 / (m * 1000 * L^3))
+  f1: round(fr, 2)
+  f2: round(2.7565 * fr, 1)
+  fp: round(dec * fr, 1)
+  f3: round(5.4039 * fr, 1)
+  q2: f2 / f1
+  qp: fp / f1
+  q3: f3 / f1
+  s2: 2.76 * fs
+  EI: m * 1000 * L^3 * (f1 / 3.56)^2 / 1e9
+prompt: |
+  An empty first stage, ${{L}}\,\text{m}$ long and ${{m}}\,\text{t}$, has been hung from a crane in soft slings, so that it's as good as free, and tapped from the side with a padded hammer. The accelerometers along it picked up ringing at five frequencies:
+
+  | Peak | Frequency (Hz) |
+  |:--:|:--:|
+  | A | {{fs:.2f}} |
+  | B | {{f1:.2f}} |
+  | C | {{f2:.1f}} |
+  | D | {{fp:.1f}} |
+  | E | {{f3:.1f}} |
+
+  The technician warns you that some of these peaks have nothing to do with the stage bending. The loads group, which treats the stage as a uniform tube, wants one number from you: its effective bending stiffness $EI$.
+answer: EI
+unit: GN·m²
+tolerance: 0.03
+hints:
+  - The stiffness follows from the first bending frequency. Which peak is that? The other bending modes have to stand in the right ratio to it.
+  - The ladder of a free–free beam runs 1, 2.76, 5.40. Something with zero frequency on a truly free beam wouldn't quite have it in slings.
+solution: |
+  $EI$ comes from $f_1$, so the job is to find out which peak is the first bending mode. A uniform free beam has its modes at $f_1$, $2.76\,f_1$ and $5.40\,f_1$, and that pattern is what we can look for.
+
+  Try the lowest peak first. If A were $f_1$ there'd be a second mode near $2.76 \times {{fs:.2f}} \approx {{s2:2}}\,\text{Hz}$, and there's nothing there. Now try B. C stands at ${{q2:3}}$ times B, D at ${{qp:3}}$ and E at ${{q3:3}}$. So B, C and E are the ladder.
+
+  Turn $f_1 = 3.56\sqrt{EI/(mL^3)}$ around, with $f_1 = {{f1:.2f}}\,\text{Hz}$:
+
+  $$EI = mL^3\left(\frac{f_1}{3.56}\right)^2 = ({{m}}\times10^3)({{L}})^3\left(\frac{ {{f1:.2f}} }{3.56}\right)^2 \approx {{EI:3}}\times10^9\,\text{N·m}^2$$
+
+  or ${{EI:3}}\,\text{GN·m}^2$. Peak A is the whole stage swaying in its slings. A free beam does that at zero frequency, and soft slings make it nearly zero. Peak D is something ringing by itself, a panel or a bracket, and I'd want to know what before the stage flies.
+```
+
+```problem
+id: stiffen-the-skin
+type: self
+level: 3
+prompt: |
+  The vehicle we worked out above is a tube $70\,\text{m}$ long with a radius of $1.83\,\text{m}$ and an effective skin of $5\,\text{mm}$ of aluminum–lithium ($2{,}700\,\text{kg/m}^3$). It weighs $549\,\text{t}$ at liftoff, and its first bending mode is then at $0.70\,\text{Hz}$. The people designing the autopilot find that too close to the frequencies they need, and they'd like it at $1.4\,\text{Hz}$.
+
+  A colleague writes: "Easy. Twice the frequency needs twice the skin. Let's go to 10 mm."
+
+  Write the reply you'd send. Say what 10 mm would really give, what it would take to reach 1.4 Hz and what that would weigh, and what you'd do instead. Say what your own suggestion costs, too.
+rubric:
+  - Frequency goes as the square root of the stiffness, and the stiffness is proportional to the skin, so 10 mm gives only about 1.0 Hz
+  - Reaching 1.4 Hz takes about four times the skin, 20 mm, which adds roughly 30 t of metal (more than the whole dry mass of a Falcon 9 first stage)
+  - Proposes something that leaves the structure alone, such as a notch filter, a gyro placed where the slope of the mode is small, or a slower attitude loop
+  - Names a cost of that, for example that the filter has to follow a frequency that doubles as the propellant burns
+solution: |
+  The frequency goes as $\sqrt{EI}$, and for a thin tube $I = \pi r^3 t$, so it goes as the square root of the skin thickness. Twice the skin gives $0.70 \times \sqrt2 = 0.99\,\text{Hz}$. To double the frequency we'd need four times the stiffness, a skin of $20\,\text{mm}$.
+
+  The skin has an area of $2\pi \times 1.83 \times 70 \approx 805\,\text{m}^2$, so the extra $15\,\text{mm}$ weighs $805 \times 0.015 \times 2{,}700 \approx 32{,}600\,\text{kg}$. That's more than a whole Falcon 9 first stage weighs empty. And we've ignored that the added metal itself brings the frequency down a little.
+
+  So I'd leave the skin alone and deal with it in the control system. Put the gyro near the middle of the vehicle, where the slope of the first mode is small, and add a notch filter at the mode's frequency. The cost is that the mode won't sit still. It climbs from 0.70 to about 1.4 Hz as the propellant burns, so the filter has to follow it, and we'd have to measure the real frequencies on the ground to know where to put it. If the filter turned out not to be enough, I'd ask for a slower attitude loop before I asked for metal.
 ```
 
 ## Slosh: the liquid as a pendulum
@@ -229,11 +343,31 @@ $$\omega^2 = \frac{1.841\,g_{ax}}{R}\tanh\!\left(\frac{1.841\,h}{R}\right)$$
 
 where $g_{ax} = n g_0$. I'm not going to derive this one. The 1.841 is the first root of the derivative of a Bessel function, and Bessel functions are beyond this course. All we need to know about them is that one is the shape of the lowest wave that fits in a round tank, as a sine is the shape that fits between two flat walls.
 
-But we can check that the formula makes sense. Take a deep tank first, where the $\tanh$ is close to one (that's true once $h \gtrsim R$). Then the formula reads
+But we can check that the formula makes sense. Take a deep tank first, where the $\tanh$ is close to one (that's true once $h \gtrsim R$), so it drops out.
 
-$$\omega^2 = \frac{g_{ax}}{R/1.841}$$
+:::think
+A pendulum of length $\ell$, hung in the same effective gravity, swings at $\omega^2 = g_{ax}/\ell$. How long is the pendulum that keeps time with the liquid in a deep tank?
 
-and that is $\omega^2 = g/\ell$, the frequency of a pendulum, with a length $\ell = R/1.841$. So the liquid rocks like a pendulum a little over half the tank's radius long, swinging in the effective gravity, and that's what the figure draws. A wider tank makes a longer pendulum and a slower slosh, and a harder acceleration makes a faster one. As for the $\tanh$, it's less than one when the liquid is shallow, so it lowers the frequency, as it should, because waves in shallow water are slower than waves in deep water.
+```formula
+lhs: \ell
+answer: R / 1.841
+vars: [R, g]
+symbols: {g: "g_{ax}"}
+catch:
+  - answer: 1.841 * R
+    say: Look at where the length sits in the pendulum's formula. It's underneath.
+  - answer: 1.841 * g / R
+    say: That's the liquid's ω². Set it equal to the pendulum's and solve for the length.
+```
+
+---
+
+With the $\tanh$ gone, the liquid has $\omega^2 = 1.841\,g_{ax}/R$. Set that equal to $g_{ax}/\ell$. The effective gravity cancels, and turning both sides over gives
+
+$$\ell = \frac{R}{1.841} \approx 0.54\,R$$
+:::
+
+So the liquid rocks like a pendulum a little over half the tank's radius long, swinging in the effective gravity, and that's what the figure draws. A wider tank makes a longer pendulum and a slower slosh, and a harder acceleration makes a faster one. As for the $\tanh$, it's less than one when the liquid is shallow, so it lowers the frequency, as it should, because waves in shallow water are slower than waves in deep water.
 
 ::figure[Slosh as a pendulum. The tilting surface of the liquid in a deep tank of radius R moves like a pendulum about half the radius long, drawn here to the same scale, swinging in the effective gravity of the vehicle's acceleration.]{src="figures/vibrations-modes-slosh.svg" alt="Left: a cylindrical tank of radius R, partly full, with the free surface of the liquid tilted as it sloshes. The restoring force is the effective gravity n times g zero produced by the vehicle's acceleration. Right: the equivalent pendulum, of length about R divided by 1.84, swinging in that same effective gravity."}
 
@@ -273,6 +407,86 @@ solution: |
   The slosh frequency goes as the square root of the acceleration, so it climbs as the vehicle gets lighter and accelerates harder.
 ```
 
+```problem
+id: slosh-and-bending
+level: 3
+params:
+  m0: {range: [400, 600], step: 20}
+  n0: {range: [1.3, 1.6], step: 0.05}
+  R: {range: [1.2, 1.8], step: 0.1}
+  fb: {range: [0.4, 0.7], step: 0.02}
+  mf: {range: [120, 200], step: 10}
+derived:
+  F: round(n0 * m0 * 9.807, -2)
+  gx: F / m0
+  w: sqrt(1.841 * gx / R)
+  fs: w / (2 * pi)
+  q: sqrt(m0 / mf)
+  gap0: fs - fb
+  gap: gap0 * q
+  fsf: fs * q
+  fbf: fb * q
+  thr: 100 * (fb / fs)^2
+  rr: fb / fs
+require: [fs / fb > 1.1, fs / fb < 1.42]
+prompt: |
+  A rocket climbs straight up, and its engines keep a constant thrust. The second stage's tanks stay full for as long as the first stage burns, and deep enough to count as deep. You've been asked whether the slosh in one of them will ever run into the vehicle's first bending mode. Leave out the drag, and treat the vehicle as a uniform tube.
+steps:
+  - ask: |
+      The thrust is $F$, the mass of the vehicle at some moment is $m$, and the tank has radius $R$. Write the slosh frequency $\omega$ in rad/s.
+    lhs: \omega
+    answer: sqrt(1.841 * F / (m * R))
+    vars: {F: [20, 40], m: [1, 1.5], R: [1, 3], g: [9, 10]}
+    catch:
+      - {answer: sqrt(1.841 * (F / m - g) / R), say: "F/m − g is how fast the vehicle picks up speed. What presses the liquid to the bottom of the tank is what an accelerometer on board would read."}
+      - {answer: sqrt(1.841 * g / R), say: "That's a tank standing on the ground. This one is being pushed."}
+      - {answer: 1.841 * F / (m * R), say: "That's the square of the frequency."}
+    hints:
+      - What does the liquid feel as gravity, when the tank it sits in is being pushed by a thrust $F$?
+    solution: |
+      What the liquid feels as gravity is the thrust per kilogram. The vehicle accelerates at $F/m - g$, and the $g$ comes back when you add the weight, so $g_{ax} = n g_0 = F/m$. Put that in the deep-tank formula:
+
+      $$\omega = \sqrt{\frac{1.841\,g_{ax}}{R}} = \sqrt{\frac{1.841\,F}{m\,R}}$$
+  - ask: |
+      At liftoff the thrust is ${{F}}\,\text{kN}$ and the mass is ${{m0}}\,\text{t}$. The tank has a radius of ${{R}}\,\text{m}$. What's the slosh frequency in hertz?
+    answer: fs
+    unit: Hz
+    solution: |
+      Kilonewtons over metric tons is m/s² directly, $F/m = {{F}}/{{m0}} \approx {{gx:4}}\,\text{m/s}^2$. Then
+
+      $$\omega \approx \sqrt{\frac{1.841 \times {{gx:4}} }{ {{R}} }} \approx {{w:4}}\,\text{rad/s}, \qquad f = \frac{ {{w:4}} }{2\pi} \approx {{fs:3}}\,\text{Hz}$$
+  - ask: |
+      The first bending mode is at ${{fb:.2f}}\,\text{Hz}$ at liftoff. How far above it will the slosh be when the mass has fallen to ${{mf}}\,\text{t}$? The thrust and the stiffness haven't changed.
+    answer: gap
+    unit: Hz
+    tolerance: 0.05
+    hints:
+      - Both frequencies move as the mass falls. How does each depend on $m$?
+    solution: |
+      Your formula has the mass under the square root, so the slosh goes as $1/\sqrt m$. So does the bending mode, for its own reason, $f_1 \propto \sqrt{EI/(mL^3)}$. They climb together, both by the factor
+
+      $$\sqrt{\frac{ {{m0}} }{ {{mf}} }} = {{q:4}}$$
+
+      The slosh goes to ${{fsf:3}}\,\text{Hz}$ and the bending mode to ${{fbf:3}}\,\text{Hz}$, and the gap between them grows by the same factor:
+
+      $$({{fs:4}} - {{fb:.2f}}) \times {{q:4}} \approx {{gap:3}}\,\text{Hz}$$
+
+      At constant thrust the two never meet.
+  - ask: |
+      Then somebody mentions that the engines will be throttled down to ease the vehicle through Max-Q. To what percentage of full thrust would they have to go for the slosh to land on the bending mode?
+    answer: thr
+    unit: "%"
+    tolerance: 0.04
+    hints:
+      - The throttle changes one of the two frequencies and not the other.
+    solution: |
+      The bending mode doesn't care about the thrust. The slosh goes as $\sqrt F$, and it has to come down to ${{rr:4}}$ of what it was, which is the ratio of the two frequencies, the same at every moment of the burn. So the thrust has to come down by the square of that:
+
+      $$\left(\frac{ {{fb:.2f}} }{ {{fs:4}} }\right)^2 \approx {{thr:3}}\,\%$$
+
+      That's a setting an engine might well be asked for, so now we know which one to keep away from, or to pass through quickly. And I'd want baffles in that tank in any case.
+```
+
 ## Pogo: coupling between structure and engine
 
 Now back to Apollo 13 and the engine that shut itself down. The bending modes and the slosh are sideways motions. This one runs along the length of the vehicle, and it goes around a loop with four links:
@@ -296,6 +510,64 @@ The Titan II, Apollo 6 and Apollo 13 all suffered from it, and it's a standing i
 Pogo involves the axial mode, which has a much higher frequency than the first bending mode, because a stack is far stiffer in compression than in bending. The mode, the frequency band and the cure are all different.
 :::
 
+```problem
+id: pogo-or-ripple
+level: 3
+cases:
+  - {pogo: 1, verdict: "It went up, and by just the amount that the lighter vehicle's own mode did, while the engine's ripple went down. So the shaking belongs to the vehicle. Something is feeding it at whatever frequency the structure chooses, and that's pogo."}
+  - {pogo: 0, verdict: "It went down with the throttle, just as the ripple did on the stand, and paid no attention to the vehicle getting lighter. So the engine is setting the pace and the vehicle is only following, which is a forced vibration and not pogo."}
+params:
+  mA: {range: [380, 480], step: 10}
+  mB: {range: [280, 330], step: 10}
+  mC: {range: [180, 230], step: 10}
+  fA: {range: [9, 13], step: 0.2}
+  c70: {range: [0.78, 0.84], step: 0.01}
+  c85: {range: [0.9, 0.94], step: 0.01}
+derived:
+  r85: round(fA * c85, 1)
+  r70: round(fA * c70, 1)
+  qB: sqrt(mA / mB)
+  qC: sqrt(mA / mC)
+  pB: fA * qB
+  pC: fA * qC
+  fB: if(pogo == 1, round(pB, 1), r70)
+  fC: if(pogo == 1, pC, r85)
+prompt: |
+  During the first-stage burn a rocket shook along its length, hard enough to worry the customer. On a test stand bolted to the ground, the thrust of the same engine had carried a small ripple of its own:
+
+  | Thrust setting | 100% | 85% | 70% |
+  |:--|:--:|:--:|:--:|
+  | Ripple on the stand (Hz) | {{fA:.1f}} | {{r85:.1f}} | {{r70:.1f}} |
+
+  These are the flight records from three moments of the burn. The last reading was lost.
+
+  | Moment | A | B | C |
+  |:--|:--:|:--:|:--:|
+  | Vehicle mass (t) | {{mA}} | {{mB}} | {{mC}} |
+  | Thrust setting | 100% | 70% | 85% |
+  | Shaking (Hz) | {{fA:.1f}} | {{fB:.1f}} | lost |
+
+  One group says the engine's ripple was shaking the vehicle. Another says it was pogo. At what frequency do you think the vehicle was shaking at moment C? Along its length, treat the vehicle as a spring whose stiffness doesn't change while the mass on it falls.
+answer: fC
+unit: Hz
+tolerance: 0.025
+hints:
+  - At moment A the two groups expect the same thing. What does each of them expect at B?
+  - A forced vibration runs at the frequency of whatever is forcing it. Pogo runs at the structure's own.
+solution: |
+  Reading A can't settle it, because there the ripple and the vehicle's own mode happen to agree. So work out what each group should expect at B, and see who's right.
+
+  If the ripple is driving the vehicle, the vehicle has to shake at the ripple's frequency, and at 70% thrust that's ${{r70:.1f}}\,\text{Hz}$. If it's pogo, the vehicle shakes at its own natural frequency, $\sqrt{k/m}/2\pi$, which climbs as the mass falls:
+
+  $${{fA:.1f}} \times \sqrt{\frac{ {{mA}} }{ {{mB}} }} \approx {{pB:3}}\,\text{Hz}$$
+
+  The record at B says ${{fB:.1f}}\,\text{Hz}$. {{verdict}}
+
+  At C the ripple would be at ${{r85:.1f}}\,\text{Hz}$ and the vehicle's own mode at ${{fA:.1f}} \times \sqrt{ {{mA}}/{{mC}} } \approx {{pC:3}}\,\text{Hz}$, so I'd expect ${{fC:3}}\,\text{Hz}$.
+
+  It's worth getting this right before anyone orders hardware. An accumulator on the feedline treats pogo. For a ripple made inside the engine you'd go after the engine.
+```
+
 ## Breaking the loop
 
 To cure pogo we have to break the feedback somewhere, and the feedline is the link that's easiest to get at. The liquid in the line has a natural frequency of its own, and the loop is at its worst when that frequency sits near the structure's. So the cure is to move the line's frequency well away from the structural mode, and to add some damping while we're at it.
@@ -310,11 +582,35 @@ For the spring constant we push the slug a distance $x$ toward the accumulator a
 
 $$\Delta p = \gamma p\,\frac{Ax}{V}$$
 
-That extra pressure acts on the area $A$ of the slug and pushes it back with a force
+:::think
+That's the extra pressure on the end of the slug. What's the spring constant $k$, the force pushing back for each meter of displacement?
+
+```formula
+lhs: k
+answer: gam * p * A^2 / V
+vars: [gam, p, A, V, x]
+symbols: {gam: \gamma}
+catch:
+  - answer: gam * p * A / V
+    say: That's the rise in pressure for each meter. What force does that pressure put on the slug?
+  - answer: gam * p * A^2 * x / V
+    say: That's the force itself. The spring constant is the force for each meter of x.
+```
+
+---
+
+The extra pressure acts on the area $A$ of the slug and pushes it back with a force
 
 $$F = \Delta p\,A = \frac{\gamma p A^2}{V}\,x$$
 
-A force proportional to the displacement is a spring, and its constant is $k = \gamma p A^2/V$. So
+A force proportional to the displacement is a spring, and its constant is whatever multiplies the $x$:
+
+$$k = \frac{\gamma p A^2}{V}$$
+
+The area comes in twice, once because a wide slug sweeps out more gas for each meter it moves, and once because the pressure then has more slug to push on.
+:::
+
+We have the mass and the spring, so
 
 $$\omega^2 = \frac km = \frac{\gamma p A^2}{V}\cdot\frac{1}{\rho\,l\,A} = \frac{\gamma p\,A}{\rho\,l\,V}$$
 
@@ -368,6 +664,56 @@ solution: |
   $$f = \frac{1}{2\pi\sqrt{I_f C}} \approx {{f:3}}\ \text{Hz}$$
 
   That's below the structure's axial modes at 5 to 20 Hz, and putting the feedline's frequency there is what the accumulator is for.
+```
+
+```problem
+id: finish-the-accumulator
+level: 2
+params:
+  l: {range: [6, 14], step: 1}
+  d: {range: [0.2, 0.3], step: 0.05}
+  fs: {range: [12, 21], step: 3}
+  p: {range: [4, 8], step: 0.5}
+  p0: {range: [2, 3.5], step: 0.5}
+derived:
+  A: pi * d^2 / 4
+  m: 1141 * l * A
+  ft: fs / 3
+  w: 2 * pi * ft
+  k: m * w^2
+  Vf: 1.67 * p * 1e5 * A^2 / k
+  Vfl: 1000 * Vf
+  V0: Vfl * p / p0
+prompt: |
+  This one is half done, and you finish it.
+
+  A stack rings along its length at ${{fs}}\,\text{Hz}$. To keep pogo away, its oxygen feedline is to be tuned to a third of that with a helium accumulator ($\gamma = 1.67$). The line is ${{l}}\,\text{m}$ long and ${{d}}\,\text{m}$ across, and liquid oxygen has a density of $1{,}141\,\text{kg/m}^3$. During the burn the pressure at the accumulator is ${{p}}\,\text{bar}$. But the helium is sealed in on the pad, where the pressure is only ${{p0}}\,\text{bar}$. (Both pressures are absolute.)
+
+  What volume should the helium fill on the pad?
+
+  **First,** what bounces is the liquid in the line. Its cross-section is $A = \pi d^2/4 = {{A:4}}\,\text{m}^2$, so its mass is $\rho\,l\,A = {{m:4}}\,\text{kg}$.
+
+  **Second,** the line has to bounce at ${{ft}}\,\text{Hz}$, and $\omega^2 = k/m$ says how stiff the gas spring must be for that:
+
+  $$k = {{m:4}} \times (2\pi \times {{ft}})^2 \approx {{k:4}}\,\text{N/m}$$
+
+  **Third,** find the volume of helium that makes a spring of that stiffness during the burn. Then ask yourself what the same helium does at the lower pressure on the pad. Take its temperature to be the same both times.
+answer: V0
+unit: L
+tolerance: 0.03
+hints:
+  - You found the stiffness of the gas spring in the lesson, $k = \gamma p A^2/V$. Which pressure belongs in it here?
+  - The helium is sealed in, so there's a fixed amount of it. At a fixed temperature, $pV$ stays the same.
+solution: |
+  The spring that matters is the one the line feels during the burn, so use the pressure of the burn, ${{p}}\times10^5\,\text{Pa}$. Turn $k = \gamma p A^2/V$ around:
+
+  $$V = \frac{\gamma p A^2}{k} = \frac{1.67 \times {{p}}\times10^5 \times ({{A:4}})^2}{ {{k:4}} } \approx {{Vf:3}}\,\text{m}^3$$
+
+  or ${{Vfl:3}}\,\text{L}$. That's its size in flight. On the pad the same helium is under less pressure, so it takes up more room, and at a fixed temperature [$pV$ stays put](lesson:thermo-gases):
+
+  $$V_{\text{pad}} = {{Vfl:3}} \times \frac{ {{p}} }{ {{p0}} } \approx {{V0:3}}\,\text{L}$$
+
+  Set it to ${{Vfl:3}}\,\text{L}$ on the pad and the burn would squeeze it smaller. The spring would be too stiff, and the line would sit closer to the structure's frequency than you'd promised.
 ```
 
 ```problem
@@ -435,6 +781,55 @@ solution: |
   The spectrum is flat, so the integral of the PSD is its level times the width of the band. That's the mean-square acceleration, and its square root is $g_{\text{rms}}$:
 
   $$g_{\text{rms}} = \sqrt{ ({{psd}})({{f2}} - {{f1}}) } = \sqrt{ {{psd}}\times{{df}} } = {{grms:3}}\ \text{g}$$
+```
+
+```problem
+id: covered-by-test
+level: 2
+params:
+  gq: {range: [9, 14], step: 0.5}
+  w1: {range: [0.005, 0.015], step: 0.005}
+  w2: {range: [0.02, 0.06], step: 0.005}
+  w3: {range: [0.004, 0.012], step: 0.002}
+derived:
+  Wq: gq^2 / 1980
+  ge: sqrt(80 * w1 + 500 * w2 + 1400 * w3)
+  gm: ge * sqrt(2)
+  need: 2 * w2
+  ratio: Wq / need
+  away: abs(ratio - 1)
+require: [gq > 1.05 * gm, away > 0.08]
+prompt: |
+  A supplier wants to sell you a valve controller that was qualified for somebody else's rocket. It sat on a shaker table with a flat spectrum from 20 to 2,000 Hz, at ${{gq}}\,g_{\text{rms}}$ overall, and passed. On your rocket, at the place where it'll be bolted, the predicted environment is
+
+  | Band (Hz) | PSD ($\text{g}^2/\text{Hz}$) |
+  |:--:|:--:|
+  | 20 to 100 | {{w1}} |
+  | 100 to 600 | {{w2}} |
+  | 600 to 2,000 | {{w3}} |
+
+  Your rule is that hardware must have been tested with a margin of 3 dB over the predicted environment.
+
+  The supplier writes: "Your environment is ${{ge:3}}\,g_{\text{rms}}$, or ${{gm:3}}$ with the margin. We tested to ${{gq}}$. You're covered."
+
+  Are you? Answer with a ratio of levels in $\text{g}^2/\text{Hz}$: the one it was tested at over the one your rule asks for, at the frequencies where that comparison comes out worst. (Below 1, it has to go back on the shaker.)
+answer: ratio
+tolerance: 0.03
+hints:
+  - The overall $g_{\text{rms}}$ adds up the whole band. Would a part inside the box that rings at 300 Hz care about the shaking at 1,500 Hz?
+  - Work back from the overall figure to the level of the flat spectrum they used.
+solution: |
+  The supplier compares the overall figures, and those add the shaking up over every frequency. But a circuit board that rings at 300 Hz only answers to the shaking near 300 Hz. So the levels have to be compared frequency by frequency.
+
+  Their test was flat, so its level is the mean square spread over the width of the band:
+
+  $$\frac{g_{\text{rms}}^2}{f_2 - f_1} = \frac{ {{gq}}^2 }{1{,}980} \approx {{Wq:3}}\,\text{g}^2/\text{Hz}$$
+
+  Your environment is worst between 100 and 600 Hz, where it's ${{w2}}\,\text{g}^2/\text{Hz}$. A margin of 3 dB is a factor of two in power, so your rule asks for ${{need}}$ there, and
+
+  $$\frac{ {{Wq:3}} }{ {{need}} } \approx {{ratio:3}}$$
+
+  Above 1 the box is covered, there and everywhere else, since the other bands ask for less. Below 1 it isn't, however good the overall figure looks, because most of what the supplier's $g_{\text{rms}}$ is made of is shaking above 600 Hz that your rocket hardly has.
 ```
 
 :::recap

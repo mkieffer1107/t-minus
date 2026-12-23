@@ -8,25 +8,25 @@ It is a book to work through, not only to read. Lessons are short, ask before th
 
 ## What is in it
 
-163 lessons in 15 parts, about 109 hours of study, with 1,170 problem templates (every attempt gets new numbers), a glossary of 1,030 terms, about 310 inked drawings, 121 interactive figures (eight of them isometric models you can open, turn or pull apart), 11 labs and 2 design projects. ⌘K (Ctrl+K) searches lesson and glossary names and, below those, the full text of the book, with typo tolerance.
+163 lessons in 15 parts, about 270 hours of study, over half of it practice, with 2,177 problem templates (every attempt gets new numbers), a glossary of 1,030 terms, about 310 inked drawings, 121 interactive figures (eight of them isometric models you can open, turn or pull apart), 11 labs and 2 design projects. ⌘K (Ctrl+K) searches lesson and glossary names and, below those, the full text of the book, with typo tolerance.
 
 | | Part | Lessons | Time |
 |---|---|---|---|
-| 1 | Introduction: how the book works; the anatomy of a rocket | 2 | 0.7 h |
-| 2 | Mechanics & Thermodynamics, as working tools for rocket problems | 12 | 6.4 h |
-| 3 | Mathematics for Engineers: ODEs, linear algebra, transforms, probability, optimization | 15 | 10.8 h |
-| 4 | Propulsion: the rocket equation, nozzles, combustion, engine cycles | 17 | 11.4 h |
-| 5 | Atmospheric Flight: drag, maximum dynamic pressure, shocks, stability, the gravity turn, reentry | 9 | 6.0 h |
-| 6 | Structures & Materials: stress, bending, buckling, pressure vessels, vibration | 9 | 5.6 h |
-| 7 | Thermal Engineering: conduction, radiation, cryogenics, heat shields | 6 | 3.4 h |
-| 8 | Electronics & Avionics: Ohm's law to a flight computer, with a circuit simulator and bench labs | 21 | 15.8 h |
-| 9 | Rigid Bodies & Attitude: rotations, quaternions, Euler's equations | 7 | 4.4 h |
-| 10 | Control: feedback, PID, state space, LQR, Kalman filters, thrust vector control | 13 | 9.2 h |
-| 11 | Orbital Mechanics: Kepler to Hohmann, rendezvous, interplanetary transfers, Lagrange points | 16 | 10.3 h |
-| 12 | Guidance, Navigation & Landing: inertial navigation, ascent guidance, propulsive landing | 9 | 6.4 h |
-| 13 | Communications & Navigation Signals: bandwidth, information theory, link budgets, lasers, satellite navigation and networks | 14 | 9.2 h |
-| 14 | Spacecraft Systems: the space environment, power, data centers in orbit, systems engineering, Starlink's satellites and how they're run | 6 | 3.8 h |
-| 15 | Capstone: Reusable Launch Vehicles, with a launch vehicle of your own design | 7 | 5.6 h |
+| 1 | Introduction: how the book works; the anatomy of a rocket | 2 | 2 h |
+| 2 | Mechanics & Thermodynamics, as working tools for rocket problems | 12 | 18 h |
+| 3 | Mathematics for Engineers: ODEs, linear algebra, transforms, probability, optimization | 15 | 24 h |
+| 4 | Propulsion: the rocket equation, nozzles, combustion, engine cycles | 17 | 27 h |
+| 5 | Atmospheric Flight: drag, maximum dynamic pressure, shocks, stability, the gravity turn, reentry | 9 | 14 h |
+| 6 | Structures & Materials: stress, bending, buckling, pressure vessels, vibration | 9 | 14 h |
+| 7 | Thermal Engineering: conduction, radiation, cryogenics, heat shields | 6 | 10 h |
+| 8 | Electronics & Avionics: Ohm's law to a flight computer, with a circuit simulator and bench labs | 21 | 37 h |
+| 9 | Rigid Bodies & Attitude: rotations, quaternions, Euler's equations | 7 | 12 h |
+| 10 | Control: feedback, PID, state space, LQR, Kalman filters, thrust vector control | 13 | 24 h |
+| 11 | Orbital Mechanics: Kepler to Hohmann, rendezvous, interplanetary transfers, Lagrange points | 16 | 27 h |
+| 12 | Guidance, Navigation & Landing: inertial navigation, ascent guidance, propulsive landing | 9 | 16 h |
+| 13 | Communications & Navigation Signals: bandwidth, information theory, link budgets, lasers, satellite navigation and networks | 14 | 23 h |
+| 14 | Spacecraft Systems: the space environment, power, data centers in orbit, systems engineering, Starlink's satellites and how they're run | 6 | 10 h |
+| 15 | Capstone: Reusable Launch Vehicles, with a launch vehicle of your own design | 7 | 12 h |
 
 The labs: a circuit simulator you can wire up freely (and five electronics labs that are done twice, in the simulator and on a breadboard), a two-stage ascent to orbit with a Δv ledger, PID tuning, a thrust-vectored hopper, an orbit sandbox and Mars transfer planner, propulsive landing by hand, by rule, by guidance law and by gradient descent, and a GPS position solver.
 
@@ -75,8 +75,8 @@ The frontend is identical in both modes: it looks for the server at startup and 
 ## How the course works
 
 - **A knowledge graph.** Every lesson declares what it builds on. A lesson's practice unlocks when its prerequisites are mastered; anything unlocked can be worked on in any order. The Map page draws the graph.
-- **Lessons** are a few short sections with stop-and-think prompts (answer hidden until you ask), worked examples, quick checks, interactive figures and a glossary with hover definitions.
-- **Practice.** Five to seven problems per lesson, easiest first, with new numbers every time. No multiple choice: answers are numbers (the box is a calculator), formulas (checked numerically at random points) or short written answers graded against a model answer. Two tries each; 80% on first exposures masters the lesson. Missed problems return once for a second look; a failed practice comes back later, not immediately.
+- **Lessons** are a few short sections that stop for you to derive the result yourself, in a box that sets formulas the way you'd write them. Around those are stop-and-think prompts (answer hidden until you ask), worked examples, quick checks, interactive figures and a glossary with hover definitions.
+- **Practice.** Up to seven problems per lesson, a half-done one first, with new numbers every time. Many go in steps: derive a formula, put numbers in it, then decide something with the answer. No multiple choice: answers are numbers (the box is a calculator), formulas (checked numerically at random points, with a hint for the common slips) or short written answers graded against a model answer. Two tries each; 80% on first exposures masters the lesson. Missed problems return once for a second look; a failed practice comes back later, not immediately.
 - **Reviews.** Mastered lessons are reviewed at widening intervals. Practicing an advanced lesson gives partial review credit to the lessons beneath it, which keeps the review load small.
 - **Labs.** Circuits are built twice, in the built-in simulator and on a breadboard. Flight, control, landing, orbit and GPS labs run simulations in the browser; the numerically heavy ones use [jax-js](https://github.com/ekzhang/jax-js) (automatic differentiation and batched simulation compiled to WebAssembly).
 - **Progress and pace.** Progress is counted in lessons mastered and hours of material. Set a target date and the Contents page says how much new material per day keeps you on schedule; each part ends with a mixed review of its lessons.

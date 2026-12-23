@@ -55,7 +55,7 @@ prints concrete variants with answers and worked solutions (generation is determ
 
 ### The learning model in brief
 
-- **Mastery.** A lesson is mastered by scoring ≥ 80% on first exposures in its practice (5–7 problems, in the order of the lesson's sections, the easier ones of each section first). Missed problems return once as a "second look" that does not count toward the score.
+- **Mastery.** A lesson is mastered by scoring ≥ 80% on first exposures in its practice (up to 7 problems, the ones the lesson's `practice:` list names, in that order; a half-done problem comes first and the help fades). Missed problems return once as a "second look" that does not count toward the score.
 - **Failure is spaced.** Under 80%, the lesson rests until the learner has finished two other tasks (or eight hours pass), then returns with new numbers.
 - **Prerequisites.** A lesson's practice unlocks when its `prereqs` are mastered (unless the learner switched on free-roam).
 - **Reviews.** Mastered lessons are reviewed at widening intervals (ladder of 1, 3, 7, 16, 35, 75 days, scaled by a per-lesson ease). One problem per review.

@@ -2,14 +2,25 @@
 id: units-estimation
 title: Units, Dimensions and Estimation
 summary: Dimensional analysis, unit conversion and order-of-magnitude estimates, the checks that catch an error before it reaches hardware.
-minutes: 24
+minutes: 80
 prereqs:
   - how-this-works
+  - anatomy-of-a-rocket
+exercises:
+  - anatomy-of-a-rocket
 objectives:
-  - Check any equation for dimensional consistency
+  - Check any equation for dimensional consistency, and find the form of a law from dimensions alone
   - Convert between SI and the other units common in aerospace (lbf, psi, nmi, slug)
   - Make an order-of-magnitude estimate with stated assumptions
   - Report results with a sensible number of significant figures
+practice:
+  - bolt-in-megapascals
+  - line-that-cannot-be-right
+  - overnight-leak
+  - water-for-oxygen
+  - how-many-engines
+  - order-the-oxygen
+  - sig-figs-burn
 terms:
   - dimensional-analysis
   - si-units
@@ -49,11 +60,24 @@ Three things follow, and you'll use all of them. First, you can only add or subt
 Let's try that on the [[rocket-equation|rocket equation]], $\Delta v = v_e \ln(m_0/m_f)$. The left side is a velocity. On the right, a velocity multiplies the logarithm of one mass divided by another. That ratio has no dimension, so the logarithm is happy and the right side is a velocity too. It passes. Now suppose I'd slipped and written $\ln(m_0 - m_f)$. That's the logarithm of a mass, and the check fails on the spot, before a single number has gone in.
 
 :::think
-Dynamic pressure, the load that peaks at Max-Q, depends on the air density $\rho$ and the speed $v$. Suppose it's a product of powers of the two, $p \propto \rho^a v^b$. Can you find $a$ and $b$ from dimensions alone?
+Dynamic pressure, the load that peaks at Max-Q, depends on the air density $\rho$ and the speed $v$. Suppose it's a product of powers of the two. Which product? Work it out from dimensions alone, and leave off any plain number in front.
+
+```formula
+answer: rho * v^2
+vars: [rho, v]
+symbols: {rho: \rho}
+catch:
+  - answer: rho * v
+    say: The mass is right. Now count the seconds. A pressure has two of them underneath.
+  - answer: v^2
+    say: A pressure has mass in it, and a speed has none. Where will the mass come from?
+  - answer: rho * v^2 / 2
+    say: The half does belong in the real formula, but you can't have gotten it from dimensions. Leave it off.
+```
 
 ---
 
-A pressure has dimension $M\,L^{-1}\,T^{-2}$. Density is $M\,L^{-3}$ and speed is $L\,T^{-1}$, so we need
+Write it as $p \propto \rho^a v^b$ and look for $a$ and $b$. A pressure has dimension $M\,L^{-1}\,T^{-2}$. Density is $M\,L^{-3}$ and speed is $L\,T^{-1}$, so we need
 
 $$M^{a}\,L^{-3a + b}\,T^{-b} = M^{1}\,L^{-1}\,T^{-2}$$
 
@@ -62,7 +86,7 @@ Match one dimension at a time. Only the density has any mass in it, and a pressu
 The $\tfrac12$ is the part dimensional analysis can't give you. A pure number has no dimension, so it's invisible to the whole method. You get the form of the law, and the constant still has to come from a theory or an experiment.
 :::
 
-That argument is short enough to do in your head, and it's worth getting quick at. Take it one step further: multiply this pressure by an area and you get the scale of an aerodynamic force, $\rho v^2 A$. That's where the drag equation comes from, and the same few lines give you a quick check on any formula for an aerodynamic force someone hands you.
+That argument is short enough to do in your head, and it's worth getting quick at. A pressure times an area is a force, so the same few lines give you a quick check on any expression for an aerodynamic force that someone hands you.
 
 ```problem
 id: force-combination
@@ -70,9 +94,13 @@ type: expression
 level: 2
 vars: {rho: [0.1, 1.5], v: [10, 500], A: [0.5, 12]}
 prompt: |
-  A flow of density `rho` (kg/m³) moves past an area `A` (m²) at speed `v` (m/s). What product of powers of `rho`, `v` and `A`, with no numerical factor in front, has the dimensions of a **force**?
+  A flow of density $\rho$ (kg/m³) moves past an area $A$ (m²) at speed $v$ (m/s). What product of powers of $\rho$, $v$ and $A$, with no numerical factor in front, has the dimensions of a **force**?
 answer: rho * v^2 * A
 answerTex: \rho\,v^{2}\,A
+symbols: {rho: \rho}
+catch:
+  - {answer: rho * v^2, say: "That's a pressure. What turns a pressure into a force?"}
+  - {answer: rho * v * A, say: "That's kilograms per second, a mass flow. It's one factor short of a force."}
 hints:
   - A force is $M\,L\,T^{-2}$. Only the density has mass in it, so the density has to appear to the first power.
   - The time exponent then fixes the power of $v$, and the length exponent fixes the power of $A$.
@@ -84,6 +112,105 @@ solution: |
   - length: $-3 + 2 + 2c = 1$, so $c = 1$
 
   So it's $\rho v^2 A$. Put a half and a drag coefficient in front and you have the drag equation.
+```
+
+```problem
+id: line-that-cannot-be-right
+type: expression
+level: 2
+vars: {pu: [1, 5], rho: [1, 3], L: [1, 5], g: [2, 10], d: [1, 4], A: [0.1, 1], mdot: [1, 5], mp: [1, 9]}
+symbols: {pu: p_u, rho: \rho, mdot: \dot m, mp: m_p}
+prompt: |
+  You've been handed a report on a tank of liquid oxygen that is standing on the pad, and asked to check it. The tank is a cylinder of diameter $d$. It holds a mass $m_p$ of liquid with density $\rho$, and gas at a pressure $p_u$ fills the space above. The liquid leaves through a pipe of cross-section $A$ at a flow $\dot m$, and gravity is $g$. The report says:
+
+  1. depth of the liquid: $L = \dfrac{4\,m_p}{\pi \rho\, d^2}$
+  2. speed in the pipe: $v = \dfrac{\dot m}{\rho A}$
+  3. pressure at the bottom of the tank: $p = p_u + \rho L$
+  4. time to empty it: $t = \dfrac{\pi d^2 \rho L}{4\,\dot m}$
+
+  One of the four can't be right, whatever numbers go into it. Find it, and write its right-hand side as it should be.
+answer: pu + rho * g * L
+answerTex: p_u + \rho g L
+catch:
+  - {answer: pu + rho * L, say: "That's line 3 as the report has it. What are the units of its second term?"}
+  - {answer: rho * g * L, say: "That's what the liquid adds. The gas above it is still pressing too."}
+  - {answer: pu + rho * g, say: "Check the units again. It's still short of a pressure by one length."}
+hints:
+  - You don't have to know any of these formulas. Go down the list and ask what the right-hand side is measured in.
+  - Two things can only be added if they're the same kind of thing.
+solution: |
+  You could try to remember each formula, but it's quicker to ask what each right-hand side is measured in.
+
+  Line 1 is kilograms over $(\text{kg/m}^3)(\text{m}^2)$, which is a length. Line 2 is $\text{kg/s}$ over $(\text{kg/m}^3)(\text{m}^2)$, a speed. Line 4 is $(\text{m}^2)(\text{kg/m}^3)(\text{m})$ over $\text{kg/s}$, a time. Those three pass.
+
+  Line 3 adds a pressure to $\rho L$, which is $\text{kg/m}^2$. That's a mass on each square meter, and a pressure is a *force* on each square meter. What's missing is an acceleration, and the only one in the problem is $g$:
+
+  $$p = p_u + \rho g L$$
+
+  It makes sense, too: the bottom of the tank holds up the weight of the liquid above it. With 12 m of liquid oxygen, at about $1{,}140\,\text{kg/m}^3$, that's $1{,}140 \times 9.81 \times 12 \approx 134{,}000\,\text{Pa}$, rather more than an atmosphere.
+
+  The check couldn't have told you whether the 4 and the $\pi$ in the other lines are right. For those you have to go back to the area of a circle.
+```
+
+```problem
+id: water-for-oxygen
+level: 3
+params:
+  dp: {range: [4, 10], step: 1}
+  mw: {range: [10, 30], step: 1}
+  f: {range: [1.1, 1.5], step: 0.05}
+derived:
+  root: sqrt(1.14)
+  mo: mw * root
+  need: round(mo * f)
+  ratio: need / mo
+  dp2: dp * ratio^2
+  lin: dp * ratio
+prompt: |
+  An injector is a metal plate full of small holes, and the propellants are pushed through it into the combustion chamber. Before anybody lets liquid oxygen near a new one, it's tested with water. The liquid is driven through by the pressure drop $\Delta p$ across the plate. Assume that the speed it comes out at depends on nothing but $\Delta p$ and the liquid's density $\rho$.
+steps:
+  - ask: |
+      What combination of $\Delta p$ and $\rho$ is a speed? Leave off any plain number in front.
+    answer: sqrt(dp / rho)
+    vars: {dp: [1, 9], rho: [1, 5]}
+    symbols: {dp: \Delta p, rho: \rho}
+    catch:
+      - {answer: dp / rho, say: "Look at its units: that's a speed squared."}
+      - {answer: sqrt(rho / dp), say: "Upside down. With this one, pushing harder makes the liquid come out slower."}
+    hints:
+      - A pressure is $\text{kg}/(\text{m·s}^2)$ and a density is $\text{kg/m}^3$. Which way must they be combined to get rid of the kilograms?
+    solution: |
+      The kilograms have to go, so divide one by the other:
+
+      $$\frac{\Delta p}{\rho}: \quad \frac{\text{kg}}{\text{m·s}^2} \times \frac{\text{m}^3}{\text{kg}} = \frac{\text{m}^2}{\text{s}^2}$$
+
+      That's a speed squared, so $v \propto \sqrt{\Delta p/\rho}$. The number in front depends on the shape of the holes, and we don't know it.
+  - ask: |
+      With water, $1{,}000\,\text{kg/m}^3$, a pressure drop of ${{dp}}\,\text{bar}$ pushed ${{mw}}\,\text{kg/s}$ through the plate. How many kilograms of liquid oxygen, $1{,}140\,\text{kg/m}^3$, will the same pressure drop push through each second?
+    answer: mo
+    unit: kg/s
+    hints:
+      - The mass that comes through each second is $\rho v A$, and the holes are the same holes.
+      - The number you don't know is the same in both tests. What happens to it in a ratio?
+    solution: |
+      The mass flow is $\rho v A$. Put in the speed and it goes as $\rho\sqrt{\Delta p/\rho} = \sqrt{\rho\,\Delta p}$. The area and the unknown number are the same for both liquids, so they cancel in the ratio, and so does the pressure drop:
+
+      $$\dot m = {{mw}} \times \sqrt{\frac{1{,}140}{1{,}000}} \approx {{mo}}\,\text{kg/s}$$
+
+      The oxygen is 14% denser, but it also comes out more slowly, so the flow rises by only about 7%.
+  - ask: |
+      The engine needs ${{need}}\,\text{kg/s}$ of liquid oxygen through this plate. What pressure drop do the pumps have to supply across it?
+    answer: dp2
+    unit: bar
+    tolerance: 0.03
+    hints:
+      - How does the flow depend on the pressure drop, if everything else stays the same?
+    solution: |
+      The flow goes as the square root of $\Delta p$, so the pressure drop goes as the square of the flow. We need ${{need}}/{{mo}} \approx {{ratio}}$ times what ${{dp}}\,\text{bar}$ gives:
+
+      $$\Delta p = {{dp}} \times \left(\frac{ {{need}} }{ {{mo}} }\right)^2 \approx {{dp2:3}}\,\text{bar}$$
+
+      Scale it in proportion and you'd ask for ${{lin:3}}\,\text{bar}$, and the engine would run short of oxygen. We got all this from one water test and some units. The assumption behind it was that nothing else matters, the stickiness of the liquid for instance, and I'd still want one run with the real liquid before trusting it.
 ```
 
 ## The other units of aerospace
@@ -220,6 +347,136 @@ solution: |
   The logged value is too small by a factor of ${{factor:3}}$ every single time, and the error always has the same sign, so it never averages out. That's the Mars Climate Orbiter in miniature, and a unit check at the interface between two pieces of software is there to catch exactly this kind of systematic error.
 ```
 
+```problem
+id: bolt-in-megapascals
+level: 1
+params:
+  F: {range: [8000, 30000], step: 500}
+  A: {range: [0.3, 1.2], step: 0.05}
+derived:
+  N: F * 4.4482216
+  Amm: A * 25.4^2
+  s: N / Amm
+  psi: F / A
+require: [s > 80, s < 500]
+prompt: |
+  This one is half done, and you finish it.
+
+  A bolt in an engine mount carries ${{F}}\,\text{lbf}$, and its cross-section is ${{A}}\,\text{in}^2$. The certificate for its steel gives a limit in megapascals. How many megapascals is this bolt under? (That's the load divided by the area.)
+
+  **First,** the load in newtons:
+
+  $${{F}}\,\text{lbf} \times \frac{4.448\,\text{N}}{1\,\text{lbf}} \approx {{N:4}}\,\text{N}$$
+
+  **Second,** the area. One inch is exactly $25.4\,\text{mm}$. Carry on from there.
+answer: s
+unit: MPa
+hints:
+  - How many square millimeters are there in one square inch? It isn't 25.4.
+  - A newton per square millimeter is a megapascal, because there are a million square millimeters in a square meter.
+solution: |
+  A square inch is a square 25.4 mm on each side, so the conversion is squared along with the inch:
+
+  $${{A}}\,\text{in}^2 \times \left(\frac{25.4\,\text{mm}}{1\,\text{in}}\right)^2 = {{Amm:4}}\,\text{mm}^2$$
+
+  Then divide. One newton per square millimeter is a million newtons per square meter, which is a megapascal:
+
+  $$\frac{ {{N:4}}\,\text{N} }{ {{Amm:4}}\,\text{mm}^2} \approx {{s:3}}\,\text{MPa}$$
+
+  You can check it by the other road. In US units the answer is ${{F}}/{{A}} \approx {{psi:4}}\,\text{psi}$, and at $6{,}895\,\text{Pa}$ each that comes to the same thing.
+```
+
+```problem
+id: overnight-leak
+level: 2
+cases:
+  - {leak: 1, verdict: "The gauges can't explain that much between them, so it is a leak, though a much smaller one than two such different numbers suggest. I'd find it before the test."}
+  - {leak: 0, verdict: "That's inside what the two instruments can disagree by, so there's no sign of a leak, and the answer is 0. What went missing overnight was a unit."}
+params:
+  p1: {range: [2800, 3600], step: 50}
+  loss: {range: [3, 8], step: 0.5}
+  wob: {range: [0.75, 0.9], step: 0.05}
+derived:
+  p1m: p1 * 0.006895
+  p2: round(p1m * (1 - if(leak == 1, loss, wob) / 100), 2)
+  pct: 100 * (1 - p2 / p1m)
+  ans: leak * pct
+prompt: |
+  A helium bottle on a test stand was filled last night and shut off. The technician read its pressure off the dial of an American gauge and wrote "{{p1}}" in the log, with no unit. This morning the data system reports ${{p2:.2f}}\,\text{MPa}$ for the same bottle, at the same temperature. Somebody has called it a leak and wants to put off the test.
+
+  Both instruments show the pressure above that of the air outside, and they can be trusted to agree within 1%. What percentage of the pressure has gone? If it's no more than the instruments could explain, answer 0.
+answer: ans
+unit: "%"
+abs: 0.5
+hints:
+  - What would a dial on an American gauge be marked in? Try it, and see whether the number is sensible for a gas bottle.
+solution: |
+  The two numbers can't be compared until they're in the same unit, and one of them hasn't got one. An American dial is most likely marked in psi. Try that:
+
+  $${{p1}} \times 6{,}895\,\text{Pa} \approx {{p1m:5}}\,\text{MPa}$$
+
+  That's close to this morning's reading, which no other guess would be, so psi it was. Now compare:
+
+  $$1 - \frac{ {{p2:.2f}} }{ {{p1m:5}} } \approx {{pct:2}}\,\%$$
+
+  {{verdict}}
+```
+
+```problem
+id: how-many-engines
+level: 3
+cases:
+  - {k: -0.5, verdict: "Those two can't both be met, so the answer is 0: with this engine the vehicle needs bigger feed lines or less mass, and it's better to hear that now than on the pad."}
+  - {k: -0.3, verdict: "Those two can't both be met, so the answer is 0: with this engine the vehicle needs bigger feed lines or less mass, and it's better to hear that now than on the pad."}
+  - {k: 0.4, verdict: "One number meets both, and it's the one to build."}
+  - {k: 1.4, verdict: "The feed lines would allow one more, but every engine is mass that has to be carried, so take the smaller number."}
+params:
+  m0: {range: [60, 160], step: 5}
+  Fl: {range: [40000, 70000], step: 1000}
+  isp: {range: [270, 300], step: 5}
+derived:
+  w: round(Fl / isp)
+  FkN: Fl * 4.4482216 / 1000
+  mk: w * 0.45359237
+  need: 1.25 * m0 * 9.80665
+  x: need / FkN
+  n: ceil(x)
+  Q: round((n + k) * mk, -1)
+  y: Q / mk
+  nq: floor(y)
+  ans: if(nq >= n, n, 0)
+require:
+  - n - x > 0.1
+  - n - x < 0.9
+  - y - nq > 0.15
+  - y - nq < 0.85
+  - n >= 3
+  - n <= 9
+prompt: |
+  You're choosing the engines for a small launch vehicle. It will stand on the pad with a mass of ${{m0}}\,\text{t}$, and it has to leave with a thrust-to-weight ratio of at least 1.25. An American supplier offers an engine whose data sheet says ${{Fl}}\,\text{lbf}$ of thrust at sea level and ${{w}}\,\text{lbm/s}$ of propellant. The feed lines have been bought already, and they can pass at most ${{Q}}\,\text{kg/s}$ altogether.
+
+  What's the smallest number of these engines that will do? If no number meets both conditions, answer 0.
+answer: ans
+unit: engines
+abs: 0.4
+hints:
+  - Get everything into one system of units first. Which of the numbers are in the wrong one?
+  - The ratio of thrust to weight is from [Anatomy of a Rocket](lesson:anatomy-of-a-rocket). The weight is $m_0 g_0$.
+  - One condition sets the fewest engines you can have, and the other sets the most.
+solution: |
+  One condition says the engines must push hard enough and the other says they mustn't drink too much, so the first gives a least number and the second a greatest. The data sheet is in US units, so convert it first: each engine pushes with ${{Fl}} \times 4.448\,\text{N} \approx {{FkN:4}}\,\text{kN}$ and uses ${{w}} \times 0.4536 \approx {{mk:4}}\,\text{kg/s}$.
+
+  The [thrust-to-weight ratio](lesson:anatomy-of-a-rocket) sets the thrust:
+
+  $$F = 1.25 \times {{m0}} \times 9.807 \approx {{need:4}}\,\text{kN}, \qquad \frac{ {{need:4}} }{ {{FkN:4}} } \approx {{x:3}}$$
+
+  You can't buy a fraction of an engine, so that means at least ${{n}}$. The feed lines set the other limit:
+
+  $$\frac{ {{Q}} }{ {{mk:4}} } \approx {{y:3}}$$
+
+  so at most ${{nq}}$. {{verdict}}
+```
+
 ## Estimating before calculating
 
 Before we compute anything, we estimate it. An **[[order-of-magnitude]]** aims to land within a factor of two or three of the true value. You use round numbers, you say what you've assumed, and it takes about a minute with no tools. What it's for is noticing when a calculated answer comes out ten times too big.
@@ -232,6 +489,8 @@ Estimate it from the vehicle's mass and a few round numbers, then check it again
 ---
 
 Have a guess first. Tens of kilograms a second? Hundreds? Thousands? Then let's build it up.
+
+We don't know much about the flow, so ask what fixes it. An engine's thrust and its exhaust speed do, between them. The exhaust speed depends mostly on the propellant, and the thrust has to be somewhat more than the rocket's weight. So the way in is the mass, which is the one number about a rocket that's easy to remember.
 
 Start with the mass. A rocket this size is about 550 t, or $5.5 \times 10^5\,\text{kg}$.
 
@@ -248,7 +507,37 @@ That's about 2.8 metric tons every second, or 300 kg/s for each of the nine engi
 Last, the check. At that rate the first stage's 411 t of propellant lasts about $411 / 2.8 \approx 150\,\text{s}$, and that's the two and a half minutes to MECO we saw in the [anatomy of a rocket](lesson:anatomy-of-a-rocket). Each input was good to perhaps 20%, so the answer is good to perhaps 30%, which is a long way better than a guess.
 :::
 
-That was a few lines of arithmetic, and it gave us the flow rate and a check against the burn time. I'd do this on a whiteboard before opening a spreadsheet, every time, because once the spreadsheet gives you a number it's hard to doubt it.
+We did that with numbers. It's worth doing once with letters too, because the numbers hid something.
+
+:::think
+A rocket has liftoff mass $m_0$, its thrust is $n$ times its weight, and its engines have specific impulse $I_{sp}$, so that $v_e = I_{sp}\,g_0$. What's the propellant flow?
+
+```formula
+lhs: \dot m
+answer: n * m0 / Isp
+vars: [n, m0, Isp, g0]
+symbols: {Isp: 'I_{sp}'}
+catch:
+  - answer: n * m0 * g0 / Isp
+    say: The thrust has a g in it, and you've counted that one. Is there another in the exhaust speed?
+  - answer: n * m0 / (Isp * g0)
+    say: The exhaust speed has a g in it, and you've counted that one. Is there another in the thrust?
+  - answer: m0 / Isp
+    say: That much flow would hold the rocket up and no more. This one has to climb.
+```
+
+---
+
+The thrust is $F = n\,m_0 g_0$ and the exhaust speed is $v_e = I_{sp}\,g_0$, so
+
+$$\dot m = \frac{F}{v_e} = \frac{n\,m_0 g_0}{I_{sp}\,g_0} = \frac{n\,m_0}{I_{sp}}$$
+
+Gravity has dropped out. We rounded $9.8$ to $10$ twice in that estimate, and it did no harm at all, because the two cancel. And the arithmetic is now something you can do in your head: $1.4 \times 550 / 280 \approx 2.8$ metric tons a second.
+
+The units look odd until you remember that $n$ is a pure number and $I_{sp}$ is in seconds. A mass divided by a time is a flow.
+:::
+
+The estimate was a few lines of arithmetic, and it gave us the flow rate and a check against the burn time. I'd do this on a whiteboard before opening a spreadsheet, every time, because once the spreadsheet gives you a number it's hard to doubt it.
 
 :::think
 How long is the tank that holds 411 t of propellant, if it's a plain cylinder 3.66 m in diameter? The propellant is partly kerosene (about 800 kg/m³) and partly liquid oxygen (about 1,140 kg/m³). Estimate it with a single round density.
@@ -286,6 +575,29 @@ solution: |
   The length is the volume spread over that area:
 
   $$L = \frac{ {{V}} }{ {{area:5}} } = {{L:3}}\,\text{m}$$
+```
+
+```problem
+id: order-the-oxygen
+type: self
+level: 2
+prompt: |
+  Your team is going to run an engine on a test stand for three minutes. It burns kerosene and liquid oxygen and gives about $850\,\text{kN}$ at sea level, and roughly 70% of the propellant it uses, by mass, is oxygen. A road tanker brings about $20\,\text{t}$ of liquid oxygen. The person who orders it is on the phone and wants to know how many tankers to send.
+
+  Work it out with round numbers, without looking anything up. Write down what you'd say: how much oxygen, how many tankers, what you assumed, and how far off you might be. Quote the tonnage to as many figures as it deserves.
+rubric:
+  - Gets the flow from the thrust and an assumed exhaust speed near 3 km/s, about 300 kg/s in all and 200 kg/s of oxygen
+  - Comes to about 40 t for the burn, quoted to one or two figures, with an uncertainty of some tens of percent
+  - Says what was assumed (the exhaust speed or specific impulse, and full thrust throughout)
+  - Orders more than the bare two tankers, or says why two are enough, because some oxygen boils off and the stand's tank can't be run dry
+solution: |
+  We want a mass and we have a thrust and a time, so the way there is through the flow. Kerosene engines have a specific impulse of about 280 s at sea level, so $v_e \approx 2{,}800\,\text{m/s}$, and
+
+  $$\dot m = \frac{F}{v_e} \approx \frac{850{,}000}{2{,}800} \approx 300\,\text{kg/s}$$
+
+  About 70% of that is oxygen, so 210 kg/s, and over 180 s it comes to about 38 t. I'd say "about 40 metric tons". The thrust, the exhaust speed and the 70% are each good to perhaps 10%, so the answer could be out by 15 or 20%, and a third figure would mean nothing.
+
+  Forty metric tons is two tankers with nothing to spare, so I'd ask for three. Some of the oxygen boils away while the pipes and the tank are being chilled, the tank can't be drained to the last liter during a run, and a test often has to be started twice. An extra tanker is cheap next to a test that has to stop early.
 ```
 
 ## How many figures to quote

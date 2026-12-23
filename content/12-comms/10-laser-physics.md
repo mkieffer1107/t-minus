@@ -2,16 +2,26 @@
 id: laser-physics
 title: How Lasers Work
 summary: Stimulated emission, population inversion and a pair of mirrors, and why together they produce an extraordinarily narrow beam.
-minutes: 40
+minutes: 95
 prereqs:
   - em-waves
+  - antennas
 exercises:
   - em-waves
+  - antennas
 objectives:
-  - Distinguish absorption, spontaneous emission and stimulated emission, and relate them through the Einstein coefficients
-  - Explain why population inversion needs at least three levels
-  - Explain what the optical cavity does and what sets the lasing threshold
-  - Compute the divergence and spot size of a diffraction-limited Gaussian beam
+  - Distinguish absorption, spontaneous emission and stimulated emission, and say from Einstein's relations why no lamp amplifies light
+  - Explain why population inversion needs at least three levels, and work out what it takes to reach it
+  - Work out a cavity's threshold and the frequencies it allows, and read both from a laser's behavior
+  - Compute the divergence and spot size of a Gaussian beam near and far, and choose a telescope for a distance
+practice:
+  - fill-the-upper-level
+  - pump-readings
+  - one-mode
+  - suppliers-spot
+  - best-telescope
+  - radio-vs-laser-gain
+  - just-use-a-lamp
 terms:
   - laser
   - stimulated-emission
@@ -27,7 +37,7 @@ notes: "Physics background, so go a level deeper than the radio lessons: Einstei
 
 Say a spacecraft at the Moon's distance wants to put 0.5 W of light onto a receiver on the Earth, 384,000 km away. With a flashlight and a lens, the best it could do is smear that half watt over a disk many thousands of kilometers across, and a receiver anywhere inside the disk would catch almost none of it. Send the same half watt from a laser, out through a telescope about the size of a coffee mug, and most of it lands inside a circle about 8 km wide.
 
-Both are light, in the same band of wavelengths, and the laser doesn't have to be any more powerful. What it has is *order*. A [[laser]] makes enormous numbers of photons that are exact copies of one another, and a beam made of copies spreads only as much as diffraction forces it to, which from a mug-sized telescope is about ten millionths of a radian. We'll check that number at the end, and the [next lesson](lesson:optical-comms) builds a communications link on it.
+Both are light, in the same band of wavelengths, and the laser doesn't have to put out any more power. What it has is *order*. A [[laser]] makes enormous numbers of photons that are exact copies of one another, and a beam made of copies spreads only as much as diffraction forces it to, which from a mug-sized telescope is about ten millionths of a radian. We'll check that number at the end, and the [next lesson](lesson:optical-comms) builds a communications link on it.
 
 ## Three things an atom can do with a photon
 
@@ -145,11 +155,29 @@ To amplify light we need more atoms up than down, counted per state. That's a [[
 How do we get the atoms up there, then? The obvious thing is to shine light on them.
 
 :::think
-Take a two-level system and pump it with light at the transition frequency $\nu$, as hard as you like. How far can you push the ratio $N_2/N_1$? Take the two degeneracies to be equal.
+Take a two-level system with equal degeneracies, so that the two $B$s are equal, and pump it with light at the transition frequency. The light lifts each atom in the lower level at a rate $W = B_{12}\rho$ per second, so a brighter pump has a bigger $W$. Leave it on until the two populations settle. What's their ratio?
+
+```formula
+lhs: \frac{N_2}{N_1}
+answer: W / (W + A)
+vars: [W, A]
+symbols: {A: "A_{21}"}
+catch:
+  - answer: W / A
+    say: You've let the excited atoms come down by themselves. What else is the pump light doing to them?
+  - answer: (W + A) / W
+    say: That's the lower level over the upper one.
+  - answer: "1"
+    say: That's where it's heading when the pump is enormous. What is it for an ordinary one?
+```
 
 ---
 
-To one, and no further. The pump light drives absorption, $B_{12}\rho N_1$, but the same light drives stimulated emission, $B_{21}\rho N_2$, and with equal degeneracies the two $B$s are equal. So each atom the light lifts is exactly as likely to be knocked back down by it. As the pump gets stronger the two populations creep toward each other, and when $N_1 = N_2$ the rates up and down balance. The medium is then transparent, letting the light through without absorbing it, but it never amplifies. However good the pump, a two-level system can't lase.
+The light that lifts atoms also drives stimulated emission, and with equal $B$s it knocks each excited atom down at the same rate $W$. Spontaneous emission takes them down at $A_{21}$ besides. Once things have settled, as many go up each second as come down:
+
+$$W N_1 = (W + A_{21})\,N_2 \qquad\Longrightarrow\qquad \frac{N_2}{N_1} = \frac{W}{W + A_{21}}$$
+
+Now turn the pump up as hard as you like. $W$ swamps $A_{21}$ and the ratio creeps up toward one, and it never gets past it. Near one the rates up and down balance, and the medium is transparent, letting the light through without absorbing it, but it never amplifies. However good the pump, a two-level system can't lase.
 :::
 
 The way out is to pump on one transition and lase on another, so that the light doing the lifting isn't also the light knocking atoms back down. That takes at least a third level, and two arrangements matter.
@@ -183,6 +211,54 @@ solution: |
   A third level lets the pump work on a *different* transition from the laser transition. In a four-level system the lower laser level drains almost at once into the ground state and stays empty, so even a small population in the upper level is an inversion, and the threshold is low to match.
 ```
 
+```problem
+id: fill-the-upper-level
+level: 1
+params:
+  dia: {choice: [6, 8, 10]}
+  len: {range: [40, 80], step: 10}
+  x: {choice: [10, 15, 20, 25, 30]}
+  lam: {choice: [410, 550]}
+derived:
+  V: pi * (dia / 2000) ^ 2 * len / 1000
+  Nt: 1.6e25 * V
+  up: (1 + x / 100) / 2
+  uppct: 100 * up
+  N2: up * Nt
+  Eph: h_planck * 299792458 / (lam * 1e-9)
+  E: N2 * Eph
+  four: x / 100 * Nt * Eph
+  fold: E / four
+prompt: |
+  This one is half done, and you finish it.
+
+  The first laser was a rod of ruby inside a coiled flash lamp. Its light comes from chromium atoms, about $1.6\times10^{25}$ of them in each cubic meter, and it's a three-level laser, so the light ends on the ground state. Take a rod ${{dia}}\,\text{mm}$ across and ${{len}}\,\text{mm}$ long. With its mirrors, it starts to lase once the upper level holds more atoms than the ground state by ${{x}}\%$ of all the atoms in the rod. (Take the two levels to have equal degeneracies.)
+
+  The flash is over so quickly that no excited atom has time to fall back. Every photon the rod absorbs, at ${{lam}}\,\text{nm}$, puts one atom in the upper level. How many joules of light does the rod have to absorb?
+
+  **First,** the rod's volume is ${{V:3}}\,\text{m}^3$, so there are ${{Nt:4}}$ chromium atoms in it.
+
+  **Second,** nothing stays in the pump band for long, so every atom is either in the ground state or in the upper level: $N_1 + N_2 = {{Nt:4}}$.
+
+  **Third,** write down what the laser needs of $N_2 - N_1$, find $N_2$, and turn it into energy.
+answer: E
+unit: J
+tolerance: 0.03
+hints:
+  - You have the sum of the two populations, and their difference. Add the two equations.
+  - It takes one pump photon for each atom in the upper level, and a photon carries $hc/\lambda$.
+solution: |
+  The laser needs $N_2 - N_1$ to be ${{x}}\%$ of the total. Add that to $N_1 + N_2$, which is all of it, and $N_1$ drops out:
+
+  $$2N_2 = (1 + {{x}}/100) \times {{Nt:4}} \qquad\Longrightarrow\qquad N_2 \approx {{N2:4}}$$
+
+  That's ${{uppct}}\%$ of the atoms. Each one took a photon of energy $hc/\lambda = {{Eph:4}}\,\text{J}$, so the rod has to absorb
+
+  $$ {{N2:4}} \times {{Eph:4}} \approx {{E:3}}\,\text{J}$$
+
+  Most of that is spent before there's any inversion, just on getting half of the atoms out of the ground state. If the laser light ended on an empty level instead, the same inversion would take ${{x}}\%$ of the atoms and ${{four:3}}\,\text{J}$, which is ${{fold:2}}$ times less.
+```
+
 ## The cavity and the threshold
 
 An inverted medium is an amplifier: light goes in and more light comes out. But we want a source, something that makes light by itself, and the way to turn an amplifier into a source is to feed some of its output back into its input. It's what makes a microphone howl when it's held too near its own loudspeaker. For light, the feedback is a pair of mirrors facing each other with the gain medium between them, the [[optical-cavity]].
@@ -200,20 +276,34 @@ for an empty cavity of length $L$. For a 10 cm cavity that's $3\times10^8/0.2$, 
 How much gain is enough? Follow some light once around the cavity in the drawing, starting at one of the mirrors.
 
 :::think
-The mirrors have reflectivities $R_1$ and $R_2$, the cavity has length $L$, and one pass through the gain medium multiplies the intensity by $e^{\gamma L}$, where $\gamma$ is the gain coefficient per meter. At what $\gamma$ does the light come back from one round trip exactly as strong as it left? And what happens above and below that value?
+The mirrors have reflectivities $R_1$ and $R_2$, and the gain medium fills the whole length $L$ between them. On one pass its gain multiplies the intensity by $e^{\gamma L}$, where $\gamma$ is the gain coefficient per meter. The medium also scatters and absorbs a little, and that multiplies the intensity by $e^{-\alpha L}$. At what $\gamma$ does the light come back from one round trip exactly as strong as it left? And what happens above and below that value?
+
+```formula
+lhs: \gamma_{th}
+answer: alpha + ln(1 / (R1 * R2)) / (2 * L)
+vars: [alpha, L, R1, R2]
+symbols: {alpha: \alpha, R1: R_1, R2: R_2}
+catch:
+  - answer: ln(1 / (R1 * R2)) / (2 * L)
+    say: That pays for the mirrors. The medium takes some of the light too.
+  - answer: alpha + ln(1 / (R1 * R2)) / L
+    say: How many times does the light go through the medium on its way around?
+  - answer: alpha + ln(R1 * R2) / (2 * L)
+    say: Check the sign. A mirror that reflects less than all of the light should make the threshold higher.
+```
 
 ---
 
-On one round trip the light goes through the medium twice, picking up a factor $e^{\gamma L}$ each way, and meets each mirror once, keeping a fraction $R_1$ at one and $R_2$ at the other. So the round trip multiplies its intensity by $R_1R_2\,e^{2\gamma L}$, and the light just sustains itself when that's exactly 1. Take the logarithm of both sides, $\ln(R_1R_2) + 2\gamma L = 0$, and solve for $\gamma$:
+On one round trip the light goes through the medium twice, picking up a factor $e^{(\gamma - \alpha)L}$ each way, and meets each mirror once, keeping a fraction $R_1$ at one and $R_2$ at the other. So the round trip multiplies its intensity by $R_1R_2\,e^{2(\gamma - \alpha)L}$, and the light just sustains itself when that's exactly 1. Take the logarithm of both sides, $\ln(R_1R_2) + 2(\gamma - \alpha)L = 0$, and solve for $\gamma$:
 
-$$\gamma_{th} = \frac{1}{2L}\ln\frac{1}{R_1R_2}$$
+$$\gamma_{th} = \alpha + \frac{1}{2L}\ln\frac{1}{R_1R_2}$$
 
-If the medium also scatters or absorbs a little light, with a loss coefficient $\alpha$ per meter, the gain has to cover that as well, and the threshold becomes $\gamma_{th} = \alpha + \tfrac{1}{2L}\ln\tfrac{1}{R_1R_2}$.
+The gain has to cover what the medium loses in each meter, plus the mirrors' loss spread over the $2L$ of a round trip. In a clear medium $\alpha$ is small and the second term is nearly all of it.
 
 Below $\gamma_{th}$ every round trip loses a little, and any light dies away. Above it every round trip gains, and the light would grow without limit, except that it can't. Strong light stimulates atoms down faster than the pump can lift them back up, so it eats into the inversion, and the gain, which is proportional to the inversion, falls. It falls until it's back at exactly $\gamma_{th}$, where the light neither grows nor shrinks. So a laser running steadily sits right at threshold gain, however hard it's pumped. That's the clamping you saw when you pumped the laser in the figure, where the upper level stopped filling.
 :::
 
-Look at what's in that threshold. The logarithm is there because the gain compounds along the path, multiplying as it goes, while each mirror takes away a fixed fraction. Mirrors that hold on to more of the light, with $R_1R_2$ closer to 1, need less gain, and a longer medium spreads the same mirror loss over more meters. With good mirrors it isn't much: for $R_1 = 0.999$, $R_2 = 0.95$ and $L = 0.1\,\text{m}$, $\gamma_{th} = \ln(1/0.949)/0.2\,\text{m} = 0.26\,\text{m}^{-1}$, so the light only has to grow by about 2.6% on each pass through the 10 cm of medium.
+Look at what's in that threshold. The logarithm is there because the gain compounds along the path, multiplying as it goes, while each mirror takes away a fixed fraction. Mirrors that hold on to more of the light, with $R_1R_2$ closer to 1, need less gain, and a longer medium spreads the same mirror loss over more meters. With good mirrors it isn't much: for $R_1 = 0.999$, $R_2 = 0.95$, $L = 0.1\,\text{m}$ and no loss in the medium, $\gamma_{th} = \ln(1/0.949)/0.2\,\text{m} = 0.26\,\text{m}^{-1}$, so the light only has to grow by about 2.6% on each pass through the 10 cm of medium.
 
 The gain is proportional to the inversion, so a threshold gain means a threshold inversion, and since it's the pump that holds the inversion up, it means a threshold pump power. Below it the laser only glows faintly with spontaneous emission. Above it the inversion can't rise any further, so each extra watt of pump goes into laser light instead, with an efficiency that depends on the design. The light gets out through one of the mirrors, which is made a little leaky on purpose ($R_2 < 1$), and that leak is the beam.
 
@@ -243,6 +333,103 @@ solution: |
   $$\gamma_{th} = \frac{1}{2\times{{Lm}}}\ln\frac{1}{ {{R1}}\times{{R2}} } = {{g:3}}\,\text{m}^{-1}$$
 
   A shorter cavity or a leakier output mirror would raise this. The shorter cavity has less gain medium to make up the same mirror loss, and the leakier mirror loses more on every round trip.
+```
+
+```problem
+id: pump-readings
+level: 2
+params:
+  Pt: {range: [3, 7], step: 0.5}
+  s: {range: [0.3, 0.5], step: 0.02}
+  a: {range: [1, 2], step: 0.5}
+  b: {range: [3, 4], step: 0.5}
+  k: {choice: [-3, -2, -1.2, 1.2, 2, 3]}
+derived:
+  p1: Pt + a
+  p2: p1 + b
+  o1: round(s * a, 2)
+  o2: round(s * (a + b), 2)
+  dp: p2 - p1
+  dO: o2 - o1
+  slope: dO / dp
+  more: (4 - o2) / slope
+  need: p2 + more
+  Pm: round(need + k, 1)
+  spare: Pm - need
+  thr: p1 - o1 / slope
+prompt: |
+  The laser for a deep-space terminal is on the bench. It's pumped by the light of a set of diodes, and so far it has been run at two settings.
+
+  | Pump light | Laser light out |
+  |:--:|:--:|
+  | ${{p1}}\,\text{W}$ | ${{o1:.2f}}\,\text{W}$ |
+  | ${{p2}}\,\text{W}$ | ${{o2:.2f}}\,\text{W}$ |
+
+  The mission needs $4.00\,\text{W}$ out, and the diodes that will fly can give at most ${{Pm}}\,\text{W}$ of pump light. How much pump light would you have in hand? Make it negative if the diodes fall short.
+answer: spare
+unit: W
+abs: 0.25
+hints:
+  - Divide output by pump for each row. Why don't the two rows agree?
+  - Past the threshold, each extra watt of pump gives the same amount of extra laser light.
+solution: |
+  The output isn't proportional to the pump, and the table says so: the second row gives much more light for each watt than the first. A laser gives next to nothing until the pump reaches its threshold, and after that every extra watt adds the same amount. So it's the differences that matter. Between the two rows,
+
+  $$\frac{ {{o2:.2f}} - {{o1:.2f}} }{ {{p2}} - {{p1}} } = \frac{ {{dO:.2f}} }{ {{dp}} } \approx {{slope:3}}\ \text{watts out for each extra watt of pump}$$
+
+  From the second row we still need $4.00 - {{o2:.2f}}$ watts of light, and they cost $(4.00 - {{o2:.2f}})/{{slope:3}} \approx {{more:.2f}}\,\text{W}$ of pump. So the laser wants ${{p2}} + {{more:.2f}} = {{need:.2f}}\,\text{W}$, and the diodes give ${{Pm}}\,\text{W}$. That leaves about ${{spare:.1f}}\,\text{W}$.
+
+  Run the line back down to no output and it crosses at ${{thr:.1f}}\,\text{W}$, which is the threshold. I'd have it measured again every so often through the ground tests. A mirror that gets dirty raises it, and you'd see that before you'd see anything on the mirror.
+```
+
+```problem
+id: one-mode
+level: 3
+cases:
+  - {crystal: "Nd:YAG", band: 120, n: 1.82, glo: 60, ghi: 160}
+  - {crystal: "Nd:YAG", band: 160, n: 1.82, glo: 60, ghi: 160}
+  - {crystal: "Nd:YVO₄", band: 250, n: 2.17, glo: 200, ghi: 500}
+params:
+  u: {range: [0, 1], step: 0.1}
+  al: {choice: [0.2, 0.3, 0.4, 0.5]}
+derived:
+  g: round(glo + u * (ghi - glo), -1)
+  Lm: 299792458 / (2 * n * band * 1e9)
+  Lmm: Lm * 1000
+  net: g - al
+  arg: 2 * net * Lm
+  rt: exp(arg)
+  R2: 1 / (0.998 * rt)
+  T: 100 * (1 - R2)
+prompt: |
+  You're designing the reference laser for a receiver, and it has to run at a single frequency. The plan is a tiny one: a chip of {{crystal}} with the two mirrors coated straight onto its faces, so the crystal is the whole cavity.
+
+  - By the supplier's sheet, the crystal has gain over a band of frequencies ${{band}}\,\text{GHz}$ wide, light travels through it at $c/{{n}}$, and its loss coefficient is ${{al}}\,\text{m}^{-1}$.
+  - Pumped as hard as it will stand, this one has a gain coefficient of ${{g}}\,\text{m}^{-1}$.
+  - The back mirror reflects 99.8%.
+
+  The light you can use is what gets out through the front mirror, so you'd like that mirror to let a good share of it through. But the laser has to start, and there must never be room in the band for two of the cavity's allowed frequencies. What's the most the front mirror may let through, in percent?
+answer: T
+unit: "%"
+tolerance: 0.03
+hints:
+  - The length of the chip isn't given. What does each of the two requirements want of it?
+  - The allowed frequencies are $c/2L$ apart in an empty cavity. The light here goes at $c/{{n}}$.
+  - Once you have the length, one round trip has to bring the light back at least as strong as it left.
+solution: |
+  The length is missing, and the two requirements pull it opposite ways. A longer chip has more gain on each pass, so it can afford a leakier mirror. A shorter one has its allowed frequencies farther apart. So take the longest chip that still allows only one.
+
+  In a crystal the light goes at $c/{{n}}$, so neighboring frequencies are $c/(2 \times {{n}}\,L)$ apart. That has to be at least as wide as the band:
+
+  $$L = \frac{c}{2 \times {{n}} \times {{band}}\times10^{9}\,\text{Hz}} \approx {{Lmm}}\times10^{-3}\,\text{m}$$
+
+  A chip ${{Lmm:2}}\,\text{mm}$ thick. Now the threshold. The crystal's own loss hardly counts in a chip this thin. It leaves a gain of ${{g}} - {{al}} = {{net}}\,\text{m}^{-1}$, and a round trip goes through the chip twice, so the light grows by
+
+  $$e^{2 \times {{net}} \times {{Lmm}}\times10^{-3} } \approx {{rt:5}}$$
+
+  The two mirrors may take all of that and no more, so $0.998 \times R_2 \times {{rt:5}} = 1$, which gives $R_2 \approx {{R2}}$. The front mirror may let through ${{T:3}}\%$.
+
+  At exactly that figure the laser only just reaches threshold with the pump flat out. I'd order a mirror that lets through perhaps half as much, so that there's pump to spare for making light.
 ```
 
 ## Light that remembers its phase
@@ -275,7 +462,35 @@ That's the angle far away. Near the waist it can't be the whole story, because a
 
 $$w^2 = w_0^2 + (\theta z)^2,$$
 
-so the waist wins close in and diffraction wins far out. They're equal where $\theta z = w_0$, at a distance $z_R = w_0/\theta$, and putting in $\theta = \lambda/\pi w_0$ turns that into $\pi w_0^2/\lambda$. Now write $\theta z$ as $w_0 z/z_R$ (since $\theta = w_0/z_R$), take $w_0^2$ out of both terms, and take the square root:
+so the waist wins close in and diffraction wins far out.
+
+:::think
+At some distance $z_R$ the two terms are equal. Find it, from the waist and the wavelength.
+
+```formula
+lhs: z_R
+answer: pi * w0 ^ 2 / lam
+vars: [w0, lam]
+symbols: {w0: w_0, lam: \lambda}
+catch:
+  - answer: lam / (pi * w0 ^ 2)
+    say: Check the units. This is one over a length.
+  - answer: w0 ^ 2 / lam
+    say: Nearly. Put the whole divergence in, with its number.
+  - answer: pi * w0 / lam
+    say: That's one over the angle, so it has no units. You want a distance.
+```
+
+---
+
+They're equal where $\theta z = w_0$, at a distance $z_R = w_0/\theta$. Put in $\theta = \lambda/\pi w_0$ and the $w_0$ on the bottom of the fraction comes up to the top:
+
+$$z_R = \frac{\pi w_0^2}{\lambda}$$
+
+It goes as the square of the waist, so a beam twice as wide stays together four times as far.
+:::
+
+Now write $\theta z$ as $w_0 z/z_R$ (since $\theta = w_0/z_R$), take $w_0^2$ out of both terms, and take the square root:
 
 $$w(z) = w_0\sqrt{1 + (z/z_R)^2}, \qquad z_R = \frac{\pi w_0^2}{\lambda}.$$
 
@@ -291,7 +506,12 @@ type: expression
 level: 1
 vars: {w0: [0.005, 0.1], lam: [5.0e-7, 2.0e-6]}
 prompt: |
-  Write the Rayleigh range $z_R$ of a Gaussian beam in terms of its waist radius `w0` and wavelength `lam`.
+  Write the Rayleigh range $z_R$ of a Gaussian beam in terms of its waist radius $w_0$ and its wavelength $\lambda$.
+lhs: z_R
+symbols: {w0: w_0, lam: \lambda}
+catch:
+  - {answer: w0^2 / lam, say: "Nearly. The divergence has a number in it as well."}
+  - {answer: lam / (pi * w0), say: "That's the angle at which the beam spreads. You want the distance at which the spreading catches up with the waist."}
 answer: pi * w0^2 / lam
 answerTex: \frac{\pi w_0^2}{\lambda}
 solution: |
@@ -300,6 +520,48 @@ solution: |
   $$z_R = \frac{\pi w_0^2}{\lambda}$$
 
   It goes as the *square* of the waist, so a beam 10 cm wide stays collimated 100 times farther than one 1 cm wide.
+```
+
+```problem
+id: suppliers-spot
+level: 3
+params:
+  w0: {range: [10, 14], step: 1}
+  z: {range: [300, 600], step: 50}
+  m: {choice: [1, 1, 1.2, 1.35, 1.5, 1.7]}
+derived:
+  tl: 1.55e-6 / (pi * w0 / 1000)
+  tlu: tl * 1e6
+  far: tlu * z / 1000
+  w: round(sqrt(w0 ^ 2 + (m * far) ^ 2), 1)
+  want: sqrt(w0 ^ 2 + far ^ 2)
+  spread: sqrt(w ^ 2 - w0 ^ 2)
+  tr: spread / z * 1000
+  ratio: tr / tlu
+  raw: 20 * log10(ratio)
+  dB: if(m == 1, 0, raw)
+prompt: |
+  A supplier offers a small laser terminal for a satellite and says that its $1{,}550\,\text{nm}$ beam is as narrow as diffraction allows. You set it up at one end of a long tunnel. The beam is narrowest where it leaves the telescope, and you measure its radius there as ${{w0:.1f}}\,\text{mm}$. On a card ${{z}}\,\text{m}$ down the tunnel the radius is ${{w:.1f}}\,\text{mm}$. (Both are radii to $1/e^2$. An imperfect beam widens by the same law as a perfect one, only with a larger angle.)
+
+  In use the partner will be thousands of kilometers away. How many decibels dimmer will the middle of the spot be there than the supplier promises? Answer 0 if the beam is as good as claimed.
+answer: dB
+unit: dB
+abs: 0.2
+hints:
+  - Out there only the angle matters. What angle did the supplier promise, and what angle does the card show?
+  - The card is only a Rayleigh range or two away, so the waist still counts for a good part of the width there.
+solution: |
+  Far away the spot's radius is $\theta z$, so the claim comes down to an angle. For a waist of ${{w0:.1f}}\,\text{mm}$ the smallest possible is
+
+  $$\frac{\lambda}{\pi w_0} = \frac{1.55\times10^{-6} }{\pi \times {{w0}}\times10^{-3} } \approx {{tlu}}\,\mu\text{rad}$$
+
+  What angle did we measure? We can't just divide the radius on the card by the distance, because ${{z}}\,\text{m}$ isn't far for this beam and some of that width is still the waist. The two add in squares, $w^2 = w_0^2 + (\theta z)^2$, so the part that comes from spreading is
+
+  $$\theta z = \sqrt{ {{w:.1f}}^2 - {{w0:.1f}}^2} \approx {{spread:4}}\,\text{mm}$$
+
+  and over ${{z}}\,\text{m}$ that's an angle of ${{tr:3}}\,\mu\text{rad}$, or ${{ratio:3}}$ times the smallest possible.
+
+  The spot far away is wider by that factor and its area by the square of it, so the light in the middle is dimmer by $20\log_{10}({{ratio:3}}) \approx {{raw:.1f}}\,\text{dB}$. The readings are good to a tenth of a millimeter, so anything within a tenth of a decibel or so of nothing means that the claim stands, and the answer is 0.
 ```
 
 ## The size-angle trade
@@ -402,15 +664,16 @@ derived:
   ratio: lr / 1.55e-6
   dB: 20 * log10(ratio)
 prompt: |
-  Two terminals use the same antenna diameter. One is a radio link at ${{f}}\,\text{GHz}$, the other a laser at 1,550 nm. Antenna gain scales as $(D/\lambda)^2$. How many dB more gain does the optical terminal have?
+  A spacecraft has room for one round opening in its side. You could fill it with a radio dish working at ${{f}}\,\text{GHz}$ or with a telescope and a laser at $1{,}550\,\text{nm}$, each as efficient as the other. How many decibels more gain would the telescope have?
 answer: dB
 unit: dB
 tolerance: 0.01
 hints:
+  - What does an antenna's gain depend on, besides its size? It's in [the antenna lesson](lesson:antennas).
   - With the same $D$, the ratio of the gains is $(\lambda_\text{radio}/\lambda_\text{opt})^2$.
   - Convert a power ratio to decibels with $10\log_{10}$.
 solution: |
-  With the same diameter, $D$ cancels from the ratio of the gains and only the wavelengths are left. The radio wavelength is $\lambda = c/f = {{lr:4}}\,\text{m}$, so
+  An opening of diameter $D$ has a gain that goes as $(D/\lambda)^2$, whatever the wave is. With the same diameter, $D$ cancels from the ratio of the gains and only the wavelengths are left. The radio wavelength is $\lambda = c/f = {{lr:4}}\,\text{m}$, so
 
   $$\frac{G_\text{opt}}{G_\text{radio}} = \left(\frac{ {{lr:4}} }{1.55\times10^{-6}}\right)^2 \approx ({{ratio:3}})^2$$
 
@@ -419,6 +682,101 @@ solution: |
   $$10\log_{10}\!\left(({{ratio:3}})^2\right) = {{dB:3}}\,\text{dB}$$
 
   Depending on the radio band, the advantage is roughly 75 to 100 dB, the largest single improvement in this part of the course. The optical link doesn't get to keep all of it. Some is spent again on pointing, some on the atmosphere, and some on the fact that light is detected by counting photons, and that accounting is the subject of the [next lesson](lesson:optical-comms).
+```
+
+```problem
+id: best-telescope
+level: 3
+params:
+  lam: {choice: [1064, 1550]}
+  z: {range: [2, 8], step: 0.5}
+  k1: {range: [0.45, 0.75], step: 0.05}
+  k2: {range: [1.4, 2.1], step: 0.1}
+derived:
+  best: sqrt(lam * 1e-9 * z * 1000 / pi) * 1000
+  spot: best * sqrt(2)
+  wa: round(k1 * best)
+  wb: round(k2 * best)
+  sa: lam * 1e-9 * z * 1000 / (pi * wa / 1000) * 1000
+  sb: lam * 1e-9 * z * 1000 / (pi * wb / 1000) * 1000
+  ra: sqrt(wa ^ 2 + sa ^ 2)
+  rb: sqrt(wb ^ 2 + sb ^ 2)
+  diff: rb - ra
+require: abs(diff) > 4
+prompt: |
+  A spacecraft closing in on a space station measures the distance with a laser. The more tightly the light is gathered where it lands, the stronger the echo. The beam has its waist at the telescope. A bigger telescope makes it spread less, but it also makes it wider to begin with, so let's see how big to go.
+steps:
+  - ask: |
+      The waist $w_0$ is yours to choose. Which waist gives the smallest spot at a distance $z$?
+    lhs: w_0
+    answer: sqrt(lam * z / pi)
+    vars: {lam: [0.5, 2], z: [1, 10]}
+    symbols: {lam: \lambda}
+    catch:
+      - {answer: lam * z / pi, say: "Check the units. That's an area, so you're one step from the end."}
+      - {answer: sqrt(lam * z), say: "Close. The divergence has a number in it."}
+      - {answer: pi * z / lam, say: "That has no units, and you want a length. Which way does a longer wavelength push the best waist?"}
+    hints:
+      - Write $w^2$ with $\theta = \lambda/\pi w_0$ put in, so that $w_0$ is the only thing you can change.
+      - It's easier to differentiate with respect to $w_0^2$.
+    solution: |
+      Put the divergence into $w^2 = w_0^2 + (\theta z)^2$, and write $u$ for $w_0^2$:
+
+      $$w^2 = u + \left(\frac{\lambda z}{\pi}\right)^2\frac{1}{u}$$
+
+      The first term grows with $u$ and the second shrinks, so there's a best place in between. The derivative is $1 - (\lambda z/\pi)^2/u^2$, which is zero at $u = \lambda z/\pi$:
+
+      $$w_0 = \sqrt{\frac{\lambda z}{\pi}}$$
+
+      Turn it around and it says $z = \pi w_0^2/\lambda$. The best telescope is the one whose Rayleigh range just reaches the target.
+  - ask: |
+      The laser works at ${{lam}}\,\text{nm}$ and the echo is weakest at the start of the approach, ${{z}}\,\text{km}$ out. What's the smallest radius the spot can have there, in millimeters?
+    answer: spot
+    unit: mm
+    hints:
+      - The waist you've found is the radius at the telescope. The question is about the other end.
+    solution: |
+      The best waist is
+
+      $$w_0 = \sqrt{\frac{ {{lam}}\times10^{-9} \times {{z}}\times10^{3} }{\pi} } \approx {{best}}\times10^{-3}\,\text{m}$$
+
+      At that waist the two terms in $w^2$ are equal, so the spot is $\sqrt2$ times as wide as the waist: $1.414 \times {{best}} \approx {{spot:3}}\,\text{mm}$.
+  - ask: |
+      Nobody makes a telescope of exactly that size. One that's been flown before gives a waist of ${{wa}}\,\text{mm}$, and a larger one gives ${{wb}}\,\text{mm}$. By how many millimeters does the radius of the spot at ${{z}}\,\text{km}$ change if you take the larger one instead of the smaller? Make it negative if the larger one gives the smaller spot.
+    answer: diff
+    unit: mm
+    abs: 1.2
+    hints:
+      - One is below the best size and one above. You'll have to work out both spots.
+    solution: |
+      For the smaller telescope the spreading comes to $\lambda z/\pi w_0 = {{sa:3}}\,\text{mm}$, and with the waist added in squares the spot is $\sqrt{ {{wa}}^2 + {{sa:3}}^2} \approx {{ra:3}}\,\text{mm}$.
+
+      For the larger one it's ${{sb:3}}\,\text{mm}$, and the spot is $\sqrt{ {{wb}}^2 + {{sb:3}}^2} \approx {{rb:3}}\,\text{mm}$.
+
+      So taking the larger one changes the spot by about ${{diff:.1f}}\,\text{mm}$. When it's the larger one that wins, I'd still ask what it weighs. As the spacecraft closes in, the best size shrinks with the distance, so the larger telescope's advantage doesn't last.
+```
+
+```problem
+id: just-use-a-lamp
+type: self
+level: 3
+prompt: |
+  Somebody on the team wants to save the cost of a laser. They write: "A laser is only a lamp with one color. Let's take a small lamp with a filament at $3{,}000\,\text{K}$, put a filter in front that passes $1{,}550\,\text{nm}$, and place it at the focus of our 10 cm telescope. If the beam comes out too weak, we'll turn up the lamp."
+
+  Write the reply you'd send. Say, with a number, how much of the lamp's light is made by copying, and why a hotter filament still wouldn't make it a laser. Then estimate how narrow the beam from the telescope would be next to a laser's, and state any size you had to assume.
+rubric:
+  - At 3,000 K and 1,550 nm the stimulated rate is about 5% of the spontaneous rate
+  - In a hot body the lower level always holds more atoms per state than the upper one, so absorption wins at any temperature and there's no gain
+  - The lamp's beam spreads by the size of the filament over the focal length, some hundreds of microradians or more, against about 10 µrad for the laser
+  - (Bonus) Making the source small enough to match the laser's beam throws away nearly all of the lamp's light
+solution: |
+  Very little of a lamp's light is made by copying. At $1{,}550\,\text{nm}$ and $3{,}000\,\text{K}$, $h\nu/kT = hc/(\lambda kT) \approx 3.09$, so for every hundred photons that come out on their own, $100/(e^{3.09} - 1) \approx 5$ are stimulated. The other light starts at random moments and goes in random directions.
+
+  Turning the lamp up raises that percentage, but it can't make a laser. However hot the filament is, the lower level holds more atoms per state than the upper one, so a passing photon is more likely to be swallowed than copied. An inversion isn't something you can reach by heating.
+
+  The telescope can't put things right either. Each point of the filament makes its own nearly parallel beam, and light from the edge of the filament leaves at a different angle from light from the middle. I'll assume a filament $1\,\text{mm}$ across and a telescope with a focal length of $1\,\text{m}$. The beam then spreads by half a millimeter in a meter to each side, which is $500\,\mu\text{rad}$, where the laser through the same telescope spreads by about 10. That's 50 times wider, so the light is spread over 2,500 times the area.
+
+  You could put a pinhole in front of the filament, but to get down to 10 µrad it would have to be about $0.02\,\text{mm}$ across, and it would throw away nearly all of the light.
 ```
 
 :::recap

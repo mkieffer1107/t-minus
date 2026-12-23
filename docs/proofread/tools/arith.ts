@@ -398,7 +398,8 @@ for (const tpl of lesson.problems ?? []) {
   let combos = 0; let checks = 0;
   const bad = new Map<string, { n: number; ex: string[]; where: string; tpl: string; cat: string; raw?: string }>();
   const skipped = new Set<string>();
-  const parts: [string, any][] = [...tpl.prompts.map((p: any, i: number) => [`prompt${tpl.prompts.length > 1 ? i + 1 : ""}`, p] as [string, any]), ...(tpl.hints ?? []).map((h: any, i: number) => [`hint${i + 1}`, h] as [string, any]), ["solution", tpl.solution], ...(tpl.rubric ?? []).map((r: any, i: number) => [`rubric${i + 1}`, r] as [string, any])];
+  const parts: [string, any][] = [...tpl.prompts.map((p: any, i: number) => [`prompt${tpl.prompts.length > 1 ? i + 1 : ""}`, p] as [string, any]), ...(tpl.hints ?? []).map((h: any, i: number) => [`hint${i + 1}`, h] as [string, any]), ["solution", tpl.solution], ...(tpl.rubric ?? []).map((r: any, i: number) => [`rubric${i + 1}`, r] as [string, any]),
+    ...(tpl.steps ?? []).flatMap((x: any, k: number) => [...x.prompts.map((p: any) => [`step ${k + 1}`, p]), ...(x.hints ?? []).map((h: any, i: number) => [`step ${k + 1} hint${i + 1}`, h]), [`step ${k + 1} solution`, x.solution]] as [string, any][])];
   const one = (scope: any) => {
     const s = { ...scope };
     for (const [name, expr] of tpl.derived ?? []) { const v = evalExpr(expr, s); if (!Number.isFinite(v)) return; s[name] = v; }

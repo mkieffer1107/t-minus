@@ -1,19 +1,28 @@
 ---
 id: capacitors-rc
 title: Capacitors and RC Circuits
-summary: How a capacitor stores charge, why a resistor and a capacitor together take a time RC to respond, and why every chip on a board has a capacitor beside it.
-minutes: 35
+summary: How a capacitor stores charge, why a resistor and a capacitor together take time to respond, and why every chip on a board has a capacitor beside it.
+minutes: 85
 prereqs:
   - kirchhoff-dividers
   - first-order-odes
 exercises:
   - first-order-odes
-  - kirchhoff-dividers
+  - {id: kirchhoff-dividers, w: 0.25}
+  - {id: work-energy, w: 0.25}
 objectives:
   - Use $Q = CV$ and $i = C\,dv/dt$, and explain why a capacitor's voltage can't jump
-  - Derive, solve and sketch RC charging and discharging, and use the 63% and 5τ rules
+  - Derive the charging and discharging curves of an RC circuit, and work back from them to a time, a resistor or a capacitance
   - Work out the energy stored in a capacitor
   - Explain what decoupling, hold-up and timing capacitors do, and size a hold-up capacitor
+practice:
+  - finish-the-safe-discharge
+  - precharge-the-bus
+  - worn-out-capacitor
+  - regulator-holdup
+  - reset-window
+  - big-enough-small-enough
+  - decoupling-why
 terms:
   - capacitor
   - capacitance
@@ -149,6 +158,18 @@ $$x(t) = x_{ss} + (x_0 - x_{ss})\,e^{-t/\tau}$$
 
 Put the loop equation into that form. What are $x_{ss}$ and $\tau$? Then write down $v(t)$ for a capacitor that starts empty.
 
+```formula
+lhs: v(t)
+answer: VB * (1 - exp(-t / (R * C)))
+vars: [VB, R, C, t]
+symbols: {VB: V_B}
+catch:
+  - answer: VB * exp(-t / (R * C))
+    say: Put t = 0 into that. What's the voltage of an empty capacitor?
+  - answer: VB * (1 - exp(-t * R * C))
+    say: The exponent has to be a pure number. Look again at what divides the gap in your differential equation.
+```
+
 ---
 
 Move $v$ to the right-hand side and divide by $RC$:
@@ -275,7 +296,12 @@ type: expression
 level: 1
 vars: {V0: [1, 12], t: [0.001, 0.01], R: [1000, 10000], C: [0.000001, 0.00001]}
 prompt: |
-  A capacitor `C` charged to `V0` is connected across a resistor `R` at time zero. Write its voltage at time `t`.
+  A capacitor $C$ charged to $V_0$ is connected across a resistor $R$ at time zero. Write its voltage at time $t$.
+lhs: v(t)
+symbols: {V0: V_0}
+catch:
+  - {answer: V0 * (1 - exp(-t / (R * C))), say: "That one starts at zero and climbs. This capacitor starts full."}
+  - {answer: V0 * exp(t / (R * C)), say: "That grows. Which way should the voltage go with nothing in the loop but a resistor?"}
 answer: V0 * exp(-t / (R * C))
 answerTex: V_0\,e^{-t/RC}
 solution: |
@@ -286,17 +312,171 @@ solution: |
   That's the first-order equation with a steady state of $0$, and the capacitor starts at $V_0$. So $v = V_0\,e^{-t/RC}$, an exponential decay with the same $\tau = RC$ as charging.
 ```
 
+```problem
+id: finish-the-safe-discharge
+level: 1
+params:
+  C: {choice: [470, 1000, 2200, 4700]}
+  V0: {choice: [12, 16, 20, 25]}
+  Vs: {choice: [1, 2, 3]}
+  T: {choice: [10, 20, 30, 60]}
+derived:
+  f: Vs / V0
+  x: ln(V0 / Vs)
+  CF: 1.2 * C / 1000000
+  Cw: 1.2 * C
+  tau: T / x
+  R: tau / CF / 1000
+prompt: |
+  This one is half done, and you finish it.
+
+  A firing circuit keeps a capacitor charged to ${{V0}}\,\text{V}$. When the circuit is disarmed, a relay connects a resistor across the capacitor, and within ${{T}}\,\text{s}$ the voltage must be down to ${{Vs}}\,\text{V}$, so that somebody can walk up to the rocket. The capacitor is marked ${{C}}\,\mu\text{F}$, and a part like that can be 20% off its marking either way.
+
+  **First,** a capacitor discharging through a resistor follows $v = V_0\,e^{-t/RC}$, and it has to get down to
+
+  $$e^{-t/RC} = \frac{ {{Vs}} }{ {{V0}} } \approx {{f}}$$
+
+  **Second,** take the logarithm. The discharge has to run for
+
+  $$\frac{t}{RC} = \ln\frac{ {{V0}} }{ {{Vs}} } \approx {{x}}\ \text{time constants}$$
+
+  **Third,** find the largest resistor that's sure to do it in time, in kilohms. You don't know the capacitance exactly, so decide which value to use.
+answer: R
+unit: kΩ
+hints:
+  - Which capacitor takes longer to empty, one that's 20% over its marking or one that's 20% under?
+solution: |
+  The ${{T}}\,\text{s}$ must cover ${{x}}$ time constants, so $RC$ can be at most ${{T}}/{{x}} \approx {{tau}}\,\text{s}$.
+
+  A bigger capacitor empties more slowly, so the one to worry about is 20% over its marking, $1.2 \times {{C}} = {{Cw}}\,\mu\text{F}$:
+
+  $$R = \frac{ {{tau}}\,\text{s} }{ {{Cw}}\times10^{-6}\,\text{F} } \approx {{R:3}}\times10^3\,\Omega$$
+
+  or ${{R:3}}\,\text{k}\Omega$. Size it with the value on the label and about half the circuits you build would still be above ${{Vs}}\,\text{V}$ when the time is up.
+```
+
+```problem
+id: worn-out-capacitor
+level: 2
+cases:
+  - {lo: 0.5, verdict: "That's more than 20% under its marking, so it isn't tolerance. The electrolyte in these parts dries out over the years, faster when they're kept hot, and the capacitance goes with it. Replace it."}
+  - {lo: 0.85, verdict: "That's within 20% of its marking, so there's nothing wrong with its capacitance, and it can go back. I'd look for the resets somewhere else."}
+params:
+  Cm: {choice: [470, 1000, 2200, 3300]}
+  RL: {choice: [47, 68, 100, 150]}
+  j: {range: [0, 0.2], step: 0.02}
+  V0: {range: [4.9, 5.1], step: 0.02}
+derived:
+  f: lo + j
+  Ct: Cm * f
+  tm: round(0.2 * RL * Cm / 1000)
+  tm2: 2 * tm
+  tm3: 3 * tm
+  Va: round(V0 * exp(-1000 * tm / (RL * Ct)), 2)
+  Vb: round(V0 * exp(-1000 * tm2 / (RL * Ct)), 2)
+  Vc: round(V0 * exp(-1000 * tm3 / (RL * Ct)), 2)
+  lg: ln(V0 / Vc)
+  tau: tm3 / lg
+  C: 1000 * tau / RL
+  pc: 100 * C / Cm
+prompt: |
+  A ground station that used to ride through every flicker of its supply has begun to reset. The hold-up capacitor across its supply is an aluminum electrolytic marked ${{Cm}}\,\mu\text{F}$, ±20%, and it's fifteen years old. You take it out, charge it, connect it across a ${{RL}}\,\Omega$ resistor, and catch the voltage on an oscilloscope.
+
+  | Time (ms) | 0 | {{tm}} | {{tm2}} | {{tm3}} |
+  |:--|:--:|:--:|:--:|:--:|
+  | Voltage (V) | {{V0:.2f}} | {{Va:.2f}} | {{Vb:.2f}} | {{Vc:.2f}} |
+
+  What is its capacitance now, in microfarads? And would you put it back?
+answer: C
+unit: µF
+tolerance: 0.04
+hints:
+  - What shape should the curve have, and what does its time constant depend on?
+  - Any reading after the first gives you $t/\tau$. The last one has the most drop in it.
+solution: |
+  A capacitor emptying through a resistor falls as $v = V_0\,e^{-t/RC}$. The table confirms the shape, because the voltage falls by about the same factor in each equal step of time. So take the longest stretch, where a hundredth of a volt matters least, and solve for the time constant:
+
+  $$\ln\frac{ {{V0:.2f}} }{ {{Vc:.2f}} } \approx {{lg}} \quad\Longrightarrow\quad \tau = \frac{ {{tm3}}\,\text{ms} }{ {{lg}} } \approx {{tau}}\,\text{ms}$$
+
+  The resistor is known, so the capacitance is
+
+  $$C = \frac{\tau}{R} = \frac{ {{tau}}\times10^{-3} }{ {{RL}} } \approx {{C:3}}\times10^{-6}\,\text{F}$$
+
+  which is ${{C:3}}\,\mu\text{F}$, or ${{pc:2}}\,\%$ of the marking. {{verdict}}
+```
+
+```problem
+id: reset-window
+level: 3
+params:
+  f1: {choice: [0.55, 0.6, 0.65]}
+  f2: {choice: [0.75, 0.8]}
+  t1: {range: [30, 80], step: 5}
+  t2: {choice: [100, 120, 150, 180]}
+derived:
+  p1: 100 * f1
+  p2: 100 * f2
+  n1: ln(1 / (1 - f1))
+  n2: ln(1 / (1 - f2))
+  RCm: t1 / (0.8 * n1)
+  Rk: RCm / 1
+  worst: 1.2 * RCm * n2
+  spare: t2 - worst
+require: [abs(spare) > 6, abs(spare) < 100]
+prompt: |
+  A resistor from the supply rail and a $1\,\mu\text{F}$ capacitor to ground hold a chip in reset after power comes on, as in the worked example. The data sheet doesn't promise a threshold. It says the chip leaves reset somewhere between ${{p1}}\,\%$ and ${{p2}}\,\%$ of the rail, and each chip has its own value. The capacitor is good to ±20%. The resistor you can take as exact, at any value you like.
+
+  The supply needs ${{t1}}\,\text{ms}$ to settle, so no board may start sooner than that. And every board must have started by ${{t2}}\,\text{ms}$, when another computer begins talking to it.
+
+  You choose the resistor so that no board ever starts too soon, and no larger than that needs. How many milliseconds before the ${{t2}}\,\text{ms}$ deadline does the slowest possible board start? Make it negative if it misses.
+answer: spare
+unit: ms
+abs: 2.5
+hints:
+  - Which capacitor and which threshold make a board start soonest? Those fix the resistor.
+  - Then put the other extremes on the same resistor.
+solution: |
+  A board starts when its capacitor has covered a fraction $f$ of the way to the rail, and solving $f = 1 - e^{-t/RC}$ gives $t = RC\ln\frac{1}{1-f}$. Two things in that vary from board to board, $C$ and $f$, so look at the two worst boards.
+
+  The quickest has a capacitor 20% low and a threshold of ${{p1}}\,\%$. It mustn't start before ${{t1}}\,\text{ms}$, and with $C$ the marked $1\,\mu\text{F}$ that sets the smallest $RC$ we can use:
+
+  $$0.8\,RC \times \ln\frac{1}{1 - {{f1}} } = {{t1}} \quad\Longrightarrow\quad RC = \frac{ {{t1}} }{0.8 \times {{n1}} } \approx {{RCm}}\,\text{ms}$$
+
+  so the resistor is ${{Rk:3}}\,\text{k}\Omega$. The slowest board has the same resistor, a capacitor 20% high and a threshold of ${{p2}}\,\%$:
+
+  $$t = 1.2 \times {{RCm}} \times \ln\frac{1}{1 - {{f2}} } \approx {{worst}}\,\text{ms}$$
+
+  Against the ${{t2}}\,\text{ms}$ allowed that leaves ${{spare:.1f}}\,\text{ms}$. If it's negative, no resistor will do, because a bigger one makes the slowest board later still. Then you'd need a tighter capacitor, or a proper reset chip, which has an accurate threshold and a delay of its own.
+```
+
 ## Energy in a capacitor
 
 Charging a capacitor takes work. The first bit of charge goes onto empty plates and costs nothing. But every bit after that has to be pushed against the voltage that the earlier charge has already built up, and the more charge there is, the harder the next bit is to add.
 
-Say the capacitor already holds a charge $Q'$, so its voltage is $v = Q'/C$. Moving a further small charge $dQ'$ through that voltage costs $v\,dQ'$. Add those up from empty to the full charge $Q$:
+Say the capacitor already holds a charge $Q'$, so its voltage is $v = Q'/C$. Moving a further small charge $dQ'$ through that voltage costs $v\,dQ'$.
+
+:::think
+Add those up from empty to the full charge $Q$. Then swap the charge for the voltage, with $Q = CV$, because the voltage is what you can measure.
+
+```formula
+lhs: E
+answer: C * V^2 / 2
+vars: [C, V]
+catch:
+  - answer: C * V^2
+    say: That charges all of it against the final voltage. What was the voltage when the first bit went on?
+  - answer: C^2 * V^2 / 2
+    say: That's Q²/2. The voltage at each moment was Q′/C, so there's a C still to divide by.
+```
+
+---
 
 $$E = \int_0^{Q} \frac{Q'}{C}\,dQ' = \frac{Q^2}{2C} = \tfrac12 C V^2$$
 
 The integral of $Q'$ is $Q^2/2$, and the last step uses $Q = CV$ to swap the charge for the voltage. The factor of a half is there because the average voltage during the charging was half the final one.
+:::
 
-Look at the square. The energy grows with the *square* of the voltage and only in proportion to the capacitance. So if you want a capacitor bank to store a lot of energy, you charge it to a high voltage, and you don't try to build an enormous $C$. It's also why a capacitor charged to tens of volts can still give you a spark after the power is off.
+So the energy is $\tfrac12 CV^2$. Look at the square. The energy grows with the *square* of the voltage and only in proportion to the capacitance. So if you want a capacitor bank to store a lot of energy, you charge it to a high voltage, and you don't try to build an enormous $C$. It's also why a capacitor charged to tens of volts can still give you a spark after the power is off.
 
 ```problem
 id: stored-energy
@@ -322,13 +502,97 @@ solution: |
   Because of the square, doubling the voltage would quadruple the energy.
 ```
 
+```problem
+id: precharge-the-bus
+level: 3
+params:
+  C: {choice: [2200, 4700, 10000]}
+  Im: {choice: [8, 10, 14, 20]}
+derived:
+  R: 28 / Im
+  Cm: C / 1000
+  tau: R * Cm
+  t99: ln(100) * tau
+  E: 0.5 * C * 28^2 / 1000000
+  R2: 2 * R
+  P1: 28 * Im
+  P2: P1 / 2
+prompt: |
+  The electronics on a vehicle's $28\,\text{V}$ bus have large capacitors across it. Close the switch on an empty bus and the first rush of current can weld the switch's contacts together. So the bus is first connected through a resistor $R$, and once it's nearly up, a second switch bypasses the resistor.
+steps:
+  - ask: |
+      The capacitors, $C$ in all, start empty, and the battery $V_B$ charges them right up through $R$. The current is $i = \dfrac{V_B}{R}\,e^{-t/RC}$. How much heat is made in the resistor by the time it's over?
+    lhs: E_R
+    answer: C * VB^2 / 2
+    vars: {VB: [10, 30], R: [1, 5], C: [0.002, 0.01]}
+    symbols: {VB: V_B}
+    catch:
+      - {answer: C * VB^2, say: "When you square the current, the exponential gets squared too, and it dies away twice as fast."}
+      - {answer: VB^2 / R, say: "That's the power at the first instant, in watts. Add up the power over the whole time."}
+    hints:
+      - The power at each moment is $i^2R$. Integrate it from 0 to infinity.
+    solution: |
+      The power in the resistor is $i^2R$, and squaring the current squares the exponential, $\left(e^{-t/RC}\right)^2 = e^{-2t/RC}$. Add it up over all time:
+
+      $$E_R = \int_0^\infty \frac{V_B^2}{R}\,e^{-2t/RC}\,dt = \frac{V_B^2}{R}\cdot\frac{RC}{2} = \tfrac12 C V_B^2$$
+
+      It's the same as the energy that ends up in the capacitor, and $R$ has dropped out.
+  - ask: |
+      The bus has ${{C}}\,\mu\text{F}$ on it, and the switch can stand ${{Im}}\,\text{A}$. With the smallest resistor that protects it, how long is it until the bus is within 1% of 28 V, in milliseconds?
+    answer: t99
+    unit: ms
+    tolerance: 0.03
+    hints:
+      - When is the current largest, and what's the capacitor's voltage at that moment?
+    solution: |
+      The capacitor's voltage can't jump, so at the first instant it's still zero and the whole 28 V is across the resistor. That's when the current is largest, so $R = 28/{{Im}} = {{R}}\,\Omega$.
+
+      The time constant is ${{R}}\,\Omega \times {{Cm}}\,\text{mF} \approx {{tau}}\,\text{ms}$. The gap to 28 V has to shrink to a hundredth, $e^{-t/RC} = 0.01$, so
+
+      $$t = RC\,\ln 100 = {{tau}} \times 4.605 \approx {{t99:3}}\,\text{ms}$$
+  - ask: |
+      The resistor gets hot when the bus is switched on and off again and again on the bench. A colleague suggests twice the resistance, "so that it only gets half the heat". How many joules would the doubled resistor take each time the bus comes up?
+    answer: E
+    unit: J
+    hints:
+      - Look at the formula you found first. Which of its letters has your colleague changed?
+    solution: |
+      The heat is $\tfrac12CV_B^2$, and there's no $R$ in it:
+
+      $$\tfrac12 \times {{C}}\times10^{-6} \times 28^2 \approx {{E:3}}\,\text{J}$$
+
+      It's the same with either resistor. Doubling $R$ halves the power at the first instant, from ${{P1}}$ to ${{P2}}\,\text{W}$, and makes the job take twice as long. To keep the resistor cool on the bench you'd use a physically bigger one, or wait longer between tries.
+```
+
 ## What capacitors do on a board
 
 On a real board capacitors do four jobs, and the commonest is *decoupling*. A digital chip doesn't draw its current smoothly. It draws it in spikes a few nanoseconds long, one at every clock edge. The supply is centimeters away, at the end of traces that resist fast changes in current (the next lesson, on [inductors](lesson:inductors-rlc), explains why), so the supply can't get the charge to the chip in time. A [[decoupling-capacitor]] sitting right beside each supply pin can. It hands over the charge for the spike locally. How much does the pin's voltage move when it does? A 100 mA spike lasting 10 ns is a charge of 1 nC, and taking that out of a 100 nF capacitor sags it by $Q/C = 10\,\text{mV}$. Without the capacitor the sag is whatever the long trace allows.
 
-The second job is *hold-up*, and this is the capacitor from the opening story. A bulk capacitor across a supply carries the load through a short dropout. We can now size it. Suppose the load draws a roughly constant current $I$ and the supply disappears for a time $\Delta t$. During that time the load takes a charge $I\,\Delta t$ out of the capacitor, and by $Q = CV$ losing that much charge lowers the capacitor's voltage by $I\,\Delta t/C$. If the load can stand a drop of $\Delta V$ and no more, we need
+The second job is *hold-up*, and this is the capacitor from the opening story. A bulk capacitor across a supply carries the load through a short dropout. We can now size it.
+
+:::think
+The load draws a roughly constant current $I$, the supply disappears for a time $\Delta t$, and the load can stand its voltage falling by $\Delta V$ and no more. How big a capacitor does it need?
+
+```formula
+lhs: C
+answer: I * dt / dV
+vars: [I, dt, dV]
+symbols: {dt: \Delta t, dV: \Delta V}
+catch:
+  - answer: I * dt * dV
+    say: Check the units. And should a load that can stand a bigger drop need more capacitance, or less?
+  - answer: dV / (I * dt)
+    say: Upside down. A longer gap ought to need a bigger capacitor.
+  - answer: I * dt
+    say: That's the charge the load takes. How far may the voltage fall when that much has gone?
+```
+
+---
+
+During the gap the load takes a charge $I\,\Delta t$ out of the capacitor, and by $Q = CV$ losing that much charge lowers the capacitor's voltage by $I\,\Delta t/C$. Set that equal to the drop we can allow and solve for $C$:
 
 $$C \approx \frac{I\,\Delta t}{\Delta V}$$
+:::
 
 Try it on a flight computer drawing 50 mA that has to ride through 10 ms while losing at most 0.5 V. That's $0.05\,\text{A} \times 0.01\,\text{s}/0.5\,\text{V} = 1{,}000\,\mu\text{F}$. It works only if the capacitor's charge goes to the computer and nowhere else. Wired straight across the battery, the capacitor would feed the igniter as well and sag along with the battery. So a real board puts a one-way valve between the two, a diode, which gets [its own lesson](lesson:diodes) later in this part.
 
@@ -339,6 +603,86 @@ The fourth is *smoothing and debouncing*. A capacitor resists fast changes in it
 ::widget{name="circuit-lab" circuit="capacitor-holdup"}
 
 This is the hold-up case with the numbers we just used. RL stands for a flight computer drawing about 50 mA from 5 V (it sees 4.95 V after the 1 Ω supply resistance), and C1 = 1,000 µF is its bulk capacitor. Click S1 to open it, which is the dropout, and watch Vload on the scope. The capacitor is now discharging through the load with $\tau = R_L C_1 = 0.1\,\text{s}$, so the load comes down to 4.5 V about 10 ms later, as the sizing rule promised (9.5 ms, to be exact, a little early because it started from 4.95 V and not 5), and it reaches 3 V after about 50 ms. Now close S1, set C1 to 4.7 mF and do it again. This time the load stays above the same 4.5 V line for about 45 ms.
+
+```problem
+id: regulator-holdup
+level: 3
+params:
+  P: {choice: [1, 1.5, 2, 2.5, 3]}
+  V1: {choice: [7.4, 11.1]}
+  V2: {choice: [4.5, 5, 6]}
+  t: {choice: [10, 15, 20, 30, 50]}
+derived:
+  E: P * t
+  sq: V1^2 - V2^2
+  need: 2000 * E / sq
+  mark: need / 0.8
+  pick: if(mark <= 330, 330, if(mark <= 470, 470, if(mark <= 680, 680, if(mark <= 1000, 1000, if(mark <= 1500, 1500, if(mark <= 2200, 2200, if(mark <= 3300, 3300, if(mark <= 4700, 4700, if(mark <= 6800, 6800, 10000)))))))))
+require: [mark > 220, mark < 9700, abs(pick / mark - 1) > 0.03]
+prompt: |
+  A flight computer runs from a switching regulator, which turns whatever the battery gives into a steady 3.3 V. The regulator takes ${{P}}\,\text{W}$ from its input whatever the voltage there is, so as the voltage falls it draws more current. It works down to ${{V2}}\,\text{V}$.
+
+  When a pyro channel fires, a diode cuts the regulator off from the ${{V1}}\,\text{V}$ pack for up to ${{t}}\,\text{ms}$. A capacitor across the regulator's input, charged to the pack's voltage, has to carry it through. The drawer has capacitors marked 330, 470, 680, 1,000, 1,500, 2,200, 3,300, 4,700, 6,800 and 10,000 µF, all good to ±20%.
+
+  Which is the smallest one you'd dare to fit? Answer in microfarads.
+answer: pick
+unit: µF
+abs: 1
+hints:
+  - The current isn't constant here. What does the regulator take that is?
+  - A power for a time is an energy. How much of its energy can the capacitor give up before the voltage is too low?
+solution: |
+  The rule $C \approx I\,\Delta t/\Delta V$ wants a constant current, and there isn't one. The power is what stays constant, so count joules. Over the gap the regulator takes
+
+  $$P\,t = {{P}}\,\text{W} \times {{t}}\,\text{ms} = {{E}}\,\text{mJ}$$
+
+  The capacitor starts at ${{V1}}\,\text{V}$ and is of no more use below ${{V2}}\,\text{V}$, so what it can give is the difference between the energies it holds at those two voltages, $\tfrac12C(V_1^2 - V_2^2)$. Set the two equal:
+
+  $$C = \frac{2Pt}{V_1^2 - V_2^2} = \frac{2 \times {{E}}\times10^{-3} }{ {{V1}}^2 - {{V2}}^2} \approx {{need:4}}\times10^{-6}\,\text{F}$$
+
+  That's the capacitance that has to be there. A part may be 20% under its marking, so the marking must be at least ${{need:4}}/0.8 \approx {{mark:4}}\,\mu\text{F}$, and the next one up in the drawer is ${{pick}}\,\mu\text{F}$.
+```
+
+```problem
+id: big-enough-small-enough
+level: 3
+params:
+  Il: {choice: [0.5, 0.9, 1.5]}
+  I: {choice: [0.1, 0.15, 0.2, 0.25, 0.3]}
+  T: {choice: [10, 20, 30, 50, 80]}
+derived:
+  ic: Il - I
+  mA: 1000 * I
+  Cmax: 1000 * ic * T / 4.5
+  hold: Cmax * 0.5 / I / 1000
+require: hold > 1.5
+prompt: |
+  A camera on a rocket is fed through a $5\,\text{V}$ supply that protects itself. If more than ${{Il}}\,\text{A}$ is asked of it, it gives exactly ${{Il}}\,\text{A}$ and lets the voltage sag. The camera draws a steady ${{mA}}\,\text{mA}$ from the moment the power comes on, whatever its voltage, and it needs $4.5\,\text{V}$ to work.
+
+  You'd like a big capacitor across the camera's supply, to carry it through short dropouts in flight. But an empty capacitor makes the supply sag at switch-on, and the camera has to reach $4.5\,\text{V}$ within ${{T}}\,\text{ms}$ of the power coming on.
+
+  Fit the best capacitor you can. What's the longest dropout the camera will then ride through, in milliseconds, if the supply was at a full 5 V when it began?
+answer: hold
+unit: ms
+tolerance: 0.03
+hints:
+  - The time allowed at switch-on limits the capacitor. Which current charges it?
+  - Not all of the supply's current goes into the capacitor. Look at the node where the camera joins.
+solution: |
+  A bigger capacitor holds up longer and starts up more slowly, so the start decides how big it can be.
+
+  While the capacitor fills, the supply gives its limit of ${{Il}}\,\text{A}$. The camera takes ${{I}}\,\text{A}$ of that at the node where they join, and the capacitor gets the rest, ${{ic}}\,\text{A}$. A steady current means a steady climb, $dv/dt = i/C$, and it has to cover 4.5 V in ${{T}}\,\text{ms}$:
+
+  $$C = \frac{i\,\Delta t}{\Delta v} = \frac{ {{ic}} \times {{T}}\times10^{-3} }{4.5} \approx {{Cmax}}\times10^{-6}\,\text{F}$$
+
+  In a dropout the camera is alone with the capacitor and pulls ${{I}}\,\text{A}$ out of it, and the voltage may fall from 5 to 4.5 V, which is 0.5 V:
+
+  $$\Delta t = \frac{C\,\Delta V}{I} = \frac{ {{Cmax}}\times10^{-6} \times 0.5}{ {{I}} } \approx {{hold:3}}\times10^{-3}\,\text{s}$$
+
+  So about ${{hold:3}}\,\text{ms}$. In practice you'd get less, because the capacitor you buy has to be small enough even if it's 20% over its marking, and then it may just as well turn out to be 20% under. If you need longer, let the capacitor charge slowly through a resistor and feed the camera past it.
+```
+
+## Choosing and handling capacitors
 
 :::rule[Practical capacitor rules]
 - **One 100 nF ceramic per supply pin**, as close to the pin as it can be placed, plus a bulk capacitor (10–100 µF) where power enters the board.

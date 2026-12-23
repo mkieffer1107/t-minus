@@ -2,19 +2,30 @@
 id: optical-comms
 title: Laser Communications
 summary: A small telescope makes a laser beam tens of thousands of times narrower than a radio dish of the same size makes its beam, which buys an enormous gain, provided a beam a few kilometers wide can be kept on a moving target.
-minutes: 42
+minutes: 95
 prereqs:
   - laser-physics
   - link-budget
   - modulation
+  - gravitation
 exercises:
   - link-budget
   - laser-physics
+  - antennas
+  - gravitation
 objectives:
-  - Build an optical link budget and compare it with radio, in photons per bit
-  - Explain pointing, acquisition and tracking, and work out the point-ahead angle
-  - Explain photon-counting detection and pulse-position modulation
-  - Describe laser inter-satellite links, ground-station diversity and deep-space optical demonstrations
+  - Build an optical link budget in photons per bit, and work out whether a laser or a radio carries more
+  - Explain how two terminals find and hold each other, and work out what a pointing error, a search and the point-ahead angle cost
+  - Explain photon counting, and choose a pulse-position scheme for the light and the electronics you have
+  - Work out how many ground stations a laser downlink needs, and say what a spacecraft still needs a radio for
+practice:
+  - power-for-the-relay
+  - laser-or-radio
+  - find-the-partner
+  - stuck-mirror
+  - pick-the-order
+  - site-diversity
+  - take-off-the-radio
 terms:
   - optical-communication
   - pointing-acquisition-tracking
@@ -23,7 +34,7 @@ terms:
   - photon-counting
   - inter-satellite-link
   - optical-ground-station
-notes: Spot size at range R is about theta R. Point-ahead is about 2 v/c. Photons per bit as the natural unit. Examples hedged as publicly described - LLCD (lunar, 2013), LCRD, DSOC on Psyche, Starlink inter-satellite lasers. Clouds lead to ground-station diversity. Widget laser-terminal (the terminal on an optical bench, in the PAT section); static drawings of the spot to scale, point-ahead geometry and PPM slots.
+notes: Spot size at range R is about theta R. Point-ahead is about 2 v/c. Photons per bit as the natural unit. Examples hedged as publicly described - LLCD (lunar, 2013), LCRD, DSOC on Psyche, Starlink inter-satellite lasers. Clouds lead to ground-station diversity. Widget laser-terminal (the terminal on an optical bench, in the point-ahead section, because its caption gives the point-ahead angle); static drawings of the spot to scale, point-ahead geometry and PPM slots.
 ---
 
 In 2013 a NASA spacecraft in orbit around the Moon sent data back to the Earth at 622 megabits per second. That was faster than most people's home broadband at the time, it came from 384,000 km away, and the transmitter was a laser putting out about half a watt. A radio transmitter of about the same size and power couldn't have come anywhere close.
@@ -60,13 +71,33 @@ $$P = I_0\,\frac{\pi w^2}{2}\int_0^\infty e^{-u}\,du = I_0\,\frac{\pi w^2}{2}$$
 
 because the last integral is just 1. Turn that around and the intensity on the axis is $I_0 = 2P/(\pi w^2)$. It's as if the whole power were spread evenly over a disk of area $\pi w^2/2$.
 
-Now divide the beam's intensity by the isotropic one:
+:::think
+You have the brightness in the middle of the beam and the brightness an isotropic source would give at the same place. Find the gain, and put in $w = \theta R$.
+
+```formula
+lhs: G_t
+answer: 8 / theta ^ 2
+vars: [P, R, theta]
+symbols: {theta: \theta}
+catch:
+  - answer: 4 / theta ^ 2
+    say: That spreads the power evenly over a disk of radius w. The middle of a Gaussian is brighter than that.
+  - answer: theta ^ 2 / 8
+    say: That's the isotropic source compared with the beam. You want it the other way up.
+  - answer: 2 / theta ^ 2
+    say: Check the area of the sphere that the isotropic source has to cover.
+```
+
+---
+
+Divide the beam's intensity by the isotropic one:
 
 $$G_t = \frac{2P/(\pi w^2)}{P/(4\pi R^2)} = \frac{8R^2}{w^2} = \frac{8R^2}{\theta^2R^2}$$
 
 The power cancels, which it had to, since gain is a property of the antenna and not of how hard we drive it. The $R^2$ cancels too, because the area of the beam and the area of the sphere both grow as the square of the distance. What's left depends only on the divergence:
 
 $$G_t \approx \frac{8}{\theta^2}$$
+:::
 
 For our 10 cm telescope, with $\theta = 9.9\,\mu\text{rad}$, that's $G_t = 8/(9.9\times10^{-6})^2 = 8.2\times10^{10}$, or 109 dBi. A radio dish of the same diameter, 10 cm, at X-band would have about 19 dBi. That's a difference of about 90 dB, a factor of about a billion, between two apertures of the same size, and it comes from the wavelength.
 
@@ -137,6 +168,52 @@ Look at what the data rate depends on. A receiver needs some fixed number of pho
 $$R_b \propto \frac{P_t\,A_r}{w^2} \propto \frac{P_t\,A_r\,D_t^2}{R^2}$$
 
 Double the transmitting telescope and you get four times the data rate; double the distance and you get a quarter of it. It's the same $1/R^2$ that rules the [Deep Space Network](lesson:deep-space-network), with a far bigger gain in front of it.
+
+```problem
+id: power-for-the-relay
+level: 1
+params:
+  nq: {range: [40, 90], step: 10}
+  rate: {choice: [1.8, 2.5, 3.6, 5]}
+  Dt: {range: [8, 14], step: 1}
+  Dr: {range: [15, 25], step: 5}
+derived:
+  Eph: h_planck * 299792458 / 1.55e-6
+  Pr: nq * rate * 1e9 * Eph
+  th: 1.55e-6 / (pi * Dt / 200)
+  w: th * 4e7
+  Ar: pi * (Dr / 200) ^ 2
+  frac: 2 * Ar / (pi * w ^ 2)
+  Pt: Pr / (0.2 * frac)
+prompt: |
+  This one is half done, and you finish it.
+
+  A satellite in low orbit sends its pictures up to a relay in geostationary orbit by laser, at $1{,}550\,\text{nm}$. The relay's receiver needs ${{nq}}$ photons for each bit, and the pictures come at ${{rate}}\,\text{Gbit/s}$. The satellite's telescope is ${{Dt}}\,\text{cm}$ across (take the waist as half of that), the relay's is ${{Dr}}\,\text{cm}$, and the relay can be as far as $40{,}000\,\text{km}$ away. Pointing, optics and the detector together let only a fifth of the light through. How strong does the laser have to be?
+
+  **First,** work back from the bits. A photon carries $1.28\times10^{-19}\,\text{J}$, so the relay's receiver has to be given
+
+  $${{nq}} \times {{rate}}\times10^{9} \times 1.28\times10^{-19} \approx {{Pr:3}}\,\text{W}$$
+
+  **Second,** the beam. It diverges at $\lambda/\pi w_0 = {{th:3}}\,\text{rad}$, so at the relay its radius is ${{w:3}}\,\text{m}$.
+
+  **Third,** find what share of the laser's light ends up in the receiver, and from that the power it has to start with.
+answer: Pt
+unit: W
+tolerance: 0.03
+hints:
+  - The relay's telescope sits in the bright middle of the spot, where the intensity is $2P_t/(\pi w^2)$.
+  - Two things stand between the laser and the receiver, the share of the spot that the telescope covers and the fifth that gets through.
+solution: |
+  The relay's telescope has an area of $\pi \times ({{Dr}}/200)^2 = {{Ar:4}}\,\text{m}^2$. It sits in the middle of the spot, so of the light that leaves the satellite it catches
+
+  $$\frac{2A_r}{\pi w^2} = \frac{2 \times {{Ar:4}} }{\pi \times {{w:4}}^2} \approx {{frac:3}}$$
+
+  and a fifth of that counts. So the laser has to give
+
+  $$P_t = \frac{ {{Pr:3}} }{0.2 \times {{frac:3}} } \approx {{Pt:3}}\,\text{W}$$
+
+  That's for the longest distance and with nothing in hand. If there's more laser power to be had than that, it goes into margin.
+```
 
 ```problem
 id: photons-per-bit
@@ -221,15 +298,103 @@ solution: |
   Double the distance and the rate falls by four; double the transmitting telescope and it goes up by four.
 ```
 
+```problem
+id: laser-or-radio
+level: 3
+params:
+  Pw: {choice: [20, 50, 100]}
+  Dd: {choice: [2, 2.5, 3]}
+  Dg: {choice: [1, 2.5, 5]}
+  Lo: {range: [8, 12], step: 1}
+  nq: {choice: [2, 3, 5]}
+  Rm: {choice: [100, 200, 300]}
+derived:
+  gr: 0.6 * (pi * Dd / 0.0357) ^ 2
+  Ag: 0.7 * pi * 17 ^ 2
+  sr: Pw * gr * Ag / (4 * pi) * 10 ^ (-0.2)
+  er: 10 ^ 0.1 * kB * 25
+  th: 1.55e-6 / (pi * 0.11)
+  go: 8 / th ^ 2
+  Ao: pi * Dg ^ 2 / 4
+  so: 4 * go * Ao / (4 * pi) * 10 ^ (-Lo / 10)
+  Eph: h_planck * 299792458 / 1.55e-6
+  eo: nq * Eph
+  pr: Pw * gr * Ag * 10 ^ (-0.2)
+  po: 4 * go * Ao * 10 ^ (-Lo / 10)
+  prat: po / pr
+  erat: eo / er
+  ans: prat / erat
+require: abs(ln(ans)) > 0.2
+prompt: |
+  A probe will work at distances of up to ${{Rm}}$ million km. There's room on it for one main transmitter, and two have been offered.
+
+  | | Radio | Laser |
+  |:--|:--:|:--:|
+  | Wavelength | $3.57\,\text{cm}$ | $1{,}550\,\text{nm}$ |
+  | Power sent out | ${{Pw}}\,\text{W}$ | $4\,\text{W}$ |
+  | On the probe | ${{Dd}}\,\text{m}$ dish, 60% efficient | 22 cm telescope, waist 11 cm |
+  | On the ground | 34 m dish, 70% efficient | ${{Dg}}\,\text{m}$ telescope |
+  | All other losses | $2\,\text{dB}$ | ${{Lo}}\,\text{dB}$ |
+  | What the receiver needs | $E_b/N_0$ of $1\,\text{dB}$, with $T_{\text{sys}} = 25\,\text{K}$ | ${{nq}}$ photons per bit |
+
+  How many times the radio's bit rate can the laser carry? (If the radio carries more, the answer is below 1.)
+answer: ans
+tolerance: 0.04
+hints:
+  - A bit rate is the power that arrives divided by the energy each bit needs. Find both, for both links.
+  - For the radio, the energy a bit needs is $E_b = (E_b/N_0)\,N_0$, with $N_0 = kT_{\text{sys}}$ and $k = 1.38\times10^{-23}\,\text{J/K}$.
+  - Both signals thin out as $1/R^2$. What does that do to the ratio?
+solution: |
+  A bit rate is the power that arrives divided by the energy each bit needs, so compare the two links on each. The power that arrives is $P_tG_tA_r/(4\pi R^2)$, less the losses, for light and radio alike. The $4\pi R^2$ is the same for both, so the distance drops out of the comparison and we can leave it off.
+
+  For the radio, the dish on the probe has a gain of $0.6\,(\pi \times {{Dd}}/0.0357)^2 \approx {{gr:4}}$. The dish on the ground catches as much as $0.7 \times \pi \times 17^2 \approx {{Ag:4}}\,\text{m}^2$, and $2\,\text{dB}$ of loss leaves $10^{-0.2} = 0.631$:
+
+  $$P_tG_tA_r\eta = {{Pw}} \times {{gr:4}} \times {{Ag:4}} \times 0.631 \approx {{pr:3}}\,\text{W·m}^2$$
+
+  For the laser, $\theta = \lambda/\pi w_0 = {{th:4}}\,\text{rad}$, so the gain is $8/\theta^2 \approx {{go:4}}$, and the ground telescope has ${{Ao:4}}\,\text{m}^2$:
+
+  $$P_tG_tA_r\eta = 4 \times {{go:4}} \times {{Ao:4}} \times 10^{-{{Lo}}/10} \approx {{po:3}}\,\text{W·m}^2$$
+
+  So ${{prat:3}}$ times as much power arrives by laser. Now what each bit costs. The [radio](lesson:link-budget) needs $E_b = 10^{0.1} \times kT_{\text{sys}} = 1.259 \times 1.38\times10^{-23} \times 25 \approx {{er:3}}\,\text{J}$, and the laser needs ${{nq}} \times 1.28\times10^{-19} \approx {{eo:3}}\,\text{J}$, which is ${{erat:3}}$ times more. Divide the one by the other:
+
+  $$\frac{ {{prat:3}} }{ {{erat:3}} } \approx {{ans:3}}$$
+
+  The laser's enormous gain doesn't come through whole. A photon of light is a big lump of energy next to the noise in a cold radio receiver, so each bit costs it something like a thousand times more, and the ground telescope is a good deal smaller than a 34 m dish.
+```
+
 ## Pointing, acquisition and tracking
 
 Ten microradians is a very small angle. It's one centimeter at a distance of a kilometer, about the angle a coin makes when you look at it from two kilometers away. And the spacecraft that has to aim a beam that narrow knows its own orientation only to something like 100 µrad, or worse, and it vibrates.
 
-So what does a pointing error cost? Say the beam is aimed off by a small angle $\delta$. Then at range $R$ the receiver isn't in the middle of the spot anymore. It's a distance $\delta R$ from the middle of a spot of radius $\theta R$. Put $r = \delta R$ and $w = \theta R$ into the Gaussian profile:
+So what does a pointing error cost? Say the beam is aimed off by a small angle $\delta$. Then at range $R$ the receiver isn't in the middle of the spot anymore. It's a distance $\delta R$ from the middle.
+
+:::think
+What fraction of the light in the middle does the receiver still get? The beam has the Gaussian profile $I = I_0\,e^{-2r^2/w^2}$.
+
+```formula
+lhs: \frac{I}{I_0}
+answer: exp(-2 * delta ^ 2 / theta ^ 2)
+vars: [delta, theta, R]
+symbols: {delta: \delta, theta: \theta}
+catch:
+  - answer: exp(-delta ^ 2 / theta ^ 2)
+    say: Look at the exponent of the profile again. There's a number in it.
+  - answer: exp(-2 * delta ^ 2 * R ^ 2 / theta ^ 2)
+    say: Is the radius of the spot the same at every range?
+  - answer: exp(-2 * delta / theta)
+    say: The distance and the radius are both squared in the profile.
+```
+
+---
+
+The spot has radius $\theta R$. Put $r = \delta R$ and $w = \theta R$ into the profile:
 
 $$\frac{I}{I_0} = e^{-2r^2/w^2} = e^{-2\delta^2R^2/\theta^2R^2} = e^{-2\delta^2/\theta^2}$$
 
-The range has canceled again, so the loss depends only on how far off we are compared with the beam's own width. In decibels the exponential turns into a plain square. Write $x = \delta/\theta$; the logarithm brings the exponent down, so $10\log_{10}e^{-2x^2} = -2x^2 \times 10\log_{10}e = -2x^2\times 4.343 = -8.7\,x^2$, and a pointing error costs
+The range has canceled again, so the loss depends only on how far off we are compared with the beam's own width.
+:::
+
+In decibels the exponential turns into a plain square. Write $x = \delta/\theta$; the logarithm brings the exponent down, so $10\log_{10}e^{-2x^2} = -2x^2 \times 10\log_{10}e = -2x^2\times 4.343 = -8.7\,x^2$, and a pointing error costs
 
 $$L_\text{point} = e^{-2\delta^2/\theta^2} \quad\Longleftrightarrow\quad 8.7\,(\delta/\theta)^2\ \text{dB}.$$
 
@@ -272,20 +437,100 @@ Acquisition is how the two terminals find each other anyway, and the trick is to
 
 Then comes tracking, which goes on for as long as the link does. The spacecraft is still vibrating, and the beam has to stay within a few microradians of its partner through all of it. So the light passes over a fast steering mirror, a small mirror that can be tilted very quickly, and a quadrant detector (four light sensors in a square, which read the same when a spot is centered on them) or a small camera watches where the partner's incoming beam lands. When the spot starts to drift off center, the mirror tilts to bring it back. The loop runs at hundreds of hertz to a few kilohertz, fast enough to hold the line of sight steady against the vibration, and it's a feedback control loop of the kind in the [control part](lesson:pid-control) of the course, with a very small error budget. Because the outgoing beam leaves by the same mirror and the same telescope, holding the incoming light steady also keeps the outgoing beam pointed straight back along the line the light came in on.
 
-Here's such a terminal with its cover off. Change the telescope's aperture and the link, and watch the size of the spot on the card at the far end; then raise the pointing error, and switch on tracking to watch the steering mirror take it out.
+```problem
+id: find-the-partner
+level: 3
+params:
+  t0: {range: [10, 14], step: 1}
+  ph: {choice: [15, 20, 25, 30]}
+  nn: {choice: [20, 30, 40]}
+  tu: {range: [400, 600], step: 50}
+  ts: {range: [3, 6], step: 1}
+  k: {choice: [0.2, 0.3, 0.4, 0.5]}
+derived:
+  spots: (tu / t0) ^ 2
+  dwell: nn / ph
+  T: spots * dwell / 1000
+  steps: spots * ts / 1000
+  tight: T + steps
+  W: round(T + k * steps, 1)
+  rest: W - T
+  nmax: rest / (ts / 1000)
+  tb: tu * sqrt(ts / 1000 / rest)
+require: [rest > 0.8, tb > 1.2 * t0]
+prompt: |
+  Two satellites want to open a laser link. One of them knows only roughly where the other is, and it has no separate beacon, so it sweeps its own beam over the patch of sky where the partner has to be, one spot after another, until the partner reports a flash. How wide should the beam be for that?
+steps:
+  - ask: |
+      The partner is somewhere in a cone of half-angle $\theta_u$. The beam has a half-angle $\theta_b$, which can be set, and when it's on the partner it brings in $K/\theta_b^2$ photons a second, where $K$ takes in the laser's power, the range and the telescope. The partner needs $n$ photons to be sure of a flash. Suppose the beam jumps from spot to spot in no time, and ignore any overlap between the spots. How long does it take to search the whole cone?
+    lhs: T
+    answer: n * theta_u ^ 2 / K
+    vars: {n: [1, 5], K: [1, 10], theta_u: [5, 20], theta_b: [1, 4]}
+    symbols: {theta_u: \theta_u, theta_b: \theta_b}
+    catch:
+      - {answer: n * theta_b ^ 2 / K, say: "That's how long one spot takes. How many are there?"}
+      - {answer: n * theta_u * theta_b / K, say: "Count the spots again. They have to cover an area."}
+      - {answer: theta_u ^ 2 / theta_b ^ 2, say: "That's how many spots there are. How long does the beam have to stay on each?"}
+    hints:
+      - How long does the beam have to stay on one spot to deliver $n$ photons?
+      - The number of spots is the ratio of two areas.
+    solution: |
+      One spot has to be lit until $n$ photons have arrived, which takes $n/(K/\theta_b^2) = n\theta_b^2/K$. By area, the cone holds $(\theta_u/\theta_b)^2$ spots. Multiply:
 
-::widget{name="laser-terminal"}
+      $$T = \frac{\theta_u^2}{\theta_b^2} \cdot \frac{n\,\theta_b^2}{K} = \frac{n\,\theta_u^2}{K}$$
+
+      The width of the beam has dropped out. A wide beam has fewer spots to try, and it's dimmer in the same proportion.
+  - ask: |
+      At its narrowest your beam has a half-angle of ${{t0}}\,\mu\text{rad}$, and then it brings the partner ${{ph}}$ billion photons a second. The partner needs ${{nn}}$ million of them, because sunlight reflected from the Earth is shining into its telescope too. The cone to be searched has a half-angle of ${{tu}}\,\mu\text{rad}$. How long does the search take, still with instant jumps?
+    answer: T
+    unit: s
+    tolerance: 0.03
+    hints:
+      - You can get $K$ from what the beam delivers at its narrowest.
+    solution: |
+      From the narrowest beam, $K = {{ph}}\times10^{9} \times {{t0}}^2$, with the angle in microradians. Then
+
+      $$T = \frac{ {{nn}}\times10^{6} \times {{tu}}^2}{ {{ph}}\times10^{9} \times {{t0}}^2} \approx {{T:3}}\,\text{s}$$
+  - ask: |
+      The jumps aren't instant. The steering mirror takes ${{ts}}\,\text{ms}$ to move to a new spot and settle there. The partner's camera looks for a flash for ${{W}}\,\text{s}$ and then goes back to other work, and the whole cone has to be covered in that time. What's the narrowest beam you can use, as a half-angle in microradians?
+    answer: tb
+    unit: µrad
+    tolerance: 0.04
+    hints:
+      - The time for the light is the same whatever width you choose. How much is left for the jumps?
+      - That tells you how many spots you can afford.
+    solution: |
+      The light takes ${{T:3}}\,\text{s}$ however wide the beam is, so ${{W}} - {{T:3}} \approx {{rest:3}}\,\text{s}$ is left for jumping. At ${{ts}}\,\text{ms}$ a jump, that's ${{nmax:4}}$ spots, and they have to fill the cone:
+
+      $$\left(\frac{ {{tu}} }{\theta_b}\right)^2 = {{nmax:4}} \qquad\Longrightarrow\qquad \theta_b \approx {{tb:3}}\,\mu\text{rad}$$
+
+      At ${{t0}}\,\mu\text{rad}$ the jumps alone would have added ${{steps:3}}\,\text{s}$. This is why terminals widen the beam while they're looking for each other. It costs nothing in light, and it saves the mirror most of its moves.
+```
 
 ## Aiming ahead
 
 Holding the incoming beam steady keeps the outgoing beam aimed straight back at the partner, or rather, at where the partner appears to be. Light takes time to cross the gap, though, and in that time the partner moves.
 
 :::think
-A ground station tracks a satellite crossing the sky at transverse speed $v$ and distance $R$. The light arriving now left the satellite a time $R/c$ ago, and a photon the station sends now will take another $R/c$ to get there. Where should the station aim, compared with where it sees the satellite?
+A ground station tracks a satellite at a distance $R$, crossing the sky at a speed $v_\perp$. It sees the satellite by light that has just come in. By what angle should its own beam point ahead of where it sees the satellite? (The angle is small.)
+
+```formula
+lhs: \theta_{pa}
+answer: 2 * v / c
+vars: [v, R, c]
+symbols: {v: v_\perp}
+catch:
+  - answer: v / c
+    say: That allows for one trip of the light. The light you see is old, and the light you send takes time as well.
+  - answer: 2 * v * R / c
+    say: That's how far ahead in meters. What angle is it from where you stand?
+  - answer: v * R / c
+    say: That's how far the satellite moves in one light-time. There are two to allow for, and then you want an angle.
+```
 
 ---
 
-Follow the satellite through the two light-times. The station sees it where it was when the arriving light left it, a time $R/c$ ago. Since then it has moved on by $vR/c$, so right now it's that far ahead of where it appears. A photon sent now takes another $R/c$ to arrive, and during that time the satellite moves another $vR/c$. So the beam has to go to a point $2vR/c$ ahead of the apparent position. Seen from a distance $R$, an offset of $2vR/c$ is an angle of $2vR/c$ divided by $R$, and the range cancels:
+Follow the satellite through the two light-times. The station sees it where it was when the arriving light left it, a time $R/c$ ago. Since then it has moved on by $v_\perp R/c$, so right now it's that far ahead of where it appears. A photon sent now takes another $R/c$ to arrive, and during that time the satellite moves another $v_\perp R/c$. So the beam has to go to a point $2v_\perp R/c$ ahead of the apparent position. Seen from a distance $R$, an offset of $2v_\perp R/c$ is an angle of $2v_\perp R/c$ divided by $R$, and the range cancels:
 
 $$\boxed{\theta_{pa} \approx \frac{2v_\perp}{c}}$$
 
@@ -301,6 +546,10 @@ The drawing puts the three positions on one picture: where the station sees the 
 ::figure[Point-ahead. The receive path looks at where the satellite was; the transmit path aims at where it will be when the light arrives. The two differ by $2v/c$ whatever the range.]{src="figures/optical-comms-point-ahead.svg" alt="Point-ahead geometry. A satellite moves along its track at transverse speed v. The ground station sees it where it was a light-time R over c ago; it is now a distance vR over c farther on, and a photon sent now arrives after another R over c, when the satellite has moved another vR over c. The receive path points at the apparent position and the transmit path at the future position, an angle of 2v over c ahead."}
 
 So each terminal carries two optical paths. The receive path looks at the partner's apparent position, and the transmit path is offset from it by the point-ahead angle, which is worked out from the two orbits and set by a small mirror. Working out the angle is routine. Setting it, and keeping it set, to a fraction of a microradian is where the effort goes.
+
+Here's a terminal with its cover off. Change the telescope's aperture and the link, and watch the size of the spot on the card at the far end; then raise the pointing error, and switch on tracking to watch the steering mirror take it out.
+
+::widget{name="laser-terminal"}
 
 ```problem
 id: point-ahead
@@ -324,6 +573,54 @@ solution: |
   $$\theta_{pa} = \frac{2v_\perp}{c} = \frac{2 \times {{v}}\times10^{3}}{2.998\times10^{8}} = {{pa:3}}\,\mu\text{rad}$$
 
   That's ${{n:2}}$ times the beam's divergence. Left uncorrected, a miss of that size would cost $8.7\,(\theta_{pa}/\theta)^2$ dB by the pointing rule, which is why the transmitter aims ahead of where the partner appears to be.
+```
+
+```problem
+id: stuck-mirror
+level: 3
+params:
+  h: {range: [400, 1200], step: 50}
+  t0: {range: [10, 14], step: 1}
+  R0: {range: [1.2, 2.4], step: 0.2}
+derived:
+  a: 6378 + h
+  vl: sqrt(398600 / a)
+  vg: sqrt(398600 / 42164)
+  dvr: vl - vg
+  pa: 2 * dvr / 299792.458 * 1e6
+  loss: 8.686 * (pa / t0) ^ 2
+  best: pa * sqrt(2)
+  keep: (t0 / best) ^ 2 * exp(-1)
+  rate: 1000 * R0 * keep
+prompt: |
+  A satellite in a circular orbit ${{h}}\,\text{km}$ up sends its data by laser to a relay in geostationary orbit, $42{,}164\,\text{km}$ from the center of the Earth. Both go around above the equator, in the same direction. When the satellite passes directly under the relay it can normally send ${{R0}}\,\text{Gbit/s}$, with a beam of half-angle ${{t0}}\,\mu\text{rad}$.
+
+  Now the small mirror that points the outgoing beam ahead has seized up in its middle position, so the beam leaves exactly along the line on which the relay's light comes in. Everything else works, and the terminal can still open its beam out to any width you like.
+
+  What's the fastest it can send as it passes under the relay, in Mbit/s? The receiver needs as many photons for each bit as before. (Earth's radius is $6{,}378\,\text{km}$ and $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.)
+answer: rate
+unit: Mbit/s
+tolerance: 0.04
+hints:
+  - By what angle does the beam now miss? You'll need the speed of one satellite as seen from the other.
+  - A wider beam misses by less of its own width, but it's dimmer in the middle. Write down how the light at the relay depends on the half-angle $\theta$.
+  - The same choice came up with a dish that couldn't be pointed well, in [the antenna lesson](lesson:antennas).
+solution: |
+  First, how far off is the beam? A circular orbit has $v = \sqrt{\mu/r}$ ([gravitation](lesson:gravitation)), which gives ${{vl:.3f}}\,\text{km/s}$ for the satellite and ${{vg:.3f}}\,\text{km/s}$ for the relay. They're moving the same way, so across the line between them the relative speed is ${{dvr:.3f}}\,\text{km/s}$, and the point-ahead angle that isn't being applied is
+
+  $$\delta = \frac{2v_\perp}{c} = \frac{2 \times {{dvr:.3f}} }{2.998\times10^{5} } \approx {{pa:.1f}}\,\mu\text{rad}$$
+
+  With the narrow beam that costs $8.7\,({{pa:.1f}}/{{t0}})^2 \approx {{loss:2}}\,\text{dB}$, and the link is gone. So open the beam out. The light in the middle goes as $1/\theta^2$ and the miss takes off $e^{-2\delta^2/\theta^2}$, so what reaches the relay goes as
+
+  $$\frac{1}{\theta^2}\,e^{-2\delta^2/\theta^2}$$
+
+  Write $u = 1/\theta^2$, and this is $u\,e^{-2\delta^2u}$, which is largest where its derivative, $(1 - 2\delta^2u)\,e^{-2\delta^2u}$, is zero. That's at $u = 1/(2\delta^2)$, or $\theta = \sqrt2\,\delta \approx {{best:.1f}}\,\mu\text{rad}$, and there the exponential is $e^{-1}$.
+
+  Compared with the healthy link, the relay now gets
+
+  $$\left(\frac{ {{t0}} }{ {{best:.1f}} }\right)^2 e^{-1} \approx {{keep:3}}$$
+
+  of the light, and the rate follows it: $ {{R0}}\,\text{Gbit/s} \times {{keep:3}} \approx {{rate:3}}\,\text{Mbit/s}$. That's a small fraction of what the link was built for, and a great deal better than nothing.
 ```
 
 ## Counting photons
@@ -401,6 +698,53 @@ solution: |
   A bigger $M$ with the same slot width lowers the rate, but each bit then costs fewer photons.
 ```
 
+```problem
+id: pick-the-order
+level: 3
+params:
+  ns: {choice: [4, 5, 6, 8]}
+  Ts: {choice: [0.5, 1, 2]}
+  M0: {choice: [32, 64, 128]}
+  fill: {choice: [0.9, 0.93, 0.96, 1.15, 1.3, 1.5]}
+derived:
+  ph: round(1000 * ns / (fill * M0 * Ts))
+  pulses: ph / ns
+  tp: 1000 * ns / ph
+  r16: 4 * min(pulses, 1000 / (16 * Ts))
+  r32: 5 * min(pulses, 1000 / (32 * Ts))
+  r64: 6 * min(pulses, 1000 / (64 * Ts))
+  r128: 7 * min(pulses, 1000 / (128 * Ts))
+  r256: 8 * min(pulses, 1000 / (256 * Ts))
+  f16: 16 * Ts
+  f32: 32 * Ts
+  f64: 64 * Ts
+  f128: 128 * Ts
+  f256: 256 * Ts
+  best: max(r16, r32, r64, r128, r256)
+prompt: |
+  A probe at Mars signals with pulses of light, one in each frame, and the slot the pulse falls in is the message. The laser has a fixed average power, and it saves up its energy between pulses, so the ground telescope detects ${{ph}}$ million photons a second on average, however they're packed. The decoder works as long as each pulse brings ${{ns}}$ detected photons on average. The detector can't tell two slots apart if they're shorter than ${{Ts}}\,\text{ns}$.
+
+  The transmitter can be set to 16, 32, 64, 128 or 256 slots in a frame, and the slots can be made as long as you like. What's the highest bit rate you can get, in Mbit/s?
+answer: best
+unit: Mbit/s
+tolerance: 0.02
+hints:
+  - Two things limit how many pulses you can send in a second. One is the light. What's the other?
+  - Work out the shortest frame that each of the two limits allows, for every setting.
+solution: |
+  The bit rate is the number of pulses a second times the bits on each, so ask what limits the pulses. The light does: at ${{ns}}$ photons a pulse, ${{ph}}$ million photons a second make ${{pulses:3}}$ million pulses, one every ${{tp:3}}\,\text{ns}$. The slots do too, because a frame of $M$ slots can't be shorter than $M \times {{Ts}}\,\text{ns}$. Whichever is longer sets the frame.
+
+  | Slots | Bits per pulse | Shortest frame for the slots | Bit rate |
+  |:--:|:--:|:--:|:--:|
+  | 16 | 4 | ${{f16}}\,\text{ns}$ | ${{r16:3}}\,\text{Mbit/s}$ |
+  | 32 | 5 | ${{f32}}\,\text{ns}$ | ${{r32:3}}\,\text{Mbit/s}$ |
+  | 64 | 6 | ${{f64}}\,\text{ns}$ | ${{r64:3}}\,\text{Mbit/s}$ |
+  | 128 | 7 | ${{f128}}\,\text{ns}$ | ${{r128:3}}\,\text{Mbit/s}$ |
+  | 256 | 8 | ${{f256}}\,\text{ns}$ | ${{r256:3}}\,\text{Mbit/s}$ |
+
+  As long as the slots fit into ${{tp:3}}\,\text{ns}$, more of them means more bits for the same light. Once they don't fit, the pulses have to wait for the slots and some of the light is wasted. The best is ${{best:3}}\,\text{Mbit/s}$. As the probe moves away the photons get fewer and the frames longer, so I'd want to be able to change the setting in flight.
+```
+
 ## Weather, diversity and where it flies
 
 Between a satellite and the ground the light has to get through the air. In clear air at 1,550 nm it loses only a little. Turbulence makes some trouble: pockets of air at slightly different temperatures bend the light by slightly different amounts, so the received power flickers (scintillation) and the beam wanders about, and adaptive optics and fast receivers deal with that. Clouds are another matter. A cloud blocks the beam completely, and nothing deals with an overcast sky.
@@ -420,14 +764,15 @@ params:
 derived:
   A: 100 * (1 - (1 - p) ^ N)
 prompt: |
-  A single optical ground station has a clear sky ${{p}}$ of the time. Assuming independent weather at each of ${{N}}$ such stations, what is the probability, in percent, that at least one is clear?
+  An operator is about to promise its customers a laser downlink, and wants to know what it can promise. It will build at ${{N}}$ places, so far apart that the weather at one says nothing about the weather at another. Each place will have two telescopes side by side, so that one can be serviced while the other works. The sky over each place is clear for a fraction ${{p}}$ of the time. What percentage of the time will a satellite that has all of the places in view be able to get its data down?
 answer: A
 unit: "%"
-tolerance: 0.01
+abs: 0.2
 hints:
-  - Find the probability that every station is clouded out, then subtract it from 1.
+  - What has to happen for the link to fail? How many separate skies are there?
+  - Find the probability that every place is clouded out, then subtract it from 1.
 solution: |
-  One station is blocked with probability $1 - {{p}}$. The weather at each is independent, so the chance that all ${{N}}$ are blocked at once is the product of ${{N}}$ such factors, $(1-{{p}})^{ {{N}} }$, and the link is up whenever that doesn't happen:
+  Two telescopes side by side are under the same cloud, so the second one doesn't help against the weather, and what counts is the number of places. One place is blocked with probability $1 - {{p}}$. The weather at each is independent, so the chance that all ${{N}}$ are blocked at once is the product of ${{N}}$ such factors, $(1-{{p}})^{ {{N}} }$, and the link is up whenever that doesn't happen:
 
   $$A = 1 - (1-{{p}})^{ {{N}} } = {{A}}\,\%$$
 
@@ -454,6 +799,29 @@ solution: |
   The difficulties are pointing, point-ahead and weather. A beam a few microradians wide has to be held on a moving partner and aimed ahead of where that partner appears to be, and the atmosphere can block it entirely.
 
   The narrow divergence accounts for both the gain and the pointing problem. The beam is bright because it's narrow, and for the same reason it's hard to aim.
+```
+
+```problem
+id: take-off-the-radio
+type: self
+level: 3
+prompt: |
+  A laser terminal on a test flight has sent $100\,\text{Mbit/s}$ to a 5 m telescope from 60 million km away, and it had nothing to spare. The next mission goes to Mars, which is anywhere from about 60 to 400 million km from the Earth. The project manager writes: "The laser does $100\,\text{Mbit/s}$. We'll use the same terminal, with the same telescope on the ground, at a site that's clear 70% of the time. That lets us take the radio off and save its mass."
+
+  Write a recommendation. Say what rate to expect when Mars is farthest, how many ground sites it would take to have a clear sky somewhere 99% of the time, and whether you'd take the radio off.
+rubric:
+  - The rate falls as $1/R^2$, so at 400 million km it's about 2 Mbit/s
+  - With independent weather, $0.3^N$ has to be below 0.01, so it takes four sites, and more to keep Mars above the horizon of a clear one all day
+  - Keeps a radio, for the times when the spacecraft can't point to microradians, such as a landing or a fault in its attitude control
+  - (Bonus) A smaller radio would do for that, so some of the mass can still be saved
+solution: |
+  Use the laser for the pictures, plan on much less than $100\,\text{Mbit/s}$, build more than one site, and keep a radio.
+
+  The terminal had nothing to spare at 60 million km, and the light that arrives goes as $1/R^2$. At 400 million km it's down by $(400/60)^2 \approx 44$, so I'd expect about $2.3\,\text{Mbit/s}$. (That's also when Mars is close to the Sun in the sky, and the sunlight won't help.)
+
+  One site is clouded out 30% of the time. With $N$ sites under separate skies the chance that all are is $0.3^N$. Three give 2.7%, and four give 0.8%, so it takes four to promise 99%. Even that supposes that all four can see Mars. The Earth turns, so in practice I'd want several in each part of the world.
+
+  I'd keep the radio, mainly for the bad days. The laser works only while the spacecraft holds its beam to a few microradians. When it's coming down through an atmosphere, or has lost track of its attitude and is waiting for help, it can't do that, and those are the moments when we most want to hear from it. A radio beam is thousands of times wider, and a small antenna covers much of the sky. It doesn't have to be the big dish that carried the pictures, so some of the mass can still be saved.
 ```
 
 :::recap

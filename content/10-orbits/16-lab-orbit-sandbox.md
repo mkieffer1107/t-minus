@@ -3,20 +3,30 @@ id: lab-orbit-sandbox
 title: "Lab: Orbit Sandbox and Mission Planner"
 summary: A simulator lab in which you fly a Hohmann transfer by hand, catch a target that's ahead of you, and plan a transfer from the Earth to Mars.
 kind: lab
-minutes: 60
+minutes: 115
 prereqs:
   - rendezvous
   - interplanetary
+  - numerical-integration
 exercises:
   - orbital-maneuvers
   - rendezvous
   - interplanetary
+  - two-body-problem
+  - numerical-integration
 objectives:
   - Predict how a prograde, retrograde or radial burn reshapes an orbit, and check the prediction in a live propagator
-  - Fly a two-burn transfer and compare its Δv with the ideal Hohmann value
-  - Rendezvous with a target spacecraft by means of a phasing orbit
+  - Fly a two-burn transfer, compare its Δv with the ideal Hohmann value, and say how exact the first burn has to be
+  - Rendezvous with a target spacecraft by means of a phasing orbit, and correct the approach when it misses
   - Choose a departure date and burn for an Earth–Mars transfer, and find the launch window
-  - Watch energy being conserved, and see what a poor integrator does to it
+  - Watch energy being conserved, and work out what a poor integrator does to it
+practice:
+  - read-the-panel
+  - price-of-a-bad-step
+  - near-enough
+  - one-more-lap
+  - missed-mars
+  - straight-up
 terms:
   - osculating-orbit
 notes: SIM LAB. Widgets orbit-sandbox (Earth-centered propagator; exact universal-variable Kepler arcs between impulsive
@@ -109,6 +119,162 @@ How bad is it? With the same 20 s step, Euler's method gains nearly 20% in energ
 :::
 ::::
 
+```problem
+id: read-the-panel
+level: 2
+params:
+  dv: {range: [160, 600], step: 20}
+  al: {range: [15, 70], step: 1}
+derived:
+  mu: 398600
+  r: 6771
+  vc: sqrt(mu / r)
+  vt0: vc + dv / 1000 * cosd(al)
+  vr0: dv / 1000 * sind(al)
+  h: round(r * vt0, 1)
+  eps: round((vt0^2 + vr0^2) / 2 - mu / r, 5)
+  ek: abs(eps)
+  vt: h / r
+  f: 1000 * (vt - vc)
+  v2: 2 * (eps + mu / r)
+  vr: sqrt(v2 - vt^2)
+  vrm: 1000 * vr
+  ans: atan2(vrm, f) * 180 / pi
+require: [vr0 > 0.12]
+prompt: |
+  This one is half done, and you finish it.
+
+  A friend made one burn from the 400 km circular orbit and swears it was prograde. But the panel shows the low point of the orbit under 400 km, so it can't have been. Say the simulator also kept a log, with more digits than the panel, and that it has this for the moment after the burn: $\varepsilon = -{{ek:.5f}}\,\text{km}^2/\text{s}^2$ and $h = {{h:.1f}}\,\text{km}^2/\text{s}$. As the burn ended the spacecraft began to climb. Which way did the burn point?
+
+  **First,** the horizontal part. The burn didn't change the radius, $6{,}771\,\text{km}$, and only the horizontal part of the velocity counts in $h$. So the horizontal speed is now $h/r = {{vt:.5f}}\,\text{km/s}$. It was $\sqrt{\mu/r} = {{vc:.5f}}$ before, so the burn added ${{f:.1f}}\,\text{m/s}$ forward.
+
+  **Second,** find the vertical part, which $h$ knows nothing about. That's yours, with $\mu = 398{,}600\,\text{km}^3/\text{s}^2$.
+
+  How many degrees above the horizontal did the burn point?
+answer: ans
+unit: °
+abs: 1.5
+hints:
+  - The energy doesn't care about direction. What speed does it give at this radius?
+  - You have the whole speed and its horizontal part. Keep all the digits, because their squares are nearly equal.
+solution: |
+  The [[specific-orbital-energy|energy]] $\varepsilon = v^2/2 - \mu/r$ holds the whole speed, whichever way it points, so that's where to look for the part that $h$ leaves out:
+
+  $$v^2 = 2\left(\varepsilon + \frac{\mu}{r}\right) = 2\left(-{{ek:.5f}} + \frac{398{,}600}{6{,}771}\right) \approx {{v2:.5f}}\,\text{km}^2/\text{s}^2$$
+
+  Take away the square of the horizontal part and the root of what's left is the vertical speed:
+
+  $$v_r = \sqrt{ {{v2:.5f}} - {{vt:.5f}}^2 } \approx {{vr:.4f}}\,\text{km/s}$$
+
+  There was no vertical speed on the circle, so all of that, about ${{vrm:.0f}}\,\text{m/s}$, came from the burn. With ${{f:.1f}}\,\text{m/s}$ forward, the burn pointed
+
+  $$\arctan\frac{ {{vrm:.0f}} }{ {{f:.1f}} } \approx {{ans:.0f}}°$$
+
+  above the horizontal. The square alone doesn't tell above from below, and a burn pointing that far below would have left the same $\varepsilon$ and $h$. That's why you had to be told that the spacecraft was climbing.
+```
+
+```problem
+id: price-of-a-bad-step
+level: 3
+params:
+  d: {range: [20, 200], step: 10}
+  D: {range: [20, 90], step: 5}
+  S: {range: [10, 60], step: 5}
+  w: {range: [6, 14], step: 1}
+derived:
+  r: 6771
+  v: 7.6726
+  fake: d / 10
+  rate: fake / 86400
+  dt: rate * r * 1000 / (2 * (v * 1000)^2)
+  us: dt * 1e6
+  secs: D * 86400
+  steps: secs / dt
+  run: steps / (S * 1e6) / 3600
+  ans: w - run
+  sz: abs(ans)
+require: [run < 24, sz > 1.2]
+prompt: |
+  A small satellite in the 400 km circular orbit sinks a little every day because of the drag of the thin air up there. A student wants to simulate that, and has written a propagator with Euler's method. But you've seen what Euler's method does to an orbit with no drag at all: it climbs. How small must the step be, before the false climb stops hiding the true descent?
+steps:
+  - ask: |
+      Start with one step on a circular orbit of radius $r$ and speed $v$, with no drag. Euler's method moves the spacecraft $v\,\Delta t$ along the tangent, and adds the acceleration it had at the start, $v^2/r$ toward the center, times $\Delta t$ to the velocity. How much energy per kilogram does the step add? The step is short, so keep the lowest power of $\Delta t$ that survives.
+    lhs: \Delta\varepsilon
+    answer: v^4 * dt^2 / r^2
+    vars: {v: [5, 9], r: [5, 9], dt: [0.1, 0.5]}
+    symbols: {dt: \Delta t}
+    catch:
+      - {answer: v^4 * dt^2 / (2 * r^2), say: "That's half of it. The step raises the speed and it raises the height too. Have you counted both?"}
+      - {answer: v^4 * dt^2 / (4 * r^2), say: "Each part, the kinetic and the potential, comes to more than that. Go over the squares again."}
+    hints:
+      - Both changes are at right angles to what was there, so use Pythagoras for the new distance and for the new speed.
+      - "The kinetic part is quick. For the potential part, the new distance is $r\\sqrt{1 + (v\\,\\Delta t/r)^2}$. Expand its inverse, and remember that $\\mu = v^2r$ on a circle."
+    solution: |
+      The kick is at right angles to the velocity, so the new speed comes from Pythagoras, $v'^2 = v^2 + (v^2\Delta t/r)^2$, and the kinetic energy goes up by
+
+      $$\frac12\,\frac{v^4\Delta t^2}{r^2}$$
+
+      The move is at right angles to the radius, so $r' = r\sqrt{1 + (v\,\Delta t/r)^2}$, and $1/r' \approx (1/r)\left(1 - \tfrac12 v^2\Delta t^2/r^2\right)$. The potential energy $-\mu/r$ goes up by
+
+      $$\frac{\mu}{r} \times \frac12\,\frac{v^2\Delta t^2}{r^2} = \frac12\,\frac{v^4\Delta t^2}{r^2}$$
+
+      since $\mu/r = v^2$ on a circle. The two are equal, and together they make $\Delta\varepsilon = v^4\Delta t^2/r^2$. It's a square, so it's positive every time, and nothing ever cancels it.
+  - ask: |
+      The real satellite sinks ${{d}}\,\text{m}$ a day. The student will put up with a false climb of a tenth of that. How long may the step be, in microseconds? Take $r = 6{,}771\,\text{km}$ and $v = 7.6726\,\text{km/s}$.
+    answer: us
+    unit: µs
+    tolerance: 0.03
+    hints:
+      - Turn the energy gained in a step into a gain in radius. On a circle $\varepsilon = -v^2/2$, and $a = -\mu/2\varepsilon$, so a small fractional change in one is the same fraction of the other.
+      - How many steps are there in a second?
+    solution: |
+      The size of an orbit goes as $1/|\varepsilon|$, so the radius grows by the same fraction as the energy changes. On a circle $|\varepsilon| = v^2/2$, so one step adds
+
+      $$\Delta r = r\,\frac{\Delta\varepsilon}{v^2/2} = \frac{2v^2\Delta t^2}{r}$$
+
+      There are $1/\Delta t$ steps in a second, so the false climb goes at $2v^2\Delta t/r$. It may be ${{fake}}\,\text{m}$ in 86,400 s, which is ${{rate:3}}\,\text{m/s}$, and in meters and seconds
+
+      $$\Delta t = \frac{ {{rate:3}} \times 6.771\times10^6 }{2 \times 7{,}672.6^2} \approx {{dt:3}}\,\text{s}$$
+
+      or ${{us:3}}$ microseconds.
+  - ask: |
+      The computer takes ${{S}}$ million steps a second. The run has to cover ${{D}}$ days in orbit, and it's wanted in ${{w}}$ hours. How many hours are there to spare? Make it negative if the run will be late.
+    answer: ans
+    unit: h
+    abs: 0.7
+    hints:
+      - How many steps are there in the whole run?
+    solution: |
+      ${{D}}$ days are ${{secs:int}}\,\text{s}$, and at ${{us:3}}$ microseconds a step that's about ${{steps:3}}$ steps. At ${{S}}$ million a second they take ${{run:.1f}}$ hours, out of ${{w}}$. That leaves ${{ans:.1f}}$ hours.
+
+      Even if it would be done in time, I wouldn't run it. Adding up that many tiny steps brings in rounding errors of its own, and [RK4](lesson:numerical-integration) with a step of a few seconds does the same job before you've let go of the key.
+```
+
+```problem
+id: straight-up
+type: self
+level: 3
+prompt: |
+  A colleague is about to fly the sandbox from the 400 km circular orbit to a 1,000 km circular orbit, and writes: "I want to go up, so I'll point the engine straight down and burn 300 m/s. That sends me up to 1,000 km, and I'll sort out the rest when I'm there."
+
+  Write back before they press the button. Tell them what orbit they'd really get, with the heights of its highest and lowest points (the speed on the 400 km circle is $7.673\,\text{km/s}$, and the Earth's radius is $6{,}371\,\text{km}$). Say what would happen to a real spacecraft on it. Then tell them what to fly instead, with the numbers they need to set.
+rubric:
+  - A burn straight up leaves h as it was and hardly changes the energy, so the orbit keeps nearly the same size and gets lopsided
+  - The heights are about 675 km at the top and about 145 km at the bottom (within 15 km or so)
+  - At 145 km a real spacecraft meets enough air to come down within a short time
+  - "Recommends two prograde burns half a lap apart, about 161 m/s and then about 158 m/s, about 319 m/s in all"
+solution: |
+  You won't get to 1,000 km that way. A burn straight up has no sideways part, so $h$ stays what it was, and the speed only goes from $7.673$ to $\sqrt{7.673^2 + 0.3^2} \approx 7.679\,\text{km/s}$, which is hardly any energy. The orbit stays about the size it was and gets lopsided. Its eccentricity is the upward speed over the circular speed, $e = 0.3/7.673 \approx 0.0391$, and with $h$ unchanged $h^2/\mu$ is still $6{,}771\,\text{km}$. So the apsides are at
+
+  $$\frac{6{,}771}{1 - 0.0391} \approx 7{,}047\,\text{km} \qquad\text{and}\qquad \frac{6{,}771}{1 + 0.0391} \approx 6{,}516\,\text{km}$$
+
+  That's 676 km up at the top and 145 km up at the bottom, three quarters of a lap after your burn. The simulator has no air in it and will let you go around forever. A real spacecraft would lose height at every pass through the air down there, and it would come down within weeks.
+
+  Burn forward instead. Set 161 m/s prograde and press **Burn now**, and the far side of the orbit goes up to 1,000 km while this side stays at 400. Then set 158 m/s, prograde again, and press **At apoapsis**. That's 319 m/s for the whole trip, hardly more than the 300 you were going to spend on getting less than halfway.
+
+  (If you got the two heights by way of $\varepsilon$ and $a$, that's as good.)
+```
+
 ## A Hohmann transfer by hand
 
 Now for a real job. You're in the 400 km circular orbit and you want to be in a circular orbit at some higher altitude, anywhere up to geostationary, and you want to get there on as little Δv as you can. The benchmark is the [[hohmann-transfer]] from [orbital maneuvers](lesson:orbital-maneuvers), and the first step of this lab has already shown you why it works. One prograde burn here stretches the orbit until its far side touches the target altitude. Then, half an orbit later at that apoapsis, a second prograde burn brings you up to circular speed for the new radius, and the orbit rounds out.
@@ -189,6 +355,53 @@ You can fix it with one burn, made where the new orbit crosses the target altitu
 :::
 ::::
 
+```problem
+id: near-enough
+level: 3
+cases:
+  - {z2: 1000}
+  - {z2: 2000}
+  - {z2: 5000}
+  - {z2: 10000}
+  - {z2: 20200}
+  - {z2: 35786}
+params:
+  p: {choice: [1, 1.5, 2, 3]}
+  s: {range: [3, 45], step: 1}
+derived:
+  mu: 398600
+  r1: 6771
+  r2: 6371 + z2
+  rl: r2 * (1 - p / 100)
+  vc: 1000 * sqrt(mu / r1)
+  vg: 1000 * sqrt(mu * (2 / r1 - 2 / (r1 + r2)))
+  vl: 1000 * sqrt(mu * (2 / r1 - 2 / (r1 + rl)))
+  room: vg - vl
+  ans: room - s
+  sz: abs(ans)
+require: [sz > 2.5, sz < 16]
+prompt: |
+  In the sandbox the engine gives you exactly the Δv you set. A real one doesn't. This one, on the first burn of a transfer from the 400 km circular orbit to a circular orbit at ${{z2}}\,\text{km}$, may quit early and leave you up to ${{s}}\,\text{m/s}$ short. It never gives too much.
+
+  The customer accepts a circular orbit whose radius is up to ${{p}}\%$ smaller than the one ordered, and the second burn can round out the orbit wherever the first one takes you. Can you do without a correction burn on the way? Answer with the margin in m/s: how much larger the shortfall could be before the customer said no. Make it negative if you do need the correction.
+
+  Take $\mu = 398{,}600\,\text{km}^3/\text{s}^2$ and $R = 6{,}371\,\text{km}$.
+answer: ans
+unit: m/s
+abs: 1
+hints:
+  - The customer talks about a radius and the engine about a speed. Which burn decides how far out you get, and what does it have to be for the lowest orbit they'd take?
+  - Work out the speed at the bottom of the transfer ellipse twice, once for each radius. The two are close together, so keep them to a tenth of a meter per second.
+solution: |
+  The first burn decides how high the far side of the orbit goes, so turn the customer's radius into a first burn, and do it twice. The radius ordered is ${{r2}}\,\text{km}$, and the smallest they'll take is ${{p}}\%$ less, ${{rl:.0f}}\,\text{km}$. Vis-viva at the bottom, with $a = (r_1 + r_2)/2$, gives the speed each of them needs at $r_1 = 6{,}771\,\text{km}$:
+
+  $$v = \sqrt{398{,}600\left(\frac{2}{6{,}771} - \frac{2}{6{,}771 + r_2}\right)}$$
+
+  That's ${{vg:.1f}}\,\text{m/s}$ for the full radius and ${{vl:.1f}}\,\text{m/s}$ for the smallest one. So the burn may fall short by ${{room:.1f}}\,\text{m/s}$, and the engine may fall short by ${{s}}$, which leaves a margin of ${{ans:.1f}}\,\text{m/s}$.
+
+  It isn't ${{p}}\%$ of the burn. For a low target the burn is small and the slack is several times that, and for a high one the burn is large and the slack is well under it, because out there a meter per second at the bottom moves the top by tens of kilometers.
+```
+
 ## Rendezvous by phasing
 
 Mission B puts a target in your own 400 km orbit, a few degrees ahead of you. McDivitt's instinct says speed up and close the gap. But speeding up raises your orbit and makes your period longer, so the target, still going around at the old rate, pulls away. That's exactly what happened to him.
@@ -245,7 +458,36 @@ For the first few moments you're simply slower than the target, so the gap opens
 :::
 ::::
 
-Suppose the first pass leaves you a few kilometers behind. You could work out a fresh phasing orbit from scratch, but for a gap this small there's a shortcut. In the rendezvous lesson, a small push $\delta v$ along the track shifted the chaser by $6\pi\,\delta v/n$ every lap, and since $n = 2\pi/T$, where $T$ is the period, that's $3T\,\delta v$. So a retrograde burn of $\delta v = d/(3T)$, undone by the same burn prograde one lap later, closes a gap $d$. At 400 km that's only 0.6 m/s for a 10 km gap, which is why rendezvous thrusters are so feeble.
+Suppose the first pass leaves you a few kilometers behind. You could work out a fresh phasing orbit from scratch, but for a gap this small there's a shortcut. In the rendezvous lesson, a small push $\delta v$ along the track shifted the chaser by $6\pi\,\delta v/n$ every lap, where $n$ is the rate at which the orbit turns, in radians per second.
+
+:::think
+You're a distance $d$ behind the target, and you want to be beside it one lap from now. How large a retrograde burn does that take? Write it with the period $T$ of the orbit.
+
+```formula
+lhs: \delta v
+answer: d / (3 * T)
+vars: [d, T]
+catch:
+  - answer: d / T
+    say: That's the speed for crossing the gap in a straight line, with nothing else going on. In orbit the push also changes how long your lap takes, and that does more.
+  - answer: d / (6 * pi * T)
+    say: The rate n isn't 1/T. How many radians are there in a lap?
+  - answer: 2 * d / (3 * T)
+    say: Look at n again. A whole lap is 2π radians, so n = 2π/T.
+```
+
+---
+
+The orbit turns through $2\pi$ radians in a period, so $n = 2\pi/T$, and the shift in one lap is
+
+$$\frac{6\pi\,\delta v}{n} = 3T\,\delta v$$
+
+It has to equal the gap, so
+
+$$\delta v = \frac{d}{3T}$$
+
+You make that burn retrograde, and undo it with the same burn prograde one lap later. At 400 km it's only 0.6 m/s for a 10 km gap, which is why rendezvous thrusters are so feeble.
+:::
 
 ```problem
 id: trim-drift
@@ -294,6 +536,51 @@ rubric:
   - A matching burn in the other direction, once the gap is closed, restores the original orbit
 solution: |
   Firing backward lowers the orbit a little. In the lower orbit the spacecraft falls closer to the Earth, picks up speed as it falls, and goes around in less time than the target, so after a lap or two it has caught up. Then a second burn, the opposite way, puts it back in the target's orbit right beside the target. Firing toward the target does the reverse: it raises the orbit, which is bigger and slower, so the target pulls away. That's what happened on Gemini 4. At the moment of the burn "faster" and "higher" go together, and a higher orbit is a slower one.
+```
+
+```problem
+id: one-more-lap
+level: 3
+cases:
+  - {side: ahead of you, s: 1, back: retrograde, why: "It's still ahead, so you have to gain on it, and that takes an orbit entered from the circle by a retrograde burn"}
+  - {side: ahead of you, s: 1, back: retrograde, why: "It's still ahead, so you have to gain on it, and that takes an orbit entered from the circle by a retrograde burn"}
+  - {side: behind you, s: -1, back: prograde, why: "You've gone past it, so you have to let it gain on you, and that takes an orbit entered from the circle by a prograde burn"}
+params:
+  b: {range: [5, 18], step: 0.5}
+  g: {range: [20, 260], step: 5}
+derived:
+  mu: 398600
+  r: 6771
+  T: 2 * pi * sqrt(r^3 / mu)
+  k: 3 * T / 1000
+  need: g / k
+  tot: s * need
+  ans: b - tot
+  extra: k * b
+  sz: abs(ans)
+require: [sz > 1.5, sz < 22, need > 1.5, "abs(need - b) > 1.5", "s > 0 || g < k * b - 40"]
+prompt: |
+  You're flying mission B, in the 400 km circular orbit with a period of ${{T:int}}\,\text{s}$. You burned ${{b}}\,\text{m/s}$ retrograde, went around once, and you've just come back to the place where you burned. But the first burn was the wrong size. The strip shows the target ${{g}}\,\text{km}$ {{side}}, at your own height, and you haven't touched the engine since.
+
+  You'll make one burn now, coast for one more lap, and then round out your orbit beside the target. What should the burn be right now, in m/s? Make it positive for prograde and negative for retrograde.
+answer: ans
+unit: m/s
+abs: 0.4
+hints:
+  - What orbit are you in at this moment? It isn't the target's.
+  - First work out how far your speed here should be from the circular speed for the coming lap. Then compare it with how far it is now.
+solution: |
+  The shortcut $\delta v = d/(3T)$ counts from the circular orbit, and you aren't in it. You're still ${{b}}\,\text{m/s}$ slower than circular at this point. So work out how the coming lap should differ from circular, and then take account of where you already are.
+
+  {{why}}. To shift by ${{g}}\,\text{km}$ in a lap, its size would be
+
+  $$\frac{d}{3T} = \frac{ {{g}} \times 1{,}000 }{3 \times {{T:int}} } \approx {{need:.1f}}\,\text{m/s}$$
+
+  {{back}}.
+
+  You want to go from ${{b}}\,\text{m/s}$ under the circular speed to ${{need:.1f}}\,\text{m/s}$ on the {{back}} side of it, and with prograde counted as positive that's a burn of ${{ans:.1f}}\,\text{m/s}$.
+
+  If you'd burned as though you were starting from the circle, the ${{b}}\,\text{m/s}$ from last time would have carried you about ${{extra:.0f}}\,\text{km}$ too far forward.
 ```
 
 ## To Mars
@@ -368,6 +655,44 @@ $$T_\text{syn} = \frac{1}{1/T_E - 1/T_M} = \frac{1}{1/365.26 - 1/687.0} \approx 
 A faster transfer changes *where in the cycle* the window falls (and, in this model with a tangential burn, makes it narrower), but it can't shorten the cycle. And speed has a real price. A higher $v_\infty$ means a bigger [[trans-mars-injection]] burn at the Earth, and it means arriving faster at Mars, which a [[capture-burn]] or aerobraking then has to soak up.
 :::
 ::::
+
+```problem
+id: missed-mars
+level: 3
+cases:
+  - {side: ahead of, s: 1, big: large, when: later}
+  - {side: behind, s: -1, big: small, when: earlier}
+params:
+  X: {range: [8, 70], step: 1}
+derived:
+  aM: 228.0
+  ang: 2 * asind(X / (2 * aM))
+  gain: 360 / 365.26 - 360 / 687.0
+  days: ang / gain
+  ans: s * days
+prompt: |
+  You launch for Mars in the planner with the Hohmann $v_\infty$ of $2.94\,\text{km/s}$, on a day you picked by eye. After 259 days the spacecraft just touches Mars's orbit, on the far side of the Sun from where it left, exactly as it should. But Mars isn't there. It's ${{X}}$ million km {{side}} the spacecraft, measured straight across.
+
+  You'd like to hit it on the next try, with the same $v_\infty$. By how many days should you move the departure? Make it positive for later and negative for earlier. (Mars's orbit has a radius of $228$ million km and a period of $687.0$ days. The Earth's period is $365.26$ days.)
+answer: ans
+unit: days
+tolerance: 0.03
+hints:
+  - If you leave a day later, does the spacecraft still arrive in the same place? What moves, besides Mars?
+  - Everything about the flight stays the same except the angle by which Mars leads the Earth on the day you go. How fast does that angle change, and which way?
+solution: |
+  It's tempting to divide the miss by Mars's speed. But if you leave a day later, the Earth has moved on as well, and the whole transfer ellipse turns with it, so the arrival point moves too. What counts is Mars's lead over the Earth at departure, and a miss at the far end is the error in that lead, degree for degree.
+
+  Seen from the Sun, ${{X}}$ million km across at a radius of 228 million km is
+
+  $$2\arcsin\frac{ {{X}} }{2 \times 228} \approx {{ang:.2f}}°$$
+
+  Mars was {{side}} the spacecraft, so its lead was too {{big}} by that much. The Earth goes around faster, so it eats into the lead, by $360°/365.26 - 360°/687.0 \approx {{gain:.4f}}°$ a day. To set it right you leave
+
+  $$\frac{ {{ang:.2f}} }{ {{gain:.4f}} } \approx {{days:.1f}}\,\text{days}$$
+
+  {{when}}, which makes the answer ${{ans:.1f}}$.
+```
 
 :::recap
 - An impulsive burn changes the orbit *on the other side*: a prograde burn raises the far apsis, a retrograde burn lowers it, and radial burns mostly rotate the orbit. Burns are best made at the apsides, where the velocity is horizontal.

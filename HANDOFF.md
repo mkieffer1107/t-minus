@@ -1,5 +1,7 @@
 # Handoff: all work paused on 16 November 2026
 
+> **Derive it, then use it, finished on 22 December 2026.** Every lesson now stops for the reader to derive its results, and has a practice set that uses them. What was done, how it was checked and what is left open: [docs/practice/STATUS.md](docs/practice/STATUS.md).
+
 > **Two new lessons, 22 December 2026.** `starlink-satellites` (The Life of a Starlink Satellite) and `constellation-operations` (Running a Constellation: Routes, Close Calls and Brightness), at the end of Spacecraft Systems. The owner had been asked whether the course should have a lesson on the satellites themselves, and said yes. What's in them, their sources, the author's own assumptions and the facts that will go out of date: `docs/proofread/STATUS.md`, "Since then". The course now has 163 lessons.
 
 > **Proofread, finished on 21 December 2026.** The owner asked for every article to be reviewed so that it reads correctly and has no mistakes. All 161 lessons were read in full and corrected four times, the last time as finished pages on a desktop and on a phone; all 117 interactive figures and 39 circuits were tried in every state; every figure and drawing was looked at in both themes. What was done, the one question left for the owner, the statements that will go out of date in 2027, and the decisions to keep: `docs/proofread/STATUS.md`. The rules later edits should follow: `docs/proofread/RULINGS.md`. Every reader's report is in `docs/proofread/reports/`.

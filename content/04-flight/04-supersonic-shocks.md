@@ -2,17 +2,26 @@
 id: supersonic-shocks
 title: Supersonic Flight and Shock Waves
 summary: What happens to the air when a vehicle outruns its own pressure waves. Mach cones, shock waves, and the drag that comes with them.
-minutes: 44
+minutes: 105
 prereqs:
   - compressible-flow
   - aero-forces
 exercises:
   - compressible-flow
+  - aero-forces
 objectives:
-  - Compute the Mach angle and explain the Mach cone
-  - Use the normal-shock relations to find the downstream Mach number, pressure and temperature
-  - Explain oblique shocks, bow shocks and expansion fans, and why the entropy condition requires shocks to compress
-  - Explain why drag peaks near Mach 1, and compare pointed and blunt noses
+  - Compute the Mach angle, and use the Mach cone to say when and where a vehicle is heard
+  - Use the normal-shock relations to find the downstream Mach number, pressure and temperature, and the stagnation pressure that's lost
+  - Treat an oblique shock as a normal shock on part of the flow, and say when a shock lets go of the nose
+  - Explain why drag peaks near Mach 1, and choose between pointed and blunt noses
+practice:
+  - pitot-behind-the-shock
+  - boom-delay
+  - tip-temperature
+  - wedge-photograph
+  - tunnel-compressor
+  - nose-length
+  - nose-self
 terms:
   - shock-wave
   - mach-cone
@@ -21,7 +30,7 @@ terms:
   - wave-drag
   - bow-shock
   - expansion-fan
-notes: "sin μ = 1/M by the envelope of sound circles. Normal shock relations are derived in a collapsible block from mass, momentum and energy (quadratic in density ratio, trivial root r = 1). Entropy increase forbids expansion shocks (callback to thermo-processes). Oblique shock via the normal component M sin β; θ-β-M relation stated. Wave drag qualitatively plus Newtonian C_D = 2 sin² δ for a hypersonic cone. No widget: the budget of new figures went to stability, the gravity turn and entry."
+notes: "sin μ = 1/M by the envelope of sound circles. Normal shock relations: mass and momentum in the text (a stop), the energy algebra in a collapsible block (quadratic in density ratio, trivial root r = 1). Entropy increase forbids expansion shocks (callback to thermo-processes). Oblique shock via the normal component M sin β; θ-β-M relation stated. Wave drag qualitatively plus Newtonian C_D = 2 sin² δ for a hypersonic cone. No widget: the budget of new figures went to stability, the gravity turn and entry."
 ---
 
 When a Falcon 9 booster comes back to land, people nearby hear a sharp triple crack, and by the time it reaches them the stage is already on the ground, or very nearly. It isn't engine noise. The booster was falling faster than its own sound, and what reaches the ground is its shock waves, trailing behind it the way a wake trails behind a boat.
@@ -38,16 +47,25 @@ Freeze the picture at some moment and pick out one pulse, the one sent a time $\
 
 Now do the same for every earlier $\tau$. The older pulses are bigger spheres centered farther back, the recent ones are small spheres just behind the body, and together they fill a cone with the body at its tip. Outside the cone no pulse has arrived yet and nothing can be heard. This is the [[mach-cone]]. The figure draws three of the spheres, as circles, for a body at Mach 2.
 
-::figure[Sound pulses sent by a body moving at twice the speed of sound, each drawn as a circle centered where the body was when it sent it. Every circle touches the same two lines from the body, the edges of the Mach cone; the colored right triangle gives the cone's half-angle.]{src="figures/supersonic-shocks-mach-cone.svg" alt="A small body moving to the right at twice the speed of sound. Circles show the sound pulses it sent out at earlier moments, each centered where the body was when it sent it. Their envelope is a cone with the body at its tip. One right triangle is picked out: the body has traveled v tau since sending a pulse, the pulse has spread to radius a tau, and the half-angle mu of the cone satisfies sin mu = a tau over v tau = 1/M."}
+::figure[Sound pulses sent by a body moving at twice the speed of sound, each drawn as a circle centered where the body was when it sent it. Every circle touches the same two lines from the body, the edges of the Mach cone; the colored right triangle gives the cone's half-angle.]{src="figures/supersonic-shocks-mach-cone.svg" alt="A small body moving to the right at twice the speed of sound. Circles show the sound pulses it sent out at earlier moments, each centered where the body was when it sent it. Their envelope is a cone with the body at its tip. One right triangle is picked out: the body has traveled v tau since sending a pulse, the pulse has spread to radius a tau, and the two lengths are two sides of the triangle that has the half-angle mu of the cone in its corner at the body."}
 
 How wide is the cone? The colored triangle in the figure has the answer in it. Its corners are the point where a pulse was sent, the body's position now, and the point where the cone's edge touches that pulse's circle. The edge is tangent to the circle there, and a tangent meets the radius at a right angle, so this is a right triangle with the right angle at the point of contact.
 
 :::think
-The hypotenuse runs from the point of emission to the body, so its length is $v\tau$. The side opposite the cone's half-angle $\mu$ is the circle's radius, $a\tau$. What is $\sin\mu$ in terms of the Mach number? What happens to the cone as $M \to 1$, and what does your formula say for $M < 1$?
+You know two sides of that triangle already. Use them to find $\sin\mu$, where $\mu$ is the cone's half-angle, and write it with the Mach number $M = v/a$ alone. Then try your formula at $M = 1$, and below it. What happens to the cone?
+
+```formula
+lhs: \sin\mu
+answer: 1 / M
+vars: [M]
+catch:
+  - answer: M
+    say: A sine can't be bigger than 1, and M is. Which side of the triangle is the longest?
+```
 
 ---
 
-Opposite over hypotenuse:
+The hypotenuse runs from the point of emission to the body, so its length is $v\tau$. The side opposite $\mu$ is the circle's radius, $a\tau$. Opposite over hypotenuse:
 
 $$\sin\mu = \frac{a\tau}{v\tau} = \frac{a}{v} = \frac{1}{M}$$
 
@@ -86,6 +104,76 @@ solution: |
   $$\mu = \arcsin\frac{1}{M} = \arcsin\frac{1}{ {{M}} } = {{mu:3}}^\circ$$
 ```
 
+```problem
+id: boom-delay
+level: 3
+params:
+  h: {range: [9, 18], step: 0.5}
+  a: {choice: [300, 305, 310, 315]}
+  Mt: {range: [1.6, 2.8], step: 0.1}
+  d: {range: [8, 20], step: 1}
+derived:
+  T: round(1000 * h * sqrt(Mt^2 - 1) / (Mt * a), 1)
+  x: a * T / (1000 * h)
+  M: 1 / sqrt(1 - x^2)
+  v: M * a
+  t2: 1000 * d / v
+  ts: 1000 * d / a
+  over: 1000 * h / a
+prompt: |
+  A rocket-powered test vehicle crosses a range in level flight at a steady supersonic speed, and a microphone stands on the ground directly under its path. The range safety office would like to get the vehicle's speed from the microphone, as a check on the radar. Take the speed of sound to be the same all the way down, so that the edges of the Mach cone are straight.
+steps:
+  - ask: |
+      The vehicle flies at height $h$ and Mach number $M$, and the speed of sound is $a$. How long after it has passed directly overhead does the microphone hear the boom?
+    lhs: T
+    answer: h * sqrt(M^2 - 1) / (M * a)
+    vars: {h: [9000, 18000], M: [1.2, 3], a: [295, 320]}
+    catch:
+      - {answer: h / a, say: "That's how long sound takes to come straight down from overhead. The first sound to arrive was sent from somewhere else."}
+      - {answer: h / (M * a * sqrt(M^2 - 1)), say: "Draw the cone at the moment it touches the microphone. Which side of the triangle is the height, and which is the distance flown?"}
+      - {answer: h * sqrt(M^2 - 1) / a, say: "You have the distance flown past the microphone. The vehicle covers it at its own speed."}
+    hints:
+      - Draw the moment when the edge of the cone touches the microphone. How far past it is the vehicle?
+      - The triangle whose sides are $1$, $\sqrt{M^2 - 1}$ and $M$ has $\sin\mu = 1/M$ in it, and $\tan\mu$ too.
+    solution: |
+      Nothing is heard until the edge of the cone sweeps over the microphone, so draw that moment. The vehicle is a distance $vT$ past the microphone and a height $h$ above it, and the line from the vehicle down to the microphone is the edge of the cone, at an angle $\mu$ to the path. So $\tan\mu = h/(vT)$.
+
+      From $\sin\mu = 1/M$ we have $\tan\mu = 1/\sqrt{M^2 - 1}$. Put that in, with $v = Ma$, and solve for $T$:
+
+      $$T = \frac{h}{v\tan\mu} = \frac{h\sqrt{M^2 - 1}}{M\,a}$$
+
+      This is always shorter than $h/a$. The sound sent from straight overhead isn't the first to arrive.
+  - ask: |
+      One day the vehicle crosses at ${{h}}\,\text{km}$, the speed of sound is ${{a}}\,\text{m/s}$, and the boom comes ${{T:.1f}}\,\text{s}$ after the vehicle was overhead. What Mach number was it flying at?
+    answer: M
+    tolerance: 0.03
+    hints:
+      - Divide the $M$ into the root, so that it appears only once.
+    solution: |
+      Take the $M$ under the root, and it appears only once:
+
+      $$\frac{aT}{h} = \sqrt{1 - \frac{1}{M^2}} \qquad\Longrightarrow\qquad M = \frac{1}{\sqrt{1 - (aT/h)^2}}$$
+
+      The left side is ${{a}} \times {{T:.1f}}/({{h}} \times 1{,}000) = {{x}}$, so
+
+      $$M = \frac{1}{\sqrt{1 - {{x}}^2}} \approx {{M:3}}$$
+
+      The faster the vehicle, the closer the delay creeps to $h/a = {{over:3}}\,\text{s}$, so at high Mach numbers a small error in the timing becomes a large one in the speed. I'd believe this method at Mach 1.5 and not at Mach 5.
+  - ask: |
+      A second microphone stands ${{d}}\,\text{km}$ farther along the track. How long after the first one does it hear the boom?
+    answer: t2
+    unit: s
+    tolerance: 0.04
+    hints:
+      - Is it the same sound that both microphones hear?
+    solution: |
+      The two microphones don't hear the same sound passing from one to the other. The cone travels with the vehicle, and it sweeps along the ground at the vehicle's speed:
+
+      $$\frac{ {{d}} \times 1{,}000 }{ {{M:4}} \times {{a}} } \approx {{t2:3}}\,\text{s}$$
+
+      Sound itself would need ${{ts:3}}\,\text{s}$ to go from one to the other. So two microphones measure the speed better than one does, and they don't need the radar's height.
+```
+
 I've cheated a little, and I should say how. The cone with $\sin\mu = 1/M$ is what you get from very weak disturbances, the kind that travel at exactly the speed of sound. A body with real thickness shoves the air hard, and its disturbances aren't weak. They steepen into **shock waves**, which are always somewhat stronger than a Mach cone and lean somewhat more steeply to the flow. They're what the rest of this lesson is about.
 
 ## The normal shock
@@ -100,39 +188,50 @@ Before the algebra, let's work out what the answer has to look like. Behind the 
 
 ## The shock relations
 
-Here's what the three conservation laws give. The derivation is in the block further down, with every step.
-
-:::key[Normal-shock relations]
-$$
-\begin{aligned}
-M_2^2 &= \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)} \\[6pt]
-\frac{p_2}{p_1} &= 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right) \\[6pt]
-\frac{\rho_2}{\rho_1} &= \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2} \\[6pt]
-\frac{T_2}{T_1} &= \frac{p_2/p_1}{\rho_2/\rho_1}
-\end{aligned}
-$$
-:::
-
-The temperature ratio is just the ideal gas law, $p = \rho R T$, used on each side: $T = p/(\rho R)$, so the ratio of temperatures is the ratio of pressures divided by the ratio of densities.
-
-For air $\gamma = 1.4$, and the two we'll use most become $M_2^2 = (0.4M_1^2 + 2)/(2.8M_1^2 - 0.4)$ and $p_2/p_1 = 1 + 1.167(M_1^2 - 1)$.
-
-Did we get what we expected? Put $M_1 = 1$ into the air versions. The pressure ratio is $1 + 0$, the density ratio is $2.4/2.4$, and $M_2^2 = 2.4/2.4$, so every ratio is 1 and there's no jump. And the pressure rise grows as $M_1^2$, which makes sense, because that's how the momentum flux $\rho u^2$ grows, and the momentum of the stream is what the shock is taking away.
-
-:::derivation[Where the shock relations come from]
 Stand at the shock and watch the gas come through it. Let $u$ be the flow speed, $u_1$ coming in and $u_2$ going out, and let $r = \rho_2/\rho_1$ be the density ratio, which is the thing we'll solve for.
 
 Mass first. The mass crossing each square meter of the sheet every second is $\rho u$, and whatever goes in must come out:
 
 $$\rho_1u_1 = \rho_2u_2 \quad\Longrightarrow\quad u_2 = \frac{u_1}{r}$$
 
-So the gas slows down by exactly the factor it's compressed by.
+So the gas slows down by exactly the factor it's compressed by. That gives us the speed once we have the density, and it says nothing about the pressure. For the pressure we have to ask what slowed the gas down.
 
-Momentum next. The pressure pushes on the gas and the gas carries momentum $\rho u^2$ through each square meter per second, and the sum is the same on both sides, $p_1 + \rho_1u_1^2 = p_2 + \rho_2u_2^2$. In the last term write $\rho_2u_2^2$ as $(\rho_2u_2)\,u_2$. The bracket is $\rho_1u_1$ by mass conservation, and $u_2 = u_1/r$, so the term is $\rho_1u_1^2/r$ and
+:::think
+Draw a thin box around the sheet, one square meter in area. Pressure pushes on the gas from both sides, and the stream carries momentum in through one face and out through the other. Nothing else acts on it. By how much must the pressure rise across the shock? Write it in terms of $\rho_1$, $u_1$ and $r$.
+
+```formula
+lhs: p_2 - p_1
+answer: rho1 * u1^2 * (1 - 1 / r)
+vars: [rho1, u1, r]
+symbols: {rho1: \rho_1, u1: u_1}
+catch:
+  - answer: rho1 * u1^2 * (1 / r - 1)
+    say: That comes out negative. The gas is being slowed, so on which side does the pressure have to be higher?
+  - answer: rho1 * u1^2 * (1 - 1 / r^2)
+    say: You've used the upstream density on both sides. The gas behind the sheet is denser by the factor r.
+  - answer: rho1 * u1^2 * (1 - 1 / r^2) / 2
+    say: That's Bernoulli's equation, and it holds for smooth flow at constant density. Count the momentum going in and out instead.
+```
+
+---
+
+Each second $\rho u$ kilograms go through, and each of them carries momentum $u$, so the stream brings in $\rho_1u_1^2$ and takes out $\rho_2u_2^2$. The difference is what the pressures took from it, $p_2 - p_1$, which is the same as saying that $p + \rho u^2$ has one value on both sides:
+
+$$p_1 + \rho_1u_1^2 = p_2 + \rho_2u_2^2$$
+
+In the last term write $\rho_2u_2^2$ as $(\rho_2u_2)\,u_2$. The bracket is $\rho_1u_1$ by mass conservation, and $u_2 = u_1/r$, so the term is $\rho_1u_1^2/r$ and
 
 $$p_2 - p_1 = \rho_1u_1^2\left(1 - \frac1r\right)$$
+:::
 
-Energy last. With no heat added, the enthalpy plus the kinetic energy of each kilogram is the same on both sides, $h_1 + \tfrac12u_1^2 = h_2 + \tfrac12u_2^2$. For a perfect gas $h = c_pT$ with $c_p = \gamma R/(\gamma-1)$, and $RT = p/\rho$, so $h = \frac{\gamma}{\gamma-1}\frac{p}{\rho}$.
+The pressure rise is a share of the momentum flux the stream came in with, and the harder the gas is squeezed the bigger the share. But we don't know $r$ yet, and that's one equation with two unknowns in it. The third law, energy, has to settle it.
+
+With no heat added, the enthalpy plus the kinetic energy of each kilogram is the same on both sides, $h_1 + \tfrac12u_1^2 = h_2 + \tfrac12u_2^2$. Put the mass and momentum results into that and $r$ is the only unknown left. There's most of a page of algebra on the way, with one nice surprise in it, so I've put it in the block below. What comes out is
+
+$$\frac{\rho_2}{\rho_1} = \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2}$$
+
+:::derivation[From the energy equation to the density ratio]
+Start from $h_1 + \tfrac12u_1^2 = h_2 + \tfrac12u_2^2$. For a perfect gas $h = c_pT$ with $c_p = \gamma R/(\gamma-1)$, and $RT = p/\rho$, so $h = \frac{\gamma}{\gamma-1}\frac{p}{\rho}$.
 
 Now it's a matter of getting everything in terms of $r$. There's a lot of clutter, so I'll use three abbreviations: $x = 1/r$, $k = \gamma/(\gamma - 1)$, and $P = 1/(\gamma M_1^2)$. The last one is there because $a_1^2 = \gamma p_1/\rho_1$ and $u_1 = M_1a_1$, which together give $p_1/\rho_1 = u_1^2/(\gamma M_1^2) = P\,u_1^2$. That lets us measure everything in units of $u_1^2$.
 
@@ -160,10 +259,31 @@ Dividing the second by the first, the $2(\gamma - 1)$ cancels and
 
 $$\frac1r = \frac{(\gamma-1)M_1^2 + 2}{(\gamma+1)M_1^2}$$
 
-Turn it upside down and that's the density ratio in the box.
-
-The other two follow quickly. Divide the momentum result by $p_1$, and use $\rho_1u_1^2/p_1 = \gamma M_1^2$, to get $p_2/p_1 = 1 + \gamma M_1^2(1 - 1/r)$. From the line above, $1 - 1/r = 2(M_1^2 - 1)/\big((\gamma+1)M_1^2\big)$, and the $M_1^2$ cancels to leave the pressure ratio in the box. For the downstream Mach number, $M_2^2 = u_2^2/(\gamma p_2/\rho_2)$, and substituting $u_2 = u_1/r$ and $\rho_2 = r\rho_1$ turns that into $M_2^2 = M_1^2\,(1/r)\,/\,(p_2/p_1)$, which is built from the same two ratios.
+Turn it upside down and that's the density ratio.
 :::
+
+With the density ratio in hand the rest follows quickly. Divide the momentum result by $p_1$, and use $\rho_1u_1^2/p_1 = \gamma M_1^2$ (which is only $a_1^2 = \gamma p_1/\rho_1$ written another way), to get $p_2/p_1 = 1 + \gamma M_1^2(1 - 1/r)$. Turning the density ratio upside down gives $1 - 1/r = 2(M_1^2 - 1)/\big((\gamma+1)M_1^2\big)$. The $M_1^2$ cancels, and
+
+$$\frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right)$$
+
+For the downstream Mach number, $M_2^2 = u_2^2/(\gamma p_2/\rho_2)$, and substituting $u_2 = u_1/r$ and $\rho_2 = r\rho_1$ turns that into $M_2^2 = M_1^2\,(1/r)\,/\,(p_2/p_1)$, which is built from the same two ratios. Here they all are together.
+
+:::key[Normal-shock relations]
+$$
+\begin{aligned}
+M_2^2 &= \frac{(\gamma-1)M_1^2 + 2}{2\gamma M_1^2 - (\gamma-1)} \\[6pt]
+\frac{p_2}{p_1} &= 1 + \frac{2\gamma}{\gamma+1}\left(M_1^2 - 1\right) \\[6pt]
+\frac{\rho_2}{\rho_1} &= \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2} \\[6pt]
+\frac{T_2}{T_1} &= \frac{p_2/p_1}{\rho_2/\rho_1}
+\end{aligned}
+$$
+:::
+
+The temperature ratio is just the ideal gas law, $p = \rho R T$, used on each side: $T = p/(\rho R)$, so the ratio of temperatures is the ratio of pressures divided by the ratio of densities.
+
+For air $\gamma = 1.4$, and the two we'll use most become $M_2^2 = (0.4M_1^2 + 2)/(2.8M_1^2 - 0.4)$ and $p_2/p_1 = 1 + 1.167(M_1^2 - 1)$.
+
+Did we get what we expected? Put $M_1 = 1$ into the air versions. The pressure ratio is $1 + 0$, the density ratio is $2.4/2.4$, and $M_2^2 = 2.4/2.4$, so every ratio is 1 and there's no jump. And the pressure rise grows as $M_1^2$, which makes sense, because that's how the momentum flux $\rho u^2$ grows, and the momentum of the stream is what the shock is taking away.
 
 ## The shock in numbers
 
@@ -309,7 +429,11 @@ type: expression
 level: 2
 vars: {M: [1.2, 5]}
 prompt: |
-  Write the density ratio $\rho_2/\rho_1$ across a normal shock in air ($\gamma = 1.4$) as a function of the upstream Mach number, written `M`.
+  Write the density ratio $\rho_2/\rho_1$ across a normal shock in air ($\gamma = 1.4$) as a function of the upstream Mach number $M_1$.
+lhs: \frac{\rho_2}{\rho_1}
+symbols: {M: M_1}
+catch:
+  - {answer: (0.4 * M^2 + 2) / (2.4 * M^2), say: "That's upside down. It falls below 1 as the shock gets stronger, and a shock compresses."}
 answer: 2.4 * M^2 / (0.4 * M^2 + 2)
 answerTex: \frac{2.4\,M_1^2}{0.4\,M_1^2 + 2}
 hints:
@@ -320,6 +444,83 @@ solution: |
   $$\frac{\rho_2}{\rho_1} = \frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2 + 2} = \frac{2.4\,M_1^2}{0.4\,M_1^2 + 2}$$
 
   For large $M_1$ the 2 in the denominator stops mattering and this tends to $2.4/0.4 = 6$.
+```
+
+```problem
+id: pitot-behind-the-shock
+level: 2
+params:
+  M1: {range: [1.6, 3], step: 0.1}
+  p1: {range: [6, 40], step: 1}
+derived:
+  p2: p1 * (1 + 2.8 / 2.4 * (M1^2 - 1))
+  M2: sqrt((0.4 * M1^2 + 2) / (2.8 * M1^2 - 0.4))
+  b: 1 + 0.2 * M2^2
+  k: b^3.5
+  p02: p2 * k
+  p01: p1 * (1 + 0.2 * M1^2)^3.5
+prompt: |
+  This one is half done, and you finish it.
+
+  A sounding rocket carries a pitot probe on its nose: an open tube facing straight forward, with a pressure gauge at its closed end, so that the air in its mouth is brought to rest. The rocket is at Mach ${{M1}}$ where the air pressure is ${{p1}}\,\text{kPa}$. What does the gauge read? ($\gamma = 1.4$)
+
+  **First,** the air can't be warned that the tube is there, so a shock stands just ahead of its mouth, square to the flow. The pressure behind it is
+
+  $$p_2 = {{p1}} \times \left(1 + 1.167\,({{M1}}^2 - 1)\right) \approx {{p2}}\,\text{kPa}$$
+
+  **Second,** the shock relations give the Mach number there, $M_2 = {{M2}}$.
+
+  **Third,** ask what still has to happen to the gas between the shock and the gauge, and whether it happens smoothly.
+answer: p02
+unit: kPa
+hints:
+  - Behind the shock the gas is still moving. The tube is what stops it.
+  - A subsonic flow coming gently to rest is isentropic, so $p_0/p$ from [the compressible-flow lesson](lesson:compressible-flow) applies, at $M_2$.
+solution: |
+  Behind the shock the gas is subsonic but it hasn't stopped. It feels the tube ahead of it and slows down smoothly, with no second shock, so the rest of the way is isentropic and the gauge reads the stagnation pressure *behind* the shock:
+
+  $$\frac{p_{0,2}}{p_2} = \left(1 + 0.2\,M_2^2\right)^{3.5} = \left(1 + 0.2 \times {{M2}}^2\right)^{3.5} \approx {{k}}$$
+
+  $$p_{0,2} = {{p2}} \times {{k}} \approx {{p02:3}}\,\text{kPa}$$
+
+  Forget the shock and use the isentropic formula on the oncoming air, and you'd expect ${{p01:3}}\,\text{kPa}$. The difference is the stagnation pressure the shock destroyed. Every supersonic air-data probe has to be corrected for it.
+```
+
+```problem
+id: tip-temperature
+level: 2
+params:
+  M: {range: [1.7, 2.7], step: 0.1}
+  T: {choice: [217, 220, 223, 226]}
+  lim: {choice: [390, 410, 430, 450]}
+derived:
+  pr: 1 + 2.8 / 2.4 * (M^2 - 1)
+  rr: 2.4 * M^2 / (0.4 * M^2 + 2)
+  T2: round(T * pr / rr)
+  M2: sqrt((0.4 * M^2 + 2) / (2.8 * M^2 - 0.4))
+  T0: T * (1 + 0.2 * M^2)
+  margin: lim - T0
+  size: abs(margin)
+  naive: lim - T2
+require: size > 8
+prompt: |
+  A supersonic target vehicle will cruise for several minutes at Mach ${{M}}$ through air at ${{T}}\,\text{K}$. The tip of its nose is a rounded piece of aluminum alloy that keeps its strength up to ${{lim}}\,\text{K}$.
+
+  An analyst has used the shock relations to find that the air comes out of the shock ahead of the tip at ${{T2}}\,\text{K}$, and wants to compare that with the limit. How much margin does the tip have, in kelvins? Make it negative if the tip gets too hot. (The cruise is long enough for the metal to get as hot as the air can make it, and you can leave out what it radiates. $\gamma = 1.4$.)
+answer: margin
+unit: K
+abs: 3
+hints:
+  - The air at the analyst's temperature is still moving. Is the air at the very tip?
+  - What does a shock do to the stagnation temperature?
+solution: |
+  Air that touches the middle of the tip has been brought to rest, so what counts is a stagnation temperature. The analyst has stopped one step early. Behind the shock the air is at ${{T2}}\,\text{K}$ but still moving, and it warms further as it stops.
+
+  You could follow it through the shock and then add that last step. There's a shorter way. No heat goes in or out in a shock, so the stagnation temperature is the same on both sides, and we can work it out from the air far ahead, as in [the compressible-flow lesson](lesson:compressible-flow):
+
+  $$T_0 = T\left(1 + 0.2M^2\right) = {{T}} \times (1 + 0.2 \times {{M}}^2) \approx {{T0:4}}\,\text{K}$$
+
+  The margin is ${{lim}} - {{T0:4}} \approx {{margin:3}}\,\text{K}$, against the ${{naive}}\,\text{K}$ the analyst would have reported. If it's negative the tip needs another material, or the vehicle a lower speed. The temperature goes up with $M^2$, so slowing down a little helps a good deal.
 ```
 
 ## Oblique shocks
@@ -336,9 +537,138 @@ Feed $M_{n,1}$ into the normal-shock relations in place of $M_1$, and out come $
 
 The downstream Mach number takes one more step. The normal-shock formula for $M_2$, given $M_{n,1}$, returns only the normal component behind the sheet, $M_{n,2}$. Behind the shock the flow runs along the face of the wedge, which makes an angle $\beta - \theta$ with the sheet, so its normal component is its whole Mach number times $\sin(\beta - \theta)$. Turn that around and $M_2 = M_{n,2}/\sin(\beta - \theta)$.
 
-This would all be fine if we knew $\beta$, but what a designer knows is the wedge angle $\theta$. To connect them, call the tangential velocity $w$, the same on both sides. Ahead of the sheet the flow makes an angle $\beta$ with it, so its normal component is $w\tan\beta$. Behind, the angle is $\beta - \theta$ and the normal component is $w\tan(\beta - \theta)$. Mass conservation, $\rho_1u_1 = \rho_2u_2$ for the normal components, says the normal velocity falls by the density ratio, and the density ratio is the normal-shock one at $M_{n,1}$:
+```problem
+id: oblique-pressure
+level: 2
+params:
+  M1: {choice: [2, 3, 4]}
+  beta: {range: [35, 60], step: 1}
+require:
+  - M1 * sind(beta) > 1.1
+derived:
+  Mn: M1 * sind(beta)
+  pr: 1 + 2.8 / 2.4 * (Mn^2 - 1)
+prompt: |
+  An oblique shock at Mach ${{M1}}$ makes an angle $\beta = {{beta}}^\circ$ with the oncoming flow. By what factor does the static pressure rise? (Air, $\gamma = 1.4$.)
+answer: pr
+hints:
+  - Only the velocity component normal to the shock is changed by it. Find the normal Mach number, $M_1\sin\beta$.
+  - Use the normal-shock pressure ratio with that Mach number in place of $M_1$.
+solution: |
+  The shock only acts on the component of the flow that crosses it, so first find the normal Mach number:
 
-$$\frac{\tan\beta}{\tan(\beta - \theta)} = \frac{\rho_2}{\rho_1} = \frac{(\gamma+1)M_1^2\sin^2\beta}{(\gamma-1)M_1^2\sin^2\beta + 2}$$
+  $$M_{n,1} = M_1\sin\beta = {{M1}} \times \sin {{beta}}^\circ = {{Mn:5}}$$
+
+  Then use the normal-shock pressure ratio for air with $M_{n,1}$ in place of $M_1$:
+
+  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left(M_{n,1}^2 - 1\right) = 1 + \frac{2.8}{2.4}\left({{Mn:5}}^2 - 1\right) = {{pr:3}}$$
+```
+
+```problem
+id: tunnel-compressor
+level: 3
+cases:
+  - {M1: 2.4, th: 10, be: 33, Mb: 2, kb: 0.721}
+  - {M1: 2.4, th: 15, be: 38.2, Mb: 1.79, kb: 0.816}
+  - {M1: 2.5, th: 12, be: 33.8, Mb: 2, kb: 0.72}
+  - {M1: 2.5, th: 15, be: 36.9, Mb: 1.87, kb: 0.78}
+  - {M1: 2.6, th: 10, be: 30.8, Mb: 2.17, kb: 0.641}
+  - {M1: 2.6, th: 15, be: 35.8, Mb: 1.95, kb: 0.743}
+  - {M1: 2.8, th: 12, be: 30.8, Mb: 2.25, kb: 0.607}
+  - {M1: 2.8, th: 15, be: 33.9, Mb: 2.11, kb: 0.671}
+  - {M1: 3, th: 12, be: 29.3, Mb: 2.41, kb: 0.538}
+  - {M1: 3, th: 15, be: 32.2, Mb: 2.26, kb: 0.603}
+derived:
+  P: 1 + 2.8 / 2.4 * (M1^2 - 1)
+  r: 2.4 * M1^2 / (0.4 * M1^2 + 2)
+  Th: P / r
+  k1: P / Th^3.5
+  F1: 1 / k1
+  Mn: M1 * sind(be)
+  Pn: 1 + 2.8 / 2.4 * (Mn^2 - 1)
+  rn: 2.4 * Mn^2 / (0.4 * Mn^2 + 2)
+  Thn: Pn / rn
+  kn: Pn / Thn^3.5
+  k2: kn * kb
+  F2: 1 / k2
+prompt: |
+  A supersonic wind tunnel runs in a closed loop. After the air has passed the rocket model it has to be slowed to a subsonic speed, sent through a compressor and used again. The compressor has to put back the stagnation pressure that was lost on the way around. We'll count only the loss in shocks, which is the biggest part, and take $\gamma = 1.4$.
+steps:
+  - ask: |
+      A shock multiplies the static pressure by $P = p_2/p_1$ and the static temperature by $\Theta = T_2/T_1$. By what factor does it multiply the stagnation pressure? Use only $P$, $\Theta$ and $\gamma$.
+    lhs: \frac{p_{0,2}}{p_{0,1}}
+    answer: P / Th^(g / (g - 1))
+    vars: {P: [1.2, 12], Th: [1.05, 3], g: [1.15, 1.6]}
+    symbols: {Th: \Theta, g: \gamma}
+    catch:
+      - {answer: P * Th^(g / (g - 1)), say: "This grows with the strength of the shock, and the stagnation pressure has to fall. Which side has the bigger ratio of stagnation to static temperature?"}
+      - {answer: P, say: "That's the static pressure. You need p0/p on each side as well."}
+    hints:
+      - On either side, $p_0/p = (T_0/T)^{\gamma/(\gamma-1)}$.
+      - One of the two stagnation quantities doesn't change across a shock.
+    solution: |
+      On either side of the shock $p_0 = p\,(T_0/T)^{\gamma/(\gamma-1)}$. Divide the one behind by the one ahead. The shock is adiabatic, so $T_0$ is the same in both and cancels:
+
+      $$\frac{p_{0,2}}{p_{0,1}} = \frac{p_2}{p_1}\left(\frac{T_1}{T_2}\right)^{\gamma/(\gamma-1)} = \frac{P}{\Theta^{\gamma/(\gamma-1)}}$$
+  - ask: |
+      The air passes the model at Mach ${{M1}}$ and is then slowed by a single normal shock at that Mach number. By what factor must the compressor raise the stagnation pressure?
+    answer: F1
+    tolerance: 0.03
+    hints:
+      - The shock relations give $P$, and $\Theta$ is $P$ divided by the density ratio.
+      - The compressor has to undo the loss, so its factor is above 1.
+    solution: |
+      At Mach ${{M1}}$ the shock relations give $P = {{P}}$ and a density ratio of ${{r}}$, so $\Theta = {{P}}/{{r}} \approx {{Th}}$. With $\gamma = 1.4$ the exponent is 3.5:
+
+      $$\frac{p_{0,2}}{p_{0,1}} = \frac{ {{P}} }{ {{Th}}^{3.5} } \approx {{k1:3}}$$
+
+      The compressor has to undo that, so it must supply $1/{{k1:3}} \approx {{F1:3}}$.
+  - ask: |
+      Somebody proposes to put a ${{th}}^\circ$ ramp in the wall ahead of that shock. A chart says that the ramp's shock makes an angle of ${{be}}^\circ$ with the stream and that the air leaves it at Mach ${{Mb}}$. The normal shock then stands in this slower stream, and at Mach ${{Mb}}$ a normal shock keeps a fraction ${{kb}}$ of the stagnation pressure. What factor does the compressor need now?
+    answer: F2
+    tolerance: 0.015
+    hints:
+      - There are two losses now, one after the other. The second is given.
+      - The ramp's shock acts only on the part of the stream that crosses it.
+    solution: |
+      The ramp's shock is a normal shock for the part of the stream that crosses it, $M_{n,1} = {{M1}} \times \sin {{be}}^\circ \approx {{Mn}}$. At that Mach number $P = {{Pn}}$ and $\Theta = {{Thn}}$, and
+
+      $$\frac{p_{0,2}}{p_{0,1}} = \frac{ {{Pn}} }{ {{Thn}}^{3.5} } \approx {{kn:3}}$$
+
+      so the ramp by itself costs very little. The air then goes through the second shock, and the two fractions multiply: ${{kn:3}} \times {{kb}} \approx {{k2:3}}$. The compressor needs $1/{{k2:3}} \approx {{F2:3}}$, where it needed ${{F1:3}}$ before.
+
+      Two weaker shocks waste much less than one strong one, because the loss climbs so steeply with the Mach number. The air intakes of supersonic jets have ramps and cones in them for the same reason.
+```
+
+## From the wedge angle to the shock angle
+
+All of that would be fine if we knew $\beta$, but what a designer knows is the wedge angle $\theta$. The two angles have to be connected somehow, and there are two facts left that we haven't used together: the velocity along the sheet is the same on both sides, and the mass that goes into the sheet comes out.
+
+:::think
+Call the velocity along the sheet $w$. The flow makes an angle $\beta$ with the sheet on the way in and $\beta - \theta$ on the way out. By what factor is the gas compressed? Find the density ratio from the two angles alone.
+
+```formula
+lhs: \frac{\rho_2}{\rho_1}
+answer: tan(beta) / tan(beta - theta)
+vars: [beta, theta]
+symbols: {beta: \beta, theta: \theta}
+catch:
+  - answer: tan(beta - theta) / tan(beta)
+    say: This is less than 1, so the shock would be thinning the gas out. Which side has the bigger normal velocity?
+  - answer: sin(beta) / sin(beta - theta)
+    say: That would be right if the whole speed were the same on both sides. It's only the part along the sheet that is.
+```
+
+---
+
+Ahead of the sheet the component across it is $w\tan\beta$, and behind it's $w\tan(\beta - \theta)$. Mass conservation, $\rho_1u_1 = \rho_2u_2$ for these normal components, says that the normal velocity falls by the factor the density rises by, and $w$ cancels:
+
+$$\frac{\rho_2}{\rho_1} = \frac{u_1}{u_2} = \frac{\tan\beta}{\tan(\beta - \theta)}$$
+:::
+
+And we know the density ratio already. It's the normal-shock one at $M_{n,1}$, so
+
+$$\frac{\tan\beta}{\tan(\beta - \theta)} = \frac{(\gamma+1)M_1^2\sin^2\beta}{(\gamma-1)M_1^2\sin^2\beta + 2}$$
 
 Some trigonometry (it's in the block below) turns this into an expression for the wedge angle on its own,
 
@@ -375,30 +705,50 @@ For the Mach number downstream, the normal-shock formula at 1.267 gives $M_{n,2}
 Now we can say why supersonic noses are pointed. A slender cone turns the flow through a small angle, so its shock is oblique and weak, little stagnation pressure is lost in it, and the drag is low.
 
 ```problem
-id: oblique-pressure
-level: 2
-params:
-  M1: {choice: [2, 3, 4]}
-  beta: {range: [35, 60], step: 1}
-require:
-  - M1 * sind(beta) > 1.1
+id: wedge-photograph
+level: 3
+cases:
+  - {th: 10, be: 39.3, set: 2.2}
+  - {th: 12, be: 41.6, set: 2.2}
+  - {th: 15, be: 45.3, set: 2}
+  - {th: 10, be: 35.8, set: 2.4}
+  - {th: 12, be: 37.9, set: 2.2}
+  - {th: 15, be: 41.3, set: 2.5}
+  - {th: 10, be: 31.9, set: 2.7}
+  - {th: 12, be: 33.8, set: 2.2}
+  - {th: 15, be: 36.9, set: 2.8}
+  - {th: 12, be: 30.8, set: 3}
+  - {th: 15, be: 33.9, set: 3}
+  - {th: 15, be: 32.2, set: 2.8}
 derived:
-  Mn: M1 * sind(beta)
-  pr: 1 + 2.8 / 2.4 * (Mn^2 - 1)
+  am: be - th
+  r: tand(be) / tand(am)
+  x: 2 * r / (2.4 - 0.4 * r)
+  Mn: sqrt(x)
+  M: Mn / sind(be)
+  wrong: 1 / sind(be)
 prompt: |
-  An oblique shock at Mach ${{M1}}$ makes an angle $\beta = {{beta}}^\circ$ with the oncoming flow. By what factor does the static pressure rise? (Air, $\gamma = 1.4$.)
-answer: pr
+  A new wind tunnel has been set to Mach ${{set}}$, and nobody has yet checked that it gives it. The crew put a wedge in the stream whose face makes an angle of ${{th}}^\circ$ with the flow, and photograph it with an optical method that makes shocks visible. On the photograph a straight shock runs back from the tip of the wedge at ${{be:.1f}}^\circ$ to the oncoming flow. The gas is air, with $\gamma = 1.4$.
+
+  What Mach number does the photograph say the tunnel is running at?
+answer: M
 hints:
-  - Only the velocity component normal to the shock is changed by it. Find the normal Mach number, $M_1\sin\beta$.
-  - Use the normal-shock pressure ratio with that Mach number in place of $M_1$.
+  - The shock isn't a Mach wave, so $1/\sin\beta$ won't do. What do the two angles together tell you about the gas?
+  - The two angles give the density ratio. Which normal Mach number has that density ratio?
 solution: |
-  The shock only acts on the component of the flow that crosses it, so first find the normal Mach number:
+  The shock is stronger than a Mach wave, so $\sin\beta = 1/M$ doesn't apply. (It would give ${{wrong:3}}$.) But we have two angles, and between them they say how much the gas was compressed. The flow comes in at ${{be:.1f}}^\circ$ to the sheet and leaves at ${{be:.1f}} - {{th}} = {{am:.1f}}^\circ$, with the same velocity along the sheet, so
 
-  $$M_{n,1} = M_1\sin\beta = {{M1}} \times \sin {{beta}}^\circ = {{Mn:5}}$$
+  $$\frac{\rho_2}{\rho_1} = \frac{\tan {{be:.1f}}^\circ}{\tan {{am:.1f}}^\circ} \approx {{r}}$$
 
-  Then use the normal-shock pressure ratio for air with $M_{n,1}$ in place of $M_1$:
+  A normal shock compresses the gas by $r = 2.4M_n^2/(0.4M_n^2 + 2)$. Solve that for the Mach number across the sheet:
 
-  $$\frac{p_2}{p_1} = 1 + \frac{2.8}{2.4}\left(M_{n,1}^2 - 1\right) = 1 + \frac{2.8}{2.4}\left({{Mn:5}}^2 - 1\right) = {{pr:3}}$$
+  $$M_n^2 = \frac{2r}{2.4 - 0.4r} \approx {{x}} \qquad\Longrightarrow\qquad M_n \approx {{Mn}}$$
+
+  That's only the part of the stream that crosses the sheet, $M_n = M\sin\beta$. So
+
+  $$M = \frac{ {{Mn}} }{\sin {{be:.1f}}^\circ} \approx {{M:3}}$$
+
+  Compare that with the setting of ${{set}}$. The relation between $\theta$, $\beta$ and $M$ in the text gives the same number, solved for $M_1^2$. If the two disagree by more than a percent or two I'd believe the wedge, because it was in the stream and the setting wasn't.
 ```
 
 ## Bow shocks and expansion fans
@@ -430,15 +780,35 @@ The extra drag is called [[wave-drag]]. It's pressure drag: the pressure on the 
 
 For a pointed nose we can estimate it, with an idea that goes back to Newton. At hypersonic speed the shock lies so close to the surface that the air behaves almost like a stream of separate particles. Each one flies straight until it hits the surface, loses the part of its momentum that's normal to the surface, and keeps the part along it. This is called Newtonian theory, and the bookkeeping is the same as for dynamic pressure in [the aero-forces lesson](lesson:aero-forces).
 
-Take one square meter of surface tilted at an angle $\delta$ to the stream. Seen from upstream it looks smaller, an area of only $\sin\delta$, so the air that hits it each second is $\rho v\sin\delta$ kilograms. Each of those kilograms arrives with a velocity $v\sin\delta$ normal to the surface and loses all of it. The momentum taken out per second, per square meter, is the pressure rise on the surface:
+:::think
+Take one square meter of surface tilted at an angle $\delta$ to the stream, so that $\delta = 0$ is edge-on and $90^\circ$ is face-on. How many kilograms of air hit it each second, and how much velocity does each of them lose? From those two, find how far the pressure on the surface stands above the pressure $p_\infty$ of the undisturbed air.
+
+```formula
+lhs: p - p_\infty
+answer: rho * v^2 * sin(delta)^2
+vars: [rho, v, delta]
+symbols: {rho: \rho, delta: \delta}
+catch:
+  - answer: rho * v^2 * sin(delta)
+    say: That's one of the two things tilting does. You've counted either the smaller catch of air or the gentler hit. What about the other?
+  - answer: rho * v^2 * sin(delta)^2 / 2
+    say: Where does the half come from? Kinetic energy has one. Count momentum here.
+  - answer: rho * v^2 * cos(delta)^2
+    say: Try a surface lying edge-on to the stream. Should it feel the full push?
+```
+
+---
+
+Seen from upstream the square meter looks smaller, an area of only $\sin\delta$, so the air that hits it each second is $\rho v\sin\delta$ kilograms. Each of those kilograms arrives with a velocity $v\sin\delta$ normal to the surface and loses all of it. The momentum taken out per second, per square meter, is the pressure rise on the surface:
 
 $$\begin{aligned} p - p_\infty &= (\rho v\sin\delta)(v\sin\delta) \\ &= \rho v^2\sin^2\delta = 2q\sin^2\delta \end{aligned}$$
 
-Here $p_\infty$ is the pressure of the undisturbed air. Divide by $q$ and we have a pressure coefficient:
+The sine is squared because tilting the surface does two things at once. Less air hits it, and each kilogram hits less hard.
+:::
+
+Divide by $q$ and we have a pressure coefficient:
 
 $$C_p = \frac{p - p_\infty}{q} = 2\sin^2\delta$$
-
-The sine is squared because tilting the surface does two things at once. Less air hits it, and each kilogram hits less hard.
 
 To get from pressure to drag we need the part of the force that points along the axis. On a cone every bit of surface is at the same angle $\delta$, so the pressure is the same all over it, and a uniform pressure pushes along the axis with a force equal to the pressure times the surface's projected area in that direction. For a cone the projected area is its base. So the drag coefficient, based on the base area, is $2\sin^2\delta$ as well:
 
@@ -473,6 +843,47 @@ solution: |
   $$D = C_D\,q\,A = {{cd:4}} \times {{q}} \times {{A:5}} \approx {{D:3}}\,\text{kN}$$
 ```
 
+```problem
+id: nose-length
+level: 3
+params:
+  d: {choice: [0.36, 0.44, 0.56]}
+  q: {range: [40, 70], step: 5}
+  Dm: {range: [0.4, 1.8], step: 0.1}
+  Lm: {range: [0.6, 1.8], step: 0.1}
+derived:
+  A: pi * d^2 / 4
+  s2: Dm / (2 * q * A)
+  sn: sqrt(s2)
+  del: asind(sn)
+  L: d / (2 * tand(del))
+  room: Lm - L
+  size: abs(room)
+require: [del > 8, del < 20, size > 0.07, size < 0.8]
+prompt: |
+  You're laying out the nose of a sounding rocket ${{d}}\,\text{m}$ in diameter. It's to be a plain cone with a sharp tip and a base as wide as the body. The rocket is at about Mach 6 when the dynamic pressure on it is ${{q}}\,\text{kPa}$, and at that moment the pressure drag of the nose mustn't be more than ${{Dm:.1f}}\,\text{kN}$. A first estimate of the drag will do. The payload group wants a short nose, because everything has to fit under the roof of the assembly building, and they've allowed you ${{Lm:.1f}}\,\text{m}$ from base to tip.
+
+  Can both be satisfied? Answer with the length left over between the shortest nose that meets the drag limit and the longest that fits, in meters. Make it negative if no cone will do.
+answer: room
+unit: m
+abs: 0.03
+hints:
+  - A short nose is a blunt one. How blunt may it be?
+  - At this Mach number the air behaves almost like separate particles hitting the surface. What drag coefficient does that give a cone?
+solution: |
+  The length limit is plain enough, so the work is in the drag limit: how steep may the cone be? At Mach 6 the shock lies close to the surface and the Newtonian estimate is a fair first one, $C_D = 2\sin^2\delta$ on the base area. With $A = \pi \times {{d}}^2/4 = {{A}}\,\text{m}^2$, the limit $D = C_D\,q\,A$ gives
+
+  $$\sin^2\delta = \frac{D}{2qA} = \frac{ {{Dm:.1f}} }{2 \times {{q}} \times {{A}} } \approx {{s2}} \qquad\Longrightarrow\qquad \delta \approx {{del}}^\circ$$
+
+  Any steeper and there's too much drag. A cone of that half-angle on a base ${{d}}\,\text{m}$ across has a length of
+
+  $$L = \frac{d/2}{\tan\delta} = \frac{ {{d}} }{2\tan {{del}}^\circ} \approx {{L:3}}\,\text{m}$$
+
+  and that's the shortest one allowed. The room is ${{Lm:.1f}} - {{L:3}} \approx {{room:2}}\,\text{m}$. If it's negative, somebody has to give way.
+
+  Even if it's positive I wouldn't spend all of it. At Mach 6 a proper calculation for a slender cone comes out something like a fifth above Newton's estimate, so the real shortest nose is about a tenth longer than this one.
+```
+
 Then why does anybody build a blunt nose? Because drag isn't the only thing a shock does. Behind a strong shock the air is hot, and a blunt body holds its shock off at a distance, which keeps the hottest gas away from the surface. We'll see how much that matters in [reentry](lesson:reentry). A launcher spends very little time at hypersonic speed in dense air, and what it needs is low drag, so it gets a slender nose. A capsule coming back at Mach 25 needs to survive, and it wants the drag anyway, so it gets a blunt one.
 
 :::rule[Rules of thumb for the Mach range]
@@ -486,22 +897,27 @@ Then why does anybody build a blunt nose? Because drag isn't the only thing a sh
 id: nose-self
 type: self
 level: 2
-prompts:
-  - |
-    A rocket's nose is a slender cone. A capsule's heat shield is a nearly flat disk with rounded edges. Using what you know about shocks, explain in four or five sentences why one is pointed and the other is blunt. Then explain in a few more why the rocket's drag coefficient peaks near Mach 1 and doesn't just keep increasing with speed.
-  - |
-    Explain in four or five sentences why the drag coefficient of a launcher peaks near Mach 1 and doesn't just keep increasing with speed. Then use what you know about shocks to say, in a few more, why the launcher's nose is a slender cone while a capsule's heat shield is blunt.
+prompt: |
+  A colleague has sent you two notes. The first says: "The launcher's drag coefficient peaks at about 0.6 near Mach 1.1 and is down to 0.4 by Mach 2. So once we're through Mach 1 the drag is behind us." The second says: "The return capsule has a front like a dinner plate. Give it a slender cone like the launcher's and save all that drag."
+
+  Reply to both. Say why the coefficient peaks where it does, and whether the drag *force* at Mach 2 is smaller than at Mach 1.1 if the two are compared at the same height, with a number. Then say what the shock does on each of the two noses, and why they shouldn't match.
 rubric:
-  - A pointed body produces a weak oblique shock attached to the nose, so little stagnation pressure is lost and the pressure drag is low
-  - A blunt body has a detached bow shock with a normal portion, which gives high drag but keeps hot shock-layer gas off the surface (relevant to reentry heating)
-  - "The shape matches the mission: ascent needs low drag, return needs survival and deceleration"
-  - For the peak near Mach 1, shocks form and grow through the transonic range, then lean back toward the Mach cone and weaken in relative strength as speed rises
+  - Shocks form and grow through the transonic range, then lean back toward the Mach cone and weaken relative to $q$, so the coefficient peaks near Mach 1
+  - The drag force is $C_D\,q\,A$ and $q$ grows as $M^2$ at a fixed height, so at Mach 2 the force is about 2.2 times what it was at Mach 1.1
+  - A slender cone has a weak oblique shock attached to its tip, so little stagnation pressure is lost and the drag is low
+  - A blunt body has a detached bow shock that keeps the hottest gas off the surface, and a capsule wants the drag because it has to slow down
 solution: |
-  A launcher is only in the atmosphere for a short time and wants as little drag as it can get, so it has a slender cone. The air only has to turn through a small angle, so an oblique shock forms attached to the tip. That shock is weak, and little stagnation pressure is lost in it.
+  The coefficient first. Below about Mach 0.8 there are no shocks and it's roughly constant. Through the transonic range pockets of supersonic flow appear on the body and end in shocks, the shocks grow, and wave drag is added to the rest. Once the whole flow is supersonic the shocks lean back toward the Mach cone, and the pressure rise across them gets smaller in proportion to the dynamic pressure. So $C_D$ comes down.
 
-  A capsule needs to slow down and to survive. Its blunt face is too steep for an attached shock, so it has a detached bow shock, normal on the axis, and a lot of drag. The drag slows the vehicle while it's still high up in thin air, and because the shock stands off from the face, the hottest gas is kept at a distance from the wall.
+  But the coefficient isn't the force. The force is $D = C_D\,q\,A$, and at one height $q$ goes up as $M^2$. From Mach 1.1 to Mach 2 that gives
 
-  As for the peak near Mach 1: below about Mach 0.8 there are no shocks and the drag coefficient is roughly constant. Through the transonic range pockets of supersonic flow appear on the body and end in shocks, the shocks grow, and wave drag is added to the rest, so $C_D$ climbs steeply. Once the whole flow is supersonic the shocks lean back toward the Mach cone as the speed rises, and the pressure rise across them gets smaller in proportion to the dynamic pressure. The drag force keeps growing with speed, but $C_D$, which is the drag divided by $qA$, falls from its peak.
+  $$\frac{D_2}{D_{1.1}} = \frac{0.4 \times 2^2}{0.6 \times 1.1^2} \approx 2.2$$
+
+  so the drag more than doubles while the coefficient falls by a third. On a real ascent the rocket is higher by the time it reaches Mach 2, and it's the thinning air that brings the drag down in the end.
+
+  As for the noses, a launcher wants as little drag as it can get. Its slender cone turns the air through a small angle, so the shock is oblique, attached to the tip and weak, and little stagnation pressure is lost in it.
+
+  A capsule has to slow down and survive. Its face is too steep for an attached shock, so a bow shock stands off ahead of it, square to the flow on the axis. That means a lot of drag, which slows the capsule while it's still high up in thin air, and it keeps the hottest gas at a distance from the wall. Put a slender cone on it and it would go deeper before it slowed, with the hot shock right against its skin.
 ```
 
 :::recap

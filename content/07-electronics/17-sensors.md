@@ -2,19 +2,29 @@
 id: sensors
 title: Flight Sensors
 summary: Accelerometers, gyros, barometers and other flight sensors, what each actually measures, how each one errs, and how to read the numbers on a datasheet.
-minutes: 40
+minutes: 110
 prereqs:
   - microcontrollers
   - opamps
   - probability-noise
+  - stress-strain
 exercises:
   - probability-noise
+  - stress-strain
 objectives:
   - Explain why an accelerometer measures specific force, and predict its reading at rest, in free fall and in powered flight
-  - Explain how MEMS gyros work and why integrating a biased gyro drifts
+  - Explain how MEMS gyros work and why integrating a biased gyro drifts, and work out how long to calibrate one
   - Convert barometric pressure to altitude and estimate altitude resolution
-  - Describe thermocouples, RTDs, pressure transducers and strain-gauge bridges
-  - Read a sensor datasheet (range, resolution, noise density, bias, scale factor) and apply the Nyquist criterion
+  - Turn the signals of thermocouples, RTDs, pressure transducers and strain-gauge bridges into temperatures, pressures and loads
+  - Read a sensor datasheet (range, resolution, noise density, bias, scale factor), choose a filter and a sample rate from it, and apply the Nyquist criterion
+practice:
+  - finish-the-hot-end
+  - coast-accelerometer
+  - sit-still-how-long
+  - fair-share-of-the-thrust
+  - through-mach-one
+  - pick-the-filter
+  - fire-at-zero-g
 terms:
   - inertial-measurement-unit
   - accelerometer
@@ -68,29 +78,44 @@ Treat the accelerometer as a mass on a spring inside a box. What does it read (a
 In all three, gravity acts on the box and on the mass equally, so gravity alone never stretches the spring. What stretches it in (a) is the ground pushing up on the box, and in (c) the thrust. This is the equivalence principle at work: no instrument sealed inside the box can feel gravity at all.
 :::
 
-Now let's get the same thing as a formula, from Newton's second law applied to the proof mass alone. Two forces act on it. One is gravity, $m\mathbf g$. The other is the force of the springs, $\mathbf F_s$, and that's the only one the chip can measure. Together they give the mass its acceleration, and once the mass has settled and is riding along with the chip, its acceleration is the vehicle's acceleration $\mathbf a$:
+Now let's get the same thing as a formula, from Newton's second law, $F = ma$, applied to the proof mass alone. Two forces act on it. One is gravity. The other is the force of the springs, and that's the only one the chip can measure. Together they give the mass its acceleration, and once the mass has settled and is riding along with the chip, its acceleration is the vehicle's.
 
-$$m\mathbf a = \mathbf F_s + m\mathbf g$$
+:::think
+Take a vehicle moving straight up or down, count up as positive, and call its acceleration $a$. The reading $f$ is the force the springs supply for each kilogram of the proof mass. Write Newton's law for the mass and find $f$, with $g$ as a positive number.
 
-Divide by $m$ and move the gravity term across, and we have what the springs supply per unit mass, which is the reading:
+```formula
+lhs: f
+answer: a + g
+vars: [a, g]
+catch:
+  - answer: a - g
+    say: Try it on the pad, where a is zero. The springs are holding the mass up there, so which sign should the reading have?
+  - answer: a
+    say: Try it on the pad, where a is zero. Are the springs relaxed there?
+```
 
-$$\frac{\mathbf F_s}{m} = \mathbf a - \mathbf g$$
+---
 
-Check it on the cases we know. On the pad $\mathbf a = 0$, so the reading is $-\mathbf g$, and since $\mathbf g$ points down that's one $g$ pointing up. In free fall $\mathbf a = \mathbf g$ and the reading is zero. And for the rocket at the top of the page, climbing at $3g$, the reading is $3g$ upward minus $1g$ downward, which is the $4g$ we started with.
+The springs push up with $F_s$ and gravity pulls down with $mg$, and together they give the mass its acceleration:
+
+$$ma = F_s - mg$$
+
+Move the gravity term across and divide by $m$, and we have what the springs supply per unit mass, which is the reading:
+
+$$f = \frac{F_s}{m} = a + g$$
+:::
+
+A vehicle doesn't only move up and down, so we need the same thing with vectors. Let $\mathbf g$ be the gravitational acceleration as a vector, which points down, and $\mathbf a$ the vehicle's acceleration. Then
+
+$$m\mathbf a = \mathbf F_s + m\mathbf g \qquad\Longrightarrow\qquad \frac{\mathbf F_s}{m} = \mathbf a - \mathbf g$$
+
+The sign has changed only because $\mathbf g$ points down, so that taking it away adds something upward. Check it on the cases we know. On the pad $\mathbf a = 0$, so the reading is $-\mathbf g$, and since $\mathbf g$ points down that's one $g$ pointing up. In free fall $\mathbf a = \mathbf g$ and the reading is zero. And for the rocket at the top of the page, climbing at $3g$, the reading is $3g$ upward minus $1g$ downward, which is the $4g$ we started with.
 
 :::key[An accelerometer measures specific force]
 $$\mathbf f = \mathbf a - \mathbf g$$
 
 This is the [[specific-force]]: the vector sum of the *non-gravitational* forces (thrust, drag, lift, the ground pushing up) divided by the mass. To get the acceleration, a navigation computer has to add gravity back from a model, which is what [inertial navigation](lesson:inertial-navigation) does.
 :::
-
-Two things follow right away, and the first is good news. When the vehicle is still, the [[accelerometer]] reads $1g$ pointing *up*, so its three axes tell us which way is down. Say the sensor is tipped by an angle $\theta$ about its $y$ axis. Then that $1g$ splits between two axes, $f_x = g\sin\theta$ along one and $f_z = g\cos\theta$ along the other, and we get the tilt back from their ratio:
-
-$$\theta = \operatorname{atan2}(f_x, f_z)$$
-
-That's how a phone knows which way up it is, and it's how the [IMU lab](lesson:lab-imu) computes tilt.
-
-The second thing is the catch. All of that assumed the only thing the sensor feels is the ground holding it up. When the vehicle is *not* still, because it's vibrating or turning or thrusting, every real acceleration lands in $f_x$ and $f_z$ too, and the tilt estimate is wrong by however much it adds.
 
 ```problem
 id: coast-accelerometer
@@ -119,6 +144,16 @@ solution: |
   The rocket's real acceleration is $-g - D/m = {{a:3}}\,\text{m/s}^2$, but the accelerometer can't feel the $-g$ part. So a flight computer that expects the accelerometer to read "$-1g$" at the top of the climb won't see it there: by then the drag has faded, and the reading is close to zero.
 ```
 
+## Which way is down
+
+Two things follow right away, and the first is good news. When the vehicle is still, the [[accelerometer]] reads $1g$ pointing *up*, so its three axes tell us which way is down. Say the sensor is tipped by an angle $\theta$ about its $y$ axis. Then that $1g$ splits between two axes, $f_x = g\sin\theta$ along one and $f_z = g\cos\theta$ along the other, and we get the tilt back from their ratio:
+
+$$\theta = \operatorname{atan2}(f_x, f_z)$$
+
+That's how a phone knows which way up it is, and it's how the [IMU lab](lesson:lab-imu) computes tilt.
+
+The second thing is the catch. All of that assumed the only thing the sensor feels is the ground holding it up. When the vehicle is *not* still, because it's vibrating or turning or thrusting, every real acceleration lands in $f_x$ and $f_z$ too, and the tilt estimate is wrong by however much it adds.
+
 ## A gyro that doesn't spin
 
 The [[gyroscope]] in a flight computer has no spinning wheel in it. What a MEMS rate gyro has is another tiny proof mass, and this one is shaken deliberately, back and forth along a line at its resonant frequency, with some velocity $\mathbf v$ at each instant.
@@ -145,7 +180,33 @@ Hold a gyro perfectly still and it doesn't read zero. It reads some small steady
 
 $$\delta\theta = \int_0^t b\,dt' = b\,t$$
 
-On top of the bias there's random noise, and integrating that does something different. Each sample adds a small error to the angle, with a random sign, independent of the one before. Sometimes they cancel and sometimes they pile up, so the angle wanders, which is a random walk. How far does it wander? Independent errors add in quadrature, as we saw in [the lesson on probability and noise](lesson:probability-noise): after $N$ samples the variance is $N$ times the variance of one, so the spread is $\sqrt N$ times the spread of one. And $N$ is just the time divided by the sample interval, so the spread grows as $\sqrt t$.
+On top of the bias there's random noise, and integrating that does something different. Each sample adds a small error to the angle, with a random sign, independent of the one before. Sometimes they cancel and sometimes they pile up, so the angle wanders, which is a random walk.
+
+:::think
+How far does it wander? Say each rate reading has a random error of standard deviation $\sigma$, independent of the others, and the readings come at intervals $\Delta t$. Find the standard deviation of the integrated angle after a time $t$.
+
+```formula
+lhs: \sigma_\theta
+answer: sigma * sqrt(t * dt)
+vars: [sigma, t, dt]
+symbols: {sigma: \sigma, dt: \Delta t}
+catch:
+  - answer: sigma * t
+    say: That would be right if every reading were off the same way, as with a bias. These have random signs. How do independent errors add?
+  - answer: sigma * sqrt(t / dt)
+    say: That adds up the errors in the rate. What does one reading add to the angle?
+  - answer: sigma * sqrt(t)
+    say: Check the units. A rate times the square root of a time isn't an angle.
+```
+
+---
+
+One reading adds (rate) × $\Delta t$ to the angle, so its error in the angle is $\sigma\,\Delta t$. Independent errors add in quadrature, as we saw in [the lesson on probability and noise](lesson:probability-noise): after $N$ readings the variance is $N$ times the variance of one, so the spread is $\sqrt N$ times the spread of one. And $N$ is just the time divided by the interval, $t/\Delta t$:
+
+$$\sigma_\theta = \sigma\,\Delta t\,\sqrt{\frac{t}{\Delta t}} = \sigma\sqrt{t\,\Delta t}$$
+
+Put in a noisy gyro, $\sigma = 0.1^\circ/\text{s}$ read 100 times a second. After a minute the angle has wandered by $0.1 \times \sqrt{60 \times 0.01} \approx 0.08^\circ$.
+:::
 
 So we have one error growing as $t$ and another as $\sqrt t$, and given long enough the one that grows as $t$, the bias, always wins. That's why the first thing a flight computer does on the pad is sit still, average its gyro readings for a while, and subtract the result from every reading afterward.
 
@@ -188,6 +249,45 @@ solution: |
   The error keeps growing linearly for as long as the integration runs, unless something outside the gyro corrects it.
 ```
 
+```problem
+id: sit-still-how-long
+level: 3
+params:
+  sg: {choice: [0.05, 0.1, 0.15, 0.2]}
+  fs: {choice: [50, 100, 200]}
+  tf: {choice: [60, 90, 120, 150]}
+  th: {choice: [0.5, 1, 1.5, 2]}
+derived:
+  bmax: th / tf
+  one: bmax / 3
+  root: sg / one
+  n: root^2
+  T: n / fs
+require: [T > 2, T < 400]
+prompt: |
+  A sounding rocket's computer keeps track of its pitch by integrating a gyro for the ${{tf}}\,\text{s}$ of the climb. Before liftoff the rocket stands still, and the computer averages the gyro's readings and subtracts that average from everything afterward.
+
+  The readings come ${{fs}}$ times a second, and they scatter about their mean with a standard deviation of ${{sg}}\,\text{°/s}$, at random from one to the next. So the average isn't quite the true bias, and what's left over goes into the pitch for the whole climb. The guidance people will put up with ${{th}}^\circ$ from this cause at the end of the climb, and they want that to be a three-sigma figure.
+
+  For how many seconds does the rocket have to stand still?
+answer: T
+unit: s
+tolerance: 0.04
+hints:
+  - Work back from the end. How large a leftover bias would use up the whole allowance?
+  - The average of $N$ independent readings scatters less than one reading does. By what factor?
+solution: |
+  Start from what we're allowed. A leftover bias $b$ turns into an angle $b\,t$, so over ${{tf}}\,\text{s}$ the bias may be at most ${{th}}/{{tf}} \approx {{bmax:3}}\,\text{°/s}$. That's to be three standard deviations, so one standard deviation of the average may be ${{one:3}}\,\text{°/s}$.
+
+  One reading has ${{sg}}\,\text{°/s}$, and the average of $N$ [scatters $\sqrt N$ times less](lesson:probability-noise). So
+
+  $$\sqrt N = \frac{ {{sg}} }{ {{one:3}} } \approx {{root:3}} \qquad\Longrightarrow\qquad N \approx {{n:3}}$$
+
+  At ${{fs}}$ readings a second that takes about ${{T:3}}\,\text{s}$.
+
+  Asking for half the error would take four times as long. And that can't go on forever, because the bias itself wanders as the chip warms up, so an average over many minutes is an average of something that has moved.
+```
+
 ## Altitude and position: barometer and GNSS
 
 Air pressure falls as you climb, so if you can measure the pressure you can work out how high you are. We already have the relation. In [the atmosphere lesson](lesson:atmosphere) we found that an isothermal atmosphere with [[scale-height]] $H \approx 8.4\,\text{km}$ has a pressure that falls off exponentially with height, and we can turn that around to give the height. Divide by $p_0$, take the logarithm of both sides, and multiply by $-H$:
@@ -196,11 +296,37 @@ $$p = p_0\,e^{-h/H} \quad\Longrightarrow\quad h = H\ln\frac{p_0}{p}$$
 
 So a [[barometric-altimeter]] is a pressure sensor plus one line of code. (I've cheated a little. Hobby altimeters usually use the standard-atmosphere version, which includes the fall of temperature with height, but below a few kilometers the two agree to within a few percent.)
 
-How fine an altitude change can it see? That depends on how much the pressure changes per meter. Differentiate the exponential and the $1/H$ comes down:
+How fine an altitude change can it see? That depends on how much the pressure changes per meter.
+
+:::think
+A barometer's reading is uncertain by a small amount $\delta p$. How large an uncertainty $\delta h$ does that make in the altitude, at a height where the pressure is $p$? Give its size, without a sign.
+
+```formula
+lhs: \delta h
+answer: H * dp / p
+vars: [dp, p, H]
+symbols: {dp: \delta p}
+catch:
+  - answer: p * dp / H
+    say: That's the slope times the pressure error. The slope is in pascals per meter, so which way does it have to go?
+  - answer: H * p / dp
+    say: This gets smaller as the sensor gets worse.
+```
+
+---
+
+Differentiate the exponential and the $1/H$ comes down:
 
 $$\frac{dp}{dh} = -\frac{p_0}{H}\,e^{-h/H} = -\frac{p}{H}$$
 
-At sea level that's $101{,}300/8{,}400$, about $12\,\text{Pa}$ per meter. (It's also $-\rho g$, the weight of a one-meter layer of air over each square meter.) Good MEMS barometers resolve around a pascal, a twelfth of that, so they can detect altitude changes of the order of $10\,\text{cm}$.
+So each meter is worth $p/H$ pascals, and a pressure error of $\delta p$ is worth
+
+$$\delta h = \frac{\delta p}{p/H} = \frac{H\,\delta p}{p}$$
+
+The minus sign only says that the pressure falls as we climb.
+:::
+
+At sea level the slope $p/H$ is $101{,}300/8{,}400$, about $12\,\text{Pa}$ per meter. (It's also $\rho g$, the weight of a one-meter layer of air over each square meter.) Good MEMS barometers resolve around a pascal, a twelfth of that, so they can detect altitude changes of the order of $10\,\text{cm}$.
 
 A barometer has its own ways of being wrong, and they all come from the same place, which is that what we want is the *static* pressure of the undisturbed air outside. The sensor sits inside the airframe and breathes through a port, so the port has to be somewhere the airflow neither raises the pressure nor lowers it. Near Mach 1 no such place exists for a while. Shock waves form and move along the body, the reading jumps as they pass, and flight computers commonly ignore the barometer altogether through the transonic region. And when an ejection charge fires and pressurizes the airframe, the barometer sees a burst of high pressure, which it reports as a brief and false "dive".
 
@@ -246,6 +372,31 @@ solution: |
   $$\delta h = \frac{\delta p\,H}{p} = \frac{ {{dp}} \times 8{,}400}{ {{ph:5}} } = {{dh:3}}\,\text{m}$$
 
   The same sensor gets worse as it climbs, by a factor of $e$ every scale height, because there's less pressure left to change. That's $8.4\,\text{km}$ in this model. In the real, colder air above $11\,\text{km}$ it's nearer $6.3\,\text{km}$, so a real sensor degrades faster.
+```
+
+```problem
+id: fire-at-zero-g
+type: self
+level: 3
+prompt: |
+  A 12 kg rocket is to put out its parachute at the top of its flight, about 1,500 m up. At burnout it's climbing at $200\,\text{m/s}$ with $96\,\text{N}$ of drag on it. It carries an accelerometer along its axis and a barometer with $2\,\text{Pa}$ of noise.
+
+  A colleague writes: "At the top it's weightless, so I'll have the computer fire the parachute as soon as the accelerometer reads zero."
+
+  Write the reply you'd send. Say what the accelerometer reads just before burnout, just after it, and on the way up from there, and when their rule would really fire the parachute. Then say what you'd use to find the top, and show with a number that it's sensitive enough.
+rubric:
+  - The accelerometer doesn't feel gravity, so it says nothing special at the top; it reads only drag over mass all through the coast
+  - It reads a large positive number under thrust and about −8 m/s² just after burnout, so it passes through zero as the motor burns out, and the rule fires the parachute at 200 m/s
+  - Uses the barometer, firing once the pressure altitude has been falling for several readings, and not before the motor has burned out
+  - A number for the barometer, such as 2 Pa being about 0.2 m at 1,500 m, against a fall of about 5 m in the first second after the top
+solution: |
+  The accelerometer doesn't know where the top is. It can't feel gravity. It reads whatever other forces act on the rocket, divided by the mass, and at the top of a flight nothing special happens to those.
+
+  Follow the reading through. While the motor burns it's large and positive, a few tens of m/s². At burnout the thrust goes away and only the drag is left, pointing at the tail, so the reading is $-96/12 = -8\,\text{m/s}^2$. To get from plus to minus it goes through zero while the motor is dying, so your rule puts the parachute out at $200\,\text{m/s}$, which will tear it off. After that the reading creeps back toward zero as the rocket slows down and the drag fades. At half the speed it's about $-2$, and for the last several seconds of the climb it's so close to zero that the noise and any small offset decide what it says.
+
+  I'd use the barometer, and fire once the altitude has been falling for a few readings in a row. At 1,500 m the pressure is about $101{,}300 \times e^{-1.5/8.4} \approx 84{,}700\,\text{Pa}$, and a meter is worth $84{,}700/8{,}400 \approx 10\,\text{Pa}$, so $2\,\text{Pa}$ of noise is $0.2\,\text{m}$. One second past the top the rocket has dropped $\tfrac12 \times 9.81 \times 1^2 \approx 5\,\text{m}$, which is 25 times the noise.
+
+  The accelerometer still has a job, which is to tell the computer that the motor has lit and that it has burned out. I wouldn't let the parachute fire before both of those, whatever the barometer says.
 ```
 
 ## Temperature, pressure and strain
@@ -298,6 +449,91 @@ solution: |
   $$V_{\text{out}} \approx \frac{V_{ex}\,GF\,\varepsilon}{4} = \frac{ {{vex}} \times {{gf}} \times {{ue}}\times10^{-6} }{4} = {{vout:3}}\times10^{-3}\,\text{V} = {{vout:3}}\,\text{mV}$$
 
   That's a few millivolts at most, riding on a few volts of excitation, so it needs an instrumentation amplifier with a gain of several hundred before an ADC can make good use of it.
+```
+
+```problem
+id: finish-the-hot-end
+level: 1
+params:
+  Th: {range: [300, 900], step: 25}
+  Tc: {range: [16, 44], step: 4}
+  gain: {choice: [50, 80, 100]}
+derived:
+  R: round(100 + 0.385 * Tc, 2)
+  v: round(gain * 41e-6 * (Th - Tc), 3)
+  mv: 1000 * v / gain
+  tc: (R - 100) / 0.385
+  d: mv / 0.041
+  t: d + tc
+  rise: R - 100
+prompt: |
+  This one is half done, and you finish it.
+
+  A type K thermocouple is welded to the outside of a small nozzle. Its wires run to a box beside the test stand, where they meet copper and go into an amplifier with a gain of ${{gain}}$. A Pt100 in the box sits right where the wires meet the copper. During a firing the amplifier puts out ${{v}}\,\text{V}$ and the Pt100 measures ${{R:.2f}}\,\Omega$. How hot is the nozzle where the thermocouple is welded on?
+
+  **First,** undo the amplifier. The thermocouple itself gives ${{v}}\,\text{V}/{{gain}} = {{mv}}\,\text{mV}$.
+
+  **Second,** read the Pt100. It's ${{rise}}\,\Omega$ above its value at $0\,^\circ\text{C}$, and at $0.385\,\Omega$ a degree the box is at ${{tc:3}}\,^\circ\text{C}$.
+
+  **Third,** put the two together. Take $41\,\mu\text{V}$ a degree for the thermocouple over the whole range.
+answer: t
+unit: °C
+abs: 6
+hints:
+  - The thermocouple's voltage tells you about two places at once. Which two?
+solution: |
+  A thermocouple's voltage goes with the *difference* between its hot end and the place where its wires meet copper. So first the difference:
+
+  $$\frac{ {{mv}}\,\text{mV} }{0.041\,\text{mV}/^\circ\text{C}} \approx {{d:4}}\,^\circ\text{C}$$
+
+  The far end is in the box, at ${{tc:3}}\,^\circ\text{C}$, and the nozzle is hotter than that by the amount we've just found: ${{d:4}} + {{tc:3}} \approx {{t:.0f}}\,^\circ\text{C}$.
+
+  Leave the box out of it and you'd read ${{tc:3}}$ degrees low, and by a different amount on a cold morning than in the afternoon sun. (The $41\,\mu\text{V}$ isn't quite constant either. For a careful reading you'd use the published table for type K.)
+```
+
+```problem
+id: fair-share-of-the-thrust
+level: 3
+params:
+  Ft: {choice: [60, 75, 90, 105, 120]}
+  D: {choice: [50, 60, 70]}
+  tw: {choice: [2.5, 3, 4]}
+  off: {choice: [-18, -14, -10, -6, 6, 10, 14, 18]}
+derived:
+  Di: D - 2 * tw
+  A: pi * (D^2 - Di^2) / 4
+  fair: Ft / 3
+  mv: round(1000 * 5 * 2 * (fair * (1 + off / 100) * 1000 / (70000 * A)) / 4, 3)
+  ue: 1e6 * 4 * mv / 1000 / (5 * 2)
+  st: 70000 * ue * 1e-6
+  F: st * A / 1000
+  pct: 100 * (F / fair - 1)
+prompt: |
+  A small engine is held by three equal struts that run parallel to its thrust, and each was designed to carry a third of the load. They're aluminum tubes ($E = 70\,\text{GPa}$), ${{D}}\,\text{mm}$ across on the outside with a ${{tw}}\,\text{mm}$ wall.
+
+  Before a test somebody glued a strain gauge along one strut, with a gauge factor of 2, and wired it as one arm of a bridge excited at $5\,\text{V}$. The bridge was set to zero with the engine off. During the burn the engine makes a steady ${{Ft}}\,\text{kN}$, and the bridge gives ${{mv}}\,\text{mV}$ (never mind the sign, the strut is being squeezed).
+
+  Is that strut carrying its fair share? Answer with how far it is above its share, in percent, and make it negative if it's below.
+answer: pct
+unit: "%"
+abs: 1.5
+hints:
+  - The millivolts give you a strain. What gives you a force from a strain?
+  - The load runs through the metal of the tube only, so you need the area of the ring.
+solution: |
+  We have a voltage and we want a force, so go back along the chain: voltage to strain, strain to stress, stress to force.
+
+  With one active gauge, $V_{\text{out}} = V_{ex}\,GF\,\varepsilon/4$, so
+
+  $$\varepsilon = \frac{4 \times {{mv}}\times10^{-3}}{5 \times 2} \approx {{ue:5}}\times10^{-6}$$
+
+  [Hooke's law](lesson:stress-strain) makes that a stress, $\sigma = E\varepsilon = 70{,}000 \times {{ue:5}}\times10^{-6} \approx {{st:5}}\,\text{MPa}$.
+
+  The metal is a ring, ${{D}}\,\text{mm}$ across outside and ${{Di}}\,\text{mm}$ inside, with an area of $\tfrac{\pi}{4}({{D}}^2 - {{Di}}^2) \approx {{A:5}}\,\text{mm}^2$. A megapascal is a newton on each square millimeter, so the strut carries
+
+  $${{st:5}} \times {{A:5}} \approx {{F:4}}\times10^{3}\,\text{N}$$
+
+  Its fair share is ${{Ft}}/3 = {{fair}}\,\text{kN}$, so it's off by ${{pct:3}}\,\%$. Whatever one strut doesn't carry the other two have to, so I'd put gauges on all three before the next burn and look at how the mount was shimmed.
 ```
 
 ## Reading a datasheet line
@@ -386,6 +622,71 @@ solution: |
   The noise can't be calibrated at all, because it's random and different in every sample. Filtering trades it against bandwidth and lag.
 ```
 
+```problem
+id: through-mach-one
+level: 3
+params:
+  sp: {choice: [1, 1.5, 2, 3]}
+  a: {choice: [25, 30, 40, 50, 60, 80]}
+  v1: {choice: [270, 280, 290]}
+  v2: {choice: [390, 400, 410]}
+derived:
+  dv: v2 - v1
+  t: dv / a
+  err: 0.5 * sp / 100 * a * t^2
+  off: 0.5 * 0.05 * 9.81 * t^2
+prompt: |
+  Near Mach 1 a barometer can't be believed, so for those few seconds a rocket climbing straight up has to get its height from the accelerometer alone. How far off will it be when the barometer comes back?
+
+  The accelerometer along the axis has an offset $b$ and a scale-factor error $s$, so when the true specific force is $f$ it reads $(1 + s)f + b$. On the pad, where the true value is $g$, the computer looks at the reading, finds out by how much it differs from $g$, and takes that amount off every reading afterward.
+steps:
+  - ask: |
+      In flight the true specific force is $f$. After the correction from the pad, by how much is the reading still wrong?
+    lhs: \delta f
+    answer: s * (f - g)
+    vars: [s, f, g]
+    catch:
+      - {answer: s * f, say: "Part of that error was there on the pad too, and it has been taken off along with the offset."}
+      - {answer: s * (f + g), say: "Check the pad itself, where f equals g. What should be left there?"}
+    hints:
+      - What does the uncorrected chip read on the pad, and how much is that above $g$?
+      - Take that amount off $(1 + s)f + b$, and compare what's left with $f$.
+    solution: |
+      On the pad the chip reads $(1+s)g + b$, which is $sg + b$ too much, and that's what the computer takes off from then on. In flight it's left with
+
+      $$(1+s)f + b - (sg + b) = f + s\,(f - g)$$
+
+      So the offset is gone completely, and the reading is wrong by $s\,(f - g)$. The pad can only correct the reading for the one value it was shown there.
+  - ask: |
+      The rocket climbs with a steady upward acceleration $a$. It starts with the right height and the right speed and then has only the corrected accelerometer to go by. How far off is its height after a time $t$?
+    lhs: \delta h
+    answer: s * a * t^2 / 2
+    vars: [s, a, t]
+    catch:
+      - {answer: s * a * t, say: "That's the error in the speed. Integrate once more."}
+      - {answer: s * a * t^2, say: "Very close. Integrate a constant twice and look at the number in front."}
+    hints:
+      - What's $f$ on a rocket that accelerates upward at $a$?
+      - A constant error in the acceleration is integrated twice on its way to the height.
+    solution: |
+      A rocket accelerating upward at $a$ has a specific force $f = a + g$, so the error in the reading is $s\,(f - g) = s\,a$. It's constant, and integrating a constant twice gives
+
+      $$\delta h = \tfrac12\,s\,a\,t^2$$
+  - ask: |
+      The scale factor is good to ${{sp}}\,\%$ and the rocket accelerates at ${{a}}\,\text{m/s}^2$. The software stops listening to the barometer at ${{v1}}\,\text{m/s}$ and starts again at ${{v2}}\,\text{m/s}$. How far off can the height be by then?
+    answer: err
+    unit: m
+    tolerance: 0.03
+    hints:
+      - How long does the rocket take to get from the one speed to the other?
+    solution: |
+      The rocket gains ${{dv}}\,\text{m/s}$ at ${{a}}\,\text{m/s}^2$, which takes ${{dv}}/{{a}} \approx {{t:3}}\,\text{s}$. So
+
+      $$\delta h = \tfrac12 \times \frac{ {{sp}} }{100} \times {{a}} \times \left(\frac{ {{dv}} }{ {{a}} }\right)^2 \approx {{err:3}}\,\text{m}$$
+
+      A few meters is nothing much to a rocket at that height, so leaving the barometer out for a while is a good bargain. Without the averaging on the pad, a $50\,\text{m}g$ offset would add another ${{off:3}}\,\text{m}$.
+```
+
 ## Sampling and aliasing
 
 One more property of a digital sensor matters as much as its noise. The sensor doesn't watch the world continuously. It samples, at some rate $f_s$, and nothing faster than the [[nyquist-frequency]] $f_s/2$ survives intact.
@@ -433,6 +734,54 @@ solution: |
   $$\left|\,{{f}} - {{k}} \times {{fs}}\,\right| = {{fa}}\,\text{Hz}$$
 
   That's below $f_s/2$, and in the data it can't be told from a real motion at ${{fa}}\,\text{Hz}$.
+```
+
+```problem
+id: pick-the-filter
+level: 3
+params:
+  nd: {choice: [150, 200, 300, 400]}
+  th: {choice: [0.1, 0.15, 0.2]}
+  fs: {choice: [100, 200, 500]}
+derived:
+  ng: 1000000 * rad(th)
+  B: (ng / nd)^2
+  nyq: fs / 2
+  byNoise: if(B >= 260, 260, if(B >= 184, 184, if(B >= 94, 94, if(B >= 44, 44, if(B >= 21, 21, if(B >= 10, 10, 5))))))
+  byRate: if(nyq >= 260, 260, if(nyq >= 184, 184, if(nyq >= 94, 94, if(nyq >= 44, 44, if(nyq >= 21, 21, if(nyq >= 10, 10, 5))))))
+  pick: min(byNoise, byRate)
+require:
+  - B > 12
+  - abs(B - 21) > 2.5
+  - abs(B - 44) > 5
+  - abs(B - 94) > 10
+  - abs(B - 184) > 20
+  - abs(B - 260) > 28
+  - byNoise != byRate
+prompt: |
+  A rocket stands on its launch mount and sways a little in the wind, and you want its computer to show how far it's leaning, from the accelerometer. The computer reads the chip ${{fs}}$ times a second. Pumps are running nearby, and they shake the mount at all sorts of frequencies up to several hundred hertz.
+
+  The chip's noise density is ${{nd}}\,\mu g/\sqrt{\text{Hz}}$, and it has a low-pass filter of its own that can be set to
+
+  $$5,\ 10,\ 21,\ 44,\ 94,\ 184\ \text{or}\ 260\,\text{Hz}$$
+
+  Take the filter as passing everything below its setting and nothing above it. You'd like the display to follow the sway as quickly as it can. But the noise in a single reading of the lean mustn't be more than ${{th}}^\circ$ rms, and nothing false may show up in the data. Which setting do you choose, in Hz?
+answer: pick
+unit: Hz
+abs: 0.5
+hints:
+  - Near upright, how much does the sideways reading change for a lean of ${{th}}^\circ$?
+  - The noise puts one ceiling on the setting. The sample rate puts another.
+solution: |
+  Following quickly means a high setting, so look for what stops us from going up.
+
+  The noise is one thing. Near upright a small lean $\theta$ shows up as a sideways reading of $g\,\theta$, with $\theta$ in radians, so ${{th}}^\circ$ is worth ${{ng:4}}\,\mu g$. The noise is the density times the square root of the bandwidth, and that mustn't be more, so
+
+  $$B \le \left(\frac{ {{ng:4}} }{ {{nd}} }\right)^2 \approx {{B:3}}\,\text{Hz}$$
+
+  The sampling is the other. At ${{fs}}$ readings a second, anything the filter lets through above ${{nyq}}\,\text{Hz}$ comes out as a slow wobble that isn't there, and with the pumps running there's plenty up there to let through. So the setting has to stay below ${{nyq}}\,\text{Hz}$ as well.
+
+  The highest setting that satisfies both is **{{pick}} Hz**. A real filter doesn't cut off as sharply as this one, so if the sampling was what decided it, I'd read the chip faster.
 ```
 
 :::recap

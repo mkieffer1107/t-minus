@@ -2,18 +2,29 @@
 id: max-q
 title: Max-Q and the Ascent Environment
 summary: Why the push of the air on a launch vehicle peaks about a minute into flight, how to find the peak, and what vehicles do to limit it.
-minutes: 34
+minutes: 90
 prereqs:
   - aero-forces
   - newtons-laws
+  - delta-v-budgets
 exercises:
   - aero-forces
   - atmosphere
+  - newtons-laws
+  - delta-v-budgets
 objectives:
   - Explain why dynamic pressure rises, peaks and falls during ascent
-  - Estimate the altitude, time and size of Max-Q for a simple ascent
+  - Estimate the altitude and size of Max-Q for a simple ascent
   - Relate q·α to the sideways load on the airframe and explain load relief
   - Explain the throttle bucket and why it costs little
+practice:
+  - still-rising
+  - price-of-the-bucket
+  - gust-at-any-height
+  - loadrelief-self
+  - uprated-engines
+  - gauge-reading
+  - wind-this-morning
 terms:
   - max-q
   - angle-of-attack
@@ -47,7 +58,19 @@ $$\rho = \rho_0\,e^{-h/H}$$
 with $\rho_0$ the density at sea level and $H$ the scale height, 6 to 8.5 km on Earth. Neither assumption is right for a real launcher, and in the next section we'll drop the first one.
 
 :::think
-At constant acceleration from rest, the speed is $v = at$ and the height is $h = \tfrac12 a t^2$. Get rid of the time between those two, so that you have $v^2$ in terms of $h$. Then write $q$ as a function of altitude alone, and find the altitude where it's largest. Does that altitude depend on $a$?
+At constant acceleration from rest, the speed is $v = at$ and the height is $h = \tfrac12 a t^2$. Get rid of the time between those two, so that you have $v^2$ in terms of $h$, and write $q$ as a function of altitude alone.
+
+```formula
+lhs: q
+answer: rho0 * a * h * exp(-h / H)
+vars: [rho0, a, h, H]
+symbols: {rho0: \rho_0}
+catch:
+  - answer: rho0 * a * h
+    say: The speed is right. But the air at height h isn't as dense as the air at the ground.
+  - answer: rho0 * a * h * exp(-h / H) / 2
+    say: Look at the speed squared again. How many times a times h is it?
+```
 
 ---
 
@@ -58,8 +81,26 @@ $$v^2 = 2ah$$
 The square of the speed grows in step with the height climbed. Now put that, and the density, into $q = \tfrac12\rho v^2$:
 
 $$q(h) = \tfrac12\,\rho_0 e^{-h/H}\,(2ah) = \rho_0\,a\,h\,e^{-h/H}$$
+:::
 
-Look at the shape of this. It's $h$, a straight line going up, multiplied by $e^{-h/H}$, an exponential coming down. At the bottom the line wins, at the top the exponential wins, just as we guessed.
+Look at the shape of this. It's $h$, a straight line going up, multiplied by $e^{-h/H}$, an exponential coming down. At the bottom the line wins, at the top the exponential wins, just as we guessed. Somewhere between them is the top of the curve.
+
+:::think
+At what altitude is $q$ largest? Before you work it out, guess whether a rocket that accelerates harder meets its peak higher up or lower down.
+
+```formula
+lhs: h
+answer: H
+vars: [H, a, rho0]
+symbols: {rho0: \rho_0}
+catch:
+  - answer: 1 / H
+    say: The units have gone wrong. You want a height.
+  - answer: 2 * H
+    say: That's the answer if the speed grows in step with the height. Here it's the square of the speed that does.
+```
+
+---
 
 To find the peak we differentiate with respect to $h$ and set the slope to zero. It's a product, so we differentiate each factor in turn. The derivative of $h$ is 1, which leaves $e^{-h/H}$. The derivative of $e^{-h/H}$ is $-\tfrac1H e^{-h/H}$, which leaves $-\tfrac hH e^{-h/H}$. Add the two and take out the exponential:
 
@@ -68,7 +109,7 @@ $$\frac{dq}{dh} = \rho_0 a\,e^{-h/H}\left(1 - \frac{h}{H}\right) = 0$$
 The exponential is never zero, so the slope can only vanish where the bracket does, at $h = H$. The peak is at **one scale height**, and the acceleration isn't in the answer at all.
 :::
 
-That last part is odd enough to stop on. A rocket that leaps off the pad and one that crawls off it both meet their worst air at the same altitude. You can see why from $q(h) = \rho_0\,a\,h\,e^{-h/H}$. The acceleration sits out in front, multiplying the whole curve. Double $a$ and the curve is twice as tall at every height, but its top is still in the same place.
+The acceleration dropping out is odd enough to stop on. A rocket that leaps off the pad and one that crawls off it both meet their worst air at the same altitude. You can see why from $q(h) = \rho_0\,a\,h\,e^{-h/H}$. The acceleration sits out in front, multiplying the whole curve. Double $a$ and the curve is twice as tall at every height, but its top is still in the same place.
 
 How tall it is does depend on $a$. Put $h = H$ back into $q(h)$. The exponential becomes $e^{-1}$, and
 
@@ -141,13 +182,62 @@ solution: |
 ```
 
 ```problem
+id: uprated-engines
+level: 3
+params:
+  tw: {range: [1.25, 1.5], step: 0.05}
+  x: {range: [3, 8], step: 1}
+  q1: {range: [22, 28], step: 1}
+  qlim: {range: [27, 34], step: 1}
+derived:
+  a1: tw - 1
+  f: 1 + x / 100
+  tw2: tw * (1 + x / 100)
+  a2: tw2 - 1
+  r: a2 / a1
+  q2: q1 * r
+  margin: qlim - q2
+  pct: 100 * (r - 1)
+  win: abs(margin)
+  room: qlim - q1
+require: [win > 0.8, room >= 4]
+prompt: |
+  A launcher leaves the pad with ${{tw}}$ times its own weight in thrust, and on its flights so far the dynamic pressure has peaked at ${{q1}}\,\text{kPa}$. Its structure has been tested to ${{qlim}}\,\text{kPa}$. The engine group now offers ${{x}}\%$ more thrust from the same engines, and everything else about the rocket would stay as it is.
+
+  Nobody has rerun the trajectory yet. Estimate how far below the tested value the new peak would be, in kilopascals, and make it negative if it would be above. Treat the climb as vertical, with no throttling and a constant acceleration, the one the rocket has as it leaves the pad. (That model puts the peak itself too low, as we'll see in the next section, so use it for the change and not for the value.)
+answer: margin
+unit: kPa
+abs: 0.4
+hints:
+  - What is the peak dynamic pressure proportional to, in the constant-acceleration model?
+  - The thrust isn't the acceleration. Part of it only holds the rocket up, as in [Newton's laws](lesson:newtons-laws).
+solution: |
+  In the constant-acceleration model the peak is $\rho_0 aH/e$. The air hasn't changed, so the peak goes up by the same factor as the acceleration, and that's the thing to find.
+
+  Thrust equal to one weight only holds the rocket up. What's left over accelerates it, so in units of $g_0$ the acceleration is now ${{tw}} - 1 = {{a1}}$. With ${{x}}\%$ more thrust it would be
+
+  $${{tw}} \times {{f}} - 1 = {{a2:4}}$$
+
+  so the new peak is
+
+  $$q_{\max} = {{q1}} \times \frac{ {{a2:4}} }{ {{a1}} } \approx {{q2:3}}\,\text{kPa}$$
+
+  which leaves ${{margin:.1f}}\,\text{kPa}$. Notice that ${{x}}\%$ more thrust gave ${{pct:.0f}}\%$ more load, because all of the extra thrust goes into accelerating. A real rocket is accelerating harder than this by the time it gets to Max-Q, so the same extra thrust is a smaller share there, and this estimate is on the cautious side. If there's no room for the increase, the engines can still be used, as long as they're turned down on the way through the thick air.
+```
+
+```problem
 id: maxq-expression
 type: expression
 level: 2
 vars: {rho0: [1, 1.3], a: [2, 12], H: [6000, 9000]}
+symbols: {rho0: \rho_0}
+lhs: q_{\max}
 prompt: |
-  A rocket climbs straight up at constant acceleration. Give its peak dynamic pressure in terms of the sea-level density `rho0`, the acceleration `a` and the scale height `H`.
+  A rocket climbs straight up at constant acceleration. Give its peak dynamic pressure in terms of the sea-level density $\rho_0$, the acceleration $a$ and the scale height $H$.
 answer: rho0 * a * H / exp(1)
+catch:
+  - {answer: rho0 * a * H, say: "That leaves the air as dense as it was on the ground. What does the exponential come to at the peak?"}
+  - {answer: rho0 * a * H / (2 * exp(1)), say: "Look at the speed squared again. There's a 2 in it that cancels the one half."}
 answerTex: \rho_0\,a\,H/e
 hints:
   - Write $q$ as a function of altitude using $v^2 = 2ah$, then set $dq/dh = 0$.
@@ -167,9 +257,28 @@ Here a logarithm saves some work. Since $\ln q$ goes up whenever $q$ goes up, th
 
 $$\ln q = \ln\tfrac12\rho_0 - \frac{h}{H} + 2\ln v$$
 
-Now take the time derivative, one term at a time. The first term is a constant and drops out. The derivative of $-h/H$ is $-\dot h/H$, which is $-v/H$. The derivative of $2\ln v$ is $2\dot v/v$, which is $2a/v$. So
+:::think
+Take the time derivative, and use $\dot h = v$ and $\dot v = a$ so that nothing with a dot is left.
+
+```formula
+lhs: \frac{d\ln q}{dt}
+answer: 2 * a / v - v / H
+vars: [a, v, H]
+catch:
+  - answer: a / v - v / H
+    say: Nearly. What did the 2 in front of the logarithm do?
+  - answer: 2 / v - v / H
+    say: The speed changes with time too, so its logarithm needs the chain rule.
+  - answer: 2 * a / v + v / H
+    say: Check the sign of the density's part. Does thinning air push q up or down?
+```
+
+---
+
+One term at a time. The first term is a constant and drops out. The derivative of $-h/H$ is $-\dot h/H$, which is $-v/H$. The derivative of $2\ln v$ is $2\dot v/v$, which is $2a/v$. So
 
 $$\frac{d\ln q}{dt} = -\frac{v}{H} + \frac{2a}{v}$$
+:::
 
 I like this line more than the answer it leads to, because you can read each piece. A derivative of a logarithm is a fractional rate of change, so much percent per second. The first term, $v/H$, is how fast the density is falling, as a fraction of itself: the rocket climbs $v$ meters each second and the air thins by a factor of $e$ every $H$ meters. The second, $2a/v$, is how fast $v^2$ is growing, as a fraction of itself. While the growth is ahead, $q$ rises. When the thinning overtakes it, $q$ falls. At the peak they're equal, $v/H = 2a/v$, and multiplying both sides by $vH$ gives
 
@@ -200,6 +309,45 @@ $$q = \tfrac12 \times 0.31 \times 460^2 \approx 33{,}000\,\text{Pa} = 33\,\text{
 which is inside the published range. The speed of sound at that altitude is about $295\,\text{m/s}$, so 460 m/s is Mach 1.56, and the vehicle is well past the speed of sound.
 
 I should say what's still wrong. A real ascent doesn't go straight up. It pitches over toward the horizontal, so $v$ and $h$ aren't related the way they are in a vertical climb, and the numbers shift. The structure of the result survives, though: $q$ peaks where the growth of $v^2$ and the thinning of the air balance.
+
+```problem
+id: still-rising
+level: 1
+params:
+  v: {range: [280, 500], step: 10}
+  a: {range: [7, 13], step: 0.5}
+  Hkm: {choice: [7, 7.5, 8]}
+derived:
+  Hm: Hkm * 1000
+  g1: 200 * a / v
+  g2: 100 * v / Hm
+  net: g1 - g2
+  win: abs(net)
+require: [win > 0.7, win < 3.5]
+prompt: |
+  This one is half done, and you finish it.
+
+  A rocket is climbing straight up at ${{v}}\,\text{m/s}$ and gaining speed at ${{a}}\,\text{m/s}^2$. The scale height is ${{Hkm}}\,\text{km}$. Is Max-Q still ahead of it, or already behind?
+
+  **First,** the growing speed pushes $q$ up. It makes $v^2$ grow by the fraction $2a/v$ each second:
+
+  $$\frac{2 \times {{a}} }{ {{v}} } \approx {{g1:3}}\,\%\ \text{per second}$$
+
+  **Second,** the thinning air pulls $q$ down. Work out by what percentage the density falls each second at this speed.
+
+  **Third,** put the two together. By how many percent per second is $q$ changing? Make it negative if $q$ is falling.
+answer: net
+unit: "% per second"
+abs: 0.3
+hints:
+  - In one second the rocket climbs $v$ meters, and the air thins by a factor of $e$ every $H$ meters.
+solution: |
+  In one second the rocket climbs ${{v}}\,\text{m}$, which is this fraction of a scale height, and the density falls by the same fraction:
+
+  $$\frac{v}{H} = \frac{ {{v}} }{ {{Hm}} } \approx {{g2:3}}\,\%\ \text{per second}$$
+
+  So $q$ is changing by ${{g1:3}} - {{g2:3}} \approx {{net:.1f}}$ percent each second. While that's positive, Max-Q is still ahead. Once it's negative the peak has gone by. Nobody needed to know $q$ itself, or the height, to tell.
+```
 
 ```problem
 id: accel-at-maxq
@@ -288,6 +436,123 @@ solution: |
   $$N = 2 \times {{alpha}} \times {{q:int}} \times {{A:5}} \approx {{Nn:3}}\,\text{N} = {{N:3}}\,\text{kN}$$
 ```
 
+```problem
+id: gust-at-any-height
+level: 3
+params:
+  a: {range: [3, 6], step: 0.5}
+  Hkm: {choice: [7, 7.5, 8]}
+  w: {range: [15, 40], step: 5}
+  d: {choice: [3.0, 3.66, 5.2]}
+derived:
+  Hm: 1000 * Hkm
+  hk: Hkm / 2
+  v: sqrt(a * Hm)
+  rho: 1.225 * exp(-0.5)
+  A: pi * d^2 / 4
+  Nn: rho * v * w * A
+  N: Nn / 1000
+  vq: sqrt(2 * a * Hm)
+  Nq: 1.225 * exp(-1) * vq * w * A / 1000
+prompt: |
+  The lesson says to worry about crosswinds at Max-Q. Let's see how good that advice is. A rocket climbs straight up at speed $v$, through air of density $\rho$, and a wind $w$ blows across its path.
+steps:
+  - ask: |
+      Write the sideways force $N$ in terms of the slope $C_{N\alpha}$, the reference area $A$, and $\rho$, $v$ and $w$. The wind is small beside the rocket's speed.
+    lhs: N
+    answer: C * rho * v * w * A / 2
+    vars: [C, rho, v, w, A]
+    symbols: {C: "C_{N\\alpha}", rho: \rho}
+    catch:
+      - {answer: C * rho * v^2 * w * A / 2, say: "Check the angle. It isn't w, and it has no units."}
+      - {answer: C * rho * v * w * A, say: "What happened to the one half in the dynamic pressure?"}
+    hints:
+      - The wind tilts the air that meets the rocket by an angle of about $w/v$.
+    solution: |
+      The force is $N = C_{N\alpha}\,\alpha\,q\,A$. Put in $\alpha = w/v$ and $q = \tfrac12\rho v^2$, and one factor of $v$ cancels:
+
+      $$N = C_{N\alpha}\,\frac{w}{v}\,\tfrac12\rho v^2 A = \tfrac12\,C_{N\alpha}\,\rho\,v\,w\,A$$
+
+      A faster rocket meets a given wind at a smaller angle, so the force grows only as the speed, and not as its square.
+  - ask: |
+      Now let the wind blow equally hard at every height, let the rocket climb from rest at a constant acceleration $a$, and take $\rho = \rho_0\,e^{-h/H}$. At what height is the sideways force greatest?
+    lhs: h
+    answer: H / 2
+    vars: [H, a, w]
+    catch:
+      - {answer: H, say: "That's where q is largest. Look at your formula: is the force proportional to q?"}
+      - {answer: 2 * H, say: "Upside down somewhere. The square root of h has a half in its derivative."}
+    hints:
+      - For this climb $v = \sqrt{2ah}$, so which function of $h$ has to be made as large as possible?
+      - The logarithm of the force has its peak in the same place, and it's easier to differentiate.
+    solution: |
+      The wind is the same everywhere, so the force goes as $\rho v$. With $v = \sqrt{2ah}$ that's $e^{-h/H}\sqrt h$ times a constant. Take the logarithm, $-h/H + \tfrac12\ln h$, and set its slope to zero:
+
+      $$-\frac1H + \frac{1}{2h} = 0 \quad\Longrightarrow\quad h = \frac H2$$
+
+      That's half as high as Max-Q.
+  - ask: |
+      A launcher ${{d}}\,\text{m}$ across climbs at ${{a}}\,\text{m/s}^2$ through a steady ${{w}}\,\text{m/s}$ wind. Take $H = {{Hkm}}\,\text{km}$, $\rho_0 = 1.225\,\text{kg/m}^3$, and $C_{N\alpha} = 2$ per radian on the body's cross-section. How large does the sideways force get?
+    answer: N
+    unit: kN
+    tolerance: 0.03
+    solution: |
+      The worst is at $h = H/2 = {{hk}}\,\text{km}$. The speed there is $v = \sqrt{2ah} = \sqrt{ {{a}} \times {{Hm}} } \approx {{v:4}}\,\text{m/s}$, the density is $1.225 \times e^{-1/2} \approx {{rho:3}}\,\text{kg/m}^3$, and the cross-section is ${{A:4}}\,\text{m}^2$. With a slope of 2 the half cancels:
+
+      $$N = {{rho:3}} \times {{v:4}} \times {{w}} \times {{A:4}} \approx {{Nn:3}}\,\text{N}$$
+
+      or ${{N:3}}\,\text{kN}$. At Max-Q, one scale height up, the same wind gives ${{Nq:3}}\,\text{kN}$. So in a steady wind the worst sideways force comes well before Max-Q. The reason engineers still look at 10 to 12 km is that the wind isn't the same at every height, and that's where the jet stream is.
+```
+
+```problem
+id: gauge-reading
+level: 3
+cases:
+  - {err: 0, off: 0, verdict: "So the wind accounts for the whole reading, to within what these gauges can tell, and the steering was fine. If the load was a surprise, the forecast was wrong, and not the rocket."}
+  - {err: 0, off: 0, verdict: "So the wind accounts for the whole reading, to within what these gauges can tell, and the steering was fine. If the load was a surprise, the forecast was wrong, and not the rocket."}
+  - {err: 1.3, off: 1, verdict: "The wind can't do that, so the rocket itself was pointing away from its path. I'd compare the attitude it was told to hold with the attitude it had."}
+  - {err: 2, off: 1, verdict: "The wind can't do that, so the rocket itself was pointing away from its path. I'd compare the attitude it was told to hold with the attitude it had."}
+  - {err: 2.6, off: 1, verdict: "The wind can't do that, so the rocket itself was pointing away from its path. I'd compare the attitude it was told to hold with the attitude it had."}
+params:
+  v: {range: [420, 500], step: 10}
+  rho: {range: [0.28, 0.34], step: 0.01}
+  w: {range: [12, 30], step: 2}
+  l: {range: [12, 18], step: 1}
+  d: {choice: [3.0, 3.66]}
+derived:
+  q: 0.5 * rho * v^2
+  A: pi * d^2 / 4
+  aw: deg(w / v)
+  M: round(2 * rad(aw + err) * q * A * l / 1000)
+  Nk: M / l
+  arad: 1000 * Nk / (2 * q * A)
+  adeg: deg(arad)
+  raw: adeg - aw
+  left: off * raw
+prompt: |
+  A launcher came through Max-Q in one piece, but the strain gauges around one section of its body recorded a bending moment of ${{M}}\,\text{kN·m}$, more than anybody had expected. At that moment it was doing ${{v}}\,\text{m/s}$ through air of ${{rho}}\,\text{kg/m}^3$, and a balloon sent up an hour later measured a crosswind of ${{w}}\,\text{m/s}$ at that height. The vehicle is ${{d}}\,\text{m}$ across. In the wind tunnel its normal-force slope was 2 per radian on that cross-section, with the force acting ${{l}}\,\text{m}$ ahead of the gauges.
+
+  The rocket was meant to be pointing exactly along its path. One group blames the wind. The other thinks the steering was off, tilting the nose further from the airflow than the wind did. How many degrees of the angle of attack does the wind leave unexplained? If the wind explains the reading, answer 0.
+answer: left
+unit: degrees
+abs: 0.3
+hints:
+  - Work backward from the gauges. What sideways force makes that bending moment?
+  - The force tells you the whole angle of attack. The wind triangle tells you the wind's share of it.
+solution: |
+  The two groups disagree about an angle, and nobody measured it. But the gauges did measure what it caused, so we can work backward. A moment of ${{M}}\,\text{kN·m}$ from a force ${{l}}\,\text{m}$ away means a sideways force of
+
+  $$N = \frac{ {{M}} }{ {{l}} } \approx {{Nk:3}}\,\text{kN}$$
+
+  The dynamic pressure was $q = \tfrac12 \times {{rho}} \times {{v}}^2 \approx {{q:3}}\,\text{Pa}$ and the cross-section is ${{A:4}}\,\text{m}^2$. Turn $N = C_{N\alpha}\,\alpha\,q\,A$ around, with $N$ in newtons:
+
+  $$\alpha = \frac{N}{C_{N\alpha}\,q\,A} \approx {{arad:3}}\,\text{rad} \approx {{adeg:.1f}}^\circ$$
+
+  That's the angle the air really met the rocket at. The wind's share is $w/v = {{w}}/{{v}}$ of a radian, or ${{aw:.1f}}^\circ$, and what's left is about ${{left:.1f}}^\circ$. {{verdict}}
+
+  The gauges alone can't separate the two causes, because the airframe only feels the total. It takes the balloon as well.
+```
+
 ## Relieving the load
 
 Nobody can switch off the jet stream. But the load is $q\,\alpha$, and the vehicle has some say over both factors. There are three things it can do.
@@ -303,6 +568,80 @@ Throttling isn't free either. The vehicle takes a little longer to reach orbit, 
 :::
 
 Max-Q isn't the only hard moment in this part of the flight, and its neighbor comes very close to it. Around the speed of sound, from about Mach 0.8 to 1.2, the vehicle is in the [[transonic|transonic]] range, where shock waves form on the body and shift about. The drag coefficient climbs steeply, the flow is unsteady, and the airframe shakes. Why it does all that is the subject of [the next lesson](lesson:supersonic-shocks). The Falcon 9 goes through Mach 1 shortly before Max-Q, so the buffeting and the peak pressure arrive within seconds of each other.
+
+```problem
+id: price-of-the-bucket
+level: 2
+params:
+  k: {range: [65, 85], step: 5}
+  tau: {range: [20, 36], step: 2}
+  gam: {range: [20, 40], step: 5}
+  F: {choice: [3800, 7600]}
+derived:
+  held: 1 - k / 100
+  extra: held * tau
+  loss: extra * 9.81 * sind(gam)
+prompt: |
+  A first stage lifts off with ${{F}}\,\text{kN}$ of thrust, and to get through Max-Q its engines run at ${{k}}\%$ of full thrust for ${{tau}}\,\text{s}$. The propellant they don't use in that time stays in the tanks, and gets burned at full thrust at the end of the stage's burn, when the rocket is climbing at ${{gam}}^\circ$ above the horizontal.
+
+  The performance group wants to know roughly how much $\Delta v$ this costs. What would you tell them? Leave out the drag, and take $g = 9.81\,\text{m/s}^2$.
+answer: loss
+unit: m/s
+tolerance: 0.03
+hints:
+  - The propellant all gets burned either way, so what's different about the two flights?
+  - The engines have to run longer, and for each of those seconds gravity takes something, as in [Δv budgets](lesson:delta-v-budgets). How much of $g$ points back along the path?
+solution: |
+  The same propellant leaves at the same exhaust speed, so the rocket equation gives the same ideal $\Delta v$ with the bucket or without it. What changes is how long the burn lasts, and gravity charges by the second.
+
+  While they were turned down, the engines held back a fraction ${{held:.2f}}$ of their full flow for ${{tau}}\,\text{s}$. To burn that at full thrust takes another ${{held:.2f}} \times {{tau}} = {{extra}}\,\text{s}$ at the end. By then the path is tilted over, and only the part of gravity that points back along it takes speed away, $g\sin {{gam}}^\circ$:
+
+  $$ {{extra}} \times 9.81 \times \sin {{gam}}^\circ \approx {{loss:3}}\,\text{m/s}$$
+
+  The size of the engines didn't matter. Out of roughly $9{,}400\,\text{m/s}$ this is well under one percent. Had the rocket still been going straight up at the end, it would have cost ${{extra}} \times 9.81$, so it also helps that the propellant is burned late.
+```
+
+```problem
+id: wind-this-morning
+level: 3
+params:
+  v: {range: [380, 460], step: 10}
+  rho: {range: [0.34, 0.38], step: 0.01}
+  w0: {range: [20, 45], step: 5}
+  dw: {choice: [-22, -16, -12, -8, 8, 12, 16, 22]}
+  wg: {range: [6, 10], step: 1}
+  lim: {range: [90, 130], step: 5}
+derived:
+  w1: w0 + dw
+  gap: abs(dw)
+  wr: gap + wg
+  q: 0.5 * rho * v^2 / 1000
+  al: deg(wr / v)
+  qa: q * al
+  margin: lim - qa
+  win: abs(margin)
+require: [win > 5, win < 60, w1 > 5]
+prompt: |
+  It's the morning of a launch. Last night's forecast had a steady ${{w0}}\,\text{m/s}$ wind at $11\,\text{km}$, and the steering program in the rocket was written for it, so that in that wind it would fly with its nose exactly into the airflow. The balloon that has just come back found ${{w1}}\,\text{m/s}$ from the same direction, with gusts of up to ${{wg}}\,\text{m/s}$ either way on top. There's no time to load a new program.
+
+  At $11\,\text{km}$ the rocket will be doing ${{v}}\,\text{m/s}$ through air of ${{rho}}\,\text{kg/m}^3$. Its structure is good for a $q\alpha$ of ${{lim}}\,\text{kPa·degrees}$. How much of that is left in the worst case? Make it negative if you'd have to call the launch off.
+answer: margin
+unit: kPa·degrees
+abs: 3
+hints:
+  - The program already allows for some of the wind. How much wind is left over to make an angle of attack?
+  - The angle is the leftover wind over the rocket's speed, in radians. The limit is stated in degrees.
+solution: |
+  What matters is the wind the rocket hasn't allowed for. The program expects ${{w0}}\,\text{m/s}$ and will get ${{w1}}$, so it's wrong by ${{gap}}\,\text{m/s}$. It doesn't help if the real wind is the weaker one, because then the nose is leaning into a wind that isn't there. A gust in the bad direction adds ${{wg}}$ more, which makes ${{wr}}\,\text{m/s}$ across the rocket's path:
+
+  $$\alpha \approx \frac{ {{wr}} }{ {{v}} }\,\text{rad} \approx {{al:3}}^\circ$$
+
+  The dynamic pressure is $\tfrac12 \times {{rho}} \times {{v}}^2$ pascals, or ${{q:3}}\,\text{kPa}$, so
+
+  $$q\alpha \approx {{q:3}} \times {{al:3}} \approx {{qa:3}}\,\text{kPa·degrees}$$
+
+  against a limit of ${{lim}}$, which leaves about ${{margin:.0f}}$. If that's negative I'd wait. There may be a way to fly by throttling deeper or by letting the vehicle turn into the wind, but both of those are changes to the flight, and somebody has to check them before they're used.
+```
 
 ```problem
 id: design-limit
@@ -336,7 +675,7 @@ type: self
 level: 2
 prompts:
   - |
-    A launch team sees that a strong jet stream is forecast at 11 km on launch day. Describe two things they might do in the flight software or the trajectory to protect the vehicle, and say what each one costs.
+    A launch team sees that a strong jet stream is forecast at 11 km on launch day. Describe two things they might do in the flight software or the trajectory to protect the vehicle, say what each one costs, and say which you'd do first.
   - |
     Explain, in four or five sentences, why a launcher is throttled down near Max-Q even though that makes the ascent take a little longer.
 rubric:
@@ -347,6 +686,8 @@ solution: |
   The sideways load is proportional to $q\alpha$, so the aim is to bring down $q$ or $\alpha$ at the moment the other one is large. Throttling down near Max-Q goes after $q$. It lowers the acceleration, and in the simple model the peak $q$ is proportional to the acceleration, so the peak comes down with it. It costs some tens of m/s of extra gravity loss. That's small beside the mass saved by a structure that doesn't have to survive the higher load.
 
   Two other measures go after $\alpha$. One is to bias the steering program using the balloon wind data. That keeps $\alpha$ small, though it may cost some trajectory accuracy. The other is load relief, where the vehicle steers partly into the relative wind. That cuts the bending moment, and the price is that the vehicle drifts off its planned path.
+
+  I'd bias the steering first. The balloon has measured that wind, and allowing for it costs almost nothing. Then I'd keep the throttle and the load relief for the gusts the balloon didn't see.
 ```
 
 :::recap

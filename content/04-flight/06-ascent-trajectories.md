@@ -2,19 +2,30 @@
 id: ascent-trajectories
 title: Ascent Trajectories and the Gravity Turn
 summary: Why a rocket leans over soon after liftoff, the equations of motion for the ascent, and the gravity turn, in which gravity does the steering.
-minutes: 40
+minutes: 90
 prereqs:
   - max-q
   - delta-v-budgets
   - numerical-integration
 exercises:
   - delta-v-budgets
+  - numerical-integration
   - newtons-laws
+  - vectors-kinematics
+  - max-q
 objectives:
-  - Write the planar equations of motion for a point-mass rocket (speed and flight-path angle)
-  - Explain how a small pitch-over grows into a full gravity turn at zero angle of attack
-  - Explain the trade between gravity loss and drag loss in shaping the ascent
-  - Describe a typical ascent timeline with numbers
+  - Derive the planar equations of motion for a point-mass rocket (speed and flight-path angle), and step them forward in time
+  - Explain how a small pitch-over grows into a full gravity turn at zero angle of attack, and work back from a flight record to the kick that made it
+  - Choose between ascents by weighing gravity loss, drag loss and the load on the structure
+  - Read a typical ascent from its numbers, and work out what the loads are and where the stage would come down
+practice:
+  - one-step-by-hand
+  - hold-level
+  - webcast-numbers
+  - kick-from-tilt
+  - which-profile
+  - upper-stage-silent
+  - trajectory-self
 terms:
   - gravity-turn
   - pitch-over
@@ -36,11 +47,35 @@ For the direction we use the [[flight-path-angle]], $\gamma$, which is the angle
 
 Now the forces. I'll assume the thrust points along the velocity, which is to say the rocket flies at zero angle of attack, nose first into the oncoming air. We'll see later in the lesson why that's the case to care about. Then three forces act on the rocket: the thrust $F$ pushing it forward along its path, the drag $D$ pulling it back along its path, and the weight $mg$ pulling it toward the center of the Earth.
 
-Thrust and drag already lie along the path. Gravity doesn't, so let's split it into a part along the velocity and a part across it. The part along the path is $g\sin\gamma$, and it points backward. You can check that on the two cases we know. Going straight up, $\sin 90^\circ = 1$ and all of gravity is pulling against the motion. In level flight, $\sin 0 = 0$ and none of it is.
+Thrust and drag already lie along the path. Gravity doesn't, so it has to be split into a part along the velocity and a part across it. Only the first of those can change the speed.
+
+:::think
+Write the rate at which the rocket's speed changes, in terms of $F$, $D$, $m$, $g$ and $\gamma$. Try your answer on the two cases you already know, straight up and level.
+
+```formula
+lhs: \dot v
+answer: (F - D) / m - g * sin(gam)
+vars: [F, D, m, g, gam]
+symbols: {gam: \gamma}
+catch:
+  - answer: (F - D) / m - g * cos(gam)
+    say: Try it straight up, at 90 degrees. Your gravity term vanishes, just when the rocket is climbing dead against gravity.
+  - answer: (F - D) / m - g
+    say: That's right for a rocket going straight up. What about one flying level?
+  - answer: (F - D) / m
+    say: Thrust and drag are there. The weight has a part along the path too.
+  - answer: (F - D) / m + g * sin(gam)
+    say: Check the sign. Does gravity help a climbing rocket or hold it back?
+```
+
+---
+
+The part of gravity along the path is $g\sin\gamma$, and it points backward. You can check that on the two cases we know. Going straight up, $\sin 90^\circ = 1$ and all of gravity is pulling against the motion. In level flight, $\sin 0 = 0$ and none of it is.
 
 So Newton's second law along the path is $m\dot v = F - D - mg\sin\gamma$, and dividing by the mass,
 
 $$\dot v = \frac{F - D}{m} - g\sin\gamma$$
+:::
 
 Said in words, the rocket gains speed at the rate the thrust gives it, less what drag takes away, less the part of gravity that points against the motion. That last term is what the [[gravity-loss]] of [the Δv-budget lesson](lesson:delta-v-budgets) is made of. It's at its largest when the rocket climbs vertically, and it's zero when the rocket flies level.
 
@@ -53,7 +88,19 @@ How fast does it bend? We've had the answer since circular motion, and we only n
 So in a fixed frame, the velocity's direction turns downward at $g\cos\gamma/v$. That isn't quite the rate of change of $\gamma$, though, and the reason is easy to miss. We measure $\gamma$ from the *local horizontal*, and the local horizontal isn't a fixed direction. It turns as the rocket moves around the curve of the Earth.
 
 :::think
-Call the direction of the velocity in a fixed (inertial) frame $\theta$. Gravity is the only force across the path, so $\dot\theta = -g\cos\gamma/v$. But $\gamma$ is measured from the local horizontal, and the Earth is round. In a short time $dt$ the rocket moves $v\cos\gamma\,dt$ horizontally, which carries it through an angle $v\cos\gamma\,dt/r$ around the center of the Earth, and the local horizontal rotates through that same angle. Does that rotation make $\gamma$ larger or smaller than $\theta$ alone would suggest? Write $\dot\gamma$.
+Call the direction of the velocity in a fixed (inertial) frame $\theta$. Gravity is the only force across the path, so $\dot\theta = -g\cos\gamma/v$. But $\gamma$ is measured from the local horizontal, and the Earth is round. In a short time $dt$ the rocket moves $v\cos\gamma\,dt$ horizontally, which carries it through an angle $v\cos\gamma\,dt/r$ around the center of the Earth, and the local horizontal rotates through that same angle. Does that rotation make $\gamma$ larger or smaller than $\theta$ alone would suggest? Decide that first, and then write $\dot\gamma$ with both effects in it.
+
+```formula
+lhs: \dot\gamma
+answer: -g * cos(gam) / v + v * cos(gam) / r
+vars: [g, v, r, gam]
+symbols: {gam: \gamma}
+catch:
+  - answer: -g * cos(gam) / v - v * cos(gam) / r
+    say: Check the sign of the horizon's part. Switch gravity off and let the rocket fly in a straight line. Does the ground come up to meet it or fall away?
+  - answer: -g * cos(gam) / v
+    say: That's the turning of the velocity in a fixed frame. The horizontal you measure from is turning as well.
+```
 
 ---
 
@@ -124,7 +171,12 @@ type: expression
 level: 1
 vars: {g: [5, 10], gam: [0.2, 1.4], v: [50, 3000]}
 prompt: |
-  Neglect the curvature of the Earth (the $v^2/r$ term) and write the rate of change of the flight-path angle, in rad/s, for a vehicle whose thrust points along its velocity. Use `g`, `gam` for the angle in radians, and `v`.
+  Neglect the curvature of the Earth (the $v^2/r$ term) and write the rate of change of the flight-path angle, in rad/s, for a vehicle whose thrust points along its velocity.
+lhs: \dot\gamma
+symbols: {gam: \gamma}
+catch:
+  - {answer: g * cos(gam) / v, say: "Check the sign. Is the path bending up or down?"}
+  - {answer: -g * sin(gam) / v, say: "Try it straight up. Gravity is then along the path, and it can't bend it."}
 answer: -g * cos(gam) / v
 answerTex: -\frac{g\cos\gamma}{v}
 hint: Start from $v\dot\gamma = -(g - v^2/r)\cos\gamma$ and drop the $v^2/r$ term.
@@ -162,6 +214,169 @@ solution: |
   That comes out in radians per second. In degrees per second it's ${{rate:3}}^\circ/\text{s}$.
 ```
 
+```problem
+id: one-step-by-hand
+level: 2
+params:
+  v: {range: [300, 700], step: 20}
+  gam: {range: [48, 74], step: 2}
+  h: {range: [8, 20], step: 1}
+  F: {range: [7.2, 7.8], step: 0.1}
+  D: {choice: [0.1, 0.12, 0.14, 0.16]}
+  m: {range: [330, 420], step: 10}
+derived:
+  gs: 9.8 * sind(gam)
+  net: 1000 * (F - D) / m
+  vd: net - gs
+  v2: v + 10 * vd
+  h2: h + v * sind(gam) / 100
+  r: 6371000 + h * 1000
+  rad1: 9.8 / v - v / r
+  rate: rad1 * cosd(gam)
+  dg: deg(10 * rate)
+  g2: gam - dg
+prompt: |
+  This one is half done, and you finish it.
+
+  A flight simulator carries a rocket through its gravity turn in steps of $10\,\text{s}$, by Euler's method: work out every rate at the start of the step, and hold it for the whole step. At the start of one step the rocket is ${{h}}\,\text{km}$ up, moving at ${{v}}\,\text{m/s}$ on a path ${{gam}}^\circ$ above the horizontal. Its mass is ${{m}}\,\text{t}$, its thrust ${{F:.1f}}\,\text{MN}$ and its drag ${{D:.2f}}\,\text{MN}$. Take $g = 9.8\,\text{m/s}^2$ and $R = 6{,}371\,\text{km}$.
+
+  **First,** the speed. Thrust less drag gives ${{net}}\,\text{m/s}^2$ and gravity takes back $9.8 \times \sin {{gam}}^\circ \approx {{gs}}$, so $\dot v \approx {{vd}}\,\text{m/s}^2$, and after the step the speed is ${{v2:4}}\,\text{m/s}$.
+
+  **Second,** the height. It grows at $v\sin\gamma$, so after the step it's ${{h2:4}}\,\text{km}$.
+
+  **Third,** apart from the mass, one more number is needed before the next step can start. What is it at the end of this one?
+answer: g2
+unit: degrees
+abs: 0.2
+hints:
+  - The state is a speed, a height and a direction (and the mass, which the flow takes care of).
+  - The rate comes out in radians per second. Use the speed at the start of the step.
+solution: |
+  What's missing is the direction of the path. Its rate comes from the second ascent equation, with everything taken at the start of the step:
+
+  $$\dot\gamma = -\left(\frac{g}{v} - \frac{v}{r}\right)\cos\gamma = -\left(\frac{9.8}{ {{v}} } - \frac{ {{v}} }{ {{r}} }\right)\cos {{gam}}^\circ \approx -{{rate:3}}\,\text{rad/s}$$
+
+  Over $10\,\text{s}$, and in degrees, that's ${{dg:3}}^\circ$ downward, so the step ends at
+
+  $$\gamma = {{gam}}^\circ - {{dg:3}}^\circ \approx {{g2:3}}^\circ$$
+
+  A real simulator takes much shorter steps. The speed and the angle both changed a good deal during this one, and the turning rate depends on both, so holding it for ten seconds is crude.
+```
+
+```problem
+id: hold-level
+level: 3
+params:
+  v: {range: [4800, 6800], step: 100}
+  z: {choice: [160, 180, 200]}
+  F: {choice: [900, 940, 980]}
+  mt: {range: [50, 80], step: 5}
+derived:
+  r: (6371 + z) * 1000
+  g: 398600000000000 / r^2
+  cen: v^2 / r
+  need: g - cen
+  acc: F / mt
+  sn: need / acc
+  al: asind(sn)
+  cs: cosd(al)
+  pct: 100 * (1 - cs)
+prompt: |
+  An upper stage has reached the height of its orbit and is flying level, but it isn't yet going fast enough to stay there. For the rest of the burn the guidance wants the path to stay level. That means tilting the engine's thrust up from the direction of flight, by some angle $\alpha$. There's no air.
+steps:
+  - ask: |
+      The thrust is $F$, the mass $m$, the speed $v$ and the distance from the center of the Earth $r$. Find the sine of the angle that keeps the path level.
+    lhs: \sin\alpha
+    answer: m * (g - v^2 / r) / F
+    vars: {F: [900000, 1000000], m: [50000, 80000], g: [9, 9.4], v: [4800, 6800], r: [6500000, 6600000]}
+    catch:
+      - {answer: m * g / F, say: "That holds up the whole weight. Does a stage at nearly orbital speed need that?"}
+      - {answer: m * (v^2 / r - g) / F, say: "Check the sign. Below orbital speed, which way does the path want to bend?"}
+    hints:
+      - The path stays level if nothing is left over to bend it.
+      - The ascent equations had the thrust along the path. Now a part of it, $F\sin\alpha$, points across.
+    solution: |
+      In level flight the path bends down at the rate $v\dot\gamma = -(g - v^2/r)$, because gravity is stronger than the curve of the orbit needs. The upward part of the thrust adds $F\sin\alpha/m$ to the right-hand side. For $\dot\gamma = 0$ the two have to cancel:
+
+      $$\frac{F\sin\alpha}{m} = g - \frac{v^2}{r} \qquad\Longrightarrow\qquad \sin\alpha = \frac{m}{F}\left(g - \frac{v^2}{r}\right)$$
+  - ask: |
+      The stage is ${{z}}\,\text{km}$ up and moving at ${{v}}\,\text{m/s}$. Its mass is ${{mt}}\,\text{t}$ and its thrust ${{F}}\,\text{kN}$. What angle does it need now? Use $g = \mu/r^2$ with $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$, and $R = 6{,}371\,\text{km}$.
+    answer: al
+    unit: degrees
+    tolerance: 0.03
+    solution: |
+      At $r = 6{,}371 + {{z}}\,\text{km}$, gravity is $g = {{g}}\,\text{m/s}^2$ and $v^2/r = {{cen}}\,\text{m/s}^2$, which leaves ${{need:3}}\,\text{m/s}^2$ to be held up. The engine gives $F/m = {{F}}/{{mt}} \approx {{acc}}\,\text{m/s}^2$, so
+
+      $$\sin\alpha = \frac{ {{need:3}} }{ {{acc}} } \approx {{sn:3}} \qquad\Longrightarrow\qquad \alpha \approx {{al:3}}^\circ$$
+  - ask: |
+      Only the part of the thrust that points along the path adds speed. By what percentage is the stage gaining speed more slowly at this moment than it would with all of its thrust along the path?
+    answer: pct
+    unit: "%"
+    tolerance: 0.05
+    hints:
+      - How much of the thrust still points along the path?
+      - It's the steering loss of [the Δv-budget lesson](lesson:delta-v-budgets), at one instant.
+    solution: |
+      In level flight, with no air, nothing but the thrust changes the speed, and the part of it along the path is $F\cos\alpha$. So the fraction that goes missing is
+
+      $$1 - \cos {{al:3}}^\circ \approx {{pct:3}}\,\%$$
+
+      Much less than you'd guess from the angle, because the cosine is flat near zero. It gets better by itself, too. As the stage speeds up $v^2/r$ grows, and as it burns propellant $F/m$ grows, so the angle shrinks to nothing as the stage reaches orbital speed.
+```
+
+```problem
+id: webcast-numbers
+level: 3
+params:
+  vt: {range: [1450, 1850], step: 25}
+  at: {range: [17, 26], step: 1}
+  gt: {range: [34, 50], step: 2}
+  h1: {range: [44, 56], step: 1}
+  mp: {range: [3.5, 14], step: 0.5}
+derived:
+  k1: round(3.6 * vt)
+  k2: round(3.6 * (vt + 10 * at))
+  v1: k1 / 3.6
+  v2: k2 / 3.6
+  vm: (v1 + v2) / 2
+  h2: round(h1 + vm * 10 * sind(gt) / 1000, 1)
+  dh: h2 - h1
+  acc: (v2 - v1) / 10
+  hd: 100 * dh
+  sn: hd / vm
+  gp: 9.7 * sn
+  f: acc + gp
+  P: mp * f
+  naive: mp * acc
+prompt: |
+  During the webcast of a launch the screen shows these two lines, both while the first stage is burning steadily, well above the air:
+
+  | Time after liftoff | Speed | Altitude |
+  |:--:|:--:|:--:|
+  | 2 min 10 s | ${{k1}}\,\text{km/h}$ | ${{h1:.1f}}\,\text{km}$ |
+  | 2 min 20 s | ${{k2}}\,\text{km/h}$ | ${{h2:.1f}}\,\text{km}$ |
+
+  The satellite on top has a mass of ${{mp:.1f}}\,\text{t}$. On average over those ten seconds, how hard was its mounting pushing it along? (The thrust is along the velocity. Take $g = 9.7\,\text{m/s}^2$ at that height.)
+answer: P
+unit: kN
+tolerance: 0.03
+hints:
+  - The satellite gains speed at the same rate as the rocket. Is the mounting the only thing acting on it?
+  - The screen doesn't show the angle of the path. But it shows how fast the rocket climbs and how fast it moves.
+solution: |
+  Treat the satellite as its own little rocket. Its mounting pushes it along the path and gravity pulls it back, just as the thrust and gravity do for the whole vehicle, so for the satellite
+
+  $$\dot v = \frac{P}{m} - g\sin\gamma \qquad\Longrightarrow\qquad P = m\,(\dot v + g\sin\gamma)$$
+
+  The screen gives both unknowns. In meters per second the speeds are ${{v1:4}}$ and ${{v2:4}}$, so $\dot v \approx {{acc:3}}\,\text{m/s}^2$. And the rocket climbed ${{dh:.1f}}\,\text{km}$ in ten seconds, which is ${{hd:4}}\,\text{m/s}$, while moving at an average of ${{vm:4}}\,\text{m/s}$. Since $\dot h = v\sin\gamma$,
+
+  $$\sin\gamma \approx \frac{ {{hd:4}} }{ {{vm:4}} } \approx {{sn:3}}$$
+
+  $$P = {{mp:.1f}} \times ({{acc:3}} + 9.7 \times {{sn:3}}) \approx {{P:3}}\,\text{kN}$$
+
+  (Metric tons times meters per second squared come out in kilonewtons.) Leave gravity out and you'd get ${{naive:3}}\,\text{kN}$, which is too low, and a mounting designed for that would be too weak.
+```
+
 ## The gravity turn
 
 Early in the flight the rocket is nowhere near orbital speed, and the $v^2/r$ term hardly matters. At $500\,\text{m/s}$ it's $500^2/(6.4\times10^6) \approx 0.04\,\text{m/s}^2$, against a $g$ of 9.8. So for the first part of the ascent we can use the second equation in its flat-Earth form,
@@ -178,6 +393,20 @@ The tilt grows at a rate proportional to itself. So the balance is unstable, lik
 
 :::think
 The tilt grows at the fractional rate $g/v$, and $v$ is changing as the rocket speeds up. Suppose the rocket accelerates from rest at a roughly constant $a$, so that $v = at$, and gets its kick $\varepsilon_0$ at time $t_0$. Solve $\dot\varepsilon = (g/(at))\,\varepsilon$ for $\varepsilon(t)$.
+
+```formula
+lhs: \varepsilon
+answer: eps0 * (t / t0)^(g / a)
+vars: [eps0, t, t0, g, a]
+symbols: {eps0: \varepsilon_0, t0: t_0}
+catch:
+  - answer: eps0 * exp(g / (a * t) * (t - t0))
+    say: You've treated g/(at) as a constant, and it has t in it. Get all of the t's on one side before you integrate.
+  - answer: eps0 * (g / a) * ln(t / t0)
+    say: You're close. The left side integrates to a logarithm as well, and it has to be undone.
+  - answer: eps0 * (t / t0)^(a / g)
+    say: The exponent is upside down. A sluggish rocket spends longer at low speed, so should it turn faster or slower?
+```
 
 ---
 
@@ -218,6 +447,55 @@ solution: |
   $$\varepsilon = \varepsilon_0\,(t/t_0)^{g/a} = {{eps0}} \times {{ratio}}^{ {{p}} } \approx {{eps:3}}^\circ$$
 
   Don't push this law too far. It rests on the small-angle approximation, which holds only while $\varepsilon$ stays below about 20°.
+```
+
+```problem
+id: kick-from-tilt
+level: 3
+cases:
+  - {kk: 1.45, aa: 1, verdict: "So the rocket pitched over too far. The acceleration was the planned one, near enough, and the engines did their job. I'd look at whatever carries out the pitch-over: the command, the gimbal, or a gust at that moment."}
+  - {kk: 1.3, aa: 0.86, verdict: "So each group has half of it. The pitch-over was too big, and the acceleration fell short of the plan as well. I'd look at whatever carries out the pitch-over, and separately at the engines' thrust and the mass on the pad."}
+  - {kk: 1, aa: 0.78, verdict: "So the pitch-over was right, near enough, and it's the acceleration that fell short of the plan. The rocket was sluggish. It lingered at low speed, where gravity bends the path easily. I'd look at the engines' thrust and at the mass on the pad."}
+params:
+  kp: {choice: [0.6, 0.8, 1]}
+  ap: {range: [6.2, 8], step: 0.2}
+  t1: {choice: [16, 18, 20]}
+  t2: {choice: [32, 36, 40]}
+derived:
+  k0: kk * kp
+  a0: aa * ap
+  e1: round(k0 * (t1 / 10)^(9.81 / a0), 2)
+  e2: round(k0 * (t2 / 10)^(9.81 / a0), 1)
+  tr: t2 / t1
+  p: ln(e2 / e1) / ln(tr)
+  a: 9.81 / p
+  kick: e1 / (t1 / 10)^p
+require: [e2 < 18]
+prompt: |
+  A rocket leaned over faster than it was meant to, and you have two readings of its tilt from the vertical. The plan was to climb from rest at a steady ${{ap:.1f}}\,\text{m/s}^2$ and to pitch over by ${{kp:.1f}}^\circ$ ten seconds after liftoff, then to leave the rest to gravity.
+
+  | Time after liftoff | Tilt |
+  |:--:|:--:|
+  | ${{t1}}\,\text{s}$ | ${{e1:.2f}}^\circ$ |
+  | ${{t2}}\,\text{s}$ | ${{e2:.1f}}^\circ$ |
+
+  One group says the pitch-over was too big. Another says the pitch-over was right, and the rocket accelerated too slowly. How big was the pitch-over really? (Drag and the curve of the Earth are small here, and you can take the acceleration as steady, whatever it was. $g = 9.81\,\text{m/s}^2$.)
+answer: kick
+unit: degrees
+tolerance: 0.03
+hints:
+  - There are two things you don't know, the kick and the acceleration, and you have two readings.
+  - The ratio of the two tilts doesn't contain the kick.
+solution: |
+  Both stories make the tilt too large, so one reading can't tell them apart. Two can. The growth law $\varepsilon = \varepsilon_0\,(t/t_0)^{g/a}$ has the kick in front and the acceleration in the exponent, and in the ratio of two readings the kick cancels:
+
+  $$\frac{ {{e2:.1f}} }{ {{e1:.2f}} } = \left(\frac{ {{t2}} }{ {{t1}} }\right)^{g/a} \qquad\Longrightarrow\qquad \frac{g}{a} = \frac{\ln({{e2:.1f}}/{{e1:.2f}})}{\ln({{t2}}/{{t1}})} \approx {{p}}$$
+
+  So the acceleration was $a = 9.81/{{p}} \approx {{a:3}}\,\text{m/s}^2$, against a planned ${{ap:.1f}}$. Now run the law back from the first reading to ten seconds:
+
+  $$\varepsilon_0 = \frac{ {{e1:.2f}} }{({{t1}}/10)^{ {{p}} } } \approx {{kick:3}}^\circ$$
+
+  against a planned ${{kp:.1f}}^\circ$. {{verdict}}
 ```
 
 ## Why fly it this way
@@ -291,22 +569,123 @@ solution: |
 ```
 
 ```problem
+id: which-profile
+level: 3
+params:
+  dv: {range: [3500, 3800], step: 50}
+  tb: {range: [145, 160], step: 5}
+  s1: {range: [0.78, 0.84], step: 0.01}
+  s2: {range: [0.64, 0.7], step: 0.01}
+  d1: {range: [60, 90], step: 10}
+  d2: {range: [110, 160], step: 10}
+  u1: {range: [400, 440], step: 10}
+  r1: {range: [0.26, 0.3], step: 0.01}
+  u2: {range: [440, 480], step: 10}
+  r2: {range: [0.32, 0.38], step: 0.01}
+  lim: {choice: [33, 35, 37, 39, 41]}
+derived:
+  q1: r1 * u1^2 / 2000
+  q2: r2 * u2^2 / 2000
+  g1: 9.81 * tb * s1
+  g2: 9.81 * tb * s2
+  c1: dv - g1 - d1
+  c2: dv - g2 - d2
+  ok: if(q2 < lim, 1, 0)
+  best: if(ok == 1, c2, c1)
+  room1: lim - q1
+  room2: abs(lim - q2)
+  gain: c2 - c1
+require: [room1 > 1.5, room2 > 1.2, gain > 60]
+prompt: |
+  Two ascents have been simulated for the same first stage. In empty space its propellant would be worth ${{dv}}\,\text{m/s}$, and it burns for ${{tb}}\,\text{s}$ on either. The structure is good for a dynamic pressure of ${{lim}}\,\text{kPa}$, with the safety margin already taken off.
+
+  | | Steep | Shallow |
+  |:--|:--:|:--:|
+  | Average of $\sin\gamma$ over the burn | ${{s1}}$ | ${{s2}}$ |
+  | Speed lost to drag | ${{d1}}\,\text{m/s}$ | ${{d2}}\,\text{m/s}$ |
+  | Speed at Max-Q | ${{u1}}\,\text{m/s}$ | ${{u2}}\,\text{m/s}$ |
+  | Air density at Max-Q | ${{r1:.2f}}\,\text{kg/m}^3$ | ${{r2:.2f}}\,\text{kg/m}^3$ |
+
+  Neither one steers away from its velocity. Choose the ascent you'd fly, and give the speed the stage reaches at shutdown on it. Take $g = 9.81\,\text{m/s}^2$.
+answer: best
+unit: m/s
+abs: 15
+hints:
+  - There are two questions here. Which one is faster, and are both allowed?
+  - The gravity loss is $\int g\sin\gamma\,dt$.
+solution: |
+  Start with what each one delivers. The gravity loss is $g$ times the burn time times the average of $\sin\gamma$, and the drag loss is in the table:
+
+  $$\begin{aligned} \text{steep:}\quad & {{dv}} - 9.81 \times {{tb}} \times {{s1}} - {{d1}} \approx {{c1:4}}\,\text{m/s} \\ \text{shallow:}\quad & {{dv}} - 9.81 \times {{tb}} \times {{s2}} - {{d2}} \approx {{c2:4}}\,\text{m/s} \end{aligned}$$
+
+  The shallow one loses more to drag and saves more than that on gravity, so it's faster by ${{gain:3}}\,\text{m/s}$. Now see whether the structure can take it. At Max-Q $q = \tfrac12\rho v^2$ is
+
+  $$\begin{aligned} \text{steep:}\quad & \tfrac12 \times {{r1:.2f}} \times {{u1}}^2 \approx {{q1:3}}\times10^3\,\text{Pa} \\ \text{shallow:}\quad & \tfrac12 \times {{r2:.2f}} \times {{u2}}^2 \approx {{q2:3}}\times10^3\,\text{Pa} \end{aligned}$$
+
+  Hold those against the limit of ${{lim}}\,\text{kPa}$. The steep ascent is well inside it. The shallow one is faster, so it's the one to fly if it's inside the limit too, and if it isn't you're left with the steep one. Here that gives ${{best:4}}\,\text{m/s}$ at shutdown.
+
+  Where the shallow ascent is over the limit, I wouldn't give it up at once. Throttling back around Max-Q brings the peak down, and it often costs less than the ${{gain:3}}\,\text{m/s}$ that's at stake.
+```
+
+```problem
+id: upper-stage-silent
+level: 3
+params:
+  v: {range: [2000, 2500], step: 50}
+  gam: {range: [30, 42], step: 1}
+  h: {range: [62, 76], step: 2}
+  xc: {range: [70, 100], step: 5}
+derived:
+  vz: v * sind(gam)
+  vx: v * cosd(gam)
+  hm: h * 1000
+  root: sqrt(vz^2 + 19.2 * hm)
+  T: (vz + root) / 9.6
+  dx: vx * T / 1000
+  x: xc + dx
+  top: h + vz^2 / 19200
+prompt: |
+  The first stage has just shut down, ${{h}}\,\text{km}$ up and ${{xc}}\,\text{km}$ downrange of the pad. The rocket is moving at ${{v}}\,\text{m/s}$ on a path ${{gam}}^\circ$ above the horizontal. The stages separate cleanly, and then the second stage's engine doesn't light.
+
+  The range safety office has to know which ships to warn. How far from the pad will the second stage come down? For a first answer leave out the air and the curve of the Earth, and take $g = 9.6\,\text{m/s}^2$ all the way.
+answer: x
+unit: km
+hints:
+  - Nothing pushes the stage anymore. What kind of motion is that?
+  - It has a long way to rise before it falls. Find the time until its height is zero.
+solution: |
+  With the engine dead and the air left out, the stage is a thrown stone, and the horizontal and vertical motions can be done separately. The velocity splits into
+
+  $$v_x = {{v}}\cos {{gam}}^\circ \approx {{vx}}\,\text{m/s}, \qquad v_z = {{v}}\sin {{gam}}^\circ \approx {{vz}}\,\text{m/s}$$
+
+  It's down when $h + v_zT - \tfrac12gT^2 = 0$. Take the positive root:
+
+  $$T = \frac{v_z + \sqrt{v_z^2 + 2gh}}{g} = \frac{ {{vz}} + {{root}} }{9.6} \approx {{T}}\,\text{s}$$
+
+  In that time it covers ${{vx}} \times {{T}}\,\text{m} \approx {{dx:3}}\,\text{km}$ of ground, and it was ${{xc}}\,\text{km}$ out to begin with, so it comes down about ${{x:3}}\,\text{km}$ from the pad.
+
+  On the way it climbs to about ${{top:3}}\,\text{km}$, well into space, and still falls back. It has the altitude and it doesn't have the speed. I'd draw the warning zone generously on both sides of the answer. The curve of the Earth carries the stage farther, the air and any breakup bring pieces down short, and it may not have separated at quite that angle.
+```
+
+```problem
 id: trajectory-self
 type: self
 level: 2
-prompts:
-  - |
-    Explain in four or five sentences why an orbital launcher doesn't fly straight up until it's above the atmosphere and then turn horizontal.
-  - |
-    Explain in four or five sentences what a gravity turn is, and give two reasons designers favor it for the part of the flight inside the atmosphere.
-rubric:
-  - Orbit is mostly horizontal speed (about 7.7 km/s) and altitude is a small part of the energy; gravity takes speed away at the rate $g\sin\gamma$, so steep climbing wastes propellant, and the rocket leans over early instead of climbing vertically and turning late
-  - The lean is a gravity turn, a brief pitch-over after which the thrust follows the velocity and gravity bends the path ($v\dot\gamma = -(g - v^2/r)\cos\gamma$)
-  - Zero angle of attack means no $q\alpha$ bending load and no steering loss, and the path adjusts itself because the bending rate is inversely proportional to the speed
-solution: |
-  Orbit needs about $7.7\,\text{km/s}$ of speed parallel to the ground, and altitude is a small share of the energy. A vehicle that rose vertically would spend its propellant working against gravity, which takes $g\sin\gamma$ off the acceleration at every instant, and it would still have all of its horizontal speed to build afterward. So the rocket leans over early and builds horizontal speed while it climbs.
+prompt: |
+  Someone new to the team writes: "I don't see why we fly through the thick air at an angle. Let's go straight up to $100\,\text{km}$, where there's no drag and no Max-Q to speak of, and turn sideways there. And if we must lean over early, then let's have the engines steer us around the bend. Leaving it to gravity sounds careless."
 
-  Inside the atmosphere the lean is a gravity turn: a small pitch-over followed by thrust along the velocity, so that gravity alone bends the flight path. Designers favor it there for two reasons. It keeps the angle of attack at zero, so there's no sideways aerodynamic load ($q\alpha = 0$) and no steering loss. And because the bending rate is $g\cos\gamma/v$, the path adjusts itself to the vehicle's speed.
+  Write the reply. Say what the first plan would save and what it would cost, with a number for each. Then say how the rocket is made to lean over, and give two reasons for leaving the bend to gravity while there's air around.
+rubric:
+  - The saving is the drag loss, only about 0.1 km/s; the cost is gravity loss at the full rate $g$, around 1.5 km/s for a 150 s vertical burn, with all of the 7.7 km/s of horizontal speed still to be built
+  - Orbit is mostly horizontal speed, and altitude is a small part of the energy
+  - The lean starts with a small pitch-over, and it grows by itself because the part of gravity across the path, $g\cos\gamma$, bends it more the more it leans
+  - Thrust along the velocity means zero angle of attack, so no $q\alpha$ load on the structure, and no steering loss
+solution: |
+  Going straight up would save most of the drag loss, and that's only 0.05 to $0.15\,\text{km/s}$ on a normal ascent. What it costs is gravity. In a vertical climb gravity takes the full $g$ off the acceleration every second, and over a $150\,\text{s}$ burn that's $9.81 \times 150 \approx 1{,}500\,\text{m/s}$. A normal ascent loses about that much on the whole way to orbit, and by then it has its speed. This one would be at the top with none of the $7.7\,\text{km/s}$ it needs parallel to the ground, and it would start to fall while it was building it. Height is the small part of the job.
+
+  As for the turn, we do steer, once. About ten seconds after liftoff the rocket tips itself by a degree or so. From then on part of gravity, $g\cos\gamma$, points across the path and bends it, and the more the path leans the bigger that part gets. So the lean grows by itself.
+
+  There are two good reasons to leave it at that in the thick air. The thrust and the nose stay pointed along the velocity, so the angle of attack is zero (apart from what the wind does), and the long thin body has no sideways load $q\alpha$ to carry. And none of the thrust is spent on turning, so there's no steering loss. Swinging the engines to push the rocket around the bend would mean flying it partly sideways through the densest air, which is what the structure can least afford. Above the air we steer as much as we like.
 ```
 
 The next lesson is [the ascent lab](lesson:lab-ascent-sim), where you fly the ascent yourself in a simulator and see how a few degrees of kick separate a good orbit from a failed one.

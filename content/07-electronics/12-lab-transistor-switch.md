@@ -3,19 +3,26 @@ id: lab-transistor-switch
 title: "Lab: Transistor Switches and PWM"
 summary: We switch loads a microcontroller pin can't drive, prove with a meter that the switch is fully on, protect it with a diode, and set a motor's speed with PWM.
 kind: lab
-minutes: 55
+minutes: 105
 prereqs:
   - transistors-mosfet
   - lab-bench-basics
 exercises:
   - transistors-bjt
   - transistors-mosfet
-  - diodes
+  - inductors-rlc
 objectives:
   - Build a BJT and a MOSFET low-side switch for an LED, and size the base resistor for saturation
   - Verify saturation by measuring the switch's voltage drop, and measure a transistor's β
   - Add a flyback diode to an inductive load and explain why it is needed
   - Control a motor's speed or an LED's brightness with PWM, and predict the average current
+practice:
+  - predict-the-meter
+  - lab-beta-from-readings
+  - read-a-milliohm
+  - number-for-the-sketch
+  - forgotten-diode
+  - lab-diagnose
 terms: []
 notes: "Simulate + Build. Presets: npn-switch (goal npn-saturated), nmos-led-switch (new, goal nmos-on),
   rl-kick (goal flyback-clamped), mosfet-pwm (goal pwm-average). Parts: 2N3904/2N2222, logic-level MOSFET
@@ -127,7 +134,51 @@ This time $V_{CE}$ should be below about 0.2 V. The simulator's ideal model give
 :::
 ::::
 
-Those three readings with the weak drive are enough to measure the transistor's β. The meter only reads volts, but each of the two resistors has a known value, so the voltage across it tells you the current through it. The base resistor carries $I_B$, the collector resistor carries $I_C$, and β is the ratio of the two.
+Those three readings with the weak drive are enough to measure the transistor's β, even though the meter was only reading volts. If you've taken them, work out your own β now, before you meet the question in the practice.
+
+```problem
+id: predict-the-meter
+level: 2
+cases:
+  - {colour: red, vf: 1.9}
+  - {colour: green, vf: 2.2}
+params:
+  RB: {choice: [56, 68, 100, 150, 220]}
+  b: {range: [100, 300], step: 20}
+derived:
+  IB: 4300 / RB
+  can: b * IB / 1000
+  want: 1000 * (5 - vf - 0.1) / 330
+  sat: if(can > want, 1, 0)
+  vr: 0.33 * can
+  va: 5 - vf - vr
+  vce: if(sat, 0.1, va)
+  gap: can / want
+  rest: 5 - vf
+require: "abs(gap - 1) > 0.12"
+prompt: |
+  This one is half done, and you finish it.
+
+  You're about to power up the BJT switch with ${{RB}}\,\text{k}\Omega$ in the base lead, and you want to write down what the meter ought to say first. The drive and the load both run from $5\,\text{V}$. The load is $330\,\Omega$ and a {{colour}} LED that drops ${{vf}}\,\text{V}$. In the test with the weak drive you found that your transistor has a β of ${{b}}$. Take $V_{BE} = 0.7\,\text{V}$, and $V_{CE} = 0.1\,\text{V}$ if the transistor saturates.
+
+  **First,** the base resistor sets the base current, $I_B = 4.3\,\text{V}/{{RB}}\,\text{k}\Omega \approx {{IB}}\,\mu\text{A}$.
+
+  **Second,** with that in the base, the transistor can pass up to $\beta I_B = {{b}} \times {{IB}}\,\mu\text{A} \approx {{can}}\,\text{mA}$.
+
+  **Third,** find out whether the load will take that much, and then what the meter should read from collector to emitter.
+answer: vce
+unit: V
+abs: 0.06
+hints:
+  - How much current would the load take if the transistor were saturated?
+  - The smaller of the two currents is the one that flows. If it's the transistor's, the resistor and the LED take their share of the 5 V and the transistor has the rest.
+solution: |
+  With the transistor saturated, the load would take $(5 - {{vf}} - 0.1)/330 \times 1{,}000 \approx {{want}}\,\text{mA}$. The transistor can pass ${{can}}\,\text{mA}$. The smaller of the two is what flows.
+
+  You can see the same thing in volts. The LED leaves ${{rest:.1f}}\,\text{V}$ for the resistor and the transistor to share, and ${{can}}\,\text{mA}$ would drop ${{vr:3}}\,\text{V}$ in the $330\,\Omega$. If that's less than there is, the transistor is in its active region and holds the difference. If it's more than there is, that much current can't flow, so the transistor is saturated and holds about 0.1 V.
+
+  So the meter should read about ${{vce:.2f}}\,\text{V}$. If it says something quite different, you've learned that one of the numbers you put in is wrong, and that's what a prediction is for.
+```
 
 ```problem
 id: lab-beta-from-readings
@@ -236,6 +287,66 @@ It usually stays on. The gate is a capacitor of a few nanofarads with almost no 
 On a flight board, a gate left floating like this is a valve that opens while the microcontroller is resetting. That's what the pull-down is for.
 :::
 
+```problem
+id: read-a-milliohm
+level: 3
+params:
+  Ron: {range: [16, 40], step: 2}
+  d: {choice: [1, 2]}
+  e: {choice: [5, 10]}
+  V: {choice: [5, 6, 9]}
+derived:
+  I: 100 * d / (e * Ron)
+  RL: V / I
+  P: V * I
+  x: P / 2.5
+  N: ceil(x)
+  fr: x - floor(x)
+  each: P / N
+  led: 14 * Ron / 1000
+require: [I >= 0.4, I <= 1.05, fr > 0.12, fr < 0.92]
+prompt: |
+  A datasheet says that a MOSFET's $R_{DS(on)}$ is about ${{Ron}}\,\text{m}\Omega$ with $5\,\text{V}$ on its gate, and you'd like to check that on the bench with a multimeter. With an LED as the load the drop is about ${{led:2}}\,\text{mV}$, and the meter can be wrong by ${{d}}\,\text{mV}$ whatever it's measuring. So the test needs a bigger load.
+steps:
+  - ask: |
+      The meter can be off by $\delta$, and you'll put up with an error of a fraction $\varepsilon$ in the resistance. How much current does the MOSFET have to carry? Leave out any error in the current itself.
+    lhs: I
+    answer: d / (eps * R)
+    vars: {d: [0.0005, 0.005], eps: [0.01, 0.2], R: [0.005, 0.1]}
+    symbols: {d: '\delta', eps: '\varepsilon', R: 'R_{DS(on)}'}
+    catch:
+      - {answer: d / R, say: "At that current the drop you're measuring is no bigger than the meter's error."}
+      - {answer: eps * d / R, say: "Asking for a smaller error would need less current here. Which way should it go?"}
+    hints:
+      - What's the voltage you're measuring, and how large has it to be for $\delta$ to be a fraction $\varepsilon$ of it?
+    solution: |
+      The meter reads $V_{DS} = I R_{DS(on)}$. For an error of $\delta$ to be a fraction $\varepsilon$ of that, the reading has to be $\delta/\varepsilon$, so
+
+      $$I R_{DS(on)} = \frac{\delta}{\varepsilon} \qquad\Longrightarrow\qquad I = \frac{\delta}{\varepsilon\,R_{DS(on)}}$$
+  - ask: |
+      You want the resistance to within ${{e}}\%$, and your separate supply gives ${{V}}\,\text{V}$. What load resistor do you put between it and the drain?
+    answer: RL
+    unit: Ω
+    tolerance: 0.03
+    hints:
+      - Find the current first. Next to the load, the MOSFET's own resistance is nothing.
+    solution: |
+      $$I = \frac{ {{d}}\times10^{-3} }{ {{e}}\times10^{-2} \times {{Ron}}\times10^{-3} } \approx {{I}}\,\text{A}$$
+
+      Nearly all of the supply is across the load, so it has to be ${{V}}/{{I}} \approx {{RL:3}}\,\Omega$.
+  - ask: |
+      The biggest resistors in the box are rated $5\,\text{W}$, in any value you like, and you'd rather not run one above half its rating. How many of them have to share the job?
+    answer: N
+    unit: resistors
+    abs: 0.4
+    hints:
+      - How much power does the whole load turn into heat?
+    solution: |
+      The load takes $VI = {{V}} \times {{I}} \approx {{P:3}}\,\text{W}$. At $2.5\,\text{W}$ each that needs at least ${{x:3}}$ of them, so ${{N}}$. Each then makes ${{each:2}}\,\text{W}$, which is still enough to burn your fingers, so take the reading quickly and switch off.
+
+      Two more things would spoil the result. The contacts of a breadboard have a resistance of tens of milliohms themselves, so put the probes on the legs of the MOSFET and not in the rows beside them. And those contacts are good for about an amp, which is why I wouldn't chase a finer figure with more current.
+```
+
 ## Inductive loads and the flyback diode
 
 Swap the LED for a motor and the switch has a new kind of load, because a motor's winding is an inductor. An inductor's current can't stop in an instant: the voltage across it is $v = L\,di/dt$, so the faster you try to cut the current off, the bigger the voltage it produces to keep the current going. When the MOSFET turns off, the winding pushes its current through whatever path is left, and if the only path is a high resistance $R_\text{path}$, the voltage it reaches is about
@@ -274,6 +385,49 @@ You won't see the kick itself. It's over in well under a millisecond, far too qu
 
 :::
 ::::
+
+```problem
+id: forgotten-diode
+level: 3
+params:
+  R: {range: [2, 4], step: 0.5}
+  L: {choice: [1, 1.5, 2, 3]}
+  D: {range: [0.4, 0.8], step: 0.1}
+derived:
+  ton: 1000 * D / 490
+  tau: L / R
+  Is: 6 / R
+  k: ton / tau
+  Ip: Is * (1 - exp(-k))
+  E: 0.5 * L * Ip^2
+  P: E * 490 / 1000
+  dT: 60 * P
+require: [P > 1.2, k > 0.4]
+prompt: |
+  Somebody has a motor on a breadboard, switched by a MOSFET, and has left out the diode. For a week they turned it on and off by hand, and nothing broke. Then they loaded a sketch that runs it with PWM at $490\,\text{Hz}$ and a duty cycle of ${{D}}$. The propeller caught on a wire, the shaft stood still, and before long the MOSFET was dead.
+
+  The motor's winding is ${{R}}\,\Omega$ and ${{L}}\,\text{mH}$, and its supply is $6\,\text{V}$. When this MOSFET turns off and the current has nowhere else to go, it breaks down at some $60\,\text{V}$, and whatever energy the winding holds ends up in it as heat. The current is back at zero well before the next pulse.
+
+  How much power was that putting into the MOSFET, on average? Leave out the MOSFET's resistance and the little that the supply adds while the current dies.
+answer: P
+unit: W
+tolerance: 0.04
+hints:
+  - How much energy is in the winding at the moment the switch opens, and how often does that happen?
+  - "The current starts from zero each time. Does it get as far as $V/R$ before the switch opens? [Inductors, RL and RLC Circuits](lesson:inductors-rlc) has the curve."
+solution: |
+  Every time the switch opens, the winding hands over the energy it holds, $\tfrac12 LI^2$, and the MOSFET takes it. By hand that happens a few times a minute. With PWM it happens 490 times a second.
+
+  So we need the current at the end of each pulse. It's on its way to $6/{{R}} = {{Is}}\,\text{A}$ with a time constant of $L/R = {{tau}}\,\text{ms}$, and it has ${{D}}/490\,\text{s}$, or ${{ton}}\,\text{ms}$, to get there:
+
+  $$I = {{Is}} \times \left(1 - e^{-{{ton}}/{{tau}} }\right) \approx {{Ip}}\,\text{A}$$
+
+  The energy of one pulse is $\tfrac12 \times {{L}}\,\text{mH} \times ({{Ip}}\,\text{A})^2 \approx {{E:4}}\,\text{mJ}$, and
+
+  $$P = {{E:4}}\times10^{-3} \times 490 \approx {{P:3}}\,\text{W}$$
+
+  One pulse of a few millijoules does this MOSFET no harm, which is why the week went well. A steady ${{P:2}}\,\text{W}$ is another matter. A TO-220 package standing in still air has a thermal resistance of about 60 K/W, so this alone would take it some ${{dT:2}}$ kelvin above the room, and the stalled motor's current is heating it as well. The diode that prevents it costs a few cents.
+```
 
 ## Speed control with PWM
 
@@ -338,6 +492,74 @@ The motor should step through three speeds, although at 25% it may not start at 
 Expect roughly half the supply, and often a little more, because the voltage a spinning motor generates holds the reading up during the off-time. Some meters also don't read PWM waveforms well, so compare what you get with the full-on reading from the last step.
 :::
 ::::
+
+We predicted 0.9 A and the simulator said 0.87. The diode was supposed to be most of the reason, and that's something we can check.
+
+:::think
+While the switch is off, the current goes around through the diode. The diode drops $V_F$, so the winding doesn't have zero across it during that time, it has $V_F$ the wrong way around. Put that into the average voltage and find the average current.
+
+```formula
+lhs: \bar I
+answer: (D * V - (1 - D) * Vf) / R
+vars: [D, V, Vf, R]
+symbols: {Vf: V_F}
+catch:
+  - answer: D * V / R
+    say: That's the first estimate, with nothing across the winding while the switch is off.
+  - answer: (D * V - Vf) / R
+    say: The diode only carries the current while the switch is off. What part of the period is that?
+  - answer: (D * V + (1 - D) * Vf) / R
+    say: This comes out higher than the first estimate. The diode's drop works against the current.
+  - answer: D * (V - Vf) / R
+    say: That takes the drop off while the switch is on, when the diode isn't carrying anything.
+```
+
+---
+
+The winding has $+V$ across it for a fraction $D$ of the time and $-V_F$ for the rest, so its average voltage is $DV - (1-D)V_F$. The inductance still takes none of that on average, so
+
+$$\bar I = \frac{DV - (1-D)\,V_F}{R}$$
+
+For 12 V, 10 Ω, a duty cycle of 0.75 and a drop of about 0.8 V, that's $(9 - 0.2)/10 = 0.88\,\text{A}$. The MOSFET's resistance takes a little more while it's on, and between them they account for the simulator's reading to within a hundredth of an amp.
+:::
+
+```problem
+id: number-for-the-sketch
+level: 3
+params:
+  V: {range: [5.6, 6.4], step: 0.1}
+  R: {choice: [2.5, 3, 4, 5, 6]}
+  Im: {choice: [0.6, 0.8, 1]}
+derived:
+  vj: Im * R
+  v: min(3, vj)
+  D: (v + 0.8) / (V + 0.8)
+  raw: 255 * D
+  n: floor(raw)
+  top: v + 0.8
+  bot: V + 0.8
+  n0: floor(255 * v / V)
+require: ["abs(vj - 3) > 0.1", v > 1.4]
+prompt: |
+  Your motor is marked $3\,\text{V}$, and your pack of four cells reads ${{V:.1f}}\,\text{V}$ under load. You're going to run the motor from it with `analogWrite(9, n)`, where `n` is a whole number up to 255 and the duty cycle is `n/255`.
+
+  You have two limits to respect. The motor shouldn't get more than its $3\,\text{V}$ on average. And if something stops the shaft, the average current mustn't be more than ${{Im}}\,\text{A}$, because of the wiring. The winding measures ${{R}}\,\Omega$. While the MOSFET is off, the flyback diode keeps the current going and drops $0.8\,\text{V}$. While it's on you can ignore its resistance.
+
+  What's the largest `n` you'd put in the sketch?
+answer: n
+abs: 2
+hints:
+  - With the shaft stopped, the motor is only its winding. What average voltage gives the current you're allowed?
+  - The lower of the two voltages is the one that counts. Which duty cycle gives it, once you allow for the diode?
+solution: |
+  Both limits can be put as an average voltage across the motor. One of them is already, at 3 V. For the other, a motor that isn't turning is just its winding, so ${{Im}}\,\text{A}$ takes ${{Im}} \times {{R}} = {{vj}}\,\text{V}$. The lower of the two is the one that counts, ${{v}}\,\text{V}$.
+
+  The motor has ${{V:.1f}}\,\text{V}$ across it for a fraction $D$ of the time and $-0.8\,\text{V}$ for the rest, so $D \times {{V:.1f}} - (1 - D) \times 0.8 = {{v}}$, and
+
+  $$D = \frac{ {{v}} + 0.8 }{ {{V:.1f}} + 0.8 } = \frac{ {{top:.1f}} }{ {{bot:.1f}} } \approx {{D}}, \qquad 255 \times {{D}} \approx {{raw}}$$
+
+  Round down, to ${{n}}$. Leave the diode out and you'd get ${{n0}}$, which errs on the safe side. As the cells run down the motor gets less than this, and nothing is harmed.
+```
 
 One habit ties the whole lab together. In every step the test of the switch was the voltage across it, and a healthy switch showed almost none. The last problem in this lab's practice turns that around: it gives you a switch with far too much voltage across it, and it's your job to say what's wrong.
 

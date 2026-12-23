@@ -2,13 +2,13 @@
 id: ascent-guidance
 title: Ascent Guidance
 summary: From a pitch schedule written down before launch to closed-loop steering that works out the path to orbit again every cycle.
-minutes: 45
+minutes: 110
 prereqs:
   - gnc-architecture
   - vis-viva
   - optimization
 exercises:
-  - ascent-trajectories
+  - max-q
   - vis-viva
   - rocket-equation
 objectives:
@@ -16,6 +16,14 @@ objectives:
   - Derive the linear-tangent steering law from the flat-Earth optimal-control problem
   - Describe what powered explicit guidance computes each cycle, including the time to go from the rocket equation
   - State the orbit-insertion conditions guidance must hit at cutoff and estimate the cost of missing them
+practice:
+  - aim-the-last-minute
+  - when-to-close-the-loop
+  - will-it-make-orbit
+  - insertion-burn-time
+  - let-the-engine-die-away
+  - which-error-was-it
+  - a-library-of-failures
 terms:
   - linear-tangent-steering
   - powered-explicit-guidance
@@ -72,6 +80,67 @@ solution: |
   There's also no need to try. A dispersion picked up at 30 km costs very little to correct once the air is thin, so closed-loop guidance can wait and absorb all the errors that have built up together, later in the flight.
 ```
 
+```problem
+id: when-to-close-the-loop
+level: 3
+params:
+  lim: {choice: [20, 30, 45, 110, 150, 180]}
+  al: {choice: [4, 5, 6, 8, 10]}
+  w: {range: [30, 60], step: 5}
+  bite: {choice: [0, 1, 1, 1, 1]}
+derived:
+  q1: 0.5 * 0.23 * 520^2 / 1000
+  q2: 0.5 * 0.047 * 850^2 / 1000
+  q3: 0.5 * 0.0062 * 1300^2 / 1000
+  q4: 0.5 * 0.00081 * 1800^2 / 1000
+  q5: 0.5 * 0.00011 * 2200^2 / 1000
+  a1: al + deg(w / 520)
+  a2: al + deg(w / 850)
+  a3: al + deg(w / 1300)
+  a4: al + deg(w / 1800)
+  a5: al + deg(w / 2200)
+  l1: q1 * a1
+  l2: q2 * a2
+  l3: q3 * a3
+  l4: q4 * a4
+  l5: q5 * a5
+  t: if(l1 <= lim, 80, if(l2 <= lim, 100, if(l3 <= lim, 120, if(l4 <= lim, 140, 160))))
+  calm: if(q1 * al <= lim, 80, if(q2 * al <= lim, 100, if(q3 * al <= lim, 120, if(q4 * al <= lim, 140, 160))))
+require: [(bite == 1 && t > calm) || (bite == 0 && t == calm), abs(l1 / lim - 1) > 0.1, abs(l2 / lim - 1) > 0.1, abs(l3 / lim - 1) > 0.1, abs(l4 / lim - 1) > 0.1]
+prompt: |
+  You have to say when a new launcher may switch from its pitch program to closed-loop guidance. Here is its planned climb:
+
+  | Time (s) | Altitude (km) | Speed (m/s) | Air density (kg/m³) |
+  |:--:|:--:|:--:|:--:|
+  | 80 | 14 | 520 | 0.23 |
+  | 100 | 24 | 850 | 0.047 |
+  | 120 | 37 | 1,300 | 0.0062 |
+  | 140 | 52 | 1,800 | 0.00081 |
+  | 160 | 68 | 2,200 | 0.00011 |
+
+  Once it's in charge, guidance may point the vehicle up to ${{al}}^\circ$ away from the path it's flying, in any direction. There can also be a crosswind of up to ${{w}}\,\text{m/s}$ at any of these heights. The structures people accept a bending load up to $q\alpha = {{lim}}\,\text{kPa}$ times degrees.
+
+  What's the earliest time in the table at which you'd allow the switch?
+answer: t
+unit: s
+abs: 1
+hints:
+  - Which two things can put the air at an angle to the vehicle, and what happens when they act the same way?
+  - "A crosswind $w$ meets a vehicle flying at $v$ at an angle of about $w/v$ radians, as in [the Max-Q lesson](lesson:max-q)."
+solution: |
+  What limits us is $q\alpha$, so we need both factors at each time. The dynamic pressure is $\tfrac12\rho v^2$. The angle of attack has two parts, the ${{al}}^\circ$ that guidance may ask for and the wind's $w/v$, and on a bad day they add. (The $w/v$ comes from [the Max-Q lesson](lesson:max-q), and it's in radians, so turn it into degrees.)
+
+  | Time (s) | $q$ (kPa) | $\alpha$ (°) | $q\alpha$ (kPa·°) |
+  |:--:|:--:|:--:|:--:|
+  | 80 | {{q1:3}} | {{a1:3}} | {{l1:3}} |
+  | 100 | {{q2:3}} | {{a2:3}} | {{l2:3}} |
+  | 120 | {{q3:3}} | {{a3:3}} | {{l3:3}} |
+  | 140 | {{q4:3}} | {{a4:3}} | {{l4:3}} |
+  | 160 | {{q5:3}} | {{a5:3}} | {{l5:3}} |
+
+  The first row at or under ${{lim}}$ is ${{t}}\,\text{s}$, and that's the earliest I'd allow. Leaving out the wind makes the early rows look safer than they are. Waiting a little longer costs next to nothing, since the errors can still be corrected later.
+```
+
 ## The optimal steering law
 
 Once we're above the air, the question is which way to point. The stage has a certain amount of propellant left, every second of the burn we can aim the thrust wherever we like, and we'd like the schedule of directions that gets us into orbit with the most to spare.
@@ -89,6 +158,20 @@ Horizontal speed is the easy one. A little horizontal speed added at any moment 
 :::think
 Vertical speed is less simple. Suppose the engine adds a small vertical speed $\delta w$ at time $t$, and the burn ends at $t_f$. What is that $\delta w$ worth by cutoff, per unit?
 
+```formula
+lhs: \lambda_w
+answer: nw + ny * (tf - t)
+vars: [nw, ny, tf, t]
+symbols: {nw: \nu_w, ny: \nu_y, tf: t_f}
+catch:
+  - answer: nw
+    say: That's what it's worth as speed. What has it done to the altitude in the meantime?
+  - answer: ny * (tf - t)
+    say: That's the altitude it buys. The speed itself is still there at cutoff as well.
+  - answer: nw + ny * t
+    say: Try speed that's added in the very last instant. How much altitude can it still buy?
+```
+
 ---
 
 It pays off in two ways. It's still there at cutoff as vertical speed, which is worth $\nu_w\,\delta w$. And all the time from $t$ to $t_f$ it has been lifting the vehicle, $\delta w$ meters every second, so at cutoff the vehicle is $\delta w\,(t_f - t)$ higher than it would have been, which is worth $\nu_y\,\delta w\,(t_f - t)$. Per unit of vertical speed, then,
@@ -104,13 +187,33 @@ We now have two prices: $\lambda_u$ for horizontal speed, which stays put, and $
 
 $$a\,dt\,\big(\lambda_u\cos\theta + \lambda_w\sin\theta\big)$$
 
-We want the most worth for the $dt$ we're spending. The factor $a\,dt$ is the same whichever way we point, so it can't move the maximum; differentiate the bracket with respect to $\theta$ and set it to zero:
+We want the most worth for the $dt$ we're spending.
+
+:::think
+Which way should we point? Find the $\theta$ that gets the most, and give its tangent.
+
+```formula
+lhs: \tan\theta
+answer: lw / lu
+vars: [lw, lu]
+symbols: {lw: \lambda_w, lu: \lambda_u}
+catch:
+  - answer: lu / lw
+    say: Suppose vertical speed were worth nothing. Which way would you point then, and does this agree?
+  - answer: -lu / lw
+    say: Check the derivative of the cosine, and then which of the two terms you divided by.
+```
+
+---
+
+The factor $a\,dt$ is the same whichever way we point, so it can't move the maximum. Differentiate the bracket with respect to $\theta$ and set it to zero:
 
 $$-\lambda_u\sin\theta + \lambda_w\cos\theta = 0 \qquad\Longrightarrow\qquad \tan\theta = \frac{\lambda_w(t)}{\lambda_u}$$
 
 You can see the same thing without calculus. The bracket is the dot product of the unit vector $(\cos\theta, \sin\theta)$ with the price vector $(\lambda_u, \lambda_w)$, which is the component of the price vector along the thrust. A component is largest when you take it along the vector itself, so the thrust should point along the price vector.
+:::
 
-Now put in the price of vertical speed. The numerator is linear in time and the denominator is a constant, so split the fraction into a constant part and a part proportional to $t$:
+Now put the price of vertical speed into $\tan\theta = \lambda_w/\lambda_u$. The numerator is linear in time and the denominator is a constant, so split the fraction into a constant part and a part proportional to $t$:
 
 $$\tan\theta = \frac{\nu_w + \nu_y\,(t_f - t)}{\lambda_u} = \underbrace{\frac{\nu_w + \nu_y t_f}{\lambda_u}}_{A} \;-\; \underbrace{\frac{\nu_y}{\lambda_u}}_{B}\,t$$
 
@@ -206,11 +309,40 @@ Here the rest of the burn starts from the present mass $m$, and the engines use 
 
 $$v_{go} = v_e \ln\frac{m}{m - \dot m\,t_{go}}$$
 
-The thing we want, $t_{go}$, is stuck inside the logarithm. Divide both sides by $v_e$ and take the exponential to get it out:
+The thing we want, $t_{go}$, is stuck inside the logarithm.
+
+:::think
+Get it out. How long is the rest of the burn?
+
+```formula
+lhs: t_{go}
+answer: m / mdot * (1 - exp(-vgo / ve))
+vars: [m, mdot, vgo, ve]
+symbols:
+  mdot: \dot m
+  vgo: v_{go}
+  ve: v_e
+catch:
+  - answer: m / mdot * exp(-vgo / ve)
+    say: That's how long it would take to burn what's left at cutoff. You want the time to burn the rest.
+  - answer: m / mdot * (exp(vgo / ve) - 1)
+    say: Try a very large velocity to go. This says the burn could outlast the whole vehicle.
+  - answer: m * vgo / (mdot * ve)
+    say: That's right if the acceleration stays as it is now. But the stage gets lighter.
+```
+
+---
+
+Divide both sides by $v_e$ and take the exponential to get it out:
 
 $$e^{v_{go}/v_e} = \frac{m}{m - \dot m\,t_{go}}$$
 
 Turn both sides upside down and multiply by $m$, and the mass at cutoff is $m - \dot m\,t_{go} = m\,e^{-v_{go}/v_e}$. The propellant burned is whatever is missing, $\dot m\,t_{go} = m\,(1 - e^{-v_{go}/v_e})$, and dividing by $\dot m$ gives
+
+$$t_{go} = \frac{m}{\dot m}\left(1 - e^{-v_{go}/v_e}\right)$$
+:::
+
+The factor in front is a time, and it's worth a letter of its own:
 
 $$t_{go} = \tau\left(1 - e^{-v_{go}/v_e}\right), \qquad \tau = \frac{m}{\dot m} = \frac{v_e}{a}.$$
 
@@ -290,6 +422,60 @@ solution: |
   The guidance computer makes this calculation, with gravity and steering included, every cycle, and if all is going well the answer shrinks by about one second every second.
 ```
 
+```problem
+id: aim-the-last-minute
+level: 2
+params:
+  T: {range: [70, 100], step: 10}
+  a: {range: [22, 30], step: 1}
+  ge: {range: [1.5, 2.5], step: 0.5}
+  w: {range: [20, 60], step: 5}
+  A0: {range: [0.09, 0.24], step: 0.01}
+derived:
+  p: (ge * T - w) / a
+  q0: A0 * T^2 / 6 + p * T / 3
+  dykm: round((a * q0 + w * T - ge * T^2 / 2) / 1000, 1)
+  dy: 1000 * dykm
+  q: (dy - w * T + ge * T^2 / 2) / a
+  p3: p * T / 3
+  sixth: T^2 / 6
+  A: (q - p3) / sixth
+  B: 2 * (A * T - p) / T^2
+  Aend: A - B * T
+  th: atand(A)
+require: [p > 0.5, dykm > 1, A > 0.07, Aend > -0.25]
+prompt: |
+  This one is half done, and you finish it.
+
+  An upper stage has ${{T}}$ seconds to go. It's climbing at ${{w}}\,\text{m/s}$ and has another ${{dykm}}\,\text{km}$ of altitude to gain, and it has to arrive there with no vertical speed. For so short a time we can call its thrust acceleration steady, at ${{a}}\,\text{m/s}^2$. It's nearly at orbital speed, so the curve of its path around the Earth uses up most of gravity. Over the rest of the burn only ${{ge}}\,\text{m/s}^2$ still pulls it down on average, and you can take that as steady too. The pitch is small, so take $\sin\theta \approx \tan\theta = A - Bt$, with $t$ counted from now. What pitch should guidance command at this moment, in degrees?
+
+  **First,** the vertical acceleration is ${{a}}\,(A - Bt) - {{ge}}$. Integrate it over the ${{T}}$ seconds, add the ${{w}}\,\text{m/s}$, and ask for zero at the end. With $T = {{T}}\,\text{s}$ that comes to
+
+  $$A\,T - \tfrac12 B\,T^2 = {{p}}\,\text{s}$$
+
+  **Second,** integrate once more and ask for the altitude:
+
+  $$\tfrac12 A\,T^2 - \tfrac16 B\,T^3 = {{q}}\,\text{s}^2$$
+
+  **Third,** you have two equations and two unknowns. Which of the two do you need right now?
+answer: th
+unit: °
+tolerance: 0.04
+hints:
+  - At $t = 0$ the pitch depends on only one of the two constants.
+  - Multiply the first equation by $T/3$ and the $B$ terms match.
+solution: |
+  Right now $t = 0$, so $\tan\theta = A$ and we only need $A$. Multiply the first equation by $T/3$, so that its $B$ term matches the one in the second:
+
+  $$\tfrac13 A\,T^2 - \tfrac16 B\,T^3 = {{p}} \times \frac{ {{T}} }{3} \approx {{p3}}$$
+
+  Take that from the second equation and $B$ is gone:
+
+  $$\tfrac16 A\,T^2 = {{q}} - {{p3}} \qquad\Longrightarrow\qquad A \approx \frac{ {{q}} - {{p3}} }{ {{sixth}} } \approx {{A:3}}$$
+
+  So the pitch to command is $\arctan {{A:3}} \approx {{th:3}}^\circ$. A second or two later guidance does all this again with new numbers. If the stage is flying as expected, the new $A$ is simply the old line read a little further along.
+```
+
 ## When the engine falls short
 
 Each cycle starts from where the vehicle really is, so it doesn't matter how it got there. A weak engine, a heavy payload, a gusty ride on the first stage: none of them had to be predicted, because the next cycle simply starts from the result. An engine failure changes $\dot m$ and $a$, which changes $\tau$ and $t_{go}$, and the next solution asks for a longer burn. That's what the Saturn V's computer did on Apollo 13.
@@ -302,6 +488,8 @@ Partway through its burn a Falcon 9 second stage has a mass of $70\,\text{t}$ an
 ---
 
 A rough guess first. Right now the stage accelerates at $a = F/m = 981{,}000/70{,}000 = 14.0\,\text{m/s}^2$, and at that rate 3,000 m/s would take $3{,}000/14.0 = 214\,\text{s}$. The stage gets lighter as it burns and accelerates harder, so the real answer should be shorter.
+
+We have a speed and we want a time, and it's the propellant that ties the two together. The speed still to gain fixes how much has to be burned, and the thrust fixes how fast it goes.
 
 The mass flow comes from the thrust and the exhaust velocity, $\dot m = F/v_e = 981{,}000/3{,}413 = 287.43\,\text{kg/s}$.
 
@@ -351,6 +539,75 @@ solution: |
   The burn grows by ${{extra:3}}\,\text{s}$. The propellant it needs hasn't changed, since it's the same $\Delta v$ from the same mass, and that's why an engine failure like this can be survived, as long as the reserve covers the extra gravity loss of the longer burn.
 ```
 
+```problem
+id: will-it-make-orbit
+level: 3
+params:
+  z: {range: [180, 300], step: 10}
+  v0: {range: [5400, 6800], step: 100}
+  m: {range: [35, 65], step: 5}
+  ve: {range: [3350, 3450], step: 10}
+  L: {range: [100, 220], step: 20}
+  k: {choice: [0.6, 0.7, 0.8]}
+  d: {choice: [-1.8, -1.2, -0.8, 0.8, 1.2, 1.8]}
+derived:
+  r: 6371 + z
+  vc: sqrt(mu_earth / (1000 * r))
+  gap: vc - v0
+  vgo: gap + L
+  F2: round(981 * k, -1)
+  frac: 1 - exp(-vgo / ve)
+  used: m * frac
+  mp: round(used + d, 1)
+  left: mp - used
+  noL: m * (1 - exp(-gap / ve))
+prompt: |
+  An upper stage is flying level at ${{z}}\,\text{km}$ and ${{v0}}\,\text{m/s}$, on its way to a circular orbit at that same altitude, when its engine suddenly weakens. The thrust drops from $981$ to ${{F2}}\,\text{kN}$ and stays there, and the exhaust still leaves at ${{ve}}\,\text{m/s}$.
+
+  Stage, payload and propellant together have a mass of ${{m}}\,\text{t}$ at that moment, and ${{mp}}\,\text{t}$ of it is propellant the engine can use. The simulator says that with the weaker engine, gravity will take ${{L}}\,\text{m/s}$ from what the burn delivers.
+
+  The flight director wants to know if they'll make it. How much propellant will be left at cutoff, in metric tons? If they run short, give the shortfall for a burn that starts at this mass, as a negative number.
+answer: left
+unit: t
+abs: 0.2
+hints:
+  - What does the stage still have to gain, and what has to be added to that before you turn it into propellant?
+  - "An orbit's speed comes from [vis-viva](lesson:vis-viva), and for a circular one it's $\\sqrt{\\mu/r}$."
+solution: |
+  The supply is in tons and the demand is a speed, so find the speed first. A circular orbit at ${{z}}\,\text{km}$ has a radius of ${{r}}\,\text{km}$, and [vis-viva](lesson:vis-viva) gives $\sqrt{\mu/r} \approx {{vc:4}}\,\text{m/s}$. The stage has ${{v0}}$, and gravity will take ${{L}}$ on the way:
+
+  $$v_{go} = {{vc:4}} - {{v0}} + {{L}} \approx {{vgo:4}}\,\text{m/s}$$
+
+  [The rocket equation](lesson:rocket-equation) turns that into propellant:
+
+  $$m\left(1 - e^{-v_{go}/v_e}\right) = {{m}} \times \left(1 - e^{-{{vgo:4}}/{{ve}} }\right) \approx {{used:.1f}}\,\text{t}$$
+
+  They have ${{mp}}\,\text{t}$, so what's left is ${{mp}} - {{used:.1f}} \approx {{left:.1f}}\,\text{t}$.
+
+  The thrust itself never came in. A weak engine burns the same propellant for the same speed, only more slowly, and what it costs is hidden in the ${{L}}\,\text{m/s}$. Leave that out and you'd count on burning ${{noL:.1f}}\,\text{t}$, which is too few. If the answer comes out negative, they need to know it now, while there's still time to give guidance a lower orbit to aim for.
+```
+
+```problem
+id: a-library-of-failures
+type: self
+level: 2
+prompt: |
+  The project manager for a new upper stage with four engines writes: "Solving for the whole path again every second, in flight, is the hardest thing we have to test. But we know what can go wrong: an engine stops. So let's work out the best path for each failure on the ground, store them all, and have the computer look up the right one."
+
+  Write your reply. Say what closed-loop guidance would do in each cycle instead, step by step. Estimate roughly how many stored paths the library would need, and say what you multiplied together. Then say how you'd test the version that solves in flight.
+rubric:
+  - "Each cycle: take the state and the measured thrust acceleration from navigation, find the velocity to go, turn it into a time to go, solve for the steering constants, send the pitch (and yaw) to the autopilot, and start again"
+  - A failure can come at any moment, by any amount, on top of whatever errors the first stage left, so the number of cases is a product, and it runs into the hundreds or thousands even with coarse steps
+  - In-flight guidance doesn't have to know what failed, only where the vehicle is and how hard it's being pushed
+  - Tests by flying it in simulation through many random failures and dispersions, and checks its limits (enough propellant, the constants frozen near cutoff)
+solution: |
+  Let's count the library first. The burn lasts about 400 seconds, and a path that's right for a failure at 100 s is wrong for one at 200, so store one for every ten seconds: 40. An engine can stop, or only weaken, so take five levels of thrust. The first stage never hands over at quite the planned speed and height, so take five of each. That's $40 \times 5 \times 5 \times 5 = 5{,}000$ paths, before anything goes wrong twice, and the real flight will still fall between them.
+
+  Solving in flight asks for much less. Every second or two the computer takes its position, velocity and mass from navigation, and the acceleration the engines are really giving. It works out the velocity still to gain, turns that into a time to go with $t_{go} = \tau(1 - e^{-v_{go}/v_e})$, finds the two steering constants that land on the target altitude with no vertical speed at that time, and sends the pitch to the autopilot. Then it starts again. It never needs to be told that an engine stopped. The acceleration drops, the time to go gets longer, and the steering follows.
+
+  You're right that it has to be tested hard. I'd fly it in the simulator through some thousands of random cases, with engines failing at random times and winds, masses and thrusts off their planned values, and look at every one that misses the orbit. I'd look hardest at two places: failures so early that there isn't enough propellant for any orbit, and the last few seconds, where we have to freeze the constants before they blow up.
+```
+
 ## Hitting the orbit
 
 What exactly is guidance aiming at, at the moment the engine stops? An orbit is fixed by six numbers, and at cutoff the vehicle's position and velocity, three numbers each, are six numbers. So whatever the vehicle has at cutoff *is* its orbit, and [[orbit-insertion]] means getting the right six, or at least the ones we care about.
@@ -370,7 +627,19 @@ We're close to circular, where $v^2 = \mu/a$, so we can swap $\mu$ for $v^2 a$, 
 $$\delta a = \frac{2a\,\delta v}{v}$$
 
 :::think
-The semi-major axis has grown by $\delta a$, so the major axis, the full distance from perigee to apogee, has grown by $2\,\delta a$. Where does that growth show up? And how big is it for a $1\,\text{m/s}$ error at 200 km?
+The semi-major axis has grown by $\delta a$, so the major axis, the full distance from perigee to apogee, has grown by $2\,\delta a$. Where does that growth show up? Work out how far the far side of the orbit moves, taking $a \approx r$. Then see how much a $1\,\text{m/s}$ error does at 200 km.
+
+```formula
+lhs: \delta r_{\text{far}}
+answer: 4 * r * dv / v
+vars: [r, dv, v]
+symbols: {dv: \delta v}
+catch:
+  - answer: 2 * r * dv / v
+    say: That's the growth of the semi-major axis. How much longer is the whole axis, and can both of its ends move?
+  - answer: r * dv / v
+    say: The error is multiplied by more than that. Follow it through the semi-major axis to the full length of the orbit.
+```
 
 ---
 
@@ -411,6 +680,69 @@ solution: |
   $$\delta r_{\text{far}} \approx \frac{4\,r\,\delta v}{v} = \frac{4 \times {{rk}}\,\text{km} \times {{dv}}\,\text{m/s}}{ {{v:5}}\,\text{m/s} } = {{dr:3}}\,\text{km}$$
 
   The ratio $\delta v/v$ is tiny, but it gets multiplied by four times the radius of the orbit.
+```
+
+```problem
+id: let-the-engine-die-away
+level: 3
+params:
+  F: {range: [90, 120], step: 5}
+  m: {range: [5, 9], step: 0.5}
+  ts: {range: [0.2, 0.4], step: 0.02}
+  z: {range: [200, 500], step: 50}
+  D: {choice: [0.5, 1, 1.5]}
+derived:
+  dv: F * ts / m
+  r: 6371 + z
+  v: sqrt(mu_earth / (1000 * r))
+  ev: D * v / (4 * r)
+  pct: 100 * ev / dv
+prompt: |
+  An engine doesn't stop at the instant it's told to. Its valves take time to close, and the thrust dies away. Say it falls as $F\,e^{-t/\tau_s}$, where $F$ is the steady thrust and $t$ is counted from the order to stop.
+steps:
+  - ask: |
+      So little propellant is used in the tail that you can take the stage's mass $m$ as constant. How much speed does the stage gain after the order?
+    lhs: \delta v
+    answer: F * ts / m
+    vars: {F: [80, 120], ts: [0.1, 0.5], m: [4, 10]}
+    symbols: {ts: \tau_s}
+    catch:
+      - {answer: F / m, say: "That's the acceleration at the start of the tail. How long does it act, in effect?"}
+      - {answer: F * ts, say: "That's momentum. You want the speed."}
+      - {answer: F * ts / (2 * m), say: "That's for a thrust that falls in a straight line. This one has a long tail."}
+    hints:
+      - Integrate the acceleration from the order until the thrust has died away completely.
+    solution: |
+      Add up the acceleration over the whole tail:
+
+      $$\delta v = \int_0^\infty \frac{F}{m}\,e^{-t/\tau_s}\,dt = \frac{F\,\tau_s}{m}$$
+
+      It's as if the full thrust ran on for one more $\tau_s$ and then stopped dead.
+  - ask: |
+      A hydrogen stage has a thrust of ${{F}}\,\text{kN}$, a mass of ${{m}}\,\text{t}$ near the end of its burn, and $\tau_s = {{ts:.2f}}\,\text{s}$. How much velocity to go should still be left when guidance gives the order to stop?
+    answer: dv
+    unit: m/s
+    solution: |
+      Just what the tail will add:
+
+      $$\frac{ {{F}} \times {{ts:.2f}} }{ {{m}} } \approx {{dv:3}}\,\text{m/s}$$
+
+      (Kilonewtons over tons are meters per second squared, so nothing needs converting.)
+  - ask: |
+      The tail isn't quite the same length every time the engine runs. The stage is going into a circular orbit at ${{z}}\,\text{km}$, and of all the error the customer accepts, the tail may cause at most ${{D}}\,\text{km}$ on the far side. By what percentage may the tail's length differ from the one guidance expects?
+    answer: pct
+    unit: "%"
+    tolerance: 0.03
+    hints:
+      - How big a speed error moves the far side of the orbit by that much?
+    solution: |
+      Start from what the tail is allowed. The far side moves by $4r\,\delta v/v$, with $r = {{r}}\,\text{km}$ and a circular speed of $\sqrt{\mu/r} \approx {{v:4}}\,\text{m/s}$, so the speed may be off by
+
+      $$\frac{ {{D}} \times {{v:4}} }{4 \times {{r}} } \approx {{ev:3}}\,\text{m/s}$$
+
+      The tail adds ${{dv:3}}\,\text{m/s}$ in proportion to its length, so it may vary by ${{ev:3}}/{{dv:3}}$, which is about ${{pct:3}}\,\%$.
+
+      That's a number to give the engine's test team. They'd run it many times and see how much the tail changes from one shutdown to the next.
 ```
 
 ## Errors in direction
@@ -466,4 +798,54 @@ solution: |
   $$r_p \approx r(1 - e) = {{r}} - {{dz:3}}\,\text{km}$$
 
   That makes the perigee altitude about ${{zp:4}}\,\text{km}$, and the apogee about ${{za:4}}\,\text{km}$. The vehicle was inserted at the right altitude and the right speed, and the orbit still swings ${{dz:3}}\,\text{km}$ above and below it.
+```
+
+```problem
+id: which-error-was-it
+level: 3
+cases:
+  - {s: 0, verdict: "So the engine stopped at the right speed. The whole error is in the direction, and I'd ask guidance why the stage wasn't level."}
+  - {s: 0, verdict: "So the engine stopped at the right speed. The whole error is in the direction, and I'd ask guidance why the stage wasn't level."}
+  - {s: 1, verdict: "So the engine did run on too long. The direction was off as well, or the lowest point of the orbit would still be at the planned altitude."}
+  - {s: 1, verdict: "So the engine did run on too long. The direction was off as well, or the lowest point of the orbit would still be at the planned altitude."}
+  - {s: -1, verdict: "So the engine stopped too soon, which is the opposite of what the propulsion people were accused of. The direction was off as well, or the highest point of the orbit would still be at the planned altitude."}
+params:
+  z: {range: [250, 500], step: 25}
+  dm: {range: [1.5, 4], step: 0.5}
+  dg: {range: [0.08, 0.2], step: 0.02}
+derived:
+  r: 6371 + z
+  mu: mu_earth / 1e9
+  vk: sqrt(mu / r)
+  v: 1000 * vk
+  dv: s * dm
+  v1: vk + dv / 1000
+  a: 1 / (2 / r - v1^2 / mu)
+  h: r * v1 * cosd(dg)
+  e: sqrt(1 - h^2 / (mu * a))
+  zp: round(a * (1 - e) - 6371, 1)
+  za: round(a * (1 + e) - 6371, 1)
+  mean: (zp + za) / 2
+  da: mean - z
+  got: v * da / (2 * r)
+  high: za - z
+  naive: v * high / (4 * r)
+prompt: |
+  A stage was supposed to leave its satellite in a circular orbit at ${{z}}\,\text{km}$. Its navigation log shows it at exactly that altitude when the engine stopped. Tracking has now measured the orbit, and its altitude runs from ${{zp:.1f}}$ to ${{za:.1f}}\,\text{km}$.
+
+  Guidance people say the engine ran on too long. Propulsion people say the engine stopped when it should have, but the stage wasn't flying quite level. How much faster than planned was the stage going at cutoff, in m/s? (Answer 0 if its speed was right to within a few tenths, and make it negative if it was slow.)
+answer: dv
+unit: m/s
+abs: 0.35
+hints:
+  - A speed error and an error in direction change the orbit in different ways. Which feature of the orbit does only one of them touch?
+  - The semi-major axis depends on the speed at cutoff and not on its direction.
+solution: |
+  Both errors stretch the circle into an ellipse, so the stretch alone can't tell us who's right. But tilting the velocity leaves the size of the orbit where it was, and only a wrong speed changes that. So look at the size.
+
+  The mean of the highest and lowest altitudes is $({{zp:.1f}} + {{za:.1f}})/2 = {{mean:.2f}}\,\text{km}$, and the planned orbit had ${{z}}$. So the semi-major axis is off by $\delta a = {{da:.2f}}\,\text{km}$. Turn $\delta a = 2a\,\delta v/v$ around, with $a \approx {{r}}\,\text{km}$ and a circular speed of ${{v:4}}\,\text{m/s}$:
+
+  $$\delta v = \frac{v\,\delta a}{2a} = \frac{ {{v:4}} \times ({{da:.2f}})}{2 \times {{r}}} \approx {{got:.1f}}\,\text{m/s}$$
+
+  {{verdict}} If you'd taken the highest point alone and put it all down to speed, you'd have said ${{naive:.1f}}\,\text{m/s}$ too fast.
 ```

@@ -2,14 +2,24 @@
 id: thermo-gases
 title: Heat, Gases and the First Law
 summary: Ideal gases per kilogram, internal energy and enthalpy, and why a hot, light exhaust carries the most energy into a rocket nozzle.
-minutes: 32
+minutes: 85
 prereqs:
   - work-energy
+exercises:
+  - work-energy
 objectives:
-  - Use the ideal gas law in molar and specific (per-kilogram) forms
-  - Apply the first law of thermodynamics to a gas
+  - Use the ideal gas law per mole and per kilogram, to size a gas supply and to tell a leak from a cold night
+  - Apply the first law of thermodynamics to a gas, in a closed bottle and in a flow
   - Relate $c_p$, $c_v$, the gas constant and $\gamma$
-  - Explain why enthalpy is the natural measure of energy for a flowing gas
+  - Say why a flowing gas carries $c_p T$ and not $c_v T$, and use it to put a ceiling on an exhaust speed
+practice:
+  - how-big-a-bottle
+  - leak-or-cold-night
+  - find-molar-mass
+  - bottle-in-the-sun
+  - warm-the-helium
+  - too-good-an-engine
+  - nitrogen-is-cheaper
 terms:
   - ideal-gas-law
   - first-law-of-thermodynamics
@@ -80,7 +90,7 @@ Propellant tanks are commonly pressurized with helium, which is stored at a few 
 
 ---
 
-We want a mass, so solve $pV = mRT$ for $m$, with everything in SI: $300\,\text{bar}$ is $3.0\times10^7\,\text{Pa}$, and helium's $R$ from the table is $2{,}077\,\text{J/(kg·K)}$. So
+Nothing is happening to this gas. We're given its pressure, volume and temperature and asked how much there is, and that's the gas law on its own. We want a mass, so solve $pV = mRT$ for $m$, with everything in SI: $300\,\text{bar}$ is $3.0\times10^7\,\text{Pa}$, and helium's $R$ from the table is $2{,}077\,\text{J/(kg·K)}$. So
 
 $$m = \frac{pV}{RT} = \frac{(3.0\times10^7)(0.10)}{(2{,}077)(300)} = 4.8\,\text{kg}$$
 
@@ -136,6 +146,85 @@ solution: |
   $$m = \frac{pV}{RT} = \frac{({{p}}\times10^5)({{V}})}{({{R:4}})({{T}})} \approx {{m:3}}\,\text{kg}$$
 ```
 
+```problem
+id: how-big-a-bottle
+level: 1
+params:
+  Vt: {range: [20, 60], step: 5}
+  pt: {range: [2.5, 4], step: 0.5}
+  pb: {choice: [250, 300, 350]}
+  pm: {choice: [20, 30, 40]}
+  T: {choice: [280, 290, 300]}
+derived:
+  mt: pt * 1e5 * Vt / (2077 * T)
+  use: pb - pm
+  Vb: pt * Vt / use
+prompt: |
+  This one is half done, and you finish it.
+
+  A propellant tank of ${{Vt}}\,\text{m}^3$ is to be kept at ${{pt}}\,\text{bar}$ with helium until the last of the propellant has run out. The helium comes from a bottle filled to ${{pb}}\,\text{bar}$. The regulator between them stops working once the bottle has dropped to ${{pm}}\,\text{bar}$. How large must the bottle be? Take helium as an ideal gas with $R = 2{,}077\,\text{J/(kg·K)}$, everything at ${{T}}\,\text{K}$, and all pressures absolute.
+
+  **First,** when the propellant is gone the tank is full of helium, and that takes
+
+  $$m = \frac{pV}{RT} = \frac{ {{pt}} \times 10^5 \times {{Vt}} }{2{,}077 \times {{T}} } \approx {{mt}}\,\text{kg}$$
+
+  **Second,** the bottle can't give up everything it holds. Whatever is in it at ${{pm}}\,\text{bar}$ stays there.
+
+  **Third,** write what a bottle of volume $V_b$ does give up, and make it equal to the first line.
+answer: Vb
+unit: m³
+hints:
+  - The bottle holds $p V_b/(RT)$ at the start and at the end, with a different pressure each time.
+  - What it gives up is $(p_\text{full} - p_\text{end})\,V_b/(RT)$.
+solution: |
+  The bottle starts with ${{pb}}\,\text{bar}$ in it and ends with ${{pm}}$, so what it gives up is the difference between two masses:
+
+  $$\frac{({{pb}} - {{pm}}) \times 10^5\,V_b}{RT}$$
+
+  That has to be the ${{mt}}\,\text{kg}$ the tank needs. The $RT$ is the same on both sides and cancels, so we never needed the mass:
+
+  $$V_b = \frac{ {{pt}} \times {{Vt}} }{ {{pb}} - {{pm}} } \approx {{Vb:3}}\,\text{m}^3$$
+
+  A real bottle would have to be larger. Near 300 bar helium is squeezed enough that a bottle holds about 15% less than the ideal gas law says, and a bottle that empties in a few minutes gets cold, so it reaches ${{pm}}\,\text{bar}$ with more helium still inside.
+```
+
+```problem
+id: leak-or-cold-night
+level: 2
+params:
+  p1: {range: [280, 310], step: 5}
+  t1: {range: [24, 32], step: 1}
+  t2: {range: [4, 14], step: 1}
+  f: {choice: [0, 0, 2, 3, 4, 5]}
+  V: {choice: [0.1, 0.15, 0.2]}
+derived:
+  T1: t1 + 273.15
+  T2: t2 + 273.15
+  p2: round(p1 * T2 / T1 * (1 - f / 100), 1)
+  cold: p1 * T2 / T1
+  keep: p2 / cold
+  fall: 100 * (1 - p2 / p1)
+  chill: 100 * (1 - T2 / T1)
+prompt: |
+  A helium bottle of ${{V}}\,\text{m}^3$ was filled in the afternoon and shut. The sensor in it read ${{p1}}\,\text{bar}$ and the gas was at ${{t1}}\,°\text{C}$. The next morning it reads ${{p2:.1f}}\,\text{bar}$, and the gas is at ${{t2}}\,°\text{C}$. (Both pressures are absolute.)
+
+  Somebody has to decide whether the bottle comes off the rocket. What percentage of the helium has leaked out? Answer 0 if none has.
+answer: f
+unit: "%"
+abs: 0.3
+hints:
+  - What would the pressure be this morning if nothing had leaked?
+  - The gas law wants kelvin.
+solution: |
+  The pressure would have dropped even in a perfect bottle, because the gas got colder. So the thing to compare the reading with is the pressure a tight bottle would show this morning. With $m$, $R$ and $V$ all fixed, $p$ goes as the absolute temperature:
+
+  $${{p1}} \times \frac{ {{t2}} + 273.15 }{ {{t1}} + 273.15 } \approx {{cold:.1f}}\,\text{bar}$$
+
+  The sensor says ${{p2:.1f}}\,\text{bar}$. At the same temperature and volume the mass goes as the pressure, so the share that's still inside is ${{p2:.1f}}/{{cold:.1f}} \approx {{keep:3}}$, and about {{f}}% is gone.
+
+  The reading fell by {{fall:2}}%, and the cold alone would have taken it down by {{chill:2}}%. The volume of the bottle doesn't matter for this. I'd have trusted a second pair of readings an hour later more than any single one, because a real leak keeps going after the temperature has settled.
+```
+
 ## Heat, work and the first law
 
 Now let's put energy into a gas and see where it goes. The [[first-law-of-thermodynamics]] is just conservation of energy, applied to a gas we've drawn a boundary around.
@@ -156,15 +245,35 @@ $U$ is the energy of the molecules' random motion: their flying about, their rot
 
 $$u = c_v\,T$$
 
-where $c_v$ is the [[specific-heat]] at constant volume: the energy it takes to warm one kilogram by one kelvin when the gas isn't allowed to expand. Heat a gas in a rigid container and $dV = 0$, so the gas does no work, and the first law says every joule of heat goes into internal energy: $Q = m\,c_v\,\Delta T$.
+where $c_v$ is the specific heat at constant volume: the energy it takes to warm one kilogram by one kelvin when the gas isn't allowed to expand. Heat a gas in a rigid container and $dV = 0$, so the gas does no work, and the first law says every joule of heat goes into internal energy: $Q = m\,c_v\,\Delta T$.
 
-Now let the gas expand instead, at constant pressure, the piston rising as the gas warms. Will it take more heat or less to raise the temperature by the same $dT$? More, because some of the heat now leaves again as work on the piston. How much work? Take the gas law $pV = mRT$ and change $T$ by $dT$ while $p$ stays fixed. The only other thing that can change is $V$, so
+Now let the gas expand instead, at constant pressure, the piston rising as the gas warms. Will it take more heat or less to raise the temperature by the same $dT$? More, because some of the heat now leaves again as work on the piston.
+
+:::think
+How much more? Use the gas law $pV = mRT$ to find the work the gas does while it warms by $dT$ at constant pressure, and add that to what the internal energy needs. What do you get for $c_p$, the heat it takes per kilogram and per kelvin at constant pressure?
+
+```formula
+lhs: c_p
+answer: cv + R
+vars: [cv, R]
+symbols: {cv: c_v}
+catch:
+  - answer: cv - R
+    say: The heat has to pay for the warming and for the work. Which way does that change it?
+  - answer: R
+    say: That's what the work takes. The gas is getting warmer as well.
+```
+
+---
+
+Take the gas law $pV = mRT$ and change $T$ by $dT$ while $p$ stays fixed. The only other thing that can change is $V$, so
 
 $$p\,dV = mR\,dT$$
 
-The heat we have to supply is the rise in internal energy plus this work, $m\,c_v\,dT + mR\,dT$, or per kilogram $(c_v + R)\,dT$. That's the specific heat at constant pressure:
+The heat we have to supply is the rise in internal energy plus this work, $m\,c_v\,dT + mR\,dT$, or per kilogram $(c_v + R)\,dT$. That's the [[specific-heat]] at constant pressure:
 
 $$c_p = c_v + R$$
+:::
 
 So $R$, which came into the gas law as a constant of proportionality, is also the extra heat per kilogram per kelvin that goes into pushing the piston.
 
@@ -214,11 +323,76 @@ type: expression
 level: 1
 vars: {R: [100, 5000], gamma: [1.1, 1.67]}
 prompt: |
-  Write the specific heat at constant volume in terms of the specific gas constant `R` and the heat-capacity ratio `gamma`.
+  Write the specific heat at constant volume in terms of the specific gas constant $R$ and the heat-capacity ratio $\gamma$.
 answer: R / (gamma - 1)
+symbols: {gamma: \gamma}
+lhs: c_v
+catch:
+  - {answer: gamma * R / (gamma - 1), say: "That's the one at constant pressure, which is larger."}
 answerTex: \frac{R}{\gamma - 1}
 solution: |
   Start from the two facts $c_p - c_v = R$ and $c_p = \gamma c_v$. Put the second into the first and $(\gamma - 1)c_v = R$, so $c_v = R/(\gamma - 1)$.
+```
+
+```problem
+id: bottle-in-the-sun
+level: 3
+params:
+  V: {range: [0.15, 0.25], step: 0.01}
+  q: {range: [30, 60], step: 5}
+  t: {range: [2, 4], step: 0.5}
+  p0: {choice: [280, 290, 300]}
+  more: {choice: [15, 20, 25, 30]}
+derived:
+  Q: q * t * 3600
+  Qk: Q / 1000
+  dp: 0.667 * Q / V / 1e5
+  pr: p0 + more
+  sec: more * 1e5 * V / (0.667 * q)
+  hr: sec / 3600
+prompt: |
+  A helium bottle on the launch pad has been filled and shut off, and now the sun is on it. Its walls don't give. We'd like to know what the heat does to the pressure.
+steps:
+  - ask: |
+      An amount of heat $Q$ gets into the gas in a rigid bottle of volume $V$. By how much does the pressure rise? You know neither the mass of the gas nor its $R$, and you won't need them: write it with $Q$, $V$ and $\gamma$.
+    lhs: \Delta p
+    answer: (gamma - 1) * Q / V
+    vars: {gamma: [1.1, 1.67], Q: [1e4, 1e6], V: [0.05, 1]}
+    symbols: {gamma: \gamma}
+    catch:
+      - {answer: Q / V, say: "The units are right. A ratio of R to c_v is missing."}
+      - {answer: (gamma - 1) * Q / (gamma * V), say: "That uses c_p, which is for a gas that's free to expand. This one is shut in."}
+      - {answer: Q / ((gamma - 1) * V), say: "Upside down somewhere. Is R larger or smaller than c_v?"}
+    hints:
+      - The walls don't move, so where does all the heat go? That gives you $\Delta T$.
+      - Then the gas law at fixed volume gives $\Delta p$ from $\Delta T$, and $R/c_v$ is a number you can get from $\gamma$.
+    solution: |
+      The volume is fixed, so the gas does no work and every joule goes into internal energy: $Q = m c_v\,\Delta T$. The gas law at fixed volume says $V\,\Delta p = mR\,\Delta T$. Divide the second by the first and both the mass and the temperature go:
+
+      $$\frac{V\,\Delta p}{Q} = \frac{R}{c_v} = \gamma - 1 \qquad\Longrightarrow\qquad \Delta p = \frac{(\gamma - 1)\,Q}{V}$$
+
+      It doesn't ask how much gas there is. With twice as much gas the temperature rises half as far, but each kelvin counts twice.
+  - ask: |
+      The bottle holds ${{V}}\,\text{m}^3$ of helium ($\gamma = 1.667$), and heat reaches the gas at a steady ${{q}}\,\text{W}$. How much has the pressure gone up after ${{t}}$ hours?
+    answer: dp
+    unit: bar
+    solution: |
+      In ${{t}}$ hours the gas takes in ${{q}} \times {{t}} \times 3{,}600\,\text{J} = {{Qk}}\,\text{kJ}$, so
+
+      $$\Delta p = \frac{0.667 \times {{Qk}} \times 10^3}{ {{V}} } \approx {{dp:3}} \times 10^5\,\text{Pa} = {{dp:3}}\,\text{bar}$$
+  - ask: |
+      It was filled to ${{p0}}\,\text{bar}$, and its relief valve opens at ${{pr}}\,\text{bar}$ and lets helium go that you'll need in flight. The countdown is on hold. How many hours after filling will the valve open?
+    answer: hr
+    unit: hours
+    tolerance: 0.03
+    hints:
+      - Turn your formula around. How much heat raises the pressure by the difference?
+    solution: |
+      The pressure may go up by ${{pr}} - {{p0}} = {{more}}\,\text{bar}$, and the heat that does that is
+
+      $$Q = \frac{V\,\Delta p}{\gamma - 1} = \frac{ {{V}} \times {{more}} \times 10^5}{0.667}\,\text{J}$$
+
+      At ${{q}}\,\text{W}$ that takes ${{sec:3}}\,\text{s}$, or about ${{hr:3}}$ hours. If the hold might last longer than that, put the bottle in the shade or blow cool air over it. Leave it to the valve and you launch with less helium than you planned on.
 ```
 
 ## Counting the ways a molecule holds energy
@@ -227,9 +401,30 @@ What sets $\gamma$? You can get typical values by counting, using the equipartit
 
 $$c_v = \tfrac{f}{2}\,k_B \quad\text{per molecule}$$
 
-The per-molecule version of $c_p = c_v + R$ has $k_B$ in place of $R$ (they're the same constant, one counted per molecule and the other per kilogram), so $c_p = (\tfrac{f}{2} + 1)\,k_B$. Divide:
+The per-molecule version of $c_p = c_v + R$ has $k_B$ in place of $R$, because they're the same constant, one counted per molecule and the other per kilogram.
+
+:::think
+So what is $\gamma$ for a molecule with $f$ ways of holding energy?
+
+```formula
+lhs: \gamma
+answer: 1 + 2 / f
+vars: [f]
+catch:
+  - answer: 1 + f / 2
+    say: That's c_p, counted in units of k_B. Now compare it with c_v.
+  - answer: f / (f + 2)
+    say: That's the ratio the other way up. It should come out above 1.
+  - answer: 1 + 1 / f
+    say: Each way of holding energy counts for half a k_B, and the work on the piston for a whole one.
+```
+
+---
+
+Add $k_B$ to get the specific heat at constant pressure, $c_p = (\tfrac{f}{2} + 1)\,k_B$, and divide:
 
 $$\gamma = \frac{c_p}{c_v} = \frac{\tfrac{f}{2} + 1}{\tfrac{f}{2}} = 1 + \frac{2}{f}$$
+:::
 
 Now count. A single atom, like helium, can only fly about, so $f = 3$. A two-atom molecule like nitrogen can also tumble end over end about two axes (spinning about the line joining its atoms doesn't count, because quantum mechanics keeps that motion from taking up energy at these temperatures), so $f = 5$. Hot combustion products have several atoms per molecule, rotating and vibrating in many ways, so their $f$ is large. Put those into $\gamma = 1 + 2/f$:
 
@@ -255,9 +450,27 @@ Most of that is just counting particles. A kilogram of helium has about seven ti
 
 In a closed vessel the energy per kilogram of gas is $u = c_v T$. A rocket engine isn't a closed vessel, though: gas pours in at one end and out of the other. So what energy does a kilogram of gas carry with it as it moves along?
 
-Draw a fixed boundary around part of the flow, a [[control-volume|control volume]], and follow one kilogram as it crosses into it. It brings its internal energy $u$. But it doesn't drift in on its own: the gas behind it has to push it in, at pressure $p$. How much work is that? A kilogram of gas has a volume of $1/\rho$ cubic meters, so the pressure behind it has to sweep out a volume $1/\rho$ to shove it across the boundary, and pressure times swept volume is work, just as with the piston:
+Draw a fixed boundary around part of the flow, a [[control-volume|control volume]], and follow one kilogram as it crosses into it. It brings its internal energy $u$. But it doesn't drift in on its own: the gas behind it has to push it in, at pressure $p$.
+
+:::think
+It's the piston again, with gas in the piston's place. How much work does it take to push one kilogram, of density $\rho$, across the boundary?
+
+```formula
+lhs: w
+answer: p / rho
+vars: [p, rho]
+symbols: {rho: \rho}
+catch:
+  - answer: p * rho
+    say: Work is pressure times the volume swept out. How much room does one kilogram take up?
+```
+
+---
+
+A kilogram of gas has a volume of $1/\rho$ cubic meters, so the pressure behind it has to sweep out a volume $1/\rho$ to shove it across the boundary, and pressure times swept volume is work, just as with the piston:
 
 $$\text{work to push it in} = p \times \frac{1}{\rho} = \frac{p}{\rho}$$
+:::
 
 This is the [flow work](lesson:fluids), the same pressure-times-volume work that pushed the slugs along in the derivation of Bernoulli's equation. So the energy that really crosses the boundary with each kilogram is its internal energy plus the work done getting it there, $u + p/\rho$. The figure shows the bookkeeping.
 
@@ -318,6 +531,112 @@ solution: |
 ```
 
 ```problem
+id: warm-the-helium
+level: 3
+params:
+  V: {range: [30, 60], step: 5}
+  T1: {range: [110, 140], step: 10}
+  T2: {choice: [280, 300]}
+  tb: {range: [250, 400], step: 50}
+  X: {choice: [1.5, 2, 2.5, 4, 5, 6]}
+derived:
+  mc: 3e5 * V / (2077 * T1)
+  mw: 3e5 * V / (2077 * T2)
+  sav: mc - mw
+  fl: mw / tb
+  cp: 5193
+  dT: T2 - T1
+  P: fl * cp * dT / 1000
+  hx: P / X + 4
+  net: sav - hx
+  size: abs(net)
+require: size > 1.8
+prompt: |
+  Helium keeps an upper stage's oxygen tank at 3 bar (absolute) while the engine drains it. It comes out of its bottle cold, at ${{T1}}\,\text{K}$. Someone proposes to run it through a heat exchanger on the engine first, so that it goes into the tank at ${{T2}}\,\text{K}$.
+
+  The tank holds ${{V}}\,\text{m}^3$ and is emptied in ${{tb}}\,\text{s}$. The people who make heat exchangers say to count on one kilogram for every ${{X}}\,\text{kW}$ it has to deliver, and 4 kg more for the pipes. Helium has $R = 2{,}077\,\text{J/(kg·K)}$ and $\gamma = 5/3$, and we'll say it keeps the temperature it arrives with.
+
+  Would you put the heat exchanger in? Count the helium in the tank and the exchanger with its pipes, and leave the bottle as it is. Answer with the mass the stage saves, in kilograms, and make it negative if the stage gets heavier.
+answer: net
+unit: kg
+abs: 0.7
+hints:
+  - How much helium fills the empty tank if it's cold, and how much if it's warm?
+  - The helium flows through the exchanger at constant pressure. Which specific heat counts there?
+solution: |
+  Warm gas is thinner, so less of it fills the tank. That's the gain, and the mass of the exchanger is what it costs. Both can be worked out.
+
+  At the end the tank is full of helium at 3 bar. Cold, that takes
+
+  $$m = \frac{pV}{RT} = \frac{3 \times 10^5 \times {{V}} }{2{,}077 \times {{T1}} } \approx {{mc:4}}\,\text{kg}$$
+
+  and at ${{T2}}\,\text{K}$ only ${{mw:4}}\,\text{kg}$. So warming it saves ${{sav:3}}\,\text{kg}$ of helium.
+
+  Now the exchanger. It has to warm ${{mw:4}}\,\text{kg}$ in ${{tb}}\,\text{s}$. This is a gas in a flow, and each kilogram carries its enthalpy, $c_p T$, so the heat is counted with $c_p = \gamma R/(\gamma - 1) \approx 5{,}193\,\text{J/(kg·K)}$ and not with $c_v$:
+
+  $$P = \frac{ {{mw:4}} }{ {{tb}} } \times 5{,}193 \times ({{T2}} - {{T1}}) \times 10^{-3} \approx {{P:3}}\,\text{kW}$$
+
+  At one kilogram for ${{X}}\,\text{kW}$, with 4 kg of pipes, that's ${{hx:3}}\,\text{kg}$. The stage gets lighter by ${{sav:3}} - {{hx:3}} \approx {{net:.1f}}\,\text{kg}$, and if that's negative, the exchanger doesn't pay for itself with the bottle you have.
+
+  If the bottle isn't built yet, ask again. With less helium to store it can be smaller too, and a bottle for 300 bar weighs several times as much as the helium in it, so that can easily turn a small loss into a gain.
+```
+
+```problem
+id: too-good-an-engine
+level: 3
+params:
+  M: {range: [20, 24], step: 1}
+  gam: {choice: [1.2, 1.22, 1.24]}
+  T: {range: [3300, 3600], step: 50}
+  want: {choice: [0.55, 0.6, 0.65, 0.7, 1.12, 1.2, 1.3]}
+  md: {range: [100, 300], step: 10}
+  pc: {range: [80, 150], step: 10}
+derived:
+  R: 8314 / M
+  cp: gam * R / (gam - 1)
+  h: cp * T
+  hM: h / 1e6
+  F: round(md * sqrt(2 * h * want) / 1000)
+  v: 1000 * F / md
+  ke: v ^ 2 / 2
+  keM: ke / 1e6
+  frac: ke / h
+  vmax: sqrt(2 * h)
+prompt: |
+  A supplier offers you an engine, and this is on the data sheet.
+
+  | | |
+  |:--|:--:|
+  | Chamber temperature | ${{T}}\,\text{K}$ |
+  | Chamber pressure | ${{pc}}\,\text{bar}$ |
+  | Exhaust gas, mean molar mass | ${{M}}\,\text{g/mol}$ |
+  | Exhaust gas, $\gamma$ | ${{gam}}$ |
+  | Propellant flow | ${{md}}\,\text{kg/s}$ |
+  | Thrust in vacuum | ${{F}}\,\text{kN}$ |
+
+  Can it be true? Answer with the share of the hot gas's energy that would have to come out as motion of the exhaust, for the sheet to be right. (More than 1 means the engine makes energy out of nothing.)
+answer: frac
+tolerance: 0.03
+hints:
+  - The thrust and the flow tell you how fast the exhaust must be leaving. [Work and energy](lesson:work-energy) has the relation.
+  - The energy the gas can turn into motion is its enthalpy, for each kilogram $c_p T$. You can build $c_p$ from the molar mass and $\gamma$.
+solution: |
+  The sheet makes two claims about each kilogram of gas, how much energy it has in the chamber and how fast it leaves, and nobody has put them side by side. So let's do that.
+
+  Thrust is flow times exhaust speed, $F = \dot m v_e$, so the exhaust must leave at
+
+  $$v_e = \frac{ {{F}} \times 10^3}{ {{md}} } \approx {{v:4}}\,\text{m/s}, \qquad \tfrac12 v_e^2 \approx {{keM:3}}\,\text{MJ/kg}$$
+
+  The gas in the chamber has $R = R_u/M \approx {{R:4}}\,\text{J/(kg·K)}$ and $c_p = \gamma R/(\gamma - 1) \approx {{cp:4}}\,\text{J/(kg·K)}$, so each kilogram brings
+
+  $$h = c_p T = {{cp:4}} \times {{T}}\,\text{J/kg} \approx {{hM:3}}\,\text{MJ/kg}$$
+
+  The share is ${{keM:3}}/{{hM:3}} \approx {{frac:3}}$.
+
+  Real engines in vacuum turn something like 55 to 80% of it into motion, because the gas is still hot when it leaves the nozzle. So a figure in that range is believable. A figure above 1 isn't: this gas can't go faster than $\sqrt{2h} \approx {{vmax:4}}\,\text{m/s}$, whatever the nozzle, and I'd ask the supplier which of the numbers was measured. The chamber pressure doesn't come into it.
+```
+
+```problem
 id: find-molar-mass
 level: 3
 params:
@@ -351,6 +670,33 @@ rubric:
   - A factor of about $\sqrt{22/12} \approx 1.35$ in favor of the lighter gas
 solution: |
   With $T$ and $\gamma$ the same, $h = c_p T \propto 1/M$, so each kilogram of the lighter exhaust carries $22/12 \approx 1.8$ times as much energy. If the exhaust speed follows from that energy, $v \propto \sqrt{h} \propto 1/\sqrt{M}$, and the 12 g/mol engine exhausts about $\sqrt{22/12} \approx 1.35$ times as fast. (Real hydrogen engines gain somewhat less than that, because their $\gamma$ and temperature differ as well.)
+```
+
+```problem
+id: nitrogen-is-cheaper
+type: self
+level: 2
+prompt: |
+  The oxygen tank of an upper stage holds $40\,\text{m}^3$. While it drains it's kept at 3 bar (absolute) with helium, and at the end of the burn the gas in it is at about 200 K. A colleague writes:
+
+  "Let's use nitrogen. It costs a fraction of what helium does, and a bar is a bar: the same tank at the same pressure needs the same bottle, so nothing else changes."
+
+  Write the reply you'd send. Say which part of this is right, what the change would cost, with a number, and whether you'd do it on this stage. Would you answer differently for a tank in a test stand on the ground?
+rubric:
+  - Grants that the bottle would be about the same size, since the same number of moles fills the tank
+  - Works out the two masses, about 29 kg of helium and about 200 kg of nitrogen, a difference of about 170 kg
+  - Says that on an upper stage this comes straight off the payload, and that on the ground the mass doesn't matter
+  - (Bonus) Nitrogen dissolves in liquid oxygen or condenses on it, so even more would be needed
+solution: |
+  You're right about the bottle. The gas law in moles, $pV = nR_uT$, doesn't care which gas it is, so the same tank takes the same number of moles, and those fit in the same bottle at the same pressure.
+
+  But a mole of nitrogen weighs seven times as much as a mole of helium. At the end of the burn the tank is full of gas, and that takes
+
+  $$m = \frac{pV}{RT} = \frac{3 \times 10^5 \times 40}{2{,}077 \times 200} \approx 29\,\text{kg of helium, or} \quad \frac{3 \times 10^5 \times 40}{297 \times 200} \approx 202\,\text{kg of nitrogen}$$
+
+  So the change costs about 170 kg. It all rides to orbit in an upper stage, where every kilogram we add is a kilogram of payload we don't carry, and the helium we'd save isn't worth anything like that much. It would be worse than this, too, because nitrogen dissolves in liquid oxygen and helium hardly does, so some of what we put in would vanish into the propellant.
+
+  On a test stand I'd say yes for a kerosene tank at once, since nobody lifts it and nitrogen is cheap. For an oxygen tank I'd first want to know how much nitrogen ends up in the oxygen.
 ```
 
 :::recap

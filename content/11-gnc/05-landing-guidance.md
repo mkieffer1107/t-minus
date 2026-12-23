@@ -2,18 +2,27 @@
 id: landing-guidance
 title: Landing Guidance Laws
 summary: How the requirement to arrive at a point, at zero velocity, upright, becomes an acceleration command, through Apollo's polynomial guidance and its descendants.
-minutes: 38
+minutes: 105
 prereqs:
   - powered-descent
   - state-feedback
 exercises:
   - powered-descent
-  - state-feedback
+  - rocket-equation
+  - second-order-odes
 objectives:
   - Derive a polynomial guidance law that meets position and velocity targets at a chosen time-to-go
-  - Read the law as state feedback with gains that grow as time-to-go shrinks
+  - Read the law as state feedback with gains that grow as time-to-go shrinks, and say when to stop updating it
   - Convert an acceleration command into thrust magnitude, throttle and tilt
-  - Explain how time-to-go is chosen, and list the constraints a real landing must respect (thrust bounds, pointing, glideslope)
+  - Choose a time-to-go that the engine can fly, and check a landing against its limits (thrust bounds, pointing, glideslope)
+practice:
+  - finish-at-the-gate
+  - as-long-as-you-dare
+  - still-reach-the-ship
+  - when-to-stop-listening
+  - shortest-tgo
+  - whose-clock-is-wrong
+  - gains-that-stay-gentle
 terms:
   - polynomial-guidance
   - time-to-go
@@ -48,7 +57,23 @@ Here $\tau$ is time measured from now, so $a_0$ is the acceleration to apply at 
 $$v(\tau) = v + a_0\tau + \tfrac12 j\tau^2, \qquad r(\tau) = r + v\tau + \tfrac12 a_0\tau^2 + \tfrac16 j\tau^3$$
 
 :::think
-Set $\tau = T$ in both and require $v(T) = v_t$ and $r(T) = r_t$. That gives two linear equations in two unknowns, $a_0$ and $j$. Eliminate $j$ and find $a_0$.
+Set $\tau = T$ in both and require $v(T) = v_t$ and $r(T) = r_t$. That gives two linear equations in two unknowns, $a_0$ and $j$. Eliminate $j$ and find $a_0$. (The jerk is easier to get out of the velocity equation than out of the other one.)
+
+```formula
+lhs: a_0
+answer: 6 * (rt - r) / T^2 - (4 * v + 2 * vt) / T
+vars: [r, v, rt, vt, T]
+symbols: {rt: r_t, vt: v_t}
+catch:
+  - answer: (vt - v) / T
+    say: That's the constant acceleration we tried first. It gets the speed right and leaves the position to luck.
+  - answer: 2 * (rt - r - v * T) / T^2
+    say: That's a constant acceleration that gets the position right. The velocity at the end has to come out right as well.
+  - answer: 6 * (rt - r) / T^2 - (4 * v - 2 * vt) / T
+    say: Nearly. Check the sign of the target velocity when you collect the terms.
+  - answer: 6 * (rt - r) / T^2 - (8 * v - 2 * vt) / T
+    say: Nearly. Check the sign when the velocity term crosses to the other side.
+```
 
 ---
 
@@ -104,8 +129,13 @@ id: derive-a0
 type: expression
 level: 2
 vars: {r: [0, 500], v: [-60, 10], rt: [0, 50], vt: [-5, 0], T: [5, 40]}
+symbols: {rt: r_t, vt: v_t}
+lhs: a_0
+catch:
+  - answer: (vt - v) / T
+    say: That gets the speed right at the end. The position has to come out right as well.
 prompt: |
-  In one dimension, a vehicle at position `r` with velocity `v` has to reach position `rt` with velocity `vt` after a time `T`, and its acceleration may vary linearly in time. What acceleration must it have right now? (Give the total kinematic acceleration, before taking gravity out.)
+  In one dimension, a vehicle at position $r$ with velocity $v$ has to reach position $r_t$ with velocity $v_t$ after a time $T$, and its acceleration may vary linearly in time. What acceleration must it have right now? (Give the total kinematic acceleration, before taking gravity out.)
 answer: 6*(rt - r)/T^2 - (4*v + 2*vt)/T
 answerTex: \frac{6(r_t - r)}{T^2} - \frac{4v + 2v_t}{T}
 solution: |
@@ -182,11 +212,33 @@ What does a loop with growing gains do? Here's a trick that gives a good feel fo
 
 $$\ddot r + K_v\,\dot r + K_r\,r = 0$$
 
-which is the standard second-order equation of [the second-order ODEs lesson](lesson:second-order-odes), $\ddot r + 2\zeta\omega_n\dot r + \omega_n^2 r = 0$, with a [[natural-frequency]] $\omega_n$ and a [[damping-ratio]] $\zeta$. Match the coefficients one at a time. The last gives $\omega_n^2 = K_r = 6/t_{go}^2$, and the middle one gives $2\zeta\omega_n = K_v = 4/t_{go}$:
+which is the standard second-order equation of [the second-order ODEs lesson](lesson:second-order-odes), $\ddot r + 2\zeta\omega_n\dot r + \omega_n^2 r = 0$, with a [[natural-frequency]] $\omega_n$ and a [[damping-ratio]] $\zeta$.
+
+:::think
+Match the coefficients. What natural frequency does the loop have when there are $t_{go}$ seconds left? Then work out the damping ratio too, and look at what it does as the landing gets closer.
+
+```formula
+lhs: \omega_n
+answer: sqrt(6) / tgo
+vars: [tgo]
+symbols: {tgo: 't_{go}'}
+catch:
+  - answer: 6 / tgo^2
+    say: That's the coefficient of r. Which power of the natural frequency sits there?
+  - answer: 4 / tgo
+    say: That's the coefficient of the velocity, and it has the damping ratio in it. Look at the other one.
+```
+
+---
+
+The coefficient of $r$ gives $\omega_n^2 = K_r = 6/t_{go}^2$, and the coefficient of $\dot r$ gives $2\zeta\omega_n = K_v = 4/t_{go}$. So
 
 $$\omega_n = \frac{\sqrt6}{t_{go}}, \qquad \zeta = \frac{K_v}{2\omega_n} = \frac{4/t_{go}}{2\sqrt6/t_{go}} = \frac{2}{\sqrt6} \approx 0.82$$
 
-Look at what happened to $t_{go}$ in the damping ratio. It canceled. So at every moment of the descent the loop has the same well-damped shape, with $\zeta \approx 0.82$ and hardly any overshoot, and the only thing that changes is how fast it responds, which goes as $1/t_{go}$. Put in numbers. Twenty seconds out, $\omega_n = 2.45/20 = 0.12\,\text{rad/s}$, so the loop's natural time scale, $1/\omega_n$, is about 8 seconds. Two seconds out, $\omega_n$ is ten times bigger and the time scale is under a second. Far from the ground there's time, and the law corrects gently. Near the ground there isn't, and it corrects hard, which is just the behavior a landing needs.
+The frequency grows as the landing gets closer. The damping ratio doesn't do anything.
+:::
+
+In the damping ratio the $t_{go}$ canceled. So at every moment of the descent the loop has the same well-damped shape, with $\zeta \approx 0.82$ and hardly any overshoot, and the only thing that changes is how fast it responds, which goes as $1/t_{go}$. Put in numbers. Twenty seconds out, $\omega_n = 2.45/20 = 0.12\,\text{rad/s}$, so the loop's natural time scale, $1/\omega_n$, is about 8 seconds. Two seconds out, $\omega_n$ is ten times bigger and the time scale is under a second. Far from the ground there's time, and the law corrects gently. Near the ground there isn't, and it corrects hard, which is just the behavior a landing needs.
 
 I should admit that freezing the gains of a system whose gains are changing isn't a real analysis, only a heuristic. Here it happens to give the right picture.
 
@@ -224,6 +276,72 @@ solution: |
   The damping ratio, $K_v/(2\omega_n) = 2/\sqrt6 \approx 0.82$, comes out the same whatever $t_{go}$ is. Only the speed of the response changes as the landing gets closer.
 ```
 
+```problem
+id: when-to-stop-listening
+level: 3
+params:
+  m: {range: [27, 30], step: 0.5}
+  F: {range: [500, 640], step: 10}
+  cap: {choice: [70, 80, 85]}
+  er: {choice: [0.1, 0.2, 0.3, 0.4, 0.5]}
+  ev: {choice: [0.05, 0.1, 0.15, 0.2]}
+derived:
+  Fc: 8.45 * cap
+  dF: Fc - F
+  n: dF / m
+  t: (4 * ev + sqrt(16 * ev^2 + 24 * n * er)) / (2 * n)
+require: [dF > 40, dF < F - 350, t > 0.5, t < 4]
+prompt: |
+  In the last seconds of a landing the booster's guidance is still running the polynomial law. For the vertical axis its computer relies on a radar altimeter, and in tests the height it gave jumped by up to ${{er}}\,\text{m}$ from one cycle to the next, and the falling speed by up to ${{ev}}\,\text{m/s}$. Both can jump at once, and either one can go either way.
+
+  The booster has a mass of ${{m}}\,\text{t}$. The plan calls for a steady ${{F}}\,\text{kN}$ over those last seconds. The engine can give $845\,\text{kN}$, but the flight rules don't let guidance ask for more than ${{cap}}\%$ of that so close to the deck.
+
+  How many seconds before touchdown should the law stop updating its command, so that a jump in the readings can never ask for more than the rules allow?
+answer: t
+unit: s
+tolerance: 0.03
+hints:
+  - How much acceleration is there to spare, between the plan and the limit?
+  - Each error reaches the command through a gain, and both gains depend on $t_{go}$.
+solution: |
+  Guidance doesn't know that a jump isn't real, so it answers it with thrust. The room for that is the difference between the plan and the limit, $845 \times {{cap}}\% - {{F}} = {{dF:4}}\,\text{kN}$, or
+
+  $$\frac{ {{dF:4}} }{ {{m}} } \approx {{n:4}}\,\text{m/s}^2$$
+
+  on this booster. An error in height gets into the command through the gain $6/t_{go}^2$ and an error in speed through $4/t_{go}$, so in the worst case, with the height reading too low and the falling speed too high, the two together ask for
+
+  $$\frac{6 \times {{er}} }{t_{go}^2} + \frac{4 \times {{ev}} }{t_{go}} = {{n:4}}$$
+
+  Multiply by $t_{go}^2$ and it's a quadratic equation, with the positive root $t_{go} \approx {{t:3}}\,\text{s}$. Any closer to the deck than that and the gains are too big for this altimeter.
+
+  After that moment the booster flies the last command it was given, so whatever error it has then it keeps. A better altimeter lets it go on listening for longer.
+```
+
+```problem
+id: gains-that-stay-gentle
+type: self
+level: 3
+prompt: |
+  In simulations the polynomial law shakes the throttle in the last second or two of a landing, because its gains get so large. A colleague has a cure: "Let's hold $t_{go}$ at 10 seconds the whole way down. Then the gains never grow, and the rest of the law stays as it is."
+
+  Say the vehicle is 300 m up and coming down at 30 m/s when this is switched on. What has the guidance law turned into? Roughly how high is the vehicle when the 10 seconds are up? What can the law no longer promise? Then say what you'd do about the shaking.
+rubric:
+  - With $t_{go}$ fixed the gains are constant, so it's an ordinary damped second-order loop, with $\omega_n \approx 0.245$ rad/s and $\zeta \approx 0.82$
+  - After 10 seconds the vehicle is still some tens of meters up, because the height dies away only about as $e^{-0.2t}$
+  - The law no longer arrives at a chosen time or at zero speed, since at every moment it plans to land 10 seconds from then
+  - Let $t_{go}$ count down, and freeze the command, or hand over to a slow steady descent, for the last second or two
+solution: |
+  With $t_{go}$ stuck at 10 s the gains are the constants $6/10^2 = 0.06$ and $4/10 = 0.4$, and the height obeys
+
+  $$\ddot r + 0.4\,\dot r + 0.06\,r = 0$$
+
+  That's a damped oscillator with $\omega_n = \sqrt{0.06} \approx 0.245\,\text{rad/s}$ and $\zeta \approx 0.82$, and it dies away as $e^{-\zeta\omega_n t} = e^{-0.2t}$. In 10 seconds that's a factor of $e^{-2} = 0.14$, so I'd guess the vehicle is about 40 m up when it should have landed. (Solve the equation with this start and you get 35 m, still coming down at 12 m/s.)
+
+  The law plans, at every moment, to arrive at rest 10 seconds from now, and a moment later it plans the same thing again. So it has lost both of its promises. It arrives when it arrives, here after about 15 s, and with whatever speed the oscillator has left. From this start that's a little over 2 m/s, which legs can take. Start it 1,500 m up at 200 m/s and it reaches the pad at about 14 m/s.
+
+  It's the countdown that brings the speed to zero at the pad, so I'd keep it and deal with the shaking where it happens. Freeze the command for the last second or two, or aim the law at a point some meters above the pad and finish with a slow steady descent, if the vehicle is one that can fly it.
+```
+
 ## From acceleration to thrust
 
 The law hands us a vector, $\mathbf{a}_{\text{cmd}}$. An engine doesn't take vectors. It takes two settings, how hard to push and which way to point, and both come out of Newton's second law, $\mathbf{F} = m\,\mathbf{a}_{\text{cmd}}$:
@@ -239,9 +357,9 @@ The test rocket, the small single-engine vehicle that takes off and lands vertic
 
 ---
 
-First a guess. Sixty meters in twenty seconds is a gentle sideways shuffle, so I'd expect a small tilt and hardly any extra thrust.
+First a guess. Sixty meters in twenty seconds is a gentle sideways shuffle, so I'd expect a small tilt and hardly any extra thrust. All three things we're asked for are properties of one arrow, $\mathbf{a}_{\text{cmd}}$, so the job is to find its two components, and the law gives those one axis at a time.
 
-Take the two axes one at a time. Horizontally the pad is 60 m ahead, so $r_t - r = +60\,\text{m}$, and the vehicle isn't moving sideways yet, so $v = 0$ and only the position term is left:
+Horizontally the pad is 60 m ahead, so $r_t - r = +60\,\text{m}$, and the vehicle isn't moving sideways yet, so $v = 0$ and only the position term is left:
 
 $$a_x = \frac{6 \times 60}{20^2} - 0 = 0.90\,\text{m/s}^2$$
 
@@ -346,13 +464,156 @@ solution: |
   That lean doesn't last. The horizontal command runs in a straight line from $+6\Delta x/t_{go}^2$ to $-6\Delta x/t_{go}^2$, changing sign halfway, so the booster leans toward the pad first and then away from it, to stop the sideways drift it built up.
 ```
 
+```problem
+id: finish-at-the-gate
+level: 2
+params:
+  m: {range: [1400, 1700], step: 50}
+  h: {range: [150, 300], step: 25}
+  hg: {choice: [20, 25, 30]}
+  vd: {range: [16, 28], step: 1}
+  vg: {choice: [2, 3]}
+  x: {range: [30, 90], step: 10}
+  vx: {range: [2, 5], step: 1}
+  T: {range: [14, 22], step: 1}
+derived:
+  dz: h - hg
+  ax: 6 * x / T^2 - 4 * vx / T
+  kz: -6 * dz / T^2 + (4 * vd + 2 * vg) / T
+  az: kz + 9.81
+  amag: hypot(ax, az)
+  FN: m * amag
+  F: FN / 1000
+  thr: 100 * F / 30
+  tilt: atand(ax / az)
+require: [thr > 43, thr < 95, ax > 0.25, dz < 1.5 * vd * T, dz > 0.4 * vd * T]
+prompt: |
+  This one is half done, and you finish it.
+
+  The test rocket ($m = {{m}}\,\text{kg}$, $F_{\max} = 30\,\text{kN}$) doesn't fly its guidance law all the way to the ground. It aims for a point ${{hg}}\,\text{m}$ above the pad, where it should arrive coming straight down at ${{vg}}\,\text{m/s}$, and a slow steady descent takes over from there. At the moment it's ${{h}}\,\text{m}$ above the pad and coming down at ${{vd}}\,\text{m/s}$. The pad is ${{x}}\,\text{m}$ ahead of it, and it's already drifting toward the pad at ${{vx}}\,\text{m/s}$. The time to go is ${{T}}\,\text{s}$.
+
+  **First,** the sideways part. Take the direction to the pad as positive. The target velocity is zero along this axis, so
+
+  $$a_x = \frac{6 \times {{x}} }{ {{T}}^2} - \frac{4 \times {{vx}} }{ {{T}} } \approx {{ax:3}}\,\text{m/s}^2$$
+
+  **Second,** do the same for the vertical axis, with up as positive. Watch what the target is this time.
+
+  **Third,** turn the two into a throttle setting, in percent. ($g = 9.81\,\text{m/s}^2$)
+answer: thr
+unit: "%"
+tolerance: 0.015
+hints:
+  - The rocket is above its target by ${{dz}}\,\text{m}$, and the target velocity isn't zero. Which way does it point?
+  - The law gives the acceleration the rocket should have. The engine has to supply that, and hold the rocket up as well.
+solution: |
+  With up positive, the target is ${{dz}}\,\text{m}$ below, so $r_t - r = -{{dz}}$, and both velocities point down: $v = -{{vd}}$ and $v_t = -{{vg}}$. The law asks for
+
+  $$a_0 = \frac{6 \times (-{{dz}})}{ {{T}}^2} - \frac{4 \times (-{{vd}}) + 2 \times (-{{vg}})}{ {{T}} } \approx {{kz:.3f}}\,\text{m/s}^2$$
+
+  and the engine has to supply $9.81$ on top of that, which makes ${{az:.3f}}\,\text{m/s}^2$ upward.
+
+  The thrust is the mass times the length of the arrow with those two components:
+
+  $$F = {{m}} \times \sqrt{ {{ax:3}}^2 + {{az:.3f}}^2 } \approx {{FN:3}}\,\text{N}$$
+
+  That's ${{F:3}}\,\text{kN}$ out of $30$, or ${{thr:3}}\%$. The rocket leans ${{tilt:2}}°$ toward the pad to do it, and the sideways part adds almost nothing to the thrust.
+```
+
+```problem
+id: whose-clock-is-wrong
+level: 3
+cases:
+  - {off: 0, verdict: "That's the timer's own value to within the accuracy of the readings, so guidance did its sums with the right clock, and I'd look for the trouble in what happened to the command afterward."}
+  - {off: 1, verdict: "So the computer was planning to arrive later than the timer said, and whatever went by the timer, the engine shutdown for one, came too early for it. I'd compare where the two of them start counting."}
+params:
+  m: {range: [1400, 1800], step: 50}
+  T0: {range: [9, 14], step: 1}
+  k: {range: [2, 5], step: 1}
+  x: {range: [40, 120], step: 5}
+  h: {range: [120, 260], step: 10}
+  vd: {range: [24, 38], step: 1}
+derived:
+  T: T0 + off * k
+  ax: 6 * x / T^2
+  az: -6 * h / T^2 + 4 * vd / T + 9.81
+  F: round(m * hypot(ax, az) / 1000, 2)
+  tilt: round(atand(ax / az), 1)
+  axr: 1000 * F * sind(tilt) / m
+  Tr: sqrt(6 * x / axr)
+  raw: Tr - T0
+  ans: off * raw
+require: [abs(az - 9.81) > 2, F > 12.5, F < 28, tilt > 4, tilt < 25, "h < 1.4 * vd * T0", "h < 1.4 * vd * T", "h > 0.4 * vd * T"]
+prompt: |
+  The test rocket missed its pad and came down hard. It was flying the polynomial law toward the pad, to arrive at rest. You have one line of the flight record, from a moment when it had no sideways speed:
+
+  | | |
+  |:--|:--:|
+  | Mass | ${{m}}\,\text{kg}$ |
+  | Height above the pad | ${{h}}\,\text{m}$ |
+  | Falling speed | ${{vd}}\,\text{m/s}$ |
+  | Pad, off to one side | ${{x}}\,\text{m}$ |
+  | Thrust commanded | ${{F:.2f}}\,\text{kN}$ |
+  | Lean commanded, from vertical | ${{tilt:.1f}}°$ |
+  | Time to touchdown, on the flight timer | ${{T0}}\,\text{s}$ |
+
+  Somebody suspects that the guidance computer wasn't working with the same time to go as the timer. By how many seconds was the computer's $t_{go}$ longer than the timer's? If the two agreed, answer 0.
+answer: ans
+unit: s
+abs: 0.5
+hints:
+  - The command is what the law made out of the height, the speed, the distance and one number that isn't in the table.
+  - The thrust and the lean give you both components of the acceleration command. Along which axis is the law simpler here?
+solution: |
+  The law has one input we can't see, the $t_{go}$ the computer used, and the command tells us what it was. The sideways axis is the easy one, because there's no sideways speed and only the position term is left.
+
+  The sideways part of the command is
+
+  $$a_x = \frac{F\sin\theta}{m} = \frac{ {{F:.2f}} \times 1{,}000 \times \sin {{tilt:.1f}}°}{ {{m}} } \approx {{axr:.3f}}\,\text{m/s}^2$$
+
+  and the law says it's $6d/t_{go}^2$. So
+
+  $$t_{go} = \sqrt{\frac{6 \times {{x}} }{ {{axr:.3f}} }} \approx {{Tr:.1f}}\,\text{s}$$
+
+  against ${{T0}}\,\text{s}$ on the timer. {{verdict}}
+
+  The vertical axis has to give the same answer, and it's worth the extra minute to check that it does.
+```
+
 ## Choosing time-to-go, and the constraints
 
 Everything so far has treated $t_{go}$ as given, and nobody gives it to us. It's the one free parameter in the law, and the last figure showed how much it matters: the same booster, starting from the same place, and depending on $t_{go}$ the law asks for something the engine can fly or something it can't. A guidance designer has three common ways to set it.
 
 The simplest is to fix the end time at ignition and count down, $t_{go} = T - t$. That fits neatly with what we found about solving again every cycle: if nothing disturbs the vehicle, every new solution is the old plan.
 
-The second is to choose $t_{go}$ to give the profile a shape you want, picking the value that makes some quantity meet a target. That might be zero jerk, which gives the constant-deceleration value $2h/|v|$, or a planned throttle level, or a target value for one component of the jerk. Apollo's descent guidance did that last one, which meant solving a cubic equation for $t_{go}$ every couple of seconds.
+The second is to choose $t_{go}$ to give the profile a shape you want, picking the value that makes some quantity meet a target. The simplest target is no jerk at all, so that the braking is the same all the way down.
+
+:::think
+A vehicle is at a height $h$ above the pad, coming down at a speed $v_d$, and it should arrive at rest. For which $t_{go}$ does the law ask for a steady deceleration? We have the jerk from the start of the lesson:
+
+$$j = -\frac{12(r_t - r)}{T^3} + \frac{6(v + v_t)}{T^2}$$
+
+```formula
+lhs: t_{go}
+answer: 2 * h / vd
+vars: [h, vd]
+symbols: {vd: v_d}
+catch:
+  - answer: -2 * h / vd
+    say: A time can't be negative. With up as positive, what are the signs of the distance to go and of the velocity?
+  - answer: h / vd
+    say: That's how long it would take without slowing down.
+```
+
+---
+
+Take up as positive. The pad is below, so $r_t - r = -h$, the vehicle is moving down, so $v = -v_d$, and $v_t = 0$. Set the jerk to zero:
+
+$$\frac{12h}{T^3} - \frac{6v_d}{T^2} = 0 \qquad\Longrightarrow\qquad T = \frac{2h}{v_d}$$
+
+You could have seen it coming. Under a steady deceleration the average speed is half the speed at the start, and $h$ at an average of $v_d/2$ takes $2h/v_d$.
+:::
+
+A designer might also aim for a planned throttle level, or for a chosen value of one component of the jerk. Apollo's descent guidance did the last of these, which meant solving a cubic equation for $t_{go}$ every couple of seconds.
 
 The third is to search: try a few values of $t_{go}$ and keep the cheapest one that respects every limit. That's a small optimization problem, and it's the road to the [next lesson](lesson:convex-landing).
 
@@ -374,8 +635,13 @@ id: constant-decel-tgo
 type: expression
 level: 2
 vars: {h: [50, 2000], vd: [10, 300]}
+symbols: {vd: v_d}
+lhs: t_{go}
+catch:
+  - answer: h / vd
+    say: That's how long it would take without slowing down.
 prompt: |
-  A vehicle is at height `h` above the pad, descending at speed `vd`, and has to arrive at rest. For which time to go is the jerk of the polynomial law zero, so that the deceleration stays constant? (Give it in terms of `h` and `vd`.)
+  A vehicle is at height $h$ above the pad, descending at speed $v_d$, and has to arrive at rest. For which time to go is the jerk of the polynomial law zero, so that the deceleration stays constant?
 answer: 2*h/vd
 answerTex: t_{go} = \frac{2h}{v_d}
 hints:
@@ -444,6 +710,130 @@ solution: |
   For a booster whose minimum throttle still pushes harder than its weight, the lower bound is the dangerous one. If $t_{go}$ is too long, the law asks for gentler braking near the end than the engine can go down to. The booster then stops above the pad, starts to climb, and has no good options left. If $t_{go}$ is too short, the law asks for more than full thrust at the end, and the booster lands hard.
 
   Choosing $t_{go}$ well helps, but only a law that includes the constraints can guarantee a landing the engine can actually fly.
+```
+
+```problem
+id: as-long-as-you-dare
+level: 3
+params:
+  h: {range: [1000, 1800], step: 50}
+  vd: {range: [150, 230], step: 10}
+  m: {range: [27, 30], step: 0.5}
+derived:
+  lo: 338 / m - 9.81
+  hi: 845 / m - 9.81
+  Tcd: 2 * h / vd
+  Tl: (-vd + sqrt(vd^2 + 6 * h * lo)) / lo
+  a0: -6 * h / Tl^2 + 4 * vd / Tl
+  a0g: a0 + 9.81
+  af: a0g * m
+  dT: Tl - Tcd
+  dv1: vd + 9.81 * Tcd
+  dv2: vd + 9.81 * Tl
+  p1: 1000 * m * (exp(dv1 / 2766) - 1)
+  p2: 1000 * m * (exp(dv2 / 2766) - 1)
+  more: p2 - p1
+  dc: vd^2 / (2 * h)
+require: [a0 < hi - 1, dc > lo + 3, dc < hi - 2]
+prompt: |
+  A booster is coming straight down on its pad under the polynomial law, and its engine has a lowest throttle setting that still pushes harder than the booster weighs. We found that a long $t_{go}$ puts the braking early and asks for very little at the end. We'd like to know how long is too long. Take the mass as constant and leave out drag.
+steps:
+  - ask: |
+      The booster is at height $h$, coming down at speed $v_d$, and should arrive at rest after a time $T$. What acceleration does the law plan for the very end, at the moment of touchdown? Take up as positive, and leave gravity out of it for now.
+    lhs: a(T)
+    answer: 6 * h / T^2 - 2 * vd / T
+    vars: {h: [500, 2000], vd: [50, 250], T: [8, 30]}
+    symbols: {vd: v_d}
+    catch:
+      - {answer: -6 * h / T^2 + 4 * vd / T, say: "That's the acceleration at the start. How much does the jerk add over the whole burn?"}
+      - {answer: 6 * h / T^2 + 2 * vd / T, say: "Check the sign of the velocity. The booster is going down."}
+      - {answer: 18 * h / T^2 - 10 * vd / T, say: "Look at the sign between the acceleration at the start and what the jerk adds to it."}
+    hints:
+      - The planned acceleration is a straight line in time, $a_0 + j\tau$. You need its value at $\tau = T$.
+      - "With up positive, $r_t - r = -h$ and $v = -v_d$. The jerk is $j = -12(r_t - r)/T^3 + 6(v + v_t)/T^2$."
+    solution: |
+      With $r_t - r = -h$, $v = -v_d$ and $v_t = 0$, the law starts at $a_0 = -6h/T^2 + 4v_d/T$, and the jerk is $j = 12h/T^3 - 6v_d/T^2$. At the end
+
+      $$a(T) = a_0 + jT = -\frac{6h}{T^2} + \frac{4v_d}{T} + \frac{12h}{T^2} - \frac{6v_d}{T} = \frac{6h}{T^2} - \frac{2v_d}{T}$$
+  - ask: |
+      The booster is ${{h}}\,\text{m}$ up, coming down at ${{vd}}\,\text{m/s}$, with a mass of ${{m}}\,\text{t}$. Its engine gives anything from $338$ to $845\,\text{kN}$. What's the longest $t_{go}$ the engine can fly to touchdown? ($g = 9.81\,\text{m/s}^2$)
+    answer: Tl
+    unit: s
+    hints:
+      - The engine has to supply the planned acceleration plus $g$. What's the least it can supply?
+      - Setting the end of the burn at the lowest throttle gives a quadratic equation for $T$.
+    solution: |
+      The least the engine can do is $338/{{m}}$, and $9.81$ of that holds the booster up, so its gentlest braking is $338/{{m}} - 9.81 = {{lo:4}}\,\text{m/s}^2$. As $T$ gets longer the plan asks for less and less at the end, and the longest $T$ is the one that asks for exactly this much:
+
+      $$\frac{6h}{T^2} - \frac{2v_d}{T} = {{lo:4}} \quad\Longrightarrow\quad {{lo:4}}\,T^2 + 2 \times {{vd}}\,T - 6 \times {{h}} = 0$$
+
+      The positive root is $T = {{Tl:3}}\,\text{s}$. The start of the burn has to be possible too. It asks for ${{af:3}}\,\text{kN}$, which the engine has.
+  - ask: |
+      Somebody in operations would like to fly that longest $t_{go}$, because it leaves the most time to move sideways. How much more propellant does the landing use than with the $t_{go}$ that keeps the braking steady? The burn uses tons of propellant, so this time don't leave out the change in mass: take the mass above as the mass at touchdown, and $v_e = 2{,}766\,\text{m/s}$.
+    answer: more
+    unit: kg
+    tolerance: 0.06
+    hints:
+      - What does each second of a landing burn cost? [Powered descent](lesson:powered-descent) has the $\Delta v$ of a burn that lasts a given time.
+      - The steady braking takes $2h/v_d$.
+    solution: |
+      Whatever shape the braking has, the engine must take away the ${{vd}}\,\text{m/s}$ and hold the booster up while it does, so $\Delta v = v_d + g\,t_{go}$, as in [powered descent](lesson:powered-descent). With steady braking $t_{go} = 2h/v_d = {{Tcd:4}}\,\text{s}$, and
+
+      $$\Delta v = {{vd}} + 9.81 \times {{Tcd:4}} \approx {{dv1:4}}\,\text{m/s}, \qquad m_p = {{m}} \times \left(e^{ {{dv1:4}}/2{,}766} - 1\right) \times 1{,}000 \approx {{p1:4}}\,\text{kg}$$
+
+      With the longest one $\Delta v = {{dv2:4}}\,\text{m/s}$ and $m_p = {{p2:4}}\,\text{kg}$. The difference is about ${{more:3}}\,\text{kg}$ for ${{dT:2}}$ more seconds. And the engine would touch down with no room left to throttle down any further, so I'd ask for less than the longest.
+```
+
+```problem
+id: still-reach-the-ship
+level: 3
+params:
+  h: {range: [1000, 1600], step: 50}
+  vd: {range: [190, 240], step: 10}
+  m: {range: [27, 30], step: 0.5}
+  th: {choice: [25, 30]}
+  f: {range: [0.6, 1.4], step: 0.05}
+derived:
+  T: 2 * h / vd
+  dc: vd^2 / (2 * h)
+  up: dc + 9.81
+  amax: 760 / m
+  at: up * tand(th)
+  af: sqrt(max(amax^2 - up^2, 0.01))
+  ax: min(at, af)
+  reach: ax * T^2 / 6
+  d: round(f * reach, -1)
+  spare: reach - d
+require: [abs(at - af) > 0.6, up < amax - 1.5, abs(spare) > 30, reach < 700, dc > 3.5]
+prompt: |
+  A booster is ${{h}}\,\text{m}$ above the sea, coming down at ${{vd}}\,\text{m/s}$, when it gets its first good look at the ship it's supposed to land on. The ship is ${{d}}\,\text{m}$ off to one side, and the booster has no sideways speed. Its guidance uses the polynomial law, with the time to go that keeps the vertical deceleration steady.
+
+  The booster has a mass of ${{m}}\,\text{t}$. Its engine gives between $338$ and $845\,\text{kN}$, but guidance may not plan on more than $760$, so that there's something left for surprises. And the vehicle isn't allowed to lean more than ${{th}}°$ from vertical. If it can't make it, it should give up now and come down in the open sea.
+
+  How many meters of sideways reach does it have to spare? Make it negative if the ship is out of reach. Treat the mass as constant, leave out drag, and use $g = 9.81\,\text{m/s}^2$.
+answer: spare
+unit: m
+abs: 12
+hints:
+  - Work out the vertical command first. It doesn't depend on the ship at all.
+  - Two different things could stop it from pushing sideways any harder. Which one does it run into first?
+  - The largest sideways command comes at the start, and again at the end.
+solution: |
+  The vertical part is settled before we think about the ship. Steady deceleration means $t_{go} = 2h/v_d = {{T:4}}\,\text{s}$, at $v_d^2/(2h) = {{dc:.3f}}\,\text{m/s}^2$, so the upward part of the command is ${{dc:.3f}} + 9.81 = {{up:.3f}}\,\text{m/s}^2$ all the way down.
+
+  What's left for going sideways? The lean allows
+
+  $$a_x \le {{up:.3f}} \times \tan {{th}}° \approx {{at:.2f}}\,\text{m/s}^2$$
+
+  and the thrust, which may come to $760/{{m}} = {{amax:.3f}}\,\text{m/s}^2$ altogether, allows
+
+  $$a_x \le \sqrt{ {{amax:.3f}}^2 - {{up:.3f}}^2} \approx {{af:.2f}}\,\text{m/s}^2$$
+
+  The smaller one counts, ${{ax:.2f}}\,\text{m/s}^2$. The law's sideways command is largest at the two ends, where it's $6d/t_{go}^2$, so the farthest ship the booster can reach is at
+
+  $$d = \frac{a_x\,t_{go}^2}{6} = \frac{ {{ax:.2f}} \times {{T:4}}^2}{6} \approx {{reach:3}}\,\text{m}$$
+
+  Take off the ${{d}}\,\text{m}$ it needs and ${{spare:.0f}}\,\text{m}$ is left. If that's negative, the booster should turn away while it still has the height to do it.
 ```
 
 :::recap

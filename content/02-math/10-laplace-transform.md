@@ -2,17 +2,27 @@
 id: laplace-transform
 title: The Laplace Transform
 summary: Why multiplying by e to the −st and integrating turns a derivative into a factor of s, how that solves linear ODEs by algebra, and what a transfer function's poles tell you.
-minutes: 44
+minutes: 95
 prereqs:
   - second-order-odes
   - complex-numbers
+  - rotational-dynamics
 exercises:
   - second-order-odes
+  - rotational-dynamics
 objectives:
   - Transform common signals and use the derivative rule
   - Solve a linear ODE with initial conditions by transform and partial fractions
   - Define a transfer function and find its poles and zeros
   - Read the shape of a time response from the pole locations
+practice:
+  - gauge-after-shutdown
+  - pole-oscillation-frequency
+  - valve-then-pump
+  - pick-the-sensor
+  - hard-over
+  - damper-or-strut
+  - cancel-the-pole
 terms:
   - laplace-transform
   - transfer-function
@@ -32,7 +42,7 @@ A small rocket that steers by swiveling its engine has a pitch loop that looks l
 
 Each box is a [[differential-equation|differential equation]], and it's written under the box in the figure: a first-order lag for the actuator, the rotation of the rocket, a second-order response for the gyro. Suppose we want to know what the whole chain does. We could substitute each equation into the next until we had a single fifth-order equation, and then solve that, and nobody does. What engineers do is write each box as a fraction, the expression inside it in the figure, and multiply the three fractions together.
 
-That ought to look suspicious. Since when can you multiply differential equations? What makes it legitimate is the Laplace transform, which turns differentiation into multiplication by a number, and so turns a differential equation into algebra. The whole [Control part](lesson:feedback) is written in its language, so we'd better see where it comes from.
+That ought to look suspicious. Since when can you multiply differential equations? What makes it legitimate is the [[laplace-transform|Laplace transform]], which turns differentiation into multiplication by a number, and so turns a differential equation into algebra. The whole [Control part](lesson:feedback) is written in its language, so we'd better see where it comes from.
 
 ::figure[The pitch loop of a small rocket as a chain of three boxes. Under each box is the differential equation it obeys, and inside it is the fraction in $s$ that this lesson puts in its place. The whole chain, from command to measured pitch, is the product of the three fractions.]{src="figures/laplace-transform-pitch-chain.svg" alt="Block diagram, left to right: the commanded gimbal angle enters an actuator box containing 1 over (tau s plus 1); the actual gimbal angle enters a rocket box containing b over s squared; the pitch angle enters a gyro box containing omega squared over (s squared plus 2 zeta omega s plus omega squared); the measured pitch leaves on the right. Under the boxes are the matching time-domain equations: tau delta-dot plus delta equals the command, theta double-dot equals b delta, and the second-order gyro equation."}
 
@@ -69,7 +79,20 @@ I've left a hole in the argument. Nothing so far shows that $F(s)$ pins down $f(
 So we need a table, and the first two entries are yours.
 
 :::think
-Work out two transforms straight from the definition: the unit step, $f(t) = 1$ for $t \ge 0$, and the decaying exponential $f(t) = e^{-at}$.
+Work out two transforms straight from the definition. Do the unit step first, $f(t) = 1$ for $t \ge 0$, because it's the easier one, and then the decaying exponential $f(t) = e^{-at}$. Enter the second.
+
+```formula
+lhs: \mathcal{L}\{e^{-at}\}
+answer: 1 / (s + a)
+vars: [s, a]
+catch:
+  - answer: 1 / (s - a)
+    say: Check the exponents. The signal and the weight both decay, so what do you get when you add them?
+  - answer: -1 / (s + a)
+    say: The integral of something positive has to come out positive. Which limit is it that counts, and with what sign?
+  - answer: 1 / s
+    say: That's the unit step. Now put the signal's own exponential under the integral as well.
+```
 
 ---
 
@@ -121,10 +144,14 @@ quick: true
 vars: {P: [1, 10], a: [0.5, 5], s: [0.5, 5]}
 prompts:
   - |
-    After shutdown, a thruster's chamber pressure decays as $p(t) = P\,e^{-at}$. Write its Laplace transform in terms of `P`, `a` and `s`.
+    After shutdown, a thruster's chamber pressure decays as $p(t) = P\,e^{-at}$. Write its Laplace transform.
   - |
-    Use the table and linearity to write the Laplace transform of $P\,e^{-at}$, in terms of `P`, `a` and `s`.
+    Use the table and linearity to write the Laplace transform of $P\,e^{-at}$.
+lhs: \mathcal{L}\{P\,e^{-at}\}
 answer: P/(s + a)
+catch:
+  - answer: P/(s - a)
+    say: The table's row has a minus sign in the exponent and a plus sign underneath.
 answerTex: \frac{P}{s+a}
 solution: |
   The table has $\mathcal{L}\{e^{-at}\} = \dfrac{1}{s+a}$. The transform is linear, so the constant $P$ just rides along in front:
@@ -139,7 +166,21 @@ solution: |
 All of that was preparation. What we built the transform for is what it does to a derivative, and we picked the weight $e^{-st}$ so that this would come out well.
 
 :::think
-Apply the definition to $\dot x(t)$ and integrate by parts, this time keeping the bracket. What do you get in terms of $X(s)$?
+Apply the definition to $\dot x(t)$ and integrate by parts, this time keeping the bracket. Write the result with $X(s)$ and the starting value $x(0)$.
+
+```formula
+lhs: \mathcal{L}\{\dot x\}
+answer: s * X - x0
+vars: [s, X, x0]
+symbols: {X: X(s), x0: x(0)}
+catch:
+  - answer: s * X
+    say: That's the integral. What does the bracket give at the lower limit?
+  - answer: s * X + x0
+    say: Check the sign of the bracket. It's the value at the top minus the value at the bottom.
+  - answer: x0 - s * X
+    say: Both signs are the wrong way around. Differentiating the weight gives −s, and the formula for parts has a minus sign of its own.
+```
 
 ---
 
@@ -177,9 +218,16 @@ id: derivative-rule
 type: expression
 level: 1
 vars: {tau: [0.1, 5], s: [0.5, 5], X: [0.5, 5], x0: [-3, 3]}
+symbols: {tau: \tau, X: X(s), x0: x_0}
+lhs: \mathcal{L}\{\tau\dot x + x\}
 prompt: |
-  Transform the left-hand side of $\tau\dot x + x = u$ when the initial value is $x(0) = x_0$. Write the result in terms of `tau`, `s`, `X` (standing for $X(s)$) and `x0`.
+  Transform the left-hand side of $\tau\dot x + x = u$ when the initial value is $x(0) = x_0$.
 answer: tau*(s*X - x0) + X
+catch:
+  - answer: tau*s*X - x0 + X
+    say: The time constant multiplies the whole derivative, and the starting value is part of its transform.
+  - answer: tau*s*X + X
+    say: That's right for a system that starts from zero. This one starts from x₀.
 answerTex: (\tau s + 1)\,X(s) - \tau x_0
 hints:
   - $\mathcal{L}\{\dot x\} = sX(s) - x(0)$. The constant $\tau$ multiplies all of that, the $x(0)$ included.
@@ -365,11 +413,169 @@ solution: |
   As a check, the three coefficients add to zero, which is the servo starting at $x = 0$. And since both roots are real, there's nothing to make it oscillate, so the response climbs to 1 without overshooting.
 ```
 
+```problem
+id: gauge-after-shutdown
+level: 1
+params:
+  P: {range: [50, 100], step: 5}
+  a: {int: [4, 9]}
+  c: {choice: [20, 25, 30, 40]}
+  t: {choice: [0.04, 0.06, 0.08, 0.1]}
+derived:
+  taug: 1000 / c
+  cma: c - a
+  A: c * P / cma
+  B: a * P / cma
+  at: a * t
+  ct: c * t
+  Ae: A * exp(-at)
+  Be: B * exp(-ct)
+  y: Ae - Be
+  real: P * exp(-at)
+require: ct <= 2.5
+prompt: |
+  This one is half done, and you finish it.
+
+  When an engine shuts down, its chamber pressure falls as $p(t) = {{P}}\,e^{-{{a}}t}$ (bar, with $t$ in seconds). The gauge sits at the end of a thin tube, and it follows the true pressure as a first-order lag with a time constant of $1/{{c}}\,\text{s}$, so $\dot y + {{c}}\,y = {{c}}\,p$. At shutdown it was reading the true ${{P}}\,\text{bar}$. What does it read ${{t}}\,\text{s}$ later?
+
+  **First,** transform both sides, starting value included:
+
+  $$(s + {{c}})\,Y - {{P}} = {{c}} \cdot \frac{ {{P}} }{s + {{a}}}$$
+
+  **Second,** solve for $Y$ and put it all over one denominator:
+
+  $$Y(s) = \frac{ {{P}}\,(s + {{a}} + {{c}})}{(s + {{a}})(s + {{c}})}$$
+
+  **Third,** split it, go back to time, and put in $t$.
+answer: y
+unit: bar
+tolerance: 0.025
+hints:
+  - Cover up one factor at a time and evaluate the rest at the value of $s$ that makes the covered factor zero.
+  - You can check the split. At $t = 0$ the gauge reads ${{P}}\,\text{bar}$.
+solution: |
+  Use the cover-up method. Cover $(s + {{a}})$ and put in $s = -{{a}}$, and then the other way around:
+
+  $$\frac{ {{P}} \times {{c}} }{ {{c}} - {{a}} } = {{A}}, \qquad \frac{ {{P}} \times {{a}} }{ {{a}} - {{c}} } = -{{B}}$$
+
+  Both pieces are the exponential row of the table:
+
+  $$y(t) = {{A}}\,e^{-{{a}}t} - {{B}}\,e^{-{{c}}t}$$
+
+  At $t = {{t}}\,\text{s}$ that's ${{Ae:4}} - {{Be:4}} \approx {{y:3}}\,\text{bar}$. The true pressure by then is ${{real:3}}\,\text{bar}$, so the gauge reads high. A lagging gauge always shows you a pressure from a little while ago.
+```
+
+```problem
+id: valve-then-pump
+level: 3
+params:
+  tv: {range: [0.12, 0.27], step: 0.05}
+  tp: {range: [0.5, 0.9], step: 0.05}
+  t: {range: [0.3, 0.6], step: 0.05}
+derived:
+  diff: tp - tv
+  ep: exp(-t / tp)
+  ev: exp(-t / tv)
+  top: tp * ep - tv * ev
+  y: 1 - top / diff
+  pct: 100 * y
+  tv2: tv / 2
+  diff2: tp - tv2
+  ev2: exp(-t / tv2)
+  top2: tp * ep - tv2 * ev2
+  pct2: 100 * (1 - top2 / diff2)
+  gain: pct2 - pct
+  tp3: tp / 2
+  diff3: tp3 - tv
+  pct3: 100 * (1 - (tp3 * exp(-t / tp3) - tv * exp(-t / tv)) / diff3)
+require: abs(diff3) > 0.04
+prompt: |
+  At engine start the computer orders the main valve open. The valve lags the order with a time constant $\tau_v$. The turbopump then spins up in answer to the valve, with a time constant $\tau_p$, and we'll say that the thrust follows the pump. Everything starts from rest, and all quantities are fractions of their full value, so the order is a unit step.
+steps:
+  - ask: |
+      Write the transform of the thrust, $Y(s)$.
+    lhs: Y(s)
+    answer: 1 / (s * (tv * s + 1) * (tp * s + 1))
+    vars: {s: [0.5, 5], tv: [0.1, 0.4], tp: [0.6, 1.5]}
+    symbols: {tv: \tau_v, tp: \tau_p}
+    catch:
+      - {answer: 1 / ((tv * s + 1) * (tp * s + 1)), say: "That's the transfer function of the chain. What goes into it?"}
+      - {answer: 1 / (s * ((tv + tp) * s + 1)), say: "Two lags in a chain aren't one lag with the time constants added. Multiply the two boxes."}
+    hints:
+      - Each lag is a box $1/(\tau s + 1)$, and boxes in a chain multiply.
+      - The transform of the order is $1/s$.
+    solution: |
+      Each lag is a box $1/(\tau s + 1)$, the two boxes in a chain multiply, and what goes in is a unit step, $1/s$:
+
+      $$Y(s) = \frac{1}{s\,(\tau_v s + 1)(\tau_p s + 1)}$$
+  - ask: |
+      Take it back to time. What fraction of full thrust is there at time $t$?
+    lhs: y(t)
+    answer: 1 - (tp * exp(-t / tp) - tv * exp(-t / tv)) / (tp - tv)
+    vars: {t: [0.2, 2], tv: [0.1, 0.4], tp: [0.6, 1.5]}
+    symbols: {tv: \tau_v, tp: \tau_p}
+    catch:
+      - {answer: (1 - exp(-t / tv)) * (1 - exp(-t / tp)), say: "It's the transforms that multiply. The two responses in time don't."}
+      - {answer: 1 - exp(-t / tp), say: "That's the pump alone, answering a valve that opens at once."}
+    hints:
+      - Divide top and bottom by $\tau_v\tau_p$, so that each factor reads $s$ plus a constant. Then there are three factors to cover up.
+      - The coefficient over $s$ is 1, and the three coefficients add to zero, because the thrust starts from nothing.
+    solution: |
+      Write the factors as $s + 1/\tau_v$ and $s + 1/\tau_p$, which puts $1/(\tau_v\tau_p)$ on top, and cover up each of the three in turn:
+
+      $$Y(s) = \frac{1}{s} + \frac{\tau_v}{\tau_p - \tau_v}\cdot\frac{1}{s + 1/\tau_v} - \frac{\tau_p}{\tau_p - \tau_v}\cdot\frac{1}{s + 1/\tau_p}$$
+
+      Each piece is in the table:
+
+      $$y(t) = 1 - \frac{\tau_p\,e^{-t/\tau_p} - \tau_v\,e^{-t/\tau_v}}{\tau_p - \tau_v}$$
+
+      At $t = 0$ that's zero, as it should be.
+  - ask: |
+      For one engine $\tau_v = {{tv}}\,\text{s}$ and $\tau_p = {{tp}}\,\text{s}$. What percentage of full thrust does it have ${{t}}\,\text{s}$ after the order?
+    answer: pct
+    unit: "%"
+    solution: |
+      The two exponentials are $e^{-{{t}}/{{tp}}} = {{ep:4}}$ and $e^{-{{t}}/{{tv}}} = {{ev:4}}$, so
+
+      $$y = 1 - \frac{ {{tp}} \times {{ep:4}} - {{tv}} \times {{ev:4}} }{ {{tp}} - {{tv}} } \approx {{y:3}}$$
+
+      or about ${{pct:3}}\%$.
+  - ask: |
+      The valve's supplier offers one that's twice as fast. How many percentage points more thrust would the engine have at that same moment?
+    answer: gain
+    abs: 0.6
+    hints:
+      - Only $\tau_v$ changes.
+    solution: |
+      Halve $\tau_v$ to ${{tv2}}\,\text{s}$, leave the rest alone, and the same formula gives ${{pct2:3}}\%$. That's ${{gain:.1f}}$ points more.
+
+      A pump with half its time constant would have brought it to ${{pct3:3}}\%$ instead. The pump's pole is the one nearest the imaginary axis, so its term is the one we're waiting for.
+```
+
 ## Transfer functions
 
-Every time we've transformed an equation so far, the initial conditions have come along as extra terms. Let's see what's left when there aren't any. Set them to zero, so the system starts at rest, and transform the mass, spring and damper with a force on it, $m\ddot x + c\dot x + kx = F$:
+Every time we've transformed an equation so far, the initial conditions have come along as extra terms. Let's see what's left when there aren't any. Set them to zero, so the system starts at rest, and transform the mass, spring and damper with a force on it, $m\ddot x + c\dot x + kx = F$.
+
+:::think
+Solve for $X(s)$. It comes out as $F(s)$ multiplied by something. What is it multiplied by?
+
+```formula
+lhs: \frac{X(s)}{F(s)}
+answer: 1 / (m * s^2 + c * s + k)
+vars: [m, s, c, k]
+catch:
+  - answer: m * s^2 + c * s + k
+    say: That's what multiplies X(s). You want X(s) alone.
+  - answer: 1 / (m * s + c + k)
+    say: How many derivatives are there in each term?
+```
+
+---
+
+With nothing to add for the initial conditions, each derivative is one factor of $s$ and no more:
 
 $$\begin{aligned} (ms^2 + cs + k)\,X(s) &= F(s) \\ \Longrightarrow\quad X(s) &= \frac{1}{ms^2 + cs + k}\,F(s) \end{aligned}$$
+:::
 
 Look at the form of that. The transform of the output is the transform of the input, multiplied by a fixed fraction, and the fraction doesn't depend on what the input is. It belongs to the system. It's called the system's [[transfer-function]]:
 
@@ -382,13 +588,19 @@ id: transfer-function-from-ode
 type: expression
 level: 2
 vars: {I: [1, 10], c: [1, 10], k: [1, 50], b: [1, 20], s: [0.5, 5]}
+lhs: G(s)
 prompt: |
   A finned rocket's pitch angle responds to gimbal angle according to
 
   $$I\ddot\theta + c\,\dot\theta + k\,\theta = b\,\delta$$
 
-  With zero initial conditions, write the transfer function $G(s) = \Theta(s)/\Delta(s)$ in terms of `I`, `c`, `k`, `b` and `s`.
+  With zero initial conditions, write the transfer function $G(s) = \Theta(s)/\Delta(s)$.
 answer: b/(I*s^2 + c*s + k)
+catch:
+  - answer: 1/(I*s^2 + c*s + k)
+    say: The gimbal angle has a constant in front of it. Where does that go?
+  - answer: (I*s^2 + c*s + k)/b
+    say: That's input over output. The transfer function is output over input.
 answerTex: \frac{b}{I s^2 + c s + k}
 hints:
   - With zero initial conditions each time derivative becomes one factor of $s$.
@@ -493,12 +705,171 @@ solution: |
   The zero doesn't add a term and doesn't move a pole. It changes the partial-fraction coefficients, which means the size of each term and the phase $\phi$ of the oscillation.
 ```
 
+```problem
+id: pick-the-sensor
+level: 2
+params:
+  tA: {choice: [8, 10, 12, 16]}
+  h: {range: [40, 130], step: 10}
+  wn: {choice: [200, 250, 300]}
+  p1: {range: [30, 120], step: 10}
+  p2: {choice: [400, 500, 600]}
+  kd: {choice: [0.8, 0.85, 0.9]}
+derived:
+  tAs: tA / 1000
+  aB: 2 * h
+  bB: wn^2
+  aC: p1 + p2
+  bC: p1 * p2
+  imB: sqrt(bB - h^2)
+  sA: 4 * tA
+  sB: 4000 / h
+  sC: 4000 / p1
+  best: min(sA, sB, sC)
+require:
+  - abs(ln(sA / sB)) > 0.08
+  - abs(ln(sA / sC)) > 0.08
+  - abs(ln(sB / sC)) > 0.08
+prompt: |
+  Four pressure sensors are on offer, and each supplier has sent the transfer function from true pressure to reading, with $s$ in $\text{s}^{-1}$.
+
+  | Sensor | Transfer function |
+  |:--:|:--:|
+  | A | $\dfrac{1}{ {{tAs}}\,s + 1}$ |
+  | B | $\dfrac{ {{bB}} }{s^2 + {{aB}}\,s + {{bB}}}$ |
+  | C | $\dfrac{ {{bC}} }{s^2 + {{aC}}\,s + {{bC}}}$ |
+  | D | $\dfrac{ {{kd}} }{0.005\,s + 1}$ |
+
+  The reading goes straight into a shutdown circuit, which takes it as it comes. So once a sensor has settled it has to show the true pressure, and we want the one that settles soonest after a sudden change. Count a sensor as settled after four time constants of whichever part of its response lasts longest.
+
+  Which would you buy? Answer with its settling time in milliseconds.
+answer: best
+unit: ms
+hints:
+  - What does each sensor read when the pressure is steady and all the derivatives are zero?
+  - Each pole puts one term in the response. Which pole's term is the last to go?
+solution: |
+  First, does the sensor tell the truth when nothing is changing? With steady pressure the derivatives are zero, which is $s = 0$ in the transfer function. A, B and C give 1 there. D gives ${{kd}}$, so it would always read low, and the shutdown circuit would act on that. D is out, although it's the fastest of the four.
+
+  For the other three, find the pole nearest the imaginary axis, because its term dies last.
+
+  - A has one pole, at $-1/{{tAs}}$. Its time constant is ${{tA}}\,\text{ms}$, and four of those are ${{sA:3}}\,\text{ms}$.
+  - B has the poles $-{{h}} \pm {{imB:3}}j$. It rings, inside an envelope with a time constant of $1/{{h}}\,\text{s}$, and four of those are ${{sB:3}}\,\text{ms}$.
+  - C has the poles $-{{p1}}$ and $-{{p2}}$. The second is gone early. The first has a time constant of $1/{{p1}}\,\text{s}$, and four of those are ${{sC:3}}\,\text{ms}$.
+
+  The shortest of the three is ${{best:3}}\,\text{ms}$. Whenever B comes out ahead I'd look at how far its ringing overshoots before buying it, because a shutdown circuit can be tripped by an overshoot too.
+```
+
+```problem
+id: damper-or-strut
+level: 3
+cases:
+  - {strut: 1, verdict: "The damping coefficient hasn't changed at all, so the damper is fine. Something that carries load has gone soft, and I'd look for a crack or a loose joint in the struts."}
+  - {strut: 0, verdict: "So the struts are as stiff as ever, and it's the damper that has gone weak. The ringing got faster only because a heavily damped shelf rings slower than its natural frequency, and now there's less to hold it back."}
+params:
+  fn: {range: [2, 4], step: 0.2}
+  z: {choice: [0.35, 0.4, 0.45, 0.5]}
+  q: {choice: [0.7, 0.75, 0.8, 0.85]}
+  cq: {choice: [0.3, 0.4, 0.5]}
+  m: {range: [40, 90], step: 5}
+derived:
+  wn: 2 * pi * fn
+  s1: z * wn
+  w1: wn * sqrt(1 - z^2)
+  kf: if(strut == 1, q, 1)
+  cf: if(strut == 1, 1, cq)
+  s2: s1 * cf
+  w2: sqrt(kf * wn^2 - s2^2)
+  f1: sig(w1 / (2 * pi), 4)
+  f2: sig(w2 / (2 * pi), 4)
+  t1: sig(1 / s1, 4)
+  t2: sig(1 / s2, 4)
+  g1: 1 / t1
+  g2: 1 / t2
+  o1: 2 * pi * f1
+  o2: 2 * pi * f2
+  k1: g1^2 + o1^2
+  k2: g2^2 + o2^2
+  ans: 100 * (kf - 1)
+prompt: |
+  A shelf of avionics, ${{m}}\,\text{kg}$ in all, stands on four struts with a damper beside them. Before the flight somebody hit it with a soft hammer and recorded how it rang, and after the flight they did it again.
+
+  | | Before | After |
+  |:--|:--:|:--:|
+  | Ringing frequency (Hz) | {{f1}} | {{f2}} |
+  | Time constant of the envelope (s) | {{t1}} | {{t2}} |
+
+  Has the stiffness of the struts changed, or only the damper? Answer with the change in stiffness in percent, negative if they've gone softer, and 0 if it's the same as before.
+answer: ans
+unit: "%"
+abs: 1.5
+hints:
+  - Each record gives you the poles. What polynomial has those roots?
+  - The shelf obeys $m\ddot x + c\dot x + kx = 0$. Where does $k/m$ appear in the polynomial?
+solution: |
+  Each record gives a pair of poles, $-\sigma \pm j\omega$, with $\sigma$ one over the envelope's time constant and $\omega$ the ringing frequency in radians per second. The polynomial with those roots is
+
+  $$(s + \sigma)^2 + \omega^2 = s^2 + 2\sigma s + (\sigma^2 + \omega^2)$$
+
+  and for the shelf it's $s^2 + \tfrac cm s + \tfrac km$. So the stiffness shows up in $\sigma^2 + \omega^2$, and not in the frequency alone.
+
+  Before: $k/m = (1/{{t1}})^2 + (2\pi \times {{f1}})^2 \approx {{k1:4}}\,\text{s}^{-2}$.
+
+  After: $k/m = (1/{{t2}})^2 + (2\pi \times {{f2}})^2 \approx {{k2:4}}\,\text{s}^{-2}$.
+
+  The mass is the same both times, so it cancels, and the stiffness has changed by ${{ans:int}}\%$. {{verdict}}
+```
+
+```problem
+id: cancel-the-pole
+type: self
+level: 3
+prompt: |
+  A bare rocket is unstable: left alone, it tips over, and its transfer function has a pole at $s = +0.5$. A colleague has designed a controller and writes:
+
+  "I put a zero in the controller at $s = 0.5$. It cancels the rocket's bad pole, and what's left from command to response is $\dfrac{4}{s + 4}$, which is stable and quick. We're done."
+
+  You know the rocket's pole isn't at 0.5 exactly. Mass and thrust change during the burn, and today it's at 0.52, so the whole thing is really
+
+  $$\frac{4\,(s - 0.5)}{(s - 0.52)(s + 4)}$$
+
+  Write your reply. Work out what happens after a unit step in the command, and give roughly the time at which the term your colleague thought was gone is as big as the response they wanted. Then say whether tuning the zero more carefully would save the design.
+rubric:
+  - There's still a term $e^{0.52t}$ in the response. The zero only made its coefficient small, about 0.034
+  - It grows to about 1 after 6 to 7 seconds, and goes on growing
+  - Tuning can't save it, because the match is never exact and a gust or a starting tilt sets the growing term going anyway. The pole has to be moved, not covered up
+solution: |
+  I don't think we're done, I'm afraid. The pole at 0.52 is still there. Put a unit step in and split the result, and the piece that belongs to that pole has the coefficient
+
+  $$\left.\frac{4\,(s - 0.5)}{s\,(s + 4)}\right|_{s = 0.52} = \frac{4 \times 0.02}{0.52 \times 4.52} \approx 0.034$$
+
+  So the zero has made the bad term small, and that's all a zero can do. The term is $0.034\,e^{0.52t}$. It reaches 1, which is about the size of the response you wanted, when
+
+  $$t = \frac{\ln(1/0.034)}{0.52} \approx 6.5\,\text{s}$$
+
+  and four seconds later it's eight times bigger. On a plot of the first two seconds you wouldn't see it.
+
+  Tuning the zero buys a little time. Get it ten times closer and the coefficient is ten times smaller, which delays the trouble by $\ln 10/0.52$, about 4.4 seconds. And even a perfect match wouldn't help on a real rocket, because the cancellation is only in the path from command to response. A gust, or a small tilt at the start, sets the $e^{0.52t}$ going by itself. The controller has to use feedback to move that pole into the left half-plane.
+```
+
 ## Boxes in a chain
 
-Now we can go back to the rocket and its row of boxes, starting with the first two.
+Now we can go back to the rocket and its row of boxes, starting with the first two. I told you at the start that engineers simply multiply the fractions, and I haven't yet shown that they may.
 
 :::think
-For the small rocket of the opening, the gimbal actuator is $G_a(s) = \dfrac{1}{\tau s + 1}$. Its pitch dynamics $\ddot\theta = b\,\delta$ give $G_r(s) = \dfrac{b}{s^2}$. The output of the first box is the input of the second. What is the transfer function from gimbal *command* to pitch angle, and where are its poles?
+For the small rocket of the opening, the gimbal actuator is $G_a(s) = \dfrac{1}{\tau s + 1}$. Its pitch dynamics $\ddot\theta = b\,\delta$ give $G_r(s) = \dfrac{b}{s^2}$. The output of the first box is the input of the second. Start from that, and work out the transfer function from gimbal *command* to pitch angle. Once you have it, find its poles, and say what each of them belongs to.
+
+```formula
+lhs: \frac{\Theta(s)}{\Delta_c(s)}
+answer: b / (s^2 * (tau * s + 1))
+vars: [b, s, tau]
+symbols: {tau: \tau}
+catch:
+  - answer: b / s^2 + 1 / (tau * s + 1)
+    say: Adding is for boxes side by side that share an input. Here the second box works on what the first one puts out.
+  - answer: b / s^2
+    say: That starts from the angle the engine is really at. Start from the command.
+```
 
 ---
 
@@ -506,12 +877,58 @@ Call the command $\Delta_c$ and the actual gimbal angle $\Delta$. The actuator b
 
 $$\frac{\Theta(s)}{\Delta_c(s)} = G_r(s)\,G_a(s) = \frac{b}{s^2\,(\tau s + 1)}$$
 
-So boxes in a chain multiply. We've got a third-order system here, and we never had to write down a third-order differential equation.
+So boxes in a chain multiply. We've got a third-order system here, and we never had to write down a third-order [[differential-equation|differential equation]].
 
 The poles are $s = 0$, twice, and $s = -1/\tau$. The double pole at the origin is the rocket itself, which has neither a restoring torque nor any damping, so once it's turning it just drifts. The third pole belongs to the actuator. With a 10 Hz bandwidth, $\tau \approx 16\,\text{ms}$ and the pole lies at about $-63\,\text{s}^{-1}$, far out to the left. Its term is fast and makes no trouble unless a controller tries to act on that time scale.
 :::
 
 The rule we used there holds for any chain, and it answers the question from the start of the lesson. Each box multiplies the transform of its input by its own transfer function. When the output of one box is the input of the next, the second multiplication acts on the result of the first, and that's all there is to it. So the chain in the opening figure, actuator, rocket and gyro, is one fraction, the product of three. Its denominator is a fifth-degree polynomial, and its five poles are the poles of the three boxes taken together.
+
+```problem
+id: hard-over
+level: 3
+params:
+  F: {range: [1500, 2500], step: 100}
+  l: {range: [12, 18], step: 1}
+  I7: {range: [3, 6], step: 0.5}
+  del: {choice: [3, 4, 5, 6]}
+  R: {choice: [3, 4, 5, 6, 8]}
+  tau: {choice: [0.1, 0.15, 0.2, 0.25]}
+derived:
+  M: F * l
+  b: F * 1000 * l / (I7 * 1e7)
+  al: b * del
+  t0: R / al
+  t: t0 + tau
+  k: t0 / tau
+  kt: t / tau
+require: [k > 4, k < 14]
+prompt: |
+  A software fault tells the engine to swivel to ${{del}}^\circ$ and stay there. The engine follows its orders as a first-order lag with a time constant of ${{tau}}\,\text{s}$. It pushes with ${{F}}\,\text{kN}$, its gimbal is ${{l}}\,\text{m}$ from the rocket's center of mass, and the rocket's moment of inertia about that point is ${{I7}} \times 10^7\,\text{kg·m}^2$. Leave the air out of it.
+
+  The rocket had been flying straight. An abort system fires when the pitch rate reaches ${{R}}$ degrees per second. How long after the faulty order is that?
+answer: t
+unit: s
+tolerance: 0.02
+hints:
+  - There are two boxes between the order and the pitch rate. What does the second one do with the engine's angle?
+  - The torque is $F l \sin\delta \approx F l\,\delta$, and [torque is $I$ times the angular acceleration](lesson:rotational-dynamics).
+  - A few time constants after the order, one of the terms in the response has died away.
+solution: |
+  The order goes through a chain. The first box is the engine's lag, $1/(\tau s + 1)$. The second is the rocket: the sideways part of the thrust makes a torque $F l\,\delta$, so the pitch rate $\omega$ obeys $I\dot\omega = F l\,\delta$, which is a box $b/s$ with
+
+  $$b = \frac{F l}{I} = \frac{ {{F}} \times 10^3 \times {{l}} }{ {{I7}} \times 10^7 } = {{b:5}}\,\text{s}^{-2}$$
+
+  The order is a step of height $\delta_0 = {{del}}^\circ$, so the transform of the rate is
+
+  $$\Omega(s) = \frac{b\,\delta_0}{s^2\,(\tau s + 1)} = b\,\delta_0\left[\frac{1}{s^2} - \frac{\tau}{s} + \frac{\tau}{s + 1/\tau}\right] \quad\Longrightarrow\quad \omega(t) = b\,\delta_0\left[t - \tau + \tau e^{-t/\tau}\right]$$
+
+  (The table has no row for $1/s^2$, but it's the $t\,e^{-at}$ row with $a = 0$, so it goes back to $t$.) The exponential is soon gone, and then the rate climbs in a straight line that starts $\tau$ late. With $b\,\delta_0 = {{b:5}} \times {{del}} \approx {{al:4}}\,^\circ/\text{s}^2$, it reaches ${{R}}\,^\circ/\text{s}$ at
+
+  $$t = \frac{ {{R}} }{ {{al:4}} } + {{tau}} \approx {{t:3}}\,\text{s}$$
+
+  By then the exponential is down to $e^{-{{kt:3}}}$, so we were right to drop it. Leave out the engine's lag and you'd say ${{t0:3}}\,\text{s}$, which is one time constant too soon. A slow actuator is a nuisance everywhere else, but here it buys a moment.
+```
 
 :::rule[What to read from a transfer function]
 - **The poles** give stability, time constants and ringing frequencies.

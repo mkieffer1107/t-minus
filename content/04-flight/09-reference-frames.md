@@ -2,17 +2,27 @@
 id: reference-frames
 title: Reference Frames for Flight
 summary: The inertial, Earth-fixed, local-level and body frames, what each one is for, and the rotation matrices that carry a vector from one to another.
-minutes: 38
+minutes: 90
 prereqs:
   - linear-algebra
   - circular-motion
 exercises:
   - linear-algebra
+  - circular-motion
 objectives:
   - Describe the ECI, ECEF, local-level (ENU/NED) and body frames and say what each is for
   - Convert between geodetic coordinates and Earth-fixed position (spherical Earth)
   - Rotate a vector between frames with a rotation matrix
   - Account for the Earth's rotation when moving between ECI and ECEF
+  - Find the inclination that a launch azimuth gives, and the inclinations a site can reach
+practice:
+  - where-did-it-land
+  - radar-says
+  - which-way-is-north
+  - gps-speed
+  - drifting-ground-track
+  - can-we-sell-it
+  - one-frame-for-everything
 terms:
   - eci-frame
   - ecef-frame
@@ -63,6 +73,31 @@ Only ECI is inertial, and that only approximately. ECEF turns at $\omega_E$. The
 
 To use Newton's second law in any of those three we'd have to add fictitious forces, the centrifugal and Coriolis accelerations of a rotating frame. That's the price of a frame in which the ground stands still. They're small: the centrifugal one at the equator is $\omega_E^2 R = 0.034\,\text{m/s}^2$, a third of a percent of $g$. But they're big enough to matter for guidance. So the clean way to work is to do the dynamics in ECI, where there's nothing to add, and then convert the answers into whichever frame people want to read them in.
 :::
+
+```problem
+id: one-frame-for-everything
+type: self
+level: 2
+prompt: |
+  You're writing the navigation software for a launcher that takes about 500 s to reach orbit. In the design review a colleague says: "The pad, the tracking stations and the GPS receiver are all in ECEF, so let's do everything in ECEF. One frame, no conversions, and a whole class of bugs is gone. The Earth turns so slowly that nobody will notice."
+
+  Write your reply. Put a number on "nobody will notice", say what you'd do instead, and say whether your colleague could be made right.
+rubric:
+  - ECEF turns with the Earth, so Newton's second law needs the Coriolis and centrifugal terms there
+  - "A number: near orbital speed the Coriolis term $2\\omega_E v$ is up to about 1.1 m/s², a tenth of $g$ (or the equivalent, that the neglected speeds add up to some hundreds of m/s over the ascent)"
+  - Recommends doing the dynamics in ECI, starting with the pad's eastward speed, and converting at the edges, where GPS data come in and where positions are reported
+  - (Bonus) ECEF can be made to work if both terms are included, but conversions don't go away, because thrust and the inertial sensors are in the body frame
+solution: |
+  It would be noticed. ECEF turns with the Earth, so a vehicle obeying $F = ma$ in space doesn't obey it in ECEF. Two terms are missing, as we saw in [circular motion](lesson:circular-motion). The centrifugal one is at most $\omega_E^2 R \approx 0.034\,\text{m/s}^2$. The Coriolis one is up to $2\omega_E v$, and it grows with the speed. At $7{,}670\,\text{m/s}$ it's
+
+  $$2 \times 7.292\times10^{-5} \times 7{,}670 \approx 1.1\,\text{m/s}^2$$
+
+  which is more than a tenth of $g$. Take half of that as an average over the ascent, and after 500 s the computed velocity is off by something like $0.5 \times 500 = 250\,\text{m/s}$. That isn't an orbit anybody ordered.
+
+  I'd integrate the equations of motion in ECI, where nothing has to be added, and start them with the eastward speed the pad already has, $409\,\text{m/s}$ at the Cape. GPS fixes get converted from ECEF as they come in, and positions get converted back when somebody wants a map. I'd put those conversions in one well-tested place, and I'd put the frame in the name of every vector.
+
+  Your colleague could be made right by adding both terms to the equations in ECEF. That's legitimate, and some software does it. But it wouldn't get rid of conversions. The thrust and the accelerometer readings come in the body frame, so there's an attitude to keep track of either way.
+```
 
 ## Where on the Earth: latitude and longitude
 
@@ -166,6 +201,58 @@ solution: |
   $$x = (R + h)\cos\phi\cos\lambda = (6{,}371 + {{h}})\cos {{lat}}^\circ\cos({{lon}}^\circ) = {{x:4}}\,\text{km}$$
 ```
 
+```problem
+id: where-did-it-land
+level: 1
+params:
+  lat: {range: [24, 40], step: 1}
+  lon: {range: [136, 160], step: 1}
+  off: {range: [4, 9], step: 0.5}
+  way: {choice: [-1, 1]}
+derived:
+  x: round(6371 * cosd(lat) * cosd(-lon))
+  y: round(6371 * cosd(lat) * sind(-lon))
+  z: round(6371 * sind(lat))
+  r: sqrt(x^2 + y^2 + z^2)
+  phi: asind(z / 6371)
+  ship: lon + way * off
+  alpha: atand(y / x)
+  west: 180 - alpha
+  dl: abs(ship - west)
+  dlr: rad(dl)
+  rho: 6371 * cosd(phi)
+  D: rho * dlr
+prompt: |
+  This one is half done, and you finish it.
+
+  A capsule has splashed down in the Pacific. Its beacon sends its position in ECEF coordinates, in kilometers:
+
+  $$(x, y, z) = ({{x}},\ {{y}},\ {{z}})$$
+
+  The recovery ship is waiting at the same latitude, at a longitude of ${{ship}}^\circ$ W. How far does it have to go, sailing along the circle of latitude?
+
+  **First,** the length of the vector is $\sqrt{x^2 + y^2 + z^2} \approx {{r:4}}\,\text{km}$, the radius of the Earth, so the capsule really is on the surface.
+
+  **Second,** the height above the equatorial plane is $z = R\sin\phi$, so $\sin\phi = {{z}}/6{,}371$ and the capsule is at a latitude of ${{phi:4}}^\circ$.
+
+  **Third,** find the longitude, to a tenth of a degree or better. Check that it's in the Pacific, and then find the distance.
+answer: D
+unit: km
+tolerance: 0.03
+hints:
+  - The other two components are $x = R\cos\phi\cos\lambda$ and $y = R\cos\phi\sin\lambda$. Divide one by the other.
+  - Two directions, half a turn apart, have the same tangent. The signs of $x$ and $y$ say which one you want.
+  - The circle of latitude is smaller than the equator.
+solution: |
+  Divide $y = R\cos\phi\sin\lambda$ by $x = R\cos\phi\cos\lambda$ and everything but the longitude cancels: $\tan\lambda = y/x$. A calculator's inverse tangent gives ${{alpha:4}}^\circ$, and that would be east of Greenwich, in Europe, Africa or Asia. But both $x$ and $y$ are negative, so the capsule is on the far side, half a turn away, at ${{alpha:4}}^\circ - 180^\circ = -{{west:5}}^\circ$. That's ${{west:5}}^\circ$ W, in the Pacific as it should be.
+
+  The ship is ${{dl:3}}^\circ$ of longitude away, which is ${{dlr:4}}$ radians. The circle it sails along has a radius of $R\cos\phi = 6{,}371 \times \cos {{phi:4}}^\circ \approx {{rho:4}}\,\text{km}$, so the distance is
+
+  $$ {{rho:4}} \times {{dlr:4}} \approx {{D:3}}\,\text{km}$$
+
+  Software gets out of the half-turn trouble with a function of two arguments, `atan2(y, x)`, which looks at both signs. A plain inverse tangent of $y/x$ is one of the classic bugs, and it works perfectly well until somebody flies to the other side of the world.
+```
+
 ## Rotation matrices
 
 Suppose we know a vector's components in one frame, and we want its components in a second frame that's turned relative to the first. The tool for that is the [[rotation-matrix]], which you met in [linear algebra](lesson:linear-algebra). There it turned a vector. Here the vector stays where it is and we change the axes we describe it with, and I want to go through that carefully in two dimensions, where we can see everything.
@@ -259,13 +346,35 @@ Positions were easy. Velocities take more care, and this is where people go wron
 
 $$\mathbf v_{\text{ECI}} = R_z\,\dot{\mathbf r}_{\text{ECEF}} + \dot R_z\,\mathbf r_{\text{ECEF}}$$
 
-The first is what we'd have guessed: the velocity relative to the ground, $\dot{\mathbf r}_{\text{ECEF}} = \mathbf v_{\text{ECEF}}$, carried over into ECI. The second is there even for something bolted to the ground, so it must be the motion the ground itself gives the point. Let's work it out. By the chain rule $\dot R_z$ is the derivative of $R_z$ with respect to its angle, times $\dot\theta_E = \omega_E$. Differentiate each entry of $R_z$ (the 1 in the corner is a constant and goes to zero):
+The first is what we'd have guessed: the velocity relative to the ground, $\dot{\mathbf r}_{\text{ECEF}} = \mathbf v_{\text{ECEF}}$, carried over into ECI. The second is there even for something bolted to the ground, so it must be the motion the ground itself gives the point. Let's work it out.
+
+:::think
+Write the position as $\mathbf r_{\text{ECEF}} = (x, y, z)$. The first row of $R_z(\theta_E)$ is $(\cos\theta_E,\ -\sin\theta_E,\ 0)$, and $\theta_E$ grows at the rate $\omega_E$. Find the $x$-component of $\dot R_z\,\mathbf r_{\text{ECEF}}$.
+
+```formula
+lhs: \big(\dot R_z\,\mathbf r_{\text{ECEF}}\big)_x
+answer: -w * (x * sin(th) + y * cos(th))
+vars: [w, x, y, th]
+symbols: {w: \omega_E, th: \theta_E}
+catch:
+  - answer: -(x * sin(th) + y * cos(th))
+    say: That's the derivative with respect to the angle. How fast is the angle itself changing?
+  - answer: x * cos(th) - y * sin(th)
+    say: That's the position carried over into ECI. We want what comes from the matrix changing with time.
+  - answer: w * (y * cos(th) - x * sin(th))
+    say: Check the sign of the second term. The entry in the matrix has a minus sign already.
+```
+
+---
+
+By the chain rule $\dot R_z$ is the derivative of $R_z$ with respect to its angle, times $\dot\theta_E = \omega_E$. Differentiate each entry of $R_z$ (the 1 in the corner is a constant and goes to zero):
 
 $$\dot R_z = \omega_E\begin{pmatrix}-\sin\theta_E & -\cos\theta_E & 0\\ \cos\theta_E & -\sin\theta_E & 0\\ 0 & 0 & 0\end{pmatrix}$$
 
 Multiply that into a position $\mathbf r_{\text{ECEF}} = (x, y, z)$:
 
 $$\dot R_z\,\mathbf r_{\text{ECEF}} = \omega_E\begin{pmatrix}-x\sin\theta_E - y\cos\theta_E\\ x\cos\theta_E - y\sin\theta_E\\ 0\end{pmatrix}$$
+:::
 
 I claim this is a familiar thing in disguise. Write the Earth's rotation as a vector along the polar axis, $\boldsymbol\omega_E = \omega_E\,\hat{\mathbf z}$, and take its cross product with the position: $\boldsymbol\omega_E\times\mathbf r_{\text{ECEF}} = \omega_E\,(-y, x, 0)$. Now rotate that into ECI with $R_z(\theta_E)$. The first row gives $\omega_E(-y\cos\theta_E - x\sin\theta_E)$ and the second gives $\omega_E(-y\sin\theta_E + x\cos\theta_E)$, which are the two entries we just found. So $\dot R_z\,\mathbf r = R_z(\boldsymbol\omega_E\times\mathbf r)$, and the velocity is
 
@@ -298,9 +407,14 @@ id: eci-expression
 type: expression
 level: 2
 vars: {R: [6.2e6, 6.5e6], phi: [0, 1.2], lam: [-3, 0], w: [7.2e-5, 7.4e-5], t: [0, 80000]}
+symbols: {phi: \phi, lam: \lambda, w: \omega}
+lhs: x_{\text{ECI}}
 prompt: |
-  A point sits on a spherical Earth at radius `R`, latitude `phi` and longitude `lam` (both in radians). The Earth turns at the rate `w`. Write the point's ECI $x$-coordinate at a time `t` seconds after the ECI and ECEF $x$-axes were lined up.
+  A point sits on a spherical Earth at radius $R$, latitude $\phi$ and longitude $\lambda$. The Earth turns at the rate $\omega$. Write the point's ECI $x$-coordinate at a time $t$ after the ECI and ECEF $x$-axes were lined up.
 answer: R * cos(phi) * cos(lam + w * t)
+catch:
+  - {answer: R * cos(phi) * cos(lam - w * t), say: "Which way does the Earth turn? Longitude is measured toward the east as well."}
+  - {answer: R * cos(phi) * cos(lam), say: "That's the coordinate in ECEF, which never changes."}
 answerTex: R\cos\phi\cos(\lambda + \omega t)
 hints:
   - The ECEF position is $R(\cos\phi\cos\lambda,\ \cos\phi\sin\lambda,\ \sin\phi)$.
@@ -311,6 +425,126 @@ solution: |
   $$x_{\text{ECI}} = R\cos\phi\,(\cos\omega t\cos\lambda - \sin\omega t\sin\lambda) = R\cos\phi\cos(\lambda + \omega t)$$
 
   So all the rotation has done is move the site's angle in space on from $\lambda$ to $\lambda + \omega t$, which is what you'd have guessed.
+```
+
+```problem
+id: gps-speed
+level: 3
+cases:
+  - {h: 200, vc: 7790}
+  - {h: 300, vc: 7730}
+  - {h: 400, vc: 7670}
+  - {h: 500, vc: 7620}
+params:
+  lat: {range: [15, 45], step: 5}
+  Az: {range: [35, 70], step: 5}
+derived:
+  r: 6371 + h
+  u: 7.292e-5 * r * 1000 * cosd(lat)
+  ue: u * sind(Az)
+  un: u * cosd(Az)
+  vI: sqrt(vc^2 + 2 * vc * ue + u^2)
+  over: vI - vc
+  root: sqrt(vc^2 - un^2)
+  vg: root - ue
+prompt: |
+  A GPS receiver works in ECEF, so the speed it reports is the speed relative to the turning Earth. An orbit is a matter of the speed in ECI.
+
+  An upper stage is flying level. Relative to the turning Earth it moves at a speed $v_g$, in a direction $A_z$ measured clockwise from north. The Earth's turning gives every point that stands still in ECEF, up where the stage is, an eastward speed $u$.
+steps:
+  - ask: |
+      Write the stage's speed in ECI.
+    lhs: v_{\text{ECI}}
+    answer: sqrt(vg^2 + 2 * vg * u * sin(Az) + u^2)
+    vars: {vg: [600, 2000], u: [300, 500], Az: [0.3, 1.2]}
+    symbols: {vg: v_g, Az: A_z}
+    catch:
+      - {answer: vg + u, say: "That's right for a stage flying due east. This one might be going anywhere."}
+      - {answer: vg + u * sin(Az), say: "You've added the part of u that lies along the velocity. There's a part across it as well."}
+      - {answer: sqrt(vg^2 + u^2), say: "That's right only if the two are at right angles, for a stage flying due north or south."}
+      - {answer: sqrt(vg^2 + 2 * vg * u * cos(Az) + u^2), say: "Try it with the stage flying due east, where the azimuth is 90°."}
+    hints:
+      - Split the velocity into an east part and a north part. The turning Earth adds to only one of them.
+    solution: |
+      Split the velocity into its east part, $v_g\sin A_z$, and its north part, $v_g\cos A_z$. The turning Earth adds $u$ to the east part and leaves the other alone. Then put the two back together:
+
+      $$v_{\text{ECI}} = \sqrt{(v_g\sin A_z + u)^2 + (v_g\cos A_z)^2} = \sqrt{v_g^2 + 2v_g u\sin A_z + u^2}$$
+  - ask: |
+      The stage is ${{h}}\,\text{km}$ up at latitude ${{lat}}^\circ$, heading $A_z = {{Az}}^\circ$. The guidance program is supposed to shut the engine down when the speed in ECI reaches ${{vc}}\,\text{m/s}$. But somebody has fed it the speed from the GPS receiver, so it waits until *that* reads ${{vc}}\,\text{m/s}$. By how much will the stage overshoot? Take $R = 6{,}371\,\text{km}$ and $\omega_E = 7.292\times10^{-5}\,\text{rad/s}$.
+    answer: over
+    unit: m/s
+    tolerance: 0.03
+    hints:
+      - You need $u$ first. The stage's distance from the Earth's axis isn't $R + h$.
+    solution: |
+      A point that turns with the Earth, ${{h}}\,\text{km}$ up at this latitude, goes around a circle of radius $(R + h)\cos\phi$, so
+
+      $$u = 7.292\times10^{-5} \times {{r}}\times10^3 \times \cos {{lat}}^\circ \approx {{u:4}}\,\text{m/s}$$
+
+      When the receiver reads ${{vc}}\,\text{m/s}$ the speed in ECI is
+
+      $$\sqrt{ {{vc}}^2 + 2 \times {{vc}} \times {{u:4}} \times \sin {{Az}}^\circ + {{u:4}}^2 } \approx {{vI:int}}\,\text{m/s}$$
+
+      which is about ${{over:3}}\,\text{m/s}$ too fast. That's enough to put the far side of the orbit many hundreds of kilometers too high, and nothing on board would look wrong.
+  - ask: |
+      The software can't be changed before the launch, but the cutoff value can. What GPS speed should the program wait for, so that the engine stops at the right moment? Give it to the nearest meter per second.
+    answer: vg
+    unit: m/s
+    abs: 7
+    hints:
+      - Now the speed in ECI is known and $v_g$ isn't. Square your formula and you have a quadratic for $v_g$.
+    solution: |
+      Now $v_{\text{ECI}} = {{vc}}$ is given and $v_g$ is the unknown. Square the formula and collect it as a quadratic, $v_g^2 + (2u\sin A_z)\,v_g + u^2 - v_{\text{ECI}}^2 = 0$. The positive root is
+
+      $$v_g = -u\sin A_z + \sqrt{v_{\text{ECI}}^2 - u^2\cos^2 A_z} \approx -{{ue:4}} + {{root:5}} \approx {{vg:int}}\,\text{m/s}$$
+
+      (Taking the overshoot straight off the target gets you within a few meters per second of this.) The new cutoff value would work for this launch. I'd still want the software put right, because the correction depends on the latitude and the heading at cutoff, and the next mission will have different ones.
+```
+
+```problem
+id: drifting-ground-track
+level: 3
+cases:
+  - {T: 86400, dir: east, turn: "hasn't turned the Earth far enough", long: "too long", why: "That makes the code's day 86,400 s long. Somebody used the solar day, the one on the clock, where the turn relative to the stars was needed."}
+  - {T: 86400, dir: east, turn: "hasn't turned the Earth far enough", long: "too long", why: "That makes the code's day 86,400 s long. Somebody used the solar day, the one on the clock, where the turn relative to the stars was needed."}
+  - {T: 86071, dir: west, turn: "has turned the Earth too far", long: "too short", why: "That makes the code's day about 86,071 s long, which is a rotation rate of 7.300e-5 rad/s. Somebody rounded 7.292e-5 to two figures."}
+  - {T: 86040, dir: west, turn: "has turned the Earth too far", long: "too short", why: "That makes the code's day about 86,040 s long, which is 23.9 hours. Somebody knew it was the sidereal day that was needed, and rounded it."}
+params:
+  hrs: {range: [24, 72], step: 6}
+  lat: {range: [25, 55], step: 5}
+derived:
+  err: 360 * hrs * 3600 * (1 / 86164 - 1 / T)
+  D: sig(6371 * cosd(lat) * rad(abs(err)), 3)
+  sgn: if(err > 0, 1, -1)
+  rho: 6371 * cosd(lat)
+  dth: D / rho
+  turned: 2 * pi * hrs * 3600 / 86164
+  frac: dth / turned
+  dT: sgn * frac * 86164
+  mag: abs(dT)
+prompt: |
+  A new program draws the ground tracks of satellites. It works out each satellite's position in ECI, and that part has been checked against an independent program and is right. Then it turns the position into latitude and longitude.
+
+  You try it on a satellite that's being tracked. The two agree exactly at the start. After ${{hrs}}\,\text{hours}$ the latitude is still right, but the program puts the satellite ${{D}}\,\text{km}$ too far {{dir}}, measured along the circle of latitude at ${{lat}}^\circ$.
+
+  There's one number in the conversion that could do this, the time the program takes the Earth to turn once. By how many seconds is it too long? Answer with a negative number if it's too short. The right value is 86,164 s, and the Earth's radius is $6{,}371\,\text{km}$.
+answer: dT
+unit: s
+tolerance: 0.05
+hints:
+  - The satellite's position in ECI is right, so the fault is in how far the program thinks the Earth has turned. How big an angle does the error on the ground stand for?
+  - The satellite's longitude is its angle in ECI less the angle the Earth has turned through. If the longitude comes out too far east, has the program turned the Earth too far or not far enough?
+  - Compare the error with the whole angle the Earth has turned through in that time. The day must be wrong by the same fraction.
+solution: |
+  Turn the error on the ground into an angle first. The circle of latitude has a radius of $6{,}371 \times \cos {{lat}}^\circ \approx {{rho:4}}\,\text{km}$, so the longitude is off by ${{D}}/{{rho:4}} \approx {{dth:4}}$ radians.
+
+  The longitude is the satellite's angle in ECI less the angle the Earth has turned through, $\lambda = \alpha - \theta_E$. The first of those is right. A longitude too far {{dir}} means that the program {{turn}}, so its day is {{long}}.
+
+  Now, by how much? In ${{hrs}}$ hours the Earth turns through $2\pi \times {{hrs}} \times 3{,}600/86{,}164 \approx {{turned:5}}$ radians. The error is a fraction
+
+  $$\frac{ {{dth:4}} }{ {{turned:5}} } \approx {{frac:4}}$$
+
+  of that, and the day is wrong by the same fraction: ${{frac:4}} \times 86{,}164 \approx {{mag:3}}\,\text{s}$, {{long}}. {{why}}
 ```
 
 ## The local axes, seen from ECEF
@@ -329,15 +563,118 @@ $$\frac{\partial\mathbf r}{\partial\lambda} = (R + h)\begin{pmatrix}-\cos\phi\si
 
 Its length is $(R+h)\cos\phi$, since $\sin^2\lambda + \cos^2\lambda = 1$. Divide by that and we have a unit vector, $\hat{\mathbf e} = (-\sin\lambda,\ \cos\lambda,\ 0)$. It has no $z$-component, as it shouldn't: going east never takes you any closer to the pole.
 
-North is the direction you move in when your latitude increases, so this time differentiate with respect to $\phi$:
+That leaves north, the direction you move in when your latitude increases and nothing else changes.
+
+:::think
+Get $\hat{\mathbf n}$ the same way. What's its $x$-component in ECEF?
+
+```formula
+lhs: n_x
+answer: -sin(phi) * cos(lam)
+vars: [phi, lam, R, h]
+symbols: {phi: \phi, lam: \lambda}
+catch:
+  - answer: sin(phi) * cos(lam)
+    say: Think of standing in the northern hemisphere at zero longitude. Does walking north take you away from the axis or toward it?
+  - answer: -(R + h) * sin(phi) * cos(lam)
+    say: That has the right direction. A unit vector has length 1.
+  - answer: cos(phi) * cos(lam)
+    say: That's how much of up points along x.
+```
+
+---
+
+Differentiate the position with respect to $\phi$:
 
 $$\frac{\partial\mathbf r}{\partial\phi} = (R + h)\begin{pmatrix}-\sin\phi\cos\lambda\\ -\sin\phi\sin\lambda\\ \cos\phi\end{pmatrix}$$
 
-The length of the column is 1 already ($\sin^2\phi$ times one, plus $\cos^2\phi$), so $\hat{\mathbf n} = (-\sin\phi\cos\lambda,\ -\sin\phi\sin\lambda,\ \cos\phi)$. Stand east, north and up side by side and we have the matrix:
+The length of the column is 1 already ($\sin^2\phi$ times one, plus $\cos^2\phi$), so $\hat{\mathbf n} = (-\sin\phi\cos\lambda,\ -\sin\phi\sin\lambda,\ \cos\phi)$. In the northern hemisphere the first two components point back toward the axis, because the ground curves in toward the pole.
+:::
+
+Stand east, north and up side by side and we have the matrix:
 
 $$R_{\text{ECEF}\leftarrow \text{ENU}} = \begin{pmatrix}-\sin\lambda & -\sin\phi\cos\lambda & \cos\phi\cos\lambda\\ \cos\lambda & -\sin\phi\sin\lambda & \cos\phi\sin\lambda\\ 0 & \cos\phi & \sin\phi\end{pmatrix}$$
 
 Look along the bottom row, because we're about to need it. It holds the $z$-components of the three local axes, which is how much of each points along the Earth's polar axis: none of east, $\cos\phi$ of north, $\sin\phi$ of up. At the equator north is parallel to the polar axis and up is perpendicular to it. At the pole it's the other way around.
+
+```problem
+id: radar-says
+level: 2
+params:
+  rng: {range: [700, 1600], step: 50}
+  el: {range: [6, 24], step: 2}
+derived:
+  up: rng * sind(el)
+  hor: rng * cosd(el)
+  tall: 6371 + up
+  r: sqrt(tall^2 + hor^2)
+  h: r - 6371
+  miss: h - up
+prompt: |
+  A radar at sea level picks up a rocket stage at a distance of ${{rng}}\,\text{km}$, ${{el}}^\circ$ above the horizon and due east. The range safety officer wants to know how high the stage is above the ground beneath it. Treat the Earth as a sphere of radius $6{,}371\,\text{km}$ and leave out the bending of the beam by the air.
+answer: h
+unit: km
+tolerance: 0.03
+hints:
+  - The radar measures in its own local frame. Where does that frame's "up" axis point, compared with "up" at the stage?
+  - Measure from the center of the Earth. The radar is 6,371 km from it, along the radar's own vertical.
+solution: |
+  The obvious answer is ${{rng}} \times \sin {{el}}^\circ \approx {{up:4}}\,\text{km}$, and it's wrong. That's how far the stage is along the *radar's* vertical. The stage is so far away that the ground has curved down beneath it, and its own vertical points somewhere else.
+
+  An altitude is measured from the center of the Earth, so find how far the stage is from there. In the radar's local frame it's ${{hor:4}}\,\text{km}$ east and ${{up:4}}\,\text{km}$ up. The center of the Earth is $6{,}371\,\text{km}$ straight down from the radar. So seen from the center the stage is $6{,}371 + {{up:4}}$ along the radar's vertical and ${{hor:4}}$ across it:
+
+  $$r = \sqrt{(6{,}371 + {{up:4}})^2 + {{hor:4}}^2} \approx {{r:.1f}}\,\text{km}$$
+
+  and the altitude is ${{r:.1f}} - 6{,}371 \approx {{h:3}}\,\text{km}$. The simple answer is ${{miss:3}}\,\text{km}$ too low. For something 20 km away nobody would mind, but it grows as the square of the distance.
+```
+
+```problem
+id: which-way-is-north
+level: 3
+params:
+  lat: {choice: [5.2, 28.6, 34.6, 39, 45.6]}
+  k: {choice: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23]}
+  d: {range: [-4, 4], step: 1}
+derived:
+  psi: 15 * k + d
+  hz: 15.041 * cosd(lat)
+  f: round(hz * cosd(psi), 2)
+  rt: round(-hz * sind(psi), 2)
+  u: round(15.041 * sind(lat), 2)
+  minus: 0 - rt
+  tot: hypot(f, rt)
+  raw: deg(atan2(minus, f))
+  ans: if(raw < 0, raw + 360, raw)
+  east: if(minus > 0, 1, 0)
+require: [abs(f) > 0.8, abs(rt) > 0.8]
+prompt: |
+  A launcher's inertial unit has been switched on, and it's sitting perfectly level on the pad at latitude ${{lat}}^\circ$ N. Before it can navigate it has to know which way it's facing, and there's too much steel around for a compass. The rocket isn't moving, but the unit's three gyros are very good ones, and after their own errors have been taken out they show small steady readings:
+
+  | Axis of the unit | Rotation rate (° per hour) |
+  |:--|:--:|
+  | Forward | {{f:.2f}} |
+  | To the right | {{rt:.2f}} |
+  | Up | {{u:.2f}} |
+
+  A positive reading means a counterclockwise turn, seen by someone the axis is pointing at. Which way is the forward axis facing? Give it in degrees clockwise from north, between 0 and 360.
+answer: ans
+unit: degrees
+abs: 0.6
+hints:
+  - The pad isn't standing still. What rotation is a perfect gyro on the pad bound to feel, and along which direction does it point?
+  - The Earth's rotation is a vector along the polar axis. The bottom row of the matrix from ENU to ECEF says how much of it lies along east, north and up at the site.
+  - So the horizontal part of the reading is an arrow pointing north. Where is that arrow, seen from the unit's own two horizontal axes?
+solution: |
+  The rocket is at rest in the local frame, and that frame is turning with the Earth. So the gyros are measuring the Earth's rotation, a vector along the polar axis whose size is $360^\circ$ in 86,164 s, or $15.04^\circ$ an hour. The bottom row of the ENU matrix says how much of the polar axis lies along each local axis: none along east, $\cos\phi$ along north and $\sin\phi$ along up. So the up reading should be $15.04 \times \sin {{lat}}^\circ$, and it is. And whatever is horizontal points north.
+
+  The horizontal part has ${{f:.2f}}$ along the forward axis and ${{rt:.2f}}$ along the right one. If the unit faces an angle $\psi$ clockwise from north, then forward is $(\sin\psi, \cos\psi)$ in (east, north) and right is a quarter turn further clockwise, $(\cos\psi, -\sin\psi)$. Take the component of a northward arrow of length $\omega_N$ along each:
+
+  $$\text{forward:}\ \ \omega_N\cos\psi = {{f:.2f}} \qquad \text{right:}\ \ {-\omega_N}\sin\psi = {{rt:.2f}}$$
+
+  So $\cos\psi$ has the sign of the forward reading and $\sin\psi$ the opposite sign to the right one, and that fixes the quadrant. The one angle that fits both is $\psi \approx {{ans:.1f}}^\circ$.
+
+  This is called gyrocompassing, and it's how a rocket finds north. Look at what happens at high latitudes. The horizontal part shrinks as $\cos\phi$, and at a pole there's nothing left to find north with.
+```
 
 ## Frames at work: launch azimuth
 
@@ -352,7 +689,19 @@ $$\hat{\mathbf v} = \sin A_z\,\hat{\mathbf e} + \cos A_z\,\hat{\mathbf n}$$
 An orbit lies in a plane, the plane containing the position and the velocity, and the way to name a plane is by the direction perpendicular to it. That's the direction of the angular momentum, $\hat{\mathbf h} = \hat{\mathbf u}\times\hat{\mathbf v}$. The orbit's *inclination* $i$ is the tilt of its plane away from the equator, and that's the same as the angle between $\hat{\mathbf h}$ and the polar axis. So $\cos i$ is just the $z$-component of $\hat{\mathbf h}$ in ECEF, $h_z$.
 
 :::think
-Work out $\hat{\mathbf h} = \hat{\mathbf u}\times\hat{\mathbf v}$ in the local frame. ENU is right-handed, so $\hat{\mathbf e}\times\hat{\mathbf n} = \hat{\mathbf u}$, $\hat{\mathbf n}\times\hat{\mathbf u} = \hat{\mathbf e}$ and $\hat{\mathbf u}\times\hat{\mathbf e} = \hat{\mathbf n}$. Then find its component along the polar axis, using the bottom row of the ENU matrix for the $z$-components of $\hat{\mathbf e}$ and $\hat{\mathbf n}$. What is $\cos i$?
+Work out $\hat{\mathbf h} = \hat{\mathbf u}\times\hat{\mathbf v}$ in the local frame. ENU is right-handed, so $\hat{\mathbf e}\times\hat{\mathbf n} = \hat{\mathbf u}$, $\hat{\mathbf n}\times\hat{\mathbf u} = \hat{\mathbf e}$ and $\hat{\mathbf u}\times\hat{\mathbf e} = \hat{\mathbf n}$. Then find its component along the polar axis, using the bottom row of the ENU matrix for the $z$-components of $\hat{\mathbf e}$ and $\hat{\mathbf n}$. What is $\cos i$, in terms of the latitude and the azimuth?
+
+```formula
+lhs: \cos i
+answer: cos(phi) * sin(Az)
+vars: [phi, Az]
+symbols: {phi: \phi, Az: A_z}
+catch:
+  - answer: cos(phi) * cos(Az)
+    say: Try a launch due east from the equator, with an azimuth of 90°. That orbit stays over the equator, so its inclination is zero.
+  - answer: sin(phi) * sin(Az)
+    say: Look at the bottom row of the matrix again. How much of north points along the polar axis when you're at the equator?
+```
 
 ---
 
@@ -390,12 +739,12 @@ params:
 derived:
   inc: acosd(cosd(lat) * sind(az))
 prompt: |
-  A rocket leaves **{{site}}** (latitude ${{lat}}^\circ$) on an inertial azimuth of ${{az}}^\circ$, measured clockwise from north. What's the inclination of its orbit? Use $\cos i = \cos\phi\sin A_z$.
+  A rocket leaves **{{site}}** (latitude ${{lat}}^\circ$) on an inertial azimuth of ${{az}}^\circ$, measured clockwise from north. What's the inclination of its orbit?
 answer: inc
 unit: degrees
-hint: Work out $\cos\phi\sin A_z$, which is the cosine of the inclination, and take its inverse cosine.
+hint: The inclination, the latitude and the azimuth are tied together by $\cos i = \cos\phi\sin A_z$.
 solution: |
-  The formula gives the cosine of the inclination, so we multiply the two factors and then take the inverse cosine:
+  The relation is $\cos i = \cos\phi\sin A_z$. It gives the cosine of the inclination, so we multiply the two factors and then take the inverse cosine:
 
   $$\cos i = \cos {{lat}}^\circ \times \sin {{az}}^\circ \quad\Longrightarrow\quad i = {{inc:4}}^\circ$$
 
@@ -425,6 +774,48 @@ solution: |
   $$\sin A_z = \frac{\cos i}{\cos\phi} = \frac{\cos {{inc}}^\circ}{\cos {{lat}}^\circ}$$
 
   Taking the inverse sine gives $A_z = {{az:4}}^\circ$ on the northeast branch. The inverse sine has a second answer, the mirror-image southeast azimuth $180^\circ - A_z$, and it gives the same inclination. Which of the two a site can actually use depends on what lies downrange.
+```
+
+```problem
+id: can-we-sell-it
+level: 3
+cases:
+  - {lat: 28.5, a1: 35, a2: 120, best: 90, worst: 35, inc: 20, word: "That's below the lowest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site closer to the equator."}
+  - {lat: 28.5, a1: 35, a2: 120, best: 90, worst: 35, inc: 30, word: "That's inside the range, so the rocket can fly straight into it and the answer is 0. You can sell the launch."}
+  - {lat: 28.5, a1: 35, a2: 120, best: 90, worst: 35, inc: 38, word: "That's inside the range, so the rocket can fly straight into it and the answer is 0. You can sell the launch."}
+  - {lat: 28.5, a1: 35, a2: 120, best: 90, worst: 35, inc: 51.6, word: "That's inside the range, so the rocket can fly straight into it and the answer is 0. You can sell the launch."}
+  - {lat: 28.5, a1: 35, a2: 120, best: 90, worst: 35, inc: 63.4, word: "That's above the highest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site that's allowed to fly closer to north or south."}
+  - {lat: 34.7, a1: 150, a2: 200, best: 150, worst: 200, inc: 51.6, word: "That's below the lowest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site closer to the equator."}
+  - {lat: 34.7, a1: 150, a2: 200, best: 150, worst: 200, inc: 63.4, word: "That's below the lowest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site closer to the equator."}
+  - {lat: 34.7, a1: 150, a2: 200, best: 150, worst: 200, inc: 97.8, word: "That's inside the range, so the rocket can fly straight into it and the answer is 0. You can sell the launch."}
+  - {lat: 37.9, a1: 70, a2: 160, best: 90, worst: 160, inc: 28.5, word: "That's below the lowest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site closer to the equator."}
+  - {lat: 37.9, a1: 70, a2: 160, best: 90, worst: 160, inc: 40, word: "That's inside the range, so the rocket can fly straight into it and the answer is 0. You can sell the launch."}
+  - {lat: 37.9, a1: 70, a2: 160, best: 90, worst: 160, inc: 86.4, word: "That's above the highest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site that's allowed to fly closer to north or south."}
+  - {lat: 45.6, a1: 60, a2: 115, best: 90, worst: 60, inc: 28.5, word: "That's below the lowest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site closer to the equator."}
+  - {lat: 45.6, a1: 60, a2: 115, best: 90, worst: 60, inc: 48, word: "That's inside the range, so the rocket can fly straight into it and the answer is 0. You can sell the launch."}
+  - {lat: 45.6, a1: 60, a2: 115, best: 90, worst: 60, inc: 63.4, word: "That's above the highest one, so the satellite would have to do the rest of the work itself. I'd tell the customer to look for a site that's allowed to fly closer to north or south."}
+derived:
+  lo: acosd(cosd(lat) * sind(best))
+  hi: acosd(cosd(lat) * sind(worst))
+  short: max(0, lo - inc, inc - hi)
+prompt: |
+  A launch site at latitude ${{lat}}^\circ$ N may only send rockets off between the azimuths ${{a1}}^\circ$ and ${{a2}}^\circ$, measured clockwise from north, so that nothing falls on people if a launch goes wrong. (Take these as directions of the velocity in ECI.) The rockets fly straight on without turning sideways.
+
+  A customer wants a satellite in an orbit with an inclination of ${{inc}}^\circ$. Any tilt the rocket can't provide, the satellite has to make up later with its own propellant, and that's expensive. How many degrees would be left for the satellite? Answer 0 if the rocket can do the whole job.
+answer: short
+unit: degrees
+abs: 0.25
+hints:
+  - What are the lowest and the highest inclinations this site can reach at all?
+  - The inclination follows from $\cos i = \cos\phi\sin A_z$. Over the allowed azimuths, where is $\sin A_z$ largest, and where is it smallest?
+solution: |
+  Before you can answer the customer you need to know what the site can do. From $\cos i = \cos\phi\sin A_z$ the inclination is lowest where $\sin A_z$ is largest and highest where it's smallest, so look for both within the allowed azimuths.
+
+  The sine is largest at the azimuth closest to due east, here ${{best}}^\circ$, and smallest at ${{worst}}^\circ$:
+
+  $$\cos i = \cos {{lat}}^\circ \times \sin {{best}}^\circ \ \Longrightarrow\ i \approx {{lo:.1f}}^\circ \qquad\text{and}\qquad \cos i = \cos {{lat}}^\circ \times \sin {{worst}}^\circ \ \Longrightarrow\ i \approx {{hi:.1f}}^\circ$$
+
+  So the site can reach everything from ${{lo:.1f}}^\circ$ to ${{hi:.1f}}^\circ$. The customer wants ${{inc}}^\circ$, and ${{short:.1f}}^\circ$ are left over for the satellite. {{word}}
 ```
 
 ```problem

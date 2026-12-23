@@ -2,14 +2,24 @@
 id: newtons-laws
 title: Newton's Laws and Free-Body Diagrams
 summary: Forces, free-body diagrams and the thrust-to-weight ratio, why a rocket's thrust must exceed its weight, and why the crew feels heavier as the propellant runs out.
-minutes: 24
+minutes: 85
 prereqs:
+  - vectors-kinematics
+exercises:
   - vectors-kinematics
 objectives:
   - Draw a free-body diagram and write Newton's second law in components
   - Tell mass from weight and compute apparent weight (g-load)
   - Compute liftoff acceleration from the thrust-to-weight ratio
-  - Tell inertial frames from accelerating ones
+  - Tell inertial frames from accelerating ones, and say what an accelerometer reads in each
+practice:
+  - thrust-on-the-stand
+  - hopper-hover
+  - release-or-abort
+  - when-to-throttle
+  - escape-motor
+  - propellant-afloat
+  - axis-accelerometer
 terms:
   - free-body-diagram
   - newtons-second-law
@@ -47,13 +57,74 @@ A rocket's mass changes as it burns, so you have to be a little careful with $\m
 
 There's one more condition on all of this. Newton's laws hold in an [[inertial-frame]], a frame that is neither accelerating nor rotating. Is the ground one? Not exactly, since it turns with the Earth. But how much does that matter? At the equator the ground's centripetal acceleration is $\omega^2 R \approx 0.034\,\text{m/s}^2$, about 0.35% of $g$, so for the first minutes of a launch we can treat the ground as inertial. In a frame that really is accelerating, like the cabin of a rocket, the laws only work if you add extra, fictitious forces, and [circular motion and rotating frames](lesson:circular-motion) deals with those.
 
+```problem
+id: thrust-on-the-stand
+level: 1
+params:
+  M: {range: [60, 120], step: 5}
+  tw: {range: [1.3, 1.6], step: 0.05}
+  t: {range: [40, 100], step: 10}
+derived:
+  mdot: round(tw * M * 9.807 * 1000 / 2800, -1)
+  bk: mdot * t
+  burned: bk / 1000
+  now: M - burned
+  W: now * 9.807
+  P: round(tw * M * 9.807 - W)
+  F: P + W
+  F0: P + M * 9.807
+require: burned < 0.7 * M
+prompt: |
+  This one is half done, and you finish it.
+
+  A rocket stage is bolted upright to a test stand and fired. Load cells in the bolts measure the force between the stage and the stand. With its tanks full the stage has a mass of ${{M}}\,\text{t}$, and the engine uses ${{mdot}}\,\text{kg/s}$ of propellant. The record shows that ${{t}}\,\text{s}$ after ignition the stage was pulling upward on the bolts with ${{P}}\,\text{kN}$. What was the engine's thrust at that moment?
+
+  **First,** cut the stage free and draw the forces on it: the thrust $F$ up, the weight $W$ down, and the bolts. The stage pulls up on the bolts, so by the third law they pull down on the stage, with $P = {{P}}\,\text{kN}$.
+
+  **Second,** the stage isn't going anywhere, so the forces balance: $F = P + W$.
+
+  **Third,** you need $W$. The rest is yours.
+answer: F
+unit: kN
+hints:
+  - The weight you want is the one at that moment. What has the engine been doing for ${{t}}\,\text{s}$?
+  - With the mass in metric tons, multiplying by $9.807\,\text{m/s}^2$ gives the weight in kN.
+solution: |
+  The weight isn't what it was at ignition. In ${{t}}\,\text{s}$ the engine has used ${{mdot}} \times {{t}} = {{bk:int}}\,\text{kg}$ of propellant, so the stage is down to ${{M}} - {{burned}} = {{now}}\,\text{t}$, and
+
+  $$W = {{now}} \times 9.807 \approx {{W:4}}\,\text{kN}, \qquad F = {{P}} + {{W:4}} \approx {{F:4}}\,\text{kN}$$
+
+  With the full tanks' weight you'd have gotten about ${{F0:4}}\,\text{kN}$, and the engine would have seemed to get stronger through the test when its thrust was steady.
+```
+
 ## Thrust-to-weight: does it fly?
 
-Look at the rocket just off the pad, pointing straight up, before there's any drag to speak of. Only two forces act on it, the thrust up and the weight down. Take up as positive and the second law says $F - W = ma$. Divide through by $m$ to get the acceleration, and remember that $W = mg$, so $W/m$ is just $g$. That leaves $a = F/m - g$. Now write $F/m$ as $g$ times $F/(mg)$, which is $g$ times $F/W$, and pull out the $g$:
+Look at the rocket just off the pad, pointing straight up, before there's any drag to speak of. Only two forces act on it, the thrust up and the weight down. Take up as positive and the second law says $F - W = ma$. We'd like the acceleration, and we'd like it to depend on as little as possible.
+
+:::think
+The mass and the weight aren't two separate facts about the rocket. Use that to get rid of the mass, and write the acceleration from $F$, $W$ and $g$ alone. Then look at which combination of $F$ and $W$ matters.
+
+```formula
+lhs: a
+answer: g * (F / W - 1)
+vars: [F, W, g]
+catch:
+  - answer: g * F / W
+    say: That's what the engines give. The weight still has to come off.
+  - answer: (F - W) / g
+    say: The mass is W/g, and you're dividing by it. Where does the g end up?
+  - answer: F / W - 1
+    say: That's a pure number, and an acceleration isn't one.
+```
+
+---
+
+Divide through by $m$, and remember that $W = mg$, so $W/m$ is just $g$. That leaves $a = F/m - g$. Now write $F/m$ as $g$ times $F/(mg)$, which is $g$ times $F/W$, and pull out the $g$:
 
 $$F - W = m\,a \qquad\Longrightarrow\qquad a = \frac{F}{m} - g = g\left(\frac{F}{W} - 1\right)$$
+:::
 
-The number that matters has popped out by itself. $F/W$ is the [[thrust-to-weight-ratio]], the thrust divided by the *current* weight, and the acceleration depends on nothing else. If $F/W$ is less than 1 the acceleration comes out negative, which really means the vehicle stays sitting on the pad (the pad pushes up whatever the engines don't). At $F/W = 2$ it accelerates upward at exactly $g$. Just above 1 it does lift off, but slowly, and a slow climb is wasteful: every second the rocket spends hanging there, it's burning propellant only to hold itself up against gravity. We'll put a number on that cost in the [Δv budgets lesson](lesson:delta-v-budgets).
+So one number matters, and it has popped out by itself. $F/W$ is the [[thrust-to-weight-ratio]], the thrust divided by the *current* weight, and the acceleration depends on nothing else. If $F/W$ is less than 1 the acceleration comes out negative, which really means the vehicle stays sitting on the pad (the pad pushes up whatever the engines don't). At $F/W = 2$ it accelerates upward at exactly $g$. Just above 1 it does lift off, but slowly, and a slow climb is wasteful: every second the rocket spends hanging there, it's burning propellant only to hold itself up against gravity. We'll put a number on that cost in the [Δv budgets lesson](lesson:delta-v-budgets).
 
 :::example[Falcon 9 at liftoff]
 The thrust is $7{,}607\,\text{kN}$ and the liftoff mass $549\,\text{t}$. Find $F/W$, the upward acceleration, and the force carried by the hold-down clamps if the engines reach full thrust before release.
@@ -70,7 +141,7 @@ $$a = g_0\left(\frac{F}{W} - 1\right) = 9.80665 \times 0.413 \approx 4.05\,\text
 
 We can check that the other way around: $a = F/m - g = 13.86 - 9.81 = 4.05$. Good.
 
-Now the clamps. Before release the rocket isn't moving, so $a = 0$ and the forces on it have to balance. Call the clamp force $H$, pulling *down*:
+Now the clamps. Nobody has told us anything about them, but we know what the rocket is doing. Before release it isn't moving, so $a = 0$ and the forces on it have to balance. Call the clamp force $H$, pulling *down*:
 
 $$F - W - H = 0 \qquad\Longrightarrow\qquad H = F - W = 7{,}607 - 5{,}384 \approx 2{,}220\,\text{kN}$$
 
@@ -136,6 +207,83 @@ solution: |
   The pad structure has to be built to carry this load. It disappears the instant the clamps let go, and the same force then accelerates the rocket.
 ```
 
+```problem
+id: release-or-abort
+level: 2
+params:
+  m: {range: [280, 560], step: 10}
+  a0: {range: [1.2, 4.2], step: 0.1}
+  lim: {choice: [2.5, 3]}
+derived:
+  H: round(m * a0, -1)
+  a: H / m
+  plan: round(m * 4.6, -1)
+  Fplan: plan + round(m * 9.807)
+  go: if(a > lim, 1, 0)
+  ans: go * a
+  tw: 1 + a / 9.807
+require: abs(a - lim) > 0.15
+prompt: |
+  The engines of a rocket have been lit and it's still clamped to the pad. The computers have about a second to decide whether to let go. The vehicle's mass is ${{m}}\,\text{t}$. With every engine healthy the thrust would be about ${{Fplan}}\,\text{kN}$, but the thrust isn't measured directly. What is measured is the load in the clamps: at this moment they're pulling down on the vehicle with ${{H}}\,\text{kN}$.
+
+  The rule is that the rocket is released only if it will leave the pad with an upward acceleration of at least ${{lim}}\,\text{m/s}^2$. Otherwise the engines are shut down. What acceleration will it leave with? If the rule says to shut down, answer 0.
+answer: ans
+unit: m/s²
+abs: 0.07
+hints:
+  - Draw the forces on the vehicle before the clamps open, and again just after. What has changed?
+solution: |
+  Before the clamps open, three forces act on the vehicle and they balance: $F - W - H = 0$. The moment they open, $H$ is gone and nothing else has changed. So the net force upward is $F - W$, which is just what the clamps were holding, and we don't need to know the thrust or the weight to say what happens:
+
+  $$a = \frac{F - W}{m} = \frac{H}{m} = \frac{ {{H}} }{ {{m}} } \approx {{a:3}}\,\text{m/s}^2$$
+
+  The rule asks for ${{lim}}\,\text{m/s}^2$, so if this is more, let go, and if it's less, shut down and answer 0. A healthy vehicle would have loaded the clamps with about ${{plan}}\,\text{kN}$, and what's missing from that is missing thrust. I'd want to know which engine it was, whichever way the rule came out.
+```
+
+```problem
+id: escape-motor
+level: 3
+params:
+  m: {range: [6, 12], step: 0.5}
+  ab: {range: [8, 17], step: 1}
+  D: {range: [80, 150], step: 10}
+  T: {choice: [2, 2.25, 2.5, 2.75, 3]}
+  nmax: {choice: [5, 6, 7]}
+derived:
+  rel: 2 * D / T^2
+  a: ab + rel
+  n: (a + 9.807) / 9.807
+  F: m * (a + 9.807)
+  ok: if(n < nmax, 1, 0)
+  ans: ok * F
+  f0: m * (rel + 9.807)
+require: abs(n - nmax) > 0.35
+prompt: |
+  A capsule sits on top of a booster that is climbing straight up, gaining ${{ab}}\,\text{m/s}$ every second. If the booster fails, a motor has to pull the capsule away from it. The dangerous case is that the booster's engines keep running, so that it goes on accelerating just as before.
+
+  The safety group wants the capsule ${{D}}\,\text{m}$ ahead of the booster ${{T}}\,\text{s}$ after the motor lights. The doctors allow the crew a load of at most ${{nmax}}\,g_0$, lying on their backs. The capsule and its motor have a mass of ${{m}}\,\text{t}$. Leave out the air, treat the motor's thrust as steady, and take $g = 9.807\,\text{m/s}^2$.
+
+  What thrust must the motor have? If the two groups can't both be satisfied, answer 0.
+answer: ans
+unit: kN
+tolerance: 0.025
+hints:
+  - Watch it from the booster. How fast must the capsule speed up, as seen from there, to be that far ahead in that time? [Vectors and kinematics](lesson:vectors-kinematics) has both the pieces.
+  - The capsule has to accelerate as hard as the booster and then some. Now draw the forces on it.
+solution: |
+  The distance is wanted relative to the booster, so watch from there. The two start together, and the capsule has to gain ${{D}}\,\text{m}$ in ${{T}}\,\text{s}$ at a steady acceleration, so $D = \tfrac12 a_{\text{rel}} t^2$:
+
+  $$a_{\text{rel}} = \frac{2 \times {{D}} }{ {{T}}^2} \approx {{rel}}\,\text{m/s}^2$$
+
+  The booster itself is accelerating at ${{ab}}\,\text{m/s}^2$, so over the ground the capsule needs $a = {{ab}} + {{rel}} = {{a}}\,\text{m/s}^2$. (If you leave the booster's share out you get ${{f0:3}}\,\text{kN}$, and the capsule isn't as far ahead as it should be.)
+
+  Two forces act on the capsule, the motor's thrust up and its weight down, so $F - mg = ma$ and
+
+  $$F = m\,(g + a) = {{m}} \times (9.807 + {{a}}) \approx {{F:4}}\,\text{kN}$$
+
+  That push is also what the crew feels: $n = F/(mg_0) \approx {{n:3}}$, against a limit of ${{nmax}}$. If it's over the limit, the answer is 0, and one of the two groups has to give way. A little more time helps a lot, since the acceleration goes as $1/t^2$.
+```
+
 ## Weight, mass and what we feel
 
 **Mass** is how much matter there is in a body and how hard it is to accelerate, and it's the same wherever you take the body. **[[weight|Weight]]** is the gravitational pull on it, $W = mg$, and that depends on where it is. An astronaut of mass 80 kg weighs about 785 N on Earth and about 130 N on the Moon, and her mass is the same in both places.
@@ -146,11 +294,32 @@ $$n = \frac{\text{non-gravitational force on the body}}{m\,g_0}$$
 
 For a rocket flying straight up, the non-gravitational forces are the thrust and the drag, so $n = (F - D)/(mg_0)$, which is just the thrust-to-weight ratio when the drag is small. Let's try it on cases we know. Standing on the pad, $n = 1$. In free fall nothing pushes on you, so $n = 0$, and that's why astronauts in orbit float, even though gravity up there is still about 89% of its surface value. At the liftoff of a Falcon 9 the crew feels $n = 1.41$: the 1 g that the seat always supplies, plus the extra 0.41 g that it takes to accelerate them.
 
-We can get the same thing by drawing a free-body diagram of the astronaut. Say she has mass $m$ and sits in a vehicle accelerating upward at $a$. Two forces act on her: gravity, $mg$ downward, and the push $N$ of the seat, upward. She moves with the vehicle, so her acceleration is $a$ too, and the second law reads $N - mg = ma$. So the seat has to push with
+We can get the same thing by drawing a free-body diagram of the astronaut. Say she has mass $m$ and sits in a vehicle accelerating upward at $a$. Two forces act on her: gravity, $mg$ downward, and the push $N$ of the seat, upward. She moves with the vehicle, so her acceleration is $a$ too.
+
+:::think
+How hard does the seat push?
+
+```formula
+lhs: N
+answer: m * (g + a)
+vars: [m, g, a]
+catch:
+  - answer: m * a
+    say: That push would speed her up, with nothing left over to hold her up against gravity.
+  - answer: m * g
+    say: That holds her up and no more. She has to speed up along with the vehicle.
+  - answer: m * (g - a)
+    say: Try it as the vehicle starts to climb. Should the seat push harder than before, or less?
+```
+
+---
+
+With up as positive the second law reads $N - mg = ma$, so
 
 $$N = m\,(g + a)$$
+:::
 
-and it's doing two jobs at once. The $mg$ part holds up her weight, and the $ma$ part accelerates her. This push is her apparent weight, and $N/(m g_0)$ is again the g-load. Now put her in free fall. She and the vehicle both accelerate at $g$ downward, so $a = -g$ and $N = 0$. The seat has nothing left to do, and she feels weightless, with gravity exactly as strong as before.
+So the seat is doing two jobs at once. The $mg$ part holds up her weight, and the $ma$ part accelerates her. This push is her apparent weight, and $N/(m g_0)$ is again the g-load. Now put her in free fall. She and the vehicle both accelerate at $g$ downward, so $a = -g$ and $N = 0$. The seat has nothing left to do, and she feels weightless, with gravity exactly as strong as before.
 
 ::figure[The forces on a seated astronaut. Accelerating upward, the seat pushes harder than her weight; in free fall it does not push at all, although gravity is unchanged.]{src="figures/newtons-laws-seat.svg" alt="Two free-body diagrams of a seated astronaut. Left, in a vehicle accelerating upward: the seat pushes up with N equal to m times g plus a, longer than the weight m g pulling down. Right, in free fall: only the weight m g acts, the seat force is zero, and the astronaut and vehicle fall together."}
 
@@ -171,13 +340,13 @@ The crew would be pressed into their seats with more than five times their own w
 :::
 
 :::think
-The figure shows about 5.6 g at 100% burned, and yet the thrust-to-weight ratio at liftoff was only 1.41. Same engines, same rocket. What changed? And what does that tell you about how far a good design needs to be able to throttle?
+Suppose the engines couldn't be throttled at all: full thrust from the pad to burnout. The vehicle goes from 549 t to 138 t on the way, and the crew isn't to feel more than $3\,g$. What would the thrust-to-weight ratio have to be at liftoff, and would you build it?
 
 ---
 
-Only the mass changed. It fell from 549 t to 138 t, a factor of four, so $F/W$ and the g-load went up by the same factor of four.
+The load is highest at the end, where it's the thrust over the weight of 138 t, and that may be 3 at most. At liftoff the thrust is the same and the vehicle weighs four times as much. So the ratio on the pad would be a quarter of 3, about 0.75, and a rocket like that never leaves.
 
-So a designer has three ways out, and none is free. Accept a heavy structure and a crew rated for more than 5 g. Or accept a low thrust-to-weight ratio at liftoff, with the slow, wasteful climb that brings. Or build engines that can be throttled well down late in the burn. The Merlin throttles to about 40%, and a stage whose engines only run at full thrust runs straight into this problem. The same trade comes back in [throttling, gimbaling and restarts](lesson:throttling-gimbaling).
+No fixed thrust can do both jobs for a stage that gets four times lighter. Starting at 1.2 instead of 1.41 doesn't rescue it, because you'd still end at 4.8 g, and you'd have a slow, wasteful climb as well. So a designer has two ways out, and neither is free. Accept a heavy structure, and a crew rated for more than 5 g. Or build engines that can be throttled well down late in the burn, or shut down one by one. The Merlin throttles to about 40%. The same trade comes back in [throttling, gimbaling and restarts](lesson:throttling-gimbaling).
 :::
 
 ```problem
@@ -186,9 +355,13 @@ type: expression
 level: 2
 vars: {m: [50, 120], g: [9, 10], a: [0, 50]}
 prompt: |
-  An astronaut of mass `m` is in a vehicle accelerating straight upward at `a` (relative to the ground), where the local gravitational acceleration is `g`. Write the force `N` that the seat applies to the astronaut.
+  An astronaut of mass $m$ is in a vehicle accelerating straight upward at $a$ (relative to the ground), where the local gravitational acceleration is $g$. Write the force $N$ that the seat applies to the astronaut.
 answer: m * (g + a)
 answerTex: m\,(g + a)
+lhs: N
+catch:
+  - {answer: m * a, say: "That's what it takes to speed her up. The seat also holds her up against gravity."}
+  - {answer: m * (g - a), say: "Check the direction. The vehicle is accelerating upward, so the seat pushes harder than her weight."}
 hint: Take upward as positive. The net upward force on the astronaut is the seat force minus the weight.
 solution: |
   Two forces act on the astronaut: the seat pushes up with $N$ and gravity pulls down with $mg$. Take upward as positive and write the second law:
@@ -264,19 +437,146 @@ solution: |
   An accelerometer measures the non-gravitational force per unit mass, the proper acceleration. In free fall that's zero, so it reads about $0\,g$. Not quite zero: a small residual is left over, partly from the thin air drag at that altitude, and partly because only the station's center of mass is in exactly free fall, so an instrument a few meters from it feels a slight tidal pull.
 ```
 
+```problem
+id: when-to-throttle
+level: 3
+params:
+  m0: {range: [450, 580], step: 10}
+  tw: {range: [1.3, 1.5], step: 0.05}
+  ve: {range: [2800, 3100], step: 50}
+  n: {choice: [3, 3.5, 4]}
+  mf: {range: [110, 150], step: 5}
+  N: {choice: [5, 7, 9]}
+  pct: {choice: [55, 60, 65, 70]}
+derived:
+  F: round(tw * m0 * 9.807, -2)
+  mdot: round(F * 1000 / ve, -1)
+  mx: F / (n * 9.807)
+  t: (m0 - mx) * 1000 / mdot
+  tb: (m0 - mf) * 1000 / mdot
+  nend: F / (mf * 9.807)
+  Fmax: n * mf * 9.807
+  each: F / N
+  low: each * pct / 100
+  x: Fmax / low
+  k: floor(x)
+require:
+  - tb - t > 8
+  - x - k > 0.08
+  - x - k < 0.92
+  - k < N
+  - k >= 2
+prompt: |
+  A first stage flies straight up at full thrust $F$, starting from a mass $m_0$ and using propellant at a steady rate $\dot m$. The people aboard mustn't feel more than $n$ times $g_0$. Leave out the drag.
+steps:
+  - ask: |
+      How long after ignition does the load reach that limit?
+    lhs: t
+    answer: (m0 - F / (n * g0)) / mdot
+    vars: {F: [6, 8], m0: [5, 6], n: [2, 4], g0: [1, 2], mdot: [0.1, 0.5]}
+    symbols: {m0: m_0, g0: g_0, mdot: \dot m}
+    catch:
+      - {answer: F / (n * g0), say: "That's the mass at the moment you're after. How long does it take to get down to it?"}
+      - {answer: F / (n * g0 * mdot), say: "That's how long it takes to burn off that much mass. It's the mass that's left, though, not the mass that's gone."}
+      - {answer: (m0 - F / n) / mdot, say: "Check the units inside the bracket. You're taking a force from a mass."}
+    hints:
+      - What is the vehicle's mass when the load is exactly $n$?
+      - The mass at time $t$ is $m_0 - \dot m t$.
+    solution: |
+      What the crew feels is the thrust per unit of present mass, $F/(m g_0)$. It reaches $n$ when the mass has come down to $m = F/(n g_0)$. The mass at time $t$ is $m_0 - \dot m t$, so set the two equal and solve for the time:
+
+      $$m_0 - \dot m t = \frac{F}{n g_0} \qquad\Longrightarrow\qquad t = \frac{1}{\dot m}\left(m_0 - \frac{F}{n g_0}\right)$$
+  - ask: |
+      The stage and everything on it have a mass of ${{m0}}\,\text{t}$ at ignition. The thrust is ${{F}}\,\text{kN}$, the flow is ${{mdot}}\,\text{kg/s}$, and the limit is ${{n}}\,g_0$. When must the engines start to throttle down? Use $g_0 = 9.807\,\text{m/s}^2$.
+    answer: t
+    unit: s
+    solution: |
+      The limit is reached at a mass of ${{F}}/({{n}} \times 9.807) \approx {{mx:4}}\,\text{t}$, and the propellant burned by then is the difference:
+
+      $$t = \frac{({{m0}} - {{mx:4}}) \times 1{,}000}{ {{mdot}} } \approx {{t:3}}\,\text{s}$$
+  - ask: |
+      The stage has ${{N}}$ engines that share the thrust equally, and each can be throttled down to ${{pct}}\%$ of its full thrust and no lower. When the propellant runs out the vehicle's mass is ${{mf}}\,\text{t}$. How many engines, at most, can still be running then?
+    answer: k
+    unit: engines
+    abs: 0.4
+    hints:
+      - How much thrust is allowed at the end, and how little can one engine give?
+    solution: |
+      At the end the thrust may be no more than
+
+      $$F = n\,m\,g_0 = {{n}} \times {{mf}} \times 9.807 \approx {{Fmax:4}}\,\text{kN}$$
+
+      One engine at full thrust gives ${{F}}/{{N}} \approx {{each:4}}\,\text{kN}$, and throttled right down it still gives ${{pct}}\%$ of that, ${{low:4}}\,\text{kN}$. So
+
+      $$\frac{ {{Fmax:4}} }{ {{low:4}} } \approx {{x:3}}$$
+
+      and ${{k}}$ engines can be running, with the others shut down before then. Left alone at full thrust, the stage would have ended at ${{nend:2}}\,g_0$. The Saturn V's first stage shut its center engine down early for the same reason.
+```
+
+```problem
+id: propellant-afloat
+type: self
+level: 2
+prompt: |
+  The upper stage of a rocket has been coasting in orbit for an hour, and it's time to light its engine again. The plan is to fire four small thrusters first, $400\,\text{N}$ in all, pushing the $20\,\text{t}$ stage forward. A colleague wants to leave that out: "Gravity up there is still 90% of what it is on the ground. The liquid is at the bottom of the tank already."
+
+  Write the reply. Say where the liquid is and why, what the thrusters do for it, and how long they'd have to push if the liquid has $4\,\text{m}$ to go to reach the outlet at the bottom.
+rubric:
+  - Gravity is indeed about 90%, but the tank and the liquid fall together, so nothing presses the liquid against the bottom, and it can be anywhere in the tank
+  - The thrusters push on the tank and not on the liquid, so the tank accelerates and its bottom comes up to meet the liquid (seen from inside, the liquid falls toward the bottom)
+  - The acceleration is 400 N / 20,000 kg = 0.02 m/s², which takes $\sqrt{2 \times 4/0.02} = 20$ s to cover 4 m
+  - (Bonus) Without this the pumps could swallow gas and the engine might not start, or might be wrecked
+solution: |
+  Your 90% is right, but it doesn't put the liquid at the bottom. On the pad the liquid sits there because the tank is held up and the liquid isn't: gravity pulls it down onto a floor that doesn't give way. In orbit nothing holds the tank up. The tank and the liquid are falling together with the same acceleration, so neither presses on the other, and an accelerometer on the stage would read zero. The liquid may be anywhere, with bubbles of gas in it, and there may well be gas at the outlet. If the pumps get gas instead of liquid, the engine may not start, or it may destroy itself.
+
+  Now fire the thrusters. They push on the stage and not on the liquid. The stage accelerates at
+
+  $$a = \frac{400\,\text{N}}{20{,}000\,\text{kg}} = 0.02\,\text{m/s}^2$$
+
+  while the liquid carries on as it was, so the bottom of the tank comes up to meet it. If you were sitting in the tank, an accelerating frame, you'd say the liquid falls to the bottom at $0.02\,\text{m/s}^2$, as if there were a very weak gravity. Either way the time is the same:
+
+  $$t = \sqrt{\frac{2 \times 4}{0.02}} = 20\,\text{s}$$
+
+  I'd push for longer than that, because the liquid will splash when it arrives and needs time to settle, and I'd keep pushing until the main engine takes over. The third stage of the Saturn V did this with small thrusters before it relit its engine for the Moon.
+```
+
 ## Along the path and across it
 
 So far the rocket has pointed straight up, but away from the pad it doesn't stay that way for long. It leans over and follows a curved path, climbing at some flight-path angle $\gamma$ above the horizon.
 
-The natural axes are along the velocity and across it, because the thrust and the drag both lie along the path. The weight is the awkward one, since it still points straight down. How much of it acts along the path? The path is tilted at $\gamma$ to the horizontal, so the weight makes an angle $90^\circ - \gamma$ with the backward direction along the path. Its component along the path, acting backward, is therefore $W\cos(90^\circ - \gamma) = W\sin\gamma$. The rest of it, $W\cos\gamma$, acts across the path and bends the trajectory toward the ground.
+The natural axes are along the velocity and across it, because the thrust and the drag both lie along the path. The weight is the awkward one, since it still points straight down, and only part of it acts along the path.
 
-Put in the thrust along the path and a drag $D$ against it, and the second law gives one equation for each axis:
+:::think
+The thrust $F$ acts forward along the path and the drag $D$ backward. The path is tilted up at $\gamma$ from the horizontal. Write the rocket's acceleration along its path.
+
+```formula
+lhs: a_{\parallel}
+answer: (F - D) / m - g * sin(gamma)
+vars: [F, D, m, g, gamma]
+symbols: {gamma: \gamma}
+catch:
+  - answer: (F - D) / m - g * cos(gamma)
+    say: Try it for a rocket going straight up, at 90 degrees. Gravity should then take its full share.
+  - answer: (F - D) / m
+    say: That's right for level flight. What does gravity do when the path is tilted up?
+  - answer: (F - D) / m - g
+    say: That's a rocket going straight up. This one is leaning over.
+```
+
+---
+
+The path is tilted at $\gamma$ to the horizontal, so the weight, which points straight down, makes an angle $90^\circ - \gamma$ with the backward direction along the path. Its component along the path, acting backward, is therefore $W\cos(90^\circ - \gamma) = W\sin\gamma$. Add up the three forces along the path and the second law says
+
+$$m\,a_{\parallel} = F - D - mg\sin\gamma \qquad\Longrightarrow\qquad a_{\parallel} = \frac{F - D}{m} - g\sin\gamma$$
+:::
+
+The rest of the weight, $W\cos\gamma$, acts across the path and bends the trajectory toward the ground. So there's one equation for each axis:
 
 $$m\,a_{\parallel} = F - D - mg\sin\gamma \qquad\qquad m\,a_{\perp} = mg\cos\gamma \;\text{(toward the ground)}$$
 
 Try the two ends. At $\gamma = 90^\circ$, straight up, $\sin\gamma = 1$ and $\cos\gamma = 0$, so we're back to $a = F/m - g$ with no sideways acceleration at all. At $\gamma = 0$, flying level, gravity no longer slows the vehicle along its path, and all of it goes into turning the path downward. So a rocket that has leaned over loses less of its speed to gravity.
 
-There's more in that second equation than it looks. Hold the thrust along the velocity and leave gravity to do the turning, and the vehicle curves over by itself, with no steering needed. That maneuver is the **gravity turn**, and it gets its own lesson, [ascent trajectories and the gravity turn](lesson:ascent-trajectories).
+There's more in that second equation, $m\,a_{\perp} = mg\cos\gamma$, than it looks. Hold the thrust along the velocity and leave gravity to do the turning, and the vehicle curves over by itself, with no steering needed. That maneuver is the **gravity turn**, and it gets its own lesson, [ascent trajectories and the gravity turn](lesson:ascent-trajectories).
 
 Set the flight-path angle in the figure above to 30° and see how the accelerations along and across the path change.
 
@@ -304,6 +604,41 @@ solution: |
   $$a_\parallel = \frac{ {{F}} - {{D}} }{ {{m}} } - {{grav:4}} \approx {{aa:3}}\,\text{m/s}^2$$
 
   With the mass in metric tons and the force in kN, the first term comes out in m/s² directly. Notice how much the tilt helps: at $90^\circ$ the same stage would lose the full 9.81 m/s² to gravity, instead of {{grav:3}} m/s².
+```
+
+```problem
+id: axis-accelerometer
+level: 3
+params:
+  n: {range: [1.6, 3.2], step: 0.1}
+  dt: {range: [10, 30], step: 2}
+  gam: {choice: [25, 30, 35, 55, 60, 65]}
+derived:
+  felt: n * 9.807
+  back: 9.807 * sind(gam)
+  a: felt - back
+  dv: a * dt
+  naive: felt * dt
+  up: (n - 1) * 9.807 * dt
+prompt: |
+  An accelerometer is bolted into a rocket so that it measures along the rocket's axis. For ${{dt}}\,\text{s}$ of the ascent its reading averages ${{n:.1f}}\,g_0$. All that time the rocket is climbing at close to ${{gam}}^\circ$ above the horizontal, with its nose pointed along its path.
+
+  How much speed did it gain in those ${{dt}}\,\text{s}$? Use $g_0 = g = 9.807\,\text{m/s}^2$.
+answer: dv
+unit: m/s
+hints:
+  - What would this instrument read if the rocket were standing on its tail on the pad, gaining no speed at all?
+  - It measures the push of everything except gravity. So which force has to be put in by hand, and how much of it acts along the path?
+solution: |
+  An accelerometer doesn't measure the acceleration we want. It measures the non-gravitational force per unit mass, here the thrust less the drag:
+
+  $$\frac{F - D}{m} = {{n:.1f}} \times 9.807 \approx {{felt:4}}\,\text{m/s}^2$$
+
+  Gravity never shows up in it, so we have to take it off ourselves, and only the part that acts along the path:
+
+  $$a_\parallel = \frac{F - D}{m} - g\sin\gamma = {{felt:4}} - 9.807 \times \sin {{gam}}^\circ \approx {{a:4}}\,\text{m/s}^2$$
+
+  Over ${{dt}}\,\text{s}$ that's ${{a:4}} \times {{dt}} \approx {{dv:3}}\,\text{m/s}$. Multiply the reading by the time and you'd have claimed ${{naive:3}}\,\text{m/s}$. Take off a whole $g$, as if it were going straight up, and you'd have said ${{up:3}}\,\text{m/s}$. A rocket's navigation computer makes this correction many times a second, and for that it has to know which way it's pointing.
 ```
 
 :::recap

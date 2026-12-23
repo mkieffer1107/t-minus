@@ -1,20 +1,29 @@
 ---
 id: atmosphere
 title: The Atmosphere
-summary: Why the air thins out exponentially as you climb, the one length that sets how fast, and where people have agreed to say space begins.
-minutes: 32
+summary: Why the air thins out as you climb, the one length that sets how fast, and where people have agreed to say space begins.
+minutes: 95
 prereqs:
   - fluids
   - thermo-gases
   - first-order-odes
 exercises:
   - fluids
-  - first-order-odes
+  - thermo-gases
+  - work-energy
 objectives:
   - Derive the exponential atmosphere from hydrostatic balance and the ideal gas law
   - Use the scale height to estimate pressure and density at altitude, and judge how far to trust the estimate
   - Describe the layers of the standard atmosphere and what the standard atmosphere is used for
   - Explain what the Kármán line does and does not mean
+practice:
+  - finish-the-altimeter
+  - fairing-vents
+  - balloon-morning
+  - coast-to-altitude
+  - lost-hatch
+  - venus-balloon
+  - three-sentences
 terms:
   - scale-height
   - standard-atmosphere
@@ -39,13 +48,33 @@ Take a column of still air standing on the ground, and pick out of it a thin hor
 
 ::figure[A thin slab cut from a column of still air. Three forces act on it: the air below pushes up, the air above pushes down, and the slab's own weight pulls down. The push from below must be the larger by exactly the weight.]{src="figures/atmosphere-slab-balance.svg" alt="A vertical column of air standing on the ground, with a thin slab at height h picked out and enlarged. On the enlarged slab the pressure of the air below pushes up with p(h) times A, the pressure of the air above pushes down with p(h+dh) times A, and the slab's weight rho g A dh acts downward."}
 
-Now let's put in the three forces. The air below pushes up with $p(h)\,A$. The air above pushes down with $p(h+dh)\,A$. And the slab's weight is its density times its volume times $g$, which is $\rho\,g\,A\,dh$. The upward force minus the two downward ones has to come to zero:
+Now let's put in the three forces. The air below pushes up with $p(h)\,A$. The air above pushes down with $p(h+dh)\,A$. And the slab's weight is its density times its volume times $g$, which is $\rho\,g\,A\,dh$.
+
+:::think
+Make the three forces balance. Call the change in pressure from the bottom of the slab to the top $dp$, so $dp = p(h+dh) - p(h)$, and find how fast the pressure changes with height.
+
+```formula
+lhs: \frac{dp}{dh}
+answer: -rho * g
+vars: [rho, g, A]
+symbols: {rho: \rho}
+catch:
+  - answer: rho * g
+    say: Check the sign against what we said before we wrote anything down. Which way does the pressure go as you climb?
+  - answer: -rho * g * A
+    say: The area is in all three forces. What happens to it?
+```
+
+---
+
+The upward force minus the two downward ones has to come to zero:
 
 $$p(h)\,A - p(h+dh)\,A - \rho\,g\,A\,dh = 0$$
 
-The difference $p(h+dh) - p(h)$ is the change in pressure from the bottom of the slab to the top, and we call it $dp$. The first two terms together are then $-A\,dp$, so the equation says $-A\,dp = \rho\,g\,A\,dh$. Divide both sides by $A\,dh$ and move the minus sign across:
+The first two terms together are $-A\,dp$, so the equation says $-A\,dp = \rho\,g\,A\,dh$. Divide both sides by $A\,dh$ and move the minus sign across:
 
 $$\frac{dp}{dh} = -\rho\,g$$
+:::
 
 That's our guess in symbols. The minus sign says the pressure falls as we climb, and the $\rho$ says it falls faster where the air is denser.
 
@@ -65,16 +94,27 @@ $$\frac{dp}{dh} = -\frac{g}{RT}\,p$$
 
 Look at what kind of equation this has become. The rate at which the pressure falls is proportional to the pressure itself. We've met that shape before, in [first-order ODEs](lesson:first-order-odes), where the excess temperature $y$ of a cooling part died away at a rate proportional to itself:
 
-$$\frac{dy}{dt} = -\frac{y}{\tau} \quad\text{with the solution}\quad y = y_0\,e^{-t/\tau}$$
-
-Ours has the height $h$ where that one had the time $t$, and the pressure $p$ where it had $y$.
+$$\frac{dy}{dt} = -\frac{y}{\tau}$$
 
 :::think
-Suppose the temperature $T$ is the same at every altitude, so that $g/(RT)$ is a constant. What is $p(h)$, and which combination of symbols plays the part that the time constant $\tau$ played?
+Suppose the temperature $T$ is the same at every altitude, so that $g/(RT)$ is a constant, and call the pressure at the ground $p_0$. Solve for the pressure at height $h$. While you're at it, which combination of symbols plays the part that the time constant $\tau$ played?
+
+```formula
+lhs: p
+answer: p0 * exp(-g * h / (R * T))
+vars: [p0, g, h, R, T]
+catch:
+  - answer: p0 * exp(g * h / (R * T))
+    say: This one grows as you climb. Look at the sign in the equation again.
+  - answer: p0 * exp(-R * T * h / g)
+    say: The exponent has to be a pure number. Check its units.
+  - answer: p0 * (1 - g * h / (R * T))
+    say: That's a straight line, so it takes away the same amount with every meter. Here the slope gets smaller as the pressure does.
+```
 
 ---
 
-Compare the two equations term by term. Where the cooling part had $1/\tau$, we have $g/(RT)$. So the thing that stands in for $\tau$ is the upside-down of that, and we'll give it a name:
+Compare the two equations term by term. Ours has the height $h$ where that one had the time $t$, and the pressure $p$ where it had $y$. Where the cooling part had $1/\tau$, we have $g/(RT)$. So the thing that stands in for $\tau$ is the upside-down of that, and we'll give it a name:
 
 $$H = \frac{RT}{g}$$
 
@@ -151,9 +191,13 @@ id: isothermal-expression
 type: expression
 level: 2
 vars: {p0: [50000, 200000], g: [3, 12], h: [1000, 20000], R: [180, 300], T: [150, 300]}
+lhs: p
 prompt: |
-  Write the pressure at altitude `h` in an isothermal atmosphere, in terms of the surface pressure `p0`, gravity `g`, the specific gas constant `R` and the temperature `T`. (Don't use the symbol $H$.)
+  Write the pressure at altitude $h$ in an isothermal atmosphere, in terms of the surface pressure $p_0$, gravity $g$, the specific gas constant $R$ and the temperature $T$.
 answer: p0 * exp(-g * h / (R * T))
+catch:
+  - {answer: p0 * exp(g * h / (R * T)), say: "This one grows with height."}
+  - {answer: p0 * exp(-R * T * h / g), say: "The exponent has to be a pure number. Which way up does the scale height go?"}
 answerTex: p_0\,e^{-gh/(RT)}
 hints:
   - Start from $dp/dh = -\rho g$ and replace $\rho$ using $p = \rho R T$.
@@ -164,6 +208,107 @@ solution: |
   $$p = p_0\,e^{-h/H} = p_0\,e^{-gh/(RT)}$$
 
   It's worth checking the exponent. $gh$ is an energy per kilogram, and so is $RT$, so their ratio is a pure number, which is what an exponent has to be.
+```
+
+```problem
+id: finish-the-altimeter
+level: 1
+params:
+  pp: {range: [84, 88], step: 0.5}
+  pt: {range: [48, 68], step: 0.5}
+  T: {range: [268, 282], step: 1}
+derived:
+  H: 287 * T / 9.81
+  rat: pp / pt
+  L: ln(rat)
+  h: H * L
+  hs: h * 288 / T
+prompt: |
+  This one is half done, and you finish it.
+
+  An amateur rocket carries a small pressure sensor, and the flight computer turns its readings into a height. On the pad, in high desert, the sensor read ${{pp}}\,\text{kPa}$. At the top of the flight it read ${{pt}}\,\text{kPa}$. The air in between averaged ${{T}}\,\text{K}$. How far above the pad did the rocket get?
+
+  **First,** the scale height of this air:
+
+  $$H = \frac{RT}{g} = \frac{287 \times {{T}} }{9.81} \approx {{H:int}}\,\text{m}$$
+
+  **Second,** climbing a height $h$ multiplies the pressure by $e^{-h/H}$ wherever the climb starts, so the pad can stand in for sea level:
+
+  $$ {{pt}} = {{pp}}\,e^{-h/H}$$
+
+  **Third,** get $h$ out of the exponent.
+answer: h
+unit: m
+hints:
+  - Divide by the pressure on the pad, then take the logarithm of both sides.
+solution: |
+  Divide by the pad's pressure and take the logarithm. That gives $\ln({{pt}}/{{pp}}) = -h/H$, and turning the fraction over gets rid of the minus sign:
+
+  $$h = H \ln\frac{ {{pp}} }{ {{pt}} } = {{H:int}} \times \ln\frac{ {{pp}} }{ {{pt}} } \approx {{h:int}}\,\text{m}$$
+
+  Sea-level pressure isn't in it anywhere. The temperature is, though, because it set $H$. A flight computer that takes the air to be at the standard $288\,\text{K}$ would report ${{hs:int}}\,\text{m}$ for the same two readings, so a height from a pressure sensor is only as good as somebody's thermometer.
+```
+
+```problem
+id: fairing-vents
+level: 2
+cases:
+  - {h: 2, p: 79.5, T: 275}
+  - {h: 3, p: 70.1, T: 269}
+  - {h: 4, p: 61.6, T: 262}
+  - {h: 5, p: 54, T: 256}
+params:
+  v: {range: [240, 440], step: 10}
+  lim: {choice: [2.4, 2.6, 2.8, 3]}
+derived:
+  rate: p * 9.81 * v / (287 * T)
+  vmax: lim * 287 * T / (9.81 * p)
+  near: abs(vmax / v - 1)
+  acc: v^2 / (2000 * h)
+require: [near > 0.04, acc < 20]
+prompt: |
+  A satellite rides to orbit under a fairing, in air that was at sea-level pressure when the doors were closed. As the rocket climbs, that air has to get out through vents, and satellite builders put a limit on how fast the pressure around their hardware may drop. So the first thing to find is how fast the pressure drops outside.
+steps:
+  - ask: |
+      The rocket is climbing straight up at speed $v$, through air at pressure $p$ and temperature $T$. How fast is the pressure outside it changing? Start from the balance of a slab, $dp/dh = -\rho g$, and leave the density out of your answer, because nobody measures it.
+    lhs: \frac{dp}{dt}
+    answer: -p * g * v / (R * T)
+    vars: [p, g, v, R, T]
+    catch:
+      - {answer: p * g * v / (R * T), say: "The size is right. Is the pressure going up or down?"}
+      - {answer: -p * g / (R * T), say: "That's the change for each meter climbed. You want it for each second."}
+      - {answer: -p * R * T * v / g, say: "Check the units. The gas law is upside down somewhere."}
+    hints:
+      - In a second the rocket climbs $v$ meters, so $dp/dt = (dp/dh)\,v$.
+      - The gas law $p = \rho RT$ gets rid of the density.
+    solution: |
+      Each second the rocket climbs $v$ meters, and each meter changes the pressure by $-\rho g$:
+
+      $$\frac{dp}{dt} = \frac{dp}{dh}\,\frac{dh}{dt} = -\rho g v$$
+
+      The gas law gives the density as $\rho = p/(RT)$, so
+
+      $$\frac{dp}{dt} = -\frac{p\,g\,v}{RT}$$
+  - ask: |
+      A small launcher with solid-fueled stages passes ${{h}}\,\text{km}$ at ${{v}}\,\text{m/s}$. The air there is at ${{p}}\,\text{kPa}$ and ${{T}}\,\text{K}$. How many kilopascals does the outside pressure lose each second? Give it as a positive number, with $R = 287\,\text{J/(kg·K)}$ and $g = 9.81\,\text{m/s}^2$.
+    answer: rate
+    unit: kPa/s
+    solution: |
+      Leave the pressure in kilopascals and the answer comes out in kilopascals per second:
+
+      $$\frac{ {{p}} \times 9.81 \times {{v}} }{287 \times {{T}} } \approx {{rate:3}}\,\text{kPa/s}$$
+  - ask: |
+      The satellite's builder accepts at most ${{lim}}\,\text{kPa}$ per second. If the vents are so generous that the inside always keeps up with the outside, what's the fastest the rocket may be climbing as it passes ${{h}}\,\text{km}$?
+    answer: vmax
+    unit: m/s
+    hints:
+      - The rate is proportional to $v$, and nothing else in it can be chosen.
+    solution: |
+      Set the rate equal to the limit and solve for the speed:
+
+      $$v = \frac{ {{lim}} \times 287 \times {{T}} }{ {{p}} \times 9.81} \approx {{vmax:3}}\,\text{m/s}$$
+
+      The plan was ${{v}}\,\text{m/s}$. If that's faster, there are two ways out. The rocket can fly this stretch more slowly, or the vents can be made smaller, so that the inside lags behind and empties more gently. The second one leaves extra pressure inside the fairing, pushing outward on its walls, and somebody has to check that they can take it.
 ```
 
 ```problem
@@ -214,18 +359,14 @@ For quick estimates take $H \approx 7\,\text{km}$. Pressure then falls by a fact
 - $e$ every 7 km,
 - 2 every 5 km ($7\ln 2$),
 - 10 every 16 km ($7\ln 10$).
-
-Because the pressure is the weight of the air above, the same numbers give the fraction of the atmosphere still overhead.
 :::
 
-The last line of the rule is the sentence I asked you to hold on to. It turns $p = p_0\,e^{-h/H}$ from a statement about pressure into a statement about where the air is.
-
 :::think
-At what altitude is half of the atmosphere's mass below us? Use the 7-kilometer rule.
+At what altitude is half of the atmosphere's mass below us? The rule is about pressure and the question is about mass, so say what lets you use the one for the other.
 
 ---
 
-The pressure at any height is the weight of the air still above. If half the mass is below us, half is still above, so the pressure has halved:
+It's the sentence I asked you to hold on to: the pressure at any height is the weight of the air still above, per square meter. So $p = p_0\,e^{-h/H}$ also tells us where the air is. If half the mass is below us, half is still above, so the pressure has halved:
 
 $$\begin{aligned} e^{-h/H} &= \tfrac12 \\ h &= H\ln 2 = 7 \times 0.693 \approx 4.9\,\text{km} \end{aligned}$$
 
@@ -272,6 +413,93 @@ solution: |
 ```
 
 ```problem
+id: lost-hatch
+level: 3
+params:
+  h: {range: [10, 16], step: 1}
+  pin: {range: [36, 66], step: 2}
+  b: {range: [0.4, 0.6], step: 0.1}
+  F: {range: [1.6, 3.2], step: 0.2}
+  v: {range: [450, 650], step: 25}
+derived:
+  A: b * 0.5
+  out: 101.3 * exp(-h / 7)
+  dp: pin - out
+  load: dp * A
+  hold: 4 * F
+  margin: hold - load
+  win: abs(margin)
+require: [win > 0.7, load > 3]
+prompt: |
+  A small launcher lost a hatch from the side of its instrument bay while it was passing ${{h}}\,\text{km}$ at ${{v}}\,\text{m/s}$. The bay is supposed to vent as the rocket climbs, but the last reading from the sensor inside it was ${{pin}}\,\text{kPa}$. The hatch measured ${{b}}\,\text{m}$ by $0.5\,\text{m}$, and four latches held it shut, each of them good for ${{F}}\,\text{kN}$.
+
+  Could the trapped air have pushed it off without any other help? Answer with the strength the latches had to spare, in kilonewtons, and make it negative if the air was enough. Take the outside of the hatch to be at the pressure of still air at that height, from the 7-kilometer rule.
+answer: margin
+unit: kN
+abs: 0.3
+hints:
+  - The air inside pushes out and the air outside pushes in. What's the pressure outside, at that height?
+  - A pressure difference times an area is a force, as in [the fluids lesson](lesson:fluids).
+solution: |
+  The hatch feels both airs, the one inside pushing it out and the one outside pushing it in, so we need the difference. Outside, at ${{h}}\,\text{km}$, the rule gives
+
+  $$p = 101.3 \times e^{-{{h}}/7} \approx {{out:3}}\,\text{kPa}$$
+
+  and the bay was still at ${{pin}}\,\text{kPa}$. The hatch has an area of ${{b}} \times 0.5 = {{A}}\,\text{m}^2$, and kilopascals times square meters are kilonewtons:
+
+  $$({{pin}} - {{out:3}}) \times {{A}} \approx {{load:3}}\,\text{kN}$$
+
+  Four latches hold $4 \times {{F}} = {{hold}}\,\text{kN}$ if they share the load evenly, so they had about ${{margin:.1f}}\,\text{kN}$ to spare. A negative number means the trapped air was enough, and I'd look at the vents before anything else. A positive one means something else helped, or that the latches weren't sharing evenly, and I'd ask for a pull test of one of them.
+
+  The speed of the climb doesn't come into it, except that a faster rocket gives a slow vent less time.
+```
+
+```problem
+id: venus-balloon
+level: 3
+cases:
+  - {p: 1, T: 346}
+  - {p: 0.9, T: 340}
+  - {p: 0.8, T: 332}
+  - {p: 0.7, T: 322}
+  - {p: 0.6, T: 311}
+  - {p: 0.5, T: 299}
+params:
+  w: {range: [60, 100], step: 10}
+derived:
+  R: Ru / 0.0435
+  Tm: (735 + T) / 2
+  H: R * Tm / 8.87 / 1000
+  rat: 92 / p
+  h: H * ln(rat)
+prompt: |
+  A balloon is going to carry instruments through the clouds of Venus, hanging at the level where the pressure is ${{p}}\,\text{bar}$ and the air is at about ${{T}}\,\text{K}$. The probes that reached the surface found $92\,\text{bar}$ and $735\,\text{K}$ there. The wind at the balloon's level blows at about ${{w}}\,\text{m/s}$. Venus's air is nearly all carbon dioxide, with a mean molar mass of $43.5\,\text{g/mol}$, and gravity is $8.87\,\text{m/s}^2$.
+
+  Roughly how high above the ground will the balloon hang?
+answer: h
+unit: km
+tolerance: 0.1
+hints:
+  - You know the pressure at both ends of the climb. What sets how much climb it takes to get from one to the other?
+  - "The specific gas constant is $R_u/\\mathcal{M}$, with $R_u = 8.314\\,\\text{J/(mol·K)}$, as in [the lesson on gases](lesson:thermo-gases)."
+  - The air is much hotter at the bottom than at the balloon. Choose one temperature that's fair to the whole climb.
+solution: |
+  We know the pressure at the bottom and at the top, and we want the climb between them, so we need this atmosphere's scale height. For that we need its gas constant, which comes from the molar mass:
+
+  $$R = \frac{8.314}{0.0435} \approx {{R:4}}\,\text{J/(kg·K)}$$
+
+  Which temperature? The surface's would make $H$ too big and the balloon's would make it too small. The climb goes through everything in between, so take the middle, ${{Tm}}\,\text{K}$:
+
+  $$H = \frac{RT}{g} = \frac{ {{R:4}} \times {{Tm}} }{8.87} \approx {{H:3}}\,\text{km}$$
+
+  Now the climb:
+
+  $$h = H\ln\frac{p_0}{p} = {{H:3}} \times \ln\frac{92}{ {{p}} } \approx {{h:3}}\,\text{km}$$
+
+  The probes found the one-bar level at about $50\,\text{km}$, so one well-chosen temperature gets within a few kilometers, on a planet where the temperature halves on the way up. The wind matters to where the balloon goes, and has nothing to say about how high it hangs.
+```
+
+```problem
 id: fraction-below
 level: 2
 params:
@@ -309,7 +537,32 @@ We built the exponential on a constant temperature that the real atmosphere does
 
 Compare the second and third columns. For pressure, $p = p_0\,e^{-h/H}$ with $H = 7\,\text{km}$ stays within about 20% of the truth while the pressure itself falls through five orders of magnitude. I think that's very good for something you can work out in your head.
 
-Density is another matter. Compare the third column with the fourth, and the rule reads low at every altitude, by as much as 30%. Why should the same exponential do well for pressure and badly for density? The gas law, $\rho = p/(RT)$, has the answer. The air up there is colder than the air at the ground, and at a given pressure colder air packs more kilograms into each cubic meter. The exponential knows nothing about that. But we do, and we can put it back in.
+Density is another matter. Compare the third column with the fourth, and the rule reads low at every altitude, by as much as 30%. Why should the same exponential do well for pressure and badly for density?
+
+:::think
+The gas law, $p = \rho RT$, holds at the ground, where the values are $p_0$, $\rho_0$ and $T_0$, and it holds at altitude, where they're $p$, $\rho$ and $T$. Use it in both places to find the density ratio. Then try it on the 12 km row, where the air is at $217\,\text{K}$ and the ground is at $288\,\text{K}$.
+
+```formula
+lhs: \frac{\rho}{\rho_0}
+answer: (p / p0) * (T0 / T)
+vars: [p, p0, T, T0]
+catch:
+  - answer: (p / p0) * (T / T0)
+    say: Check it with cold air. At the same pressure, does it have more kilograms in each cubic meter, or fewer?
+  - answer: p / p0
+    say: That's what the exponential assumes, and it's true only if the two temperatures are the same.
+```
+
+---
+
+Write the law once for each place and divide one by the other. $R$ is the same air's in both, so it cancels:
+
+$$\frac{p}{p_0} = \frac{\rho}{\rho_0}\,\frac{T}{T_0} \quad\Longrightarrow\quad \frac{\rho}{\rho_0} = \frac{p}{p_0}\,\frac{T_0}{T}$$
+
+At 12 km that's $0.19 \times 288/217 \approx 0.25$, which is what the last column says. The air up there is colder than the air at the ground, and at a given pressure colder air packs more kilograms into each cubic meter.
+:::
+
+The exponential knows nothing about the temperature. But we do, and we can put it back in.
 
 :::example[Air density at maximum aerodynamic load]
 A launch vehicle such as the Falcon 9 feels its greatest aerodynamic load near 12 km, where the air temperature is about $217\,\text{K}$. Estimate the air density there.
@@ -419,6 +672,44 @@ Let's try it. For air the exponent is $g/(RL) = 9.81/(287 \times 0.0065) \approx
 On a real day the density at a given altitude can differ from the standard by several percent, and by more than 10% in extreme seasons and latitudes. The standard also has no wind in it. That's why launch teams fly weather balloons before every launch: the loads on the vehicle depend on the air that's actually there.
 :::
 
+```problem
+id: balloon-morning
+level: 2
+params:
+  p: {range: [19, 20.6], step: 0.1}
+  Tc: {range: [-70, -52], step: 1}
+  allow: {choice: [5, 6, 7, 8]}
+derived:
+  T: Tc + 273
+  Ta: abs(Tc)
+  rho: 1000 * p / (287 * T)
+  exc: 100 * (rho / 0.312 - 1)
+  margin: allow - exc
+  win: abs(margin)
+  off: abs(T - 217)
+require: [win > 0.8, off > 3, exc > 0.5]
+prompt: |
+  The structure of a launch vehicle was checked against the air loads at $12\,\text{km}$, where the standard atmosphere has a density of $0.312\,\text{kg/m}^3$. At a given speed those loads go up in proportion to the density, and the engineers allowed for air up to ${{allow}}\%$ denser than the standard.
+
+  On launch morning a weather balloon reports ${{p}}\,\text{kPa}$ and $-{{Ta}}\,^\circ\text{C}$ at $12\,\text{km}$. How much of the allowance is left? Answer in percentage points, negative if today's air is outside it.
+answer: margin
+unit: percentage points
+abs: 0.5
+hints:
+  - The balloon didn't measure a density. What does it take to get one from what it did measure?
+  - The gas law wants the temperature in kelvin.
+solution: |
+  The loads care about density, and the balloon measured pressure and temperature. The gas law turns the one into the other. In kelvin the temperature is $273 - {{Ta}} = {{T}}\,\text{K}$, so
+
+  $$\rho = \frac{p}{RT} = \frac{ {{p}} \times 1{,}000 }{287 \times {{T}} } \approx {{rho:4}}\,\text{kg/m}^3$$
+
+  Against the standard's $0.312$ that's a difference of
+
+  $$100 \times \left(\frac{ {{rho:4}} }{0.312} - 1\right) \approx {{exc:.1f}}\,\%$$
+
+  so of the ${{allow}}\%$ allowed, about ${{margin:.1f}}$ percentage points are left. If that's negative, the rocket would be flying through air it was never checked for, and the choice is to wait for another day or to fly this stretch more slowly.
+```
+
 ## Where space begins
 
 The exponential never reaches zero. So the atmosphere has no top, and any line we draw across it and call the edge of space is a convention.
@@ -502,4 +793,28 @@ solution: |
   The Kármán line is a boundary people agreed on, and nothing physical happens there. The air thins exponentially and never quite ends, and the 100 km figure comes from an argument about where wings stop being useful. There's still gas above the line. It's very little, but at 400 km it's enough to slow the Space Station so that it sinks by a couple of kilometers a month and has to be reboosted.
 
   Crossing the line also isn't the same as reaching orbit, because height on its own doesn't keep anything up. A capsule that coasts up to 100 km is almost at rest for a moment at the top and then falls straight back. To stay up it needs about $7.8\,\text{km/s}$ of horizontal speed, and that takes roughly thirty times more energy per kilogram than the climb itself. The Station has about that speed, $7.67\,\text{km/s}$ at its height, and its reboosts only put back what the thin air takes away.
+```
+
+```problem
+id: three-sentences
+type: self
+level: 2
+prompt: |
+  A colleague is drafting the plan for a small satellite that will be left in orbit at $300\,\text{km}$, and has written three sentences:
+
+  1. "The atmosphere ends at $100\,\text{km}$, so we can leave air drag out of the plan."
+  2. "The air up there is at about $1{,}000\,\text{K}$, so the satellite needs insulation against it."
+  3. "Once the launcher is through $100\,\text{km}$, most of its work is done."
+
+  Write the reply you'd send. Say what's wrong with each sentence, and put a number on at least two of your answers.
+rubric:
+  - The air has no top and 100 km is a convention. Even at 400 km drag takes the Space Station down a couple of kilometers a month, and at 300 km the air is denser, so drag belongs in the plan
+  - The 1,000 K says how fast the molecules move, and there are far too few of them to heat anything. The satellite's temperature is set by sunlight and by what it radiates
+  - Climbing to 100 km takes about 1 MJ per kilogram and orbital speed about 30 MJ, so the climb is around 3% of the job
+solution: |
+  Drag has to stay in the plan. The air thins by a factor of $e$ every scale height and never reaches zero, and the 100 km line is something people agreed on. The Space Station, at 400 km, sinks a couple of kilometers a month because of the air that's left there. We'll be lower, in air several times denser, and we have no engine to push us back up. A small satellite at that height may last only weeks or months, so how long it stays up is the first thing I'd work out.
+
+  The $1{,}000\,\text{K}$ is right, and it doesn't matter. It tells us how fast the molecules are moving, but there are so few of them that they bring almost no heat. What decides the satellite's temperature is the sunlight it takes in and the heat it radiates away, and that's where the insulation should be designed.
+
+  On the third, compare the energies for one kilogram. Lifting it to 100 km takes $gh \approx 1\,\text{MJ}$. Moving it at $7.8\,\text{km/s}$ takes $\tfrac12 v^2 \approx 30\,\text{MJ}$. A launcher has some of that sideways speed by the time it passes 100 km, but most of the work is still ahead of it.
 ```

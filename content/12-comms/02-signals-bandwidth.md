@@ -2,17 +2,27 @@
 id: signals-bandwidth
 title: Signals, Spectra and Bandwidth
 summary: What bandwidth means, why short pulses need wide spectra, how many symbols a channel can carry, and how fast a signal must be sampled.
-minutes: 35
+minutes: 90
 prereqs:
   - fourier
   - em-waves
 exercises:
   - fourier
+  - em-waves
 objectives:
-  - Define bandwidth for baseband and passband signals
-  - Explain the trade between pulse width and bandwidth
-  - State and apply the sampling theorem
-  - Explain how a carrier shifts a baseband signal up in frequency
+  - Define bandwidth for baseband and passband signals, and tell it from a bit rate
+  - Use the trade between pulse width and bandwidth to size a pulse or a channel
+  - Find how many symbols a second fit into a given bandwidth
+  - Choose a sample rate, and work out where a tone lands when the rate is too low
+  - Explain how a carrier shifts a baseband signal up in frequency, and what that does to its width
+practice:
+  - finish-the-channels
+  - bandwidth-explain
+  - fits-the-slot
+  - sample-past-the-pump
+  - two-recorders
+  - radar-over-the-deck
+  - filter-afterward
 terms:
   - bandwidth
   - sampling-theorem
@@ -104,17 +114,40 @@ solution: |
 
 ## How many symbols a channel can carry
 
-Nyquist turned that blur into a limit. He showed that a baseband channel of bandwidth $B$ can carry at most **$2B$ symbols per second** without them interfering with each other, and that the limit is reached with a carefully shaped pulse, not with a rectangle.
+Nyquist turned that blur into a limit. He showed that a baseband channel of bandwidth $B$ can carry only so many symbols a second without them interfering with each other, and that the limit is reached with a carefully shaped pulse, not with a rectangle.
 
 The word "symbol" will be everywhere from here on, so let me pin it down. A [[symbol]] is one of the distinct waveforms a transmitter can send in one signaling interval. On a wire it might be a pulse of $+1$ volt or $-1$ volt; on a radio link, later in the course, it might be a burst of carrier at one of four phases. The symbol rate is counted in symbols per second, also called baud.
 
-Where does the $2B$ come from? We can find it by running the rectangle and the sinc the other way around. A moment ago the rectangle was in time and the sinc came out in frequency. Now put the rectangle in frequency: a spectrum that's flat from $-B$ to $B$ and zero outside. That's the most a channel of bandwidth $B$ can pass, every one of its frequencies at full strength and nothing beyond. What pulse has that spectrum? Getting back from frequency to time is the same kind of integral with the sign of the exponent flipped, and over a symmetric range the flip makes no difference. So it's the integral we just did, with $t$ and $f$ trading places and the width $\tau$ replaced by $2B$:
+How many is that? We can find out by running the rectangle and the sinc the other way around. A moment ago the rectangle was in time and the sinc came out in frequency. Now put the rectangle in frequency: a spectrum that's flat from $-B$ to $B$ and zero outside. That's the most a channel of bandwidth $B$ can pass, every one of its frequencies at full strength and nothing beyond. What pulse has that spectrum? Getting back from frequency to time is the same kind of integral with the sign of the exponent flipped, and over a symmetric range the flip makes no difference. So it's the integral we just did, with $t$ and $f$ trading places and the width $\tau$ replaced by $2B$:
 
 $$\int_{-B}^{B} e^{j2\pi f t}\,df = \frac{\sin(2\pi B t)}{\pi t} = 2B\,\frac{\sin(2\pi Bt)}{2\pi Bt}$$
 
 The $2B$ in front only sets the height, so the pulse we want is $\sin(2\pi Bt)/(2\pi Bt)$, a sinc in time.
 
-At first sight it looks like a poor choice. Its ripples go on forever on both sides, so every pulse overlaps every other one. But look at where it's zero. The sine vanishes whenever $2\pi Bt$ is a whole multiple of $\pi$, which happens at every multiple of $1/2B$, all except $t = 0$, where the fraction is 1. So suppose we launch one of these pulses every $1/2B$ seconds, each multiplied by its symbol. At the center of any one pulse, all the others are passing through zero. A receiver that looks only at those instants reads each symbol on its own, with nothing from its neighbors, and it gets a new one every $1/2B$ seconds. That's $2B$ symbols per second.
+At first sight it looks like a poor choice. Its ripples go on forever on both sides, so every pulse overlaps every other one. But look at where it's zero.
+
+:::think
+Suppose we launch these pulses one after another at a steady rate, each multiplied by its symbol, and the receiver looks only at the instant when each one is at its center. What's the fastest rate at which every pulse can be read with nothing in it from the others?
+
+```formula
+lhs: R_s
+answer: 2 * B
+vars: [B]
+catch:
+  - answer: 1 / (2 * B)
+    say: That's the time from one pulse to the next. How many of those are there in a second?
+  - answer: B
+    say: Check where the sine first gets back to zero. Its argument has to reach π, not 2π.
+```
+
+---
+
+The sine vanishes whenever $2\pi Bt$ is a whole multiple of $\pi$, which happens at every multiple of $1/2B$, all except $t = 0$, where the fraction is 1. So launch one of these pulses every $1/2B$ seconds. At the center of any one pulse, all the others are passing through zero. A receiver that looks only at those instants reads each symbol on its own, with nothing from its neighbors, and it gets a new one every $1/2B$ seconds. That's **$2B$ symbols per second**:
+
+$$R_s = 2B$$
+
+Bring them any closer together and a neighbor's center no longer falls on a zero.
+:::
 
 Why can't we go faster? Here I have to borrow a result from the next section: a signal of bandwidth $B$ has only $2B$ independent values per second, so there's no room in it for more independent symbols than that.
 
@@ -185,6 +218,47 @@ solution: |
   Bandwidth is a width in frequency, measured in hertz. What it limits is how many symbols per second you can send, because a faster signal is made of shorter pulses, and shorter pulses have proportionally wider spectra. A 100 MHz passband, for example, carries at most about 100 million symbols a second. So the bandwidth does set a ceiling on the rate. But the bit rate is the symbol rate multiplied by the number of bits each symbol carries, so a 100 MHz link might carry anything from tens of megabits per second to several hundred, depending on the modulation and the noise. The everyday shorthand "100 MHz means 100 Mbit/s" mixes up a width with a rate.
 ```
 
+```problem
+id: fits-the-slot
+level: 2
+params:
+  W: {choice: [300, 400, 500, 600]}
+  Rb: {range: [400, 800], step: 50}
+  alpha: {choice: [0.2, 0.25, 0.35]}
+  ppm: {choice: [5, 10, 15, 20]}
+  P: {choice: [1, 2, 5]}
+derived:
+  Rs: Rb / 2
+  occ: Rs * (1 + alpha)
+  half: occ / 2
+  hw: W / 2
+  drift: 2250 * ppm / 1000
+  room: hw - half - drift
+require: [abs(room) > 6, abs(room) < 110]
+prompt: |
+  A small satellite has a license for a slot ${{W}}\,\text{kHz}$ wide, centered on 2,250 MHz, and its signal must stay inside the slot at all times. Its radio puts out ${{P}}\,\text{W}$. It's to send ${{Rb}}\,\text{kbit/s}$, with two bits in every symbol and raised-cosine pulses with a roll-off of ${{alpha}}$.
+
+  The oscillator that makes the carrier drifts as the satellite goes in and out of sunlight, by up to ${{ppm}}$ parts in a million either way. At the worst moment, how much room is left between the signal and the edge of its slot? Answer in kilohertz, and make it negative if the signal spills over.
+answer: room
+unit: kHz
+abs: 1.5
+hints:
+  - How wide is the signal? It's the symbols that decide that, not the bits.
+  - How many kilohertz does the drift come to, and which edge does it bring closer?
+solution: |
+  The width comes from the symbol rate. Two bits in each symbol makes ${{Rb}}/2 = {{Rs}}\,\text{ksym/s}$, and on a carrier that takes up
+
+  $$R_s(1+\alpha) = {{Rs}} \times (1 + {{alpha}}) \approx {{occ}}\,\text{kHz}$$
+
+  or about ${{half}}\,\text{kHz}$ on each side of the carrier. The slot has ${{hw}}\,\text{kHz}$ on each side of its center.
+
+  The carrier may be off center by ${{ppm}}$ parts in a million of 2,250 MHz, which is ${{drift}}\,\text{kHz}$. When it drifts one way, the edge on that side gets closer by that much:
+
+  $${{hw}} - {{half}} - {{drift}} \approx {{room:.1f}}\,\text{kHz}$$
+
+  If that's negative, you'd slow the bits down, or buy a better oscillator. The transmitter's power doesn't come into it. It makes the signal taller and leaves its width alone.
+```
+
 ## Sampling: how often to look
 
 Bandwidth also tells us how often we have to *look* at a signal. A pressure transducer or an accelerometer on a rocket puts out a voltage that varies continuously, and the computer recording it can only read it so many times a second. How often must it look so as not to miss anything?
@@ -203,7 +277,33 @@ $$x(t) = \sum_{n} x\!\left(\frac{n}{2B}\right)\frac{\sin\big(2\pi B t - \pi n\bi
 
 That's why an audio CD samples at 44.1 kHz. Human hearing stops near 20 kHz, twice that is $2\times20 = 40$ kHz, and the extra leaves room for the roll-off of the filter in front of the sampler, since no real filter can go from passing everything to passing nothing at a single frequency.
 
-What happens if the signal does contain something above half the sample rate? It gets misrepresented, and it's worth seeing exactly how. At the sampling instants $t_n = n/f_s$, a tone of frequency $f$ has the values $\cos(2\pi f n/f_s)$. Now replace $f$ by $f - kf_s$, for any whole number $k$. Each argument changes by $2\pi k f_s \cdot n/f_s = 2\pi kn$, a whole number of turns, so every sample comes out exactly the same. From the samples alone there's no telling $f$ from $f - f_s$, or from $f - 2f_s$, or any of the rest. A cosine doesn't care about the sign of its frequency either, so what the data will seem to show is the lowest of them, the **alias** frequency
+What happens if the signal does contain something above half the sample rate? It gets misrepresented, and it's worth seeing exactly how. At the sampling instants $t_n = n/f_s$, a tone of frequency $f$ has the values $\cos(2\pi f n/f_s)$.
+
+:::think
+Take a tone with $f$ somewhere between $f_s/2$ and $f_s$. There's a lower frequency, below $f_s/2$, whose samples are the same as this tone's at every single instant. Which one? (A cosine doesn't notice if you change its argument by a whole number of turns, or if you change the sign of it.)
+
+```formula
+lhs: f_{\text{low}}
+answer: fs - f
+vars: [f, fs]
+symbols: {fs: f_s}
+catch:
+  - answer: f - fs
+    say: That has the right samples, and it's negative. What does a cosine do with a negative frequency?
+  - answer: f - fs / 2
+    say: That changes the argument by half a turn at each sample, so every other sample would come out with the wrong sign.
+  - answer: fs / 2 - f
+    say: Shifting by half the sample rate changes the argument by half a turn at each sample, so every other sample would come out with the wrong sign.
+```
+
+---
+
+Replace $f$ by $f - f_s$. Each argument changes by $2\pi f_s\cdot n/f_s = 2\pi n$, a whole number of turns, so every sample comes out exactly the same. That frequency is negative here, and a cosine doesn't care about the sign of its frequency, so the samples also belong to a tone at
+
+$$f_{\text{low}} = f_s - f$$
+:::
+
+There was nothing special about subtracting $f_s$ once. Replace $f$ by $f - kf_s$, for any whole number $k$, and each argument changes by $2\pi k f_s \cdot n/f_s = 2\pi kn$, which is a whole number of turns again. From the samples alone there's no telling $f$ from $f - f_s$, or from $f - 2f_s$, or any of the rest, with either sign. What the data will seem to show is the lowest of them, the **alias** frequency
 
 $$f_{\text{alias}} = \left| f - k f_s \right|, \quad k = \text{round}(f/f_s)$$
 
@@ -281,6 +381,179 @@ solution: |
   Put the pieces together and $B = N\,n\,B_s$, for $N$ channels of bandwidth $B_s$ at $n$ bits per sample. The $N$ would be there in any case, since every channel needs its own share. The $n$ is the price of a digital stream, and it's why the later lessons work so hard to carry more than one bit per symbol.
 ```
 
+```problem
+id: finish-the-channels
+level: 2
+params:
+  W: {choice: [0.5, 1, 1.5, 2]}
+  alpha: {choice: [0.2, 0.25, 0.35]}
+  Bs: {choice: [0.5, 1, 2, 4]}
+  n: {choice: [12, 14, 16]}
+derived:
+  Wk: 1000 * W
+  Rs: Wk / (1 + alpha)
+  one: 2.5 * Bs * n
+  x: Rs / one
+  N: floor(x)
+require: [N >= 3, N <= 45, x - N > 0.06, x - N < 0.94]
+prompt: |
+  This one is half done, and you finish it.
+
+  A sounding rocket has been given a slot ${{W}}\,\text{MHz}$ wide to send its measurements down in. Its radio uses raised-cosine pulses with a roll-off of ${{alpha}}$, and each symbol carries one bit. The people building the payload want to fly as many vibration sensors as they can. Each sensor's signal goes up to ${{Bs}}\,\text{kHz}$. It's sampled at 2.5 times that frequency, to leave its filter some room, and each sample is ${{n}}$ bits. How many sensors will fit?
+
+  **First,** the slot sets the symbol rate. On a carrier the signal takes up $R_s(1+\alpha)$, so
+
+  $$R_s = \frac{ {{Wk}}\,\text{kHz} }{1 + {{alpha}} } \approx {{Rs}}\,\text{ksym/s}$$
+
+  **Second,** with one bit in each symbol, that's also ${{Rs}}\,\text{kbit/s}$.
+
+  **Third,** finish it.
+answer: N
+abs: 0.1
+hints:
+  - How many bits a second does one sensor produce?
+  - You can't fly part of a sensor.
+solution: |
+  One sensor is sampled $2.5\times{{Bs}}$ thousand times a second, and each sample is ${{n}}$ bits, so it produces
+
+  $$2.5 \times {{Bs}} \times {{n}} = {{one}}\,\text{kbit/s}$$
+
+  The link carries ${{Rs}}\,\text{kbit/s}$, and ${{Rs}}/{{one}} \approx {{x:3}}$, so ${{N}}$ sensors fit. A real stream also carries markers that show where each frame begins, and those come out of the same budget.
+```
+
+```problem
+id: sample-past-the-pump
+level: 3
+params:
+  fp: {range: [400, 700], step: 20}
+  B: {choice: [40, 50, 60, 80]}
+  w: {choice: [2, 3, 4, 5]}
+  m: {choice: [-40, -30, -20, 20, 40, 60]}
+derived:
+  rpm: 60 * fp
+  slow: fp + B
+  hi: fp * (1 + w / 100)
+  fs0: round(hi + B + m, -1)
+  al: fs0 - hi
+  ans: al - B
+require: [abs(ans) > 6, al > 2, fp * (1 - w / 100) > 0.55 * fs0]
+prompt: |
+  An accelerometer on a rocket's avionics shelf is there to record the motions of the vehicle, which are anywhere from 0 up to a frequency $B$. A pump nearby shakes the same shelf at one steady frequency $f_p$, far above $B$. There's no room for an analog filter, so the pump will get into the samples. We can live with that as long as it shows up outside the band from 0 to $B$, because then software can take it out afterward.
+steps:
+  - ask: |
+      Of all the sample rates above the pump's frequency $f_p$, which is the lowest that keeps the pump out of the band?
+    lhs: f_s
+    answer: fp + B
+    vars: {fp: [400, 700], B: [40, 80]}
+    symbols: {fp: f_p}
+    catch:
+      - {answer: 2 * fp, say: "That records the pump where it really is, and it's faster than you need. The pump is allowed to fold, as long as it lands above B."}
+      - {answer: 2 * B, say: "That's enough for the vehicle's motions. Where does the pump land?"}
+      - {answer: fp - B, say: "That's below the pump's frequency. Look for a rate above it."}
+    hints:
+      - Sample a little faster than the pump and it shows up at $f_s - f_p$.
+    solution: |
+      For a rate between $f_p$ and $2f_p$ the pump folds down to $f_s - f_p$. That has to be at least $B$:
+
+      $$f_s - f_p \ge B \qquad\Longrightarrow\qquad f_s \ge f_p + B$$
+
+      This is less than the $2f_p$ you'd need to record the pump faithfully, and we don't care to record the pump.
+  - ask: |
+      The pump turns at ${{rpm}}\,\text{rpm}$ and shakes the shelf once in every turn. The motions of interest go up to ${{B}}\,\text{Hz}$. What's that lowest rate, in hertz?
+    answer: slow
+    unit: Hz
+    tolerance: 0.005
+    solution: |
+      The pump makes ${{rpm}}/60 = {{fp}}$ turns a second, so
+
+      $$f_s = {{fp}} + {{B}} = {{slow}}\,\text{Hz}$$
+  - ask: |
+      The recorder that was bought takes ${{fs0}}$ samples a second. And the pump's speed isn't quite steady: during the burn it wanders by up to ${{w}}\%$ either way. At the worst moment, how far above the band does the pump show up? Answer in hertz, and make it negative if it gets into the band.
+    answer: ans
+    unit: Hz
+    abs: 1.5
+    hints:
+      - Does the pump's alias go up or down when the pump speeds up?
+    solution: |
+      The pump shows up at $f_s - f_p$, so when it speeds up, its alias comes down, toward the band. The worst moment is when it's fastest, at $1 + {{w}}/100$ times ${{fp}}$, which is ${{hi}}\,\text{Hz}$. Then it shows up at
+
+      $${{fs0}} - {{hi}} = {{al}}\,\text{Hz}$$
+
+      which is ${{ans}}\,\text{Hz}$ from the top of the band, negative meaning that it's inside. If it is, no software can separate it from the motions you wanted, and the recorder has to run faster.
+```
+
+```problem
+id: two-recorders
+level: 3
+cases:
+  - {s1: 1000, s2: 1200, f: 440}
+  - {s1: 1200, s2: 1500, f: 340}
+  - {s1: 1250, s2: 1600, f: 580}
+  - {s1: 1000, s2: 1400, f: 620}
+  - {s1: 1000, s2: 1200, f: 1260}
+  - {s1: 1000, s2: 1200, f: 1880}
+  - {s1: 1000, s2: 1400, f: 740}
+  - {s1: 1000, s2: 1500, f: 820}
+  - {s1: 1000, s2: 1600, f: 1260}
+  - {s1: 1200, s2: 1400, f: 1100}
+  - {s1: 1200, s2: 1400, f: 1840}
+  - {s1: 1200, s2: 1500, f: 1880}
+  - {s1: 1250, s2: 1500, f: 800}
+  - {s1: 1250, s2: 1600, f: 1480}
+derived:
+  a: abs(f - round(f / s1) * s1)
+  b: abs(f - round(f / s2) * s2)
+  a2: s1 - a
+  a3: s1 + a
+  a4: 2 * s1 - a
+  b2: s2 - b
+  b3: s2 + b
+  b4: 2 * s2 - b
+prompt: |
+  After a test firing you find that two recorders were wired to the same accelerometer. Both show one clean line in the spectrum and nothing else.
+
+  | Recorder | Samples a second | Line at (Hz) |
+  |:--|:--:|:--:|
+  | A | {{s1}} | {{a}} |
+  | B | {{s2}} | {{b}} |
+
+  Neither has an anti-aliasing filter. The accelerometer itself doesn't respond to anything above 2 kHz. At what frequency was the engine really vibrating?
+answer: f
+unit: Hz
+abs: 5
+hints:
+  - Take recorder A alone. Which frequencies below 2 kHz would all have given it that same line?
+  - Do the same for B. The truth has to be on both lists.
+solution: |
+  Neither recorder can be trusted by itself, since each of them would show the same line for several different vibrations. So list them. A line at $a$ in a recording made at $f_s$ could be $a$, or $f_s - a$, or $f_s + a$, or $2f_s - a$, and so on upward.
+
+  Recorder A: {{a}}, {{a2}}, {{a3}} or {{a4}} Hz.
+
+  Recorder B: {{b}}, {{b2}}, {{b3}} or {{b4}} Hz.
+
+  The accelerometer can't have passed anything above 2,000 Hz, and only one frequency below that is on both lists: ${{f}}\,\text{Hz}$. One more recording at a different rate is often the cheapest way to find out whether a line is where it seems to be. A true one stays put.
+```
+
+```problem
+id: filter-afterward
+type: self
+level: 2
+prompt: |
+  A test stand records 40 accelerometers, each at 2,000 samples a second. The motions of interest are below 200 Hz. The engine also has a whine at 1,900 Hz, as strong as anything else on the record.
+
+  A colleague writes: "We don't need forty analog filters. We know exactly where the whine is, so we'll take it out in software after the test."
+
+  Write the reply you'd send. Say what the whine would look like in the data, with a number, why the software can't do what they hope, and what you'd do instead.
+rubric:
+  - The whine folds down to |1,900 − 2,000| = 100 Hz, in the middle of the band of interest
+  - In the samples it can't be told from a real 100 Hz motion, so removing it would remove the real one too
+  - Something that works, either a low-pass filter in front of each sampler or a higher sample rate that puts the whine outside the band (above 2,100 Hz, and comfortably so)
+solution: |
+  It won't be at 1,900 Hz in the data. At 2,000 samples a second it folds down to $|1{,}900 - 2{,}000| = 100\,\text{Hz}$, right in the middle of the band we care about. The samples of the whine are the same numbers a real 100 Hz motion would give, so a program that takes out the one takes out the other, and we couldn't even say how much of each there was.
+
+  So it has to be dealt with before the sampler. Either we fit the filters, or, if the recorder can do it, we sample faster. Anything above 2,100 a second puts the whine above 200 Hz, and at 5,000 it would sit at its true 1,900, where software really can remove it. Forty channels at 5,000 is two and a half times the data, and I'd still take that over forty filters if we have the storage. I'd want to be sure first that there's nothing stronger higher up, because whatever is above 2,500 Hz would fold in its turn.
+```
+
 ## Carriers: moving the spectrum
 
 A baseband signal can't be radiated well. An antenna only works efficiently when its size is a good fraction of a wavelength, and from $\lambda = c/f$ in [the last lesson](lesson:em-waves), a 1 kHz signal has a wavelength of $3\times10^8/10^3\,\text{m}$, which is 300 km. Even if you could build that antenna, every transmitter would be sending in the same stretch of spectrum, on top of every other. So instead the signal is *multiplied* by a sinusoid at a carrier frequency $f_c$, chosen high enough for a reasonable antenna.
@@ -323,6 +596,44 @@ solution: |
   $$\frac{ {{W}}\times10^{6} }{ {{fc}}\times10^{9} }\times100\,\% = {{frac:3}}\,\%$$
 
   Even a wide signal is a thin sliver of its carrier frequency. The carrier decides where the signal sits and has no bearing on how wide it is.
+```
+
+```problem
+id: radar-over-the-deck
+level: 3
+params:
+  h: {range: [1, 2.6], step: 0.1}
+  A: {choice: [4, 6, 8]}
+derived:
+  path: 2 * h
+  taus: path / 299792458
+  tau: taus * 1e9
+  one: 1000 / tau
+  need: 2 * one
+  ans: 200 - need
+require: abs(ans) > 8
+prompt: |
+  A lander comes down on a flat deck that stands ${{h}}\,\text{m}$ above the ground around it. Its radar altimeter sends short rectangular pulses straight down, on a carrier at 4.3 GHz, and times the echoes. Its beam is wide enough to catch both the deck and the ground, and the radar has to receive the two echoes one after the other. If they overlap, it can't tell which is which.
+
+  Radar altimeters may use a slot 200 MHz wide, centered on that carrier. Using the longest pulse that does the job, and counting the signal's width from the first zero of its spectrum below the carrier to the first zero above it, how much of the slot is left over? Answer in megahertz, and make it negative if the slot is too narrow.
+answer: ans
+unit: MHz
+abs: 4
+hints:
+  - How much later does the echo from the ground arrive than the echo from the deck? The pulse travels at the speed of light, as in [the lesson on electromagnetic waves](lesson:em-waves), down and back.
+  - The spectrum of one pulse first reaches zero at $1/\tau$. What does multiplying by a carrier do to that?
+solution: |
+  Start with the echoes. The pulse that goes on to the ground travels ${{h}}\,\text{m}$ farther down and ${{h}}\,\text{m}$ farther back, so its echo is later by
+
+  $$\frac{2 \times {{h}}\,\text{m}}{2.998\times10^{8}\,\text{m/s}} \approx {{taus:e3}}\,\text{s} = {{tau:4}}\,\text{ns}$$
+
+  If the pulse is any longer than that, the first echo is still coming in when the second one starts. So that's the longest pulse we can use.
+
+  Its spectrum first reaches zero at $1/\tau \approx {{one:4}}\,\text{MHz}$. The carrier copies that onto both sides, so from zero to zero it's twice as wide, ${{need:4}}\,\text{MHz}$. That leaves
+
+  $$200 - {{need:4}} = {{ans:3}}\,\text{MHz}$$
+
+  The 4.3 GHz only says where the signal sits. Notice how the height of the step comes in: a lower deck needs a shorter pulse, and that takes more of the spectrum.
 ```
 
 :::recap

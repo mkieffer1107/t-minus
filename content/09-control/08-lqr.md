@@ -2,18 +2,29 @@
 id: lqr
 title: "LQR: Optimal Control"
 summary: Choosing a state-feedback controller by saying what we can tolerate, as a cost to be made small, instead of saying where the poles go. This is the linear-quadratic regulator.
-minutes: 44
+minutes: 110
 prereqs:
   - state-feedback
   - optimization
+  - frequency-domain
 exercises:
   - state-feedback
-  - optimization
+  - first-order-odes
+  - frequency-domain
 objectives:
   - Set up the quadratic cost with state and control weights, and pick first weights with Bryson's rule
-  - Explain what the Riccati equation computes, and solve the scalar case by hand
-  - Tune Q and R to trade performance against control effort
-  - Explain gain scheduling for a vehicle whose mass and inertia change
+  - Say what the Riccati equation's $P$ measures, and solve for it by hand for one state and for a rigid body
+  - Tune Q and R until the design meets a limit on the gimbal or on the speed of the loop
+  - Say what LQR's optimality and its guaranteed margins don't cover
+  - Decide whether one gain will do for a vehicle whose mass and inertia change, and schedule the gains when it won't
+practice:
+  - wrong-gain-loaded
+  - riccati-scalar
+  - weights-from-the-stop
+  - slower-than-designed
+  - rigid-body-lqr
+  - optimal-so-no-checks
+  - one-gain-or-a-table
 terms:
   - linear-quadratic-regulator
   - riccati-equation
@@ -113,21 +124,66 @@ Just above $a/b$ the decay rate $bk - a$ is tiny, so the error hangs around for 
 With an enormous gain the error is gone almost at once, so the first term is small. But the first push, $u = -kx_0$, is enormous too, and the second term charges for its square. So the cost is large at both ends and has a lowest point somewhere in between. That lowest point is the gain we want.
 :::
 
-Now let's see whether the algebra agrees. With $u = -kx$ the integrand is $qx^2 + rk^2x^2 = (q + rk^2)\,x^2$, and squaring the solution gives $x^2 = x_0^2\,e^{-2(bk-a)t}$, so everything except the exponential comes outside the integral:
+Now let's see whether the algebra agrees. We know that $u = -kx$, and we know $x(t)$, so everything under the integral sign can be written in terms of one exponential, and an exponential we can integrate.
+
+:::think
+Put the solution $x(t) = x_0\,e^{-(bk - a)t}$ into $J = \int_0^\infty (q x^2 + r u^2)\,dt$ and do the integral. The starting error comes out in front as $x_0^2$, so find what multiplies it.
+
+```formula
+lhs: \frac{J}{x_0^2}
+answer: (q + r * k^2) / (2 * (b * k - a))
+vars: [q, r, k, b, a]
+catch:
+  - answer: q / (2 * (b * k - a))
+    say: That's what the error costs. The push is charged for too, and it's -kx.
+  - answer: (q + r * k^2) / (b * k - a)
+    say: You need x squared under the integral. What does squaring do to the rate of an exponential?
+  - answer: (q + r * k) / (2 * (b * k - a))
+    say: The charge for control is on its square, so square the gain as well.
+```
+
+---
+
+With $u = -kx$ the integrand is $qx^2 + rk^2x^2 = (q + rk^2)\,x^2$, and squaring the solution gives $x^2 = x_0^2\,e^{-2(bk-a)t}$, so everything except the exponential comes outside the integral:
 
 $$J(k) = (q + rk^2)\,x_0^2 \int_0^\infty e^{-2(bk-a)t}\,dt$$
 
 The integral of $e^{-ct}$ from zero to infinity is $1/c$, as long as $c$ is positive. (If it isn't, the exponential grows and the integral is infinite, which is what an unstable loop costs.) Here $c = 2(bk - a)$, so
 
 $$J(k) = \frac{(q + rk^2)\,x_0^2}{2(bk - a)}$$
+:::
 
-and the guess comes true. The error part, $q x_0^2/2(bk-a)$, falls as the gain rises, because a stiffer loop gets rid of the error sooner. The effort part, $rk^2x_0^2/2(bk-a)$, ends up growing in proportion to $k$ at large gain: the first push, $kx_0$, is charged as its square, so as $k^2$, while the time it lasts, about $1/bk$, shrinks only as $1/k$. The figure draws the two parts and their sum, and the sum is a bowl. And since $x_0^2$ multiplies the whole thing, the bottom of the bowl is at the same gain whatever the starting error, which is just as well, because the controller can't know how hard the next gust will hit.
+And the guess comes true. The error part, $q x_0^2/2(bk-a)$, falls as the gain rises, because a stiffer loop gets rid of the error sooner. The effort part, $rk^2x_0^2/2(bk-a)$, ends up growing in proportion to $k$ at large gain: the first push, $kx_0$, is charged as its square, so as $k^2$, while the time it lasts, about $1/bk$, shrinks only as $1/k$. The figure draws the two parts and their sum, and the sum is a bowl. And since $x_0^2$ multiplies the whole thing, the bottom of the bowl is at the same gain whatever the starting error, which is just as well, because the controller can't know how hard the next gust will hit.
 
 ::figure[The cost of the scalar regulator against its gain, for $a = 2$, $b = 10$, $q/r = 2.56$. The error cost falls, the effort cost rises (after a dip close to $a/b$), and their sum has one lowest point. Below are the responses at the three marked gains; the two terms of the cost add up the squares of the shaded error and push.]{src="figures/lqr-cost-bowl.svg" alt="Cost J against gain k: a falling error cost plus a rising effort cost make a bowl with its minimum at the optimal gain; below k = a/b the loop is unstable. Beneath, responses at a low, the optimal and a high gain."}
 
 ## The bottom of the bowl
 
-To find the bottom we set the slope $dJ/dk$ to zero. $J$ is a fraction $N/D$, so by the quotient rule its slope is $(N'D - ND')/D^2$, which is zero exactly where $N'D - ND'$ is. The constant $x_0^2$ divides straight out of that condition, so I'll leave it aside and take the top as $N = q + rk^2$, with $N' = 2rk$, and the bottom as $D = 2(bk - a)$, with $D' = 2b$. The slope vanishes where
+To find the bottom we set the slope $dJ/dk$ to zero, and what we have to differentiate is
+
+$$J(k) = \frac{(q + rk^2)\,x_0^2}{2(bk - a)}$$
+
+That's a fraction $N/D$, so by the quotient rule its slope is $(N'D - ND')/D^2$, which is zero exactly where $N'D - ND'$ is. The constant $x_0^2$ divides straight out of that condition, so leave it aside and take the top as $N = q + rk^2$ and the bottom as $D = 2(bk - a)$.
+
+:::think
+Carry it through to the best gain. You'll meet a quadratic in $k$, so there'll be two roots, and only one of them is a controller you'd fly.
+
+```formula
+lhs: k
+answer: (a + sqrt(a^2 + b^2 * q / r)) / b
+vars: [a, b, q, r]
+catch:
+  - answer: (a - sqrt(a^2 + b^2 * q / r)) / b
+    say: That's the other root. What sign does it have, and what would a push of that sign do to a plant that's already running away?
+  - answer: a + sqrt(a^2 + b^2 * q / r)
+    say: Very close. Try the units, or look again at what the quadratic formula divides by.
+  - answer: sqrt(q / r)
+    say: That would be right for a plant with a = 0, one that stays wherever it's left. Look for a term with a in it that got lost.
+```
+
+---
+
+The derivatives are $N' = 2rk$ and $D' = 2b$, so the slope vanishes where
 
 $$2rk \cdot 2(bk - a) - (q + rk^2) \cdot 2b = 0$$
 
@@ -145,7 +201,12 @@ $$k = \frac{2ra \pm \sqrt{4r^2a^2 + 4rb^2q}}{2rb}$$
 
 It tidies up if we take $4r^2$ out of the square root as $2r$, so that $\sqrt{4r^2a^2 + 4rb^2q} = 2r\sqrt{a^2 + b^2q/r}$. The $2r$ then cancels top and bottom, leaving $k = \big(a \pm \sqrt{a^2 + b^2 q/r}\big)/b$.
 
-Which sign? The square root is bigger than $a$, so the minus sign gives a negative gain. Then $bk - a$ is negative, the loop is unstable and the true cost is infinite; the quotient rule found a stationary point there only because our formula for $J(k)$ stops meaning anything once the integral diverges. So we take the plus sign. The closed-loop pole is then $s = a - bk = a - \big(a + \sqrt{a^2 + b^2q/r}\big)$, and the two $a$'s cancel:
+Which sign? The square root is bigger than $a$, so the minus sign gives a negative gain. Then $bk - a$ is negative, the loop is unstable and the true cost is infinite; the quotient rule found a stationary point there only because our formula for $J(k)$ stops meaning anything once the integral diverges. So we take the plus sign:
+
+$$k = \frac{a + \sqrt{a^2 + b^2 q/r}}{b}$$
+:::
+
+The closed-loop pole is then $s = a - bk = a - \big(a + \sqrt{a^2 + b^2q/r}\big)$, and the two $a$'s cancel:
 
 :::key[Scalar LQR]
 $$k = \frac{a + \sqrt{a^2 + b^2 q/r}}{b}, \qquad \text{closed-loop pole } s = a - bk = -\sqrt{a^2 + b^2\,\frac{q}{r}}$$
@@ -157,7 +218,7 @@ Now read the pole back. The weights come into it only as the ratio $q/r$, as the
 
 Why not a gain only just above $a/b$, which would also stop the growth? Because then the error dies away very slowly, and the control, being proportional to the error, has to be paid for all that time. Even the effort part of $J(k)$ on its own is smallest at $2a/b$.
 
-Engineers usually write this result another way, with a new unknown $P$ defined by $k = bP/r$. It looks like a strange thing to do, but substitute it into the quadratic $rbk^2 - 2rak - bq = 0$,
+Engineers usually write this result another way, with a new unknown $P$ defined by $k = bP/r$. It looks like a strange thing to do, but substitute it into the quadratic we've just solved, $rbk^2 - 2rak - bq = 0$,
 
 $$rb\,\frac{b^2P^2}{r^2} - 2ra\,\frac{bP}{r} - bq = \frac{b^3}{r}P^2 - 2abP - bq = 0$$
 
@@ -172,7 +233,7 @@ A simplified pitch mode grows as $\dot x = 2x + 10u$, with $x$ and $u$ in radian
 
 ---
 
-First, how fast is the trouble? With $a = 2\,\text{s}^{-1}$ the mode grows as $e^{2t}$, and it doubles when $2t = \ln 2$, which takes $\ln 2/2 \approx 0.35\,\text{s}$.
+We've been given limits and the formula wants weights, so Bryson's rule has to come first, and with only one state the boxed result does the rest. But how fast is the trouble? With $a = 2\,\text{s}^{-1}$ the mode grows as $e^{2t}$, and it doubles when $2t = \ln 2$, which takes $\ln 2/2 \approx 0.35\,\text{s}$.
 
 Bryson's rule, $q/r = (u_{\max}/x_{\max})^2$, gives the weight ratio, and since both limits are in degrees the units cancel:
 
@@ -186,6 +247,55 @@ and the pole is at $s = -\sqrt{260} = -16.1\,\text{s}^{-1}$, so errors shrink wi
 
 Now the effort, which is always worth a look. Starting from $x_0 = 5^\circ$, the first command is $kx_0 = 1.81 \times 5^\circ = 9.1^\circ$, a little more than the $8^\circ$ we named. Bryson's rule balances the two terms of the cost; it doesn't enforce limits, and the push is largest at the first instant, when the error is. If $8^\circ$ is a hard stop, we lower $q/r$ and try again.
 :::
+
+```problem
+id: wrong-gain-loaded
+level: 1
+params:
+  a: {range: [1, 3], step: 0.5}
+  b: {range: [6, 14], step: 1}
+  qr: {range: [1, 6], step: 0.5}
+  f: {choice: [0.5, 0.6, 1.8, 2.2]}
+derived:
+  lam: sqrt(a^2 + b^2 * qr)
+  ks: (a + lam) / b
+  kf: round(f * ks, 2)
+  best: ks / b
+  bot: 2 * (b * kf - a)
+  top: qr + kf^2
+  got: top / bot
+  pct: 100 * (got / best - 1)
+  tau: 1 / (b * kf - a)
+require: [pct > 12, pct < 90]
+prompt: |
+  This one is half done, and you finish it.
+
+  A pitch mode obeys $\dot x = {{a}}\,x + {{b}}\,u$, and its controller was designed by LQR with $q/r = {{qr}}$. After a hop, somebody finds that the flight computer had been loaded with a gain of ${{kf}}$, which belongs to another vehicle. The loop was stable, so nobody noticed. How much did the mistake cost?
+
+  **First,** the gain it should have had is
+
+  $$k = \frac{ {{a}} + \sqrt{ {{a}}^2 + {{b}}^2 \times {{qr}} } }{ {{b}} } = {{ks}}$$
+
+  **Second,** the Riccati equation's $P$ is the best cost per unit of $x_0^2$, and since $k = bP/r$,
+
+  $$\frac{J_{\min}}{r\,x_0^2} = \frac{P}{r} = \frac{k}{b} = {{best}}$$
+
+  **Third,** find the same quantity for the gain that was flown. By how many percent was the response more expensive than it had to be?
+answer: pct
+unit: "%"
+abs: 1.2
+hints:
+  - The gain that was flown isn't the best one, so $P$ has nothing to say about it. Which formula gives the cost of any gain?
+  - Divide $J(k)$ by $r\,x_0^2$, and only $q/r$ is left of the weights.
+solution: |
+  $P$ is the cost of the best gain only. For any other we go back to $J(k) = (q + rk^2)\,x_0^2/2(bk - a)$. Divide it by $r\,x_0^2$ and put in the gain that was flown:
+
+  $$\frac{J}{r\,x_0^2} = \frac{q/r + k^2}{2(bk - a)} = \frac{ {{qr}} + {{kf}}^2 }{ 2\,({{b}} \times {{kf}} - {{a}}) } \approx {{got}}$$
+
+  Against the best possible ${{best}}$ that's ${{pct:3}}\,\%$ more.
+
+  That's not much for a gain that was off by a factor of about ${{f}}$. The bowl is flat near its bottom, and a gain that's wrong by 10% would have cost 1% extra or less. So there's no point in polishing the third figure of an LQR gain.
+```
 
 ```problem
 id: scalar-lqr-gain
@@ -222,7 +332,11 @@ type: expression
 level: 2
 vars: {a: [0.5, 5], b: [1, 20], q: [1, 100], r: [0.5, 50]}
 prompt: |
-  For the scalar plant $\dot x = a x + b u$ with LQR weights `q` and `r`, write the closed-loop pole $s$ in terms of `a`, `b`, `q` and `r`.
+  For the scalar plant $\dot x = a x + b u$ with LQR weights $q$ and $r$, write the closed-loop pole $s$ in terms of $a$, $b$, $q$ and $r$.
+lhs: s
+catch:
+  - {answer: sqrt(a^2 + b^2 * q / r), say: "The size is right. Which half of the plane does a stable pole live in?"}
+  - {answer: -(a + sqrt(a^2 + b^2 * q / r)), say: "That's minus b times the gain. The plant's own a still has to be added."}
 answer: -sqrt(a^2 + b^2 * q / r)
 answerTex: -\sqrt{a^2 + b^2 q / r}
 solution: |
@@ -283,6 +397,129 @@ solution: |
   $$\frac{q}{r} = \frac{\lambda^2 - a^2}{b^2} = \frac{ {{lam}}^2 - {{a}}^2 }{ {{b}}^2 } = {{qr:3}}$$
 
   The gain is then $k = (a + \lambda)/b = {{k:3}}$. In the scalar case, then, LQR and pole placement are the same design seen from two sides (as long as the pole you ask for lies to the left of $-a$, since $q/r$ can't be negative). With many states there are many poles to place, and the weights choose them all at once.
+```
+
+```problem
+id: weights-from-the-stop
+level: 3
+params:
+  a: {range: [2, 4], step: 0.5}
+  b: {range: [6, 10], step: 0.5}
+  stop: {choice: [6, 8, 10]}
+  x0: {range: [2, 6], step: 0.5}
+derived:
+  k: stop / x0
+  qr: k^2 - 2 * a * k / b
+  lam: b * k - a
+  bry: k^2
+  lim: b * stop / (2 * a)
+  gone: b * stop / a
+require: [qr > 0.4, x0 < 0.75 * lim]
+prompt: |
+  A pitch mode obeys $\dot x = a x + b u$ with $a > 0$. The gimbal has a hard stop, and we don't want the controller to run into it. The LQR routine takes weights and hands back a gain, so somebody has to find the weights that respect the stop.
+steps:
+  - ask: |
+      Suppose you already know the gain $k$ you want. Find the weight ratio that makes LQR hand you back exactly that gain.
+    lhs: \frac{q}{r}
+    answer: k^2 - 2 * a * k / b
+    vars: {a: [0.5, 4], b: [4, 12], k: [2, 6]}
+    catch:
+      - {answer: k^2, say: "That's right only for a plant that doesn't run away. Where does a come in?"}
+      - {answer: k^2 + 2 * a * k / b, say: "Check the sign of the second term. Put your answer back into the gain formula with easy numbers and see."}
+      - {answer: (b * k - a)^2 / b^2, say: "Nearly. Square both sides again, and look for a squared a that has to be taken off."}
+    hints:
+      - Start from $k = \big(a + \sqrt{a^2 + b^2 q/r}\big)/b$ and get the square root alone on one side.
+    solution: |
+      Multiply the gain formula by $b$ and take $a$ to the other side, so that the square root stands alone: $bk - a = \sqrt{a^2 + b^2q/r}$. Square both sides:
+
+      $$b^2k^2 - 2abk + a^2 = a^2 + b^2\,\frac{q}{r}$$
+
+      The $a^2$ cancels, and dividing by $b^2$ leaves
+
+      $$\frac{q}{r} = k^2 - \frac{2ak}{b}$$
+  - ask: |
+      The worst gust expected leaves an error of ${{x0}}^\circ$ all at once, and the stop is at ${{stop}}^\circ$. With $a = {{a}}\,\text{s}^{-1}$ and $b = {{b}}\,\text{s}^{-1}$, what weight ratio gives the fastest design whose command never goes past the stop?
+    answer: qr
+    tolerance: 0.03
+    hints:
+      - The command is $-kx$. When is it largest?
+    solution: |
+      The command is $kx$ in size, and the error only shrinks, so the first instant is the worst. The largest gain that keeps it inside the stop is
+
+      $$k = \frac{ {{stop}}^\circ }{ {{x0}}^\circ } = {{k}}$$
+
+      and a larger gain is a faster loop, so that's the one we want. The weights that produce it are
+
+      $$\frac{q}{r} = {{k}}^2 - \frac{2 \times {{a}} \times {{k}} }{ {{b}} } \approx {{qr:3}}$$
+
+      Bryson's rule with the same two numbers would have said ${{k}}^2 \approx {{bry:3}}$, and the first command would have gone past the stop.
+  - ask: |
+      The gust forecast is revised upward. What's the largest error for which there are still weights that keep the first command off the stop?
+    answer: lim
+    unit: °
+    hints:
+      - A bigger error needs a smaller gain. What happens to your formula as $k$ comes down?
+      - The weights can't be negative.
+    solution: |
+      A larger error calls for a smaller gain, and as $k$ comes down the formula $q/r = k(k - 2a/b)$ reaches zero at $k = 2a/b$. That's control so expensive that LQR gives the gentlest push it ever gives, and there are no weights that make it gentler. So
+
+      $$x_0 = \frac{u_{\text{stop}}}{2a/b} = \frac{ {{b}} \times {{stop}}^\circ }{ 2 \times {{a}} } \approx {{lim:3}}^\circ$$
+
+      Past that angle every LQR design starts out against the stop. The rocket isn't lost yet, because a gimbal held at its stop still turns it back as long as $b\,u_{\text{stop}} > a\,x_0$, which is up to ${{gone:3}}^\circ$. But the loop we designed isn't what's flying it.
+```
+
+```problem
+id: slower-than-designed
+level: 2
+params:
+  t2: {range: [0.2, 0.34], step: 0.02}
+  b: {range: [4, 6], step: 0.5}
+  umax: {choice: [6, 8]}
+  xd: {choice: [2, 2.5]}
+  xf: {choice: [4, 5, 6, 7]}
+  e1: {range: [1, 2], step: 0.1}
+  dt: {choice: [0.12, 0.16, 0.2]}
+derived:
+  a: ln(2) / t2
+  lam: sqrt(a^2 + b^2 * (umax / xf)^2)
+  e2: round(e1 * exp(-lam * dt), 3)
+  ta: 0.1
+  tb: ta + dt
+  lm: ln(e1 / e2) / dt
+  qrm: (lm^2 - a^2) / b^2
+  xm: umax / sqrt(qrm)
+  lamd: sqrt(a^2 + b^2 * (umax / xd)^2)
+  kk: (a + lam) / b
+require: [kk * e1 < 0.8 * umax, e2 > 0.2, lam < 3.2 * a]
+prompt: |
+  A pitch mode obeys $\dot x = a x + b u$. Its LQR gain was worked out from Bryson's rule, with ${{xd}}^\circ$ as the most pitch error we'd tolerate and ${{umax}}^\circ$ as the most gimbal. On the first hop the vehicle seems lazy after a gust. The log shows
+
+  | Time after the gust | Pitch error |
+  |:--:|:--:|
+  | ${{ta:.2f}}\,\text{s}$ | ${{e1:.3f}}^\circ$ |
+  | ${{tb:.2f}}\,\text{s}$ | ${{e2:.3f}}^\circ$ |
+
+  and the gimbal never came near its stops. The plant has been checked, and it's as the model says: $b = {{b}}\,\text{s}^{-1}$, and with the gimbal centered an error doubles in ${{t2:.2f}}\,\text{s}$.
+
+  Somebody suspects that the pitch limit was typed in wrong when the gain was computed, and that everything else was right. What pitch limit does the log say was used?
+answer: xm
+unit: °
+tolerance: 0.03
+hints:
+  - The error decays as one exponential. What does the log say its rate is, and what does LQR say its rate should be?
+  - The doubling time gives you $a$.
+solution: |
+  What the log can tell us is how fast the loop is, and for LQR the speed of the loop leads straight back to the weights. The error decays as $e^{-\lambda t}$ ([first-order equations](lesson:first-order-odes)), so two readings are enough:
+
+  $$\lambda = \frac{\ln({{e1:.3f}}/{{e2:.3f}})}{ {{dt}}\,\text{s} } \approx {{lm}}\,\text{s}^{-1}$$
+
+  The plant on its own grows as $e^{at}$ and doubles in ${{t2:.2f}}\,\text{s}$, so $a = \ln 2/{{t2:.2f}} \approx {{a}}\,\text{s}^{-1}$.
+
+  The scalar LQR pole has $\lambda^2 = a^2 + b^2 q/r$. Solve it for the ratio that was really flown:
+
+  $$\frac{q}{r} = \frac{\lambda^2 - a^2}{b^2} = \frac{ {{lm}}^2 - {{a}}^2 }{ {{b}}^2 } \approx {{qrm}}$$
+
+  Bryson's rule says that's $({{umax}}^\circ/x_{\max})^2$, so $x_{\max} = {{umax}}^\circ/\sqrt{ {{qrm}} } \approx {{xm:3}}^\circ$, and not ${{xd}}^\circ$. With the right limit the loop would have had $\lambda \approx {{lamd:3}}\,\text{s}^{-1}$.
 ```
 
 ```problem
@@ -369,6 +606,94 @@ Put it next to the scalar version and you can see what turned into what: $2aP$ h
 
 There's some small print: two conditions have to hold before LQR can promise a stable loop. The model must be [[controllability|controllable]], or at least every unstable mode of it must be, because a mode the input can't reach grows forever whatever we do. And every unstable mode must show up in the weighted states, because otherwise the cost can't see it growing and the regulator has no reason to stop it.
 
+```problem
+id: rigid-body-lqr
+level: 3
+params:
+  mu: {range: [4, 12], step: 1}
+  dm: {choice: [3, 4, 5, 6]}
+  wl: {range: [1.5, 4], step: 0.5}
+derived:
+  K1: wl^2 / mu
+  th: mu * dm / wl^2
+require: [th > 1.5, th < 9]
+prompt: |
+  Two states are still within reach of a pencil, if the plant is simple. Take an upper stage in vacuum, steered by its gimbal: $\ddot\theta = \mu_c\,\delta$, with the state $[\theta,\ \dot\theta]$. Put a weight $q$ on the angle, none on the rate, and $r$ on the gimbal. With
+
+  $$P = \begin{bmatrix} p_1 & p_2 \\ p_2 & p_3 \end{bmatrix}$$
+
+  the matrix Riccati equation multiplies out into three ordinary ones,
+
+  $$q = \frac{\mu_c^2\,p_2^2}{r}, \qquad p_1 = \frac{\mu_c^2\,p_2\,p_3}{r}, \qquad 2p_2 = \frac{\mu_c^2\,p_3^2}{r}$$
+
+  and $K = R^{-1}B^\mathsf{T}P$ gives the angle gain $K_\theta = \mu_c\,p_2/r$ and the rate gain $K_\omega = \mu_c\,p_3/r$, in $\delta = -K_\theta\theta - K_\omega\dot\theta$.
+steps:
+  - ask: |
+      Find the angle gain from the weights.
+    lhs: K_\theta
+    answer: sqrt(q / r)
+    vars: {q: [1, 50], r: [0.5, 20], mu: [2, 12]}
+    symbols: {mu: \mu_c}
+    catch:
+      - {answer: sqrt(q * r) / mu, say: "That's the entry of P. There's one more step from there to the gain."}
+      - {answer: q / r, say: "The first equation has a square in it."}
+    hints:
+      - The first of the three equations has only one unknown.
+    solution: |
+      The first equation has only $p_2$ in it: $p_2^2 = qr/\mu_c^2$, so $p_2 = \sqrt{qr}/\mu_c$. We take the positive root, because the third equation makes $p_2$ a square. Then
+
+      $$K_\theta = \frac{\mu_c\,p_2}{r} = \frac{\sqrt{qr}}{r} = \sqrt{\frac{q}{r}}$$
+
+      The leverage $\mu_c$ has dropped out of it.
+  - ask: |
+      Now the rate gain. Write it in terms of $K_\theta$ and $\mu_c$.
+    lhs: K_\omega
+    answer: sqrt(2 * K / mu)
+    vars: {K: [0.3, 4], mu: [2, 12]}
+    symbols: {K: K_\theta, mu: \mu_c}
+    catch:
+      - {answer: sqrt(K / mu), say: "There's a 2 in the third equation."}
+      - {answer: 2 * K / mu, say: "That's the square of it."}
+    hints:
+      - Use the third equation. Swap $p_2$ for $rK_\theta/\mu_c$ and $p_3$ for $rK_\omega/\mu_c$.
+    solution: |
+      Turn the definitions of the gains around, $p_2 = rK_\theta/\mu_c$ and $p_3 = rK_\omega/\mu_c$, and put both into the third equation:
+
+      $$\frac{2rK_\theta}{\mu_c} = \frac{\mu_c^2}{r}\cdot\frac{r^2K_\omega^2}{\mu_c^2} = rK_\omega^2 \qquad\Longrightarrow\qquad K_\omega = \sqrt{\frac{2K_\theta}{\mu_c}}$$
+  - ask: |
+      How well damped is the loop? Put the feedback into the plant, and write the coefficient of $s$ in the closed-loop polynomial as a multiple of the natural frequency $\omega_n$.
+    lhs: \mu_c K_\omega
+    answer: sqrt(2) * wn
+    vars: {wn: [1, 6]}
+    symbols: {wn: \omega_n}
+    catch:
+      - {answer: 2 * wn, say: "That would be critical damping. Express the rate gain through the angle gain first, and then the angle gain through the natural frequency."}
+      - {answer: sqrt(2 * wn), say: "Check the units. Which power of the natural frequency is the angle gain times the leverage?"}
+    hints:
+      - "The closed loop is $s^2 + \\mu_c K_\\omega\\,s + \\mu_c K_\\theta$, and $\\omega_n^2$ is its last term, as in [pole placement](lesson:state-feedback)."
+    solution: |
+      Put the feedback into the plant and the characteristic polynomial is $s^2 + \mu_c K_\omega\,s + \mu_c K_\theta$. Match it to $s^2 + 2\zeta\omega_n s + \omega_n^2$, as in [pole placement](lesson:state-feedback). The constant term gives $\omega_n = \sqrt{\mu_c K_\theta}$, and the coefficient of $s$ is
+
+      $$\mu_c K_\omega = \mu_c\sqrt{\frac{2K_\theta}{\mu_c}} = \sqrt{2\mu_c K_\theta} = \sqrt2\,\omega_n$$
+
+      In the standard form it's $2\zeta\omega_n$, so $\zeta = \sqrt2/2 \approx 0.707$. It's the same for every stage and every $q/r$. The 0.7 we chose by habit in pole placement is what LQR picks when we charge for angle and gimbal and leave the rate free.
+  - ask: |
+      Propellant sloshing in the tanks means that the loop's natural frequency mustn't be higher than ${{wl}}\,\text{rad/s}$. The stage has $\mu_c = {{mu}}\,\text{s}^{-2}$ per radian, and you've settled on ${{dm}}^\circ$ as the most gimbal you'd tolerate. What's the tightest pitch limit you can write into Bryson's rule?
+    answer: th
+    unit: °
+    tolerance: 0.03
+    hints:
+      - The natural frequency depends on $K_\theta$, and $K_\theta$ on the two limits.
+    solution: |
+      Bryson's rule makes $q/r = (\delta_{\max}/\theta_{\max})^2$, so the angle gain is simply the ratio of the two limits, $K_\theta = \delta_{\max}/\theta_{\max}$. Then
+
+      $$\omega_n^2 = \mu_c K_\theta = \frac{\mu_c\,\delta_{\max}}{\theta_{\max}}$$
+
+      A tighter pitch limit is a faster loop, and at the slosh limit
+
+      $$\theta_{\max} = \frac{\mu_c\,\delta_{\max}}{\omega_n^2} = \frac{ {{mu}} \times {{dm}}^\circ }{ {{wl}}^2 } \approx {{th:3}}^\circ$$
+```
+
 ## LQR on the test rocket
 
 Let's put the test rocket's pitch axis through it, in the same fast dash through the lower atmosphere as before. In [the state-feedback lesson](lesson:state-feedback) the pitch obeyed
@@ -401,6 +726,29 @@ They gather near $-2$, the mirror image of the unstable open-loop pole at $+2$, 
 For single-input state feedback with a perfect measurement of the state, LQR guarantees at least $60^\circ$ of [[phase-margin]] and a [[gain-margin]] from $\tfrac12$ to $\infty$. These guarantees disappear once a state estimator, a sampling delay or an unmodeled actuator lag is added, so the margins must still be checked on the real loop, as in [the TVC lesson](lesson:tvc-control).
 :::
 
+```problem
+id: optimal-so-no-checks
+type: self
+level: 3
+prompt: |
+  The worked example had a pitch mode $\dot x = 2x + 10u$. Bryson's rule with $5^\circ$ of pitch and $8^\circ$ of gimbal gave it a gain of $k = 1.81$. The gimbal has a hard stop at $8^\circ$, a bad gust can leave $10^\circ$ of error, and between the gyro and the nozzle the real loop has $40\,\text{ms}$ of delay.
+
+  A colleague writes: "We told LQR that $8^\circ$ is the maximum, so it won't ask for more. And LQR guarantees $60^\circ$ of phase margin, so we can skip the delay analysis."
+
+  Write the reply you'd send. Deal with both claims, with a number for each, and say what you'd do next.
+rubric:
+  - The weights only set a price. After the bad gust the first command is about 18°, far beyond the stop, so the gimbal saturates
+  - "The guarantee is for the loop without delay. The crossover is near 18 rad/s, so 40 ms costs about 0.72 rad, roughly 41° of phase margin"
+  - Names a sensible next step, such as a smaller $q/r$ (which lowers both the first command and the crossover), a shorter delay, or a simulation with the stop and the delay in it
+  - (Bonus) The vehicle can still be caught from 10° with the gimbal on its stop, because $10 \times 8^\circ$ is more than $2 \times 10^\circ$
+solution: |
+  The $8^\circ$ went into the cost as a price, and nothing in LQR treats it as a limit. The command is $kx$, so after the bad gust it starts at $1.81 \times 10^\circ \approx 18^\circ$, and the gimbal will be sitting on its stop. We'd get away with it here: at the stop, $\dot x = 2 \times 10^\circ - 10 \times 8^\circ$, which is $-60^\circ/\text{s}$, so the error does come back. But while the gimbal is on its stop the feedback isn't working, and nothing LQR promised applies.
+
+  The $60^\circ$ is a promise about a loop with no delay in it. To see what $40\,\text{ms}$ costs we need the crossover ([frequency-domain design](lesson:frequency-domain)). The loop is $L = kb/(s - a) = 18.1/(s - 2)$, and its size is 1 where $\omega^2 + 2^2 = 18.1^2$, at $\omega_c \approx 18\,\text{rad/s}$. The delay takes off $18 \times 0.040 = 0.72\,\text{rad}$, about $41^\circ$. Without it this loop has a margin of $\arctan(18/2) \approx 84^\circ$, so it would be left with a little over $42^\circ$, below the $45^\circ$ we usually ask for. A loop with the same crossover and only the guaranteed $60^\circ$ would be left with $19^\circ$.
+
+  I'd lower $q/r$. A smaller gain brings down the first command and the crossover together, so it helps with both. Then I'd run the gust in a simulation with the stop and the delay in it before anybody loads the gain.
+```
+
 ## Gain scheduling
 
 Every LQR design is made for one linear model, and a rocket isn't one model. The engine's leverage is $\mu_c = F l_{cg}/I$, the thrust times the lever arm from the gimbal to the center of mass, over the moment of inertia, and as propellant burns the mass and the moment of inertia fall and the center of mass moves. As the vehicle climbs, the dynamic pressure rises to Max-Q and falls again, and $\mu_\alpha$ changes with it. Both change by large factors during a flight, so the model we designed for at liftoff isn't the one we're flying a minute later.
@@ -408,6 +756,16 @@ Every LQR design is made for one linear model, and a rocket isn't one model. The
 One design can't cover all of that, so we make several, and that's [[gain-scheduling]]. We pick a handful of flight conditions along the planned trajectory: liftoff, Max-Q, a few points in between, and near burnout. At each one we linearize the model, as if the vehicle were frozen there, and design a controller for it. The gains go into a table, indexed by something the flight computer knows during the flight, such as the time since liftoff, the Mach number, an estimate of the dynamic pressure or the propellant remaining. In flight the computer looks up where it is and interpolates between the neighboring rows, as the drawing shows for an ascent.
 
 ::figure[Gain scheduling along an ascent. A controller is designed at each marked flight condition, and in flight the computer looks up the present condition in the table and interpolates between rows.]{src="figures/lqr-gain-schedule.svg" alt="An ascent with five design points from liftoff to near burnout, each a row of a gain table; the present moment lies between rows 3 and 4."}
+
+:::think
+The simplest index for the table is the time since liftoff, because it needs no estimate of anything. Now suppose that one engine of nine shuts down a minute into the ascent, and the others carry on. What's wrong with the row the computer looks up from then on? What would you index on instead?
+
+---
+
+The clock keeps to the schedule and the rocket doesn't. With a ninth of the thrust gone it climbs more slowly, so at any given time it's lower and slower than the table assumes, and Max-Q comes later. It also burns propellant more slowly, so it's heavier, with more inertia. Less thrust and more inertia both make $\mu_c$ smaller than the table's. So the gains in the row for that time, which were cut back for a light vehicle with a strong engine, are too low for the one that's flying, and it may still have the worst of the air ahead of it.
+
+I'd index on what the gains depend on. The propellant remaining tells us about the mass and the inertia, the estimated dynamic pressure tells us about $\mu_\alpha$, and the thrust has to be corrected for the engines that are actually running.
+:::
 
 How should the gains change from one row to the next? For an axis that behaves like a double integrator, $\ddot\theta = \mu_c\,\delta$ (pitch once the air is thin enough that $\mu_\alpha$ hardly matters, for instance), there's a simple answer. Feed back $\delta = -(k_1\theta + k_2\dot\theta)$ and the closed loop is
 
@@ -447,6 +805,63 @@ solution: |
   $$k_2 = \frac{b_1 k_1}{b_2} = \frac{ {{s1}} }{ {{b2}} } = {{k2:3}}$$
 
   So the schedule divides the gain by the control effectiveness: when $b$ goes up by some factor, $k$ comes down by the same factor.
+```
+
+```problem
+id: one-gain-or-a-table
+level: 3
+params:
+  a1: {range: [0.5, 1], step: 0.1}
+  b1: {range: [5, 8], step: 0.5}
+  a2: {range: [2, 3.6], step: 0.2}
+  db: {range: [0.5, 2], step: 0.5}
+  a3: {range: [0.3, 0.8], step: 0.1}
+  f: {range: [1.6, 2.4], step: 0.1}
+  th: {choice: [0.1, 0.12, 0.15]}
+  hi: {range: [12, 16], step: 1}
+derived:
+  b2: b1 + db
+  b3: round(b1 * f, 1)
+  lam: ln(2) / th
+  l1: (a1 + lam) / b1
+  l2: (a2 + lam) / b2
+  l3: (a3 + lam) / b3
+  h1: (a1 + hi) / b1
+  h2: (a2 + hi) / b2
+  h3: (a3 + hi) / b3
+  low: max(l1, l2, l3)
+  high: min(h1, h2, h3)
+  gap: high - low
+require: abs(gap) > 0.06
+prompt: |
+  The pitch of a first stage is modeled as $\dot x = a x + b u$ and controlled with $u = -kx$. The numbers change on the way up:
+
+  | | $a$ ($\text{s}^{-1}$) | $b$ ($\text{s}^{-1}$) |
+  |:--|:--:|:--:|
+  | Liftoff | ${{a1}}$ | ${{b1}}$ |
+  | Max-Q | ${{a2}}$ | ${{b2}}$ |
+  | Near burnout | ${{a3}}$ | ${{b3}}$ |
+
+  The trajectory people need any pitch error to halve within ${{th}}\,\text{s}$, all the way up. The actuator people won't accept a closed-loop pole further left than $-{{hi}}\,\text{s}^{-1}$ at any point, because their gimbal can't keep up with it.
+
+  One fixed gain would save a table, and the testing that goes with it. Is there one? Answer with the width of the range of gains that would do, from the lowest to the highest. If no single gain will do, it comes out negative: take the highest gain the actuator allows and subtract the lowest the trajectory needs.
+answer: gap
+abs: 0.02
+hints:
+  - Turn the halving time into a pole. Then each flight condition gives you a lowest gain and a highest one.
+  - The fixed gain has to be above all three of the lowest and below all three of the highest.
+solution: |
+  Both demands are about the closed-loop pole, $a - bk$, so put them both in those terms. An error that decays as $e^{-\lambda t}$ halves in $\ln 2/\lambda$, so the trajectory needs $\lambda \ge \ln 2/{{th}} = {{lam:3}}\,\text{s}^{-1}$, and the actuator needs $\lambda \le {{hi}}\,\text{s}^{-1}$. With $\lambda = bk - a$, the gain is $k = (a + \lambda)/b$, and each flight condition gives a lowest and a highest one:
+
+  | | Lowest $k$ | Highest $k$ |
+  |:--|:--:|:--:|
+  | Liftoff | ${{l1:.3f}}$ | ${{h1:.3f}}$ |
+  | Max-Q | ${{l2:.3f}}$ | ${{h2:.3f}}$ |
+  | Near burnout | ${{l3:.3f}}$ | ${{h3:.3f}}$ |
+
+  A fixed gain has to be at least the largest number in the first column, ${{low:.3f}}$, and at most the smallest in the second, ${{high:.3f}}$. So the room is ${{high:.3f}} - {{low:.3f}} \approx {{gap:.2f}}$.
+
+  If that's negative, the gains have to be scheduled, and dividing by $b$ takes care of most of it. If it's positive a single gain in the middle of the range will do, though I'd want to know how sure anybody is of the $b$ near burnout before I gave up the table, because that's the one that sets the upper limit.
 ```
 
 :::recap

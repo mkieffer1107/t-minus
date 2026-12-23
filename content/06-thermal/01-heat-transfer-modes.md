@@ -2,14 +2,24 @@
 id: heat-transfer-modes
 title: Conduction, Convection and Radiation
 summary: The three ways heat moves, the law that governs each, and how to tell which one carries most of the heat in a given situation.
-minutes: 34
+minutes: 100
 prereqs:
   - thermo-gases
+exercises:
+  - thermo-gases
 objectives:
-  - Apply Fourier's law to steady conduction through a wall
-  - Apply Newton's law of cooling with a heat-transfer coefficient
-  - Apply the Stefan–Boltzmann law for radiated power
-  - Decide which mode dominates in a given situation
+  - Work out how the heat through a wall depends on its thickness, and use Fourier's law to size a layer or check one
+  - Use Newton's law of cooling, and get its coefficient from a measurement
+  - Find the net heat a surface radiates, and the coefficient that stands in for it near room temperature
+  - Say which modes act in a given situation, add them up, and pick the one to design around
+practice:
+  - valve-heater
+  - foam-on-test
+  - hot-duct
+  - coolant-lost
+  - vacuum-or-foam
+  - two-tests
+  - shiny-box
 terms:
   - conduction
   - convection
@@ -35,7 +45,31 @@ Let's find the law for the simplest case we can think of, a flat wall with one f
 
 It depends on the temperature difference $\Delta T = T_1 - T_2$, and experiment says the dependence is a plain proportion: twice the difference, twice the heat. It depends on the area of the face, $A$, and here we don't need an experiment, because a wall of twice the area is just two walls side by side, each carrying what one wall carries. So the rate is proportional to $A$.
 
-The thickness takes a little more thought. Stack two identical slabs, each of thickness $L$, between the same two temperatures, as in the figure. In the steady state every watt that enters the first slab has to leave through the second, because heat can't pile up at the joint between them. Two identical slabs carrying the same heat must have the same temperature drop across each, so each gets $\Delta T/2$. But then each one is a single slab of thickness $L$ working across half the difference, and by the proportion we just agreed on it carries half the heat. So doubling the thickness halves the rate, and the rate goes as $1/L$.
+The thickness takes a little more thought. Say one slab of thickness $L$ carries a heat rate $\dot Q_1$ between these two temperatures. Now stack $n$ of those slabs face to face, so that the wall is $n$ times as thick, and hold the two outer faces of the stack at the same $T_1$ and $T_2$ as before.
+
+:::think
+How many watts cross the stack? You have the proportion we just agreed on, and you know that nothing is changing anymore, at the joints between the slabs or anywhere else.
+
+```formula
+lhs: \dot Q
+answer: Q1 / n
+vars: [Q1, n]
+symbols: {Q1: \dot Q_1}
+catch:
+  - answer: Q1
+    say: Every slab does carry the same heat as its neighbor. But does each one still have the whole temperature difference across it?
+  - answer: n * Q1
+    say: That makes a thick wall leak more than a thin one. How much of the temperature difference does each slab get?
+```
+
+---
+
+In the steady state every watt that enters the first slab has to leave through the second, and so on down the stack, because heat can't pile up at a joint. Identical slabs carrying the same heat must have the same temperature drop across each, so each gets $\Delta T/n$. But then each one is a single slab of thickness $L$ working across an $n$th of the difference, and by the proportion we agreed on it carries an $n$th of the heat:
+
+$$\dot Q = \frac{\dot Q_1}{n}$$
+:::
+
+So a wall $n$ times as thick passes $1/n$ of the heat, which means that the rate goes as $1/L$. The figure shows it for two slabs.
 
 ::figure[A slab twice as thick is two slabs in series. The same heat has to cross both, so each takes half the temperature drop, and the heat rate is half that of a single slab.]{src="figures/heat-transfer-modes-slab.svg" alt="Left: a single slab of thickness L with its faces at T1 and T2; the temperature falls in a straight line through it and heat flows from the hot face to the cold one. Right: two identical slabs stacked, total thickness 2L, between the same two temperatures. The same heat crosses both, so each takes half the drop and the interface sits halfway between T1 and T2."}
 
@@ -95,6 +129,47 @@ solution: |
   $$\begin{aligned} \dot Q &= kA\frac{\Delta T}{L} \\[3pt] &= {{k}} \times {{A}} \times \frac{ {{dT}} }{ {{L}} } = {{Q}}\,\text{W} \end{aligned}$$
 ```
 
+```problem
+id: foam-on-test
+level: 2
+params:
+  side: {choice: [0.25, 0.3, 0.4, 0.5]}
+  smm: {choice: [20, 25, 30]}
+  Th: {range: [306, 316], step: 2}
+  Tc: {range: [278, 286], step: 2}
+  kc: {choice: [0.028, 0.030, 0.032]}
+  worse: {range: [1.12, 1.4], step: 0.04}
+  d: {range: [40, 80], step: 5}
+derived:
+  A: side^2
+  dT: Th - Tc
+  P: sig(2 * kc * worse * A * dT / (smm / 1000), 3)
+  half: P / 2
+  km: sig(half * (smm / 1000) / (A * dT), 4)
+  ratio: km / kc
+  dn: d * km / kc
+  extra: dn - d
+prompt: |
+  Before you buy foam for a tank, you have it tested. A thin electric heater plate, ${{side}}\,\text{m}$ square, is sandwiched between two identical sheets of the foam, each ${{smm}}\,\text{mm}$ thick. Water-cooled plates hold the outer faces of both sheets at ${{Tc}}\,\text{K}$, and the edges are guarded so that no heat gets out sideways. When everything has stopped changing, the heater plate is at ${{Th}}\,\text{K}$ and draws ${{P}}\,\text{W}$.
+
+  The data sheet promises $k = {{kc:.3f}}\,\text{W/(m·K)}$, and the drawing calls for ${{d}}\,\text{mm}$ of this foam on the tank, worked out from that figure. How thick should the foam be, to let in no more heat than the designer was counting on? (Assume it misses its data sheet by the same percentage on the cold tank as it does in the test.)
+answer: dn
+unit: mm
+hints:
+  - The heater's power has two ways out.
+  - The test gives you the conductivity the foam really has. What has to stay the same for the tank to leak what the designer expected?
+solution: |
+  The test tells us the real $k$, once we know how much heat went through how much foam. All ${{P}}\,\text{W}$ leave the heater, but there's a sheet on each side of it, so each sheet carries half, ${{half}}\,\text{W}$. Turn Fourier's law around for $k$, with $\Delta T = {{Th}} - {{Tc}} = {{dT}}\,\text{K}$ and an area of ${{side}}^2 = {{A}}\,\text{m}^2$:
+
+  $$k = \frac{\dot Q\,L}{A\,\Delta T} = \frac{ {{half}} \times {{smm}}\times10^{-3} }{ {{A}} \times {{dT}} } \approx {{km}}\,\text{W/(m·K)}$$
+
+  That's ${{ratio:3}}$ times what the data sheet promises. The temperatures at the tank aren't ours to change, so the flux $k\,\Delta T/L$ stays what the designer wanted only if $L$ grows in the same proportion as $k$:
+
+  $$L = {{d}} \times \frac{ {{km}} }{ {{kc:.3f}} } \approx {{dn:3}}\,\text{mm}$$
+
+  That's ${{extra:2}}\,\text{mm}$ more foam over the whole tank. If you'd forgotten that the heater feeds two sheets, you'd have found a conductivity twice as high, and that ought to look wrong for a foam.
+```
+
 ## Convection into a moving fluid
 
 Hold your hand above a hot plate and you feel the heat without touching anything. The air next to the plate warms up, expands and rises, and cooler air slides in to take its place and be warmed in turn. Blow a fan across the plate and it cools faster still. This is [[convection]]. It starts as conduction into a fluid, and what makes it so much more effective is that the fluid moves: it carries the warmed portion away and keeps bringing fresh, cool fluid up to the surface.
@@ -103,9 +178,33 @@ I'll say right away that the detailed physics here is hard, much harder than con
 
 ::figure[Next to the wall the fluid is nearly at rest, and heat crosses a thin film of thickness δ by conduction. Beyond the film the flow carries the warmed fluid away, and the temperature is nearly that of the free stream.]{src="figures/heat-transfer-modes-film.svg" alt="Fluid flowing over a hot wall. The fluid speed rises from zero at the wall to the free-stream speed, and the temperature falls from the wall temperature Ts to the fluid temperature T-infinity across a thin film of thickness delta next to the wall. Inside that film heat crosses by conduction."}
 
-Now we can use what we already have. Treat the film as a slab of fluid of thickness $\delta$ and conductivity $k_f$, with the surface temperature $T_s$ on one side and the temperature of the fluid far away, $T_\infty$, on the other. Fourier's law, $\dot Q = kA\,\Delta T/L$, gives the flux through such a slab as about
+Now we can use what we already have. Treat the film as a slab of fluid of thickness $\delta$ and conductivity $k_f$, with the surface temperature $T_s$ on one side and the temperature of the fluid far away, $T_\infty$, on the other.
+
+:::think
+How much heat crosses each square meter of that film every second?
+
+```formula
+lhs: q
+answer: kf * (Ts - Tinf) / delta
+vars: [kf, Ts, Tinf, delta]
+symbols: {kf: k_f, Ts: T_s, Tinf: T_\infty, delta: \delta}
+catch:
+  - answer: kf * (Ts - Tinf) * delta
+    say: Would a thicker film let more heat through, or less?
+  - answer: kf * (Tinf - Ts) / delta
+    say: Check the sign. The surface is the warm side here, and we're counting the heat that leaves it.
+  - answer: kf * (Ts - Tinf)
+    say: The units don't come out as watts per square meter yet. What else decides how steep the temperature falls?
+```
+
+---
+
+It's a slab like any other, so Fourier's law, $\dot Q = kA\,\Delta T/L$, applies to it. Divide by the area to get the flux, and put in the film's own conductivity and thickness:
 
 $$q \approx \frac{k_f}{\delta}\,(T_s - T_\infty)$$
+
+It's only roughly right, because a real film has no sharp edge.
+:::
 
 We don't know $\delta$. It depends on what the fluid is, how fast it's moving and the shape of the thing it's flowing over. So we do the honest thing and sweep all of that ignorance into one coefficient, $h$ in place of $k_f/\delta$, and multiply by the area to get the total rate. That's Newton's law of cooling:
 
@@ -149,6 +248,52 @@ solution: |
   Notice that $h$ is in the denominator. Halve it, with stiller air, and the surface runs twice as far above the room. Put a fan on the same box and it runs far cooler.
 ```
 
+```problem
+id: coolant-lost
+level: 3
+params:
+  h: {range: [7000, 12000], step: 500}
+  L: {choice: [1, 1.2, 1.5, 2]}
+  T0: {choice: [600, 650, 700]}
+  Tl: {choice: [900, 950]}
+  tv: {range: [30, 100], step: 5}
+derived:
+  q: h * (3300 - T0)
+  qM: q / 1e6
+  dT: Tl - T0
+  E: sig(8900 * 400 * (L / 1000) * dT, 4)
+  EM: E / 1e6
+  t: sig(1000 * E / q, 4)
+  m: t - tv
+require: abs(m) > 6
+prompt: |
+  A small rocket engine keeps its copper-alloy chamber wall alive by pumping fuel through passages behind it. In normal running the wall averages ${{T0}}\,\text{K}$. On the other side of it is gas at an effective $3{,}300\,\text{K}$, with $h = {{h}}\,\text{W/(m}^2\text{·K)}$.
+
+  You're asked what happens if the coolant pump fails and the passages run dry. The wall is ${{L}}\,\text{mm}$ thick, and the alloy has a density of $8{,}900\,\text{kg/m}^3$ and a specific heat of about $400\,\text{J/(kg·K)}$. It's too weak to hold the pressure once it averages ${{Tl}}\,\text{K}$. The controller needs ${{tv}}\,\text{ms}$ to notice the failure and shut the engine down.
+
+  Is that quick enough? Answer with the margin in milliseconds, the time the wall has minus the time the controller needs, and make it negative if the wall gets there first. (Take the heat flux to stay what it was at the start.)
+answer: m
+unit: ms
+abs: 2
+hints:
+  - With the passages dry, everything that comes in from the gas stays in the metal.
+  - "Work on one square meter of wall. How many joules does it take to warm it that far? The specific heat is the energy to warm one kilogram by one kelvin, as in [the lesson on heat and gases](lesson:thermo-gases)."
+solution: |
+  With no coolant nothing leaves the back of the wall, so every joule that arrives goes into warming it. We need two things, how fast the joules arrive and how many the wall can take, and both are easiest for one square meter.
+
+  They arrive by convection:
+
+  $$q = h\,(T_{\text{gas}} - T_{\text{wall}}) = {{h}} \times (3{,}300 - {{T0}}) = {{q}}\,\text{W/m}^2$$
+
+  or ${{qM}}\,\text{MW}$ on each square meter. A square meter of the wall has a mass of $\rho L$, and warming it by ${{Tl}} - {{T0}} = {{dT}}\,\text{K}$ takes
+
+  $$\rho L\,c\,\Delta T = 8{,}900 \times {{L}}\times10^{-3} \times 400 \times {{dT}} \approx {{E}}\,\text{J}$$
+
+  Divide one by the other and the wall lasts ${{t:3}}\,\text{ms}$. The controller needs ${{tv}}$, so the margin is ${{t:3}} - {{tv}} \approx {{m:3}}\,\text{ms}$.
+
+  If that's negative, the controller has to be quicker or the wall thicker. If it's positive I still wouldn't call it comfortable, because the face toward the gas is a good deal hotter than the average we've been using.
+```
+
 ## Radiation across empty space
 
 Take the air away and both of the first two modes stop. There's nothing to conduct through and nothing to carry heat off. And yet the Sun warms the Earth across 150 million kilometers of empty space, so there has to be a third way.
@@ -165,9 +310,33 @@ Put numbers in to see what a fourth power does. A black surface, $\varepsilon = 
 
 Where does the fourth power come from? The honest answer is the statistical physics of radiation, which this book doesn't develop, but you can see the outline of it. Radiation in equilibrium at temperature $T$ is a gas of photons, and a typical photon has an energy of order $k_B T$. How many photons are there? The number of modes of the field per unit volume, up to a given energy, grows as the cube of that energy, because the modes fill a three-dimensional space of wave vectors. So the density of photons grows as $T^3$. Each carries an energy of about $k_B T$, so the energy density grows as $T^4$, and the flux is just that energy escaping at the speed of light, so it grows as $T^4$ too. Planck's law supplies the constant, $\sigma = 2\pi^5 k_B^4/(15 h^3 c^2)$, where $h$ is Planck's constant for once and not our coefficient.
 
-That's what a surface sends out. But it's also sitting in the glow of everything around it, and it absorbs some of that. Say the surroundings are at $T_0$. How much does our surface take in? Here's a way to find out without any new physics. Suppose for a moment the surface were at $T_0$ as well. Then it would be in equilibrium with its surroundings and its temperature wouldn't change, so it would have to be absorbing exactly what it emits, which is $\varepsilon\sigma T_0^4$. (That's for a gray surface, one with the same $\varepsilon$ at every wavelength. [The radiative balance lesson](lesson:radiation-space) refines it.) Now, what a surface absorbs can't depend on its own temperature, only on what's arriving. So it absorbs $\varepsilon\sigma T_0^4$ whatever its temperature is, and the net flux it loses is what it emits minus that:
+That's what a surface sends out. But it's also sitting in the glow of everything around it, and it absorbs some of that. Say the surroundings are all at a temperature $T_0$. We'd like the net flux, what the surface sends out minus what it takes in. (Take a gray surface, one with the same $\varepsilon$ at every wavelength. [The radiative balance lesson](lesson:radiation-space) refines that.)
+
+:::think
+What's the net flux it loses? There's no new physics in this. Ask what would happen if the surface were at $T_0$ too, and then whether the amount it absorbs can depend on its own temperature.
+
+```formula
+lhs: q_{\text{net}}
+answer: eps * sigma * (T^4 - T0^4)
+vars: [eps, sigma, T, T0]
+symbols: {eps: \varepsilon, sigma: \sigma, T0: T_0}
+catch:
+  - answer: eps * sigma * (T - T0)^4
+    say: Work out what goes out and what comes in one at a time, and then subtract. The fourth power of a difference isn't the difference of the fourth powers.
+  - answer: sigma * (eps * T^4 - T0^4)
+    say: Put T equal to the surroundings' temperature. This says the surface would warm itself up, with everything around it at the same temperature.
+  - answer: eps * sigma * T^4
+    say: That's what goes out. How much comes back in?
+```
+
+---
+
+Suppose for a moment the surface were at $T_0$ as well. Then it would be in equilibrium with its surroundings and its temperature wouldn't change, so it would have to be absorbing exactly what it emits, which is $\varepsilon\sigma T_0^4$. Now, what a surface absorbs can't depend on its own temperature, only on what's arriving. So it absorbs $\varepsilon\sigma T_0^4$ whatever its temperature is, and the net flux it loses is what it emits minus that:
 
 $$q_{\text{net}} = \varepsilon\,\sigma\,(T^4 - T_0^4)$$
+:::
+
+The hotter the surface, the less the second term matters. At $1{,}000\,\text{K}$ in a $300\,\text{K}$ room, what comes back is $300^4/1{,}000^4$ of what goes out, under one percent.
 
 :::think
 A plate at $300\,\text{K}$ is heated until it reaches $600\,\text{K}$. By what factor has the power it radiates increased? What does that tell you about how radiation differs in character from the other two modes?
@@ -201,6 +370,68 @@ solution: |
   $$\approx {{Q:3}}\,\text{W}$$
 ```
 
+```problem
+id: hot-duct
+level: 3
+params:
+  Th: {range: [700, 900], step: 20}
+  eps: {range: [0.7, 0.9], step: 0.05}
+  k: {choice: [0.04, 0.05, 0.06, 0.07, 0.08]}
+  T: {range: [390, 430], step: 10}
+  cut: {choice: [30, 40, 50]}
+derived:
+  sg: 5.67e-8
+  q: sig(eps * sg * T^4, 4)
+  dT: Th - T
+  Lmm: sig(1000 * k * dT / q, 4)
+  T2: T - cut
+  q2: sig(eps * sg * T2^4, 4)
+  dT2: Th - T2
+  L2mm: sig(1000 * k * dT2 / q2, 4)
+  extra: L2mm - Lmm
+prompt: |
+  A duct on the outside of an upper stage carries hot turbine exhaust. It gets a wrap of fibrous insulation, closed with adhesive tape, and the tape comes off if it gets too hot. In space, on the shaded side, the outside of the wrap faces a black, empty sky, so you can ignore anything that comes back from it. The duct is wide enough that the wrap can be treated as a flat layer.
+steps:
+  - ask: |
+      The duct's skin is at $T_h$, and the outside of the wrap must settle at a temperature $T$. How thick does the wrap have to be? It has conductivity $k$, and its outer face has emissivity $\varepsilon$.
+    lhs: L
+    answer: k * (Th - T) / (eps * sigma * T^4)
+    vars: {k: [0.03, 0.1], Th: [650, 950], T: [350, 450], eps: [0.3, 0.95], sigma: [5.5e-8, 5.8e-8]}
+    symbols: {Th: T_h, eps: \varepsilon, sigma: \sigma}
+    catch:
+      - {answer: eps * sigma * T^4 / (k * (Th - T)), say: "Upside down. Does a thicker wrap make the outside hotter or cooler?"}
+      - {answer: k * (Th - T) / (eps * sigma * Th^4), say: "Which surface does the radiating, the duct or the outside of the wrap?"}
+      - {answer: k * Th / (eps * sigma * T^4), say: "Conduction is driven by a difference of temperature. What are the two sides of the wrap at?"}
+    hints:
+      - Follow one watt from the duct to the sky. How does it get through the wrap, and how does it get away from the outer face?
+      - In the steady state the two rates are the same.
+    solution: |
+      Heat crosses the wrap by conduction and leaves its outer face by radiation, since there's no air. Once nothing is changing, what crosses each square meter has to leave it:
+
+      $$\frac{k\,(T_h - T)}{L} = \varepsilon\,\sigma\,T^4 \qquad\Longrightarrow\qquad L = \frac{k\,(T_h - T)}{\varepsilon\,\sigma\,T^4}$$
+  - ask: |
+      The duct runs at ${{Th}}\,\text{K}$. The wrap has $k = {{k}}\,\text{W/(m·K)}$ and $\varepsilon = {{eps}}$, and the tape is rated to ${{T}}\,\text{K}$. What's the thinnest wrap that keeps the tape on, in millimeters?
+    answer: Lmm
+    unit: mm
+    solution: |
+      The outer face at the tape's limit radiates ${{eps}} \times 5.67\times10^{-8} \times {{T}}^4 \approx {{q}}\,\text{W/m}^2$, and
+
+      $$L = \frac{ {{k}} \times ({{Th}} - {{T}}) }{ {{q}} } \times 1{,}000 \approx {{Lmm}}\,\text{mm}$$
+  - ask: |
+      A test shows that in vacuum the tape lets go ${{cut}}\,\text{K}$ below its rating. How many millimeters does that add to the wrap?
+    answer: extra
+    unit: mm
+    tolerance: 0.04
+    hints:
+      - Only $T$ changes, and it's in the formula twice.
+    solution: |
+      Now $T$ can be only ${{T2}}\,\text{K}$, where the face radiates ${{q2}}\,\text{W/m}^2$. The same formula gives
+
+      $$L = \frac{ {{k}} \times ({{Th}} - {{T2}}) }{ {{q2}} } \times 1{,}000 \approx {{L2mm}}\,\text{mm}$$
+
+      which is ${{extra:3}}\,\text{mm}$ more. The drop across the wrap hardly grew. Nearly all of the extra comes from the $T^4$ underneath, because a cooler face can get rid of much less heat, so much less must be let through to it.
+```
+
 ## Radiation near room temperature
 
 The fourth powers are a nuisance when radiation is working alongside convection, which is linear in the temperature difference. When the surface is only a little warmer than its surroundings we can make radiation linear too.
@@ -209,11 +440,33 @@ Write $\Delta T = T - T_0$ and take it to be small. The difference of fourth pow
 
 $$T^4 - T_0^4 = (T - T_0)(T + T_0)(T^2 + T_0^2)$$
 
-and if $T_0$ is nearly $T$, the second factor is about $2T$ and the third about $2T^2$. So $T^4 - T_0^4 \approx 4T^3\,\Delta T$. Put that into $q_{\text{net}} = \varepsilon\sigma\,(T^4 - T_0^4)$ and the flux is $4\varepsilon\sigma T^3\,\Delta T$. That has the shape of Newton's law, a coefficient times a temperature difference, with the coefficient
+and that's still exact. Now use the fact that $T_0$ is nearly $T$.
 
-$$h_{\text{rad}} \approx 4\,\varepsilon\,\sigma\,T^3 \approx 6\,\varepsilon\,\text{W/(m}^2\text{K)}\ \ \text{near 300 K}$$
+:::think
+Simplify the last two factors, put the result into $q_{\text{net}} = \varepsilon\sigma\,(T^4 - T_0^4)$, and you'll have something with the shape of Newton's law, a coefficient times $\Delta T$. What's the coefficient?
 
-The 6 is $4 \times 5.67\times10^{-8} \times 300^3 = 6.1$. Now compare it with the list of $h$ values above, where still air was 5 to 25. A black surface near room temperature loses about as much heat by radiating as it does by convection into still air. So you can't leave radiation out of a room-temperature estimate just because nothing is glowing.
+```formula
+lhs: h_{\text{rad}}
+answer: 4 * eps * sigma * T^3
+vars: [eps, sigma, T]
+symbols: {eps: \varepsilon, sigma: \sigma}
+catch:
+  - answer: eps * sigma * T^3
+    say: The power of T is right. Add up each bracket with the two temperatures equal and see what number comes out in front.
+  - answer: eps * sigma * T^4
+    say: That's everything the surface sends out. You want the net flux, for each kelvin of difference.
+```
+
+---
+
+If $T_0$ is nearly $T$, the second factor is about $2T$ and the third about $2T^2$. So $T^4 - T_0^4 \approx 4T^3\,\Delta T$. Put that into the net flux and it's $4\varepsilon\sigma T^3\,\Delta T$, so
+
+$$h_{\text{rad}} \approx 4\,\varepsilon\,\sigma\,T^3$$
+
+It's the slope of $\varepsilon\sigma T^4$, which is what you'd have found by [linearizing](lesson:approximations) it.
+:::
+
+Near $300\,\text{K}$ that comes to about $6\,\varepsilon\,\text{W/(m}^2\text{·K)}$. The 6 is $4 \times 5.67\times10^{-8} \times 300^3 = 6.1$. Now compare it with the list of $h$ values above, where still air was 5 to 25. A black surface near room temperature loses about as much heat by radiating as it does by convection into still air. So you can't leave radiation out of a room-temperature estimate just because nothing is glowing.
 
 A foil emergency blanket is the same fact put to use. It keeps a person warm while barely touching them, because shiny foil has a very small $\varepsilon$, so it radiates very little of their heat away.
 
@@ -223,7 +476,12 @@ type: expression
 level: 2
 vars: {eps: [0.05, 1], T: [250, 450], sigma: [5.6e-8, 5.8e-8]}
 prompt: |
-  For a surface at temperature `T` (kelvin) with emissivity `eps`, only slightly warmer than its surroundings, radiation behaves like convection with an equivalent coefficient $h_{\text{rad}}$. Write it in terms of `eps`, `T` and the Stefan–Boltzmann constant (write it `sigma`).
+  For a surface at temperature $T$ (in kelvin) with emissivity $\varepsilon$, only slightly warmer than its surroundings, radiation behaves like convection with an equivalent coefficient $h_{\text{rad}}$. Write it in terms of $\varepsilon$, $T$ and the Stefan–Boltzmann constant $\sigma$.
+lhs: h_{\text{rad}}
+symbols: {eps: \varepsilon, sigma: \sigma}
+catch:
+  - {answer: eps * sigma * T^3, say: "The power of T is right, but a number is missing in front. What's the slope of a fourth power?"}
+  - {answer: eps * sigma * T^4, say: "That's everything the surface sends out, and not the net flux for each kelvin of difference."}
 answer: 4 * eps * sigma * T^3
 answerTex: 4\varepsilon\sigma T^3
 solution: |
@@ -251,6 +509,34 @@ solution: |
   $$\dot Q = \varepsilon\sigma A\,(T_s^4 - T_{\text{room}}^4) = 0.98 \times 5.67\times10^{-8} \times {{A}} \times \big({{Ts}}^4 - {{Troom}}^4\big) \approx {{Q:3}}\,\text{W}$$
 
   Is that believable? A resting body produces on the order of $100\,\text{W}$ in total, so the estimate is the right size. It's also why you feel the chill of a cold window even when the air is still: you're radiating to the glass. Clothing lowers the temperature of the surface that does the radiating, so the real figure is smaller.
+```
+
+```problem
+id: shiny-box
+type: self
+level: 3
+prompt: |
+  An avionics box stands on thin plastic feet in a room at $22\,^\circ\text{C}$, in still air. It dissipates $30\,\text{W}$, its outside surface is $0.15\,\text{m}^2$, and it's painted, with $\varepsilon \approx 0.9$. It's running a little warmer than people would like.
+
+  A colleague suggests covering it with polished aluminum tape: "Shiny things don't pick up heat, so it'll run cooler."
+
+  Write your reply. Predict the temperature of the box before and after, state what you had to assume, and say when the tape would be a good idea.
+rubric:
+  - The tape makes the box hotter, because this heat comes from inside and the shiny surface radiates less of it away
+  - Adds radiation and convection in still air, with an $h$ of about 5 to 10 and an $h_{\text{rad}}$ of about 5.5 falling to about 0.3, and gives both temperatures (with $h = 5$ the rise above the room goes from about 19 K to nearly 40 K)
+  - The tape helps where the heat comes from outside by radiation, for example from something hot nearby
+solution: |
+  All 30 W are made inside the box, so the question is how well the surface gets rid of heat, and it has two ways to do it. I'll take $h = 5\,\text{W/(m}^2\text{·K)}$ for still air, the low end of the usual range. Near room temperature radiation adds $h_{\text{rad}} \approx 6.1\,\varepsilon$, which is about 5.5 for the paint. The two act side by side on the same surface, so they add:
+
+  $$\Delta T = \frac{\dot Q}{(h + h_{\text{rad}})\,A} = \frac{30}{(5 + 5.5) \times 0.15} \approx 19\,\text{K}$$
+
+  and the box sits at about $41\,^\circ\text{C}$. Polished tape has $\varepsilon \approx 0.05$, so $h_{\text{rad}}$ drops to about 0.3:
+
+  $$\Delta T = \frac{30}{(5 + 0.3) \times 0.15} \approx 38\,\text{K}$$
+
+  and the box goes to about $60\,^\circ\text{C}$. The tape would shut off half of its cooling. (With $h = 10$ the change is smaller, from about 13 to 19 K, and it's still the wrong way.)
+
+  You're right that a shiny surface picks up little heat by radiation. That's worth having when the heat comes from outside, if the box sat beside a hot exhaust duct, say. Here I'd leave the paint alone and get the air moving.
 ```
 
 ## Which mode dominates
@@ -291,6 +577,52 @@ solution: |
 ```
 
 ```problem
+id: valve-heater
+level: 2
+params:
+  Tp: {range: [230, 255], step: 5}
+  a: {range: [0.6, 1.5], step: 0.1}
+  L: {range: [4, 8], step: 1}
+  A: {range: [0.02, 0.05], step: 0.005}
+  eps: {range: [0.1, 0.3], step: 0.05}
+derived:
+  sg: 5.67e-8
+  dT: 283 - Tp
+  Qc: sig(15 * a * 1e-4 * dT / (L / 100), 4)
+  Qr: sig(eps * sg * A * (283^4 - Tp^4), 4)
+  Q: Qc + Qr
+  P: Q / 0.7
+prompt: |
+  This one is half done, and you finish it.
+
+  A small thruster burns hydrazine, which freezes at about $275\,\text{K}$, so its valve has to be kept at $283\,\text{K}$ by an electric heater. The valve is in vacuum. A steel bracket ($k = 15\,\text{W/(m·K)}$, ${{a}}\,\text{cm}^2$ in cross-section, ${{L}}\,\text{cm}$ long) holds it to structure at ${{Tp}}\,\text{K}$, and everything the valve can see is at that temperature too. Its surface is ${{A}}\,\text{m}^2$, with $\varepsilon = {{eps}}$. How powerful a heater does it need?
+
+  **First,** the bracket conducts heat away over a difference of $283 - {{Tp}} = {{dT}}\,\text{K}$:
+
+  $$\dot Q_1 = \frac{kA\,\Delta T}{L} = \frac{15 \times {{a}}\times10^{-4} \times {{dT}} }{ {{L}}\times10^{-2} } \approx {{Qc}}\,\text{W}$$
+
+  **Second,** ask what other way out the heat has, and how much goes that way.
+
+  **Third,** heaters like this are switched on and off by a thermostat, and the project wants this one on for no more than 70% of the time on the coldest day, so that there's something in hand. Find the power to order.
+answer: P
+unit: W
+tolerance: 0.03
+hints:
+  - There's no air around the valve, so what's left besides the bracket is radiation, both ways.
+  - On average the heater has to supply what's lost. If it's on for 70% of the time, how much must it give while it's on?
+solution: |
+  In vacuum the only other way out is radiation. The valve sends out $\varepsilon\sigma T^4$ and gets some back from its surroundings, so the net loss is
+
+  $$\dot Q_2 = \varepsilon\sigma A\,(T^4 - T_0^4) = {{eps}} \times 5.67\times10^{-8} \times {{A}} \times (283^4 - {{Tp}}^4) \approx {{Qr}}\,\text{W}$$
+
+  Together the valve loses ${{Qc}} + {{Qr}} = {{Q}}\,\text{W}$, and the heater has to supply that on average. If it's on for only 70% of the time it has to be stronger than the loss by that factor:
+
+  $$P = \frac{ {{Q}} }{0.7} \approx {{P:3}}\,\text{W}$$
+
+  Compare the two losses, ${{Qc}}\,\text{W}$ through the bracket and ${{Qr}}\,\text{W}$ from the surface, and you know which one to work on if there isn't that much power to spare.
+```
+
+```problem
 id: radiation-vs-conduction
 level: 3
 params:
@@ -316,7 +648,97 @@ solution: |
 
   The ratio is $q_b/q_a = {{qr:4}} / {{qc}} \approx {{ratio:3}}$.
 
-  So a vacuum between two dull surfaces leaks about as much heat as a few centimeters of foam, and more than a thick layer of it, which isn't what most people expect of a vacuum. (The effective emissivity of two facing walls is lower than that of either one. For two walls of the same emissivity $\varepsilon_1$ it is $\varepsilon_1/(2 - \varepsilon_1)$.) An empty gap only insulates well if the surfaces facing each other across it radiate poorly. Multilayer insulation is built to do exactly that, as we'll see in [Cryogenic Propellants](lesson:cryogenics).
+  So a vacuum between two dull surfaces leaks about as much heat as a few centimeters of foam, and more than a thick layer of it, which isn't what most people expect of a vacuum. (The effective emissivity of two facing walls is lower than that of either one, because each sends some of the radiation back. You'll work out by how much in [Cryogenic Propellants](lesson:cryogenics).) An empty gap only insulates well if the surfaces facing each other across it radiate poorly. Multilayer insulation is built to do exactly that, as we'll see in the same lesson.
+```
+
+```problem
+id: vacuum-or-foam
+level: 2
+cases:
+  - {liq: liquid oxygen, Tc: 90}
+  - {liq: liquid methane, Tc: 112}
+  - {liq: liquid nitrogen, Tc: 77}
+params:
+  L: {range: [40, 80], step: 5}
+  k: {choice: [0.025, 0.03, 0.035]}
+  n: {choice: [2, 3, 4]}
+  gap: {range: [10, 25], step: 5}
+derived:
+  sg: 5.67e-8
+  dT: 300 - Tc
+  qf: sig(k * dT / (L / 1000), 4)
+  qa: sig(qf / n, 4)
+  qb: sig(sg * (300^4 - Tc^4), 4)
+  eps: qa / qb
+prompt: |
+  A storage tank for {{liq}} (${{Tc}}\,\text{K}$) is to be insulated against surroundings at $300\,\text{K}$. The plain way is ${{L}}\,\text{mm}$ of foam with $k = {{k}}\,\text{W/(m·K)}$. The other way is to build a second wall around the tank, ${{gap}}\,\text{mm}$ away, and pump the air out from between them.
+
+  The second wall costs a good deal more, so the project will pay for it only if it cuts the heat leak to $1/{{n}}$ of the foam's, or less. You're writing the specification for the finish of the two facing walls. What's the largest effective emissivity you can allow? (The effective emissivity is the $\varepsilon$ to use for the pair of walls together.)
+answer: eps
+tolerance: 0.03
+hints:
+  - What carries heat across a gap with no air in it?
+  - Find what the foam lets through each square meter. That sets how much the gap may pass.
+solution: |
+  Start with what the vacuum has to beat. The foam conducts, so each square meter of it passes
+
+  $$q = \frac{k\,\Delta T}{L} = \frac{ {{k}} \times {{dT}} }{ {{L}}\times10^{-3} } \approx {{qf}}\,\text{W/m}^2$$
+
+  and the gap is allowed $1/{{n}}$ of that, ${{qa}}\,\text{W/m}^2$. With the air gone, heat crosses the gap only by radiation. If the pair of walls were perfectly black it would pass
+
+  $$\sigma\,(T_h^4 - T_c^4) = 5.67\times10^{-8} \times (300^4 - {{Tc}}^4) \approx {{qb}}\,\text{W/m}^2$$
+
+  so the effective emissivity can be at most
+
+  $$\varepsilon = \frac{ {{qa}} }{ {{qb}} } \approx {{eps:3}}$$
+
+  Painted walls won't do. Two walls of polished metal at 0.05 each come to about 0.026 as a pair, so the specification can be met, as long as they're clean and stay that way. The ${{gap}}\,\text{mm}$ never came in: radiation crosses a wide gap as easily as a narrow one.
+```
+
+```problem
+id: two-tests
+level: 3
+params:
+  A: {range: [0.2, 0.5], step: 0.05}
+  e: {choice: [0.8, 0.85, 0.9]}
+  Tv: {range: [335, 355], step: 1}
+  T0: {range: [293, 297], step: 1}
+  Tb: {range: [309, 317], step: 1}
+derived:
+  P: round(e * 5.67e-8 * A * (Tv^4 - T0^4))
+  xb: sig((Tb^4 - T0^4) / 1e9, 4)
+  xv: sig((Tv^4 - T0^4) / 1e9, 4)
+  Qr: sig(P * xb / xv, 4)
+  Qc: P - Qr
+  dT: Tb - T0
+  h: Qc / (A * dT)
+  h1: P / (A * dT)
+require: [h > 5, h < 18]
+prompt: |
+  An electronics box has been run twice at the same power, ${{P}}\,\text{W}$, once in the air of the laboratory and once in a vacuum chamber. It stood on thin plastic feet both times. Its outside surface is ${{A}}\,\text{m}^2$.
+
+  | | Laboratory | Vacuum chamber |
+  |:--|:--:|:--:|
+  | Walls around it (and the air, if any) | ${{T0}}\,\text{K}$ | ${{T0}}\,\text{K}$ |
+  | Surface of the box, once steady | ${{Tb}}\,\text{K}$ | ${{Tv}}\,\text{K}$ |
+
+  The box will fly in a crew cabin where the air is stirred as it was in the laboratory, and the thermal model needs a convection coefficient for it. What value do you give them?
+answer: h
+unit: W/(m² K)
+tolerance: 0.04
+hints:
+  - In the laboratory two modes were at work and in the chamber only one. What does the chamber tell you about the surface?
+  - Work out how much of the power left by radiation in the laboratory. The rest went into the air.
+solution: |
+  In the laboratory the box lost heat in two ways at once, so dividing the power by $A\,\Delta T$ would credit the air with the radiation's share too. The chamber run is there to separate them. In vacuum all ${{P}}\,\text{W}$ left by radiation, and $\dot Q = \varepsilon\sigma A\,(T^4 - T_0^4)$ with the same surface both times, so only the temperatures differ between the two runs. The radiated power in the laboratory was
+
+  $$\dot Q_{\text{rad}} = {{P}} \times \frac{ {{Tb}}^4 - {{T0}}^4 }{ {{Tv}}^4 - {{T0}}^4 } \approx {{P}} \times \frac{ {{xb}} }{ {{xv}} } \approx {{Qr}}\,\text{W}$$
+
+  (You could get the emissivity from the chamber run first and use that. It comes to the same thing.) The air took the rest, ${{P}} - {{Qr}} = {{Qc}}\,\text{W}$, over a difference of ${{dT}}\,\text{K}$:
+
+  $$h = \frac{ {{Qc}} }{ {{A}} \times {{dT}} } \approx {{h:3}}\,\text{W/(m}^2\text{·K)}$$
+
+  That's a believable figure for gently moving air. Leave the radiation out and you'd have reported ${{h1:3}}$, and the model would then count it twice.
 ```
 
 :::recap

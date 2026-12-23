@@ -2,7 +2,7 @@
 id: tvc-control
 title: Thrust Vector Control
 summary: Designing the attitude loop that keeps an unstable rocket upright while it loses mass, bends and sloshes.
-minutes: 43
+minutes: 115
 prereqs:
   - rocket-6dof
   - frequency-domain
@@ -12,10 +12,19 @@ exercises:
   - pid-control
   - frequency-domain
 objectives:
-  - Derive the pitch-plane transfer function from gimbal angle to attitude
+  - Find a rocket's time to double and its control authority from the pitch-plane model
   - Design a PD attitude loop and check its margins with actuator lag and delay
-  - Explain how aerodynamic instability sets a minimum bandwidth, and how the actuator, delay and flexible structure set a maximum
-  - Explain why bending modes and slosh need filtering, why gains are scheduled, and what an engine failure does to the loop
+  - Explain how aerodynamic instability sets a minimum bandwidth, and find which of the actuator, the delay and the flexible structure sets the maximum
+  - Size a notch filter for a bending mode, and check it again when the mode moves
+  - Work out what falling mass or a lost engine does to the loop, and tell from a flight record what has changed
+practice:
+  - finish-the-margin
+  - how-much-wind
+  - did-the-engine-quit
+  - engine-out-lean
+  - faster-actuator
+  - notch-that-stayed-put
+  - why-a-window
 terms:
   - thrust-vector-control
   - actuator-saturation
@@ -62,11 +71,23 @@ $$\mu_\alpha \approx 0.77 \times \left(\frac{115}{50}\right)^2 \approx 4\,\text{
 Left alone, the lean doubles about three times a second. That dash is the case we'll design for.
 
 :::think
-A crosswind adds an angle of attack $\alpha_w$, so the air's term becomes $\mu_\alpha(\theta + \alpha_w)$. What gimbal angle does the rocket need to hold a steady attitude against it? And with the gimbal limited to 8°, what's the largest total angle of attack the test rocket can hold in the dash?
+A crosswind adds an angle of attack $\alpha_w$, so the air's term becomes $\mu_\alpha(\theta + \alpha_w)$. Call the whole angle in the bracket $\alpha$. The gimbal can swing by $\delta_{\max}$ and no further. What's the largest $\alpha$ at which the rocket can still hold a steady attitude? (Take sizes only and leave the signs out.)
+
+```formula
+lhs: \alpha_{\max}
+answer: dmax * muc / mua
+vars: [dmax, muc, mua]
+symbols: {dmax: "\\delta_{\\max}", muc: \mu_c, mua: \mu_\alpha}
+catch:
+  - answer: dmax * mua / muc
+    say: With this one, a rocket that's more unstable can take more wind. Turn it over.
+  - answer: muc * dmax
+    say: That's the angular acceleration the engine can give. What does it have to cancel?
+```
 
 ---
 
-A steady attitude means $\ddot\theta = 0$, so the engine's moment has to cancel the air's exactly: $\mu_c\,\delta = -\mu_\alpha\,\alpha_{\text{total}}$. That takes $|\delta| = (\mu_\alpha/\mu_c)\,\alpha_{\text{total}}$, the trim angle from the rigid-body lesson. Turn it around to find the angle of attack that uses up the whole gimbal:
+A steady attitude means $\ddot\theta = 0$, so the engine's moment has to cancel the air's exactly: $\mu_c\,\delta = -\mu_\alpha\,\alpha_{\text{total}}$. That takes $|\delta| = (\mu_\alpha/\mu_c)\,\alpha_{\text{total}}$, the trim angle from the rigid-body lesson. Turn it around to find the angle of attack that uses up the whole gimbal, and try it on the test rocket in its dash, with 8° of gimbal:
 
 $$\alpha_{\max} = \delta_{\max}\,\frac{\mu_c}{\mu_\alpha} = 8^\circ \times \frac{10}{4} = 20^\circ$$
 
@@ -128,19 +149,92 @@ solution: |
   Past that, the gimbal is pinned and the rocket turns away. That's why launch teams measure the upper-level winds before a launch and steer to keep $\alpha$ small near Max-Q.
 ```
 
+```problem
+id: how-much-wind
+level: 3
+params:
+  v1: {range: [45, 65], step: 5}
+  k: {range: [0.8, 1.3], step: 0.05}
+  v2: {range: [95, 130], step: 5}
+  keep: {range: [3, 5], step: 0.5}
+derived:
+  t2: round(ln(2) / sqrt(0.77 * k * (v1 / 50)^2), 2)
+  mu1: (ln(2) / t2)^2
+  mu2: mu1 * (v2 / v1)^2
+  d: 8 - keep
+  al: d * 10 / mu2
+  w: v2 * tand(al)
+  alfull: 80 / mu2
+require: [al < 11, al > 4]
+prompt: |
+  On its last flight the test rocket climbed straight up through still air at ${{v1}}\,\text{m/s}$, and for a moment its engine was held centered on purpose. The lean, once it got going, doubled every ${{t2}}\,\text{s}$.
+
+  The next flight is to climb at ${{v2}}\,\text{m/s}$ through the same air, with as much propellant aboard as last time and at full thrust, where the engine gives $\mu_c = 10\,\text{s}^{-2}$ per radian of gimbal. The gimbal swings $\pm 8^\circ$, and the flight team wants to keep ${{keep}}^\circ$ of that in hand for steering and gusts.
+
+  What is the strongest steady crosswind you'd let them fly in? The rocket is to stay upright on its way straight up, so its whole angle of attack comes from the wind.
+answer: w
+unit: m/s
+tolerance: 0.04
+hints:
+  - The first flight measured something about the air's moment. What, and how does it change with speed?
+  - Find the angle of attack that uses up the gimbal you're allowed. Then ask what wind makes that angle at ${{v2}}\,\text{m/s}$.
+solution: |
+  Holding a steady attitude against a wind is a balance between the engine's moment and the air's, so we need $\mu_\alpha$ at the new speed. Nobody gives it, but the last flight measured it at the old one. From $t_2 = \ln 2/\sqrt{\mu_\alpha}$,
+
+  $$\mu_\alpha = \left(\frac{\ln 2}{t_2}\right)^2 = \left(\frac{0.6931}{ {{t2}} }\right)^2 \approx {{mu1}}\,\text{s}^{-2} \quad \text{at } {{v1}}\,\text{m/s}$$
+
+  The air's push goes as the dynamic pressure, so [$\mu_\alpha$ goes as the square of the speed](lesson:rocket-6dof):
+
+  $$\mu_\alpha = {{mu1}} \times \left(\frac{ {{v2}} }{ {{v1}} }\right)^2 \approx {{mu2}}\,\text{s}^{-2} \quad \text{at } {{v2}}\,\text{m/s}$$
+
+  Of the gimbal's $8^\circ$ we may use ${{d}}^\circ$, and that holds
+
+  $$\alpha = \delta\,\frac{\mu_c}{\mu_\alpha} = {{d}}^\circ \times \frac{10}{ {{mu2}} } \approx {{al:3}}^\circ$$
+
+  A rocket going up at ${{v2}}\,\text{m/s}$ meets a crosswind $w$ at an angle whose tangent is $w/v$, so
+
+  $$w = {{v2}} \times \tan {{al:3}}^\circ \approx {{w:3}}\,\text{m/s}$$
+
+  Going faster hurts here. The wind makes a smaller angle, as $1/v$, but the moment per degree goes up as $v^2$.
+```
+
 ## A PD attitude loop
 
 Think about the broom again. If it's upright but already toppling, you move your hand anyway, because the rate tells you where the lean is about to be. So we command the gimbal against both the lean and the rate of leaning, which is the PD controller of [the PID lesson](lesson:pid-control):
 
 $$\delta = -\big(K_p\,\theta + K_d\,\dot\theta\big)$$
 
-We don't get $\dot\theta$ by differentiating $\theta$, because differentiating a noisy angle makes the noise far worse. A rate gyro measures the turning rate directly, and feeding its reading straight into the rate term is called [[rate-gyro-feedback]]. It's the standard inner loop of launch vehicles. Put the control law into the plant, still with $\alpha = \theta$, and gather everything on the left:
+We don't get $\dot\theta$ by differentiating $\theta$, because differentiating a noisy angle makes the noise far worse. A rate gyro measures the turning rate directly, and feeding its reading straight into the rate term is called [[rate-gyro-feedback]]. It's the standard inner loop of launch vehicles.
+
+:::think
+Put the control law into the plant, $\ddot\theta = \mu_c\,\delta + \mu_\alpha\,\theta$, and gather everything on the left. What you have is a mass on a spring with a damper, whose standard form is $\ddot\theta + 2\zeta\omega_n\dot\theta + \omega_n^2\theta = 0$. We'd like it to have a natural frequency $\omega_n$ of our own choosing. What must $K_p$ be?
+
+```formula
+lhs: K_p
+answer: (wn^2 + mua) / muc
+vars: [wn, mua, muc]
+symbols: {wn: \omega_n, mua: \mu_\alpha, muc: \mu_c}
+catch:
+  - answer: wn^2 / muc
+    say: That was right for the hover, where the air does nothing. What does the air do to the spring here?
+  - answer: (wn^2 - mua) / muc
+    say: Check the sign. Does the air help the spring or work against it?
+```
+
+---
+
+With $\delta = -(K_p\theta + K_d\dot\theta)$ in the plant and every term on the left,
 
 $$\ddot\theta + \mu_c K_d\,\dot\theta + (\mu_c K_p - \mu_\alpha)\,\theta = 0$$
 
-That's a damped oscillator, the equation of a mass on a spring with a damper. Match it term by term against the standard form $\ddot\theta + 2\zeta\omega_n\dot\theta + \omega_n^2\theta = 0$ and it says $\omega_n^2 = \mu_c K_p - \mu_\alpha$ and $2\zeta\omega_n = \mu_c K_d$.
+Match it term by term against the standard form and it says
 
-The first of those has a surprise in it. On the double integrator any positive $K_p$ made a spring, but here the air takes $\mu_\alpha$ away from it. Below $K_p = \mu_\alpha/\mu_c$ the "spring" is negative, so it pushes the rocket further over, and the rocket falls. The attitude gain has a minimum, the lower limit that [the frequency-domain lesson](lesson:frequency-domain) promised for a plant that's unstable on its own. The second thing is plainer: for any $\omega_n$ and $\zeta$ we want, the two lines give the gains.
+$$\omega_n^2 = \mu_c K_p - \mu_\alpha, \qquad 2\zeta\omega_n = \mu_c K_d$$
+
+The first gives $K_p = (\omega_n^2 + \mu_\alpha)/\mu_c$, and the second gives the rate gain, $K_d = 2\zeta\omega_n/\mu_c$.
+:::
+
+The first of those two lines, $\omega_n^2 = \mu_c K_p - \mu_\alpha$, has a surprise in it. On the double integrator any positive $K_p$ made a spring, but here the air takes $\mu_\alpha$ away from it. Below $K_p = \mu_\alpha/\mu_c$ the "spring" is negative, so it pushes the rocket further over, and the rocket falls. The attitude gain has a minimum, the lower limit that [the frequency-domain lesson](lesson:frequency-domain) promised for a plant that's unstable on its own. Above that, the two lines give us the gains for any $\omega_n$ and $\zeta$ we want.
 
 :::key[PD gains for the pitch loop]
 $$K_p = \frac{\omega_n^2 + \mu_\alpha}{\mu_c}, \qquad K_d = \frac{2\zeta\omega_n}{\mu_c}$$
@@ -152,6 +246,8 @@ Part of the attitude gain, $\mu_\alpha/\mu_c$, does nothing but cancel the insta
 The test rocket in the dash has $\mu_c = 10$ and $\mu_\alpha = 4\,\text{s}^{-2}$. We want $\omega_n = 6\,\text{rad/s}$ and $\zeta = 0.7$. Find the gains, then the steady lean and gimbal angle in a gust that adds $\alpha_w = 5^\circ$. Then put in a 10 Hz actuator and 15 ms of loop delay, and find the phase margin that's left.
 
 ---
+
+There are three different questions in this. The gains come from the poles we want. A steady lean is a matter of balance, so there we'll set every rate to zero. And a margin is a matter of lags, so for that we go to the crossover and add up the phases.
 
 The gains come straight from the box: $K_p = (36 + 4)/10 = 4.0$ and $K_d = (2 \times 0.7 \times 6)/10 = 0.84\,\text{s}$.
 
@@ -209,6 +305,109 @@ solution: |
   The $\dot\theta$ terms give the rate gain the same way, $K_d = 2\zeta\omega_n/\mu_c = {{kd}}\,\text{s}$. Of that $K_p$, ${{kmin}}$ (which is $\mu_\alpha/\mu_c$) goes only to canceling the instability.
 ```
 
+```problem
+id: finish-the-margin
+level: 2
+params:
+  muc: {range: [11, 15], step: 0.5}
+  mua: {range: [1, 5], step: 0.5}
+  fa: {range: [6, 12], step: 1}
+  dms: {range: [10, 35], step: 5}
+derived:
+  ta: 1 / (2 * pi * fa)
+  b0: (muc * 0.84)^2 / 2 - mua
+  x0: b0 + sqrt(b0^2 + (muc * 4)^2 - mua^2)
+  m1: muc^2 / (1 + x0 * ta^2)
+  b1: m1 * 0.84^2 / 2 - mua
+  x1: b1 + sqrt(b1^2 + m1 * 16 - mua^2)
+  m2: muc^2 / (1 + x1 * ta^2)
+  b2: m2 * 0.84^2 / 2 - mua
+  wc: round(sqrt(b2 + sqrt(b2^2 + m2 * 16 - mua^2)), 1)
+  lead: round(deg(atan(wc * 0.84 / 4)), 1)
+  act: deg(atan(wc * ta))
+  del: deg(wc * dms / 1000)
+  pm: lead - act - del
+  pmr: rad(pm)
+  more: 1000 * pmr / wc
+require: pm > 15
+prompt: |
+  This one is half done, and you finish it.
+
+  The loop in the worked example has $K_p = 4.0$ and $K_d = 0.84\,\text{s}$, chosen for $\mu_c = 10\,\text{s}^{-2}$. Somebody forgot to schedule them. The rocket has grown lighter since, and now $\mu_c = {{muc}}\,\text{s}^{-2}$, with $\mu_\alpha = {{mua}}\,\text{s}^{-2}$. Its actuator has a bandwidth of ${{fa}}\,\text{Hz}$ and the loop has ${{dms}}\,\text{ms}$ of delay.
+
+  **First,** a larger $\mu_c$ raises the whole loop gain, so the crossover has moved up. It's now at $\omega_c = {{wc}}\,\text{rad/s}$.
+
+  **Second,** the plant still gives $-180^\circ$, and at this frequency the PD controller's lead is $\arctan(\omega_c K_d/K_p) = {{lead}}^\circ$.
+
+  **Third,** find the phase margin that's left. Then answer what the software group wants to know: how many *more* milliseconds of delay could this loop stand before it has no margin at all?
+answer: more
+unit: ms
+tolerance: 0.04
+hints:
+  - Take the actuator's lag, $\arctan(\omega_c/2\pi f)$, and the delay's, $\omega_c\tau$ radians, off the lead.
+  - A delay doesn't change the size of the loop gain, so the crossover stays where it is. How much delay uses up the margin there?
+solution: |
+  Two things take away from the lead. The actuator lags by $\arctan\big({{wc}}/(2\pi \times {{fa}})\big) \approx {{act:3}}^\circ$, and the delay by ${{wc}} \times {{dms}}/1{,}000$ radians, which is ${{del:3}}^\circ$. So the margin is
+
+  $$\text{PM} = {{lead}}^\circ - {{act:3}}^\circ - {{del:3}}^\circ \approx {{pm:3}}^\circ = {{pmr:3}}\,\text{rad}$$
+
+  More delay changes only the phase and leaves the crossover where it is. It uses up the margin when $\omega_c\,\Delta\tau$ equals it:
+
+  $$\Delta\tau = \frac{ {{pmr:3}} }{ {{wc}} }\,\text{s} \approx {{more:3}}\,\text{ms}$$
+
+  The higher the crossover, the fewer milliseconds a degree is worth, and that's what stale gains cost here.
+```
+
+```problem
+id: did-the-engine-quit
+level: 3
+cases:
+  - {n: 9, verdict: "That's what nine engines give. It was only the sensor that died."}
+  - {n: 8, verdict: "That's eight engines' worth. The sensor was telling the truth, and the engine had gone."}
+params:
+  fe: {range: [650, 750], step: 10}
+  lcg: {range: [26, 32], step: 1}
+  In: {range: [1.3, 1.6], step: 0.05}
+  d1: {range: [-1.2, 1.2], step: 0.1}
+  jump: {range: [2, 3.6], step: 0.1}
+  lean: {range: [1.5, 4], step: 0.1}
+derived:
+  mu: n * fe * lcg / (In * 100000)
+  d2: round(d1 - jump, 1)
+  a1: round(mu * (d1 + 0.3 * (9 - n)) + 0.08 * lean, 2)
+  a2: round(mu * (d2 + 0.3 * (9 - n)) + 0.08 * lean, 2)
+  da: a1 - a2
+  mur: da / jump
+  Fmn: mur * In * 100 / lcg
+  nine: 9 * fe / 1000
+  eight: 8 * fe / 1000
+require: [abs(d1) > 0.05, abs(a1) > 0.1]
+prompt: |
+  A first stage flies on nine engines, each giving ${{fe}}\,\text{kN}$. A gust hits it, and at the same moment the pressure sensor on one engine goes dead. Did the engine die as well, or only the sensor?
+
+  The gyros and the sensors on the gimbals kept recording. Shortly after the gust, with the stage leaning ${{lean}}^\circ$ from its flight path, the flight computer swung all the gimbals together from ${{d1}}^\circ$ to ${{d2}}^\circ$. It took a fraction of a second, too short a time for the lean to change. Just before the swing the pitch rate was changing by ${{a1}}^\circ/\text{s}$ every second, and just after it by ${{a2}}^\circ/\text{s}$ every second.
+
+  At that moment the stage's pitch inertia was ${{In}}\times10^8\,\text{kg·m}^2$, and the gimbals were ${{lcg}}\,\text{m}$ below the CG. How much thrust was the stage really getting?
+answer: Fmn
+unit: MN
+tolerance: 0.03
+hints:
+  - The air turns the stage too, and so does an engine missing from one side, and you don't know how much. What do these do to the pitch acceleration during that fraction of a second?
+  - The *change* in the pitch acceleration comes from the change in the gimbal angle alone.
+solution: |
+  The thrust sits inside $\mu_c = F\,l_{cg}/I$, so we want $\mu_c$ from the record. The pitch equation has other terms in it, though: the air's $\mu_\alpha\alpha$, and a steady push to one side if an engine really is missing. We know neither. But neither had time to change while the gimbals swung, so they drop out if we subtract the pitch acceleration after the swing from the one before:
+
+  $$\mu_c = \frac{\Delta\ddot\theta}{\Delta\delta} = \frac{ {{a1}} - ({{a2}})}{ {{d1}} - ({{d2}})} = \frac{ {{da}} }{ {{jump}} } \approx {{mur}}\,\text{s}^{-2}$$
+
+  (Degrees above and below, so there's nothing to convert.) Then
+
+  $$F = \frac{\mu_c I}{l_{cg}} = \frac{ {{mur}} \times {{In}}\times10^8}{ {{lcg}} }\,\text{N} \approx {{Fmn:3}}\,\text{MN}$$
+
+  Nine engines would give ${{nine:3}}\,\text{MN}$ and eight ${{eight:3}}\,\text{MN}$. {{verdict}}
+
+  Dividing one acceleration by one gimbal angle, without the subtraction, would have mixed in the air's part.
+```
+
 ## The bandwidth window
 
 So why should a loop have a speed limit at both ends? Every TVC design has to put its [[crossover-frequency]] $\omega_c$ between two limits, which the frequency ruler at the bottom of the figure draws as red zones.
@@ -221,9 +420,27 @@ The controller's lead $\varphi$ is the angle of $K_p + j\omega K_d$. Picture a r
 
 $$\frac{\mu_c K_p}{\cos\varphi} = \omega_c^2 + \mu_\alpha \quad\Longrightarrow\quad \mu_c K_p = (\omega_c^2 + \mu_\alpha)\cos\varphi$$
 
+:::think
+Now turn all the gains down together, slowly, until the rocket can no longer hold itself up. By what factor had they fallen, as a number above 1? Write it with the crossover frequency we started from, the instability and the lead.
+
+```formula
+lhs: \text{factor}
+answer: (wc^2 / mua + 1) * cos(phi)
+vars: [wc, mua, phi]
+symbols: {wc: \omega_c, mua: \mu_\alpha, phi: \varphi}
+catch:
+  - answer: (wc^2 + mua) * cos(phi)
+    say: That's the spring we started with. How much of it does the rocket need, at the least?
+  - answer: 1 / ((wc^2 / mua + 1) * cos(phi))
+    say: You have it upside down. This one is below 1.
+```
+
+---
+
 The gain can fall until $\mu_c K_p$ is down to $\mu_\alpha$, where the spring vanishes, so the factor it may fall by is $\mu_c K_p/\mu_\alpha$. Divide the last line by $\mu_\alpha$ and there it is:
 
 $$\frac{\mu_c K_p}{\mu_\alpha} = \left(\frac{\omega_c^2}{\mu_\alpha} + 1\right)\cos\varphi$$
+:::
 
 Check it on our design: $(81/4 + 1) \times \cos 62° = 21.25 \times 0.47 \approx 10$, the factor of 10 the figure showed.
 
@@ -308,9 +525,26 @@ There are two defenses. *Phase stabilization* places the sensor so that the bend
 
 $$N(s) = \frac{s^2 + 2\zeta_z\,\omega_b\,s + \omega_b^2}{s^2 + 2\zeta_p\,\omega_b\,s + \omega_b^2}, \qquad \zeta_z \ll \zeta_p$$
 
+:::think
+How deep is the notch at its center? Put $s = j\omega_b$ and see what's left.
+
+```formula
+lhs: N(j\omega_b)
+answer: zz / zp
+vars: [zz, zp, wb]
+symbols: {zz: \zeta_z, zp: \zeta_p, wb: \omega_b}
+catch:
+  - answer: zp / zz
+    say: That's larger than 1, so it would make the bending worse. Which damping ratio is on top?
+```
+
+---
+
 At $s = j\omega_b$ we have $s^2 = -\omega_b^2$, so the $s^2$ and $\omega_b^2$ terms cancel, in the numerator and the denominator both, and what's left is
 
 $$N(j\omega_b) = \frac{2\zeta_z\,\omega_b\,j\omega_b}{2\zeta_p\,\omega_b\,j\omega_b} = \frac{\zeta_z}{\zeta_p}$$
+
+:::
 
 With $\zeta_z = 0.02$ and $\zeta_p = 0.5$ that's a cut by a factor of 25 (28 dB) right on the bending frequency. Far from $\omega_b$ the gain goes back to 1, since the top and the bottom are both about $\omega_b^2$ at low frequency and both about $s^2$ at high. The price is phase lag below the notch, which is where the crossover sits and where the loop needs every degree of lead it has. A filter aimed at structural modes like this one is a [[bending-mode-filter]]. Bending frequencies drift as the propellant drains, so the notch is made wide or is scheduled to follow them.
 
@@ -368,6 +602,138 @@ solution: |
   $$\text{lag} = {{phpd:.2f}}^\circ - {{phzd:.2f}}^\circ \approx {{lag:.1f}}^\circ$$
 
   That's phase margin, which is hard to come by, spent on keeping a structural mode out of the loop.
+```
+
+```problem
+id: faster-actuator
+level: 3
+params:
+  f1: {range: [2, 4], step: 0.5}
+  f2: {range: [6, 10], step: 1}
+  dms: {range: [20, 50], step: 5}
+  fb: {range: [3, 8], step: 0.5}
+  t2: {range: [1.5, 3], step: 0.1}
+derived:
+  ta1: 1 / (2 * pi * f1)
+  ta2: 1 / (2 * pi * f2)
+  sum1: ta1 + dms / 1000
+  sum2: ta2 + dms / 1000
+  c1: 0.5 / sum1
+  c2: 0.5 / sum2
+  cb: 2 * pi * fb / 5
+  top1: min(c1, cb)
+  top2: min(c2, cb)
+  gain: top2 - top1
+require: [abs(cb - c1) > 0.3, abs(cb - c2) > 0.3]
+prompt: |
+  The engines of a new launch vehicle are swung by actuators with a bandwidth of ${{f1}}\,\text{Hz}$. A supplier offers a set that manages ${{f2}}\,\text{Hz}$, at a price in money and in mass. You have this on the vehicle:
+
+  | | |
+  |:--|:--:|
+  | Delay in the loop, computer and sampling | ${{dms}}\,\text{ms}$ |
+  | First bending mode | ${{fb}}\,\text{Hz}$ |
+  | Time for a lean to double with the engines held still | ${{t2}}\,\text{s}$ |
+
+  You'd like the attitude loop to be as fast as this vehicle allows, by the lesson's rules of thumb. How much would the new actuators add to the highest crossover frequency you could use, in rad/s? Answer 0 if they'd add nothing.
+answer: gain
+unit: rad/s
+abs: 0.08
+hints:
+  - More than one thing limits the crossover from above. Work out each limit, first with the old actuators and then with the new.
+  - Bandwidth in hertz becomes a time constant as $\tau_a = 1/(2\pi f)$.
+solution: |
+  Two limits stand over the crossover, and the lower one counts. The lags allow $0.5/(\tau_a + \tau)$. With the old actuators $\tau_a = 1/(2\pi \times {{f1}}) \approx {{ta1:3}}\,\text{s}$, and with the new ones $1/(2\pi \times {{f2}}) \approx {{ta2:3}}\,\text{s}$, so
+
+  $$\frac{0.5}{ {{sum1}} } \approx {{c1:3}}\,\text{rad/s} \qquad \text{and} \qquad \frac{0.5}{ {{sum2}} } \approx {{c2:3}}\,\text{rad/s}$$
+
+  The structure allows a fifth of the bending frequency, whichever actuators we buy:
+
+  $$\frac{2\pi \times {{fb}} }{5} \approx {{cb:3}}\,\text{rad/s}$$
+
+  So the old set lets us go to ${{top1:3}}\,\text{rad/s}$ and the new one to ${{top2:3}}$, a gain of ${{gain:.2f}}\,\text{rad/s}$. An actuator is worth paying for only as far as it's the actuator that holds the loop back.
+
+  The doubling time sets the floor, and the question wasn't about that.
+```
+
+```problem
+id: notch-that-stayed-put
+level: 3
+params:
+  muc: {range: [1, 1.5], step: 0.1}
+  kd: {range: [1.4, 2.2], step: 0.1}
+  fb: {range: [1.6, 2.8], step: 0.2}
+  zb: {choice: [0.01, 0.012, 0.015]}
+  pct: {range: [8, 15], step: 1}
+derived:
+  wb: 2 * pi * fb
+  rigid: muc * kd / wb
+  peak: 1 / (2 * zb)
+  g: rigid * peak
+  cut: g / 0.5
+  zp: 0.02 * cut
+  r: 1 + pct / 100
+  a: r^2 - 1
+  top: sqrt(a^2 + (0.04 * r)^2)
+  bot: sqrt(a^2 + (2 * zp * r)^2)
+  N: top / bot
+  g1: g / r
+  g2: g1 * N
+require: [zp > 0.1, zp < 0.6, g2 > 1.1]
+prompt: |
+  A large launch vehicle has a PD attitude loop, and a gyro that feels the first bending mode as well as the rotation. Let's find out whether the mode needs a notch, how deep, and what happens to the notch as the flight goes on.
+steps:
+  - ask: |
+      Start with the rigid vehicle. The size of the loop gain is $|L| = \mu_c\sqrt{K_p^2 + \omega^2K_d^2}\,/(\omega^2 + \mu_\alpha)$. The bending frequency $\omega_b$ is far above the crossover, so $\omega_bK_d$ is much larger than $K_p$ and $\omega_b^2$ is much larger than $\mu_\alpha$. What does $|L|$ come down to at $\omega_b$?
+    lhs: "|L|"
+    answer: muc * kd / wb
+    vars: {muc: [1, 2], kd: [1, 3], wb: [8, 20]}
+    symbols: {muc: \mu_c, kd: K_d, wb: \omega_b}
+    catch:
+      - {answer: muc * kd / wb^2, say: "Watch the powers. The rate term brings a factor of the frequency with it."}
+    solution: |
+      Drop $K_p^2$ under the root and $\mu_\alpha$ underneath. The root is then $\omega_bK_d$, and one factor of $\omega_b$ cancels:
+
+      $$|L| \approx \frac{\mu_c\,\omega_b K_d}{\omega_b^2} = \frac{\mu_c K_d}{\omega_b}$$
+  - ask: |
+      The vehicle has $\mu_c = {{muc}}\,\text{s}^{-2}$, $K_d = {{kd}}\,\text{s}$ and its first bending mode at ${{fb}}\,\text{Hz}$, with a damping ratio of ${{zb}}$. As in the lesson, let the resonance multiply the rigid vehicle's loop gain by its peak. How large is the loop gain at the bending frequency?
+    answer: g
+    tolerance: 0.03
+    hints:
+      - The peak of a lightly damped resonance is $1/(2\zeta)$.
+      - The formula wants $\omega_b$ in rad/s.
+    solution: |
+      The mode is at $\omega_b = 2\pi \times {{fb}} \approx {{wb}}\,\text{rad/s}$, and its peak is $1/(2 \times {{zb}}) = {{peak}}$. So
+
+      $$|L| \approx \frac{ {{muc}} \times {{kd}} }{ {{wb}} } \times {{peak}} \approx {{g:3}}$$
+
+      That's well above 1, and the phase at a resonance swings through $180^\circ$, so we can't count on it being harmless.
+  - ask: |
+      You decide to bring it down to 0.5 with a notch centered on the mode, with $\zeta_z = 0.02$ in the numerator. What must $\zeta_p$ be?
+    answer: zp
+    tolerance: 0.03
+    hints:
+      - At its center the notch multiplies the gain by $\zeta_z/\zeta_p$.
+    solution: |
+      The notch has to cut by a factor of ${{g:3}}/0.5 \approx {{cut:3}}$, and at its center it cuts by $\zeta_p/\zeta_z$:
+
+      $$\zeta_p = 0.02 \times {{cut:3}} \approx {{zp:3}}$$
+  - ask: |
+      A minute later propellant has drained away and the bending frequency has gone up by ${{pct}}\%$. Nobody has moved the notch. How large is the loop gain at the mode now? Take $\mu_c$, $K_d$ and the mode's damping as unchanged.
+    answer: g2
+    tolerance: 0.04
+    hints:
+      - The mode is now at $\omega = {{r}}\,\omega_b$, where $\omega_b$ is still the notch's own frequency. The rigid vehicle's gain has changed a little too.
+      - Put $s = j\omega$ into $N(s)$ and divide the top and the bottom by $\omega_b^2$. With $r = \omega/\omega_b$, each becomes $(1 - r^2) + j\,2\zeta r$.
+    solution: |
+      Without the notch, the gain goes as $1/\omega$, so at the new frequency it's ${{g:3}}/{{r}} \approx {{g1:3}}$.
+
+      Now the notch, away from its center. With $r = {{r}}$, each of its two quadratics divided by $\omega_b^2$ is $(1 - r^2) + j\,2\zeta r$, and $1 - r^2 = -{{a:4}}$:
+
+      $$|N| = \sqrt{\frac{ {{a:4}}^2 + (2 \times 0.02 \times {{r}})^2 }{ {{a:4}}^2 + (2 \times {{zp:3}} \times {{r}})^2 }} \approx {{N:3}}$$
+
+      $$|L| \approx {{g1:3}} \times {{N:3}} \approx {{g2:3}}$$
+
+      We wanted 0.5 and it's back above 1. This notch needs to follow the mode as the tanks drain, or it needs to be a good deal wider, and a wider one costs more phase at the crossover.
 ```
 
 ## A changing vehicle, and engine-out
@@ -439,6 +805,86 @@ solution: |
   $$\delta = \frac{ {{re}} }{ ({{n}} - 1) \times {{lcg}} } = {{d}}\,\text{rad} \approx {{ddeg:3}}^\circ$$
 
   The angle is small because $l_{cg}$ is long, so for the attitude loop an engine-out is survivable. The bigger loss is the thrust.
+```
+
+```problem
+id: engine-out-lean
+level: 3
+params:
+  n: {choice: [5, 7, 9]}
+  re: {range: [1, 1.6], step: 0.1}
+  lcg: {range: [12, 22], step: 1}
+  muc: {range: [1, 2], step: 0.1}
+  mua: {range: [0.2, 0.5], step: 0.05}
+  kp: {range: [0.7, 1.2], step: 0.05}
+  wmax: {range: [1.8, 2.6], step: 0.1}
+derived:
+  dt: re / ((n - 1) * lcg)
+  dtd: deg(dt)
+  spring: muc * kp - mua
+  th: muc * dtd / spring
+  wn: sqrt(spring)
+  thmin: muc * dtd / wmax^2
+  left: n - 1
+  dcmd: kp * th
+require: [spring > 0.5, wn < 0.8 * wmax]
+prompt: |
+  A first stage has a ring of outer engines around its axis, and in flight one of them shuts down. All the others can swing. The attitude loop is a plain PD loop with no integral term. What will the stage do now, and can the loop be tuned to do better?
+steps:
+  - ask: |
+      There are $n$ identical engines, and the one that stopped sat a distance $r_e$ from the axis. The gimbals are $l_{cg}$ below the CG. By what angle $\delta_t$ must the engines that are left be swung to cancel the turning moment?
+    lhs: \delta_t
+    answer: re / ((n - 1) * lcg)
+    vars: {re: [1, 2], n: [4, 10], lcg: [10, 30]}
+    symbols: {re: r_e, lcg: "l_{cg}"}
+    catch:
+      - {answer: re / (n * lcg), say: "Nearly. How many engines are left to do the work?"}
+      - {answer: re / lcg, say: "That would be one engine holding it alone. All of the others can swing."}
+    hints:
+      - The moment left over is that of the missing engine, $F_e r_e$, turned the other way.
+    solution: |
+      Before the failure the engines' moments balanced, so what's left over has the size of the missing one, $F_e r_e$. Each of the $n - 1$ engines, swung by $\delta_t$, pushes sideways with $F_e\delta_t$ at an arm $l_{cg}$:
+
+      $$(n-1)\,F_e\,\delta_t\,l_{cg} = F_e\,r_e \quad\Longrightarrow\quad \delta_t = \frac{r_e}{(n-1)\,l_{cg}}$$
+  - ask: |
+      The lost engine acts on the stage as a gimbal stuck $\delta_t$ to one side would, so the pitch equation is now $\ddot\theta = \mu_c(\delta + \delta_t) + \mu_\alpha\theta$, with $\delta = -K_p\theta - K_d\dot\theta$ as before. At what lean does the stage come to rest?
+    lhs: \theta
+    answer: muc * dt / (muc * kp - mua)
+    vars: {muc: [1, 2], dt: [0.005, 0.03], kp: [0.7, 1.2], mua: [0.1, 0.4]}
+    symbols: {muc: \mu_c, dt: \delta_t, kp: K_p, mua: \mu_\alpha}
+    catch:
+      - {answer: dt / kp, say: "That would do in a vacuum. Once the stage leans, what does the air add?"}
+      - {answer: muc * dt / (muc * kp + mua), say: "Check the sign of the air's term. It makes a lean worse."}
+    hints:
+      - At rest $\ddot\theta$ and $\dot\theta$ are both zero.
+    solution: |
+      At rest the rates are zero and $\delta = -K_p\theta$, so $0 = \mu_c\delta_t - \mu_cK_p\theta + \mu_\alpha\theta$. Collect the $\theta$ terms:
+
+      $$\theta = \frac{\mu_c\,\delta_t}{\mu_c K_p - \mu_\alpha}$$
+
+      Underneath is the loop's spring, $\omega_n^2$.
+  - ask: |
+      Put numbers in. The stage had ${{n}}$ engines, with $r_e = {{re}}\,\text{m}$ and $l_{cg} = {{lcg}}\,\text{m}$. After the failure $\mu_c = {{muc}}\,\text{s}^{-2}$ and $\mu_\alpha = {{mua}}\,\text{s}^{-2}$, and the loop has $K_p = {{kp}}$. How far does the stage lean, in degrees?
+    answer: th
+    unit: °
+    tolerance: 0.03
+    solution: |
+      $$\delta_t = \frac{ {{re}} }{ {{left}} \times {{lcg}} } = {{dt}}\,\text{rad} \approx {{dtd:3}}^\circ, \qquad \theta = \frac{ {{muc}} \times {{dtd:3}}^\circ}{ {{muc}} \times {{kp}} - {{mua}} } \approx {{th:3}}^\circ$$
+
+      The engines are then swung by $K_p\theta \approx {{dcmd:3}}^\circ$, which is more than $\delta_t$, because they're holding the air's push as well.
+  - ask: |
+      The payload's owner would like less lean than that. The bending of the stage lets you raise $\omega_n$ as far as ${{wmax}}\,\text{rad/s}$ and no further. What is the smallest lean you can offer without adding an integral term, in degrees?
+    answer: thmin
+    unit: °
+    tolerance: 0.02
+    hints:
+      - Write the lean with $\omega_n^2$ in place of $\mu_cK_p - \mu_\alpha$.
+    solution: |
+      The denominator is $\omega_n^2$, so the lean is $\mu_c\delta_t/\omega_n^2$. The loop has $\omega_n = \sqrt{ {{muc}} \times {{kp}} - {{mua}} } \approx {{wn:3}}\,\text{rad/s}$ now, and at its limit
+
+      $$\theta = \frac{ {{muc}} \times {{dtd:3}}^\circ}{ {{wmax}}^2} \approx {{thmin:3}}^\circ$$
+
+      A stiffer loop makes the lean smaller and never makes it zero. To get rid of the rest, something has to remember the offset, and that's the integral term.
 ```
 
 :::recap

@@ -2,18 +2,27 @@
 id: digital-control
 title: "Digital Control: Sampling and Latency"
 summary: What changes when a controller runs in discrete steps on a flight computer, and how fast the loop has to run.
-minutes: 38
+minutes: 110
 prereqs:
   - frequency-domain
   - microcontrollers
 exercises:
   - frequency-domain
   - microcontrollers
+  - pid-control
 objectives:
-  - Discretize a controller with forward/backward Euler and Tustin
-  - Write a PID as a difference equation, with anti-windup and derivative on measurement
-  - State the discrete-time stability condition and map s-plane poles to the z-plane
-  - Choose a loop rate from the closed-loop bandwidth and account for computation delay
+  - Turn a continuous controller or filter into a difference equation with forward Euler, backward Euler and Tustin, and see what a change of sample rate does to it
+  - Follow a PID written as flight code through a tick, with its anti-windup and its derivative on measurement
+  - Find the poles of a sampled loop, and use the stability condition to limit a gain or a time step
+  - Choose a loop rate from the closed-loop bandwidth and the phase budget, and account for every delay in the loop
+practice:
+  - trace-one-tick
+  - wobble-that-moves
+  - hard-coded-filter
+  - rate-loop-by-samples
+  - rate-from-phase-budget
+  - late-by-how-many-ticks
+  - twenty-hertz-is-plenty
 terms:
   - discrete-time-system
   - zero-order-hold
@@ -63,6 +72,50 @@ Sampling costs something on the measurement side too. Anything in the signal fas
 The figure below is the loop from the start of the lesson, the test rocket's pitch loop, run both ways.
 
 ::widget{name="sampled-pitch-loop"}
+
+```problem
+id: wobble-that-moves
+level: 3
+cases:
+  - {fa: 100, fb: 110, wa: 8, wb: 18, f: 92, na: 1, nb: 1}
+  - {fa: 100, fb: 110, wa: 14, wb: 34, f: 186, na: 2, nb: 2}
+  - {fa: 100, fb: 110, wa: 12, wb: 8, f: 212, na: 2, nb: 2}
+  - {fa: 100, fb: 110, wa: 7, wb: 23, f: 307, na: 3, nb: 3}
+  - {fa: 100, fb: 110, wa: 9, wb: 39, f: 291, na: 3, nb: 3}
+  - {fa: 125, fb: 150, wa: 9, wb: 16, f: 134, na: 1, nb: 1}
+  - {fa: 125, fb: 150, wa: 7, wb: 57, f: 243, na: 2, nb: 2}
+  - {fa: 125, fb: 150, wa: 10, wb: 40, f: 260, na: 2, nb: 2}
+  - {fa: 200, fb: 220, wa: 9, wb: 29, f: 191, na: 1, nb: 1}
+  - {fa: 200, fb: 220, wa: 13, wb: 7, f: 213, na: 1, nb: 1}
+  - {fa: 200, fb: 250, wa: 6, wb: 44, f: 206, na: 1, nb: 1}
+derived:
+  p1: fa - wa
+  p2: fa + wa
+  p3: 2 * fa - wa
+  p4: 2 * fa + wa
+  p5: 3 * fa - wa
+  p6: 3 * fa + wa
+prompt: |
+  In a hold-down firing, with the vehicle clamped to the stand, the gyro log shows a steady wobble at ${{wa}}\,\text{Hz}$, and the gimbal is swinging to fight it. Nothing on the vehicle or the stand is known to move at that frequency. The gyro is read once per tick, at ${{fa}}\,\text{Hz}$, with its built-in filter switched off.
+
+  Somebody changes the loop to ${{fb}}\,\text{Hz}$ and fires again at the same throttle. Now the wobble is at ${{wb}}\,\text{Hz}$.
+
+  The people who built the turbopump want to know what frequency to look for. They're sure that nothing above $400\,\text{Hz}$ gets through to the gyro's mounting. What do you tell them?
+answer: f
+unit: Hz
+abs: 1
+hints:
+  - A real motion doesn't care how often you look at it. So what kind of motion changes its frequency when the sample rate changes?
+  - Each log on its own allows several true frequencies. List them for the first log, and see which ones fit the second.
+solution: |
+  Nobody touched the vehicle between the two firings, only the sample rate, and the wobble moved. So it isn't a motion at either frequency. It's an alias of something faster, and a log at $f_s$ shows a vibration at its distance from the nearest multiple of $f_s$ ([microcontrollers](lesson:microcontrollers)).
+
+  The first log says the vibration is ${{wa}}\,\text{Hz}$ away from some multiple of ${{fa}}\,\text{Hz}$: ${{p1}}$, ${{p2}}$, ${{p3}}$, ${{p4}}$, ${{p5}}$, ${{p6}}\,\text{Hz}$ and so on. The second says it's ${{wb}}\,\text{Hz}$ away from a multiple of ${{fb}}\,\text{Hz}$. Below $400\,\text{Hz}$ only one number does both, ${{f}}\,\text{Hz}$:
+
+  $$\left|{{f}} - {{na}} \times {{fa}}\right| = {{wa}}, \qquad \left|{{f}} - {{nb}} \times {{fb}}\right| = {{wb}}$$
+
+  One log could never have told us, because all its candidates give the same samples. And the filter in the gyro should go back on. The gimbal has been fighting a motion that isn't there.
+```
 
 ```problem
 id: zoh-phase-loss
@@ -119,12 +172,16 @@ $$z = \frac{1 + sT/2}{1 - sT/2}$$
 
 Multiply top and bottom by $2/T$ and the size of $z$ is $|s + 2/T|$ over $|s - 2/T|$: the distance from $s$ to the point $-2/T$, divided by its distance to the point $+2/T$. A stable pole has $\operatorname{Re}(s) < 0$, so it sits on the same side of the imaginary axis as $-2/T$ and is closer to it than to $+2/T$. The top is then smaller than the bottom, and $|z| < 1$. A point on the imaginary axis is exactly as far from one as from the other, so it lands on the circle $|z| = 1$. The whole stable half-plane goes inside the circle, and by the same argument the unstable half goes outside.
 
+## A filter, all the way to code
+
+Let's take one all the way from $C(s)$ to a line of code, and use a filter that nearly every flight computer has in it somewhere.
+
 :::example[A filter for the flight computer]
 A first-order low-pass filter $C(s) = \dfrac{1}{\tau s + 1}$, the kind used as a [[derivative-filter]], with $\tau = 20\,\text{ms}$ has to run at $f_s = 100\,\text{Hz}$. Find its Tustin difference equation.
 
 ---
 
-The filter says $Y = E/(\tau s + 1)$, or with the fraction cleared, $Y(\tau s + 1) = E$. We put in $s = \dfrac{2}{T}\dfrac{z-1}{z+1}$, and to get rid of the new fraction we multiply both sides by $T(z+1)$:
+The computer needs a recipe in samples and we have a formula in $s$, so the job is a substitution, and then reading each $z$ as a shift in time. The filter says $Y = E/(\tau s + 1)$, or with the fraction cleared, $Y(\tau s + 1) = E$. We put in $s = \dfrac{2}{T}\dfrac{z-1}{z+1}$, and to get rid of the new fraction we multiply both sides by $T(z+1)$:
 
 $$Y\big(2\tau(z - 1) + T(z + 1)\big) = T(z + 1)\,E$$
 
@@ -139,6 +196,42 @@ $$y_k = \frac{2\tau - T}{2\tau + T}\,y_{k-1} + \frac{T}{2\tau + T}\,(e_k + e_{k-
 That's something a computer can run: the new output is a fixed blend of the last output and the last two inputs. With $T = 0.01\,\text{s}$ and $\tau = 0.02\,\text{s}$ the first coefficient is $(0.04 - 0.01)/(0.04 + 0.01) = 0.6$ and the second is $0.01/0.05 = 0.2$, so $y_k = 0.6\,y_{k-1} + 0.2\,(e_k + e_{k-1})$.
 
 Is it right? A low-pass filter ought to pass a constant unchanged. Feed it $e = 1$ for long enough that $y$ settles, and the settled value has to satisfy $y = 0.6y + 0.2 \times (1 + 1) = 0.6y + 0.4$, which gives $y = 1$. So the gain at zero frequency is 1, as it should be.
+:::
+
+Flight code often makes do with backward Euler for a filter like this one, because it needs one input less, and we'll meet it that way in a moment.
+
+:::think
+Discretize the same filter by backward Euler: put $s = \dfrac{z-1}{Tz}$ into $Y(\tau s + 1) = E$ and turn it into a recipe. It comes out in the form $y_k = a\,y_{k-1} + (1 - a)\,e_k$. What's $a$?
+
+```formula
+lhs: a
+answer: tau / (tau + T)
+vars: [tau, T]
+symbols: {tau: \tau}
+catch:
+  - answer: T / (tau + T)
+    say: That's the weight on the new input. The question is about the weight on the old output.
+  - answer: (2 * tau - T) / (2 * tau + T)
+    say: That's the Tustin coefficient from the example. The substitution is a different one this time.
+  - answer: 1 - T / tau
+    say: That's what forward Euler gives. Check that the z underneath made it into your algebra.
+```
+
+---
+
+Multiply both sides by $Tz$ to clear the fraction:
+
+$$Y\big(\tau(z - 1) + Tz\big) = Tz\,E$$
+
+Read $zY$ as $y_k$, $Y$ as $y_{k-1}$ and $zE$ as $e_k$, and collect the terms:
+
+$$(\tau + T)\,y_k - \tau\,y_{k-1} = T\,e_k$$
+
+Divide by $\tau + T$, and
+
+$$y_k = \frac{\tau}{\tau + T}\,y_{k-1} + \frac{T}{\tau + T}\,e_k, \qquad a = \frac{\tau}{\tau + T}$$
+
+The two weights add up to 1, so a constant input still comes through unchanged. With $\tau = 20\,\text{ms}$ and $T = 10\,\text{ms}$, $a$ is 2/3.
 :::
 
 ```problem
@@ -165,6 +258,69 @@ solution: |
   The other coefficient is $b = T/(2\tau + T) = {{b:3}}$. As a check, $a + 2b = 1$, which is what lets a constant input through with a gain of 1.
 ```
 
+```problem
+id: hard-coded-filter
+level: 2
+params:
+  a: {choice: [0.4, 0.5, 0.6, 0.7, 0.8]}
+  f1: {choice: [50, 100, 200]}
+  m: {choice: [2, 4, 5]}
+derived:
+  b: (1 - a) / 2
+  T1: 1000 / f1
+  f2: f1 * m
+  T2: 1000 / f2
+  tau: T1 * (1 + a) / (2 * (1 - a))
+  tau2: T2 * (1 + a) / (2 * (1 - a))
+  a2: (2 * tau - T2) / (2 * tau + T2)
+  b2: (1 - a2) / 2
+prompt: |
+  The flight code smooths the gyro's rate $x$ into a quieter $y$ with one line, and there's no comment to say why. On every tick it does
+
+  $$y \leftarrow {{a}}\,y + {{b}}\,(x + x_{\text{prev}})$$
+
+  The person who wrote it has left, but they always used Tustin, and it's a first-order low-pass $1/(\tau s + 1)$ that was written for a loop at ${{f1}}\,\text{Hz}$.
+steps:
+  - ask: |
+      Call the first coefficient $a$ and the sample period $T$. What time constant did they have in mind?
+    lhs: \tau
+    answer: T * (1 + a) / (2 * (1 - a))
+    vars: {T: [0.002, 0.02], a: [0.3, 0.9]}
+    catch:
+      - {answer: T * a / (1 - a), say: "That's what you'd get if the filter had been discretized by backward Euler."}
+      - {answer: T * (1 + a) / (1 - a), say: "A factor of 2 went missing. The Tustin coefficient has 2τ in it."}
+    hints:
+      - The Tustin substitution gave $a = (2\tau - T)/(2\tau + T)$. Solve that for $\tau$.
+    solution: |
+      Tustin gives $a = (2\tau - T)/(2\tau + T)$. Clear the fraction, $a(2\tau + T) = 2\tau - T$, and put the terms with $\tau$ on one side: $T(1 + a) = 2\tau(1 - a)$. So
+
+      $$\tau = \frac{T}{2}\,\frac{1 + a}{1 - a}$$
+  - ask: |
+      To cut the delay in the loop, somebody raises the rate from ${{f1}}$ to ${{f2}}\,\text{Hz}$ and doesn't touch the line. What time constant does the filter have now?
+    answer: tau2
+    unit: ms
+    hints:
+      - Your formula has $T$ in it. The line of code doesn't.
+    solution: |
+      The coefficient is the same, but each step is now only ${{T2}}\,\text{ms}$ long:
+
+      $$\tau = \frac{ {{T2}} }{2} \times \frac{1 + {{a}} }{1 - {{a}} } \approx {{tau2:3}}\,\text{ms}$$
+
+      It used to be ${{tau:3}}\,\text{ms}$. The filter forgets by samples, and the samples now come faster, so it smooths over a shorter time and lets more of the gyro's noise through to the gimbal.
+  - ask: |
+      What should the first coefficient be at ${{f2}}\,\text{Hz}$, to give back the filter they had?
+    answer: a2
+    abs: 0.005
+    hints:
+      - Keep the old $\tau$ and use the new $T$.
+    solution: |
+      Keep $\tau = {{tau:4}}\,\text{ms}$ and use the new sample period:
+
+      $$a = \frac{2\tau - T}{2\tau + T} = \frac{2 \times {{tau:4}} - {{T2}} }{2 \times {{tau:4}} + {{T2}} } \approx {{a2:3}}$$
+
+      The other coefficient becomes $(1 - a)/2 \approx {{b2:3}}$. Better still, have the code work both of them out from $\tau$ and $T$, so that the next person to change the rate can't get it wrong.
+```
+
 ## PID as flight code
 
 Here's a PID loop the way flight software actually writes it, with the two fixes from [the PID lesson](lesson:pid-control) built in:
@@ -186,9 +342,68 @@ every T seconds:
     y_prev = y
 ```
 
-The first three lines read the sensor, form the error and make the proportional term. The derivative line is the interesting one, because it doesn't touch the error at all. It takes the slope of the measurement $y$ over the last step, $(y - y_\text{prev})/T$, with a minus sign, since while the setpoint $r$ holds still the error changes at exactly minus the rate of the measurement. So when somebody steps the setpoint, the D term never sees the jump and doesn't throw a spike at the actuator. The slope is smoothed, too: each new D is mostly the old D and a little of the new slope. That's the low-pass from the example, discretized this time by backward Euler, which is where $a = \tau/(\tau + T)$ comes from.
+The first three lines read the sensor, form the error and make the proportional term. The derivative line is the interesting one, because it doesn't touch the error at all. It takes the slope of the measurement $y$ over the last step, $(y - y_\text{prev})/T$, with a minus sign, since while the setpoint $r$ holds still the error changes at exactly minus the rate of the measurement. So when somebody steps the setpoint, the D term never sees the jump and doesn't throw a spike at the actuator. The slope is smoothed, too: each new D is mostly the old D and a little of the new slope. That's the low-pass you've just discretized by backward Euler, with $a = \tau/(\tau + T)$.
 
 Then the sum is clamped to what the actuator can deliver, and the `if` is [[anti-windup]]. The integrator may accumulate only if the output wasn't clipped, or if the error has the opposite sign to the clipped output, so that integrating pulls it back off the stop. Without that test the integral would keep growing all the while the gimbal sat pinned at its limit, and then hold it there long after it should have let go.
+
+```problem
+id: trace-one-tick
+level: 1
+cases:
+  - {r: 6, y0: 0.5, Imin: 2, vy: 4, w: 0}
+  - {r: 5, y0: 0.4, Imin: 3, vy: 3, w: 0}
+  - {r: 2, y0: 3.1, Imin: 6.8, vy: -9, w: 1}
+  - {r: 4, y0: 5.2, Imin: 7, vy: -10, w: 1}
+params:
+  Kp: {range: [1.6, 2.2], step: 0.2}
+  Ki: {range: [4, 7], step: 1}
+  dI: {range: [0, 0.8], step: 0.1}
+  Kd: {range: [0.6, 0.8], step: 0.1}
+  dD: {range: [-0.2, 0.2], step: 0.1}
+derived:
+  T: 0.02
+  I: Imin + dI
+  y: y0
+  yp: round(y - vy * T, 2)
+  e: r - y
+  P: Kp * e
+  Dp: round(-Kd * vy + dD, 1)
+  a: 0.6
+  slope: (y - yp) / T
+  D: a * Dp - Kd * (1 - a) * slope
+  uraw: P + I + D
+  u: clamp(uraw, -8, 8)
+  clip: if(abs(uraw) > 8, 1, 0)
+  same: if(e * uraw > 0, 1, 0)
+  add: Ki * T * e
+  go: if(clip * same > 0, 0, 1)
+  Inew: I + go * add
+require: abs(abs(uraw) - 8) > 0.3
+prompt: |
+  This one is half done, and you finish it.
+
+  Before a new build flies, you check one tick of its PID by hand against what the code printed. It's the code of this lesson, running at $50\,\text{Hz}$ with $K_p = {{Kp}}$, $K_i = {{Ki}}\,\text{s}^{-1}$, $K_d = {{Kd}}\,\text{s}$, a derivative filter with $a = {{a}}$, and a gimbal limit of $\pm 8^\circ$. The setpoint is $r = {{r}}^\circ$. The tick begins with $I = {{I:.1f}}^\circ$, $D = {{Dp:.1f}}^\circ$ and $y_\text{prev} = {{yp:.2f}}^\circ$, and the sensor reads $y = {{y:.2f}}^\circ$.
+
+  **First,** the error is $e = {{r}} - {{y:.2f}} = {{e:.2f}}^\circ$, so $P = {{Kp}} \times ({{e:.2f}}) = {{P:.3f}}^\circ$.
+
+  **Second,** the slope of the measurement is $({{y:.2f}} - {{yp:.2f}})/0.02 = {{slope:.1f}}^\circ/\text{s}$, so the new derivative term is
+
+  $$D = {{a}} \times ({{Dp:.1f}}) - {{Kd}} \times 0.4 \times ({{slope:.1f}}) = {{D:.3f}}^\circ$$
+
+  **Third,** work out what goes to the gimbal and what happens to the integral. What value of $I$ will the next tick begin with?
+answer: Inew
+unit: °
+abs: 0.02
+hints:
+  - Add up the three terms before you do anything else. Does the sum fit inside the limit?
+  - "The last test in the code is `if u == u_raw or sign(e) != sign(u_raw)`. If neither half is true, $I$ is left alone."
+solution: |
+  Add the three terms: $u_\text{raw} = {{P:.3f}} + {{I:.1f}} + ({{D:.3f}}) = {{uraw:.3f}}^\circ$. The gimbal is sent ${{u:.2f}}^\circ$.
+
+  Now the integral. The code adds $K_i T e = {{Ki}} \times 0.02 \times ({{e:.2f}}) = {{add:.3f}}^\circ$ if the command wasn't clipped, or if the error and the clipped command have opposite signs, because then integrating brings the command back off the stop. In every other case it leaves $I$ alone.
+
+  Here the next tick begins with $I = {{Inew:.3f}}^\circ$. If yours is off by exactly ${{add:.3f}}^\circ$, look at that test again. It's the line of a PID that people most often get backward, and in a gentle test, where nothing is ever clipped, nobody would notice.
+```
 
 ```problem
 id: pid-one-step
@@ -255,7 +470,32 @@ solution: |
 
 A discrete system moves forward by multiplication. Take the simplest one there is, $x_{k+1} = \lambda x_k$. Every step multiplies by $\lambda$ again, so after $k$ steps $x_k = \lambda^k x_0$, and that dies away only if $|\lambda| < 1$. If $|\lambda| > 1$ it grows without limit, and if $\lambda$ is negative it flips sign on every step besides. For a state vector, $\mathbf{x}_{k+1} = \Phi\,\mathbf{x}_k$, the same condition applies to every eigenvalue of $\Phi$.
 
-So where does a continuous pole end up when we sample it? A pole at $s$ means a mode $e^{st}$ in the response. Look at that mode only at the instants $t = kT$ and what you see is $e^{skT} = (e^{sT})^k$, which is exactly the sequence $\lambda^k$ with $\lambda = e^{sT}$: from one sample to the next it gets multiplied by the same number. That number is the discrete pole, $z = e^{sT}$. Write $s = \sigma + j\omega$. The $j\omega$ part only turns $z$ around the origin, because $|e^{j\omega T}| = 1$, so the size of $z$ is $e^{\sigma T}$, where $\sigma$ is the real part of $s$. A decaying mode, $\sigma < 0$, gives $|z| < 1$. A mode on the imaginary axis gives $|z| = 1$. And $s = 0$ goes to $z = 1$. The figure draws the map.
+So where does a continuous pole end up when we sample it? A pole at $s$ means a mode $e^{st}$ in the response. The computer looks at that mode only at the instants $t = kT$.
+
+:::think
+From one sample to the next, what does the mode get multiplied by? That number is the discrete pole.
+
+```formula
+lhs: z
+answer: exp(s * T)
+vars: [s, T]
+catch:
+  - answer: 1 + s * T
+    say: That's the start of the series for the right answer, and it's what forward Euler would use. The mode itself is an exponential.
+  - answer: exp(s)
+    say: That's the factor for one second. How long is a sample?
+  - answer: exp(-s * T)
+    say: Try a growing mode, with a positive s. Its samples should grow too.
+```
+
+---
+
+At $t = kT$ the mode has the value $e^{skT}$, which is $(e^{sT})^k$. That's exactly the sequence $\lambda^k$ with $\lambda = e^{sT}$: from one sample to the next it gets multiplied by the same number. So the discrete pole is
+
+$$z = e^{sT}$$
+:::
+
+Write $s = \sigma + j\omega$. The $j\omega$ part only turns $z$ around the origin, because $|e^{j\omega T}| = 1$, so the size of $z$ is $e^{\sigma T}$, where $\sigma$ is the real part of $s$. A decaying mode, $\sigma < 0$, gives $|z| < 1$. A mode on the imaginary axis gives $|z| = 1$. And $s = 0$ goes to $z = 1$. The figure draws the map.
 
 ::figure[Sampling every $T = 0.05\,\text{s}$ maps each continuous pole to $z = e^{sT}$. The stable left half-plane goes inside the unit circle, the imaginary axis onto the circle, and a vertical line of constant real part onto a circle of radius $e^{\sigma T}$.]{src="figures/digital-control-s-to-z.svg" alt="Left: the s-plane with its stable left half shaded and a pole pair at minus 4.2 plus or minus 4.3 j. Right: the z-plane with the inside of the unit circle shaded; the poles map to 0.79 plus or minus 0.17 j, on a dashed circle of radius 0.81."}
 
@@ -267,6 +507,15 @@ Take the loop in the interactive figure above, whose continuous poles are at $s 
 
 :::think
 Simulate the stable plant $\dot x = -c\,x$, with $c > 0$, by forward Euler, $x_{k+1} = x_k + T\dot x_k$. Where is the discrete pole, and how large can $T$ get before the simulation blows up?
+
+```formula
+lhs: T_{\max}
+answer: 2 / c
+vars: [c]
+catch:
+  - answer: 1 / c
+    say: With that step the pole is at zero, and x lands on zero in one go. That's still stable. How much further can the pole move before it leaves the circle?
+```
 
 ---
 
@@ -317,6 +566,64 @@ solution: |
   Even below that, between $T = \tau$ and $2\tau$, the pole is negative and the simulated value flips sign on every step: bounded, but wrong. That's why one fast actuator in a model forces small steps on the whole simulation.
 ```
 
+```problem
+id: rate-loop-by-samples
+level: 3
+params:
+  b: {range: [2, 8], step: 0.5}
+  fs: {choice: [10, 20, 25, 50]}
+derived:
+  T: 1 / fs
+  K1: 2 / (b * T)
+  K2: 1 / (b * T)
+prompt: |
+  A small stage holds its roll rate with a pair of small swiveling engines. The plant is as simple as they come, $\dot\omega = b\,u$, and the controller is $u = -K\omega$. In continuous time no gain is too high for this loop, because its pole just sits at $s = -bK$. On a computer that can't be the whole story.
+steps:
+  - ask: |
+      The computer measures $\omega_k$, sends $u = -K\omega_k$ at once, and the hold keeps that command until the next tick, a time $T$ later. By what factor is the rate multiplied from one tick to the next?
+    lhs: z
+    answer: 1 - b * K * T
+    vars: {b: [2, 8], K: [0.5, 6], T: [0.02, 0.1]}
+    catch:
+      - {answer: exp(-b * K * T), say: "That's the loop with no computer in it. Here the command is frozen between ticks, so how does the rate change in between?"}
+      - {answer: 1 + b * K * T, say: "Check the sign. The feedback should bring the rate down."}
+    hints:
+      - The command is constant during the step, so the angular acceleration is too.
+    solution: |
+      During the step the angular acceleration is constant, $-bK\omega_k$, so the rate changes along a straight line for a time $T$:
+
+      $$\omega_{k+1} = \omega_k - bKT\,\omega_k = (1 - bKT)\,\omega_k$$
+
+      That's exact, for any $T$. The map $z = e^{sT}$ would have put the pole at $e^{-bKT}$, and the two agree only while $bKT$ is small.
+  - ask: |
+      The stage has $b = {{b}}\,\text{s}^{-1}$ and the loop runs at ${{fs}}\,\text{Hz}$. Above what gain does the rate grow from tick to tick?
+    answer: K1
+    hints:
+      - The factor can be negative. What has to be true of its size?
+    solution: |
+      The rate dies away as long as $|1 - bKT| < 1$. A positive gain can only push the factor down from 1, so it leaves through $-1$, when $bKT = 2$:
+
+      $$K = \frac{2}{bT} = \frac{2 \times {{fs}} }{ {{b}} } \approx {{K1:3}}$$
+
+      There each correction is exactly twice as big as it should be, and the rate flips over at the same size on every tick.
+  - ask: |
+      In the real code the command is worked out during one tick and applied at the start of the next. So the change in the rate now depends on the sample before, $\omega_{k+1} = \omega_k - bKT\,\omega_{k-1}$. What's the highest gain now?
+    answer: K2
+    hints:
+      - Try $\omega_k = z^k$. How many poles does that give you?
+      - When the two roots of a quadratic are a complex pair, their product is the square of their size.
+    solution: |
+      Try $\omega_k = z^k$ and divide by $z^{k-1}$. There's a sample more to remember, so there are two poles:
+
+      $$z^2 - z + bKT = 0$$
+
+      For $bKT > \tfrac14$ they're a complex pair. The product of the roots is the last coefficient, and for a complex pair that's $|z|^2$, so $|z| = \sqrt{bKT}$, and the pair crosses the circle when $bKT = 1$. (Below $\tfrac14$ both roots are real and lie between 0 and 1, so there's no trouble there.)
+
+      $$K = \frac{1}{bT} = \frac{ {{fs}} }{ {{b}} } \approx {{K2:3}}$$
+
+      One tick of delay has halved the gain we can use. The phase margin tells nearly the same story: crossover at $bK$, a delay of $1.5\,T$, and $90^\circ$ to spend give $bKT = \pi/3 \approx 1.05$.
+```
+
 ## Choosing a loop rate
 
 So how fast should the loop run? Two rules set the floor.
@@ -329,7 +636,29 @@ The phase rule also settles the puzzle from the start. Before any sampling this 
 
 $$T_{d,\max} = \frac{\text{PM (rad)}}{\omega_c}$$
 
-In radians 62° is 1.08, so $T_{d,\max} = 1.08/9 \approx 0.12\,\text{s}$. With only the hold, the delay is $T/2$, and that reaches 0.12 s when $T = 0.24\,\text{s}$, a rate of about 4.2 Hz. With a full sample of computing on top, the delay is $1.5\,T$, which reaches 0.12 s at $T = 0.08\,\text{s}$, about 12.5 Hz. The exact calculation behind the interactive figure puts the edges a little lower, at about 4.1 and 12.4 Hz. So the loop falls over at 4 Hz and at 12 Hz because that's where sampling has eaten the whole phase margin, and making the computer a sample late triples the rate you need, because it triples the delay.
+:::think
+Suppose the hold is the only delay. At what sample rate has it eaten the whole phase margin? Write the margin as PM, in radians.
+
+```formula
+lhs: f_s
+answer: wc / (2 * PM)
+vars: [wc, PM]
+symbols: {wc: \omega_c, PM: "\\text{PM}"}
+catch:
+  - answer: 2 * PM / wc
+    say: That's the sample period. The rate is one over it.
+  - answer: wc / PM
+    say: That would be right if the hold were late by a whole sample.
+```
+
+---
+
+The hold is late by half a sample, and the loop can take a delay of $\text{PM}/\omega_c$ before it goes, so at the edge
+
+$$\frac{T}{2} = \frac{\text{PM}}{\omega_c} \qquad\Longrightarrow\qquad f_s = \frac{1}{T} = \frac{\omega_c}{2\,\text{PM}}$$
+:::
+
+In radians 62° is 1.08, so for our loop that's $9/(2 \times 1.08) \approx 4.2\,\text{Hz}$. With a full sample of computing on top, the delay is $1.5\,T$, three times as much, and the edge moves up to three times the rate, about 12.5 Hz. The exact calculation behind the interactive figure puts the edges a little lower, at about 4.1 and 12.4 Hz. So the loop falls over at 4 Hz and at 12 Hz because that's where sampling has eaten the whole phase margin, and making the computer a sample late triples the rate you need, because it triples the delay.
 
 :::rule[Loop rates in practice]
 Microcontrollers are cheap and fast, so attitude loops on small vehicles run at 100 to 1,000 Hz, far above the minimum, and the sensors are read faster still and filtered down. What limits the rate is usually the actuator, the sensor's own filtering and the data bus, not the arithmetic. Measure the end-to-end latency, from the sensor taking its sample to the actuator moving, on the real hardware. It's almost always longer than the code suggests.
@@ -364,6 +693,72 @@ solution: |
   $$f_s = \frac{1}{T} = \frac{1.5 \times {{wc}}}{ {{phirad:4}} } \approx {{fs:3}}\,\text{Hz}$$
 
   The crossover is at only ${{wc}}/(2\pi) = {{fc:2}}\,\text{Hz}$, and 10 to 20 times that is less than this rate, so here it's the phase rule, not the bandwidth rule, that decides.
+```
+
+```problem
+id: late-by-how-many-ticks
+level: 3
+params:
+  pm0: {range: [58, 70], step: 1}
+  wc: {range: [9, 14], step: 1}
+  fs: {choice: [50, 100]}
+  tf: {range: [3, 8], step: 1}
+  n: {choice: [0, 1, 2, 3]}
+  eps: {choice: [-0.4, -0.2, 0, 0.3]}
+derived:
+  Tms: 1000 / fs
+  known: Tms / 2 + tf + 1
+  knowndeg: deg(wc * known / 1000)
+  pmm: round(pm0 - deg(wc * (known + n * Tms) / 1000) + eps, 1)
+  expect: pm0 - knowndeg
+  lost: pm0 - pmm
+  tot: 1000 * rad(lost) / wc
+  extra: tot - known
+  ticks: extra / Tms
+require: pmm > 12
+prompt: |
+  An attitude loop was designed with a phase margin of ${{pm0}}^\circ$ at a crossover of ${{wc}}\,\text{rad/s}$. That counts the actuator, but nothing the avionics add. The flight computer runs at ${{fs}}\,\text{Hz}$. The gyro's filter delays its signal by ${{tf}}\,\text{ms}$, and the software people say that each command goes out $1\,\text{ms}$ after the gyro is read, in the same tick.
+
+  Then the loop is measured on the real vehicle, by feeding in sine waves. The crossover is where it should be, and the phase margin is ${{pmm:.1f}}^\circ$.
+
+  By how many whole ticks are the commands later than the software people say? Answer 0 if they're right.
+answer: n
+unit: ticks
+abs: 0.3
+hints:
+  - How much delay does the missing phase margin amount to, in milliseconds?
+  - Take away every delay you know about. The hold is one of them.
+solution: |
+  The crossover hasn't moved, so what's missing is phase, and phase that goes missing at a fixed crossover is delay. The loop has lost ${{pm0}} - {{pmm:.1f}} = {{lost:.1f}}^\circ$, and $\omega_c T_d$ radians of lag ([frequency-domain design](lesson:frequency-domain)) means
+
+  $$T_d = \frac{ {{lost:.1f}} \times \pi/180 }{ {{wc}} } \approx {{tot:.1f}}\,\text{ms}$$
+
+  Now the delays we know about. The filter takes ${{tf}}\,\text{ms}$ and the computing $1\,\text{ms}$. The hold, which nobody mentioned, takes half a tick, ${{Tms}}/2\,\text{ms}$. That's ${{known}}\,\text{ms}$, and it leaves ${{extra:.1f}}\,\text{ms}$ to explain. A tick is ${{Tms}}\,\text{ms}$, so the commands are ${{n}}$ whole ticks late, to within the accuracy of the measurement.
+
+  When it isn't zero, look for places where a value waits for the next tick to be picked up: a sensor task that runs after the control task, or a bus message queued for the next frame. Each one costs a tick, and none of them shows in the control code.
+```
+
+```problem
+id: twenty-hertz-is-plenty
+type: self
+level: 3
+prompt: |
+  The loop of this lesson crosses over at $9\,\text{rad/s}$ with $62^\circ$ of phase margin before sampling, and each command is worked out during one tick and applied at the next.
+
+  A colleague wants to free some processor time for logging, and writes: "The bandwidth is only $1.4\,\text{Hz}$, and the rule is 10 to 20 times the bandwidth. So let's run the loop at $20\,\text{Hz}$ instead of 100. It'll be fine."
+
+  Write the reply you'd send. Say what $20\,\text{Hz}$ would do to this loop, with a number, and name the lowest rate you'd accept and the reason for it.
+rubric:
+  - "At 20 Hz the delay is 1.5 × 50 ms = 75 ms, which costs about 39° at 9 rad/s and leaves a margin of about 23°"
+  - It would still be stable, but far under the usual 45°, so it would ring, and the actuator's lag still has to come off
+  - Names a lowest rate that follows from a stated phase budget, for example about 50 Hz for 15° (or about 45 Hz to stay at 45° with nothing else in the loop)
+  - (Bonus) Suggests another way to free the time, such as logging in a slower task or applying the command within the tick
+solution: |
+  The bandwidth rule is satisfied, since 20 is about 14 times 1.4, and it still isn't enough, because the rule knows nothing about our tick of computing. At $20\,\text{Hz}$ the sample period is $50\,\text{ms}$ and the commands are late by $1.5 \times 50 = 75\,\text{ms}$. At $9\,\text{rad/s}$ that's $9 \times 0.075 = 0.675\,\text{rad}$, or $39^\circ$, and it leaves $23^\circ$ of the $62^\circ$. The loop wouldn't fall over, but it would ring after every gust, and we haven't taken off anything for the actuator yet.
+
+  I'd give sampling at most $15^\circ$, which is $0.262\,\text{rad}$. Then $1.5\,T = 0.262/9 = 0.029\,\text{s}$, so $T$ is about $19\,\text{ms}$, and I wouldn't go below about $50\,\text{Hz}$.
+
+  If the trouble is logging, I'd leave the attitude loop at $100\,\text{Hz}$, where it loses $8^\circ$, and move the logging to a task of its own that runs in whatever time is left over.
 ```
 
 :::recap

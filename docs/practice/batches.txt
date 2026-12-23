@@ -1,0 +1,46 @@
+preflight-1: content/00-preflight/01-how-this-works.md content/00-preflight/02-anatomy-of-a-rocket.md
+mechanics-1: content/01-mechanics/01-units-estimation.md content/01-mechanics/02-vectors-kinematics.md content/01-mechanics/03-newtons-laws.md content/01-mechanics/04-momentum-impulse.md
+mechanics-2: content/01-mechanics/05-work-energy.md content/01-mechanics/06-circular-motion.md content/01-mechanics/07-gravitation.md content/01-mechanics/08-rotational-dynamics.md
+mechanics-3: content/01-mechanics/09-oscillations.md content/01-mechanics/10-fluids.md content/01-mechanics/11-thermo-gases.md content/01-mechanics/12-thermo-processes.md
+math-1: content/02-math/01-approximations.md content/02-math/02-complex-numbers.md content/02-math/03-linear-algebra.md content/02-math/04-eigenvalues.md
+math-2: content/02-math/05-first-order-odes.md content/02-math/06-second-order-odes.md content/02-math/07-forced-response.md content/02-math/08-state-space.md
+math-3: content/02-math/09-numerical-integration.md content/02-math/09b-lab-code-integrators.md content/02-math/10-laplace-transform.md content/02-math/11-fourier.md
+math-4: content/02-math/12-nonlinear-linearization.md content/02-math/13-probability-noise.md content/02-math/14-optimization.md
+propulsion-1: content/03-propulsion/01-thrust.md content/03-propulsion/03-specific-impulse.md content/03-propulsion/04-delta-v-budgets.md content/03-propulsion/05-staging.md
+propulsion-2: content/03-propulsion/06-compressible-flow.md content/03-propulsion/07-nozzle-flow.md content/03-propulsion/08-nozzle-performance.md content/03-propulsion/09-combustion.md
+propulsion-3: content/03-propulsion/10-engine-cycles.md content/03-propulsion/11-turbopumps-feed.md content/03-propulsion/11b-injection-ignition.md content/03-propulsion/12-engine-cooling.md
+propulsion-4: content/03-propulsion/13-solid-hybrid.md content/03-propulsion/14-electric-propulsion.md content/03-propulsion/15-throttling-gimbaling.md content/03-propulsion/16-design-an-engine.md
+flight-1: content/04-flight/01-atmosphere.md content/04-flight/02-aero-forces.md content/04-flight/03-max-q.md
+flight-2: content/04-flight/04-supersonic-shocks.md content/04-flight/05-rocket-stability.md content/04-flight/06-ascent-trajectories.md
+flight-3: content/04-flight/07-lab-ascent-sim.md content/04-flight/08-reentry.md content/04-flight/09-reference-frames.md
+structures-1: content/05-structures/01-stress-strain.md content/05-structures/02-beams-bending.md content/05-structures/03-pressure-vessels.md
+structures-2: content/05-structures/04-buckling.md content/05-structures/05-materials.md content/05-structures/06-vehicle-loads.md
+structures-3: content/05-structures/07-vibrations-modes.md content/05-structures/08-fatigue-fracture.md content/05-structures/09-mechanisms.md
+thermal-1: content/06-thermal/01-heat-transfer-modes.md content/06-thermal/02-thermal-circuits.md content/06-thermal/03-radiation-space.md
+thermal-2: content/06-thermal/04-radiators-heat-rejection.md content/06-thermal/05-cryogenics.md content/06-thermal/06-thermal-protection.md
+electronics-1: content/07-electronics/01-charge-voltage-current.md content/07-electronics/02-lab-bench-basics.md content/07-electronics/03-kirchhoff-dividers.md content/07-electronics/04-circuit-analysis.md content/07-electronics/05-capacitors-rc.md
+electronics-2: content/07-electronics/06-inductors-rlc.md content/07-electronics/07-ac-impedance-filters.md content/07-electronics/08-lab-rc-filters.md content/07-electronics/09-diodes.md
+electronics-3: content/07-electronics/10-transistors-bjt.md content/07-electronics/11-transistors-mosfet.md content/07-electronics/12-lab-transistor-switch.md content/07-electronics/13-opamps.md
+electronics-4: content/07-electronics/14-digital-logic.md content/07-electronics/15-microcontrollers.md content/07-electronics/16-serial-buses.md content/07-electronics/17-sensors.md
+electronics-5: content/07-electronics/18-lab-imu.md content/07-electronics/19-actuators-power.md content/07-electronics/20-flight-computers.md content/07-electronics/21-lab-servo-gimbal.md
+attitude-1: content/08-attitude/01-rotations-3d.md content/08-attitude/02-quaternions.md content/08-attitude/03-angular-velocity-kinematics.md content/08-attitude/04-inertia-tensor.md
+attitude-2: content/08-attitude/05-eulers-equations.md content/08-attitude/06-rocket-6dof.md content/08-attitude/07-attitude-actuators.md
+control-1: content/09-control/01-feedback.md content/09-control/02-transfer-functions.md content/09-control/03-stability-poles.md content/09-control/04-pid-control.md
+control-2: content/09-control/05-lab-pid-tuning.md content/09-control/06-frequency-domain.md content/09-control/07-state-feedback.md
+control-3: content/09-control/08-lqr.md content/09-control/09-digital-control.md content/09-control/10-estimation-filters.md
+control-4: content/09-control/11-kalman-filter.md content/09-control/12-tvc-control.md content/09-control/13-lab-tvc-hopper.md
+orbits-1: content/10-orbits/01-two-body-problem.md content/10-orbits/02-conic-orbits.md content/10-orbits/03-vis-viva.md content/10-orbits/04-orbital-elements.md
+orbits-2: content/10-orbits/05-keplers-equation.md content/10-orbits/06-orbital-maneuvers.md content/10-orbits/07-oberth-plane-changes.md content/10-orbits/08-launch-windows.md
+orbits-3: content/10-orbits/09-rendezvous.md content/10-orbits/10-perturbations.md content/10-orbits/11-orbit-zoo.md content/10-orbits/12-interplanetary.md
+orbits-4: content/10-orbits/13-lamberts-porkchop.md content/10-orbits/14-gravity-assist.md content/10-orbits/15-three-body.md content/10-orbits/16-lab-orbit-sandbox.md
+gnc-1: content/11-gnc/01-gnc-architecture.md content/11-gnc/02-inertial-navigation.md content/11-gnc/03-ascent-guidance.md
+gnc-2: content/11-gnc/04-powered-descent.md content/11-gnc/05-landing-guidance.md content/11-gnc/06-convex-landing.md
+gnc-3: content/11-gnc/07-lab-landing.md content/11-gnc/08-booster-recovery.md content/11-gnc/09-entry-guidance.md
+comms-1: content/12-comms/01-em-waves.md content/12-comms/02-signals-bandwidth.md content/12-comms/03-information-entropy.md content/12-comms/04-channel-capacity.md
+comms-2: content/12-comms/05-modulation.md content/12-comms/06-error-correction.md content/12-comms/07-antennas.md content/12-comms/08-link-budget.md
+comms-3: content/12-comms/09-deep-space-network.md content/12-comms/10-laser-physics.md content/12-comms/11-optical-comms.md
+comms-4: content/12-comms/12-gnss.md content/12-comms/13-lab-gps-solver.md content/12-comms/14-satellite-networks.md
+systems-1: content/13-systems/01-space-environment.md content/13-systems/02-space-power.md content/13-systems/03-orbital-data-centers.md
+systems-2: content/13-systems/04-systems-engineering.md content/13-systems/05-starlink-satellites.md content/13-systems/06-constellation-operations.md
+capstone-1: content/14-capstone/01-falcon9-case-study.md content/14-capstone/02-starship-architecture.md content/14-capstone/03-starship-flight.md content/14-capstone/04-orbital-refilling.md
+capstone-2: content/14-capstone/05-mars-mission.md content/14-capstone/06-capstone-design.md content/14-capstone/07-where-next.md

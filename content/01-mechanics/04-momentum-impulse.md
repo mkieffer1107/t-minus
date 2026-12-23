@@ -2,14 +2,24 @@
 id: momentum-impulse
 title: Momentum and Impulse
 summary: Impulse, the conservation of momentum and the center of mass, and how they explain a rocket's motion where there's nothing to push against.
-minutes: 31
+minutes: 85
 prereqs:
+  - newtons-laws
+exercises:
   - newtons-laws
 objectives:
   - Apply the impulse-momentum theorem to forces that vary in time
   - Use conservation of momentum for recoil, explosions and collisions
   - Compute total impulse from a thrust curve
   - Track the center of mass of a system of many pieces
+practice:
+  - leg-load-record
+  - missing-piece
+  - jet-hits-panel
+  - which-motor
+  - how-hard-to-dock
+  - separation-too-soon
+  - pump-it-across
 terms:
   - momentum
   - impulse
@@ -28,11 +38,11 @@ An astronaut is floating in the middle of a cargo bay, out of reach of every wal
 She's just built the simplest rocket there is. No air or wall did anything for her. Her hand pushed the wrench, the wrench pushed her hand back, and that little exchange is the whole answer to how a rocket can speed up in a place where there's nothing to push against.
 
 :::think
-A lot of people picture a rocket shoving its exhaust against the air, or against the launch pad. If that were how it worked, a rocket would be useless in vacuum. So what does a rocket push on?
+A lot of people picture a rocket shoving its exhaust against the air, or against the launch pad. A Merlin 1D engine gives 845 kN at sea level. If that picture were right, what would its thrust do as the rocket climbs and the air runs out? And what do you think it really does?
 
 ---
 
-Its own exhaust. The engine throws mass out the back, and by Newton's third law the exhaust pushes the engine forward. The air takes no part in this. If anything it gets in the way, because it adds drag.
+It would fade away, and in vacuum there'd be none left. The real figure goes the other way: in vacuum the same engine gives 914 kN, more than it does on the ground. What a rocket pushes on is its own exhaust. The engine throws mass out the back, and by Newton's third law the exhaust pushes the engine forward. The air takes no part in this. If anything it gets in the way, because it presses back on the end of the nozzle (that's where the missing 69 kN went, as we'll see in the [thrust](lesson:thrust) lesson) and it adds drag.
 
 People have gotten this wrong in print. In 1920 a *New York Times* editorial mocked Robert Goddard for thinking a rocket could work in space, where it would have nothing to push against. The paper printed a correction in July 1969, a few days before Apollo 11 reached the Moon.
 :::
@@ -84,9 +94,31 @@ $$F = \dot m\,v_e$$
 
 Check the units: kilograms per second times meters per second is kg·m/s², which is a newton. (Strictly, $v_e$ here is the [[effective-exhaust-velocity|effective exhaust velocity]], and the [thrust](lesson:thrust) lesson says carefully what that means.)
 
-With that, the total impulse of a whole burn comes almost for free, as long as $v_e$ stays constant. Over a burn of length $t_b$ the engine pushes with $\dot m v_e$ the whole time, so the impulse is that thrust times $t_b$. And $\dot m t_b$, kilograms per second times seconds, is just all the propellant it burned, $m_p$:
+So how much impulse is there in a tank of propellant? Say $v_e$ stays constant, but let the engine throttle up and down any way it likes, so that $\dot m$ keeps changing through the burn.
 
-$$I_t = \dot m\,v_e\,t_b = m_p\,v_e$$
+:::think
+Find the total impulse of the whole burn, $I_t = \int F\,dt$, given that it burned a mass $m_p$ of propellant in a time $t_b$. Not everything I've just mentioned has to be in the answer.
+
+```formula
+lhs: I_t
+answer: mp * ve
+vars: [mp, ve, tb]
+symbols: {mp: m_p, ve: v_e, tb: t_b}
+catch:
+  - answer: mp * ve * tb
+    say: Check the units. You've counted the time twice, since the flow added up over the burn is already all of the propellant.
+  - answer: mp * ve / tb
+    say: That's the average thrust. The impulse is the thrust added up over the burn.
+```
+
+---
+
+At every moment the thrust is $F = \dot m\,v_e$. The exhaust speed is the same all the way through, so it comes out of the integral, and what's left is kilograms per second added up over all the seconds. That's just all the propellant it burned, $m_p$:
+
+$$I_t = \int F\,dt = v_e \int \dot m\,dt = m_p\,v_e$$
+
+The burn time isn't in it, and neither is the throttle setting. Burn the propellant fast or slowly, evenly or in fits and starts, and it has the same push in it.
+:::
 
 So the total impulse is the propellant mass times the exhaust velocity. For the Falcon 9 first stage that's roughly $411{,}000\,\text{kg} \times 3{,}000\,\text{m/s} \approx 1.2\times10^{9}\,\text{N·s}$. Take that as an estimate only, because the exhaust speed rises as the rocket climbs out of the air. And if you divide the total impulse by the weight of the propellant, $m_p g_0$, you get $I_t/(m_p g_0) = v_e/g_0$, the [specific impulse](lesson:specific-impulse).
 
@@ -149,6 +181,110 @@ solution: |
   Spread over the $1.85\,\text{s}$ burn, that's an average thrust of $I_t/1.85 = {{Iavg:3}}\,\text{N}$.
 ```
 
+```problem
+id: leg-load-record
+level: 1
+params:
+  m: {range: [500, 900], step: 50}
+  v: {range: [2, 3], step: 0.1}
+  hold: {range: [0.18, 0.26], step: 0.02}
+  up: {range: [0.7, 1.4], step: 0.1}
+derived:
+  T: hold + 0.1
+  eff: hold + 0.05
+  F: round(m * (v + up + 9.81 * T) / eff / 1000, 1)
+  t2: 0.05 + hold
+  J: F * 1000 * eff
+  Jg: m * 9.81 * T
+  dp: J - Jg
+  dv: dp / m
+  vb: dv - v
+  wrong: J / m - v
+prompt: |
+  This one is half done, and you finish it.
+
+  To test its legs, a small lander of ${{m}}\,\text{kg}$ is dropped onto a concrete pad. It touches down at ${{v}}\,\text{m/s}$. The pad records the force it pushes up with: this rises in a straight line from zero to ${{F}}\,\text{kN}$ in the first $0.05\,\text{s}$, stays there until ${{t2:.2f}}\,\text{s}$, and falls in a straight line to zero at ${{T:.2f}}\,\text{s}$. A lander at rest would press on the pad, so when the force is zero it must have left the ground again. How fast was it going upward then?
+
+  **First,** the impulse from the pad is the area under the record. That's a rectangle with a triangle at each end:
+
+  $$J = {{F}} \times 1{,}000 \times ({{hold:.2f}} + \tfrac12 \times 0.05 + \tfrac12 \times 0.05) = {{J:4}}\,\text{N·s}$$
+
+  **Second,** the pad isn't the only thing that was pushing or pulling on the lander during those ${{T:.2f}}\,\text{s}$. Go on from there.
+answer: vb
+unit: m/s
+tolerance: 0.05
+hints:
+  - What impulse did gravity deliver in the same time?
+  - The two impulses together give the change of velocity. It came in going *down* at ${{v}}\,\text{m/s}$.
+solution: |
+  Gravity pulled down the whole time, and its impulse is its force times ${{T:.2f}}\,\text{s}$:
+
+  $$m g T = {{m}} \times 9.81 \times {{T:.2f}} \approx {{Jg:4}}\,\text{N·s}$$
+
+  What's left over, ${{J:4}} - {{Jg:4}} \approx {{dp:4}}\,\text{N·s}$ upward, is the lander's change of momentum. Divide by its mass and the velocity changed by
+
+  $$\Delta v = \frac{ {{dp:4}} }{ {{m}} } \approx {{dv:3}}\,\text{m/s}$$
+
+  Of that, ${{v}}\,\text{m/s}$ went into stopping the fall, and the rest sent it back up at ${{vb:.2f}}\,\text{m/s}$. Leave gravity out and you'd get ${{wrong:.1f}}\,\text{m/s}$, faster than it came down, which no leg could do by itself.
+```
+
+```problem
+id: which-motor
+level: 3
+params:
+  m: {range: [1.2, 2], step: 0.1}
+  Fa: {range: [80, 115], step: 5}
+  ta: {range: [0.8, 1.1], step: 0.1}
+  Fb: {range: [26, 42], step: 1}
+  tb: {range: [2.4, 3.2], step: 0.1}
+  nmax: {choice: [5, 6, 7]}
+derived:
+  Ja: Fa * (ta - 0.1)
+  Jb: Fb * (tb - 0.1)
+  na: Fa / (m * 9.81)
+  nb: Fb / (m * 9.81)
+  ga: 9.81 * ta
+  gb: 9.81 * tb
+  va: Ja / m - ga
+  vb: Jb / m - gb
+  ok: if(na < nmax, 1, 0)
+  ans: if(ok == 1, va, vb)
+require:
+  - Jb > 1.05 * Ja
+  - va > vb + 4
+  - vb > 15
+  - nb > 1.5
+  - nb < nmax - 0.5
+  - abs(na - nmax) > 0.35
+prompt: |
+  You're choosing a motor for a small rocket that carries an electronics package straight up. With either motor in it the rocket's mass is about ${{m:.1f}}\,\text{kg}$, and it hardly changes during the burn. The maker of the electronics says they'll stand a load of ${{nmax}}\,g_0$ and no more. These are the records from the test stand. In both, the thrust rises in a straight line over the first $0.1\,\text{s}$, holds steady, and falls in a straight line to zero over the last $0.1\,\text{s}$.
+
+  | Motor | Steady thrust | Thrust is zero again at |
+  |:--:|:--:|:--:|
+  | A | ${{Fa}}\,\text{N}$ | ${{ta:.1f}}\,\text{s}$ |
+  | B | ${{Fb}}\,\text{N}$ | ${{tb:.1f}}\,\text{s}$ |
+
+  You want as much speed as possible at the end of the burn, without breaking the electronics. Pick the motor, and answer with the speed the rocket has when that motor burns out. Leave out the air.
+answer: ans
+unit: m/s
+tolerance: 0.035
+hints:
+  - Each record gives you an impulse. But the motor isn't the only thing acting on the rocket while it burns.
+  - What the electronics feel is the thrust over the weight, the [g-load](lesson:newtons-laws).
+solution: |
+  Start with what each motor has to give. The area under each record is the steady thrust times the burn time less $0.1\,\text{s}$ (each of the two ramps counts for half its length):
+
+  $$I_A = {{Fa}} \times ({{ta:.1f}} - 0.1) = {{Ja:4}}\,\text{N·s}, \qquad I_B = {{Fb}} \times ({{tb:.1f}} - 0.1) = {{Jb:4}}\,\text{N·s}$$
+
+  B has more push in it, and it would be the better motor in empty space. But we're going straight up, and gravity takes away $9.81\,\text{m/s}$ in every second of the burn:
+
+  $$v_A = \frac{ {{Ja:4}} }{ {{m:.1f}} } - 9.81 \times {{ta:.1f}} \approx {{va:3}}\,\text{m/s}, \qquad v_B = \frac{ {{Jb:4}} }{ {{m:.1f}} } - 9.81 \times {{tb:.1f}} \approx {{vb:3}}\,\text{m/s}$$
+
+  So A is faster. Will the electronics stand it? They feel the thrust over the weight, which is ${{Fa}}/({{m:.1f}} \times 9.81) \approx {{na:2}}$ with A and ${{nb:2}}$ with B, and the limit is ${{nmax}}$. If A is under it, fly A. If not, it has to be B, and the speed is ${{ans:3}}\,\text{m/s}$ for the one you can fly.
+
+  I've counted gravity for the whole burn, though for the first few hundredths of a second the pad is still holding the rocket up. That's worth a third of a meter per second at most.
+```
+
 ## Conservation of momentum
 
 Think of the astronaut and her wrench as one group, with nothing outside it pushing on either. Her hand pushes the wrench and the wrench pushes her hand back, a third-law pair, equally strong at every instant and starting and stopping together. So their impulses are equal and opposite: whatever momentum the wrench gains, she gains the same amount the other way, and the group's total doesn't change. That's the **[[conservation-of-momentum]]**, and it holds for any group of bodies, however they push on each other, as long as nothing from outside joins in.
@@ -172,7 +308,7 @@ Take a Falcon 9 flight on which the first stage is thrown away, so it burns near
 
 Guess first. The second stage is more than four times as heavy, so it should hardly notice the push.
 
-Call the second stage's change of velocity $v_2$ (forward) and the first stage's $v_1$ (backward, so it'll come out negative). We have two facts. Momentum is conserved, and the two velocities differ by the relative speed $u$:
+Call the second stage's change of velocity $v_2$ (forward) and the first stage's $v_1$ (backward, so it'll come out negative). We don't know how hard the pushers push or for how long, and it doesn't matter, because whatever they do to one stage they do to the other the opposite way. So we have two facts. Momentum is conserved, and the two velocities differ by the relative speed $u$:
 
 $$m_1 v_1 + m_2 v_2 = 0, \qquad v_2 - v_1 = u = 1\,\text{m/s}$$
 
@@ -228,6 +364,171 @@ solution: |
   Nothing else is needed. The air adds nothing to the thrust, only drag. That's why a rocket works in vacuum.
 ```
 
+```problem
+id: how-hard-to-dock
+level: 2
+params:
+  Ms: {choice: [410, 420, 430]}
+  m: {range: [7, 16], step: 0.5}
+  dv: {choice: [1, 1.5, 2, 2.5]}
+  vmin: {range: [40, 90], step: 5}
+derived:
+  Mt: Ms + m
+  vmax: dv * Mt / m
+  room: vmax - vmin
+require: [abs(room) > 4, vmax > 35, vmax < 150]
+prompt: |
+  A cargo ship of ${{m}}\,\text{t}$ is going to dock with a space station of ${{Ms}}\,\text{t}$. It drifts in with its engines off, the latches in the port close, and from then on the two move as one.
+
+  There are two demands on how fast it comes in. The makers of the port say the latches won't close reliably below ${{vmin}}\,\text{mm/s}$. And somebody on the station is growing a crystal, which will be spoiled if the station's velocity changes by more than ${{dv}}\,\text{mm/s}$.
+
+  How much room is there between the fastest approach the crystal can take and the slowest the latches can? Make the answer negative if no speed suits both.
+answer: room
+unit: mm/s
+abs: 0.6
+hints:
+  - Watch from the station as it was before the ship arrived. What's the total momentum?
+  - After the latches close, that momentum belongs to the ship and the station together.
+solution: |
+  Watch from a frame that moves with the station before the ship arrives, so that the ship has all the momentum. Whatever the latches and springs do, they push the ship and the station equally hard, so the momentum $mv$ is still there afterward, shared by both:
+
+  $$mv = (M + m)\,\Delta v$$
+
+  The station was at rest in this frame, so $\Delta v$ is the change the crystal feels. Its limit sets the fastest approach:
+
+  $$v_{\max} = \Delta v\,\frac{M + m}{m} = {{dv}} \times \frac{ {{Mt}} }{ {{m}} } \approx {{vmax:.1f}}\,\text{mm/s}$$
+
+  The latches need at least ${{vmin}}\,\text{mm/s}$, so the room between the two is ${{vmax:.1f}} - {{vmin}} \approx {{room:.1f}}\,\text{mm/s}$.
+
+  A negative number means that no approach suits both, and the crystal has to be finished before the ship comes or grown again after it. When it's positive it's still only a few centimeters per second at best, and the ship has to hit that window after chasing the station at nearly $8\,\text{km/s}$. Notice also what a heavier ship does. It has to come in more slowly for the same jolt, and the latches don't care how heavy it is, so the window closes.
+```
+
+```problem
+id: missing-piece
+level: 2
+params:
+  m3: {range: [200, 500], step: 20}
+  m1: {range: [1100, 1900], step: 50}
+  m2: {range: [500, 1000], step: 50}
+  v1: {range: [3, 9], step: 0.5}
+  v2: {range: [5, 14], step: 0.5}
+derived:
+  M: m1 + m2 + m3
+  p1: m1 * v1
+  p2: m2 * v2
+  p: hypot(p1, p2)
+  v3: p / m3
+  km: v3 * 3.6
+prompt: |
+  A dead upper stage of ${{M}}\,\text{kg}$ has burst in orbit, probably because of propellant left in its tanks. Radar has found two large pieces. Measured from where the stage would have been, one of ${{m1}}\,\text{kg}$ is moving forward along the orbit at ${{v1}}\,\text{m/s}$, and one of ${{m2}}\,\text{kg}$ is moving straight up, away from the Earth, at ${{v2}}\,\text{m/s}$. The masses come from the drawings.
+
+  Nothing else has been found, and the people who have to warn other satellites want to know what to look for. If the rest of the stage is in one piece, how fast is it moving, measured the same way?
+answer: v3
+unit: m/s
+hints:
+  - Before it burst, what was the stage's momentum in this frame?
+  - Momentum is a vector, and the two pieces you know about are moving at right angles.
+solution: |
+  We don't know anything about the burst itself, but every push in it was one part of the stage on another. So the total momentum is what it was before, and in the frame that moves with the old stage that's zero. The third piece has to cancel the other two.
+
+  Its mass is what's unaccounted for, ${{M}} - {{m1}} - {{m2}} = {{m3}}\,\text{kg}$. The other two carry ${{m1}} \times {{v1}} = {{p1:int}}\,\text{kg·m/s}$ forward and ${{m2}} \times {{v2}} = {{p2:int}}\,\text{kg·m/s}$ upward, so it must carry that much backward and that much down:
+
+  $$v_3 = \frac{\sqrt{ {{p1:int}}^2 + {{p2:int}}^2 }}{ {{m3}} } \approx {{v3:3}}\,\text{m/s}$$
+
+  So look behind and below, for something small going much faster than the pieces you've found. If the rest is really in several pieces, this is the velocity of their center of mass, and some of them will be faster still.
+```
+
+```problem
+id: jet-hits-panel
+type: self
+level: 2
+prompt: |
+  A satellite's thruster gives $10\,\text{N}$ on the test stand. When it's mounted, its jet turns out to hit one of the satellite's own solar panels square on, a meter behind the nozzle. A colleague isn't worried: "The gas has already left the engine by then, so the thrust is the same. The panel will only get warm."
+
+  Write the reply. What force does the satellite as a whole feel, and why? What would it feel if the gas bounced straight back off the panel? And what would you do about it?
+rubric:
+  - The engine does still get its 10 N forward, but the gas pushes the panel backward as the panel stops it
+  - If the gas is stopped and spreads out sideways, the two cancel and the net force is about zero; if it bounces back, the net force points backward, up to about 10 N
+  - The general reason is that the satellite gains only the momentum that the gas finally carries away from it
+  - A sensible remedy, such as moving or tilting the thruster, or turning the panel edge-on, with the loss worked out or measured
+solution: |
+  The engine doesn't know the panel is there, and it's still pushed forward with $10\,\text{N}$. But the panel is part of the satellite too. The jet arrives with $10\,\text{N·s}$ of backward momentum every second, and if the panel stops it and the gas spreads out sideways, all of that momentum has gone into the panel. That's $10\,\text{N}$ backward, and the satellite feels nothing at all.
+
+  If the gas bounced straight back at the speed it came with, the panel would have to stop it and then throw it forward again. That's $20\,\text{N}$ backward on the panel against $10\,\text{N}$ forward on the engine, so the satellite would go the wrong way.
+
+  You can see both without thinking about the engine or the panel. Draw a line around the whole satellite and look at the gas that crosses it. Whatever momentum the gas carries off, the satellite gets the opposite. Gas that leaves sideways in all directions carries none.
+
+  I'd move the thruster or tilt it so that the jet clears the panel. Tilting costs a little, because only the component along the direction we want counts: at $20^\circ$ we'd still have $10\cos 20^\circ \approx 9.4\,\text{N}$. I'd also remember that a jet spreads out in vacuum, so its edge may still brush the panel, and ask for that to be checked.
+```
+
+```problem
+id: separation-too-soon
+level: 3
+params:
+  F0: {range: [300, 400], step: 10}
+  tau: {range: [0.24, 0.4], step: 0.02}
+  m1: {range: [1.8, 3], step: 0.2}
+  ts: {range: [0.6, 1.2], step: 0.1}
+  u: {range: [1, 3], step: 0.5}
+derived:
+  J0: F0 * tau
+  x: ts / tau
+  J: J0 * exp(-x)
+  w: J / m1
+  half: u / 2
+  Jmax: m1 * half
+  q: J0 / Jmax
+  wait: tau * ln(q)
+require: [w > 1.2 * u, w < 8]
+prompt: |
+  When an engine is told to shut down, its thrust doesn't stop at once. The propellant already in the pipes and the chamber goes on burning, and the thrust dies away roughly as $F_0\,e^{-t/\tau}$, where $t$ is the time since the command. That matters at stage separation. If a first stage is let go while its engine is still pushing a little, it can run into the stage it has just let go of.
+steps:
+  - ask: |
+      The stages separate at a time $t$ after the command. How much impulse does the engine still have to deliver, from then on?
+    lhs: J
+    answer: F0 * tau * exp(-t / tau)
+    vars: {F0: [1, 5], tau: [0.5, 2], t: [0.5, 3]}
+    symbols: {F0: F_0, tau: \tau}
+    catch:
+      - {answer: F0 * tau * (1 - exp(-t / tau)), say: "That's what it delivered before the stages parted. You want what's still to come."}
+      - {answer: F0 * exp(-t / tau), say: "That's the thrust at the moment they part, in newtons. Add it up over the time that follows."}
+      - {answer: F0 * tau, say: "That's everything after the command. Some of it was spent before the stages parted."}
+    hints:
+      - Impulse is the area under the thrust curve. From where to where?
+    solution: |
+      It's the area under the curve from $t$ onward. The thrust gets as small as you like, so take the integral all the way out:
+
+      $$J = \int_t^\infty F_0\,e^{-t'/\tau}\,dt' = F_0\,\tau\,e^{-t/\tau}$$
+
+      Look at $t = 0$. The whole tail is worth $F_0\tau$, the same as full thrust for one more time constant.
+  - ask: |
+      A first stage of ${{m1:.1f}}\,\text{t}$, nearly empty, has an engine with $F_0 = {{F0}}\,\text{kN}$ and $\tau = {{tau:.2f}}\,\text{s}$. The stages part ${{ts:.1f}}\,\text{s}$ after the command. How much speed does the engine give the first stage after that?
+    answer: w
+    unit: m/s
+    tolerance: 0.03
+    hints:
+      - The upper stage isn't attached anymore, so all of that impulse goes into the first stage.
+    solution: |
+      The impulse left over is
+
+      $$J = {{F0}} \times {{tau:.2f}} \times e^{-{{ts:.1f}}/{{tau:.2f}} } \approx {{J:4}}\,\text{kN·s}$$
+
+      and it all goes into the first stage, ${{J:4}}/{{m1:.1f}} \approx {{w:3}}\,\text{m/s}$. (Kilonewton-seconds over metric tons are meters per second.)
+  - ask: |
+      The pushers drive the stages apart at ${{u}}\,\text{m/s}$, and the upper stage coasts for a while before its engine lights. So the first stage would catch up and hit it. How long after the command should the separation wait, if the leftover thrust is to be worth no more than half of what the pushers give?
+    answer: wait
+    unit: s
+    tolerance: 0.03
+    hints:
+      - Turn the first formula around. What impulse is allowed?
+    solution: |
+      Half of what the pushers give is ${{half}}\,\text{m/s}$, so the leftover impulse may be at most ${{m1:.1f}} \times {{half}} = {{Jmax}}\,\text{kN·s}$. Set $F_0\tau\,e^{-t/\tau}$ equal to that, take the logarithm, and solve for the time:
+
+      $$t = \tau \ln\frac{F_0\,\tau}{J} = {{tau:.2f}} \times \ln\frac{ {{J0:4}} }{ {{Jmax}} } \approx {{wait:3}}\,\text{s}$$
+
+      It isn't much longer, because the tail dies away exponentially. This has happened for real. On the third flight of the Falcon 1, in August 2008, the first stage's new engine pushed for a little longer after shutdown than expected, and the stage ran into the second stage just after they had parted. The next flight waited longer before separating, and it reached orbit.
+```
+
 ## A rocket, one throw at a time
 
 Now let's turn the astronaut into a proper rocket. Give her a crate of identical wrenches, and have her throw them one after another, always in the same direction. Each throw makes her a little faster, and the obvious guess is that identical wrenches thrown the same way add identical amounts of speed. It's worth checking, though, because the answer leads to the [[rocket-equation|rocket equation]].
@@ -238,6 +539,18 @@ Take one throw. Say the total mass just before it is $M$, counting the wrench sh
 
 :::think
 Start her at rest and use conservation of momentum on that one throw. How much faster is she going afterward? Then think about the second wrench, identical to the first. Will it add more speed than the first one did, the same, or less?
+
+```formula
+lhs: \Delta v
+answer: mu * u / M
+vars: [mu, u, M]
+symbols: {mu: \mu}
+catch:
+  - answer: mu * u / (M - mu)
+    say: Close. That takes u as the wrench's speed seen by somebody standing still. It's measured from her, and by then she's moving.
+  - answer: mu * u / (M + mu)
+    say: M is the mass before the throw, and it already counts the wrench.
+```
 
 ---
 
@@ -408,6 +721,39 @@ solution: |
   $$x_{cm} = \frac{ {{m1}}(0) + {{m2}}({{d}}) }{ {{m1}} + {{m2}} } = {{x:3}}\,\text{m}$$
 
   So the first astronaut travels ${{x:3}}\,\text{m}$ and the second ${{y:3}}\,\text{m}$. The lighter one moves farther.
+```
+
+```problem
+id: pump-it-across
+level: 2
+params:
+  dt: {range: [100, 130], step: 5}
+  ds: {range: [100, 130], step: 5}
+  load: {range: [200, 500], step: 20}
+  mp: {range: [60, 150], step: 10}
+  L: {range: [30, 50], step: 1}
+derived:
+  M: dt + ds + load
+  x: mp * L / M
+  dry: dt + ds
+  wrong: mp * L / dry
+prompt: |
+  A tanker and a ship are docked end to end in orbit, with nothing else touching them and all their thrusters off. Empty, the tanker is ${{dt}}\,\text{t}$ and the ship is ${{ds}}\,\text{t}$. The tanker has ${{load}}\,\text{t}$ of propellant aboard, and the ship has none. Now ${{mp}}\,\text{t}$ is pumped across, which moves it ${{L}}\,\text{m}$ along the pair, from the middle of one tank to the middle of the other.
+
+  A small inspection craft is floating beside the docking port, with its camera pointed at the seal. How far will the port have moved from in front of the camera by the time the pumping is done?
+answer: x
+unit: m
+hints:
+  - The pumps push the propellant one way. What happens to the rest?
+  - No outside force acts on the pair, so there's one point that can't move.
+solution: |
+  Everything that pushes here is inside the pair, so its center of mass stays where it is, just as the camera does. The propellant goes one way and the hulls must go the other, by just enough to leave the balance point alone.
+
+  Say the hulls, and all the propellant that isn't pumped, move back by $x$. The pumped propellant moves ${{L}}\,\text{m}$ relative to the hulls, so it goes forward by only ${{L}} - x$. For the center of mass to stay put, ${{mp}}\,({{L}} - x) = ({{M}} - {{mp}})\,x$, and so
+
+  $$x = \frac{ {{mp}} \times {{L}} }{ {{M}} } \approx {{x:3}}\,\text{m}$$
+
+  where ${{M}}\,\text{t}$ is everything: both hulls and all of the propellant. (Leave the propellant out of that and you get ${{wrong:3}}\,\text{m}$.) The hulls stop as soon as the liquid does, so nothing is left drifting. But the inspection craft had better know that it's going to happen.
 ```
 
 :::recap

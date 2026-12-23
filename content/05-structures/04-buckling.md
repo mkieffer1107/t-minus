@@ -2,7 +2,7 @@
 id: buckling
 title: Buckling and Thin Shells
 summary: The failure that comes long before the material yields, in columns and in thin shells, and why pressure inside a shell helps it stand up.
-minutes: 38
+minutes: 105
 prereqs:
   - beams-bending
   - pressure-vessels
@@ -12,7 +12,15 @@ objectives:
   - Compute the Euler buckling load of a column and explain what its end conditions do to it
   - Estimate the buckling stress of a thin cylinder and apply a knockdown factor
   - Explain how internal pressure stabilizes a thin shell
-  - Describe the ways a shell is stiffened, including stringers, isogrid and common domes
+  - Choose between a thicker skin, stringers, isogrid and pressure for a wall that wrinkles, and say what a common dome does and doesn't do for it
+practice:
+  - finish-the-strut
+  - shorter-strut
+  - best-tube
+  - what-the-test-says
+  - stringers-or-skin
+  - vented-in-the-wind
+  - four-proposals
 terms:
   - buckling
   - euler-buckling-load
@@ -48,7 +56,20 @@ What does a moment do to a beam? It curves it. We found in the beams lesson that
 $$EI\,y'' = -P\,y \quad\Longleftrightarrow\quad y'' + \frac{P}{EI}\,y = 0$$
 
 :::think
-You've met this equation before, with different letters. What equation is it, and what is playing the part of time? What do the pinned ends ($y = 0$ at $x = 0$ and at $x = L$) demand of the solution, and what does that say about $P$?
+You've solved this equation before, with time where the $x$ is now. Do it again for our column, whose pins hold it at $y = 0$ at both ends, $x = 0$ and $x = L$. At most loads the only solution is the straight one. What's the smallest load at which the column can also rest in a bowed shape?
+
+```formula
+lhs: P
+answer: pi^2 * E * I / L^2
+vars: [E, I, L]
+catch:
+  - answer: 4 * pi^2 * E * I / L^2
+    say: That one fits a whole wave between the pins. Is there a gentler bow that fits too?
+  - answer: pi^2 * E * I / (4 * L^2)
+    say: That's a quarter of a wave, which is zero at one end and at its widest at the other. Both ends are held here.
+  - answer: pi * E * I / L^2
+    say: Check what gets squared. The load goes as the square of the number that multiplies x inside the sine.
+```
 
 ---
 
@@ -60,14 +81,12 @@ Now the ends. At $x = 0$ the sine is zero and the cosine is 1, so $y(0) = B$, an
 
 $$\frac{P}{EI}\,L^2 = n^2\pi^2 \quad\Longrightarrow\quad P = \frac{n^2\pi^2 EI}{L^2}$$
 
-So the column can rest in a bowed shape only at these particular loads. At any other load, the only solution that fits both ends is the straight one.
-:::
-
-As the load rises from zero, the first of those special loads the column gets to is the smallest, $n = 1$, where $kL = \pi$ and exactly half a sine wave fits between the pins:
+So the column can rest in a bowed shape only at these particular loads. At any other load, the only solution that fits both ends is the straight one. As the load rises from zero, the first of the special loads the column gets to is the smallest, $n = 1$, where $kL = \pi$ and exactly half a sine wave fits between the pins:
 
 $$P_{cr} = \frac{\pi^2 EI}{L^2}$$
+:::
 
-This is the [[buckling]] load, and the $\pi^2$ in it is nothing more than the half-wave. Below $P_{cr}$ the column has no bowed shape available to it. If you push it sideways and let go, its bending stiffness straightens it again. At $P_{cr}$ the moment $Py$ that bows it and the stiffness that straightens it are exactly in balance, so a bowed shape holds itself up and the slightest disturbance sends the column sideways.
+This $P_{cr}$ is the [[buckling]] load, and the $\pi^2$ in it is nothing more than the half-wave. Below $P_{cr}$ the column has no bowed shape available to it. If you push it sideways and let go, its bending stiffness straightens it again. At $P_{cr}$ the moment $Py$ that bows it and the stiffness that straightens it are exactly in balance, so a bowed shape holds itself up and the slightest disturbance sends the column sideways.
 
 Look at what happened to the amplitude $A$. It never got fixed. Both effects, the moment that bends and the stiffness that resists, are proportional to the size of the bow, so if they balance for a bow of one millimeter they balance for ten. At the critical load nothing in this theory resists a bow of any size, and that's why buckling is sudden. (The theory is only good for small bows, so I wouldn't trust it to say where a real column ends up. It tells us when the column lets go.)
 
@@ -75,7 +94,32 @@ Look at what happened to the amplitude $A$. It never got fixed. Both effects, th
 
 The $\pi^2$ came from fitting half a sine wave between two pins. Hold the ends some other way and a different piece of a sine wave fits, and there's a neat way to handle every case without solving the equation again. You look for the stretch of the buckled shape that looks like our pinned column.
 
-Take a flagpole, fixed at its base and free at its top. It bows into a quarter of a wave. Put a mirror at the base and the quarter wave and its reflection together make a half wave of length $2L$, which is a pinned column twice as long. So the flagpole buckles at the load of a pinned column of length $2L$.
+Take a flagpole, fixed at its base and free at its top, with the load pressing down on the top. It bows into a quarter of a wave. Now put a mirror at the base and look at the pole and its reflection together.
+
+:::think
+At what load does a flagpole of length $L$ buckle?
+
+```formula
+lhs: P_{cr}
+answer: pi^2 * E * I / (4 * L^2)
+vars: [E, I, L]
+catch:
+  - answer: 4 * pi^2 * E * I / L^2
+    say: That would make the flagpole stronger than the pinned column. Is the column in the mirror picture longer or shorter than the pole?
+  - answer: pi^2 * E * I / L^2
+    say: That's the column with a pin at each end. How long is the half wave in the mirror picture?
+  - answer: pi^2 * E * I / (2 * L^2)
+    say: You have the right length. What does the load do when the length doubles?
+```
+
+---
+
+The quarter wave and its reflection together make a half wave of length $2L$, and that's the shape of a pinned column twice as long. So the flagpole buckles when that column would:
+
+$$P_{cr} = \frac{\pi^2 EI}{(2L)^2} = \frac{\pi^2 EI}{4L^2}$$
+
+It carries a quarter of what the same pole would carry with a pin at each end.
+:::
 
 Now fix both ends, so that neither can rotate. The column bows into a full wave, and somewhere along it are two inflection points, where the curvature changes sign. Zero curvature means zero moment, because $M = EI\kappa$, and a point that carries no moment is doing just what a pin does. So the stretch between the two inflection points is a pinned column, and its length is $L/2$.
 
@@ -102,7 +146,7 @@ A strut is made of aluminum 6061 tube, pinned at both ends, with $L = 2\,\text{m
 
 ---
 
-We need two things about the cross-section. A thin-walled tube has all its material at about the distance $r$ from the axis, and its second moment of area is $I = \pi r^3 t$. Its area is the circumference times the wall:
+It can fail in two ways, and nothing in the numbers says at a glance which comes first, so we work out both loads and take the smaller. For that we need two things about the cross-section. A thin-walled tube has all its material at about the distance $r$ from the axis, and its second moment of area is $I = \pi r^3 t$. Its area is the circumference times the wall:
 
 $$\begin{aligned} I &= \pi r^3 t = \pi \times 50^3 \times 2 = 7.85\times10^5\,\text{mm}^4 \\ A &= 2\pi r t = 628\,\text{mm}^2 \end{aligned}$$
 
@@ -160,9 +204,13 @@ type: expression
 level: 1
 vars: {E: [50000, 200000], I: [1e5, 1e7], K: [0.5, 2], L: [500, 3000]}
 prompt: |
-  Write the Euler buckling load of a column with modulus `E`, second moment of area `I`, effective-length factor `K` and length `L`.
+  Write the Euler buckling load of a column with modulus $E$, second moment of area $I$, effective-length factor $K$ and length $L$.
+lhs: P_{cr}
 answer: pi^2 * E * I / (K * L)^2
 answerTex: \frac{\pi^2 E I}{(K L)^2}
+catch:
+  - {answer: pi^2 * E * I / (K * L^2), say: "The length that behaves as a pinned column is KL, so all of it gets squared."}
+  - {answer: pi^2 * E * I / L^2, say: "That's right for two pinned ends. Where does K come in?"}
 solution: |
   For a column pinned at both ends, the bowed shape is half a sine wave, $y = A\sin(\pi x/L)$. Put that into $EI\,y'' = -P\,y$. Differentiating the sine twice brings out $-(\pi/L)^2$, so the equation holds only if $EI\,(\pi/L)^2 = P$, which is $P_{cr} = \pi^2 EI/L^2$. Any other way of holding the ends behaves like a pinned column of effective length $KL$, so $KL$ takes the place of $L$:
 
@@ -198,6 +246,86 @@ solution: |
   Whichever is smaller is reached first, so the tube carries $P = {{Pf:4}}\,\text{kN}$. If $P_{cr}$ came out above $P_y$, the strut is short enough to crush. If it came out below, the strut is slender and it buckles.
 ```
 
+```problem
+id: finish-the-strut
+level: 2
+params:
+  P: {range: [40, 160], step: 10}
+  L: {range: [0.8, 2], step: 0.1}
+  r: {range: [30, 50], step: 5}
+derived:
+  Lm: L * 1000
+  Ireq: 1.4 * P * 1000 * Lm^2 / (pi^2 * 69000)
+  Is: Ireq / 1e5
+  tb: Ireq / (pi * r^3)
+  ty: 1.25 * P * 1000 / (275 * 2 * pi * r)
+  t: max(tb, ty)
+  word: if(tb > ty, 1, 0)
+require: [abs(tb / ty - 1) > 0.1, t > 0.8, t < 4]
+prompt: |
+  This one is half done, and you finish it.
+
+  A strut in an engine mount is to be a thin-walled aluminum tube with a mean radius of ${{r}}\,\text{mm}$ ($E = 69\,\text{GPa}$, $\sigma_y = 275\,\text{MPa}$). It's ${{L}}\,\text{m}$ long and pinned at both ends, and the largest compression it will ever see is ${{P}}\,\text{kN}$. It mustn't buckle at 1.4 times that load, and it mustn't yield at 1.25 times it. How thin can the wall be?
+
+  **First,** the Euler load has to be at least 1.4 times ${{P}}\,\text{kN}$. In newtons and millimeters, that means the tube needs a second moment of area of at least
+
+  $$I = \frac{1.4\,P L^2}{\pi^2 E} = {{Is}}\times10^5\,\text{mm}^4$$
+
+  **Second,** a thin tube has $I = \pi r^3 t$.
+
+  **Third,** find the wall that gives this $I$, and then see whether the other requirement is content with it.
+answer: t
+unit: mm
+hints:
+  - The yield requirement is a stress, the load over the tube's cross-section $2\pi r t$. It asks for a wall of its own.
+  - The wall has to satisfy both requirements, so which of the two thicknesses do you order?
+solution: |
+  Buckling needs a wall of
+
+  $$t = \frac{I}{\pi r^3} = \frac{ {{Is}}\times10^5 }{ \pi \times {{r}}^3 } \approx {{tb:3}}\,\text{mm}$$
+
+  Yielding is about the area. At 1.25 times the load the stress mustn't pass 275 MPa, so
+
+  $$t = \frac{1.25\,P}{2\pi r\,\sigma_y} = \frac{1.25 \times {{P}} \times 1{,}000}{2\pi \times {{r}} \times 275} \approx {{ty:3}}\,\text{mm}$$
+
+  The wall has to pass both, so it's the thicker of the two, ${{t:3}}\,\text{mm}$. If buckling is what sets it, a wider tube would let you use less metal. If yielding is, the width makes no difference to the mass, and only a stronger alloy would.
+```
+
+```problem
+id: shorter-strut
+level: 2
+params:
+  L: {range: [1.5, 3], step: 0.1}
+  Pd: {range: [120, 300], step: 10}
+  Kr: {range: [0.64, 0.92], step: 0.02}
+derived:
+  Pt: round(Pd * (0.5 / Kr)^2)
+  q: Pt / Pd
+  x: L * sqrt(q)
+  Kt: 0.5 * sqrt(Pd / Pt)
+prompt: |
+  A tubular strut ${{L}}\,\text{m}$ long runs between two welded brackets. The analyst took both ends as rigidly fixed and predicted that it would buckle at ${{Pd}}\,\text{kN}$. In the test rig it bowed sideways at ${{Pt}}\,\text{kN}$. The tube has been measured and it's to the drawing, the metal is good, and the load was straight.
+
+  The tube and the brackets are already made. What you can still do is move the brackets closer together and cut the strut down. How long can it be, at most, if it has to reach the ${{Pd}}\,\text{kN}$ that was promised? Assume the brackets will hold a shorter strut in the same way.
+answer: x
+unit: m
+hints:
+  - Go through what's in the Euler load. The tube and the metal have been checked, so what did the analyst get wrong?
+  - Whatever the brackets really do, they'll go on doing it. How does the load depend on the length alone?
+solution: |
+  The Euler load is $\pi^2 EI/(KL)^2$. The tube was to the drawing, so $E$, $I$ and $L$ are what the analyst said they were, and the only thing left to be wrong is $K$. The brackets turn a little under load, and they don't hold the ends as rigidly as a wall would. Putting $K = 0.5$ into the prediction and comparing it with the test, what they really give is
+
+  $$K = 0.5\,\sqrt{\frac{ {{Pd}} }{ {{Pt}} }} = {{Kt:3}}$$
+
+  which is on the way from a fixed end toward a pin.
+
+  Now, $K$ won't change, and neither will the tube, so the load goes as $1/L^2$. To bring it up from ${{Pt}}$ to ${{Pd}}\,\text{kN}$ the length has to come down by the square root of the ratio:
+
+  $$L = {{L}} \times \sqrt{\frac{ {{Pt}} }{ {{Pd}} }} = {{x:3}}\,\text{m}$$
+
+  You didn't need $K$ for that, or the size of the tube. It's still worth knowing, because the same brackets are probably holding other struts whose loads were worked out with 0.5.
+```
+
 ## Thin shells: why the wall wrinkles
 
 A rocket tank is a thin cylinder standing on its end with the rest of the rocket on top of it, and it can buckle in a way a column can't. The wall itself wrinkles into a pattern of small dimples, at a compressive stress far below yield, while the cylinder as a whole stays straight. This is [[shell-buckling|shell buckling]], and it's what happened to the can.
@@ -206,9 +334,28 @@ The full theory of shells is heavy, but we can see where the answer comes from w
 
 ::figure[Why the wall of a cylinder is stiffer than a loose strip. Where a strip of the wall bulges outward, the ring of wall at that height has to stretch, and it pulls the strip back in.]{src="figures/buckling-shell-strip.svg" alt="A cylinder seen from the side, with a narrow strip of its wall shaded and bulging outward by w under the axial load, and the same cylinder seen from above, where the ring at the bulge has grown from radius r to r plus w and pulls back inward."}
 
-How hard? The strain $w/r$ makes a hoop stress $E\,w/r$ in the ring. And we know from [the last lesson](lesson:pressure-vessels) what pressure goes with a hoop stress, because $\sigma_{\text{hoop}} = p\,r/t$ works in both directions: a hoop stress $\sigma$ in a wall presses inward like a pressure $\sigma\,t/r$. So the bulge is pushed back with a pressure
+How hard? In [the last lesson](lesson:pressure-vessels) we found that a pressure $p$ inside a cylinder puts a hoop stress $\sigma_{\text{hoop}} = p\,r/t$ in its wall. That works in both directions: a ring under a hoop stress presses inward, with the pressure it would have taken to stretch it that far.
+
+:::think
+At the bulge the ring has been stretched by the fraction $w/r$. With what pressure does it push the bulge back?
+
+```formula
+lhs: p
+answer: E * t * w / r^2
+vars: [E, t, w, r]
+catch:
+  - answer: E * w / r
+    say: That's the hoop stress in the ring. What pressure goes with it?
+  - answer: E * w / t
+    say: Check how you turned the hoop stress formula around. A thin wall should push back less than a thick one.
+```
+
+---
+
+By Hooke's law the strain $w/r$ makes a hoop stress $E\,w/r$ in the ring. Turn $\sigma_{\text{hoop}} = p\,r/t$ around, and a hoop stress $\sigma$ goes with a pressure $\sigma\,t/r$. So the bulge is pushed back with
 
 $$p = \frac{E\,w}{r}\cdot\frac{t}{r} = \frac{Et}{r^2}\,w$$
+:::
 
 A restoring push proportional to the displacement is a spring. Every bit of the wall is sitting on a bed of springs, of stiffness $k = Et/r^2$ per unit area, made out of the hoops (a new $k$: a stiffness, not the column's $k$ of the first section). A dimple inward squeezes the ring and is pushed back out the same way.
 
@@ -360,15 +507,119 @@ solution: |
   So buckling sets the thickness of this wall, and strength isn't close. Stiffeners, isogrid and pressure are all ways of closing that gap.
 ```
 
+```problem
+id: best-tube
+level: 3
+params:
+  A: {range: [300, 600], step: 25}
+  L: {range: [2.5, 4], step: 0.25}
+derived:
+  Lm: L * 1000
+  r4: 0.6 * 0.4 * A * Lm^2 / pi^3
+  rs: r4 / 1e7
+  r: r4^0.25
+  t: A / (2 * pi * r)
+  s: pi^2 * 69000 * r^2 / (2 * Lm^2)
+  P: s * A / 1000
+  r2: 1.5 * r
+  t2: t / 1.5
+  s2: s / 2.25
+  P2: P / 2.25
+require: [s < 230, s > 60]
+prompt: |
+  You're designing a light strut, a thin-walled aluminum tube pinned at both ends ($E = 69\,\text{GPa}$). The mass allowance fixes how much metal it may have. How wide to make the tube is up to you.
+steps:
+  - ask: |
+      Start with the strut as a column. For a tube of mean radius $r$ and length $L$, with a thin wall, at what stress does it bow?
+    lhs: \sigma
+    answer: pi^2 * E * r^2 / (2 * L^2)
+    vars: [E, r, L]
+    catch:
+      - {answer: pi^2 * E * r^2 / L^2, say: "That takes the radius of gyration to be r. For a thin tube I is πr³t and the area is 2πrt. What's their ratio?"}
+    hints:
+      - The stress is the Euler load divided by the area of metal, $2\pi r t$. The wall thickness cancels.
+    solution: |
+      The Euler load of a pinned column is $\pi^2 EI/L^2$, with $I = \pi r^3 t$, and the metal has an area $A = 2\pi r t$. Divide one by the other and the wall thickness is gone:
+
+      $$\sigma = \frac{\pi^2 E}{L^2}\cdot\frac{\pi r^3 t}{2\pi r t} = \frac{\pi^2 E\,r^2}{2L^2}$$
+
+      So as a column, the wider the tube the better.
+  - ask: |
+      The strut is ${{L}}\,\text{m}$ long and its cross-section may have ${{A}}\,\text{mm}^2$ of metal. The wall can also wrinkle by itself, at a stress of $0.6\,\gamma\,E\,t/r$, and we'll take $\gamma = 0.4$. What mean radius gives the strut that carries the most?
+    answer: r
+    unit: mm
+    tolerance: 0.03
+    hints:
+      - The metal is fixed, so a wider tube has a thinner wall, $t = A/(2\pi r)$.
+      - One of the two stresses goes up with $r$ and the other comes down. Where is the smaller of them as large as it can be?
+    solution: |
+      With the metal fixed, $t = A/(2\pi r)$, so the wall wrinkles at
+
+      $$0.6\,\gamma E\,\frac{t}{r} = \frac{0.6\,\gamma E A}{2\pi r^2}$$
+
+      Widening the tube raises the stress at which it bows and lowers the one at which its wall wrinkles. The strut fails at whichever is smaller, so the best radius is where they're equal:
+
+      $$\frac{\pi^2 E r^2}{2L^2} = \frac{0.6\,\gamma E A}{2\pi r^2} \qquad\Longrightarrow\qquad r^4 = \frac{0.6\,\gamma A L^2}{\pi^3}$$
+
+      In millimeters that's $r^4 \approx {{rs}}\times10^7\,\text{mm}^4$, so $r \approx {{r:3}}\,\text{mm}$. The wall is then ${{t:2}}\,\text{mm}$ thick. Notice that $E$ canceled, so the best shape is the same in any metal.
+  - ask: |
+      How much compression does that strut carry before it fails?
+    answer: P
+    unit: kN
+    tolerance: 0.04
+    solution: |
+      At that radius both failures come at the same stress, so either formula will do:
+
+      $$\sigma = \frac{\pi^2 \times 69{,}000 \times {{r:4}}^2}{2 \times ({{L}} \times 1{,}000)^2} \approx {{s:3}}\,\text{MPa}$$
+
+      Times the ${{A}}\,\text{mm}^2$ of metal, that's about ${{P:3}}\,\text{kN}$. The stress is below the yield strength of a structural aluminum alloy, so it does fail by buckling.
+  - ask: |
+      A colleague remembers that a tube gets stiffer the wider it is, and wants to make yours one and a half times as wide, with the same amount of metal. How much would their strut carry?
+    answer: P2
+    unit: kN
+    tolerance: 0.04
+    hints:
+      - Which of the two failures gets easier when the tube is wider and its wall is thinner?
+    solution: |
+      They're right about the stiffness, and as a column their tube is better than ours. But its wall is 1.5 times thinner on a radius 1.5 times bigger, so $t/r$ is down by a factor of $1.5^2 = 2.25$, and the wall wrinkles at $1/2.25$ of the stress:
+
+      $$P = \frac{ {{P:4}} }{2.25} \approx {{P2:3}}\,\text{kN}$$
+
+      Real struts are usually made a little narrower and thicker than the best one. Near the optimum you lose very little by it, and a wall this thin is easily dented.
+```
+
 ## Why pressure helps
 
 Back to the can. Empty and open, it holds a person only until something touches it. Full and sealed, it carries more and doesn't care about the pencil. The drink itself hardly matters. What matters is the pressure inside, a few atmospheres in a can of soda, so pressure must stabilize a shell somehow. It does it in two ways, of quite different kinds, and together they're called [[pressure-stabilization]]. One follows exactly from statics. The other is known from experiment.
 
-The exact one first. In [the last lesson](lesson:pressure-vessels) we found that pressure puts an axial stress $pr/2t$ in the wall of a closed tank, and that stress is a tension. Here that's a help, because buckling needs compression, and whatever compression the stack above puts into the wall has to cancel that tension before any is left over.
+The exact one first. The gas in a closed tank is trying to push the ends off, and in [the last lesson](lesson:pressure-vessels) we found that this puts the wall in tension along its length. Here that's a help, because buckling needs compression, and whatever compression the stack above puts into the wall has to cancel that tension before any is left over.
 
-It's clearest in terms of forces. The pressure pushes up on the top dome with a force $p\,\pi r^2$, the pressure times the area of the circle. If the stack presses down with a total force $P$, the wall only has to carry the difference, spread over its cross-section $2\pi r t$:
+It's clearest in terms of forces. Cut the tank straight across and look at the upper piece. The stack presses down on it with a total force $P$, the gas pushes up on the inside of the dome with a gauge pressure $p$, and the wall at the cut has to supply whatever is missing.
+
+:::think
+The tank has radius $r$ and wall thickness $t$. What compressive stress is left for the wall to carry?
+
+```formula
+lhs: \sigma_{\text{net}}
+answer: (P - p * pi * r^2) / (2 * pi * r * t)
+vars: [P, p, r, t]
+catch:
+  - answer: P / (2 * pi * r * t) - p * r / t
+    say: You've taken off the hoop stress, which runs around the tank. The load runs along it.
+  - answer: P - p * pi * r^2
+    say: That's the force the wall has to carry. Now spread it over the wall's cross-section.
+  - answer: (P + p * pi * r^2) / (2 * pi * r * t)
+    say: Which way does the gas push on the dome, with the load or against it?
+```
+
+---
+
+The pressure pushes up on the dome with a force $p\,\pi r^2$, the pressure times the area of the circle. The wall only has to carry the difference, spread over its cross-section $2\pi r t$:
 
 $$\sigma_{\text{net}} = \frac{P - p\,\pi r^2}{2\pi r t}$$
+
+Split the fraction in two and it's the stress $P/2\pi r t$ of an unpressurized tank, less the axial stress $pr/2t$ of the last lesson.
+:::
 
 Put in our Falcon 9 figures. At an illustrative $3.5\,\text{bar}$ the pressure force is $3.5\times10^5 \times \pi \times 1.83^2 \approx 3.7\times10^6\,\text{N} = 3.7\,\text{MN}$, which is the weight of about 380 metric tons, held up by gas.
 
@@ -408,21 +659,118 @@ solution: |
   Without the pressure the wall would have to carry the whole load, ${{s0:4}}\,\text{MPa}$.
 ```
 
+```problem
+id: what-the-test-says
+level: 2
+params:
+  r: {range: [1.2, 2.4], step: 0.1}
+  tn: {range: [4, 7], step: 0.5}
+  d: {choice: [0.2, 0.3, 0.4]}
+  g: {range: [0.24, 0.6], step: 0.02}
+  p: {range: [0.5, 2], step: 0.25}
+derived:
+  t: tn - d
+  A: 2 * pi * r * t / 1000
+  up: p * 1e5 * pi * r^2 / 1e6
+  P: round(0.6 * g * 76000 * t / (r * 1000) * A + up, 2)
+  left: P - up
+  s: left / A
+  sc: 0.6 * 76000 * t / (r * 1000)
+  gt: s / sc
+prompt: |
+  A full-size test tank has been taken to failure. It was a smooth aluminum–lithium cylinder ($E = 76\,\text{GPa}$) of radius ${{r}}\,\text{m}$, closed at both ends. It was filled with gas to ${{p}}\,\text{bar}$ gauge, which was held steady while a press squeezed it from end to end. The wall wrinkled when the press was pushing with ${{P}}\,\text{MN}$.
+
+  The drawing calls for a wall of ${{tn}}\,\text{mm}$. An ultrasonic gauge found ${{t}}\,\text{mm}$, nearly the same everywhere.
+
+  The people designing the flight tank have assumed a knockdown factor of 0.35. What did this shell show?
+answer: gt
+tolerance: 0.04
+hints:
+  - The knockdown factor compares the stress at which the wall wrinkled with the stress a perfect shell would have reached. Nobody measured the first one directly.
+  - The press wasn't the only thing pushing on the ends of the tank.
+solution: |
+  The knockdown factor is the stress at which the wall wrinkled, over the $0.6\,E\,t/r$ of a perfect shell. The record has a force and not a stress, so start there. The gas was holding up part of the press's load:
+
+  $$p\,\pi r^2 = {{p}}\times10^5 \times \pi \times {{r}}^2\,\text{N} \approx {{up:3}}\,\text{MN}$$
+
+  That left about ${{left:3}}\,\text{MN}$ for the wall. It's the wall that was really there that carried it, ${{t}}\,\text{mm}$ thick, with a cross-section $2\pi r t \approx {{A}}\,\text{m}^2$, so the stress was about ${{s:3}}\,\text{MPa}$. A perfect shell of that thickness would have reached
+
+  $$0.6\,E\,\frac{t}{r} = 0.6 \times 76{,}000 \times \frac{ {{t}} }{ {{r}} \times 1{,}000 } \approx {{sc:3}}\,\text{MPa}$$
+
+  and the ratio of the two is ${{gt:2}}$. Above 0.35 the assumption was safe, and below it the flight tank is too thin.
+
+  Forget the gas and you'd credit the shell with strength it doesn't have. And I'd use this number only for a tank at about this pressure. With less gas behind the dents the factor would be lower.
+```
+
+```problem
+id: vented-in-the-wind
+level: 3
+params:
+  L: {range: [40, 65], step: 5}
+  r: {range: [1.6, 2.1], step: 0.1}
+  t: {range: [4.5, 6], step: 0.5}
+  m: {range: [20, 36], step: 2}
+derived:
+  w20: round(240 * 1.2 * 2 * r / 1000, 2)
+  scr: 0.6 * 0.3 * 76000 * t / (r * 1000)
+  sa: scr / 1.4
+  A: 2 * pi * r * t / 1000
+  sw: m * 9.81 / 1000 / A
+  sb: sa - sw
+  M: sb * pi * r^2 * t / 1000
+  w: 2 * M * 1000 / L^2
+  v: 20 * sqrt(w / w20)
+prompt: |
+  An empty rocket is standing on the pad, held at its base and free above it. A valve has to be replaced, and for that the tanks must be opened to the air. The crew wants to know how strong a wind you'd allow while they're open.
+
+  Treat the rocket as a smooth aluminum–lithium tube ($E = 76\,\text{GPa}$), ${{L}}\,\text{m}$ tall, ${{r}}\,\text{m}$ in radius and with a wall of ${{t}}\,\text{mm}$ all the way up. Empty, it has a mass of ${{m}}\,\text{t}$. Tests on shells like this one give a knockdown factor of 0.3 with no pressure inside. A steady wind of $20\,\text{m/s}$ pushes on it with ${{w20}}\,\text{kN}$ for every meter of height, and that push goes as the square of the wind speed.
+
+  Keep the highest compressive stress anywhere in the wall below the wrinkling stress divided by 1.4. What's the highest steady wind?
+answer: v
+unit: m/s
+tolerance: 0.03
+hints:
+  - Where is the wall squeezed hardest, and by which two things?
+  - The rocket is a cantilever in a uniform load, so $M = wL^2/2$ at the base. A thin tube under a moment $M$ has a peak stress $M/(\pi r^2 t)$. Both are in [the beams lesson](lesson:beams-bending).
+  - Work back from the stress you can allow to the moment, then the load per meter, then the wind.
+solution: |
+  With the tanks open there's no pressure to help, so the wall can take
+
+  $$\frac{0.6 \times 0.3 \times 76{,}000}{1.4} \times \frac{ {{t}} }{ {{r}} \times 1{,}000 } \approx {{sa:4}}\,\text{MPa}$$
+
+  The wall is squeezed hardest at the base, on the side away from the wind, where the rocket's weight and the bending add. The weight comes first, because it's always there. Spread over the wall's cross-section it's
+
+  $$\frac{ {{m}} \times 1{,}000 \times 9.81 }{ 2\pi \times {{r}} \times {{t}}\times10^{-3} }\,\text{Pa} \approx {{sw:3}}\,\text{MPa}$$
+
+  and that leaves ${{sb:4}}\,\text{MPa}$ for the wind. Now go backward through [the beams lesson](lesson:beams-bending). The peak bending stress of a thin tube is $M/(\pi r^2 t)$, so the wall allows a moment
+
+  $$M = \sigma\,\pi r^2 t \approx {{M:4}}\,\text{MN·m}$$
+
+  A cantilever under a uniform load has $M = wL^2/2$ at its root, so the wind may push with
+
+  $$w = \frac{2M}{L^2} \approx {{w:3}}\,\text{kN/m}$$
+
+  A $20\,\text{m/s}$ wind pushes with ${{w20}}\,\text{kN/m}$, and the push goes as the square of the speed, so
+
+  $$v = 20 \times \sqrt{\frac{ {{w:3}} }{ {{w20}} }} \approx {{v:3}}\,\text{m/s}$$
+
+  That's a steady wind, and gusts would have to stay under it too. The same rocket with a little gas in its tanks would stand in a good deal more.
+```
+
 ## Stiffening a shell
 
-A smooth wall nine times thicker than strength needs is a poor answer, and we now know enough to find better ones.
+A smooth wall nine times thicker than strength needs is a poor answer. Pressure is one way out, as long as it's there: it takes away part of the compression and raises $\gamma$. But an interstage has no pressure in it, and a tank doesn't always.
 
 :::think
-Look at $t_b = \sqrt{1.4 N r/(0.6\gamma E)}$ and at the picture behind it, a strip that bends and wrinkles. Can you think of three ways to carry a given compressive line load without making a smooth wall nine times thicker?
+Look at $t_b = \sqrt{1.4 N r/(0.6\gamma E)}$ and at the picture behind it, a strip that bends and wrinkles. Without pressure, and without a thick smooth wall, what else could you do to the wall so that it carries more compression before it wrinkles? There are at least two things.
 
 ---
 
 1. Give the wrinkles less room. Stiffeners at a spacing $b$ cut the skin into small panels, and a wrinkle has to fit inside one. The buckling stress of a panel scales as $E(t/b)^2$, so halving the spacing makes each panel four times harder to buckle.
 2. Move material away from the skin, as we did for beams. Bending stiffness comes from material far from the middle of the wall, so a thin skin with deep ribs has far more of it per kilogram than a thick smooth one.
-3. Add pressure, which both takes away part of the compression and raises $\gamma$.
 :::
 
-All three are used, often together. The oldest way is the one from aircraft fuselages: stiffeners called [[stringer]]s run along the length of the cylinder, crossed, usually, by ring frames that run around it. A newer one is [[isogrid]]. You start with a thick plate and machine most of it away, leaving a thin skin with a lattice of ribs standing on it in equilateral triangles. Because of the triangles it's equally stiff in every direction, and it's used on many launch-vehicle tanks. The figure shows both, seen from inside the tank.
+Both are used, often in the same piece of metal and often with pressure as well. The oldest way is the one from aircraft fuselages: stiffeners called [[stringer]]s run along the length of the cylinder, crossed, usually, by ring frames that run around it. A newer one is [[isogrid]]. You start with a thick plate and machine most of it away, leaving a thin skin with a lattice of ribs standing on it in equilateral triangles. Because of the triangles it's equally stiff in every direction, and it's used on many launch-vehicle tanks. The figure shows both, seen from inside the tank.
 
 ::figure[Two stiffened walls, laid flat and seen from inside. Stringers and frames (left) and isogrid ribs (right) cut the skin into small panels, and they stand material off the skin's midplane, where it adds the most bending stiffness.]{src="figures/buckling-stiffened-skins.svg" alt="Two ways of stiffening a thin tank wall, each seen from inside the tank with the skin laid flat, and in section below. Left: stringers running along the length, crossed by ring frames around the circumference, attached to a thin skin. Right: isogrid, a lattice of ribs in equilateral triangles left standing when a thick plate is machined down to a thin skin."}
 
@@ -449,6 +797,81 @@ solution: |
   Look at what's in the formula, $\sigma_{cr} \approx 0.6\gamma E\,t/r$: the modulus $E$ and the ratio $t/r$, and no yield strength anywhere. Strength doesn't come into it because the shell fails by losing its stability, with the material nowhere near overloaded. So a stronger alloy of similar stiffness buckles at the same stress. Take titanium in place of aluminum. It's stiffer, which does help a wall of the same thickness, but it's also more than 60% denser, so that wall is heavier. Per kilogram titanium does worse than aluminum, because the mass of a smooth shell carrying a given load goes as $\rho/\sqrt{E}$.
 
   What does work is a thicker wall or, better, stiffeners or isogrid, which add bending stiffness for little mass. A smaller radius helps, and so does keeping the shell pressurized.
+```
+
+```problem
+id: stringers-or-skin
+level: 3
+params:
+  r: {range: [1.5, 2.5], step: 0.25}
+  t: {range: [1.5, 3], step: 0.25}
+  n: {range: [60, 120], step: 10}
+  ms: {range: [0.3, 1.2], step: 0.1}
+  x: {range: [20, 80], step: 10}
+derived:
+  f: 1 + x / 100
+  kb: sqrt(f)
+  kt: f^(1/3)
+  sk: 2 * pi * r * t * 2.7
+  st: n * ms
+  more: st * (kb - 1)
+  thick: sk * (kt - 1)
+  gain: thick - more
+require: [abs(gain) > 1, abs(sk * (kb - 1) - thick) > 1]
+prompt: |
+  A tank wall is a thin aluminum–lithium skin (${{t}}\,\text{mm}$, $\rho = 2{,}700\,\text{kg/m}^3$) on a radius of ${{r}}\,\text{m}$, with ${{n}}$ stringers spaced evenly around it. Each stringer has a mass of ${{ms:.1f}}\,\text{kg}$ per meter of its length. The design is right at its limit: push any harder and the skin wrinkles between the stringers.
+
+  Now the payload has grown, and the line load on this wall goes up by ${{x}}$ percent. You can add stringers of the same kind and space them all more closely, or you can leave the stringers alone and make the skin thicker.
+
+  Which adds less mass? Answer with the kilograms you save, per meter of tank length, by choosing the extra stringers, and make it negative if the thicker skin is lighter. To keep it simple, let the skin carry the whole line load in both designs, and don't worry about getting a whole number of stringers.
+answer: gain
+unit: kg/m
+abs: 0.35
+hints:
+  - A panel of skin between two stringers wrinkles at a stress that goes as $E(t/b)^2$, where $b$ is the spacing.
+  - The line load is what has gone up. What's the stress in the skin when the line load is $N$, and what does making the skin thicker do to it?
+solution: |
+  A panel wrinkles at a stress that goes as $E\,(t/b)^2$, but it's the line load that went up, so first turn the one into the other. The stress in the skin is $N/t$, so the line load it can take is the stress times $t$:
+
+  $$N \propto E\,\frac{t^3}{b^2}$$
+
+  We need ${{f}}$ times as much of it.
+
+  With more stringers, the spacing $b$ has to shrink by a factor of $\sqrt{ {{f}} } \approx {{kb:4}}$, and we need ${{kb:4}}$ times as many. The ones we have come to ${{n}} \times {{ms:.1f}} = {{st}}\,\text{kg/m}$, and the extra ones add $({{kb:4}} - 1) \times {{st}} \approx {{more:3}}\,\text{kg/m}$.
+
+  With a thicker skin, $t^3$ has to grow by ${{f}}$, so $t$ grows only by the cube root, ${{kt:4}}$. The skin we have comes to $2\pi r t\rho \approx {{sk:4}}\,\text{kg/m}$, and thickening it adds $({{kt:4}} - 1) \times {{sk:4}} \approx {{thick:3}}\,\text{kg/m}$.
+
+  So the extra stringers save ${{gain:.1f}}\,\text{kg/m}$, and if that's negative it's the skin you'd thicken. A thicker skin does better here than you might expect, because it helps twice: it's stiffer, and it spreads the load over more metal. In a real wall the stringers carry a share of the load as well, which speaks for them.
+```
+
+```problem
+id: four-proposals
+type: self
+level: 2
+prompt: |
+  A smooth, unstiffened aluminum–lithium tank wall ($E = 76\,\text{GPa}$) is $5\,\text{mm}$ thick on a radius of $2.5\,\text{m}$. In flight it has to carry a compressive load of $6\,\text{MN}$. The knockdown factor is 0.3, and the stress in the wall must stay below the wrinkling stress divided by 1.4. It doesn't, by a wide margin, and four proposals are on the table:
+
+  - a new alloy, 30% stronger and just as stiff
+  - the same mass of metal, machined as isogrid from a thicker plate
+  - guaranteeing a certain pressure in the tank during flight
+  - one common dome in place of the two separate domes between this tank and the next
+
+  Write a short note saying what each one would do for this wall and which you'd take. Work out the pressure that would do the job by itself.
+rubric:
+  - The stronger alloy does nothing, because the wall wrinkles far below yield and only the stiffness counts
+  - The common dome saves mass and length elsewhere on the vehicle and does nothing for the wrinkling
+  - About 2.3 bar would do it alone, and the note says what happens when that pressure isn't there
+  - Isogrid moves the same metal away from the skin and works with or without pressure, and the choice is argued for
+solution: |
+  As it stands the wall can be allowed $0.6 \times 0.3 \times 76{,}000 \times 5/2{,}500 = 27.4\,\text{MPa}$ divided by 1.4, or $19.5\,\text{MPa}$. Its cross-section is $2\pi \times 2.5 \times 0.005 = 0.0785\,\text{m}^2$, so the $6\,\text{MN}$ load asks it for $76\,\text{MPa}$.
+
+  The new alloy changes nothing. At 76 MPa the metal isn't near yielding, and there's no strength in the wrinkling formula. The common dome is worth having for its own sake, since it saves a dome and some length, but the wall under the load is the same wall.
+
+  Pressure would do it. The wall can take $19.5 \times 0.0785 = 1.53\,\text{MN}$, so the gas has to hold up the other $4.47\,\text{MN}$ on a circle of $\pi \times 2.5^2 = 19.6\,\text{m}^2$, and that takes $0.228\,\text{MPa}$, about $2.3\,\text{bar}$. Many tanks run at more than that anyway. The hoop stress it adds, $pr/t \approx 114\,\text{MPa}$, is nothing to this alloy. The catch is that the wall now depends on the pressure being there, so a stuck vent valve in flight could lose the vehicle, and on the ground, empty and vented, it's still a thin smooth shell.
+
+  Isogrid puts the same metal where it adds the most bending stiffness, and it does it whether the tank is pressurized or not. It costs machining time and a lot of plate turned into chips.
+
+  I'd take the pressure for the flight load, because the tank has to hold some pressure in any case, and I'd put isogrid or stringers on it if the handling loads on the ground turned out to need them. Somebody who chose isogrid first, so as not to stake the vehicle on a valve, would have a good case too.
 ```
 
 :::recap

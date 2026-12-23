@@ -2,14 +2,25 @@
 id: complex-numbers
 title: Complex Numbers and Euler's Formula
 summary: Why engineers describe oscillations with complex exponentials, and how multiplying by a complex number turns an arrow.
-minutes: 35
+minutes: 85
 prereqs:
   - approximations
+  - oscillations
+exercises:
+  - oscillations
 objectives:
   - Convert between rectangular and polar form
   - Multiply and divide complex numbers geometrically
-  - Use Euler's formula to turn trigonometry into algebra
+  - Use Euler's formula to turn sums and derivatives of sinusoids into algebra
   - Represent a sinusoid as a rotating phasor and add sinusoids by adding phasors
+practice:
+  - pump-on-a-shaking-stand
+  - second-quadrant-angle
+  - keep-them-out-of-step
+  - soft-mounts
+  - slow-transducer
+  - balance-the-rotor
+  - nearly-in-step
 terms:
   - complex-number
   - eulers-formula
@@ -167,7 +178,21 @@ $$j^1 = j \qquad j^2 = -1 \qquad j^3 = -j \qquad j^4 = 1$$
 and then $j^5 = j$ and it starts again, four quarter turns bringing you home.
 
 :::think
-Write out the first six terms of $e^{j\theta}$ using that cycle, and sort them into the real ones and the imaginary ones. Which two familiar series turn up?
+Write out the first six terms of $e^{j\theta}$ using that cycle, and sort them into the real ones and the imaginary ones. Each lot is the start of a series you met in the last lesson. What function do the real ones add up to?
+
+```formula
+lhs: \operatorname{Re} e^{j\theta}
+answer: cos(theta)
+vars: [theta]
+symbols: {theta: \theta}
+catch:
+  - answer: 1 - theta^2 / 2 + theta^4 / 24
+    say: Right as far as it goes. Those are the first terms of a function with a name.
+  - answer: sin(theta)
+    say: That series has the odd powers in it, and those are the terms with a j.
+  - answer: exp(theta)
+    say: The powers of j change some of the signs, and they take half the terms out of the real part.
+```
 
 ---
 
@@ -230,8 +255,14 @@ type: expression
 level: 1
 vars: {A: [0.5, 5], w: [1, 20], t: [0, 3], phi: [-3, 3]}
 prompt: |
-  Write the real part of $A\,e^{j(\omega t + \varphi)}$ as a real function. Use `A`, `w` for $\omega$, `t`, and `phi` for $\varphi$.
+  Write the real part of $A\,e^{j(\omega t + \varphi)}$ as a real function.
 answer: A * cos(w * t + phi)
+symbols: {w: \omega, phi: \varphi}
+catch:
+  - answer: A * sin(w * t + phi)
+    say: That's the imaginary part, the one with the j.
+  - answer: A * cos(w * t) + phi
+    say: The phase is part of the angle, so it belongs inside the cosine.
 answerTex: A\cos(\omega t + \varphi)
 solution: |
   Euler's formula with the angle $\omega t + \varphi$ gives
@@ -263,13 +294,37 @@ For the shaker table, the first signal has phasor $3$. The second is a quarter c
 
 ::figure[The shaker-table signals at one instant, $\omega t = 20^\circ$. The phasors $3$ and $4j$, both turned through $20^\circ$ and placed head to tail, add to an arrow of length $5$; dropping each tip onto the real axis shows that the sum's shadow, $1.45\,g$, is the sum of the two shadows, $2.82\,g$ and $-1.37\,g$.]{src="figures/complex-numbers-phasor-sum.svg" alt="Two phasors drawn head to tail in the complex plane, both turned 20 degrees from their starting position: the first of length 3, the second of length 4 at right angles to it, and their sum of length 5. Dotted lines drop from each tip to the real axis, where the projections are labeled as the two measured signals and their sum."}
 
-The right angle made that easy. In general, with amplitudes $A_1$ and $A_2$ and the second ahead of the first by a phase $\varphi$, the phasor sum is $A_1 + A_2e^{j\varphi}$. By Euler's formula its real part is $A_1 + A_2\cos\varphi$ and its imaginary part is $A_2\sin\varphi$. To get the magnitude, square both parts and add:
+The right angle made that easy. In general, with amplitudes $A_1$ and $A_2$ and the second ahead of the first by a phase $\varphi$, the phasor sum is $A_1 + A_2e^{j\varphi}$.
+
+:::think
+Find the amplitude of the total. Split the sum into its real and imaginary parts, take the length, and tidy up what's under the root.
+
+```formula
+lhs: '|A_1 + A_2e^{j\varphi}|'
+answer: sqrt(A1^2 + A2^2 + 2 * A1 * A2 * cos(phi))
+vars: [A1, A2, phi]
+symbols: {A1: A_1, A2: A_2, phi: \varphi}
+catch:
+  - answer: sqrt(A1^2 + A2^2 - 2 * A1 * A2 * cos(phi))
+    say: Try it with a phase of zero, where the two should simply add.
+  - answer: A1 + A2 * cos(phi)
+    say: That's the real part. The arrow has an imaginary part as well.
+  - answer: A1^2 + A2^2 + 2 * A1 * A2 * cos(phi)
+    say: That's the square of the length.
+  - answer: sqrt(A1^2 + A2^2)
+    say: That's the right-angled case. What does the cosine in the real part leave behind when you square it?
+```
+
+---
+
+By Euler's formula the real part is $A_1 + A_2\cos\varphi$ and the imaginary part is $A_2\sin\varphi$. To get the magnitude, square both parts and add:
 
 $$(A_1 + A_2\cos\varphi)^2 + (A_2\sin\varphi)^2 = A_1^2 + 2A_1A_2\cos\varphi + A_2^2\cos^2\varphi + A_2^2\sin^2\varphi$$
 
 The last two terms are $A_2^2(\cos^2\varphi + \sin^2\varphi) = A_2^2$, so taking the square root,
 
 $$|A_1 + A_2e^{j\varphi}| = \sqrt{A_1^2 + A_2^2 + 2A_1A_2\cos\varphi}$$
+:::
 
 That's the law of cosines for the triangle the two arrows make. (The sign of the cosine term is a plus here because $\varphi$ is the angle between the two arrows, and the angle inside the triangle is $180^\circ - \varphi$.) Try it on cases we know. In phase, $\cos\varphi = 1$ and it gives $A_1 + A_2$. Opposed, $\cos\varphi = -1$ and it gives $|A_1 - A_2|$. At $\varphi = 90^\circ$ the cosine is zero and it's Pythagoras, the $5\,g$ of the shaker table.
 
@@ -301,17 +356,220 @@ solution: |
   As a check, it lies between $|A_1 - A_2|$ and $A_1 + A_2$.
 ```
 
+```problem
+id: pump-on-a-shaking-stand
+level: 1
+params:
+  M: {range: [5, 9], step: 0.5}
+  am: {range: [40, 80], step: 5}
+  S: {range: [1, 3], step: 0.5}
+  as: {choice: [10, 20, 110, 130, 150]}
+derived:
+  mx: M * cosd(am)
+  my: M * sind(am)
+  sx: S * cosd(as)
+  sy: S * sind(as)
+  px: mx - sx
+  py: my - sy
+  P: hypot(px, py)
+prompt: |
+  This one is half done, and you finish it.
+
+  An accelerometer sits on the mount of a pump on a test stand. The stand shakes a little by itself, because of the machinery around it. With the pump off, the accelerometer reads ${{S}}\,\text{m/s}^2$ at a phase of ${{as}}^\circ$. With the pump running, it reads ${{M}}\,\text{m/s}^2$ at a phase of ${{am}}^\circ$. Both are at the same frequency, and both phases are measured from the same clock. How much of the vibration does the pump itself make?
+
+  **First,** what we read with the pump on is the pump and the stand together, so the pump's phasor is the difference of the two readings, $P = M - S$. Phasors don't subtract by length, so we need real and imaginary parts.
+
+  **Second,** the reading with the pump on is
+
+  $$M = {{M}}\cos {{am}}^\circ + j\,{{M}}\sin {{am}}^\circ = {{mx:4}} + {{my:4}}j$$
+
+  **Third,** do the same for the stand, subtract, and find the amplitude.
+answer: P
+unit: m/s²
+hints:
+  - The stand's phasor has real part ${{S}}\cos {{as}}^\circ$ and imaginary part ${{S}}\sin {{as}}^\circ$.
+solution: |
+  The stand's phasor is
+
+  $$S = {{S}}\cos {{as}}^\circ + j\,{{S}}\sin {{as}}^\circ = {{sx:4}} + {{sy:4}}j$$
+
+  Take it away from the first one, real part from real part and imaginary from imaginary:
+
+  $$P = ({{mx:4}} - ({{sx:4}})) + ({{my:4}} - {{sy:4}})j \approx {{px:4}} + {{py:4}}j$$
+
+  and the amplitude is its length:
+
+  $$|P| = \sqrt{ ({{px:4}})^2 + ({{py:4}})^2 } \approx {{P:3}}\,\text{m/s}^2$$
+
+  Subtracting the two readings as plain numbers would have been right only if they'd had the same phase.
+```
+
+```problem
+id: keep-them-out-of-step
+level: 2
+params:
+  A1: {range: [0.4, 0.9], step: 0.05}
+  A2: {range: [0.4, 0.9], step: 0.05}
+  L: {range: [0.4, 1.2], step: 0.05}
+derived:
+  sq: A1^2 + A2^2
+  L2: L^2
+  two: 2 * A1 * A2
+  c: (L2 - sq) / two
+  phi: acosd(clamp(c, -1, 1))
+  sum: A1 + A2
+  least: abs(A1 - A2)
+require: [c > -0.9, c < 0.75, abs(c) > 0.05]
+prompt: |
+  Two cooling pumps on a satellite sit on the same panel as a camera. They run at 3,000 rpm from one clock, so they turn at exactly the same speed, and the controller can hold any phase it likes between them.
+
+  Running alone, one of them shakes the camera with an amplitude of ${{A1}}\,\text{m/s}^2$ and the other with ${{A2}}\,\text{m/s}^2$, both along the same line. The camera's pictures blur above ${{L}}\,\text{m/s}^2$. With both pumps running, how far apart in phase must they be kept, at the least? Take the phase between their two vibrations, in degrees from 0 to 180.
+answer: phi
+unit: °
+hints:
+  - With no phase difference the amplitudes simply add. As the two arrows open out, what happens to the length of their sum?
+  - Set the amplitude of the sum equal to the limit and solve for the cosine of the angle.
+solution: |
+  In step they'd make ${{A1}} + {{A2}} = {{sum}}\,\text{m/s}^2$, which is too much. Opposed they'd leave only the difference, ${{least}}\,\text{m/s}^2$. Somewhere in between, the total passes the limit, and we want the angle where it does.
+
+  The amplitude of the sum of two phasors an angle $\varphi$ apart obeys $L^2 = A_1^2 + A_2^2 + 2A_1A_2\cos\varphi$. Solve it for the cosine:
+
+  $$\cos\varphi = \frac{L^2 - A_1^2 - A_2^2}{2A_1A_2} = \frac{ {{L}}^2 - {{A1}}^2 - {{A2}}^2 }{2 \times {{A1}} \times {{A2}} } = {{c}}$$
+
+  and $\varphi = {{phi:4}}^\circ$. Any phase between that and $180^\circ$ keeps the camera happy. The speed of the pumps didn't come into it, only that they're the same.
+```
+
+```problem
+id: balance-the-rotor
+level: 3
+params:
+  O: {range: [3, 8], step: 0.5}
+  ao: {range: [20, 160], step: 10}
+  T: {range: [3, 9], step: 0.5}
+  at: {range: [-80, 170], step: 10}
+  Wt: {choice: [2, 4, 5]}
+derived:
+  ox: O * cosd(ao)
+  oy: O * sind(ao)
+  tx: T * cosd(at)
+  ty: T * sind(at)
+  dx: tx - ox
+  dy: ty - oy
+  D: hypot(dx, dy)
+  ad: deg(atan2(dy, dx))
+  W: Wt * O / D
+  back: ao - 180
+  raw: back - ad
+  aw: raw - 360 * round(raw / 360)
+require: [D > 2, abs(aw) < 172, abs(aw) > 5, abs(ad) < 175, W > 1]
+prompt: |
+  The rotor of a turbopump is never perfectly balanced. A little extra metal somewhere off the axis swings around with it and shakes the bearings. Nobody can see where it is, so you find it by a trial. Run the pump and read the vibration. Stop it, fix a small trial mass at a marked place on the rim, run again at the same speed, and read it again.
+
+  Two facts make this work. The vibration a mass causes is proportional to the mass, and if you move the mass around the rim by some angle, the phase of its vibration moves by the same angle. So a mass can be written as a phasor too: so many grams, at such an angle on the rim.
+steps:
+  - ask: |
+      The vibration was $O$ to begin with, and $T$ with the trial mass $W_t$ in place. All three are complex numbers. The trial mass is now taken off. What mass $W$ would bring the vibration to zero?
+    lhs: W
+    answer: -O * Wt / (T - O)
+    vars: {O: [1, 2], T: [3, 5], Wt: [1, 3]}
+    symbols: {Wt: W_t}
+    catch:
+      - {answer: O * Wt / (T - O), say: "That mass would double the vibration you began with."}
+      - {answer: -O * Wt / T, say: "T is what the rotor and the trial mass do together. What did the trial mass do by itself?"}
+      - {answer: -T * Wt / (T - O), say: "That's the mass to add with the trial mass still in place. It's been taken off again."}
+    hints:
+      - The trial mass by itself added $T - O$ to the vibration. So how much vibration does one gram at angle zero make?
+      - The correction has to make a vibration of $-O$.
+    solution: |
+      The trial mass changed the vibration from $O$ to $T$, so by itself it makes $T - O$. Divide by $W_t$ and you have the vibration per gram, $(T - O)/W_t$, a complex number that knows about the size and the phase at once. We want a mass whose vibration is $-O$:
+
+      $$W\,\frac{T - O}{W_t} = -O \qquad\Longrightarrow\qquad W = -\frac{O\,W_t}{T - O}$$
+  - ask: |
+      The first run gave ${{O}}\,\text{mm/s}$ at a phase of ${{ao}}^\circ$. With ${{Wt}}\,\text{g}$ at the $0^\circ$ mark, the second gave ${{T}}\,\text{mm/s}$ at ${{at}}^\circ$. How many grams does the correction weigh?
+    answer: W
+    unit: g
+    tolerance: 0.03
+    hints:
+      - You need the length of $T - O$. Put both into real and imaginary parts and subtract.
+    solution: |
+      Subtraction wants real and imaginary parts:
+
+      $$O = {{ox:4}} + ({{oy:4}})j, \qquad T = {{tx:4}} + ({{ty:4}})j$$
+
+      so $T - O \approx {{dx:4}} + ({{dy:4}})j$, and its length is ${{D:4}}\,\text{mm/s}$. Magnitudes multiply and divide by themselves, so
+
+      $$|W| = \frac{|O|\,|W_t|}{|T - O|} = \frac{ {{O}} \times {{Wt}} }{ {{D:4}} } \approx {{W:3}}\,\text{g}$$
+  - ask: |
+      At what angle on the rim does it go? Give it in degrees, between $-180^\circ$ and $180^\circ$.
+    answer: aw
+    unit: °
+    abs: 2
+    hints:
+      - Phases subtract in a division, and the minus sign is half a turn.
+      - Check which quadrant $T - O$ is in before you trust an arctangent.
+    solution: |
+      The difference $T - O$ has the phase $\operatorname{atan2}({{dy:4}},\ {{dx:4}}) = {{ad:4}}^\circ$. The trial mass was at $0^\circ$ and adds nothing. The minus sign turns $O$ through half a circle, from ${{ao}}^\circ$ to ${{back}}^\circ$. Now subtract the phase of the bottom from that of the top:
+
+      $${{back}}^\circ - ({{ad:4}}^\circ) \approx {{raw:4}}^\circ$$
+
+      which, brought into the range from $-180^\circ$ to $180^\circ$, is ${{aw:4}}^\circ$. Then you run the pump a third time. What's left won't be exactly zero, because neither reading was perfect, and a second round usually takes care of most of it.
+```
+
+```problem
+id: nearly-in-step
+type: self
+level: 2
+prompt: |
+  Two pumps are bolted to the same frame. One turns at 500.0 revolutions a second and the other at 500.4. Each makes the frame vibrate once per revolution. Running alone, one gives an amplitude of $4\,g$ and the other $2\,g$, along the same direction. The frame's limit is $5\,g$.
+
+  A colleague has looked at a tenth of a second of the accelerometer record with both pumps running, and writes: "The amplitude is $2.5\,g$. The two of them are partly canceling, so we're well inside the limit."
+
+  Write your reply. Say what a longer record would show, with numbers, and what you'd want done about it.
+rubric:
+  - The frequencies differ by 0.4 Hz, so the phase between the two arrows goes all the way around every 2.5 s
+  - The amplitude swings between $4 - 2 = 2\,g$ and $4 + 2 = 6\,g$, which is over the limit for part of every cycle
+  - Says what to do, for instance record for many seconds, design for $6\,g$, or lock the speeds together and choose the phase
+solution: |
+  The two would hold their phase only if they turned at exactly the same speed. They differ by 0.4 revolutions a second, so seen from the first pump's arrow, the second one goes slowly around, once every $1/0.4 = 2.5$ seconds. When the two arrows line up, the amplitude is $4 + 2 = 6\,g$. When they're opposed it's $4 - 2 = 2\,g$. A tenth of a second is a twenty-fifth of that cycle, and it happened to fall near the bottom.
+
+  How long is it over the limit? The sum reaches $5\,g$ when $25 = 16 + 4 + 16\cos\varphi$, so $\cos\varphi = 0.31$ and $\varphi = 72^\circ$. It's over whenever the arrows are closer than that, which is $144^\circ$ out of $360^\circ$, or 40% of the time.
+
+  So I'd ask for a record of at least ten seconds, to see the swing for ourselves, and I'd treat the vibration as $6\,g$. If that's too much for the frame, either one pump has to be quieter, or both have to run from one clock with the phase held where they oppose each other.
+```
+
 ## Derivatives become multiplication
 
 The second thing phasors do is make calculus disappear. Differentiate the turning factor. The chain rule works with $j\omega$ in the exponent just as with a real constant (check it on $\cos\omega t + j\sin\omega t$ if you like), so
 
 $$\frac{d}{dt}e^{j\omega t} = j\omega\, e^{j\omega t}$$
 
-The phasor $X$ is a constant, so differentiating $Xe^{j\omega t}$ just multiplies it by $j\omega$. If $X$ is the position phasor, the velocity phasor is $j\omega X$ and the acceleration phasor is
+The phasor $X$ is a constant, so differentiating $Xe^{j\omega t}$ just multiplies it by $j\omega$. If $X$ is the position phasor, the velocity phasor is $j\omega X$.
+
+:::think
+The acceleration takes one more derivative. What single real number does it multiply the position phasor by?
+
+```formula
+lhs: \frac{\text{acceleration phasor}}{X}
+answer: -(w^2)
+vars: [w]
+symbols: {w: \omega}
+catch:
+  - answer: w^2
+    say: What is j times j?
+  - answer: w
+    say: Each derivative brings down a whole factor of jω. How many have there been since the position?
+```
+
+---
+
+Two derivatives bring down two factors of $j\omega$, and $j^2 = -1$, so the acceleration phasor is
 
 $$(j\omega)^2 X = -\omega^2 X$$
 
-But the real signal is only the *real part* of $Xe^{j\omega t}$, and we've differentiated the whole thing. That's allowed, because differentiating a complex function means differentiating its real and imaginary parts separately, and they never mix.
+You may remember this from [oscillations](lesson:oscillations), where differentiating $\cos\omega t$ twice gave back $-\omega^2\cos\omega t$.
+:::
+
+There's one thing to clear up. The real signal is only the *real part* of $Xe^{j\omega t}$, and we've differentiated the whole thing. That's allowed, because differentiating a complex function means differentiating its real and imaginary parts separately, and they never mix.
 
 Now read the phasors with the multiplication rule. Multiplying by $j\omega$ scales by $\omega$ and turns by $90^\circ$, so the velocity has amplitude $\omega A$ and runs a quarter cycle ahead of the position. Multiplying by $-\omega^2 = \omega^2\angle 180^\circ$ scales by $\omega^2$ and turns by half a cycle, so the acceleration has amplitude $\omega^2 A$ and is exactly opposite to the position: when a vibrating panel is farthest out it's being pulled back hardest. You can check the velocity the old way: the derivative of $A\cos(\omega t + \varphi)$ is $-\omega A\sin(\omega t + \varphi) = \omega A\cos(\omega t + \varphi + 90^\circ)$.
 
@@ -393,6 +651,127 @@ solution: |
   $$a_{\max} = \omega^2 A = (2\pi \times {{f}})^2 \times {{d}}\times 10^{-3} = {{acc:4}}\,\text{m/s}^2 = {{ag:3}}\,g_0$$
 
   The acceleration goes as $f^2$, so doubling the frequency at the same displacement multiplies the load by four.
+```
+
+```problem
+id: soft-mounts
+level: 3
+params:
+  m: {range: [4, 20], step: 2}
+  f: {range: [80, 150], step: 10}
+  fn: {range: [25, 40], step: 5}
+  a: {range: [15, 40], step: 5}
+  N: {choice: [10, 15, 20]}
+derived:
+  k: round(m * (2 * pi * fn)^2, -3)
+  kk: k / 1000
+  w: 2 * pi * f
+  mw2: m * w^2
+  mw2k: mw2 / 1000
+  G: k / (mw2 - k)
+  box: a * G
+  Np: N + 1
+  kmax: mw2k / Np
+prompt: |
+  A box of electronics rides on rubber mounts, which act as a spring of stiffness $k$ between the deck and the box. The deck shakes up and down. Call its displacement $u$ and the box's displacement $x$, both measured from rest. The mounts are stretched by $x - u$, so a box of mass $m$ obeys
+
+  $$m\ddot x = -k\,(x - u)$$
+
+  Leave the damping in the rubber out of it. We'd like to know how well the mounts protect the box.
+steps:
+  - ask: |
+      The deck shakes steadily at angular frequency $\omega$, and so does the box once it has settled. Give the two motions phasors $U$ and $X$ and find their ratio.
+    lhs: \frac{X}{U}
+    answer: k / (k - m * w^2)
+    vars: {k: [20, 50], m: [1, 3], w: [0.5, 2.4]}
+    symbols: {w: \omega}
+    catch:
+      - {answer: k / (k + m * w^2), say: "Check the sign. Two derivatives bring down (jω)²."}
+      - {answer: k / (k - m * w), say: "There are two dots on that x."}
+      - {answer: (k - m * w^2) / k, say: "That's U over X."}
+    hints:
+      - Two derivatives multiply the phasor by $-\omega^2$. Put that in and there's nothing left but algebra.
+    solution: |
+      Two derivatives turn $\ddot x$ into $-\omega^2X$, and the equation of motion becomes
+
+      $$-m\omega^2X = -kX + kU$$
+
+      Collect the terms with $X$ on one side, $(k - m\omega^2)\,X = kU$, and divide:
+
+      $$\frac{X}{U} = \frac{k}{k - m\omega^2}$$
+
+      Shake it slowly and the ratio is 1, so the box goes along with the deck. Shake it fast and the bottom is large and negative: the box hardly moves, and what motion it has is opposite to the deck's.
+  - ask: |
+      The box is ${{m}}\,\text{kg}$ and its mounts have a stiffness of ${{kk}}\,\text{kN/m}$. The deck shakes at ${{f}}\,\text{Hz}$ with an acceleration amplitude of ${{a}}\,\text{m/s}^2$. What's the amplitude of the box's acceleration? (An amplitude is positive.)
+    answer: box
+    unit: m/s²
+    tolerance: 0.03
+    hints:
+      - Your ratio is for displacements. What do you do to each phasor to get an acceleration, and what does that do to the ratio?
+      - ${{f}}\,\text{Hz}$ is cycles per second, and $\omega$ is in radians per second.
+    solution: |
+      The acceleration phasors are $-\omega^2X$ and $-\omega^2U$, so they're in the same ratio as the displacements. With $\omega = 2\pi \times {{f}} = {{w:4}}\,\text{rad/s}$,
+
+      $$m\omega^2 \approx {{mw2k:4}}\,\text{kN/m}$$
+
+      which is well above the ${{kk}}\,\text{kN/m}$ of the mounts, so the bottom of the fraction is negative. That only says the box moves against the deck. Its size is
+
+      $$ {{a}} \times \frac{ {{kk}} }{ {{mw2k:4}} - {{kk}} } \approx {{box:3}}\,\text{m/s}^2$$
+  - ask: |
+      The maker of the box won't accept more than a fraction $1/{{N}}$ of the deck's vibration at that frequency. What are the stiffest mounts you could use?
+    answer: kmax
+    unit: kN/m
+    hints:
+      - The ratio has to be $1/{{N}}$ in size. Is it positive or negative when the mounts are doing their job?
+    solution: |
+      When the mounts work, $m\omega^2$ is larger than $k$, so the size of the ratio is $k/(m\omega^2 - k)$. Set that equal to $1/{{N}}$ and solve:
+
+      $$ {{N}}\,k = m\omega^2 - k \qquad\Longrightarrow\qquad k = \frac{m\omega^2}{ {{Np}} } = \frac{ {{mw2k:4}} }{ {{Np}} } \approx {{kmax:3}}\,\text{kN/m}$$
+
+      Anything softer does better at this frequency. Two things stop you from going very far. The box sinks onto its mounts when the vehicle accelerates, and a softer mount moves the box's own natural frequency down to where something else may be shaking.
+```
+
+```problem
+id: slow-transducer
+level: 2
+params:
+  pc: {range: [60, 100], step: 10}
+  tau: {range: [0.6, 2], step: 0.2}
+  f: {range: [100, 400], step: 20}
+  A: {range: [1, 4], step: 0.1}
+derived:
+  w: 2 * pi * f
+  wt: w * tau / 1000
+  fac: sqrt(1 + wt^2)
+  real: A * fac
+  lim: 0.05 * pc
+  over: real - lim
+  shown: 100 * A / pc
+require: [wt > 0.6, wt < 3.5, real < 12, abs(over) > 0.4, A < lim - 0.2]
+prompt: |
+  An engine was run at a steady ${{pc}}\,\text{bar}$ of chamber pressure. On the record the pressure wobbles about that value at ${{f}}\,\text{Hz}$, with an amplitude of ${{A}}\,\text{bar}$. The rule on this stand is that an engine doesn't go on to the next test if its chamber pressure swings by more than 5% of its mean to either side.
+
+  The pressure sensor sits at the end of a thin tube, to keep it away from the heat. A calibration showed that its reading $y$ follows the real pressure $p$ according to $\tau\dot y + y = p$, with $\tau = {{tau}}\,\text{ms}$.
+
+  Does the engine go on? Answer with the number of bar by which the swing is over the limit, and make it negative if it's inside.
+answer: over
+unit: bar
+abs: 0.15
+hints:
+  - Is the amplitude on the record the amplitude in the chamber?
+  - The sensor shrinks a wobble by $|1/(1 + j\omega\tau)|$. Which of the two amplitudes do you know?
+solution: |
+  On the record the swing is ${{shown:2}}\,\%$ of the mean, and that would pass. But the sensor is a first-order lag, and a lag cuts down anything fast. The first thing to find out is how much of the wobble it let through.
+
+  Put phasors into $\tau\dot y + y = p$ and you get $Y/P = 1/(1 + j\omega\tau)$. Here
+
+  $$\omega\tau = 2\pi \times {{f}} \times {{tau}}\times10^{-3} \approx {{wt:4}}$$
+
+  so what we see is the real amplitude divided by $\sqrt{1 + ({{wt:4}})^2} \approx {{fac:4}}$. Go backward to get what was in the chamber:
+
+  $$|P| = {{A}} \times {{fac:4}} \approx {{real:3}}\,\text{bar}$$
+
+  The limit is $0.05 \times {{pc}} = {{lim}}\,\text{bar}$, so the swing is over it by ${{over:.1f}}\,\text{bar}$ (inside it, if that's negative). I'd ask for a sensor closer to the chamber either way. When the correction is this large, the answer leans heavily on the calibration.
 ```
 
 ```problem

@@ -2,19 +2,29 @@
 id: gnc-architecture
 title: "GNC: Who Does What"
 summary: Navigation estimates where the vehicle is, guidance decides where it should go, control makes it follow, and the three run as loops nested one inside another.
-minutes: 33
+minutes: 95
 prereqs:
   - feedback
   - flight-computers
   - ascent-trajectories
-exercises:
-  - feedback
   - frequency-domain
+  - rocket-6dof
+exercises:
+  - frequency-domain
+  - rocket-6dof
 objectives:
   - Say what guidance, navigation and control each do, and what passes between them
   - Explain nested loops and time-scale separation, and size the separation between two loops
   - Describe how the GNC modes change through the phases of a mission
   - Trace a disturbance through the GNC loop
+practice:
+  - cutoff-on-time
+  - stop-over-the-pad
+  - seas-under-the-deck
+  - margin-after-nesting
+  - steady-swing
+  - one-engine-out
+  - one-mode-for-the-whole-flight
 terms:
   - guidance
   - navigation
@@ -51,7 +61,20 @@ I'd pay as much attention to what passes between the boxes as to the boxes thems
 Here's a small case of the guidance-to-control handoff, and it's worth doing by hand because the same translation happens on almost every rocket. Many guidance laws think in accelerations. A typical request is "give me $1.5\,\text{m/s}^2$ sideways." But the attitude autopilot doesn't know what an acceleration is. It only understands angles. So somebody has to turn the one into the other.
 
 :::think
-Take the test rocket of the control lessons, the small single-engine vehicle that takes off and lands vertically. It's hovering, so its thrust is about equal to its weight $mg$. Guidance asks for $1.5\,\text{m/s}^2$ sideways while holding altitude. What attitude should go to the autopilot, and does the throttle have to change?
+Take the test rocket of the control lessons, the small single-engine vehicle that takes off and lands vertically. It's hovering, so its thrust is about equal to its weight $mg$. Guidance asks for a sideways acceleration $a$ while holding altitude. What tilt from the vertical should go to the autopilot? Don't take it for granted that the thrust stays where it was. (And when you have the tilt, what should the throttle do?)
+
+```formula
+lhs: \theta
+answer: atan(a / g)
+vars: {a: [1, 5], g: [6, 12]}
+catch:
+  - answer: asin(a / g)
+    say: That keeps the thrust at mg, and a tilted thrust of mg can't hold the vehicle up.
+  - answer: a / g
+    say: That's what it comes to when the tilt is small. Now get it exactly.
+  - answer: atan(g / a)
+    say: Try it with no sideways acceleration at all. How far should the vehicle tilt then?
+```
 
 ---
 
@@ -65,7 +88,9 @@ $$F\sin\theta = ma$$
 
 We don't know $F$ yet, and we'd rather not need $m$. Dividing the second equation by the first gets rid of both:
 
-$$\tan\theta = \frac{a}{g} \qquad\Longrightarrow\qquad \theta = \arctan\frac{1.5}{9.81} \approx 8.7^\circ$$
+$$\tan\theta = \frac{a}{g} \qquad\Longrightarrow\qquad \theta = \arctan\frac{a}{g}$$
+
+For the $1.5\,\text{m/s}^2$ of our typical request that's $\arctan(1.5/9.81) \approx 8.7^\circ$.
 
 For the throttle, square the two equations and add them. Since $\cos^2\theta + \sin^2\theta = 1$, the angle drops out and we get $F^2 = m^2(g^2 + a^2)$, so
 
@@ -103,6 +128,66 @@ solution: |
 ```
 
 ```problem
+id: stop-over-the-pad
+level: 3
+params:
+  v: {range: [3, 9], step: 0.5}
+  th: {choice: [12, 14, 15, 16, 18, 20]}
+  k: {choice: [1.02, 1.03, 1.04, 1.06]}
+derived:
+  tt: tand(th)
+  a1: 9.81 * tt
+  d1: v^2 / (2 * a1)
+  tk: sqrt(k^2 - 1)
+  thk: acosd(1 / k)
+  use: min(th, thk)
+  tu: min(tt, tk)
+  a2: 9.81 * tu
+  d2: v^2 / (2 * a2)
+require: abs(th - thk) > 1.5
+prompt: |
+  A lander has arrived above its pad with some sideways drift left over, and guidance wants to stop the drift without climbing or sinking. The autopilot turns the vehicle so quickly that you can take each tilt as instant. The drift is slow, so leave the air out of it too.
+steps:
+  - ask: |
+      The vehicle drifts at a speed $v$. It leans back against the drift by an angle $\theta$ from the vertical and holds that until the drift has gone. How far does it travel while it's stopping?
+    lhs: d
+    answer: v^2 / (2 * g * tan(theta))
+    vars: {v: [2, 10], g: [6, 10], theta: [0.1, 0.6]}
+    symbols: {theta: \theta}
+    catch:
+      - {answer: v^2 / (2 * g), say: "That brakes with a whole g. What does the tilt give you?"}
+      - {answer: v^2 / (2 * g * sin(theta)), say: "That has the thrust equal to the weight. Would the vehicle hold its height?"}
+      - {answer: v^2 / (g * tan(theta)), say: "The deceleration is right. Look again at how distance, speed and a steady deceleration go together."}
+    hints:
+      - Which acceleration goes with the tilt $\theta$, if the vertical part of the thrust still carries the weight?
+    solution: |
+      Holding height ties the sideways acceleration to the tilt, $a = g\tan\theta$. It's steady, so the speed falls to zero over a distance $d$ given by $v^2 = 2ad$:
+
+      $$d = \frac{v^2}{2\,g\tan\theta}$$
+  - ask: |
+      The autopilot won't accept a tilt of more than ${{th}}^\circ$. The drift is ${{v}}\,\text{m/s}$. How far short of the center of the pad must the vehicle begin to lean, to stop right over it? Take $g = 9.81\,\text{m/s}^2$.
+    answer: d1
+    unit: m
+    solution: |
+      The shortest stop uses all the tilt there is. That gives $9.81 \times \tan {{th}}^\circ = {{a1}}\,\text{m/s}^2$, so
+
+      $$d = \frac{ {{v}}^2}{2 \times {{a1}}} \approx {{d1:3}}\,\text{m}$$
+  - ask: |
+      On another flight it arrives with the same drift and much more propellant aboard. At full throttle the engine now gives only ${{k}}$ times the vehicle's weight. The autopilot's limit still stands. What's the shortest distance it can stop in now?
+    answer: d2
+    unit: m
+    tolerance: 0.03
+    hints:
+      - There are two limits on the tilt now. What happens to the thrust you need as the vehicle leans further?
+    solution: |
+      Leaning takes extra thrust, because the vertical part still has to carry the weight: $F\cos\theta = mg$. With at most ${{k}}\,mg$ to spend, $\cos\theta$ can't go below $1/{{k}}$, and that allows a tilt of ${{thk:3}}^\circ$. The autopilot allows ${{th}}^\circ$. The vehicle has to respect both, so the smaller one counts, ${{use:3}}^\circ$, and
+
+      $$d = \frac{ {{v}}^2}{2 \times 9.81 \times \tan {{use:4}}^\circ} \approx {{d2:3}}\,\text{m}$$
+
+      Guidance has to know about both limits. If it plans on a tilt that the engine can't hold up, the autopilot will do as it's asked and the vehicle will sink.
+```
+
+```problem
 id: sort-the-boxes
 type: self
 level: 1
@@ -132,7 +217,70 @@ Here are the rates they typically run at, from the inside out, with navigation, 
 
 Take these as representative, not as the specification of any one vehicle. To give one real case, the Saturn V's computer ran its attitude loop about 25 times a second, but recomputed its steering only about every two seconds.
 
+:::think
+Computers are fast, and beside the others that guidance row looks lazy. Suppose you ran the guidance at 100 Hz too, as fast as the attitude loop. What would you gain?
+
+---
+
+Very little. What guidance hands over is an attitude, and a big vehicle needs something like a second to swing around to a new one. A hundred fresh commands in that second don't get it there any sooner, because each one is replaced before the vehicle has had time to follow it.
+
+You'd also lose something. Navigation's estimate jitters a little from one sample to the next. Guidance would turn every jitter into a slightly different attitude command, and the autopilot, which does as it's told, would pass the jitter on to the gimbals and wear them out.
+:::
+
 Why nest the loops at all? You could imagine one big controller that goes straight from "we're 300 m off our path" to "move the gimbal 0.4 degrees." The trouble is that such a thing would be very hard to design, because everything in it affects everything else. Nesting lets each loop be designed as if the loop inside it were perfect. The guidance engineer assumes that an attitude, once commanded, simply happens. The attitude engineer assumes the gimbal goes where it's told.
+
+```problem
+id: cutoff-on-time
+level: 1
+cases:
+  - {lim: 0.2, n: 500, who: "the engine controller"}
+  - {lim: 0.7, n: 100, who: "the attitude autopilot"}
+  - {lim: 1, n: 100, who: "the attitude autopilot"}
+  - {lim: 3, n: 25, who: "navigation"}
+params:
+  m: {range: [20, 32], step: 1}
+derived:
+  a: 981 / m
+  o2: a / 2
+  o25: a / 25
+  o100: a / 100
+  o500: a / 500
+  over: a / n
+prompt: |
+  This one is half done, and you finish it.
+
+  An upper stage is a few seconds from orbit. Its mass is down to ${{m}}\,\text{t}$ and its engine still gives $981\,\text{kN}$. When the engine stops, the stage may be at most ${{lim}}\,\text{m/s}$ over its target speed. These tasks run on board, and any of them could give the order to stop:
+
+  | Task | Passes per second |
+  |:--|:--:|
+  | Guidance | 2 |
+  | Navigation | 25 |
+  | Attitude autopilot | 100 |
+  | Engine controller | 500 |
+
+  The speed is worked out afresh from the accelerometers 1,000 times a second, so there's always an up-to-date one to read. Whichever task has the job looks at it once in every pass, and stops the engine in the first pass that finds the target reached. Suppose the engine stops the moment it's told.
+
+  **First,** the stage is accelerating at $a = F/m = 981/{{m}} = {{a}}\,\text{m/s}^2$.
+
+  **Second,** a task that makes $n$ passes a second looks every $1/n$ seconds. At worst the stage reaches its target just after a look, and the order comes $1/n$ seconds late.
+
+  **Third,** give the job to the slowest task that's good enough. How far over the target could the stage be, at worst?
+answer: over
+unit: m/s
+hints:
+  - In a time $1/n$ the stage gains a speed $a/n$. Work that out for each task and compare it with what's allowed.
+solution: |
+  Arriving $1/n$ seconds late means gaining $a/n$ too much, so go down the table:
+
+  - guidance, ${{a}}/2 \approx {{o2:3}}\,\text{m/s}$
+  - navigation, ${{a}}/25 \approx {{o25:3}}\,\text{m/s}$
+  - the attitude autopilot, ${{a}}/100 \approx {{o100:3}}\,\text{m/s}$
+  - the engine controller, ${{a}}/500 \approx {{o500:3}}\,\text{m/s}$
+
+  With ${{lim}}\,\text{m/s}$ allowed, the slowest that will do is {{who}}, and at worst it's ${{over:3}}\,\text{m/s}$ over.
+
+  Guidance, whose decision this really is, is far too slow to carry it out. So it doesn't say "now". It works out the moment of cutoff ahead of time and hands that down to something faster.
+```
 
 ## How much faster the inner loop must be
 
@@ -153,7 +301,21 @@ $$\text{PM} = 180^\circ + \angle L(j\omega_o)$$
 The outer designer worked out $L$ as if the attitude did exactly what it was told. The real loop has the inner lag in it as one more factor, and when complex numbers multiply their angles add, so whatever phase the lag has at $\omega_o$ comes straight off the margin. Its size there is nearly 1 (with the inner loop five times faster, $1/\sqrt{1 + 0.2^2} = 0.98$), so the crossover hardly moves.
 
 :::think
-How much phase does the inner loop take from the outer loop's margin when $\omega_i = 5\,\omega_o$? And when the two are equally fast, $\omega_i = \omega_o$?
+How much phase does the inner loop take from the outer loop's margin? Get it as an angle, in terms of the two frequencies. Then try it with $\omega_i = 5\,\omega_o$, and with the two equally fast.
+
+```formula
+lhs: \Delta\phi
+answer: atan(wo / wi)
+vars: [wo, wi]
+symbols: {wo: \omega_o, wi: \omega_i}
+catch:
+  - answer: atan(wi / wo)
+    say: Try it with a very fast inner loop. That one ought to cost next to nothing.
+  - answer: wo / wi
+    say: That's what it comes to when the inner loop is much the faster. What is it exactly?
+  - answer: -atan(wo / wi)
+    say: That's the phase of the lag itself. How much margin has gone?
+```
 
 ---
 
@@ -235,6 +397,43 @@ solution: |
 ```
 
 ```problem
+id: seas-under-the-deck
+level: 3
+params:
+  P: {range: [6, 12], step: 1}
+  phi: {choice: [10, 11, 12, 13, 14]}
+  fg: {choice: [4, 6, 8, 10]}
+derived:
+  fd: 1 / P
+  fp: 3 / P
+  k: 1 / tand(phi)
+  fa: k * fp
+  need: k * fa
+  short: max(0, need - fg)
+require: abs(need - fg) > 0.7
+prompt: |
+  A booster is to land on a ship whose deck sways from side to side on the swell, once every ${{P}}$ seconds. The landing software has to follow the deck. Simulations say it follows well enough if its position loop crosses over at three times the frequency of the sway.
+
+  Inside the position loop is the attitude loop, and inside that is the engine's gimbal actuator. The project has a rule that no loop may take more than ${{phi}}^\circ$ of phase from the loop around it. Treat the attitude loop and the actuator as first-order lags, and take a loop's bandwidth and its crossover frequency to be the same number.
+
+  The gimbal actuator on offer has a bandwidth of ${{fg}}\,\text{Hz}$. How many hertz short of what's needed is it? (Answer 0 if it's fast enough.)
+answer: short
+unit: Hz
+abs: 0.2
+hints:
+  - Start from the sea and work inward. What's the crossover of the position loop, in hertz?
+  - The rule applies twice, once between the position and attitude loops and once more between the attitude loop and the actuator.
+solution: |
+  The sea sets the slowest frequency, so start there and work in toward the hardware. The deck sways at $1/{{P}}\,\text{Hz}$, so the position loop has to cross over at $3/{{P}} = {{fp}}\,\text{Hz}$.
+
+  An inner loop costs the one around it $\arctan(\omega_o/\omega_i)$. To keep that under ${{phi}}^\circ$ the inner one has to be faster by a factor of at least $1/\tan {{phi}}^\circ = {{k}}$. The attitude loop then needs ${{k}} \times {{fp}} \approx {{fa}}\,\text{Hz}$.
+
+  The same rule holds one level further in, for the actuator inside the attitude loop: ${{k}} \times {{fa}} \approx {{need:3}}\,\text{Hz}$.
+
+  The actuator on offer has ${{fg}}\,\text{Hz}$, so the shortfall is ${{short:.2f}}\,\text{Hz}$. The factor went in twice, and that's how a slow sea ends up asking for a fast actuator.
+```
+
+```problem
 id: control-loop-rate
 level: 2
 params:
@@ -289,6 +488,51 @@ solution: |
   The ideal design quietly assumed an infinitely fast inner loop. Checking what the real inner loop and the computing delay cost is part of every cascade design.
 ```
 
+```problem
+id: steady-swing
+level: 3
+cases:
+  - {q: 1, verdict: "That's about what its builders say. The attitude loop is healthy, and the fault is in the design of the position loop, which left out both the lag and the delay."}
+  - {q: 1.7, verdict: "That's well short of what its builders say, so the attitude loop is the first thing I'd look at."}
+  - {q: 1.4, verdict: "That's well short of what its builders say, so the attitude loop is the first thing I'd look at."}
+params:
+  P: {range: [3, 6], step: 0.5}
+  X: {range: [125, 140], step: 5}
+  td: {range: [0.1, 0.3], step: 0.05}
+  A: {range: [0.4, 1.2], step: 0.2}
+derived:
+  w: 2 * pi / P
+  room: 180 - X
+  dl: deg(w * td)
+  lag: room - dl
+  fo: 1 / P
+  fi: fo / tand(lag)
+  claim: sig(q * fi, 2)
+require: [lag > 14, lag < 42]
+prompt: |
+  In its first hover tests a lander swings from side to side over the pad, ${{A}}\,\text{m}$ each way and once every ${{P}}$ seconds. The swing neither grows nor dies away.
+
+  The position loop was designed as if the attitude loop were perfect and nothing took any time. At the frequency of this swing, the design file gives the phase of the position loop's gain $L$ as $-{{X}}^\circ$. Somebody has since measured the delay from the sensors through to the autopilot, and it's ${{td:.2f}}\,\text{s}$. The people who built the attitude loop say it has a bandwidth of ${{claim}}\,\text{Hz}$, but it hasn't been measured on the vehicle.
+
+  What bandwidth does the attitude loop really have, in hertz? Treat it as a first-order lag.
+answer: fi
+unit: Hz
+tolerance: 0.04
+hints:
+  - A swing that neither grows nor dies tells you exactly what the phase of the whole loop is at that frequency.
+  - "Two things were left out of the design, and between them they used up all the phase it had in hand. [The frequency-domain lesson](lesson:frequency-domain) says what a delay costs."
+solution: |
+  A loop that swings forever is right on the edge, and [on the edge](lesson:frequency-domain) the phase all the way around it is $-180^\circ$ at the frequency of the swing. The design had $-{{X}}^\circ$ there, so whatever it left out has taken the other ${{room}}^\circ$.
+
+  Part of that is the delay, which costs $\omega$ times the delay, in radians. The swing is at $\omega = 2\pi/{{P}} = {{w}}\,\text{rad/s}$, so that's ${{w}} \times {{td:.2f}}\,\text{rad} \approx {{dl:3}}^\circ$. The attitude loop's lag took the rest, ${{room}} - {{dl:3}} \approx {{lag:3}}^\circ$.
+
+  The lag costs $\arctan(f_o/f_i)$ with $f_o = 1/{{P}}\,\text{Hz}$, so
+
+  $$f_i = \frac{f_o}{\tan {{lag:3}}^\circ} = \frac{1}{ {{P}} \times \tan {{lag:3}}^\circ} \approx {{fi:3}}\,\text{Hz}$$
+
+  {{verdict}} The size of the swing doesn't come into it.
+```
+
 ## Modes through a mission
 
 The three boxes are there from the pad to the landing, but what goes on inside them changes a great deal along the way. The flight software switches between modes, usually in a [[state-machine]] that moves from one mode to the next on events such as liftoff, staging, engine cutoff or reaching a target altitude. Here's what each box is doing in each phase.
@@ -303,6 +547,28 @@ The three boxes are there from the pad to the landing, but what goes on inside t
 | Landing | IMU + GPS + radar altimeter | powered-descent guidance | gimbal + throttle |
 
 Read down the columns and two things jump out. Navigation does the same job the whole way through, estimating the state, and the only thing that changes is which sensors it has to work with. Guidance is the one that changes most. Low down, in the thick air, it's deliberately simple, flying a fixed program, because there the structural loads on the vehicle come first, and it only starts to optimize the path once the air has thinned out. Why it's built that way is a story for [ascent guidance](lesson:ascent-guidance).
+
+```problem
+id: one-mode-for-the-whole-flight
+type: self
+level: 2
+prompt: |
+  A colleague on a reusable booster writes: "Our state machine has eleven modes, and every switch between two of them is a place to get it wrong. Let's have one mode. Radar altimeter on from the pad, closed-loop guidance from liftoff, and the engine gimbals for control the whole way up and down. Fewer modes, fewer bugs."
+
+  Write the reply you'd send. Say what's right in it. Then name one thing that would go wrong in navigation, one in guidance and one in control, each with the phase of flight it happens in, and say what you'd do about the worry instead.
+rubric:
+  - The worry is fair, because every switch has to be triggered at the right moment and hand over smoothly, and each one needs testing
+  - "Navigation: a radar altimeter is only of use near the ground, so the climb, the coast and most of the entry need the IMU, helped by GPS"
+  - "Guidance: correcting the path in the thick air means flying at an angle of attack, which bends the vehicle when the dynamic pressure is high"
+  - "Control: with the engines off, in the coast and in most of the entry, gimbals do nothing, so it takes thrusters above the air and fins in it"
+  - "Instead: merge modes that do the same job, write down for each switch what triggers it and what happens if the trigger never comes, and test every switch in simulation"
+solution: |
+  You're right that the switches are dangerous. Each one needs a trigger that can't fire early or late, and a handover that doesn't jerk the vehicle, and we have to test every one of them. If two of our eleven modes do the same thing, let's merge them.
+
+  But one mode can't fly this mission. The radar altimeter works near the ground, and for the climb, the coast and most of the way down it has nothing useful to say, so navigation has to live on the IMU and GPS and bring the altimeter in at the end. Closed-loop guidance from liftoff would correct small path errors by leaning the vehicle away from its velocity, and near Max-Q even a few degrees of that is a serious bending load. And gimbals steer only while an engine is running. During the coast, and for most of the entry, ours are off. Up there we need the cold-gas thrusters, and lower down the grid fins.
+
+  So I'd keep the modes that the hardware and the air force on us, write down for each switch what triggers it and what happens if the trigger never comes, and fly every switch in the simulator with failures thrown in.
+```
 
 ## Following a disturbance around the loop
 
@@ -351,4 +617,63 @@ solution: |
   Navigation responds continuously. The accelerometers report less acceleration than planned, and the navigation estimate stays accurate, because navigation measures what happens instead of predicting it. So the state it hands to guidance is still right.
 
   Guidance responds over seconds to tens of seconds. In the atmosphere the open-loop program carries on, perhaps switched to an engine-out version. Once closed-loop guidance is active, it solves again from the true state with the lower thrust, which gives a longer burn and a different steering history, and it reaches the same orbit if the propellant margin allows. The state machine may also switch to an engine-out mode with revised targets. The figure in the [ascent-guidance lesson](lesson:ascent-guidance) shows the same solving again, for an upper stage that loses thrust.
+```
+
+```problem
+id: one-engine-out
+level: 3
+params:
+  n: {choice: [5, 7, 9]}
+  r: {range: [1.2, 2.2], step: 0.1}
+  l: {range: [10, 20], step: 1}
+  T: {range: [30, 70], step: 5}
+  a: {range: [18, 28], step: 1}
+derived:
+  left: n - 1
+  tn: r / (left * l)
+  d: atand(tn)
+  a2: a * left / n
+  T2: T * n / left
+require: a * T < 1200
+prompt: |
+  A first stage has several engines of equal thrust, one in the middle and the rest in a ring around it. It's high enough that the air no longer matters when one engine in the ring stops. The others carry on at full thrust. Follow the failure through the vehicle, starting with the loop that acts first.
+steps:
+  - ask: |
+      There were $n$ engines, and the ring has radius $r$. All the engines sit a distance $\ell$ behind the center of mass, and the ones still running swing together. What angle $\delta$ stops the vehicle from turning? Give its tangent.
+    lhs: \tan\delta
+    answer: r / ((n - 1) * l)
+    vars: {r: [1, 3], n: [4, 9], l: [10, 20]}
+    symbols: {l: \ell}
+    catch:
+      - {answer: r / l, say: "That has one engine's worth of side thrust doing the job. How many engines are swinging?"}
+      - {answer: r / (n * l), say: "Count again. One of them has stopped."}
+      - {answer: (n - 1) * r / l, say: "More engines should need less of a swing. Which side of the balance do they go on?"}
+    hints:
+      - Before the failure the torques canceled. How much torque has gone missing, if each engine gives a thrust $F$?
+      - "Swinging a thrust by $\\delta$ gives it a sideways part that acts $\\ell$ behind the center of mass, as in [the rocket as a rigid body](lesson:rocket-6dof)."
+    solution: |
+      With all $n$ running the torques balanced. Take away one engine of thrust $F$ at a distance $r$ from the center line, and the others are left with an unbalanced torque $Fr$ (or $Fr\cos\delta$ once they've swung). The $n - 1$ that still run have a sideways thrust of $(n-1)F\sin\delta$ between them, acting $\ell$ behind the center of mass. For the two to balance,
+
+      $$(n-1)\,F\,\ell\sin\delta = F\,r\cos\delta \qquad\Longrightarrow\qquad \tan\delta = \frac{r}{(n-1)\,\ell}$$
+  - ask: |
+      The stage had ${{n}}$ engines, the ring's radius is ${{r}}\,\text{m}$, and the center of mass is ${{l}}\,\text{m}$ ahead of the engines. What angle does the autopilot settle on, in degrees?
+    answer: d
+    unit: °
+    tolerance: 0.03
+    solution: |
+      $$\tan\delta = \frac{ {{r}} }{ {{left}} \times {{l}} } = {{tn}} \qquad\Longrightarrow\qquad \delta \approx {{d:3}}^\circ$$
+
+      Gimbals usually reach several degrees, so control has plenty in hand.
+  - ask: |
+      Navigation sees the accelerometer reading drop from ${{a}}$ to ${{a2:3}}\,\text{m/s}^2$. Just before the failure guidance expected to run the engines for another ${{T}}$ seconds. The speed it wants at cutoff hasn't changed, and there's enough propellant. Leave out the extra loss to gravity. How many more seconds should it plan on now?
+    answer: T2
+    unit: s
+    hints:
+      - The stage has the same mass and needs the same $\Delta v$ as a moment ago. What does that say about the propellant it will burn?
+    solution: |
+      The mass and the $\Delta v$ still to come are what they were a moment ago, and each engine's exhaust velocity is too, so the burn will use the same propellant. It just flows at ${{left}}/{{n}}$ of the old rate, which is also why the accelerometers read ${{left}}/{{n}}$ of what they did. So
+
+      $$ {{T}} \times \frac{ {{n}} }{ {{left}} } \approx {{T2:3}}\,\text{s}$$
+
+      Control answered in a second or so, navigation only had to measure, and guidance took its time and changed the plan. In flight gravity would add a little more to the burn.
 ```

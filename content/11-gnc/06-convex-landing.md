@@ -2,18 +2,26 @@
 id: convex-landing
 title: Fuel-Optimal Landing and Convex Optimization
 summary: How a landing trajectory that uses the least propellant, and is guaranteed to respect the vehicle's limits, can be computed on board in milliseconds.
-minutes: 40
+minutes: 100
 prereqs:
   - landing-guidance
   - optimization
 exercises:
   - optimization
-  - landing-guidance
+  - powered-descent
 objectives:
-  - Write powered descent as a constrained optimal-control problem
-  - Explain why the fuel-optimal thrust profile is bang-bang, and compute a one-dimensional min–max profile
-  - Explain what makes the raw problem non-convex and how lossless convexification removes the difficulty
-  - Explain why convexity matters to flight software, and describe successive convexification for six-degree-of-freedom landings
+  - Write a powered descent as a cost, unknowns and limits, and say which of the limits are convex
+  - Compute a one-dimensional min–max landing, and say from the gravity loss why it beats a gentler one
+  - Explain how lossless convexification deals with the lowest throttle setting, and check a solver's answer for it
+  - Say what convexity gives flight software (above all a known worst case), and what successive convexification does without it
+practice:
+  - finish-the-throttle-up
+  - annulus-midpoint
+  - can-this-be-flown
+  - shut-it-off
+  - the-flat-floor
+  - is-the-solver-fast-enough
+  - a-lander-beside-a-habitat
 terms:
   - convex-optimization
   - lossless-convexification
@@ -111,10 +119,16 @@ level: 1
 quick: true
 prompts:
   - |
-    A vertical landing burn starts at descent speed `v0` and lasts a time `t`, ending at rest. Ignoring drag, how much $\Delta v$ (the integral of thrust over mass, $\int \lVert\mathbf T\rVert/m\,dt$) does the engine deliver? Use `g` for gravity.
+    A vertical landing burn starts at descent speed $v_0$ and lasts a time $t$, ending at rest. Ignoring drag, how much $\Delta v$ (the integral of thrust over mass, $\int \lVert\mathbf T\rVert/m\,dt$) does the engine deliver? Use $g$ for gravity.
   - |
-    Write the $\Delta v$ an engine must deliver to stop a vehicle falling at `v0` if the burn lasts a time `t` (vertical, no drag, gravity `g`).
+    Write the $\Delta v$ an engine must deliver to stop a vehicle falling at $v_0$ if the burn lasts a time $t$ (vertical, no drag, gravity $g$).
 vars: {v0: [10, 300], t: [5, 40], g: [1, 10]}
+lhs: \Delta v
+catch:
+  - answer: v0
+    say: That's the speed to get rid of. What does gravity do while the burn lasts?
+  - answer: v0 - g * t
+    say: Which way does gravity pull while the engine is slowing the vehicle down?
 answer: v0 + g*t
 answerTex: v_0 + g\,t
 solution: |
@@ -133,12 +147,43 @@ The figure flies the test rocket both ways: the one-dimensional optimum, solved 
 
 At the default descent speed, even the best $t_{go}$ that keeps polynomial guidance inside the throttle range costs about 17% more propellant than the optimum, and a comfortable-looking 20 s costs nearly 50% more.
 
+Where does the optimum make its switch? Call the height now $h$ and the falling speed now $v_0$, and hold the mass constant. On minimum thrust the vehicle still speeds up on its way down, at some steady rate $a_1$ (less than $g$, because the engine is carrying part of the weight). On full thrust it slows down at a steady rate $a_2$. It should go to full thrust at the last height from which full thrust can still stop it, which is the [ignition altitude](lesson:powered-descent) over again. What's new is that we don't know how fast it'll be falling when it gets there, because that depends on how far it has come.
+
+:::think
+Find the height $h_1$ at which the vehicle should switch from minimum to full thrust.
+
+```formula
+lhs: h_1
+answer: (v0^2 + 2 * a1 * h) / (2 * (a1 + a2))
+vars: [h, v0, a1, a2]
+catch:
+  - answer: v0^2 / (2 * a2)
+    say: That would be right if it were still falling at the speed it has now. It has been speeding up in the meantime.
+  - answer: (v0^2 + 2 * a1 * h) / (2 * a2)
+    say: This lets it speed up all the way to the ground. Over what distance does it really speed up?
+  - answer: (v0^2 + 2 * a1 * h) / (2 * (a2 - a1))
+    say: Nearly. Check the sign when you gather the two terms that have the switch height in them.
+```
+
+---
+
+Write the speed at the switch, $v_1$, twice. On the way from $h$ down to $h_1$ the vehicle gains speed at $a_1$, and from $h_1$ to the ground it has to lose all of it at $a_2$:
+
+$$v_1^2 = v_0^2 + 2a_1(h - h_1), \qquad v_1^2 = 2a_2h_1$$
+
+Set the two equal and gather the $h_1$ terms on one side, $2(a_1 + a_2)\,h_1 = v_0^2 + 2a_1h$, so
+
+$$h_1 = \frac{v_0^2 + 2a_1h}{2(a_1 + a_2)}$$
+
+Try it on a case we know. If the vehicle is already at the last possible height, $h = v_0^2/(2a_2)$, the formula gives $h_1 = h$, and it says to switch now.
+:::
+
 :::example[Min–max versus constant deceleration]
 The test rocket, the small single-engine vehicle that takes off and lands vertically and serves as the example vehicle of the control lessons, is 400 m up, descending at 30 m/s, with its engine lit. Take its mass as a constant $1{,}700\,\text{kg}$, its thrust as lying between $\rho_1 = 12\,\text{kN}$ and $\rho_2 = 30\,\text{kN}$, and $v_e = 250 \times 9.81 \approx 2{,}452\,\text{m/s}$. Find the fuel-optimal switch time and propellant, and compare them with a landing at constant deceleration.
 
 ---
 
-The figure starts from this height and speed, though it lets the mass fall as propellant burns, so its readouts differ a little. The gentle landing takes far longer, so we expect it to cost more. Let's see how much.
+The figure starts from this height and speed, though it lets the mass fall as propellant burns, so its readouts differ a little. The gentle landing takes far longer, so we expect it to cost more. Let's see how much. We're after propellant, and an engine at a steady thrust uses it in proportion to the time it runs, so it's the length of each arc we need. That's why I'll look for the switch as a time here, and not as a height.
 
 Each arc of the optimum has a constant acceleration. On minimum thrust the engine holds up less than the weight, so the vehicle still speeds up downward, at $a_1 = 9.81 - 12{,}000/1{,}700 = 2.75\,\text{m/s}^2$. On maximum thrust it slows at $a_2 = 30{,}000/1{,}700 - 9.81 = 7.84\,\text{m/s}^2$.
 
@@ -154,12 +199,56 @@ From that come the speed at the switch and the braking time at full thrust:
 
 $$v_1 = 30 + 2.75 \times 6.51 = 47.9\,\text{m/s}, \qquad t_2 = v_1/a_2 = 47.9/7.84 = 6.11\,\text{s}$$
 
+(As a check, our formula puts the switch at a height of $(30^2 + 2 \times 2.75 \times 400)/(2 \times 10.59) \approx 146\,\text{m}$, and stopping from $47.9\,\text{m/s}$ at $7.84\,\text{m/s}^2$ takes $47.9^2/(2 \times 7.84) \approx 146\,\text{m}$.)
+
 Thrust times time is impulse, and dividing it by $v_e$ gives kilograms, so the propellant is $(12{,}000 \times 6.51 + 30{,}000 \times 6.11)/2{,}452 \approx 107\,\text{kg}$.
 
 The gentle landing decelerates at $v^2/(2h) = 1.125\,\text{m/s}^2$, the zero-jerk case of polynomial guidance. Its average speed is half of 30 m/s, so it takes $2h/v = 26.7\,\text{s}$, at a thrust of $1{,}700 \times (9.81 + 1.125) = 18{,}590\,\text{N}$ to supply the deceleration and hold up the weight. That uses $18{,}590 \times 26.7/2{,}452 \approx 202\,\text{kg}$.
 
 So the gentle landing uses almost twice the propellant. Both landings remove the same 30 m/s, but the optimum flies for 12.6 s and pays about 124 m/s of gravity loss, while the gentle landing flies for 26.7 s and pays 262 m/s.
 :::
+
+```problem
+id: finish-the-throttle-up
+level: 1
+params:
+  m: {range: [27, 30], step: 0.5}
+  v: {range: [230, 270], step: 10}
+  h: {range: [1900, 2800], step: 100}
+derived:
+  lo: 338 / m - 9.81
+  hi: 845 / m - 9.81
+  h1: (v^2 - 2 * lo * h) / (2 * (hi - lo))
+require: [h1 < h - 300, h1 > 400]
+prompt: |
+  This one is half done, and you finish it.
+
+  A booster of ${{m}}\,\text{t}$ is ${{h}}\,\text{m}$ up, falling at ${{v}}\,\text{m/s}$, and its engine is already running at its lowest setting, $338\,\text{kN}$. It can't be shut down and lit again. For the cheapest landing it should stay at that setting for as long as it can and then go to its full $845\,\text{kN}$. At what altitude should it go to full thrust? Treat the mass as constant, leave out drag, and use $g = 9.81\,\text{m/s}^2$.
+
+  **First,** the two thrust settings. This engine is too strong to let the booster speed up even at its lowest, so the booster loses speed on both arcs, at
+
+  $$b_1 = \frac{338}{ {{m}} } - 9.81 = {{lo:4}}\,\text{m/s}^2, \qquad a_2 = \frac{845}{ {{m}} } - 9.81 = {{hi:4}}\,\text{m/s}^2$$
+
+  **Second,** by the time it has come down to the altitude $h_1$ its speed is given by
+
+  $$v_1^2 = {{v}}^2 - 2 \times {{lo:4}} \times ({{h}} - h_1)$$
+
+  **Third,** say what $v_1$ has to be for full thrust to finish the job from there, and find $h_1$.
+answer: h1
+unit: m
+hints:
+  - From $h_1$ down, the booster loses all of $v_1$ at the rate $a_2$, and it has a distance $h_1$ to do it in.
+solution: |
+  From $h_1$ full thrust has to take away everything that's left, so $v_1^2 = 2a_2h_1$. Put that next to the second line:
+
+  $$2 \times {{hi:4}}\,h_1 = {{v}}^2 - 2 \times {{lo:4}} \times ({{h}} - h_1)$$
+
+  and gather the $h_1$ terms:
+
+  $$h_1 = \frac{ {{v}}^2 - 2 \times {{lo:4}} \times {{h}} }{2 \times ({{hi:4}} - {{lo:4}})} \approx {{h1:3}}\,\text{m}$$
+
+  It's the formula from the lesson with $a_1 = -b_1$, because here the first arc is a slow braking and not a fall. The reason for waiting is the same as before. The longer the booster stays fast, the sooner it's down, and the less it pays gravity.
+```
 
 ```problem
 id: switch-time
@@ -235,6 +324,58 @@ solution: |
   With more figures kept in each, the gentle landing costs ${{pcd:.2f}} - {{popt:.2f}} = {{extra:3}}\,\text{kg}$ more, and all of it is gravity loss from flying longer.
 ```
 
+```problem
+id: shut-it-off
+level: 3
+params:
+  h: {range: [300, 600], step: 50}
+  v0: {range: [15, 40], step: 5}
+  m: {range: [1400, 1800], step: 100}
+  f: {choice: [0.4, 0.5, 0.6, 0.7, 1.3, 1.4, 1.5, 1.6]}
+derived:
+  a2: 30000 / m - 9.81
+  a1: 9.81 - 12000 / m
+  h1: (v0^2 + 2 * a1 * h) / (2 * (a1 + a2))
+  v1: sqrt(2 * a2 * h1)
+  t1: (v1 - v0) / a1
+  t2: v1 / a2
+  pa: (12000 * t1 + 30000 * t2) / 2452
+  h1c: (v0^2 + 2 * 9.81 * h) / (2 * (9.81 + a2))
+  v1c: sqrt(2 * a2 * h1c)
+  t2c: v1c / a2
+  pb: 30000 * t2c / 2452
+  save: pa - pb
+  R: round(2 * save * f) / 2
+  gain: save - R
+require: abs(gain) > 2
+prompt: |
+  The test rocket is ${{h}}\,\text{m}$ above its pad, coming down at ${{v0}}\,\text{m/s}$ with its engine at the lowest setting. It has a mass of ${{m}}\,\text{kg}$. The engine gives $12$ to $30\,\text{kN}$, with $v_e = 2{,}452\,\text{m/s}$.
+
+  So far these landings have been flown the cheapest way they can be with the engine lit all the time. Someone points out that the engine burns propellant for nothing while the rocket is only falling. Why not shut it off now, and light it again for the braking? Lighting it again uses ${{R:.1f}}\,\text{kg}$ of propellant that gives no thrust.
+
+  How many kilograms does shutting it off save over the whole landing? Make it negative if it's better to leave the engine running. Treat the mass as constant, assume the engine lights at full thrust when it's told to, leave out drag, and use $g = 9.81\,\text{m/s}^2$.
+answer: gain
+unit: kg
+abs: 1
+hints:
+  - There are two landings to work out. How do they differ? Only in how the first part is flown.
+  - With the engine off, the rocket speeds up at $g$ itself. That moves the switch.
+solution: |
+  Both landings are a fall followed by a braking at full thrust, at $a_2 = 30{,}000/{{m}} - 9.81 = {{a2:4}}\,\text{m/s}^2$. They differ in the fall.
+
+  With the engine left on, the rocket speeds up at $a_1 = 9.81 - 12{,}000/{{m}} = {{a1:4}}\,\text{m/s}^2$. The switch comes at $h_1 = (v_0^2 + 2a_1h)/\big(2(a_1 + a_2)\big) = {{h1:4}}\,\text{m}$, where it's falling at $v_1 = \sqrt{2a_2h_1} = {{v1:4}}\,\text{m/s}$. The two arcs last $(v_1 - v_0)/a_1 = {{t1:4}}\,\text{s}$ and $v_1/a_2 = {{t2:4}}\,\text{s}$, and the propellant is
+
+  $$\frac{12{,}000 \times {{t1:4}} + 30{,}000 \times {{t2:4}} }{2{,}452} \approx {{pa:4}}\,\text{kg}$$
+
+  With the engine off, $a_1$ is $9.81$. The same formulas give $h_1 = {{h1c:4}}\,\text{m}$ and $v_1 = {{v1c:4}}\,\text{m/s}$, and only the braking burns anything, for ${{t2c:4}}\,\text{s}$:
+
+  $$\frac{30{,}000 \times {{t2c:4}} }{2{,}452} \approx {{pb:4}}\,\text{kg}$$
+
+  That's ${{save:.1f}}\,\text{kg}$ less, and lighting the engine again takes back ${{R:.1f}}$. The balance is ${{gain:.1f}}\,\text{kg}$. The saving comes from being on the ground sooner. The propellant burned during the fall isn't wasted, because it takes away speed that would have to be removed later. Its fault is that it makes the flight longer.
+
+  Even with a few kilograms to be had, I'd want to know how often this engine fails to light before I staked the rocket on it.
+```
+
 ## The obstacle: a ring of allowed thrust
 
 The problem as we've written it has a flaw that matters a great deal to flight software: it isn't convex.
@@ -289,7 +430,17 @@ I think of $\Gamma$ as the thrust we pay for and $\mathbf T$ as the thrust we ge
 
 Why does that help? Look at the allowed set in the space of $(\mathbf{T}, \Gamma)$, with $\Gamma$ as an extra axis. The condition $\lVert\mathbf{T}\rVert \le \Gamma$ puts the point inside a solid cone standing on its tip at the origin and opening upward along the $\Gamma$ axis, and $\rho_1 \le \Gamma \le \rho_2$ keeps the slice of it between two heights. The cone is convex, the slab between two planes is convex, and so is their overlap, since a chord between two points that lie in both stays inside each. The hole has gone.
 
-Not for free, though. Put $\Gamma = \rho_1$ and $\mathbf{T} = \mathbf{0}$, and we're paying for minimum thrust and producing none, which is exactly the point in the hole that the lower bound was there to forbid. The new problem contains every thrust history the engine can fly, and some it can't. A larger problem like this, easier to solve than the original, is called a relaxation.
+Not for free, though.
+
+:::think
+What did we let in when we got rid of the hole? Find a pair $(\mathbf T, \Gamma)$ that the new rules allow and the engine can't do.
+
+---
+
+Put $\Gamma = \rho_1$ and $\mathbf{T} = \mathbf{0}$. All the new rules are satisfied, and we're paying for minimum thrust and producing none, which is exactly the point in the hole that the lower bound was there to forbid. Any other $\mathbf T$ shorter than $\rho_1$ will do as well.
+:::
+
+So the new problem contains every thrust history the engine can fly, and some it can't. A larger problem like this, easier to solve than the original, is called a relaxation.
 
 The drawing shows the idea. Stack a copy of the thrust plane at every height $\Gamma$. The engine's real options, a thrust of exactly the size paid for, form the surface of a cone, $\lVert\mathbf{T}\rVert = \Gamma$, between the heights $\rho_1$ and $\rho_2$, and that surface has the ring's trouble: a chord between two points on it passes through the inside. The relaxation fills the cone in, so the chord lies inside the set and every midpoint is allowed. The price is that the interior points, thrust paid for but not produced, have become legal too.
 
@@ -322,9 +473,165 @@ solution: |
   The relaxation does allow $\lVert\mathbf{T}\rVert < \Gamma$, which would mean paying for thrust and not using it. But the cost is charged on $\Gamma$, so an optimum has no reason to waste any, and Açıkmeşe and Ploen proved that at the solution $\lVert\mathbf{T}\rVert = \Gamma$. The thrust therefore also satisfies $\rho_1 \le \lVert\mathbf{T}\rVert \le \rho_2$, and the relaxed answer is the true optimum.
 ```
 
+```problem
+id: can-this-be-flown
+level: 2
+cases:
+  - {q: 12, qc: 30, bad: 0, verdict: "Every arrow is as long as the thrust paid for. The relaxation is tight, and the engine can fly every line."}
+  - {q: 0, qc: 30, bad: 1, verdict: "On the fourth line the solver has paid for $12\\,\\text{kN}$ and used less, and the engine can't run that low. Somewhere the conditions behind the lossless result don't hold in this problem, and I'd find out where before I trusted the next answer."}
+  - {q: 0, qc: 25, bad: 1, verdict: "On the fourth line the solver has paid for $12\\,\\text{kN}$ and used less, and the engine can't run that low. The second line is shorter than what was paid for as well, but $25\\,\\text{kN}$ is a thrust the engine can give, so that one wastes propellant in the plan and could still be flown."}
+  - {q: 12, qc: 26, bad: 0, verdict: "On the second line the thrust is shorter than what was paid for, so the relaxation isn't tight there and the propellant bill is too high. But $26\\,\\text{kN}$ is a thrust the engine can give, so the line can be flown."}
+params:
+  low: {range: [7.5, 10.5], step: 0.5}
+  a: {range: [14, 21], step: 1}
+  b: {range: [5, 11], step: 1}
+  c: {range: [10, 22], step: 1}
+  dt: {choice: [1.5, 2, 2.5]}
+derived:
+  mg: if(bad == 1, low, q)
+  x1: round(30 * sind(a), 1)
+  z1: round(30 * cosd(a), 1)
+  x2: round(qc * sind(b), 1)
+  z2: round(qc * cosd(b), 1)
+  x3: round(12 * sind(b - 3), 1)
+  z3: round(12 * cosd(b - 3), 1)
+  x4: 0 - round(mg * sind(c), 1)
+  z4: round(mg * cosd(c), 1)
+  x5: 0 - round(30 * sind(b), 1)
+  z5: round(30 * cosd(b), 1)
+  t2: dt
+  t3: 2 * dt
+  t4: 3 * dt
+  t5: 4 * dt
+  n1: hypot(x1, z1)
+  n2: hypot(x2, z2)
+  n3: hypot(x3, z3)
+  n4: hypot(x4, z4)
+  n5: hypot(x5, z5)
+  miss: bad * (12 - n4)
+prompt: |
+  A landing program for the test rocket solves the relaxed problem, with the slack $\Gamma$. It has just reported "optimal" for a sideways divert, and it prints this plan:
+
+  | Time (s) | $\Gamma$ (kN) | $T_x$ (kN) | $T_z$ (kN) |
+  |:--:|:--:|:--:|:--:|
+  | 0 | 30.0 | ${{x1:.1f}}$ | ${{z1:.1f}}$ |
+  | ${{t2}}$ | 30.0 | ${{x2:.1f}}$ | ${{z2:.1f}}$ |
+  | ${{t3}}$ | 12.0 | ${{x3:.1f}}$ | ${{z3:.1f}}$ |
+  | ${{t4}}$ | 12.0 | ${{x4:.1f}}$ | ${{z4:.1f}}$ |
+  | ${{t5}}$ | 30.0 | ${{x5:.1f}}$ | ${{z5:.1f}}$ |
+
+  ($T_z$ is the upward part of the thrust.) The engine can give anything from $12$ to $30\,\text{kN}$, up to $25°$ from vertical. Your job is to pass the plan on to the flight computer or send it back.
+
+  By how many kilonewtons does the worst line miss what the engine can do? Answer 0 if it can fly them all.
+answer: miss
+unit: kN
+abs: 0.3
+hints:
+  - The throttle limits were put on $\Gamma$. What is it that the engine really has to produce?
+solution: |
+  $\Gamma$ keeps to the limits on every line, and it would whatever the thrust did, because the limits were imposed on $\Gamma$. The engine has to produce $\mathbf T$, so work out its size, $\sqrt{T_x^2 + T_z^2}$, line by line:
+
+  | $\Gamma$ (kN) | $\lVert\mathbf T\rVert$ (kN) |
+  |:--:|:--:|
+  | 30.0 | ${{n1:.1f}}$ |
+  | 30.0 | ${{n2:.1f}}$ |
+  | 12.0 | ${{n3:.1f}}$ |
+  | 12.0 | ${{n4:.1f}}$ |
+  | 30.0 | ${{n5:.1f}}$ |
+
+  {{verdict}} The answer is ${{miss:.1f}}\,\text{kN}$. (The leans are all under $25°$.)
+
+  "Optimal" is a statement about the relaxed problem. That its answer is also good for the engine is a theorem with conditions, and it takes one line of code to check.
+```
+
+```problem
+id: the-flat-floor
+level: 3
+params:
+  m: {range: [27, 30], step: 0.5}
+  th: {range: [20, 30], step: 1}
+  t: {range: [5, 12], step: 1}
+derived:
+  Fl: 338 / cosd(th)
+  ex: Fl - 338
+  more: 1000 * ex * t / 2766
+  W: m * 9.81
+  lean: acosd(W / 338)
+prompt: |
+  A team wants its landing problem convex, and nobody has read about slack variables. Somebody finds a shortcut: "Drop $\lVert\mathbf T\rVert \ge \rho_1$, and ask that the *upward* part of the thrust be at least $\rho_1$. That's a flat floor under the allowed thrusts and there's no hole in it. And whatever it allows, the engine can do."
+
+  All of that is true. We'd like to know what it costs.
+steps:
+  - ask: |
+      The engine is pointed at an angle $\theta$ from vertical. What's the smallest thrust the shortcut allows?
+    lhs: \lVert\mathbf T\rVert
+    answer: rho1 / cos(theta)
+    vars: {rho1: [10, 400], theta: [0.1, 0.8]}
+    symbols: {rho1: \rho_1, theta: \theta}
+    catch:
+      - {answer: rho1, say: "That's what the engine itself allows. The shortcut puts the limit on the upward part of the thrust only."}
+      - {answer: rho1 * cos(theta), say: "That's the upward part of a thrust that is as small as the engine allows. Here the upward part is what's given."}
+    solution: |
+      The upward part of a thrust at an angle $\theta$ is $\lVert\mathbf T\rVert\cos\theta$. That has to be at least $\rho_1$, so
+
+      $$\lVert\mathbf T\rVert \ge \frac{\rho_1}{\cos\theta}$$
+
+      The engine by itself would go down to $\rho_1$ at any angle.
+  - ask: |
+      In the middle of a divert a booster flies at the lowest thrust it's allowed, for ${{t}}\,\text{s}$, leaning ${{th}}°$ from vertical. Its engine goes down to $\rho_1 = 338\,\text{kN}$ and has $v_e = 2{,}766\,\text{m/s}$. How much more propellant does it burn in that time with the shortcut than with the engine's real limit?
+    answer: more
+    unit: kg
+    tolerance: 0.04
+    hints:
+      - A thrust uses $\lVert\mathbf T\rVert/v_e$ kilograms a second.
+    solution: |
+      With the shortcut the thrust can't go below $338/\cos {{th}}° = {{Fl:4}}\,\text{kN}$, which is ${{ex:4}}\,\text{kN}$ more than the engine needs. Over ${{t}}\,\text{s}$ that's
+
+      $$\frac{ {{ex:4}} \times 1{,}000 \times {{t}} }{2{,}766} \approx {{more:3}}\,\text{kg}$$
+  - ask: |
+      The booster has a mass of ${{m}}\,\text{t}$. Upright, even its lowest thrust is more than its weight, so it can't come down at a steady speed. The engine's real limits leave it a way to do that, and the shortcut forbids it at any angle. How far from vertical does the booster have to lean, at the least? ($g = 9.81\,\text{m/s}^2$)
+    answer: lean
+    unit: °
+    abs: 0.6
+    hints:
+      - At a steady speed the upward part of the thrust equals the weight.
+    solution: |
+      At its lowest thrust and leaning, the booster is held up only by $338\cos\theta$. For a steady descent that has to equal the weight, ${{m}} \times 9.81 = {{W:4}}\,\text{kN}$:
+
+      $$\cos\theta = \frac{ {{W:4}} }{338} \quad\Longrightarrow\quad \theta \approx {{lean:3}}°$$
+
+      It would be pushed sideways hard the whole time, so nobody would fly it for long, but swinging from one side to the other is a real way to lose thrust you don't want. The shortcut says the upward part may never be less than $338\,\text{kN}$, and that rules it out. The slack variable gives a convex problem as well, and it doesn't throw any of this away, which is the "lossless" in its name.
+```
+
 ## From the relaxation to flight software
 
-Two more technical steps finish the formulation. The first deals with the mass, which shrinks as propellant burns and sits in the denominator of $\mathbf T/m$, making the equations of motion nonlinear. A change of variables cures it: use the thrust and the slack per unit mass, $\mathbf u = \mathbf T/m$ and $\sigma = \Gamma/m$, and the logarithm of the mass, $z = \ln m$. The equation of motion becomes $\ddot{\mathbf r} = \mathbf u + \mathbf g$, which is linear. The mass now goes down as $\dot m = -\Gamma/v_e$, since the propellant is charged on the slack, and dividing that by $m$ turns it into $\dot z = -\sigma/v_e$, linear too. The relaxed limit becomes $\lVert\mathbf u\rVert \le \sigma$, still a cone. Only the throttle range suffers, turning into $\rho_1 e^{-z} \le \sigma \le \rho_2 e^{-z}$, and those bounds are approximated conservatively by expressions of the right form.
+Two more technical steps finish the formulation. The first deals with the mass, which shrinks as propellant burns and sits in the denominator of $\mathbf T/m$, making the equations of motion nonlinear. A change of variables cures it: use the thrust and the slack per unit mass, $\mathbf u = \mathbf T/m$ and $\sigma = \Gamma/m$, and the logarithm of the mass, $z = \ln m$. The equation of motion becomes $\ddot{\mathbf r} = \mathbf u + \mathbf g$, which is linear. The mass now goes down as $\dot m = -\Gamma/v_e$, since the propellant is charged on the slack, and that has to be turned into an equation for $z$.
+
+:::think
+How fast does $z = \ln m$ change? Write it with $\sigma$, so that no mass is left in it.
+
+```formula
+lhs: \dot z
+answer: -sigma / ve
+vars: [sigma, ve]
+symbols: {sigma: \sigma, ve: v_e}
+catch:
+  - answer: sigma / ve
+    say: Check the sign. The mass goes down, so what does its logarithm do?
+  - answer: -sigma * ve
+    say: Check the units. The left side is one over a time.
+```
+
+---
+
+The derivative of $\ln m$ is $\dot m/m$. Put in $\dot m = -\Gamma/v_e$, and the mass that's left over underneath goes with $\Gamma$ to make $\sigma$:
+
+$$\dot z = \frac{\dot m}{m} = -\frac{\Gamma}{m\,v_e} = -\frac{\sigma}{v_e}$$
+
+That's linear in the unknowns, which $\mathbf T/m$ never was.
+:::
+
+The relaxed limit becomes $\lVert\mathbf u\rVert \le \sigma$, still a cone. Only the throttle range suffers, turning into $\rho_1 e^{-z} \le \sigma \le \rho_2 e^{-z}$, and those bounds are approximated conservatively by expressions of the right form.
 
 The second step we've met already: chop time into intervals. Out comes a [[second-order-cone-program]] (SOCP), a problem with a linear cost and constraints that each say the length of some vector is at most a linear function of the unknowns $\mathbf x$:
 
@@ -359,6 +666,46 @@ solution: |
   The convex version has a single global optimum, so the starting point doesn't matter. Interior-point methods reach it in a predictable number of iterations, so the worst-case timing can be tested before flight. If no feasible landing exists, the solver says so with a certificate, and the vehicle can abort or choose a new target at once. And every constraint (thrust bounds, tilt, glideslope) holds by construction, instead of by clipping afterward.
 ```
 
+```problem
+id: is-the-solver-fast-enough
+level: 3
+params:
+  m: {range: [27, 30], step: 0.5}
+  v: {range: [220, 280], step: 10}
+  p: {choice: [70, 75, 80, 85]}
+  avg: {choice: [0.1, 0.15, 0.2, 0.25]}
+  f: {choice: [0.6, 0.7, 0.8, 1.2, 1.3, 1.4, 1.5]}
+derived:
+  ap: 8.45 * p / m - 9.81
+  af: 845 / m - 9.81
+  hp: v^2 / (2 * ap)
+  hf: v^2 / (2 * af)
+  can: (hp - hf) / v
+  worst: round(f * can, 1)
+  spare: can - worst
+require: abs(spare) > 0.25
+prompt: |
+  A booster is falling at a steady ${{v}}\,\text{m/s}$ with a mass of ${{m}}\,\text{t}$. When it passes the altitude from which a burn at ${{p}}\%$ of full thrust would stop it exactly at the deck, its flight computer starts working out the landing. The engine can't light until there's an answer. From then on it can use up to its full $845\,\text{kN}$.
+
+  The computer runs a general nonlinear optimizer. In 10,000 practice landings it took ${{avg:.2f}}\,\text{s}$ on average, and the slowest run took ${{worst:.1f}}\,\text{s}$. "So we've got seconds to spare," says the team.
+
+  You have to sign for it. How many seconds are there to spare on a day when the solver is as slow as it's ever been? Make it negative if that's too late. Treat the mass as constant during the burn, leave out drag, and use $g = 9.81\,\text{m/s}^2$.
+answer: spare
+unit: s
+abs: 0.12
+hints:
+  - What happens to the booster while the computer is thinking?
+  - A late answer is a late ignition, and [powered descent](lesson:powered-descent) has how late an ignition can be.
+solution: |
+  While the computer thinks, the booster falls, so a slow answer is a late ignition. The latest that still works is at the altitude from which full thrust can stop it. At ${{p}}\%$ and at full thrust the decelerations are ${{ap:.3f}}$ and ${{af:.3f}}\,\text{m/s}^2$, so the two altitudes are
+
+  $$\frac{ {{v}}^2}{2 \times {{ap:.3f}} } \approx {{hp:4}}\,\text{m}, \qquad \frac{ {{v}}^2}{2 \times {{af:.3f}} } \approx {{hf:4}}\,\text{m}$$
+
+  At ${{v}}\,\text{m/s}$ the booster falls from one to the other in ${{can:.2f}}\,\text{s}$. The slowest run takes ${{worst:.1f}}\,\text{s}$ of that, which leaves ${{spare:.2f}}\,\text{s}$.
+
+  The average doesn't matter here, because the booster has only one landing to make. And even the slowest of 10,000 runs is only the slowest so far. A general optimizer comes with no limit on how long the next one might take. That's what a convex solver changes: the number of steps it needs hardly varies, so its slowest run is close to its average and can be planned for.
+```
+
 ## Beyond point masses: successive convexification
 
 Everything so far treats the vehicle as a point with a thrust vector we can aim at will. A real booster is a long body that has to be rotated to aim its engine, it has grid fins, and the air pushes on it differently depending on which way it faces. Starship's landing flip, from belly-first to upright in a few seconds, is almost entirely an attitude maneuver. These six-degree-of-freedom problems are full of products and rotations, and no known transformation makes them exactly convex.
@@ -368,6 +715,37 @@ What's done instead is [[successive-convexification]]. Guess a trajectory, and r
 Whichever solver is used, it runs as [[model-predictive-control]]: every cycle, or every few seconds, it solves again from wherever the vehicle actually is, flies the start of the new plan, and repeats. That's the replan-and-fly-the-beginning structure of polynomial guidance, which reran its formula every cycle, now with the constraints built in. Between replans, a fast tracking controller, often of the [[linear-quadratic-regulator|LQR]] type, holds the vehicle on the planned path.
 
 In [the landing lab](lesson:lab-landing) we'll optimize a landing ourselves, with automatic differentiation standing in for a cone solver.
+
+```problem
+id: a-lander-beside-a-habitat
+type: self
+level: 3
+prompt: |
+  A cargo lander is going to set down on the Moon, on a pad beside a habitat with people in it. You're asked to set up its landing as an optimization problem, and this is what you're given:
+
+  - The engine runs at 20 to 100% of full thrust and mustn't lean more than 30° from vertical.
+  - A camera has to keep the pad in view, so seen from the pad the lander must always be at least 15° above the horizon.
+  - The radar only works below 90 m/s.
+  - The lander must never come within 200 m of the habitat, which stands 300 m from the pad.
+  - It has to arrive on the pad at rest, with as much propellant left as possible.
+
+  Say what the unknowns are and what the cost is. Then go through the limits and decide which ones are convex, using the test with two allowed points and their midpoint. For each one that isn't, say what you'd do about it, and what you can still promise about the answer.
+rubric:
+  - The unknowns are the thrust vectors in a few dozen time steps (with the final time searched from outside), and the cost is the sum of the thrust sizes, which is the propellant
+  - The lean, the camera cone, the speed limit and the end conditions are convex
+  - The lowest throttle setting isn't, and a slack variable takes care of it without losing anything
+  - The keep-out zone isn't either, because two allowed points on opposite sides of the habitat have a midpoint inside it, and it needs successive convexification, which promises only the best path near the first guess
+solution: |
+  The unknowns are the three components of thrust in each of, say, 50 time steps. The motion follows from them. The cost is $\int\lVert\mathbf T\rVert\,dt$, which is the propellant times $v_e$, and I'd solve it for several flight times and keep the cheapest.
+
+  Most of the list is convex. The lean limit and the camera limit are both cones. The speed limit is a ball: the average of two velocities under 90 m/s is itself under 90 m/s. Arriving at the pad at rest is a set of linear equations.
+
+  Two limits fail the test. The lowest throttle setting leaves a hole in the allowed thrusts, and that one we know how to deal with. Charge the propellant to a slack $\Gamma$ with $\lVert\mathbf T\rVert \le \Gamma$, solve, and check afterward that the two came out equal.
+
+  The habitat is the hard one. Take a point on each side of it, both 250 m away. Both are allowed, and their midpoint is inside the habitat. No slack variable helps here. What I'd do is take a first guess at the path. For each time step, put a flat wall between the habitat and the place where the guess has the lander, touching the 200 m sphere at the point nearest that place, and ask the lander to stay on its own side of the wall during that step. That's convex. Solve, move the walls to suit the new path, and repeat until nothing changes, which is successive convexification.
+
+  The answer will respect every limit. But it's only the best path on the side of the habitat where I made my first guess, so I'd start once on each side and compare.
+```
 
 :::recap
 - Fuel-optimal landing is an optimal-control problem: minimize $\int\lVert\mathbf{T}\rVert\,dt$ subject to the dynamics, thrust bounds, tilt, glideslope and touchdown conditions, chopped into intervals to give a few hundred variables.

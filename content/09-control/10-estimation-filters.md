@@ -3,18 +3,29 @@ id: estimation-filters
 title: "Estimation I: Filtering Noisy Sensors"
 summary: Combining what a model predicts with what a sensor measures, from the complementary filter to the one-dimensional
   Kalman filter, and working out how much to trust each.
-minutes: 42
+minutes: 105
 prereqs:
   - sensors
   - feedback
+  - optimization
 exercises:
   - probability-noise
   - sensors
+  - optimization
+  - first-order-odes
 objectives:
-  - Explain the lag-versus-noise trade of a low-pass filter
-  - Build a complementary filter that fuses gyro and accelerometer tilt
-  - Derive the variance-optimal blend of two noisy estimates
-  - Run a one-dimensional Kalman filter by hand for a few steps
+  - Size a low-pass filter against a limit on noise and a limit on lag
+  - Build a complementary filter that fuses gyro and accelerometer tilt, choose its time constant, and say when it will be fooled
+  - Derive the variance-optimal blend of two noisy estimates, and use it to weigh a new reading against a prediction
+  - Run a one-dimensional Kalman filter by hand, and tell from its log which $Q$ and $R$ it was given
+practice:
+  - altimeter-comes-back
+  - two-limits-one-filter
+  - how-long-to-trust-the-gyro
+  - towed-to-the-pad
+  - kalman-one-step
+  - what-was-it-told
+  - just-freeze-the-gain
 terms:
   - state-estimation
   - complementary-filter
@@ -59,7 +70,19 @@ Now, how much noise does it take out? We need one rule from [probability and noi
 $$\operatorname{var}(c_1 a + c_2 b) = c_1^2\operatorname{var}(a) + c_2^2\operatorname{var}(b)$$
 
 :::think
-Feed the filter pure noise: independent samples, each with variance $\sigma^2$. After a while the output's variance $\sigma_y^2$ stops changing from one step to the next. Write the update as $y_k = (1-\alpha)\,y_{k-1} + \alpha\,x_k$ and find $\sigma_y^2$. How small does $\alpha$ have to be to cut the standard deviation by a factor of 10?
+Feed the filter pure noise: independent samples, each with variance $\sigma^2$. After a while the output's variance $\sigma_y^2$ stops changing from one step to the next. Write the update as $y_k = (1-\alpha)\,y_{k-1} + \alpha\,x_k$ and find how $\sigma_y^2$ compares with $\sigma^2$. Then say how small $\alpha$ has to be to cut the standard deviation by a factor of 10.
+
+```formula
+lhs: \frac{\sigma_y^2}{\sigma^2}
+answer: alpha / (2 - alpha)
+vars: [alpha]
+symbols: {alpha: \alpha}
+catch:
+  - answer: alpha^2
+    say: That's the noise the newest sample brings in. The old output still has some of its own.
+  - answer: sqrt(alpha / (2 - alpha))
+    say: That's the ratio of the standard deviations. The question is about the variances.
+```
 
 ---
 
@@ -109,6 +132,45 @@ solution: |
   The price is lag. If the samples come at ${{fs}}\,\text{Hz}$, the filter's time constant is about $T/\alpha = {{tau}}\,\text{s}$, and it trails any steady motion by about that much time.
 ```
 
+```problem
+id: two-limits-one-filter
+level: 3
+params:
+  s: {range: [1.5, 3], step: 0.5}
+  sy: {range: [0.2, 0.4], step: 0.05}
+  w: {range: [3, 10], step: 1}
+  L: {range: [0.3, 0.8], step: 0.1}
+derived:
+  rr: (sy / s)^2
+  al: 2 * rr / (1 + rr)
+  tau: L / w
+  fs: w / (L * al)
+  T: 1 / fs
+require: [al < 0.055, fs > 80, fs < 1500]
+prompt: |
+  A gimbal test stand can be tilted under power, and a panel shows the operator how far over it is, measured by nothing but an accelerometer and a first-order filter, $y_k = y_{k-1} + \alpha\,(x_k - y_{k-1})$. Each sample carries ${{s}}^\circ$ of noise (one standard deviation), independent from one sample to the next however fast you sample.
+
+  Two things are asked of the display. At rest it must hold steady to ${{sy}}^\circ$ (one standard deviation), and while the stand swings at a steady ${{w}}^\circ/\text{s}$ it mustn't be more than ${{L}}^\circ$ behind.
+
+  At what sample rate does it first become possible to have both? You choose $\alpha$. Within 5% is close enough.
+answer: fs
+unit: Hz
+tolerance: 0.065
+hints:
+  - Which of the two demands depends on $\alpha$ alone, and which one on $\alpha$ and the sample rate?
+  - The noise demand sets the largest $\alpha$ you can use. With that $\alpha$, how short does the time constant have to be?
+solution: |
+  Both demands are about the same $\alpha$, and they pull in opposite directions: a small one is quiet and a large one is quick. The noise cares only about $\alpha$, so it comes first. We need
+
+  $$\frac{\alpha}{2 - \alpha} = \left(\frac{ {{sy}} }{ {{s}} }\right)^2 = {{rr}} \qquad\Longrightarrow\qquad \alpha = \frac{2 \times {{rr}} }{1 + {{rr}} } \approx {{al}}$$
+
+  and nothing larger will do. Now the lag. A steady motion is followed $\tau$ seconds late, so ${{L}}^\circ$ at ${{w}}^\circ/\text{s}$ allows $\tau = {{L}}/{{w}} \approx {{tau:4}}\,\text{s}$. The time constant is $T/\alpha$, so
+
+  $$T = \alpha\,\tau = {{al}} \times {{tau:4}} \approx {{T:3}}\,\text{s}, \qquad f_s = \frac{1}{T} \approx {{fs:3}}\,\text{Hz}$$
+
+  Sampling faster gives the filter more readings to average in the same time, and that's the only way to improve both at once with one sensor. It works only as long as the noise really is independent from sample to sample, and vibration isn't, so on a real stand I'd want a gyro.
+```
+
 ## The complementary filter
 
 The way out is to stop asking either sensor to do the whole job. The gyro is good over short times and bad over long ones, and the accelerometer is the other way around. So let the gyro carry the motion, and use the accelerometer only to pull the result back whenever it starts to drift. Written as an update, that's the [[complementary-filter]]:
@@ -127,11 +189,35 @@ $$\dot{\hat\theta} = \omega + \frac{\theta_{\text{acc}} - \hat\theta}{\tau}$$
 
 So the estimate turns at whatever rate the gyro reports, and on top of that it's drawn slowly toward the accelerometer.
 
-Now take the Laplace transform, starting from rest, so that $\dot{\hat\theta}$ becomes $s\hat\theta$. Multiply through by $\tau$ and bring the $\hat\theta$ terms together:
+So what does each sensor contribute? The gyro on its own would give us the integral of its rate, and in Laplace's terms that's $\omega(s)/s$. The estimate is that angle times some factor, plus the accelerometer's angle times another.
+
+:::think
+Take the Laplace transform of the last equation, starting from rest, and solve it for $\hat\theta(s)$. Which factor multiplies $\omega(s)/s$, the gyro's own angle? Call it $H_g(s)$.
+
+```formula
+lhs: H_g(s)
+answer: tau * s / (tau * s + 1)
+vars: [tau, s]
+symbols: {tau: \tau}
+catch:
+  - answer: tau / (tau * s + 1)
+    say: That's what multiplies the rate. You want what multiplies the rate divided by s.
+  - answer: 1 / (tau * s + 1)
+    say: That's the accelerometer's factor. The gyro's is the other one.
+```
+
+---
+
+Starting from rest, $\dot{\hat\theta}$ becomes $s\hat\theta$. Multiply through by $\tau$ and bring the $\hat\theta$ terms together:
 
 $$\tau s\,\hat\theta = \tau\,\omega + \theta_{\text{acc}} - \hat\theta \quad\Longrightarrow\quad (\tau s + 1)\,\hat\theta = \tau\,\omega + \theta_{\text{acc}}$$
 
-Then divide by $\tau s + 1$. In the gyro term I'll also write $\tau\omega$ as $\tau s \cdot \omega/s$, because $\omega(s)/s$ is the integral of the gyro's rate, the tilt we'd get from the gyro alone:
+Then divide by $\tau s + 1$. The gyro's term is $\tau\omega/(\tau s + 1)$, and to see what happens to its angle we write $\tau\omega$ as $\tau s \cdot \omega/s$. So
+
+$$H_g(s) = \frac{\tau s}{\tau s + 1}$$
+:::
+
+Put both parts side by side:
 
 $$\hat\theta(s) = \frac{\tau s}{\tau s + 1}\cdot\frac{\omega(s)}{s} \;+\; \frac{1}{\tau s + 1}\cdot\theta_{\text{acc}}(s)$$
 
@@ -146,7 +232,7 @@ A complementary filter runs at 100 Hz with $\beta = 0.98$. The accelerometer's t
 
 ---
 
-With $T = 0.01\,\text{s}$ the time constant is $\tau \approx T/(1-\beta) = 0.01/0.02 = 0.5\,\text{s}$, the same half second as the low-pass filter.
+The filter is two pieces we've already looked at, so take them one at a time: what it does to the accelerometer is a low-pass filter, and what it does to the gyro's bias is a balance between what comes in and what's corrected. With $T = 0.01\,\text{s}$ the time constant is $\tau \approx T/(1-\beta) = 0.01/0.02 = 0.5\,\text{s}$, the same half second as the low-pass filter.
 
 The accelerometer enters only through the correction, with weight $1-\beta = 0.02$ each step. That's the low-pass filter with $\alpha = 0.02$, so its noise is cut the same way, to about $2^\circ \times \sqrt{0.02/1.98} \approx 0.2^\circ$.
 
@@ -187,6 +273,126 @@ solution: |
   The error is, very nearly, the bias times the filter's time constant, $T/(1-\beta)$. A longer time constant trusts the gyro for longer, so its bias has more time to do damage.
 ```
 
+```problem
+id: how-long-to-trust-the-gyro
+level: 3
+params:
+  s: {choice: [1, 1.5, 2, 3]}
+  fs: {choice: [100, 200]}
+  b: {choice: [0.02, 0.03, 0.05, 0.1]}
+  fr: {choice: [0.5, 0.6, 0.7]}
+derived:
+  T: 1 / fs
+  cube: s^2 * T / (4 * b^2)
+  tau: cbrt(cube)
+  eb: b * tau
+  en: s * sqrt(T / (2 * tau))
+  E: sqrt(eb^2 + en^2)
+  Er: sig(fr * E, 2)
+  ratio: Er / E
+  bn: b * ratio^3
+  times: b / bn
+prompt: |
+  In a complementary filter a long time constant trusts the gyro and a short one trusts the accelerometer. You're to pick the best one for a test stand. The accelerometer's tilt has noise of standard deviation $\sigma$ on each sample, the samples come every $T$ seconds, and after calibration the gyro still has a bias whose typical size is $b$.
+steps:
+  - ask: |
+      The accelerometer's noise goes through the filter as through a low-pass with $\alpha = T/\tau$. Write the standard deviation of what's left of it. $T$ is so much shorter than $\tau$ that you can drop it where the two are added or subtracted.
+    lhs: \sigma_\theta
+    answer: s * sqrt(T / (2 * tau))
+    vars: {s: [1, 3], T: [0.005, 0.02], tau: [0.5, 5]}
+    symbols: {s: \sigma, tau: \tau}
+    catch:
+      - {answer: s * sqrt(T / (2 * tau - T)), say: "That's right before the approximation. Now drop T beside 2τ, and the next step gets much easier."}
+      - {answer: s^2 * T / (2 * tau), say: "That's the variance."}
+      - {answer: s * sqrt(T / tau), say: "Look at the variance of a low-pass filter again. There's a 2 in it."}
+    solution: |
+      The low-pass filter leaves a variance of $\alpha\sigma^2/(2 - \alpha)$, and with $\alpha = T/\tau$ much smaller than 2 that's $\sigma^2 T/2\tau$. So
+
+      $$\sigma_\theta = \sigma\sqrt{\frac{T}{2\tau}}$$
+  - ask: |
+      The bias leaves an error of $b\tau$, and the two errors are independent, so their squares add. Which time constant makes the total smallest?
+    lhs: \tau
+    answer: (s^2 * T / (4 * b^2))^(1/3)
+    vars: {s: [1, 3], T: [0.005, 0.02], b: [0.02, 0.2]}
+    symbols: {s: \sigma}
+    catch:
+      - {answer: (s^2 * T / (2 * b^2))^(1/3), say: "That makes the two errors equal, which isn't quite the same as making the sum of their squares smallest. Differentiate the sum."}
+      - {answer: s^2 * T / (4 * b^2), say: "That's the cube of it."}
+    hints:
+      - Write the sum of the squares as a function of $\tau$ and set its slope to zero.
+    solution: |
+      The total is $E^2 = b^2\tau^2 + \sigma^2T/2\tau$. The first part grows with $\tau$ and the second falls, so there's a lowest point between them ([optimization](lesson:optimization)). Set the slope to zero:
+
+      $$2b^2\tau - \frac{\sigma^2 T}{2\tau^2} = 0 \qquad\Longrightarrow\qquad \tau^3 = \frac{\sigma^2 T}{4b^2}, \qquad \tau = \left(\frac{\sigma^2 T}{4b^2}\right)^{1/3}$$
+  - ask: |
+      The stand's accelerometer has $\sigma = {{s}}^\circ$, the loop runs at ${{fs}}\,\text{Hz}$, and the bias left over is $b = {{b}}^\circ/\text{s}$. What total error do you get with the best time constant?
+    answer: E
+    unit: °
+    tolerance: 0.03
+    solution: |
+      The best time constant is
+
+      $$\tau = \left(\frac{ {{s}}^2 \times {{T}} }{4 \times {{b}}^2}\right)^{1/3} \approx {{tau}}\,\text{s}$$
+
+      The bias then costs $b\tau = {{b}} \times {{tau}} \approx {{eb:3}}^\circ$ and the noise ${{s}} \times \sqrt{ {{T}}/(2 \times {{tau}})} \approx {{en:3}}^\circ$. Together that's $E = \sqrt{ {{eb:3}}^2 + {{en:3}}^2 } \approx {{E:3}}^\circ$.
+  - ask: |
+      The requirement is ${{Er}}^\circ$, and the only thing you can improve is the gyro's calibration. How small does the leftover bias have to be, if you choose the time constant again to suit it?
+    answer: bn
+    unit: °/s
+    tolerance: 0.06
+    hints:
+      - How does the smallest total error depend on $b$, once $\tau$ has been chosen for it?
+    solution: |
+      At the best $\tau$ the noise part of $E^2$ is exactly twice the bias part, so $E = \sqrt3\,b\tau$. And $\tau$ goes as $b^{-2/3}$, so $E$ goes as $b \times b^{-2/3} = b^{1/3}$, a cube root. To bring the error down by a factor of ${{Er}}/{{E:3}} \approx {{ratio:3}}$, the bias has to come down by the cube of that:
+
+      $$b = {{b}} \times {{ratio:3}}^3 \approx {{bn:3}}^\circ/\text{s}$$
+
+      That's a calibration about {{times:2}} times better, for a modest gain in the angle. Before I promised that, I'd ask what a quieter accelerometer costs.
+```
+
+```problem
+id: towed-to-the-pad
+level: 3
+params:
+  ac: {range: [0.3, 0.7], step: 0.05}
+  t: {range: [3, 8], step: 1}
+  beta: {choice: [0.99, 0.995, 0.998]}
+  fs: {choice: [50, 100]}
+  lim: {choice: [1.5, 2, 2.5]}
+derived:
+  T: 1 / fs
+  tau: T / (1 - beta)
+  peak: atand(ac / 9.81)
+  frac: 1 - exp(-t / tau)
+  est: peak * frac
+  margin: lim - est
+require: [frac > 0.3, frac < 0.97, abs(margin) > 0.2]
+prompt: |
+  A small test vehicle is towed out to its pad, standing upright on a flat cart. Its flight computer is already awake, and it estimates tilt with a complementary filter at ${{fs}}\,\text{Hz}$ with $\beta = {{beta}}$. If the estimate ever says more than ${{lim}}^\circ$, an alarm stops the tow.
+
+  The road is level and smooth, the vehicle doesn't lean at all, and its gyro has been calibrated and reads zero. The tractor pulls away gently, at a steady ${{ac}}\,\text{m/s}^2$ for ${{t}}\,\text{s}$, and then rolls along at constant speed.
+
+  How far below the alarm does the largest tilt estimate stay, in degrees? Make it negative if the alarm goes off. Take $g = 9.81\,\text{m/s}^2$.
+answer: margin
+unit: °
+abs: 0.08
+hints:
+  - What does an accelerometer on the cart read while the cart is speeding up, and which way does it think "down" is?
+  - The estimate is drawn toward that wrong angle with the filter's time constant. How far does it get before the pull stops?
+solution: |
+  Nothing leans, but one of the two sensors will say that it does. An accelerometer feels specific force ([sensors](lesson:sensors)): $9.81\,\text{m/s}^2$ upward from the cart holding it up and ${{ac}}\,\text{m/s}^2$ forward from the cart pushing it along. From those it works out a tilt of
+
+  $$\theta_{\text{acc}} = \arctan\frac{ {{ac}} }{9.81} \approx {{peak}}^\circ$$
+
+  The gyro, correctly, says that nothing is turning. So the estimate starts at zero and is drawn toward ${{peak}}^\circ$ as a first-order lag, with time constant $\tau \approx T/(1-\beta) = {{T}}/(1 - {{beta}}) = {{tau}}\,\text{s}$. The pull lasts ${{t}}\,\text{s}$, and by the end of it the estimate has reached
+
+  $$\hat\theta = {{peak}} \times \left(1 - e^{-{{t}}/{{tau}} }\right) \approx {{est:.2f}}^\circ$$
+
+  After that the accelerometer tells the truth again and the estimate sinks back, so this is the largest it gets. The margin is ${{lim}} - {{est:.2f}} = {{margin:.2f}}^\circ$.
+
+  If that's negative the alarm goes off with the vehicle bolt upright. A longer time constant would ride through the pull, and the price of it is more error from whatever bias the gyro has.
+```
+
 ## The best possible blend
 
 So far $\beta$ has been a number we picked because it's typical. Is there a best one? To find out, strip the problem to its smallest version. We have two independent, unbiased estimates of the same quantity: $x_1$, with variance $\sigma_1^2$, which will be our prediction, and $x_2$, with variance $\sigma_2^2$, which will be the measurement. We blend them by starting at $x_1$ and moving a fraction $K$ of the way toward $x_2$:
@@ -196,7 +402,21 @@ $$\hat x = x_1 + K\,(x_2 - x_1) = (1-K)\,x_1 + K\,x_2$$
 That's the complementary filter's correction with $K$ in place of $1-\beta$. It's also the two-sensor average from [probability and noise](lesson:probability-noise), with the weight on the second estimate, and I'll do it again because everything that follows is built on it.
 
 :::think
-Write the variance of $\hat x$ as a function of $K$, then choose $K$ to make it as small as possible. What is that smallest variance?
+Write the variance of $\hat x$ as a function of $K$, then choose $K$ to make it as small as possible.
+
+```formula
+lhs: K
+answer: s1^2 / (s1^2 + s2^2)
+vars: [s1, s2]
+symbols: {s1: \sigma_1, s2: \sigma_2}
+catch:
+  - answer: s2^2 / (s1^2 + s2^2)
+    say: That's the weight on the first estimate. K is how far we move toward the second.
+  - answer: s1 / (s1 + s2)
+    say: The right one counts for more, but a weight comes out of the variance squared. Differentiate and see.
+```
+
+And how large is the variance then?
 
 ---
 
@@ -231,7 +451,13 @@ type: expression
 level: 1
 vars: {s1: [0.5, 5], s2: [0.5, 5]}
 prompt: |
-  Two independent, unbiased estimates of the same quantity have standard deviations `s1` and `s2`. Write the variance of their optimal (minimum-variance) blend.
+  Two independent, unbiased estimates of the same quantity have standard deviations $\sigma_1$ and $\sigma_2$. Write the variance of their optimal (minimum-variance) blend.
+lhs: \sigma^2
+symbols: {s1: \sigma_1, s2: \sigma_2}
+catch:
+  - {answer: 1 / s1^2 + 1 / s2^2, say: "That's the precision, one over what's asked for."}
+  - {answer: s1 * s2 / sqrt(s1^2 + s2^2), say: "That's the standard deviation. The question asks for the variance."}
+  - {answer: (s1^2 + s2^2) / 4, say: "That's the plain average, with equal weights. The best blend trusts the better estimate more."}
 answer: s1^2 * s2^2 / (s1^2 + s2^2)
 answerTex: \frac{\sigma_1^2\sigma_2^2}{\sigma_1^2 + \sigma_2^2}
 solution: |
@@ -283,6 +509,54 @@ Watch the gain column. Every measurement makes the filter surer of itself, so it
 :::
 
 ```problem
+id: altimeter-comes-back
+level: 2
+params:
+  sr: {choice: [1.5, 2, 2.5, 3]}
+  Q: {choice: [0.02, 0.04, 0.05, 0.08]}
+  N: {range: [20, 60], step: 5}
+  x: {range: [30, 80], step: 1}
+  dz: {range: [2, 6], step: 0.5}
+  sg: {choice: [-1, 1]}
+derived:
+  R: sr^2
+  Pm: (Q + sqrt(Q^2 + 4 * Q * R)) / 2
+  Pa: Pm - Q
+  N1: N + 1
+  Pn: Pa + N1 * Q
+  K: Pn / (Pn + R)
+  Ks: Pm / (Pm + R)
+  z: x + sg * dz
+  d: z - x
+  move: K * d
+prompt: |
+  This one is half done, and you finish it.
+
+  A hovering vehicle estimates its altitude with a one-dimensional Kalman filter. The model says that it stays where it is, with process noise $Q = {{Q}}\,\text{m}^2$ per tick, and each tick brings one reading from an altimeter whose noise has a standard deviation of ${{sr:.1f}}\,\text{m}$. Then the engine kicks up dust and ${{N}}$ readings in a row are lost. The next one gets through. It says ${{z}}\,\text{m}$, and the filter was predicting ${{x}}\,\text{m}$.
+
+  **First,** the filter had settled long before the dust, and after each update its variance was $P = {{Pa}}\,\text{m}^2$.
+
+  **Second,** while there was nothing to blend with, only the predictions ran, one for each lost reading and one more before the reading that got through. Each added $Q$:
+
+  $$P^- = {{Pa}} + {{N1}} \times {{Q}} = {{Pn}}\,\text{m}^2$$
+
+  **Third,** use that reading. By how many meters does the estimate move? Make it negative if it moves down.
+answer: move
+unit: m
+tolerance: 0.03
+hints:
+  - You need the gain, which compares two variances. Have you been given both as variances?
+solution: |
+  The gain weighs the prediction's variance against the sensor's. The altimeter was given by its standard deviation, so $R = {{sr:.1f}}^2 = {{R}}\,\text{m}^2$, and
+
+  $$K = \frac{P^-}{P^- + R} = \frac{ {{Pn}} }{ {{Pn}} + {{R}} } \approx {{K}}$$
+
+  The reading is ${{z}} - {{x}} = {{d}}\,\text{m}$ away from the prediction, so the estimate moves by ${{K}} \times ({{d}}) \approx {{move:3}}\,\text{m}$.
+
+  Before the dust, a reading like that would have moved it by a fraction of only ${{Ks:2}}$. Nobody told the filter that it had been blind. It worked that out from its own variance, and it trusts the altimeter more until it's sure of itself again.
+```
+
+```problem
 id: kalman-one-step
 level: 2
 params:
@@ -325,6 +599,24 @@ In that example the gain was still falling after three steps. Does it go all the
 
 $$P^- = \frac{P^-R}{P^- + R} + Q$$
 
+:::think
+Solve that for $P^-$, the variance the prediction settles to.
+
+```formula
+lhs: P^-
+answer: (Q + sqrt(Q^2 + 4 * Q * R)) / 2
+vars: [Q, R]
+catch:
+  - answer: (Q - sqrt(Q^2 + 4 * Q * R)) / 2
+    say: That's a root of the equation, but look at its sign. Can a variance be that?
+  - answer: sqrt(Q * R)
+    say: That's close when Q is much smaller than R. There's a term with Q times the unknown that you've lost.
+  - answer: Q + sqrt(Q^2 + 4 * Q * R)
+    say: The quadratic formula divides by something at the end.
+```
+
+---
+
 Multiply both sides by $P^- + R$ to clear the fraction:
 
 $$(P^-)^2 + P^-R = P^-R + Q\,P^- + QR$$
@@ -332,6 +624,7 @@ $$(P^-)^2 + P^-R = P^-R + Q\,P^- + QR$$
 The $P^-R$ on each side cancels, and what's left is a quadratic, $(P^-)^2 - Q\,P^- - QR = 0$. A variance can't be negative, so we take the positive root:
 
 $$P^- = \tfrac12\left(Q + \sqrt{Q^2 + 4QR}\right)$$
+:::
 
 For the example, $Q = 0.1$ and $R = 4$, so $\sqrt{0.01 + 1.6} = 1.269$ and $P^- = \tfrac12(0.1 + 1.269) = 0.684$. The gain settles at
 
@@ -372,6 +665,91 @@ solution: |
   $$K = \frac{P^-}{P^- + R} = \frac{ {{Pm}} }{ {{Pm}} + {{R}} } \approx {{K:3}}$$
 
   The equivalent complementary filter has $\beta = 1 - K \approx {{beta:3}}$. The gain depends only on the ratio $Q/R$, which compares how fast the world changes with how poor the sensor is.
+```
+
+```problem
+id: what-was-it-told
+level: 3
+cases:
+  - {f: 0.25, verdict: "So the filter thinks the altimeter is much better than it is, and the estimate jumps after every noisy reading. Give it the scatter that was measured and it will calm down."}
+  - {f: 0.4, verdict: "So the filter thinks the altimeter is better than it is, and it lets too much of the noise through. Give it the scatter that was measured and it will calm down."}
+  - {f: 2.5, verdict: "So the filter thinks the altimeter is worse than it is, and it's slow to believe a real change. Give it the scatter that was measured and it will wake up."}
+  - {f: 4, verdict: "So the filter thinks the altimeter is much worse than it is, and it will lag a long way behind any real climb. Give it the scatter that was measured and it will wake up."}
+params:
+  s: {range: [0.6, 2], step: 0.2}
+  Q: {choice: [0.01, 0.02, 0.04, 0.05]}
+  p: {range: [10, 14], step: 0.1}
+  dz: {range: [1.5, 3], step: 0.1}
+  sg: {choice: [-1, 1]}
+derived:
+  st: f * s
+  R: st^2
+  Pm0: (Q + sqrt(Q^2 + 4 * Q * R)) / 2
+  K0: Pm0 / (Pm0 + R)
+  z: p + sg * dz
+  u: round(p + K0 * sg * dz, 3)
+  up: u - p
+  zp: z - p
+  K: up / zp
+  Pm: Q / K
+  Rt: Pm * (1 - K) / K
+  told: sqrt(Rt)
+require: [K0 > 0.04, K0 < 0.8, dz < 3.2 * s]
+prompt: |
+  A one-dimensional Kalman filter estimates altitude from an altimeter, with a model that says the vehicle stays where it is. Nobody likes how it behaves in flight, and you've been asked why. You have a recording made on the pad, long after the filter was switched on. The raw altimeter readings in it scatter with a standard deviation of ${{s:.1f}}\,\text{m}$. One tick of the filter reads
+
+  | Predicted | Altimeter | Updated |
+  |:--:|:--:|:--:|
+  | ${{p:.3f}}\,\text{m}$ | ${{z:.3f}}\,\text{m}$ | ${{u:.3f}}\,\text{m}$ |
+
+  The process noise in the code is $Q = {{Q}}\,\text{m}^2$ per tick, and everybody agrees that it's about right. The measurement noise was typed in by hand, and nobody remembers the value.
+
+  What standard deviation does the filter believe the altimeter has?
+answer: told
+unit: m
+tolerance: 0.03
+hints:
+  - How far did the estimate move, out of how far it could have moved?
+  - The filter has settled. In one tick the prediction adds $Q$ to the variance, so what does the update take away?
+solution: |
+  The one thing the log shows directly is the gain. The altimeter was ${{zp:.3f}}\,\text{m}$ from the prediction and the estimate moved ${{up:.3f}}\,\text{m}$, so
+
+  $$K = \frac{ {{up:.3f}} }{ {{zp:.3f}} } \approx {{K}}$$
+
+  The filter was switched on long ago, so its variance goes around the same loop on every tick. The update takes away $K P^-$ and the prediction puts back $Q$, and the two have to be equal:
+
+  $$P^- = \frac{Q}{K} = \frac{ {{Q}} }{ {{K}} } \approx {{Pm}}\,\text{m}^2$$
+
+  Now turn $K = P^-/(P^- + R)$ around for the noise it was given:
+
+  $$R = P^-\,\frac{1 - K}{K} = {{Pm}} \times \frac{1 - {{K}} }{ {{K}} } \approx {{Rt}}\,\text{m}^2$$
+
+  That's a standard deviation of $\sqrt{ {{Rt}} } \approx {{told:3}}\,\text{m}$, and the readings really scatter by ${{s:.1f}}\,\text{m}$. {{verdict}}
+```
+
+```problem
+id: just-freeze-the-gain
+type: self
+level: 3
+prompt: |
+  The filter of this lesson's example runs at $10\,\text{Hz}$ with $Q = 0.1\,\text{deg}^2$ and $R = 4\,\text{deg}^2$, and its gain settles at 0.146.
+
+  A colleague writes: "It always ends up at 0.146, so let's put 0.146 in the code from the start and delete the variance arithmetic. It's the same filter."
+
+  At switch-on the tilt is known only to about $10^\circ$ (one standard deviation), and now and then the accelerometer's data drop out for five seconds. Write the reply you'd send. Say where your colleague is right, what goes wrong with a number for it, and what you'd put in the code.
+rubric:
+  - Right once the filter has settled, since a settled Kalman filter with constant $Q$ and $R$ is a complementary filter with a fixed gain
+  - "At switch-on the fixed gain leaves 85% of the error after each reading, so 10° takes about 15 readings (1.5 s) to fall to 1°, while the real filter starts with a gain of about 0.96"
+  - After a dropout the variance has grown by about 50 × 0.1 = 5 deg², and the right gain is about 0.6, not 0.146
+  - Makes a recommendation that deals with start-up and dropouts, such as keeping the variance arithmetic (a few operations a tick), or freezing the gain only with a proper start-up and a dropout rule
+solution: |
+  You're right about a filter that has settled. With $Q$ and $R$ constant the gain stops changing, and then it is a complementary filter with $1 - \beta = 0.146$.
+
+  It's a different filter at the start. With $10^\circ$ of doubt, $P$ begins at $100\,\text{deg}^2$ and the first gain is $100.1/104.1 \approx 0.96$, so one reading brings the estimate to within about the sensor's own $2^\circ$. A gain fixed at 0.146 leaves 0.854 of the error behind each time. From $10^\circ$ down to $1^\circ$ is a factor of 10, and $0.854^{15}$ is about 0.09, so it takes 15 readings, a second and a half.
+
+  The same thing happens after a dropout. Five seconds without data is 50 predictions, which add $5\,\text{deg}^2$ to a variance that had settled at about $0.6$. The gain ought to be about $5.7/(5.7 + 4) \approx 0.59$ for the next reading, four times what's in the code.
+
+  I'd keep the variance. It's one addition, one division and a couple of multiplications a tick. If we really can't afford that, then I'd start from an average of the accelerometer over the first second, and do it again after any dropout, before the fixed gain takes over.
 ```
 
 :::recap

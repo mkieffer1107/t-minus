@@ -68,7 +68,7 @@ Explanation, a :::think block, a worked :::example, a figure, then the problems 
 :::
 ```
 
-Frontmatter fields: `id`, `title`, `summary` (one sentence), `minutes`, `prereqs`, `exercises`, `objectives`, `terms`, `notes`, and optionally `kind: lab | project` and `tier: deep` (optional enrichment, not needed to finish the course). Stubs already contain all of these — **keep `id`, `prereqs` and `terms` as given** unless you have a strong reason; other lessons depend on them. You may add terms and refine objectives, summary and minutes.
+Frontmatter fields: `id`, `title`, `summary` (one sentence), `minutes`, `prereqs`, `exercises`, `objectives`, `terms`, `notes`, and optionally `kind: lab | project` and `tier: deep` (optional enrichment, not needed to finish the course). Every lesson also lists `practice`: up to seven of its problem ids, served in that order in place of the automatic pick (the rest still come up in reviews and free practice). A half-done problem comes first and the help fades. What the list should hold is in `docs/practice/BRIEF.md`. Stubs already contain all of these — **keep `id`, `prereqs` and `terms` as given** unless you have a strong reason; other lessons depend on them. You may add terms and refine objectives, summary and minutes.
 
 **Shape of a good lesson**
 
@@ -393,15 +393,49 @@ solution: |
 
 Every attempt gets new numbers, so a learner can retry a skill without memorising an answer. **No authored problem is multiple choice, by design.** (The only multiple choice in the course is the vocabulary questions of the Practice page, which are made from the glossary and are not authored.)
 
-### Three types
+### Four types
 
 | `type` | Learner does | You provide |
 |---|---|---|
 | `numeric` (default when `answer` is given) | types a number *or an expression* such as `3413*ln(6.66)` | `answer` (expression), `unit`, optional `tolerance` (relative, default `0.02`) or `abs` |
 | `expression` | types a formula, e.g. `sqrt(2*g*h)`; checked numerically at random points | `answer` (expression in the symbols), `vars` (the allowed symbols with sampling ranges), optional `answerTex` |
+| `steps` | derives a formula and then uses it: two or more parts, each checked, each opening when the one before is settled | `steps`: a list of `{ask, answer, solution, …}`, see below |
 | `self` | writes a short answer, then compares with a model answer and rates themselves | `solution` (the model answer), `rubric` (2–4 key points) |
 
 Use `numeric` for most problems, `expression` when the *form* of the result is the point (derivations, scaling laws), and `self` for explanations, estimates and design judgement. A good lesson has at least one `self` problem and, where it fits, one `expression` problem.
+
+### Deriving: `steps`, `formula` and the equation field
+
+Formulas are written in an equation field, where `/` makes a fraction and `^` an exponent. Three optional keys help it, on `expression` problems, on the parts of `steps`, and in a `formula` block:
+
+- `symbols: {ve: v_e, dv: \Delta v}` draws a name the way the lesson does
+- `lhs: \Delta v` sets "Δv =" before the field
+- `catch: [{answer: ve * ln(mf / m0), say: "The minus sign went missing."}]` answers a mistake you can foresee with a word about it. `say` is plain text.
+
+**A problem in steps** has `params`, `cases`, `derived` and `prompt` like any other, and its parts share the numbers. A part has `ask`, `answer`, `solution`, and what its kind needs (`vars` makes it a formula; `unit`, `tolerance`; `hints`). A missed part shows its solution and the next one opens anyway, so write each `ask` so that it can start from the right result. The usual shape is a formula, then its numbers, then a decision or a "what if" that the formula answers. See `climb-against-gravity` in the exemplar.
+
+**In the text**, don't hand over a result the reader could reach. Set the step up, and put a `formula` block in the question of a `:::think`. The reader enters the result and has it checked, as often as they like, and nothing is scored:
+
+````markdown
+:::think
+Do the integral on the right and tidy it until there's one logarithm left.
+
+```formula
+lhs: \Delta v
+answer: ve * ln(m0 / mf)
+vars: [ve, m0, mf]
+symbols: {ve: v_e, mf: m_f}
+```
+
+---
+
+The integral of $1/m$ is $\ln m$, …
+:::
+````
+
+`vars` and `catch` work as they do in an `expression` problem, ranges included.
+
+On a first reading the section stops there, and goes on once the reader has the result or asks to see it, so the lines after it may use the result freely. Someone who came by a link, chose to show the whole lesson, or has read the section before sees all of it. Ask for a step that takes a minute or two with a pencil, and keep the count low: it's the results the lesson is about that are worth deriving, not every line of algebra.
 
 ### Fields
 
@@ -411,7 +445,7 @@ Use `numeric` for most problems, `expression` when the *form* of the result is t
 | `level` | 1, 2 or 3 (default 1). Include at least one level 1 and one level ≥ 2 per lesson. |
 | `quick: true` | also show this problem inline, right where it is defined, as a quick check |
 | `params` | name → `{range: [lo, hi], step: s}` · `{int: [lo, hi]}` · `{log: [lo, hi], sig: 2}` (log-uniform, rounded) · `{choice: [a, b, c]}` · a fixed number |
-| `cases` | a list of rows; one row is picked and its keys become variables. Use for scenario data: `- {body: Mars, g: 3.71, R: 3390}`. Text values can be used in prompts. |
+| `cases` | a list of rows; one row is picked and its keys become variables. Use for scenario data: `- {body: Mars, g: 3.71, R: 3390}`. Text values can be used in prompts, hints, solutions and rubrics, and may hold formulas between dollar signs (`"the gain $K_p$"`; in double quotes YAML wants each backslash doubled). No other markup works in a value. |
 | `derived` | name → expression, evaluated top to bottom |
 | `require` | constraint expression(s); parameters are re-drawn until all hold, e.g. `require: m0 > mf` |
 | `prompt` | Markdown. Or `prompts:` — a list of alternative wordings; one is picked at random. Reword at least your level-1 problems this way. |

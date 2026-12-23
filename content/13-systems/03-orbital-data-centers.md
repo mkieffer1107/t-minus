@@ -2,7 +2,7 @@
 id: orbital-data-centers
 title: "Data Centers in Orbit: A Systems Study"
 summary: Whether computing in orbit can compete with computing on the ground, worked out from the solar array, the radiator, the mass to launch and the cost per kilowatt-year.
-minutes: 40
+minutes: 105
 prereqs:
   - radiators-heat-rejection
   - space-power
@@ -11,11 +11,20 @@ prereqs:
 exercises:
   - radiators-heat-rejection
   - space-power
+  - first-order-odes
 objectives:
-  - Size the solar array and radiator for a given compute power
+  - Size the solar array and radiator for a given compute power, and check somebody else's sizes
   - Estimate the mass and number of launches required from specific power and areal density
-  - Identify the dominant engineering risks, among them heat rejection, radiation, maintenance and data links
+  - Put numbers on the main engineering risks, which are heat rejection, radiation, maintenance and data links
   - Build and criticize a first-order cost comparison with a terrestrial data center
+practice:
+  - what-it-can-really-run
+  - fill-the-rocket
+  - run-it-hotter
+  - bring-the-data-home
+  - nobody-to-fix-it
+  - how-often-to-save
+  - critique-the-pitch
 terms:
   - dawn-dusk-orbit
   - power-usage-effectiveness
@@ -143,12 +152,70 @@ solution: |
 ```
 
 ```problem
+id: what-it-can-really-run
+level: 2
+cases:
+  - {fa: 1.12, fr: 0.8}
+  - {fa: 1.08, fr: 0.86}
+  - {fa: 0.82, fr: 1.12}
+  - {fa: 1.1, fr: 1.14}
+  - {fa: 0.88, fr: 1.05}
+params:
+  Pc: {range: [80, 200], step: 10}
+  j: {range: [0.97, 1.03], step: 0.01}
+  T: {range: [305, 335], step: 5}
+derived:
+  Aarr: round(1.1 * Pc * 1000 / 326.64 * fa * j)
+  q: 1.8 * 5.67e-8 * (T^4 - 200^4)
+  Arad: round(1.1 * Pc * 1000 / q * fr / j)
+  Pa: 326.64 * Aarr / 1000
+  La: Pa / 1.1
+  Pr: q * Arad / 1000
+  Lr: Pr / 1.1
+  L: min(La, Lr)
+  gap: Pc - L
+  short: max(0, gap)
+require: abs(gap) > 4
+prompt: |
+  This one is half done, and you finish it.
+
+  A company offers a satellite that will run ${{Pc}}\,\text{kW}$ of computers in constant sunlight. Its data sheet gives an array of ${{Aarr}}\,\text{m}^2$ with $30\%$ cells, and a radiator panel of ${{Arad}}\,\text{m}^2$ that radiates from both faces with $\varepsilon = 0.9$. The coolant can hold the panel at ${{T}}\,\text{K}$ and no hotter, or the chips would cook. You've been asked to check the claim. Use this lesson's figures for the rest: a loss factor of $0.8$ on the array, a sink at $200\,\text{K}$, and $10\%$ on top of the computers' power for everything else on board.
+
+  **First,** a square meter of array delivers $1{,}361 \times 0.30 \times 0.8 = 326.6\,\text{W}$, so the whole array makes ${{Pa:4}}\,\text{kW}$.
+
+  **Second,** the other $10\%$ comes out of that too, so the array can run ${{Pa:4}}/1.1 \approx {{La:4}}\,\text{kW}$ of computers.
+
+  **Third,** find out what the radiator has to say about it. How many kilowatts short of the claim is the satellite? Answer 0 if it can do what the company says.
+answer: short
+unit: kW
+abs: 1.2
+hints:
+  - How many watts does the panel get rid of at its hottest, and where do all those watts come from?
+  - Every electrical watt on board ends up as heat, the computers' and the rest.
+solution: |
+  A square meter of panel at ${{T}}\,\text{K}$ gets rid of, from its two faces,
+
+  $$2 \times 0.9 \times 5.67\times10^{-8} \times \big({{T}}^4 - 200^4\big) \approx {{q:4}}\,\text{W}$$
+
+  so the whole radiator can reject ${{Pr:4}}\,\text{kW}$. All the electricity on board ends up as heat, the extra $10\%$ included, so that's enough for ${{Pr:4}}/1.1 \approx {{Lr:4}}\,\text{kW}$ of computers.
+
+  The satellite can run whatever the weaker of the two allows, ${{L:4}}\,\text{kW}$, and that falls short of ${{Pc}}\,\text{kW}$ by ${{short:3}}\,\text{kW}$ (zero, if it's more than the company claims).
+
+  If it falls short, I'd write back and ask which panel temperature they used.
+```
+
+```problem
 id: area-ratio
 type: expression
 level: 2
 vars: {eta: [0.15, 0.4], T: [280, 400]}
+symbols: {eta: \eta}
+lhs: "\\frac{A_\\text{rad}}{A_\\text{arr}}"
+catch:
+  - {answer: 2 * 0.9 * 5.670e-8 * T^4 / (1361 * eta * 0.8), say: "That's the array's area over the radiator's. It's the other way up that's wanted."}
+  - {answer: 1361 * eta * 0.8 / (0.9 * 5.670e-8 * T^4), say: "How many faces does the panel radiate from?"}
 prompt: |
-  All of the array's electrical output ends up as heat in the radiator. The array faces the Sun at 1 AU (use $S = 1{,}361$), has a loss factor of $0.8$ and cells of efficiency `eta`. The radiator is two-sided, with $\varepsilon = 0.9$, runs at temperature `T` and faces deep space, so you can neglect the sink. Write the ratio of the radiator's area to the array's area. (Use $\sigma = 5.67\times10^{-8}$ as a number.)
+  All of the array's electrical output ends up as heat in the radiator. The array faces the Sun at 1 AU (use $S = 1{,}361$), has a loss factor of $0.8$ and cells of efficiency $\eta$. The radiator is two-sided, with $\varepsilon = 0.9$, runs at temperature $T$ and faces deep space, so you can neglect the sink. Write the ratio of the radiator's area to the array's area, with $\sigma = 5.67\times10^{-8}$ as a number.
 answer: 1361 * eta * 0.8 / (2 * 0.9 * 5.670e-8 * T^4)
 answerTex: \frac{S\,\eta\,k}{2\varepsilon\sigma T^4}
 solution: |
@@ -188,6 +255,32 @@ Below about 66° this orbit clips the shadow on every revolution, and the lower 
 :::
 
 And $\beta$ does fall that low. The Sun drifts north and south of the equator with the seasons, $\beta$ drifts with it, and near one of the solstices it gets down to roughly 58–60°. So a low dawn–dusk orbit still clips the shadow for a few months around that solstice, as in the β = 60° view of the drawing, and with no battery the computers have to be turned down each time. Staying in sunlight all year means flying higher, where the radiation is worse.
+
+:::think
+How much higher? Say that $\beta$ never falls below some smallest value $\beta_{\min}$ all year. Find the lowest altitude $z$, above the ground, at which a circular orbit never meets the shadow.
+
+```formula
+lhs: z
+answer: R / sin(b) - R
+vars: [R, b]
+symbols: {b: "\\beta_{\\min}"}
+catch:
+  - answer: R / sin(b)
+    say: That's measured from the Earth's center.
+  - answer: R * sin(b)
+    say: That's below the ground. Which side of the triangle is r?
+  - answer: R / cos(b) - R
+    say: Check it with the Sun at 90° to the orbit. Any orbit would do then, however low.
+```
+
+---
+
+The end of the orbit just touches the shadow when $r\sin\beta = R$, and the worst day of the year is the one with the smallest $\beta$. So the orbit needs $r = R/\sin\beta_{\min}$, and taking off the Earth's own radius,
+
+$$z = R\left(\frac{1}{\sin\beta_{\min}} - 1\right)$$
+
+For $58^\circ$ that's $6{,}371 \times (1/0.848 - 1) \approx 1{,}140\,\text{km}$. The true figure is higher still, near 1,400 km. To stay Sun-synchronous, a higher orbit has to be tilted a little more, and that takes another two or three degrees off its smallest $\beta$.
+:::
 
 ```problem
 id: eclipse-free-altitude
@@ -229,7 +322,7 @@ Estimate the satellite mass for $P_c = 1\,\text{MW}$, using:
 
 ---
 
-Take the three big items one at a time. The array has to supply $P_e = 1.1\,\text{MW}$, and every 100 W of that costs a kilogram:
+We know what each part has to handle, in watts or in square meters, and each rating says what one kilogram or one square meter comes to. So every mass is a single step from there. Take the three big items one at a time. The array has to supply $P_e = 1.1\,\text{MW}$, and every 100 W of that costs a kilogram:
 
 $$m_\text{arr} = \frac{1.1\times10^6\,\text{W}}{100\,\text{W/kg}} = 11{,}000\,\text{kg} = 11.0\,\text{t}$$
 
@@ -243,6 +336,60 @@ How did your guess do? At this temperature the radiator is the lightest of the t
 :::
 
 That leans on the 5 kg/m² I assumed for the radiator, and real fluid-loop radiators can be several times heavier. At three times the areal density the same 1,210 m² of panel weighs 18 t, and now it's the heaviest thing on board. A colder panel pushes the same way: at 290 K it needs 1,970 m², close to 10 t even at 5 kg/m². So whether the radiator is a small part of the mass or the biggest comes down to two numbers we've had to assume, its areal density and its temperature.
+
+```problem
+id: fill-the-rocket
+level: 2
+params:
+  X: {range: [10, 60], step: 5}
+  M: {choice: [17.5, 60, 100]}
+  F: {range: [1.5, 4], step: 0.5}
+  al: {choice: [60, 80, 100, 120]}
+  rho: {choice: [4, 6, 8, 12]}
+  T: {choice: [300, 310, 320, 330]}
+  cw: {choice: [60, 80, 100]}
+derived:
+  q: 1.8 * 5.67e-8 * (T^4 - 200^4)
+  marr: 1.1e6 / al / 1000
+  Arad: 1.1e6 / q
+  mrad: Arad * rho / 1000
+  mc: 1e6 / cw / 1000
+  sum: marr + mrad + mc
+  per: 1.15 * sum
+  room: M - F
+  one: room / per
+  nx: X / one
+  n: ceil(nx)
+  fr: nx - floor(nx)
+  n0: ceil(X * per / M)
+require: [n <= 24, n >= 3, fr > 0.15, fr < 0.85, n0 < n]
+prompt: |
+  A customer wants ${{X}}\,\text{MW}$ of computing in orbit. The plan is to build many satellites of one design, each as big as one launch can carry, and the rocket carries ${{M}}\,\text{t}$.
+
+  - The solar array makes ${{al}}\,\text{W/kg}$ and has to supply $10\%$ more than the computers draw.
+  - The radiator is two-sided with $\varepsilon = 0.9$, runs at ${{T}}\,\text{K}$ against a sink at $200\,\text{K}$, and weighs ${{rho}}\,\text{kg}$ for each square meter of panel.
+  - The computers draw ${{cw}}\,\text{W}$ for each of their own kilograms.
+  - Structure and wiring add $15\%$ to the sum of those three.
+  - Every satellite also carries ${{F}}\,\text{t}$ of radios, lasers, thrusters and attitude control, whatever its size.
+
+  How many launches will it take?
+answer: n
+unit: launches
+abs: 0.1
+hints:
+  - Some of the mass grows with the computing power and some of it doesn't. What does one megawatt weigh?
+  - Then see how many megawatts fit on one rocket, once the fixed part is aboard.
+solution: |
+  Part of each satellite grows with its power and part doesn't. So find what one megawatt of computing weighs, and then how much of it fits beside the fixed part.
+
+  For one megawatt the array makes $1.1\,\text{MW}$ and weighs $1{,}100/{{al}} \approx {{marr:4}}\,\text{t}$. The radiator sheds the same $1.1\,\text{MW}$ at $1.8\,\sigma({{T}}^4 - 200^4) \approx {{q:4}}\,\text{W/m}^2$, so it's ${{Arad:4}}\,\text{m}^2$ and weighs ${{mrad:4}}\,\text{t}$. The computers weigh $1{,}000/{{cw}} \approx {{mc:4}}\,\text{t}$. Add the three, and $15\%$ for structure:
+
+  $$1.15 \times ({{marr:4}} + {{mrad:4}} + {{mc:4}}) \approx {{per:4}}\,\text{t per megawatt}$$
+
+  The fixed ${{F}}\,\text{t}$ leaves ${{room}}\,\text{t}$ of each launch for this, which is ${{room}}/{{per:4}} \approx {{one:3}}\,\text{MW}$ to a satellite. So the customer's ${{X}}\,\text{MW}$ takes ${{X}}/{{one:3}} \approx {{nx:3}}$ satellites, and that means ${{n}}$ launches.
+
+  A small rocket suffers twice. It carries less, and the fixed part takes a bigger share of what it carries.
+```
 
 ```problem
 id: orbit-mass
@@ -285,9 +432,33 @@ Before pricing anything we have to decide what to leave out, and it's the chips.
 
 On the ground, a building with its power and cooling costs very roughly \$10 for every watt of computing load, which is \$10,000 per kilowatt, and it lasts about 15 years, so it comes to \$10,000/15 ≈ \$670 per kilowatt per year. Then the electricity. A kilowatt of compute running all year uses 8,766 kWh (365.25 days of 24 hours), the facility draws 1.2 times that once its overhead is counted, and at \$0.07 per kWh the bill is 1.2 × 8,766 × \$0.07 ≈ \$740. The total is about **\$1,400 per kW-year**, uncertain by perhaps a factor of 1.5 either way, depending on where the site is and what power costs there.
 
-In orbit we pay for two things, both once, at the start. We pay to launch everything, all $m_\text{tot}$ kilograms of it, and to build everything except the chips, the $m_\text{tot} - m_\text{comp}$ kilograms that aren't computers. With a launch price $c_L$ and a price for spacecraft hardware $c_H$, both in dollars per kilogram, the bill is $m_\text{tot}\,c_L + (m_\text{tot} - m_\text{comp})\,c_H$. To compare it with a yearly cost on the ground we spread it over the $Y$ years the hardware lasts, and to put it per kilowatt we divide by the compute power $P_c$:
+In orbit we pay for two things, both once, at the start. We pay for the launch, at a price $c_L$ for each kilogram, and for building the spacecraft, at a price $c_H$ for each kilogram.
+
+:::think
+A satellite has a mass $m_\text{tot}$, and $m_\text{comp}$ of that is the computers. It runs a compute power $P_c$ and lasts $Y$ years. What does it cost per kilowatt of compute per year, by the same rules that we used on the ground?
+
+```formula
+lhs: "c_\\text{orbit}"
+answer: (mt * cL + (mt - mc) * cH) / (Pc * Y)
+vars: [mt, mc, cL, cH, Pc, Y]
+symbols: {mt: "m_\\text{tot}", mc: "m_\\text{comp}", cL: c_L, cH: c_H, Pc: P_c}
+catch:
+  - answer: mt * (cL + cH) / (Pc * Y)
+    say: That pays for building the computers. What did we agree to leave out on both sides?
+  - answer: (mt - mc) * (cL + cH) / (Pc * Y)
+    say: We left out what the chips cost to buy. Does the rocket carry them for nothing?
+  - answer: (mt * cL + (mt - mc) * cH) / Pc
+    say: That's the bill for each kilowatt. The ground's figure is for one year.
+  - answer: (mt * cL + mc * cH) / (Pc * Y)
+    say: That's the wrong part of the satellite at the hardware price.
+```
+
+---
+
+The rocket charges for every kilogram, so the launch costs $m_\text{tot}\,c_L$, computers and all. Building costs $c_H$ for each kilogram except the computers, because the chips are left out on both sides, and that's $(m_\text{tot} - m_\text{comp})\,c_H$. To compare the bill with a yearly cost on the ground we spread it over the $Y$ years the hardware lasts, and to put it per kilowatt we divide by the compute power $P_c$:
 
 $$c_\text{orbit} = \frac{m_\text{tot}\,c_L + (m_\text{tot} - m_\text{comp})\,c_H}{P_c\,Y}$$
+:::
 
 Try it on the example. Its 34 t per megawatt is 34 kg per kilowatt, of which 10 kg is computers and 24 kg isn't. With \$1,000/kg for launch, \$500/kg for hardware and a five-year life,
 
@@ -347,6 +518,61 @@ solution: |
 ```
 
 ```problem
+id: run-it-hotter
+level: 3
+params:
+  dT: {choice: [20, 25, 30]}
+  rho: {range: [6, 18], step: 2}
+  Y2: {range: [4.4, 4.8], step: 0.1}
+  cL: {choice: [500, 1000, 1500, 2000]}
+  cH: {choice: [500, 1000]}
+  chip: {choice: [15000, 20000, 25000, 30000]}
+derived:
+  T2: 320 + dT
+  q1: 1.8 * 5.67e-8 * (320^4 - 200^4)
+  q2: 1.8 * 5.67e-8 * (T2^4 - 200^4)
+  A1: 1100 / q1
+  A2: 1100 / q2
+  r1: rho * A1
+  r2: rho * A2
+  m1: 1.25 * (21 + r1)
+  m2: 1.25 * (21 + r2)
+  B1: m1 * cL + (m1 - 10) * cH + chip
+  B2: m2 * cL + (m2 - 10) * cH + chip
+  c1: B1 / 5
+  c2: B2 / Y2
+  save: c1 - c2
+  noc: (B1 - chip) / 5 - (B2 - chip) / Y2
+require: abs(save) > 350
+prompt: |
+  The satellite in this lesson's example weighs, for each kilowatt of computers, $11\,\text{kg}$ of array and $10\,\text{kg}$ of computers, plus its radiator, plus $25\%$ of all that for the bus. Its radiator has to shed $1.1\,\text{kW}$, from two faces with $\varepsilon = 0.9$, to a sink at $200\,\text{K}$.
+
+  The radiator you can really buy weighs ${{rho}}\,\text{kg/m}^2$. To save some of it, somebody proposes to let the whole cooling loop run hotter, so that the panel is at ${{T2}}\,\text{K}$ and not at $320\,\text{K}$. The chips would run hotter too, and the people who make them expect that to bring the life of the satellite from 5 years down to ${{Y2:.1f}}$.
+
+  Launch costs \${{cL}} per kilogram. Building everything on board except the computers costs \${{cH}} per kilogram, and the computers cost \${{chip}} for each kilowatt.
+
+  How many dollars per kilowatt-year does the hotter loop save? Make it negative if it costs more.
+answer: save
+unit: $/kW·yr
+abs: 110
+hints:
+  - Write down the whole bill for one kilowatt, both ways. What does the temperature change in it, and what does the life change?
+  - Earlier we left the chips out of the comparison. Is that all right here?
+solution: |
+  The temperature changes one item on the bill, the radiator. The life divides all of it, and the chips are on this bill, because a satellite that dies sooner uses up its chips sooner too.
+
+  At $320\,\text{K}$ a square meter of panel sheds about ${{q1:4}}\,\text{W}$, so a kilowatt of computers needs ${{A1:4}}\,\text{m}^2$, which weighs ${{r1:4}}\,\text{kg}$. The satellite weighs $1.25 \times (11 + 10 + {{r1:4}}) \approx {{m1:4}}\,\text{kg}$. At ${{T2}}\,\text{K}$ the panel sheds ${{q2:4}}\,\text{W/m}^2$, so it shrinks to ${{A2:4}}\,\text{m}^2$ and ${{r2:4}}\,\text{kg}$, and the satellite to ${{m2:4}}\,\text{kg}$.
+
+  The bill is launch on every kilogram, hardware on all but the $10\,\text{kg}$ of computers, and the computers themselves:
+
+  $$\text{at 320 K:}\quad {{m1:4}} \times {{cL}} + ({{m1:4}} - 10) \times {{cH}} + {{chip}} \approx {{B1:5}}\ \text{dollars}$$
+
+  and ${{B2:5}}$ dollars for the hotter one. Spread over their lives, that's ${{B1:5}}/5 \approx {{c1:5}}$ a year against ${{B2:5}}/{{Y2:.1f}} \approx {{c2:5}}$. So the hotter loop saves about ${{save:3}}$ dollars per kilowatt-year, and if that's negative I'd leave the loop as it is.
+
+  Leave the chips out and the saving would seem to be ${{noc:3}}$ dollars. And everything here hangs on the ${{Y2:.1f}}$ years, which is an estimate, so I'd want to see the test it came from.
+```
+
+```problem
 id: breakeven-launch-price
 level: 3
 params:
@@ -391,6 +617,193 @@ Suppose radiation shortens the life of the chips in orbit from five years to fou
 
 Bigger. Say the chips cost \$30,000 per kW. Spread over five years that's \$6,000 per kW-year, and over four it's \$7,500. The difference, \$1,500 per kW-year, is more than the entire \$1,400 that the ground facility and its electricity cost. So even if orbit could make the facility free, losing one year of chip life would more than cancel the saving. That's why radiation testing, rather than radiator sizing, may be what decides the question.
 :::
+
+```problem
+id: bring-the-data-home
+level: 2
+params:
+  D: {range: [40, 200], step: 10}
+  np: {int: [4, 6]}
+  L: {int: [6, 9]}
+  cl: {choice: [40, 50, 60, 70]}
+derived:
+  mins: np * (L - 1)
+  secs: 60 * mins
+  day: 0.0125 * secs
+  got: day * cl / 100
+  nx: D / got
+  n: ceil(nx)
+  fr: nx - floor(nx)
+require: [n >= 3, n <= 20, fr > 0.12, fr < 0.88]
+prompt: |
+  A computing satellite in low orbit turns out ${{D}}\,\text{TB}$ of results a day, and all of it has to come down to the ground. It has a laser link that carries $100\,\text{Gbit/s}$ once it's locked on.
+
+  A typical ground station sees the satellite ${{np}}$ times a day, for ${{L}}$ minutes each time. The first minute of every pass goes on finding each other. Averaged over the year, the sky above a station is clear for ${{cl}}\%$ of the passes, and the laser can't get through cloud.
+
+  How many stations does the operator need? Take it that they're far enough apart that the satellite never sees two at once, and that it can store what it can't send right away.
+answer: n
+unit: stations
+abs: 0.1
+hints:
+  - Links are sold in bits and results are counted in bytes.
+  - What does one station bring down on an average day?
+solution: |
+  Work out what one station brings down on an average day. It has the satellite locked on for ${{np}} \times ({{L}} - 1) = {{mins}}$ minutes, which is ${{secs}}\,\text{s}$. A hundred gigabits is $12.5$ gigabytes, or $0.0125\,\text{TB}$, so under a clear sky that's
+
+  $$0.0125 \times {{secs}} \approx {{day:4}}\,\text{TB}$$
+
+  and with ${{cl}}\%$ of the passes clear, ${{got:4}}\,\text{TB}$ on average. For ${{D}}\,\text{TB}$ the operator needs ${{D}}/{{got:4}} \approx {{nx:3}}$ stations, so ${{n}}$ of them.
+
+  That's an average, and cloudy weeks happen. The satellite needs enough storage to ride through one, or the operator needs a few more stations than this.
+```
+
+```problem
+id: nobody-to-fix-it
+level: 3
+params:
+  B: {range: [60000, 90000], step: 5000}
+  lp: {int: [6, 16]}
+  Y: {choice: [4, 5, 6]}
+  x: {range: [2000, 14000], step: 1000}
+derived:
+  lam: lp / 100
+  lam2: lam / 2
+  W1: (1 - exp(-lam * Y)) / lam
+  W2: (1 - exp(-lam2 * Y)) / lam2
+  c1: B / W1
+  c2: (B + x) / W2
+  save: c1 - c2
+  naive: B / Y
+require: abs(save) > 450
+prompt: |
+  On the ground a technician swaps a computer that fails. In orbit it stays broken, so a satellite does less and less work as the years go by. We'd like to know what that does to the price of the work.
+
+  Say the computers fail at random all through the year, at a rate $\lambda$. In any short time $dt$, a fraction $\lambda\,dt$ of those still working fails.
+steps:
+  - ask: |
+      A satellite starts with one kilowatt of working computers and is used for $Y$ years. How many kilowatt-years of computing does it deliver in all?
+    lhs: W
+    answer: (1 - exp(-lam * Y)) / lam
+    vars: {lam: [0.03, 0.4], Y: [2, 10]}
+    symbols: {lam: \lambda}
+    catch:
+      - {answer: exp(-lam * Y), say: "That's how many kilowatts are left at the end. You want everything that was delivered on the way."}
+      - {answer: Y * exp(-lam * Y), say: "That treats the computers that will have failed by the end as if they'd never worked at all."}
+      - {answer: Y * (1 - lam * Y / 2), say: "That's a good start when few of them fail. But the failures slow down as there are fewer computers left to fail."}
+      - {answer: (exp(-lam * Y) - 1) / lam, say: "This comes out negative. Look at the two limits of the integral."}
+    hints:
+      - "How many are still working after a time $t$? The number falls at a rate proportional to itself, and [first-order equations](lesson:first-order-odes) has the solution."
+      - Then add up what they deliver from the start to $Y$.
+    solution: |
+      If $n$ is the power still working, $dn/dt = -\lambda n$, which is [the first-order equation](lesson:first-order-odes) that gives $n = e^{-\lambda t}$ from a start of one kilowatt. What's delivered is the sum of that over the years:
+
+      $$W = \int_0^Y e^{-\lambda t}\,dt = \frac{1 - e^{-\lambda Y}}{\lambda}$$
+
+      With hardly any failures this goes to $Y$, as it should.
+  - ask: |
+      Built and launched, with its computers, a satellite costs \${{B}} for each kilowatt it starts with. Its computers fail at a rate $\lambda = {{lam}}$ per year, and it's used for ${{Y}}$ years. What does a delivered kilowatt-year cost?
+    answer: c1
+    unit: $/kW·yr
+    tolerance: 0.015
+    solution: |
+      Each kilowatt launched delivers $(1 - e^{-{{lam}} \times {{Y}} })/{{lam}} \approx {{W1:4}}$ kilowatt-years, so one of them costs
+
+      $$\frac{ {{B}} }{ {{W1:4}} } \approx {{c1:4}}\ \text{dollars}$$
+
+      Dividing by the ${{Y}}$ years, as if everything kept working, would have given ${{naive:4}}$.
+  - ask: |
+      A supplier offers a tougher version of the same computers that fails half as often. It would add \${{x}} for each kilowatt, bought and launched. How much would each delivered kilowatt-year save? Make it negative if the tougher computers aren't worth it.
+    answer: save
+    unit: $/kW·yr
+    abs: 150
+    hints:
+      - Your formula tells you what the tougher ones deliver. Then work out the price again.
+    solution: |
+      At ${{lam2}}$ a year each kilowatt delivers ${{W2:4}}$ kilowatt-years, and it costs ${{B}} + {{x}}$ dollars. That makes ${{c2:4}}$ dollars for each one delivered, against ${{c1:4}}$, so it saves about ${{save:3}}$ dollars. If that's negative, take the cheaper computers and let them die.
+```
+
+```problem
+id: how-often-to-save
+level: 3
+params:
+  sm: {choice: [0.5, 1, 1.5, 2]}
+  Mh: {range: [4, 12], step: 1}
+  k: {choice: [2, 3, 4]}
+derived:
+  Mm: 60 * Mh
+  tau: sqrt(2 * sm * Mm)
+  w1: sqrt(2 * sm / Mm)
+  p1: 100 * w1
+  w2: sqrt(k) * w1
+  p2: 100 * w2
+  rk: sqrt(k)
+  do1: 1 - w1
+  do2: 1 - w2
+  more: 100 * (do1 / do2 - 1)
+  apart: more - (p2 - p1)
+require: apart > 0.45
+prompt: |
+  A big calculation runs on thousands of accelerators at once, and when one of them stops, they all stop. So the program saves its state every so often (a checkpoint), and after an interruption it goes back to the last one and does everything since then over again.
+
+  Saving takes a time $s$, during which nothing else gets done. Interruptions come at random, one in every $M$ on average, and $M$ is long compared with everything else.
+steps:
+  - ask: |
+      The program saves once in every interval $\tau$. What fraction of the time is lost, to saving and to repeated work together? (Leave out the time it takes to start again.)
+    lhs: w
+    answer: s / tau + tau / (2 * M)
+    vars: {s: [0.5, 3], tau: [10, 60], M: [200, 800]}
+    symbols: {tau: \tau}
+    catch:
+      - {answer: s / tau + tau / M, say: "How long ago was the last checkpoint, on average, when the interruption comes?"}
+      - {answer: s / tau, say: "That's the saving. What does an interruption cost, and how often does one come?"}
+      - {answer: tau / (2 * M), say: "That's the repeated work. The time spent on saving is lost too."}
+    hints:
+      - Count the two losses separately, each as time lost per unit of time.
+    solution: |
+      Saving costs $s$ out of every $\tau$, which is a fraction $s/\tau$. An interruption can come anywhere in an interval, so on average it comes halfway and $\tau/2$ of work has to be done again. That happens once in every $M$:
+
+      $$w = \frac{s}{\tau} + \frac{\tau}{2M}$$
+  - ask: |
+      Save too often and you do nothing else. Save too seldom and every interruption costs a lot. What's the best interval?
+    lhs: \tau
+    answer: sqrt(2 * s * M)
+    vars: {s: [0.5, 3], M: [200, 800]}
+    catch:
+      - {answer: sqrt(s * M), say: "Close. There's a 2 in the second term of the loss."}
+      - {answer: 2 * s * M, say: "Check the units. That's a time squared."}
+    hints:
+      - Where the loss is smallest, its derivative with respect to $\tau$ is zero.
+    solution: |
+      One term falls with $\tau$ and the other rises, so the best place is where the slope is zero:
+
+      $$\frac{dw}{d\tau} = -\frac{s}{\tau^2} + \frac{1}{2M} = 0 \qquad\Longrightarrow\qquad \tau = \sqrt{2sM}$$
+
+      The two losses are then equal.
+  - ask: |
+      On the ground, saving takes ${{sm}}$ minutes and an interruption comes every ${{Mh}}$ hours on average. With the best interval, what percentage of the time is lost?
+    answer: p1
+    unit: "%"
+    solution: |
+      In minutes, $M = {{Mm}}$, so the best interval is $\sqrt{2 \times {{sm}} \times {{Mm}} } \approx {{tau:4}}$ minutes. The loss is
+
+      $$\frac{ {{sm}} }{ {{tau:4}} } + \frac{ {{tau:4}} }{2 \times {{Mm}} } \approx {{w1:3}}, \qquad\text{or}\quad {{p1:3}}\,\%$$
+  - ask: |
+      In orbit, radiation is expected to make the interruptions come ${{k}}$ times as often. The program would save at whatever interval is best up there. How many percent more computers would have to go up, to get as much work done as on the ground? (Leave out the interruptions that the extra computers would bring with them.)
+    answer: more
+    unit: "%"
+    abs: 0.35
+    hints:
+      - Put the best interval back into the loss. How does the loss depend on $M$?
+      - What counts is the time that isn't lost.
+    solution: |
+      Put $\tau = \sqrt{2sM}$ back into the loss and it becomes $w = \sqrt{2s/M}$. With interruptions ${{k}}$ times as often it grows by $\sqrt{ {{k}} } \approx {{rk:4}}$, to ${{p2:3}}\,\%$.
+
+      So a computer on the ground does useful work for ${{do1:4}}$ of the time and one in orbit for ${{do2:4}}$, and we'd need
+
+      $$\frac{ {{do1:4}} }{ {{do2:4}} } - 1 \approx {{more:3}}\,\%$$
+
+      more of them. That goes straight onto the mass and the bill, and it's a cost that the model in this lesson left out.
+```
 
 ```problem
 id: critique-the-pitch

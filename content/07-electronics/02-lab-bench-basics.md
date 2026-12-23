@@ -3,7 +3,7 @@ id: lab-bench-basics
 title: "Lab: Breadboard and Multimeter"
 summary: Setting up a bench, measuring resistance, voltage and current with the meter connected the right way for each, and lighting an LED without destroying it.
 kind: lab
-minutes: 50
+minutes: 115
 prereqs:
   - charge-voltage-current
 exercises:
@@ -11,8 +11,15 @@ exercises:
 objectives:
   - Explain how a breadboard's columns and rails are connected, and confirm it with a meter
   - Measure resistance (unpowered), voltage (in parallel) and current (in series) correctly
-  - Size a current-limiting resistor for an LED and check the prediction on the bench
+  - Size a current-limiting resistor for an LED, check the prediction on the bench, and find the fault when the two disagree
   - "Follow basic bench safety: polarity, shorts, current limits and the ammeter trap"
+practice:
+  - finish-the-indicator
+  - trace-the-holes
+  - take-the-meter-out
+  - dim-led
+  - beacon-till-morning
+  - zero-milliamps
 terms:
   - breadboard
   - multimeter
@@ -66,6 +73,55 @@ Set the meter to its **continuity** range (the symbol looks like a sound wave). 
 Now push a short jumper into **a1** and another into **e1**, and touch the meter leads to the two jumpers' free ends. It beeps, so those two holes share a clip. Do the same for **a1** and **f1** and you get silence, because the channel separates them. Then try the two ends of the top **+** rail. On some full-size boards the rails are split in the middle (the red line printed along the rail has a gap there). If yours doesn't beep from end to end, bridge the gap with a jumper and remember that it's there.
 :::
 ::::
+
+```problem
+id: trace-the-holes
+level: 2
+cases:
+  - {hole: f, ok: 1, why: "The blue wire goes from the upper half of column 14 to the lower half, across the channel, so the path carries on to $R_4$ and home."}
+  - {hole: a, ok: 0, why: "The blue wire starts in the upper half of column 14 and ends there too. Nothing crosses the channel, $R_4$ hangs from a clip with nothing else on it, and the path is broken. So no current flows at all, and the ammeter reads 0."}
+params:
+  Ra: {choice: [220, 330, 470]}
+  Rb: {choice: [1000, 1500, 2200]}
+  Rc: {choice: [330, 470, 680]}
+  Rd: {choice: [100, 150, 220]}
+  Vs: {choice: [4.8, 4.9, 5]}
+derived:
+  sum: Ra + Rc + Rd
+  I: 1000 * Vs / sum
+  ans: ok * I
+prompt: |
+  A friend sends you the wiring list for a circuit on a breadboard, and asks you to look it over before the power goes on. The rails are at ${{Vs}}\,\text{V}$.
+
+  | Part | From | To |
+  |:--|:--:|:--:|
+  | Red wire | + rail | a3 |
+  | $R_1$, ${{Ra}}\,\Omega$ | c3 | c8 |
+  | $R_2$, ${{Rb}}\,\Omega$ | b8 | e8 |
+  | $R_3$, ${{Rc}}\,\Omega$ | d8 | d14 |
+  | Blue wire | e14 | {{hole}}14 |
+  | $R_4$, ${{Rd}}\,\Omega$ | g14 | g20 |
+  | Black wire | h20 | − rail |
+
+  What would an ammeter read, in milliamps, if you put it in the place of the red wire? (Leave out the resistance of the meter.)
+answer: ans
+unit: mA
+hints:
+  - Follow the path one clip at a time. A clip joins the five holes a to e of a column, or the five holes f to j, and nothing else.
+  - Does every part on the list really join two different clips?
+solution: |
+  Walk along it from the + rail, one clip at a time. The red wire reaches column 3, and $R_1$ goes from there to column 8.
+
+  $R_2$ goes from b8 to e8, and those two holes are in the same clip. Both of its legs are joined by metal, so it has no voltage across it, no current goes through it, and it might as well not be there.
+
+  $R_3$ goes on to column 14, still in the upper half of the board. {{why}}
+
+  With an unbroken path the three resistors would be in one loop, carrying one current:
+
+  $$\frac{ {{Vs}} }{ {{Ra}} + {{Rc}} + {{Rd}} } \times 1{,}000 \approx {{I:3}}\,\text{mA}$$
+
+  For the list as your friend sent it, the answer is ${{ans:3}}\,\text{mA}$.
+```
 
 ## Three ways to connect a meter
 
@@ -183,7 +239,31 @@ Then unplug, **move the red lead back to the V/Ω jack**, and put the resistor b
 The **mA** jack is usually fused at a few hundred milliamps. The **10 A** (or 20 A) jack may be fused at a high current, or not fused at all, and the meter's manual says which. Use the 10 A jack only when you expect more than a few hundred milliamps, and only for a few seconds at a time.
 :::
 
-I said the ammeter's shunt was small enough not to hold the current back. That was true for the 1 kΩ circuit, but it isn't true for every circuit, and it's worth working out how much the meter changes what it measures (there's a problem on it in this lesson's practice).
+I said the ammeter's shunt was small enough not to hold the current back. That was true for the 1 kΩ circuit, but it isn't true for every circuit, and it's worth working out how much the meter changes what it measures.
+
+:::think
+A supply drives a current $I_0$ through a resistor $R$. You open the loop and put in a meter with a shunt $R_A$, and the current drops to $I$. What fraction of the current has the meter taken away?
+
+```formula
+lhs: \frac{I_0 - I}{I_0}
+answer: RA / (R + RA)
+vars: [R, RA]
+symbols: {RA: R_A}
+catch:
+  - answer: RA / R
+    say: That's close when the shunt is small. But with the meter in, the loop has more in it than R.
+  - answer: R / (R + RA)
+    say: That's the fraction that's left. How much is gone?
+```
+
+---
+
+Before, the current is $I_0 = V/R$. With the meter in the loop its shunt adds to the resistance, so $I = V/(R + R_A)$, and what's left of the current is $I/I_0 = R/(R + R_A)$. The rest is gone:
+
+$$\frac{I_0 - I}{I_0} = 1 - \frac{R}{R + R_A} = \frac{R_A}{R + R_A}$$
+:::
+
+The supply voltage has dropped out, so only the two resistances matter. A 1 Ω shunt in a 1 kΩ circuit takes a tenth of a percent, and you'd never see it. The same shunt in a 10 Ω circuit takes 9%.
 
 ```problem
 id: ammeter-burden
@@ -226,17 +306,122 @@ An ammeter sits in series, so its resistance adds to the circuit's. Adding 1 Ω 
 So the rule for any meter is that it should look like nothing to the circuit. What "nothing" means depends on how it's connected: in parallel it means an open circuit, and in series it means a wire.
 :::
 
+```problem
+id: take-the-meter-out
+level: 3
+params:
+  Rn: {choice: [15, 22, 33, 47]}
+  err: {range: [-8, 8], step: 0.5}
+  RA: {choice: [1, 1.5, 2]}
+  V: {range: [1.45, 1.58], step: 0.01}
+derived:
+  I: round(1000 * V / (Rn * (1 + err / 100) + RA), 1)
+  tot: 1000 * V / I
+  R: tot - RA
+  pct: 100 * (R - Rn) / Rn
+  naive: 100 * (tot - Rn) / Rn
+  RAmax: R / 99
+require: [abs(err) > 0.9, abs(abs(err) - 5) > 0.4]
+prompt: |
+  You're checking a low-value resistor on the bench. A single alkaline cell drives a current through it. One meter, on its mA range, sits in the loop and reads the current, and a second meter reads the voltage across the cell's terminals at the same time.
+steps:
+  - ask: |
+      The cell is at $V$ while the first meter, whose shunt is $R_A$, reads a current $I$. What's the resistance of the resistor?
+    lhs: R
+    answer: V / I - RA
+    vars: {V: [1.4, 1.6], I: [0.02, 0.1], RA: [0.5, 2]}
+    symbols: {RA: R_A}
+    catch:
+      - {answer: V / I, say: "That's everything the cell is driving. What else is in the loop?"}
+      - {answer: V / I + RA, say: "Which is bigger, the resistor by itself or the whole loop?"}
+    hints:
+      - The cell drives the resistor and the shunt, one after the other, with the same current.
+    solution: |
+      The same current goes through the shunt and the resistor, one after the other, so between them they take the whole of $V$: $V = IR_A + IR$. Take away the shunt's share and divide by $I$:
+
+      $$R = \frac{V}{I} - R_A$$
+  - ask: |
+      The resistor is marked ${{Rn}}\,\Omega$, 5%. The cell reads ${{V}}\,\text{V}$, the current reads ${{I:.1f}}\,\text{mA}$, and the manual gives the shunt as ${{RA}}\,\Omega$. By what percentage does the resistor differ from its marking? (Negative if it's low.) Is it within tolerance?
+    answer: pct
+    unit: "%"
+    abs: 0.5
+    solution: |
+      The whole loop is ${{V}}/{{I:.1f}}\times10^{3} \approx {{tot}}\,\Omega$, and ${{RA}}\,\Omega$ of that is the meter, so the resistor is ${{R}}\,\Omega$. Against its marking that's
+
+      $$\frac{ {{R}} - {{Rn}} }{ {{Rn}} } \approx {{pct:.1f}}\,\%$$
+
+      Within 5% either way, the part is good. If you'd forgotten the meter you'd have got ${{naive:.1f}}\,\%$, and an error of that size can make you throw a good part away, or keep a bad one.
+  - ask: |
+      Next you want to know the current this resistor draws from the cell in normal use, with no meter in the way, and you'd like to read it straight off the display, within 1% of the true value. What's the largest shunt the meter may have?
+    answer: RAmax
+    unit: Ω
+    tolerance: 0.03
+    hints:
+      - What fraction of the current does a shunt take away?
+    solution: |
+      The meter takes away a fraction $R_A/(R + R_A)$ of the current, and we want that to be at most 0.01. So $R_A = 0.01\,(R + R_A)$, or $0.99\,R_A = 0.01\,R$:
+
+      $$R_A = \frac{R}{99} = \frac{ {{R}} }{99} \approx {{RAmax:3}}\,\Omega$$
+
+      The milliamp range can't do that. The 10 A range can, because its shunt is around a hundredth of an ohm, but it shows fewer digits. That's the choice you have with small resistances: a meter that disturbs the circuit, or one that hardly sees it.
+```
+
+```problem
+id: zero-milliamps
+type: self
+level: 2
+prompt: |
+  Your LED circuit works. You open it at the red jumper, put the meter into the gap on its mA range, and the LED goes out. The display says 0.00 mA. You take the meter away, join the circuit up again, and the LED lights. Then you remember that somebody borrowed the meter this morning "just to check a battery".
+
+  Say what has happened to the meter, and how. Describe how you'd prove it with nothing but the meter and its own leads, and what you'd read if you were right and if you were wrong. And say how you can still get the LED's current today, before you've mended anything.
+rubric:
+  - The fuse on the mA jack is blown, so the meter is a gap in the loop where it should be nearly a wire
+  - It was put across a battery with the red lead still in the mA jack, so the current was limited by almost nothing and went far over what the fuse can carry
+  - "Test: resistance or continuity range, a lead from the V/Ω jack touched to the mA jack. A good fuse gives a low reading (a few ohms on most meters), a blown one reads open"
+  - For the current today, measure the voltage across the series resistor and divide by its resistance
+solution: |
+  The mA range is supposed to be almost a piece of wire, and here it's behaving like a cut one. The fuse behind the mA jack has blown. Whoever borrowed the meter left the red lead in the mA jack (or found it there) and touched the probes to the battery. That put a shunt of about an ohm straight across a voltage source, and an amp or more went through a fuse meant for a few hundred milliamps.
+
+  To prove it, disconnect the meter from everything, put the red lead in the V/Ω jack, turn to the resistance range, and touch the red probe to the contact inside the mA jack. The meter then sends its small test current through its own fuse and shunt. If the fuse is good it reads a few ohms on most meters, and more on some, so look in the manual. If it's blown the display shows an open circuit. (That works on most hand-held meters. A few hide the contacts, and then you open the case, with the leads out, and test the fuse by itself.) Replace it with the same type and rating, because a fuse also has to be able to break the current it's meant to stop.
+
+  Meanwhile, the voltage range doesn't go through that fuse. Measure the voltage across the 220 Ω resistor and divide. If it reads 3.0 V the current is $3.0/220 = 13.6\,\text{mA}$, and the same current goes through the LED. I'd often measure it that way with a healthy meter, since you don't have to open the circuit.
+```
+
 ## Lighting an LED
 
 An LED is a diode that gives off light, and what makes it easy to destroy is the way its current depends on its voltage. A resistor's current goes up in proportion to the voltage across it. An LED's goes up steeply, almost exponentially. Below a threshold called the **forward voltage** $V_f$ hardly any current flows, and above it a fraction of a volt more makes the current shoot up. The threshold is about 1.8–2.2 V for a red LED and closer to 3 V for blue and white ones, and the part's datasheet gives the value. ([The diodes lesson](lesson:diodes) explains where this behavior comes from. Here we only need the shape of it.)
 
 Now think about what happens if you connect an LED straight across 5 V. That's two or three volts beyond the threshold, on a curve where a fraction of a volt is already a lot. Nothing limits the current except the LED's own small internal resistance and the supply's, so the LED is very bright for a moment and then it's dead.
 
-What we need is something in the circuit that sets the current, and a resistor in series will do it. It's called a [[current-limiting-resistor]]. To size it, follow one coulomb of charge around the loop, from the + rail through the resistor and the LED to the − rail. The supply gives each coulomb $V_s$ joules, and all of it has to be given up along the way. (That each coulomb gives up exactly what it was given is one of the two laws the next lesson opens with.) The LED takes $V_f$ of it, and takes very nearly the same $V_f$ whatever the current is, because of that steep curve. The resistor takes the rest, and for a resistor carrying a current $I$ we know what the voltage is from [[ohms-law|Ohm's law]], $V = IR$. So
+What we need is something in the circuit that sets the current, and a resistor in series will do it. It's called a [[current-limiting-resistor]]. To size it, follow one coulomb of charge around the loop, from the + rail through the resistor and the LED to the − rail. The supply gives each coulomb $V_s$ joules, and all of it has to be given up along the way. (That each coulomb gives up exactly what it was given is one of the two laws the next lesson opens with.) The LED takes $V_f$ of it, and takes very nearly the same $V_f$ whatever the current is, because of that steep curve. The resistor has to take whatever is left.
+
+:::think
+Write that down as a balance of joules per coulomb, using [[ohms-law|Ohm's law]], $V = IR$, for the resistor's share. Then find the resistance that lets through the current we want in the LED, $I_{\text{LED}}$.
+
+```formula
+lhs: R
+answer: (Vs - Vf) / I
+vars: [Vs, Vf, I]
+symbols: {Vs: V_s, Vf: V_f, I: 'I_{\text{LED}}'}
+catch:
+  - answer: Vs / I
+    say: That's a resistor alone across the supply. The LED keeps some of the joules for itself.
+  - answer: Vf / I
+    say: V_f is the LED's share. How much does the resistor get?
+```
+
+---
+
+With a current $I$ in the loop the resistor takes $IR$ and the LED takes $V_f$, and between them they use up the supply:
 
 $$V_s = V_f + IR$$
 
-Subtract $V_f$ from both sides, which leaves $V_s - V_f = IR$, and divide by $I$. Writing $I_{\text{LED}}$ for the current we want in the LED, that's
+Subtract $V_f$ from both sides, which leaves $V_s - V_f = IR$, and divide by the current, which is to be $I_{\text{LED}}$:
+
+$$R = \frac{V_s - V_f}{I_{\text{LED}}}$$
+:::
+
+So this is the resistor to fit:
 
 :::key[LED resistor]
 $$R = \frac{V_s - V_f}{I_{\text{LED}}}$$
@@ -272,6 +457,87 @@ solution: |
   $$R = \frac{V_s - V_f}{I} = \frac{ {{Vs}} - {{Vf:2}} }{ {{ImA}} \times 10^{-3} } = {{R:3}}\,\Omega$$
 
   You won't usually find exactly that value in the drawer. Pick the next standard value up, so that the current comes out a little below the target and not above it.
+```
+
+```problem
+id: finish-the-indicator
+level: 1
+cases:
+  - {col: red, Vf: 2}
+  - {col: green, Vf: 2.2}
+  - {col: blue, Vf: 3}
+params:
+  Vs: {choice: [5, 9, 12]}
+  Im: {choice: [6, 8, 10, 12, 15, 18]}
+derived:
+  VR: Vs - Vf
+  Rmin: 1000 * VR / Im
+  fit: if(Rmin <= 150, 150, if(Rmin <= 220, 220, if(Rmin <= 330, 330, if(Rmin <= 470, 470, if(Rmin <= 680, 680, if(Rmin <= 1000, 1000, if(Rmin <= 1500, 1500, 2200)))))))
+  I: 1000 * VR / fit
+require: [Rmin <= 2200, abs(Rmin / 150 - 1) > 0.02, abs(Rmin / 220 - 1) > 0.02, abs(Rmin / 330 - 1) > 0.02, abs(Rmin / 470 - 1) > 0.02, abs(Rmin / 680 - 1) > 0.02, abs(Rmin / 1000 - 1) > 0.02, abs(Rmin / 1500 - 1) > 0.02]
+prompt: |
+  This one is half done, and you finish it.
+
+  A {{col}} indicator LED, with a forward voltage of about ${{Vf:.1f}}\,\text{V}$, is to run from a ${{Vs}}\,\text{V}$ supply. It should be as bright as it can be without the current going over ${{Im}}\,\text{mA}$.
+
+  **First,** the LED takes its ${{Vf:.1f}}\,\text{V}$ and leaves the rest to the resistor: ${{Vs}} - {{Vf:.1f}} = {{VR}}\,\text{V}$.
+
+  **Second,** the resistance that would give exactly the limit:
+
+  $$R = \frac{ {{VR}}\,\text{V} }{ {{Im}}\,\text{mA} } \approx {{Rmin}}\,\Omega$$
+
+  **Third,** the drawer has 150, 220, 330, 470, 680, 1,000, 1,500 and 2,200 Ω. Pick one, and say what current you expect the ammeter to show, in milliamps, before you switch on.
+answer: I
+unit: mA
+hints:
+  - If you can't have the exact value, does the current stay under the limit with the next one up or the next one down?
+solution: |
+  The drawer doesn't have ${{Rmin}}\,\Omega$. A smaller resistor would let more than ${{Im}}\,\text{mA}$ through, so take the next one up, ${{fit}}\,\Omega$. It has the same ${{VR}}\,\text{V}$ across it, because the LED still takes its ${{Vf:.1f}}\,\text{V}$, so
+
+  $$I = \frac{ {{VR}}\,\text{V} }{ {{fit}}\,\Omega } \times 1{,}000 \approx {{I:3}}\,\text{mA}$$
+
+  On the bench it'll be a little off that. The LED's forward voltage isn't exactly ${{Vf:.1f}}\,\text{V}$, and the resistor is only good to its tolerance.
+```
+
+```problem
+id: beacon-till-morning
+level: 3
+params:
+  Q: {range: [50, 150], step: 5}
+  T: {range: [10, 15], step: 1}
+  i0: {choice: [0.8, 1, 1.2]}
+  duty: {choice: [0.25, 0.5]}
+derived:
+  dp: 100 * duty
+  avg: Q / T
+  led: avg - i0
+  Ib: led / duty
+  Ion: min(Ib, 20)
+  R: 5400 / Ion
+require: Ib > 3
+prompt: |
+  After landing, a rocket shows the search party where it is with a flashing red LED. The LED has a forward voltage of $2.0\,\text{V}$, it mustn't carry more than $20\,\text{mA}$, and it's lit for ${{dp}}\,\%$ of the time. The circuit that does the flashing draws ${{i0}}\,\text{mA}$ of its own, all the time.
+
+  By then the $7.4\,\text{V}$ pack has only ${{Q}}\,\text{mAh}$ left that you may use, and the beacon has to go on flashing for ${{T}}\,\text{h}$, until it's light enough to search. You want it to be seen from as far away as possible. What series resistor do you give the LED, in ohms? (Take the pack to be steady at 7.4 V, and give the calculated value, not the nearest one in the drawer.)
+answer: R
+unit: Ω
+tolerance: 0.03
+hints:
+  - A milliamp-hour is a charge, as in [the last lesson](lesson:charge-voltage-current). What average current can the pack keep up until morning?
+  - The LED is dark for part of the time, so while it's lit it may draw more than its average.
+  - You now have two limits on the LED's current. Which one bites first?
+solution: |
+  Brighter means more current in the LED, and two things limit that: what the pack can keep up all night, and what the LED can stand.
+
+  Take the pack first. ${{Q}}\,\text{mAh}$ spread over ${{T}}\,\text{h}$ is an average of ${{Q}}/{{T}} \approx {{avg:3}}\,\text{mA}$. The flashing circuit takes ${{i0}}\,\text{mA}$ of it, which leaves about ${{led:3}}\,\text{mA}$ for the LED on average. It's lit only ${{dp}}\,\%$ of the time, so while it's lit it can have
+
+  $$\frac{ {{led:4}} }{ {{duty}} } \approx {{Ib:3}}\,\text{mA}$$
+
+  The LED itself allows 20 mA. The smaller of the two decides, so the current is ${{Ion:3}}\,\text{mA}$. The resistor has $7.4 - 2.0 = 5.4\,\text{V}$ across it while the LED is lit:
+
+  $$R = \frac{5.4\,\text{V} }{ {{Ion:4}}\,\text{mA} } \approx {{R:3}}\,\Omega$$
+
+  From the drawer you'd take the next value up, which errs on the side of lasting until morning.
 ```
 
 ## Building the LED circuit
@@ -365,6 +631,56 @@ solution: |
   1. Polarity. A reversed LED blocks, so the current is zero and the voltage across the LED reads almost the whole supply, about 4.9 V. Turn it around.
   2. Placement. If both LED legs are in one column the LED is shorted and there's 0 V across it. No current flows, so the resistor drops nothing and that column reads the full supply. Move one leg.
   3. Continuity of the path. Measure the voltage at each column along the path (the + rail, column 10, column 14, column 16). It should step down at the resistor and again at the LED. If two columns on either side of a part read the same, that part is carrying no current. A column that reads nothing sensible isn't connected at all (a jumper in the wrong column, or a split rail). Unplug and fix it.
+```
+
+```problem
+id: dim-led
+level: 3
+cases:
+  - {contact: 1, verdict: "So the resistor is the right one, and there's a bad contact in the path. I'd put the voltmeter across each joint in turn until I found the missing volts."}
+  - {contact: 0, verdict: "So every contact is good, and somebody has fitted the wrong resistor. Look at its bands."}
+params:
+  Vs: {range: [4.8, 5.05], step: 0.05}
+  VL: {range: [1.82, 1.88], step: 0.01}
+  Rc: {range: [250, 800], step: 25}
+  Rw: {choice: [680, 1000, 1500]}
+derived:
+  Rin: if(contact == 1, 220, Rw)
+  Rx: if(contact == 1, Rc, 0)
+  I: round(1000 * (Vs - VL) / (Rin + Rx), 2)
+  VR: round((Vs - VL) * Rin / (Rin + Rx), 2)
+  gap: max(0, round(Vs - VL - VR, 2))
+  Rm: 1000 * VR / I
+  ans: contact * 1000 * gap / I
+prompt: |
+  You've built the LED circuit with a 220 Ω resistor, as the drawing says, and you expect 13 or 14 mA. The LED does light, but it's dim. You take four readings.
+
+  | | Reading |
+  |:--|:--:|
+  | Between the rails | ${{Vs:.2f}}\,\text{V}$ |
+  | Across the LED's legs | ${{VL:.2f}}\,\text{V}$ |
+  | Across the resistor's legs | ${{VR:.2f}}\,\text{V}$ |
+  | Current | ${{I:.2f}}\,\text{mA}$ |
+
+  A loose clip or a dirty jumper can act like a resistor that nobody drew. Is that the trouble here? Answer with the resistance of the bad contact, in ohms, or with 0 if the contacts are sound and the fault is something else. (The readings are good to a unit or so in the last figure.)
+answer: ans
+unit: Ω
+abs: 15
+hints:
+  - Each coulomb gets so many joules from the supply. Can you account for all of them?
+  - Check the resistor too. You know its voltage and its current.
+solution: |
+  Two different faults would make the LED dim, and the current alone can't tell them apart. So check where the volts go. The supply gives ${{Vs:.2f}}\,\text{V}$, and the two parts take
+
+  $${{VL:.2f}} + {{VR:.2f}} \text{ V}, \quad\text{which leaves}\quad {{Vs:.2f}} - {{VL:.2f}} - {{VR:.2f}} = {{gap:.2f}}\,\text{V}$$
+
+  Then check the resistor, from its own voltage and current:
+
+  $$\frac{ {{VR:.2f}}\,\text{V} }{ {{I:.2f}}\,\text{mA} } \times 1{,}000 \approx {{Rm:3}}\,\Omega$$
+
+  If volts are missing, they're across something you didn't measure, and the current there is the same ${{I:.2f}}\,\text{mA}$. If none are missing and the resistor isn't 220 Ω, it's the resistor. {{verdict}}
+
+  The bad contact comes to ${{gap:.2f}}\,\text{V}/{{I:.2f}}\,\text{mA} \times 1{,}000 \approx {{ans:3}}\,\Omega$.
 ```
 
 :::recap

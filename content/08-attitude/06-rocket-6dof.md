@@ -3,20 +3,29 @@ id: rocket-6dof
 title: The Rocket as a Rigid Body
 summary: The six degrees of freedom of a rocket, the three forces on it and their moments, and the pitch-plane
   model that control design starts from.
-minutes: 42
+minutes: 100
 prereqs:
   - eulers-equations
   - rocket-stability
   - throttling-gimbaling
 exercises:
+  - eulers-equations
   - rocket-stability
   - throttling-gimbaling
-  - rotational-dynamics
+  - second-order-odes
 objectives:
-  - Write the forces and moments on a rocket from thrust, aerodynamics and gravity
+  - Write the forces and moments on a rocket from thrust, aerodynamics and gravity, and find the gimbal angle that balances them
   - Explain how a gimbal deflection creates a control moment about the CG
-  - Reduce the 6-DOF dynamics to a pitch-plane model
-  - Linearize the pitch-plane model and decide whether it is stable
+  - Reduce the 6-DOF dynamics to a pitch-plane model, and judge when the roll and yaw left out of it matter
+  - Linearize the pitch-plane model, decide whether it is stable, and predict how a tilt grows when nobody is steering
+practice:
+  - strongest-crosswind
+  - lopsided-cargo
+  - roll-budget
+  - where-is-the-cp
+  - stuck-gimbal
+  - fastest-safe-climb
+  - test-it-in-hover
 terms:
   - six-degrees-of-freedom
   - control-moment
@@ -34,13 +43,13 @@ The book's test rocket, the small single-engine vehicle that takes off and lands
 
 About a second and a half. And $16°$ comes less than a second after that. Most large rockets are aerodynamically unstable, like an arrow flown tail first, and the gimbaled engine is the only thing keeping them upright.
 
-Getting to that second and a half takes nearly everything from [Euler's equations](lesson:eulers-equations) to [aerodynamic stability](lesson:rocket-stability), boiled down to a single line for the tilt. That line is also what the [thrust vector control](lesson:tvc-control) lesson designs its controller for, so I'll use the same symbols here as there.
+Getting to that second and a half takes nearly everything from [[eulers-equations|Euler's equations]] to [aerodynamic stability](lesson:rocket-stability), boiled down to a single line for the tilt. That line is also what the [thrust vector control](lesson:tvc-control) lesson designs its controller for, so I'll use the same symbols here as there.
 
 ## Six degrees of freedom
 
 Let's start with how much there is to keep track of. A rigid body can move along three directions and turn about three axes, and those are its [[six-degrees-of-freedom]], three of position and three of attitude. To say what a rocket is doing right now you need its position $\mathbf r$, its velocity $\mathbf v$, its attitude $q$ and its body rates $\boldsymbol\omega$. That's three numbers, three, four (the quaternion carries four) and three, so thirteen in all.
 
-We already know how to carry those thirteen numbers forward in time, in two halves. The translation half is Newton's second law, together with the plain fact that position changes at the velocity. The rotation half is [Euler's equations](lesson:eulers-equations) for the body rates, together with the [quaternion rate equation](lesson:angular-velocity-kinematics) that turns body rates into a changing attitude:
+We already know how to carry those thirteen numbers forward in time, in two halves. The translation half is Newton's second law, together with the plain fact that position changes at the velocity. The rotation half is [[eulers-equations|Euler's equations]] for the body rates, together with the [quaternion rate equation](lesson:angular-velocity-kinematics) that turns body rates into a changing attitude:
 
 $$\begin{aligned} m\,\dot{\mathbf v} &= R\,(\mathbf F_{\text{thrust}} + \mathbf F_{\text{aero}})_b + m\,\mathbf g, & \dot{\mathbf r} &= \mathbf v \\ \mathbf I\,\dot{\boldsymbol\omega} + \boldsymbol\omega\times\mathbf I\boldsymbol\omega &= \mathbf M_b, & \dot q &= \tfrac12\,q\otimes[0,\boldsymbol\omega] \end{aligned}$$
 
@@ -111,6 +120,72 @@ solution: |
   How much did the approximation cost? With $\sin\delta$ in place of $\delta$ the exact value is ${{Mexact:4}}\,\text{N·m}$, so the small-angle error is negligible across the whole gimbal range of $\pm8°$.
 ```
 
+```problem
+id: lopsided-cargo
+level: 3
+params:
+  mc: {range: [80, 200], step: 10}
+  dd: {range: [0.2, 0.5], step: 0.05}
+  M: {range: [1700, 1950], step: 25}
+  l1: {range: [2.8, 3.2], step: 0.1}
+  left: {range: [20, 100], step: 10}
+  l2: {range: [2.4, 3.2], step: 0.1}
+  ph: {choice: [0.6, 0.8, 1, 1.2]}
+derived:
+  M2: 1200 + mc + left   # the dry rocket, the cargo and the last of the propellant
+  e: mc * dd / M
+  del: e / l1
+  lean: deg(del)
+  e2: rad(ph) * l2
+  dmax: 100 * e2 * M2 / mc
+  now: deg(mc * dd / (M2 * l2))
+require: [dmax > 18, dmax < 55]
+prompt: |
+  The test rocket has been given a cargo that doesn't sit on its centerline. We want to know what that does to a landing. The rocket hovers in still air. Everything on it but the cargo is balanced about the centerline.
+steps:
+  - ask: |
+      The cargo's mass is $m_c$ and its center is a distance $d$ off the centerline. The whole rocket, cargo included, has mass $M$, and the gimbal is on the centerline, $l_{cg}$ behind the CG. Through what small angle does the engine have to be swung so that the rocket doesn't start to turn?
+    lhs: \delta
+    answer: mc * d / (M * lcg)
+    vars: [mc, d, M, lcg]
+    symbols: {mc: m_c, lcg: 'l_{cg}'}
+    catch:
+      - {answer: mc * d / M, say: "That's how far the CG has moved off the centerline. What angle makes the thrust line go through it?"}
+      - {answer: mc * d / ((M - mc) * lcg), say: "The CG belongs to the whole rocket, and M already has the cargo in it."}
+      - {answer: d / lcg, say: "That points the thrust at the cargo. It has to go through the CG of the whole rocket."}
+    hints:
+      - Where is the CG of the whole rocket now?
+      - With no air moving, only the thrust can turn the rocket. Where must its line pass so that it doesn't?
+    solution: |
+      The cargo pulls the CG off the centerline by its share of the mass, $e = m_c\,d/M$. In a hover the air does nothing, and gravity acts at the CG, so the only thing that could turn the rocket is the thrust, and it won't if its line goes through the CG. The gimbal is $l_{cg}$ behind the CG and $e$ to the side of it, so the engine has to swing through
+
+      $$\delta \approx \frac{e}{l_{cg}} = \frac{m_c\,d}{M\,l_{cg}}$$
+  - ask: |
+      The cargo is ${{mc}}\,\text{kg}$, ${{dd}}\,\text{m}$ off the centerline, the whole rocket is ${{M}}\,\text{kg}$, and the gimbal is ${{l1}}\,\text{m}$ behind the CG. The rocket hangs in the air, neither turning nor drifting sideways. By how many degrees does its body lean from the vertical?
+    answer: lean
+    unit: °
+    hints:
+      - Two forces act on the rocket and it isn't accelerating. Which way does the thrust point?
+    solution: |
+      Not drifting means that the thrust and the weight cancel, so the thrust points straight up. But the engine is swung through $\delta$ from the body, so it's the body that leans, by the same angle:
+
+      $$\delta = \frac{ {{mc}}\times{{dd}} }{ {{M}}\times{{l1}} } = {{del:4}}\,\text{rad} \approx {{lean:3}}^\circ$$
+
+      The gimbal can hold that easily. It's the lean that you'd want to know about before the legs touch the ground.
+  - ask: |
+      At touchdown the tanks are nearly empty. The whole rocket, with the same cargo, is ${{M2}}\,\text{kg}$, and the gimbal is ${{l2}}\,\text{m}$ behind the CG. Most of the lean that the legs can stand is being kept for wind and sloping ground, and the cargo may use up ${{ph}}^\circ$ of it and no more. How far off the centerline would you let them mount this cargo, in centimeters?
+    answer: dmax
+    unit: cm
+    hints:
+      - Your formula has everything in it. Solve it for the distance.
+    solution: |
+      The lean is $m_c d/(M l_{cg})$, and it's worst at the end, when the rocket is light. Set it to ${{ph}}^\circ$, in radians, and solve for $d$:
+
+      $$d = \frac{\delta\,M\,l_{cg}}{m_c} = \frac{ {{ph}}\times\pi/180\times{{M2}}\times{{l2}} }{ {{mc}} }\,\text{m} \approx {{dmax:3}}\,\text{cm}$$
+
+      Mounted at ${{dd}}\,\text{m}$ it would touch down leaning by ${{now:3}}^\circ$. If that's more than its share, a counterweight on the other side is the cheap way out, as long as the rocket can lift it.
+```
+
 ## The moment from the air
 
 The second moment is the one nobody commands. When the body sits at an angle of attack $\alpha$ to the oncoming flow, the air pushes it sideways, and for small angles the push is proportional to $\alpha$:
@@ -147,9 +222,29 @@ The figure collects the three forces and their arms.
 
 ::figure[The pitch plane, with the tilt exaggerated. Gravity acts at the CG and has no arm. The thrust acts at the gimbal pivot, $l_{cg}$ behind the CG, and misses the CG when the engine is deflected by $\delta$. The normal force acts at the CP, $l_{cp}$ ahead of the CG. All angles are drawn in their positive sense.]{src="figures/rocket-6dof-pitch-plane.svg" alt="A rocket tilted from the vertical by the pitch angle theta, climbing straight up, so that its angle of attack alpha equals theta. The center of gravity is marked, with the weight acting straight down from it. The center of pressure lies ahead of the CG along the body, at the distance l cp, with the normal force N acting across the body there, toward the side the nose leans. The gimbal pivot lies behind the CG, at the distance l cg, and the thrust F acts from it along the engine, deflected by the gimbal angle delta, so its line misses the CG."}
 
-There's one more moment, and I'll show you why we can drop it. Exhaust leaving a rotating rocket carries angular momentum away with it. Suppose the vehicle is pitching at a rate $\dot\theta$. Its nozzle exit is a distance $l_e$ behind the CG, so the exit is moving sideways at $l_e\dot\theta$, and the gas leaves with that sideways velocity on top of its exhaust speed. Each second a mass $\dot m$ departs, carrying sideways momentum $\dot m\,l_e\dot\theta$. That momentum sits at an arm $l_e$ from the CG, so the angular momentum leaving each second is $\dot m\,l_e^2\,\dot\theta$, in the same sense as the rotation. What the gas takes, the vehicle loses, so the vehicle feels a moment
+There's one more moment, and I'll show you why we can drop it. Exhaust leaving a rotating rocket carries angular momentum away with it. Suppose the vehicle is pitching at a rate $\dot\theta$. Its nozzle exit is a distance $l_e$ behind the CG, so the exit is moving sideways at $l_e\dot\theta$, and the gas leaves with that sideways velocity on top of its exhaust speed.
+
+:::think
+Each second a mass $\dot m$ of gas departs. What moment about the CG does the vehicle feel because of the sideways velocity the gas leaves with? Count it positive if it helps the rotation along.
+
+```formula
+lhs: M_{jd}
+answer: -md * le^2 * thd
+vars: [md, le, thd]
+symbols: {md: \dot m, le: l_e, thd: \dot\theta}
+catch:
+  - answer: md * le^2 * thd
+    say: That's the angular momentum the gas carries away each second. What does that leave the vehicle with?
+  - answer: -md * le * thd
+    say: That's a sideways force. It acts at the nozzle, some way behind the CG.
+```
+
+---
+
+The gas that leaves in one second carries the sideways momentum $\dot m\,l_e\dot\theta$. That momentum sits at an arm $l_e$ from the CG, so the angular momentum leaving each second is $\dot m\,l_e^2\,\dot\theta$, in the same sense as the rotation. What the gas takes, the vehicle loses, so the vehicle feels a moment
 
 $$M_{jd} \approx -\dot m\,l_e^2\,\dot\theta$$
+:::
 
 I've cheated a little here. A proper treatment of a body that's losing mass adjusts this somewhat, so take it as a rough picture. The sign is safe, though. This [[jet-damping]] always opposes the rotation, whichever way the vehicle is turning.
 
@@ -224,6 +319,95 @@ solution: |
   Set that beside $\mu_c = 10\,\text{s}^{-2}$ and you can see the gimbal has plenty of authority. But $\mu_\alpha > 0$ means that the vehicle is unstable, and the next section shows that its time to double is about ${{t2:2}}\,\text{s}$.
 ```
 
+```problem
+id: strongest-crosswind
+level: 2
+params:
+  V: {range: [50, 80], step: 5}
+  lcp: {choice: [1.5, 2, 2.5]}
+  F: {range: [15, 22], step: 1}
+  d: {choice: [1, 1.5, 2]}
+derived:
+  q: 0.5 * 1.225 * V^2
+  Na: q * pi * 0.36 * 2
+  Mc: F * 1000 * 3 * rad(d)
+  al: Mc / (Na * lcp)
+  ald: deg(al)
+  w: al * V
+require: [al > 0.06, al < 0.2]
+prompt: |
+  This one is half done, and you finish it.
+
+  The test rocket climbs straight up at ${{V}}\,\text{m/s}$ through sea-level air, with its engine at ${{F}}\,\text{kN}$ and its gimbal $3.0\,\text{m}$ behind the CG. Its CP is ${{lcp}}\,\text{m}$ ahead of the CG. The controller keeps most of the gimbal's travel for sudden gusts, so against a steady wind it may use only ${{d}}^\circ$. What's the strongest steady crosswind in which it can hold the body vertical?
+
+  **First,** the dynamic pressure at that speed is $q = {{q}}\,\text{Pa}$, and with $S = \pi\times0.6^2\,\text{m}^2$ and $C_{N\alpha} = 2$ the normal-force slope is
+
+  $$N_\alpha = q\,S\,C_{N\alpha} = {{Na:4}}\,\text{N/rad}$$
+
+  **Second,** ${{d}}^\circ$ of gimbal gives a control moment of
+
+  $$M_c = F\,l_{cg}\,\delta = {{Mc:4}}\,\text{N·m}$$
+
+  **Third,** find the angle of attack at which the air pushes back just as hard, and then the wind that makes that angle.
+answer: w
+unit: m/s
+tolerance: 0.03
+hints:
+  - The air's moment is $N_\alpha\,l_{cp}\,\alpha$. In the strongest wind it equals the control moment.
+  - The body is vertical, so all of its angle of attack comes from the wind, $\alpha_w \approx w/v$ in radians.
+solution: |
+  In the strongest wind the two moments just cancel, so $N_\alpha\,l_{cp}\,\alpha = M_c$ and
+
+  $$\alpha = \frac{M_c}{N_\alpha\,l_{cp}} = \frac{ {{Mc:4}} }{ {{Na:4}}\times{{lcp}} } \approx {{al:4}}\,\text{rad}$$
+
+  That's ${{ald:3}}^\circ$. The body is vertical and the rocket is climbing vertically, so the wind has to supply all of it, $\alpha = w/v$:
+
+  $$w = {{al:4}}\times{{V}} \approx {{w:3}}\,\text{m/s}$$
+
+  Try it at twice the speed. The same wind would make half the angle, but the air would push four times as hard for each radian of it, so the gimbal would have to work twice as hard. The faster the rocket goes, the less wind it can stand.
+```
+
+```problem
+id: roll-budget
+level: 2
+params:
+  F: {range: [15, 28], step: 1}
+  d: {choice: [0.2, 0.3, 0.4, 0.5]}
+  yr: {range: [4, 9], step: 1}
+derived:
+  Mc: F * 1000 * 3 * rad(d)
+  yrr: rad(yr)
+  p: Mc / (8710 * yrr)
+  pd: deg(p)
+require: pd < 60
+prompt: |
+  The test rocket's pitch controller and yaw controller were designed separately, and neither knows what the other is doing. In its first flights the rocket turns out to roll slowly, because the turbine exhaust leaves at a slant. Someone has to say how much roll is too much.
+
+  In the hardest maneuver the rocket yaws at a steady ${{yr}}\,°/\text{s}$ with its pitch held still, and it's going slowly enough for the air not to matter. The engine gives ${{F}}\,\text{kN}$, and its gimbal is $3.0\,\text{m}$ behind the CG. The moments of inertia are $9{,}000\,\text{kg·m}^2$ in pitch and in yaw and $290\,\text{kg·m}^2$ in roll. You're willing to spend up to ${{d}}^\circ$ of pitch gimbal on whatever the roll does to the pitch axis.
+
+  What's the fastest roll rate you'd allow, in degrees per second?
+answer: pd
+unit: °/s
+tolerance: 0.03
+hints:
+  - Rolling and yawing at the same time makes the rocket want to pitch. We threw that term away when we made the pitch-plane model.
+  - The pitch rate is held at zero, so in the pitch line of [Euler's equations](lesson:eulers-equations) the control moment and the gyroscopic term have to cancel.
+solution: |
+  The pitch-plane model can't answer this, because the roll was left out of it. So go back to the full pitch line,
+
+  $$I_{yy}\,\dot\omega_y = (I_{zz} - I_{xx})\,\omega_z\omega_x + M_y$$
+
+  Holding the pitch still means $\dot\omega_y = 0$, and then the gimbal's moment has to be as big as the gyroscopic term. The gimbal may give
+
+  $$F\,l_{cg}\,\delta = {{F}}{,}000\times3.0\times{{d}}\times\frac{\pi}{180} \approx {{Mc:4}}\,\text{N·m}$$
+
+  The yaw rate is ${{yr}}\,°/\text{s} = {{yrr:4}}\,\text{rad/s}$ and $I_{zz} - I_{xx} = 8{,}710\,\text{kg·m}^2$, so the roll rate can go up to
+
+  $$\omega_x = \frac{ {{Mc:4}} }{8{,}710\times{{yrr:4}}} \approx {{p:3}}\,\text{rad/s} \approx {{pd:3}}\,°/\text{s}$$
+
+  Below that rate the two controllers can go on ignoring each other. Notice that a slender rocket gets nearly the whole of $I_{zz}$ in that bracket, because its roll inertia is so small.
+```
+
 ## The linearized model
 
 Put $\alpha \approx \theta$ into $\ddot\theta = \mu_c\,\delta + \mu_\alpha\,\alpha$ and move the $\theta$ term to the left:
@@ -233,7 +417,21 @@ $$\ddot\theta - \mu_\alpha\,\theta = \mu_c\,\delta$$
 That's one linear ODE, and over a few seconds $F$, $I$ and $q$ barely change, so its coefficients are constants. Before solving it, look at what it says with the gimbal at zero: $\ddot\theta = \mu_\alpha\theta$. The angular acceleration is proportional to the tilt and in the same direction. The farther the vehicle leans, the harder the air pushes it over, so it leans faster, and then harder still. You'd guess that runs away exponentially, and you can check the guess the usual way.
 
 :::think
-Set $\delta = 0$ and try $\theta = e^{st}$. What are the two values of $s$ when $\mu_\alpha > 0$, and what does a small initial tilt do? What happens if $\mu_\alpha < 0$?
+Set $\delta = 0$ and take $\mu_\alpha > 0$. The rocket is leaning by a small angle $\theta_0$ and isn't turning, and at $t = 0$ we let it go. Find the tilt at time $t$. (Try $\theta = e^{st}$, and mind both starting conditions.) Then ask yourself what changes if $\mu_\alpha < 0$.
+
+```formula
+lhs: \theta(t)
+answer: th0 * cosh(sqrt(mua) * t)
+vars: [th0, mua, t]
+symbols: {th0: \theta_0, mua: \mu_\alpha}
+catch:
+  - answer: th0 * exp(sqrt(mua) * t)
+    say: That has the right tilt at the start, but it's already turning at t = 0. This rocket was let go from rest.
+  - answer: th0 * cos(sqrt(mua) * t)
+    say: This one swings back and forth. Which way does the air push when the CP is ahead of the CG?
+  - answer: th0 * cosh(mua * t)
+    say: The time has to be multiplied by a rate. Look at the units of the coefficient, or put your answer back into the equation.
+```
 
 ---
 
@@ -261,8 +459,12 @@ id: time-to-double-expression
 type: expression
 level: 1
 vars: {mua: [0.02, 3]}
+lhs: t_2
+symbols: {mua: \mu_\alpha}
+catch:
+  - {answer: ln(2) / mua, say: "Check the units. The coefficient is in one over seconds squared."}
 prompt: |
-  With the gimbal held at zero, a rocket's pitch obeys $\ddot\theta = \mu_\alpha\theta$ with $\mu_\alpha > 0$ (write it `mua`). Write the time for a small tilt to double.
+  With the gimbal held at zero, a rocket's pitch obeys $\ddot\theta = \mu_\alpha\theta$ with $\mu_\alpha > 0$. Once the tilt is growing exponentially, how long does it take to double?
 answer: ln(2) / sqrt(mua)
 answerTex: \dfrac{\ln 2}{\sqrt{\mu_\alpha}}
 solution: |
@@ -302,6 +504,53 @@ solution: |
   $$t = \frac{\operatorname{arcosh}(1 + {{ratio:4}})}{\sqrt{ {{mua}} }} = {{t:3}}\,\text{s}$$
 
   A gimbal stuck a degree or less off center tips the vehicle over in a few seconds. That's why gimbal actuators are among the most carefully protected parts of a launch vehicle, often with redundant channels.
+```
+
+```problem
+id: where-is-the-cp
+level: 3
+cases:
+  - {sg: 1, verdict: "It's ahead of the CG, so the rocket is still unstable with its new legs, and the engine has to go on holding it."}
+  - {sg: -1, verdict: "The minus sign puts the CP behind the CG. The new legs act as fins, and at this speed the air would steady the rocket by itself."}
+params:
+  V: {range: [50, 70], step: 5}
+  C: {choice: [2.5, 3, 3.5, 4]}
+  l0: {range: [0.6, 2], step: 0.1}
+  t: {choice: [0.8, 1, 1.2]}
+  a0: {choice: [2, 2.5, 3, 4]}
+derived:
+  q: 0.5 * 1.225 * V^2
+  Na: q * pi * 0.36 * C
+  x0: sqrt(Na * l0 / 9000) * t
+  a1: if(sg > 0, round(a0 * cosh(x0), 2), round(a0 * cos(x0), 2))
+  ratio: a1 / a0
+  x: if(sg > 0, ln(max(ratio, 1) + sqrt(max(ratio^2 - 1, 0))), acos(min(ratio, 1)))
+  root: x / t
+  mu: sg * root^2
+  lcp: mu * 9000 / Na
+require: [x0 > 0.7, x0 < 1.35]
+prompt: |
+  The test rocket has been fitted with bigger landing legs, and nobody is sure where they've put its center of pressure. So a test was flown. The rocket climbed straight up through still sea-level air ($\rho = 1.225\,\text{kg/m}^3$) at ${{V}}\,\text{m/s}$, and at a moment when it was leaning by ${{a0:.2f}}^\circ$ and wasn't turning, its engine was locked on the centerline. The gyros say that ${{t}}\,\text{s}$ later the lean was ${{a1:.2f}}^\circ$, on the same side, and that it hadn't been to the other side in between. Over so short a time you can take the flight path as staying vertical.
+
+  The pitch moment of inertia is $9{,}000\,\text{kg·m}^2$, the body is $1.2\,\text{m}$ across, and the wind tunnel gives $C_{N\alpha} = {{C}}$ per radian with the legs on. How far ahead of the CG is the CP, in meters? Make it negative if it's behind.
+answer: lcp
+unit: m
+tolerance: 0.04
+hints:
+  - Did the lean grow or shrink? That already tells you which side the CP is on, and which kind of motion to fit.
+  - With the engine centered and no turning at the start, the lean follows a $\cosh$ if $\mu_\alpha$ is positive and a cosine if it's negative.
+solution: |
+  With the engine centered only the air can turn the rocket, so $\ddot\theta = \mu_\alpha\theta$. The lean started from rest and went from ${{a0:.2f}}^\circ$ to ${{a1:.2f}}^\circ$, a ratio of ${{ratio:4}}$. If that's more than 1, the air is pushing the lean along, $\mu_\alpha$ is positive, and the lean follows $\cosh(\sqrt{\mu_\alpha}\,t)$. If it's less than 1, the air is pushing back, and the lean follows $\cos(\sqrt{-\mu_\alpha}\,t)$.
+
+  Here the inverse function of ${{ratio:4}}$ is ${{x:4}}$, so the rate is ${{x:4}}/{{t}} \approx {{root:4}}\,\text{s}^{-1}$. Its square, with the sign the motion gave us, is
+
+  $$\mu_\alpha \approx {{mu:4}}\,\text{s}^{-2}$$
+
+  Now for what the air is like. At ${{V}}\,\text{m/s}$ the dynamic pressure is $\tfrac12\times1.225\times{{V}}^2 = {{q:5}}\,\text{Pa}$, and the slope is $N_\alpha = q\,S\,C_{N\alpha} = {{q:5}}\times\pi\times0.6^2\times{{C}} \approx {{Na:4}}\,\text{N/rad}$. Since $\mu_\alpha = N_\alpha\,l_{cp}/I$,
+
+  $$l_{cp} = \frac{\mu_\alpha\,I}{N_\alpha} = \frac{ {{mu:4}}\times9{,}000 }{ {{Na:4}} } \approx {{lcp:3}}\,\text{m}$$
+
+  {{verdict}}
 ```
 
 ## A big rocket, and how to read the two numbers
@@ -396,6 +645,83 @@ solution: |
   It doesn't help. A pendulum is stable because its pivot is fixed and the support force doesn't turn with the bob. A rocket's thrust is fixed to the body. When the body tilts, the thrust tilts too and still points through the CG (as long as the engine isn't gimbaled), so its moment about the CG is zero whether the motor is at the top or the bottom. Gravity acts at the CG and contributes no moment either. This is the pendulum-rocket fallacy. Goddard's first liquid-fueled rocket of 1926 had its motor at the top and was no more stable for it.
 
   What decides stability is one of two things. The first is the aerodynamic moment, where a CP behind the CG gives $\mu_\alpha < 0$ and a restoring moment. The second is active control, gimbaling the thrust so that $\mu_c\delta$ opposes any tilt.
+```
+
+```problem
+id: fastest-safe-climb
+level: 3
+params:
+  T: {choice: [1.2, 1.4, 1.6, 1.8, 2]}
+  g: {choice: [2, 2.5, 3]}
+  w: {range: [8, 13], step: 1}
+  F: {range: [14, 22], step: 1}
+  d: {choice: [1, 1.5, 2]}
+  lcp: {choice: [1.5, 2, 2.5]}
+derived:
+  a1: 2 * g
+  k: 0.5 * 1.225 * pi * 0.36 * 2
+  x: ln(g + sqrt(g^2 - 1))
+  root: x / T
+  mu: root^2
+  va: sqrt(mu * 9000 / (k * lcp))
+  Mc: F * 1000 * 3 * rad(d)
+  vb: Mc / (k * lcp * w)
+  v: min(va, vb)
+  gap: abs(va - vb) / v
+require: [gap > 0.1, v > 30, w / v < 0.25]
+prompt: |
+  You're writing the flight rules for the test rocket's straight climbs near the ground, and they need a speed limit. Two things worry the safety board.
+
+  One is the flight computer. If it crashes, the engine goes to the centerline and stays there for the ${{T}}\,\text{s}$ the restart takes. The rocket may be leaning by as much as $2^\circ$ at that moment, though not turning, and after the restart the controller can still save it if it leans by no more than ${{a1}}^\circ$.
+
+  The other is the wind. In a steady crosswind of ${{w}}\,\text{m/s}$ the rocket has to be able to hold its body vertical with no more than ${{d}}^\circ$ of gimbal.
+
+  The engine gives ${{F}}\,\text{kN}$, $3.0\,\text{m}$ behind the CG. The CP is ${{lcp}}\,\text{m}$ ahead of the CG, the body is $1.2\,\text{m}$ across, $C_{N\alpha} = 2$ per radian, $I = 9{,}000\,\text{kg·m}^2$ and $\rho = 1.225\,\text{kg/m}^3$. Take each worry by itself, so there's no wind during a restart, and take the dynamic pressure from the climb speed alone. What's the speed limit?
+answer: v
+unit: m/s
+tolerance: 0.03
+hints:
+  - Each worry gives a highest speed of its own. Work out both.
+  - For the restart, how large may $\mu_\alpha$ be if the lean is to grow by no more than that factor in that time? It starts from rest, so the time to double isn't quite the right tool.
+  - Both the dynamic pressure and the wind's angle of attack, $w/v$, depend on the speed.
+solution: |
+  Write the air's moment per radian as $k\,v^2\,l_{cp}$, with $k = \tfrac12\rho S C_{N\alpha} = \tfrac12\times1.225\times\pi\times0.6^2\times2 \approx {{k:4}}\,\text{kg/m}$. Each worry then puts its own ceiling on $v$.
+
+  **The restart.** From rest the lean grows as $\cosh(\sqrt{\mu_\alpha}\,t)$, and it may grow by a factor of ${{a1}}/2 = {{g}}$. The inverse $\cosh$ of that is ${{x:4}}$, so
+
+  $$\sqrt{\mu_\alpha} = \frac{ {{x:4}} }{ {{T}} } \approx {{root:4}}\,\text{s}^{-1}, \qquad \mu_\alpha \approx {{mu:4}}\,\text{s}^{-2}$$
+
+  and since $\mu_\alpha = k\,v^2\,l_{cp}/I$,
+
+  $$v = \sqrt{\frac{\mu_\alpha I}{k\,l_{cp}}} = \sqrt{\frac{ {{mu:4}}\times9{,}000 }{ {{k:4}}\times{{lcp}} }} \approx {{va:3}}\,\text{m/s}$$
+
+  **The wind.** The angle of attack is $w/v$, so the air's moment is $k\,v^2\,l_{cp}\times w/v = k\,v\,w\,l_{cp}$, and the gimbal can give $F\,l_{cg}\,\delta = {{Mc:4}}\,\text{N·m}$. Set them equal:
+
+  $$v = \frac{ {{Mc:4}} }{ {{k:4}}\times{{w}}\times{{lcp}} } \approx {{vb:3}}\,\text{m/s}$$
+
+  Both rules have to hold, so the limit is the lower of the two, ${{v:3}}\,\text{m/s}$. If you want to raise it, that's the rule to work on, and nothing you do about the other one will help.
+```
+
+```problem
+id: test-it-in-hover
+type: self
+level: 3
+prompt: |
+  A colleague wants to find out how unstable the test rocket is, and has a careful plan: "We'll do it in a hover, because it's safer to be slow. Hang the rocket in still air at 100 m, lean it by $2^\circ$, lock the engine on the centerline for three seconds, and record how fast the lean grows. That gives us $\mu_\alpha$, and then we'll know what to expect at $50\,\text{m/s}$."
+
+  Write your reply. Predict what the record would show, and say what it would tell them if the engine were locked a fifth of a degree off center by mistake. Then suggest a test that would work, with a speed.
+
+  (From the lesson: $\mu_c = 10\,\text{s}^{-2}$, and $\mu_\alpha \approx 0.77\,\text{s}^{-2}$ at $50\,\text{m/s}$.)
+rubric:
+  - In a hover there's no dynamic pressure, so $\mu_\alpha$ is practically zero and the lean stays at 2° (the rocket slides sideways)
+  - An engine a fifth of a degree off center would turn the rocket by about 9° in three seconds, and that could be mistaken for an instability
+  - The test has to be flown at speed, since $\mu_\alpha$ goes as $v^2$, and the suggested speed comes with a number for how much the lean would grow
+solution: |
+  The record would show nothing. The air's moment is proportional to the dynamic pressure, and in a hover there isn't any, so $\mu_\alpha$ is zero to begin with. The lean would stay at $2^\circ$ for the whole three seconds. The rocket would slide sideways, because its thrust is leaning too, at about $9.8\times0.035 = 0.34\,\text{m/s}^2$, but that only comes to a meter and a half.
+
+  I'd worry about what happens if they do see something. An engine locked $0.2^\circ$ off center gives $\mu_c\,\delta = 10\times0.2^\circ = 2\,°/\text{s}^2$, and in three seconds that turns the rocket by $\tfrac12\times2\times3^2 = 9^\circ$. Somebody would call that an instability, and it has nothing to do with the air. (It does make the hover a good place to measure how well the engine is centered.)
+
+  To see the air at work, the rocket has to move. $\mu_\alpha$ goes as the square of the speed, so at $30\,\text{m/s}$ it should be about $0.77\times(30/50)^2 \approx 0.28\,\text{s}^{-2}$. If the rocket is let go from rest at $2^\circ$, its lean should reach $2^\circ\times\cosh(\sqrt{0.28}\times2) \approx 3.2^\circ$ after two seconds, which is easy to measure and easy to recover from. Then I'd step the speed up and check that the result grows as $v^2$ before trusting it at 50.
 ```
 
 :::recap

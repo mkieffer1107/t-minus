@@ -2,20 +2,29 @@
 id: constellation-operations
 title: "Running a Constellation: Routes, Close Calls and Brightness"
 summary: How thousands of satellites find the quickest route through their laser mesh, decide when to dodge, and try not to be seen from the ground.
-minutes: 42
+minutes: 110
 prereqs:
   - satellite-networks
   - starlink-satellites
   - probability-noise
 exercises:
-  - probability-noise
+  - satellite-networks
   - rendezvous
+  - probability-noise
 objectives:
-  - Say why a route through a mesh of satellites zigzags, and how much length that adds
-  - Find the quickest route through a small network with Dijkstra's algorithm
+  - Say why a route through a mesh of satellites zigzags, and tell from the length whether it still beats a cable
+  - Find the quickest route through a small network with Dijkstra's algorithm, and what losing a satellite does to it
   - Estimate the probability of a collision, and say when a small one is no comfort
-  - Size the push that avoids a collision, and say why an early one is nearly free
-  - Work out when a satellite overhead is sunlit, and how bright it looks
+  - Size the push that avoids a collision, and decide how early to give it
+  - Work out when a satellite overhead is sunlit, and how its size, its height and its finish change its brightness
+practice:
+  - raise-it-enough
+  - laser-or-cable
+  - where-the-spare-goes
+  - wait-for-better-tracking
+  - is-it-safe
+  - bigger-and-lower
+  - lower-or-higher
 terms:
   - dijkstras-algorithm
   - satellite-conjunction
@@ -42,9 +51,31 @@ When a satellite that hears a packet can also see a gateway, it normally sends t
 
 Start with who is connected to whom. The simplest mesh gives each satellite four links, to the satellite ahead of it in its plane, to the one behind, and to one on either side in the neighboring planes. Those four never have to change partners. All the satellites of the shell take the same time to go around, so the one ahead stays the one ahead, and the two at the sides keep step with ours, though the distance to them changes. (Nearly all of today's satellites carry three laser terminals, not four, and the new V3 carries six. SpaceX hasn't said how they're used, so take the grid of fours as a model.)
 
-A mesh like that is a town laid out in blocks. Say the place a packet has to get to is a distance $D$ away, in a direction that makes an angle $\theta$ with one set of links, and pretend that the two sets cross at right angles. The packet can't cut across the blocks. Whatever zigzag it takes, it has to cover $D\cos\theta$ along the one set and $D\sin\theta$ along the other, so its path is
+A mesh like that is a town laid out in blocks. Say the place a packet has to get to is a distance $D$ away, in a direction that makes an angle $\theta$ with one set of links, and pretend that the two sets cross at right angles. The packet can't cut across the blocks.
+
+:::think
+How long is the shortest way there along the links? Draw a zigzag or two before you write anything down.
+
+```formula
+lhs: L
+answer: D * (cos(theta) + sin(theta))
+vars: [D, theta]
+symbols: {theta: \theta}
+catch:
+  - answer: D
+    say: That's the straight line. There are no links along it.
+  - answer: D * cos(theta)
+    say: That gets the packet far enough along one set of links. It's still off to one side.
+  - answer: D / cos(theta)
+    say: This would grow without limit near 90°, where the packet only has to follow the other set of links. Look at how far it must go along each set.
+```
+
+---
+
+Whatever zigzag the packet takes, it has to cover $D\cos\theta$ along the one set and $D\sin\theta$ along the other, so its path is
 
 $$L = D\,(\cos\theta + \sin\theta)$$
+:::
 
 Along a street, $\theta = 0$, that's just $D$. Halfway between the two, at 45°, it's $\sqrt2\,D$, which is 41% longer. The average over all directions is
 
@@ -80,6 +111,52 @@ solution: |
   $$L = D\,(\cos\theta + \sin\theta) = {{D:int}}\times(\cos{{th}}° + \sin{{th}}°) = {{D:int}}\times{{f:5}} \approx {{L:4}}\,\text{km}$$
 
   At the speed of light that's ${{ms:3}}\,\text{ms}$. Even the worst direction, 45°, costs only 41% more than the straight line, and in a glass fiber the straight line itself would take about 50% longer.
+```
+
+```problem
+id: laser-or-cable
+level: 2
+params:
+  D: {range: [3000, 9000], step: 250}
+  th: {choice: [10, 15, 20, 30, 40]}
+  x: {range: [5, 50], step: 5}
+  dl: {choice: [0.3, 0.5, 0.8]}
+derived:
+  f: cosd(th) + sind(th)
+  up: 6921 / 6371
+  Dh: D * up
+  zig: Dh * f
+  N: ceil(zig / 1500) + 1
+  path: zig + 1100
+  fly: path / 299.792
+  hand: N * dl
+  sat: fly + hand
+  cab: D * (1 + x / 100)
+  glass: cab / 200
+  save: glass - sat
+require: [abs(save) > 1.5]
+prompt: |
+  A customer wants the quickest connection between two cities ${{D}}\,\text{km}$ apart, measured along the ground in a straight line. There's a cable already. It doesn't run straight, so it's ${{x}}\%$ longer than that, and light in it covers $200{,}000\,\text{km}$ in a second.
+
+  You could offer a route by laser through a shell at $550\,\text{km}$. Its satellites have four links each, in a square grid, and the direction from one city to the other makes ${{th}}°$ with one set of links. Suppose there's a satellite straight above each city. The route takes in ${{N}}$ satellites, and each of them needs ${{dl}}\,\text{ms}$ to pass a packet on.
+
+  How many milliseconds does your route save, one way? Make it negative if the cable is quicker. ($R_E = 6{,}371\,\text{km}$ and $c = 299{,}792\,\text{km/s}$.)
+answer: save
+unit: ms
+abs: 0.4
+hints:
+  - Up there everything is farther apart than on the ground. By what factor?
+  - The packet goes up, zigzags, waits at every satellite and comes down again. Add up the four.
+solution: |
+  Add up everything that costs the packet time. The cable is quickly done. It's ${{cab:4}}\,\text{km}$ long, and at $200\,\text{km}$ in a millisecond that takes ${{glass:4}}\,\text{ms}$.
+
+  For the lasers, start with the distance. The satellites are ${{D}}\,\text{km}$ apart as seen on the ground, but they're on a bigger circle, so between them it's ${{D}}\times6{,}921/6{,}371 \approx {{Dh:4}}\,\text{km}$. On the grid that becomes
+
+  $$L = D\,(\cos\theta + \sin\theta) = {{Dh:4}}\times(\cos{{th}}° + \sin{{th}}°) \approx {{zig:4}}\,\text{km}$$
+
+  Going up and down adds $2\times550 = 1{,}100\,\text{km}$, which makes ${{path:4}}\,\text{km}$ in all, or ${{fly:4}}\,\text{ms}$ [at the speed of light](lesson:satellite-networks). And ${{N}}$ satellites at ${{dl}}\,\text{ms}$ each hold the packet up for another ${{hand:.1f}}\,\text{ms}$. That's ${{sat:4}}\,\text{ms}$.
+
+  The saving is ${{glass:4}} - {{sat:4}} \approx {{save:.1f}}\,\text{ms}$. Light in vacuum has a head start of a half over light in glass, and the zigzag, the climb and the handling eat into it. The longer the way and the more crooked the cable, the better the lasers look.
 ```
 
 ## The quickest way through
@@ -161,6 +238,62 @@ solution: |
   For a real shell a list like this is hopeless, since there are more routes than anyone could write down, and that's what makes it worth settling the satellites one at a time.
 ```
 
+```problem
+id: where-the-spare-goes
+level: 3
+params:
+  a1: {int: [4, 9]}
+  a2: {int: [4, 9]}
+  a3: {int: [4, 9]}
+  b1: {int: [4, 9]}
+  b2: {int: [4, 9]}
+  b3: {int: [4, 9]}
+  x1: {int: [1, 6]}
+  x2: {int: [1, 6]}
+  x3: {int: [1, 6]}
+  x4: {int: [1, 3]}
+derived:
+  tB: min(a1, x1 + b1 + x2)
+  tF: min(x1 + b1, a1 + x2)
+  uC: tB + a2
+  uG: tF + b2
+  tC: min(uC, uG + x3)
+  tG: min(uG, uC + x3)
+  viaD: tC + a3 + x4
+  viaG: tG + b3
+  best: min(viaD, viaG)
+  noC: tF + b2 + b3
+  noG: tB + a2 + a3 + x4
+  dC: noC - best
+  dG: noG - best
+  worst: max(dC, dG)
+require: [worst >= 2, abs(dC - dG) >= 1]
+prompt: |
+  Two neighboring planes carry a busy stretch of a laser network. Satellites A, B, C and D follow one another in the first plane, and E, F, G and H in the second, with E level with A, F with B and so on. The links take these times, in milliseconds, in either direction:
+
+  | A–B | B–C | C–D | E–F | F–G | G–H | A–E | B–F | C–G | D–H |
+  |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+  | ${{a1}}$ | ${{a2}}$ | ${{a3}}$ | ${{b1}}$ | ${{b2}}$ | ${{b3}}$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ |
+
+  The traffic goes from A to H. C and G are both getting old, and there's one spare that could be parked beside either of them. You'd put it beside the one whose loss would delay the traffic more. By how many milliseconds would that loss delay it, if there were no spare?
+answer: worst
+unit: ms
+abs: 0.2
+hints:
+  - You need three quickest times, one with everything working and one for each loss.
+  - Without C, nothing gets from the first plane's B to D. What's left of the network after B and F?
+solution: |
+  A loss costs the difference between the quickest route with everything working and the quickest one that's left. So there are three routes to find, and they share their beginning.
+
+  Settle B and F first. B is reached in ${{tB}}\,\text{ms}$, either straight from A or by way of E and F, and F in ${{tF}}\,\text{ms}$, through E or through B.
+
+  With everything working, C can be reached from B in ${{tB}} + {{a2}} = {{uC}}\,\text{ms}$ and G from F in ${{tF}} + {{b2}} = {{uG}}\,\text{ms}$. The link between C and G may improve one of them, which makes ${{tC}}$ for C and ${{tG}}$ for G. From there H is ${{tC}} + {{a3}} + {{x4}} = {{viaD}}\,\text{ms}$ away through D, or ${{tG}} + {{b3}} = {{viaG}}\,\text{ms}$ straight from G. The smaller is ${{best}}\,\text{ms}$.
+
+  Without C everything has to go through F, G and H, and that takes ${{tF}} + {{b2}} + {{b3}} = {{noC}}\,\text{ms}$, which is ${{dC}}\,\text{ms}$ more. Without G it has to go through B, C, D and H, which takes ${{tB}} + {{a2}} + {{a3}} + {{x4}} = {{noG}}\,\text{ms}$, or ${{dG}}\,\text{ms}$ more.
+
+  So the loss to insure against is the one that costs ${{worst}}\,\text{ms}$. A satellite the quickest route doesn't use can be lost without anybody noticing, as long as nothing else fails.
+```
+
 ## London to Johannesburg
 
 The figure does the same sum for a whole shell, laid out like Starlink's first one, with four links to a satellite. (The real satellites of that shell went up before the lasers were ready.) See how often the route changes, and what it costs to lose a satellite or two. Then send a packet from London to Johannesburg.
@@ -185,7 +318,29 @@ Of course we don't know exactly where it will go through. Tracking gives us a be
 
 $$\begin{aligned} p(x,y) &= \frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x-d)^2/2\sigma^2}\times\frac{1}{\sigma\sqrt{2\pi}}\,e^{-y^2/2\sigma^2} \\[6pt] &= \frac{1}{2\pi\sigma^2}\,e^{-[(x-d)^2 + y^2]/2\sigma^2} \end{aligned}$$
 
-The chance of a hit is this density added up over the disk of radius $R$ around us. In general that's an ugly integral. But $R$ is ten or fifteen meters and $\sigma$ is a hundred or more, so the disk is a speck in the cloud. The density is higher on the side toward the best guess and lower on the far side, and the two nearly make up for each other. So we take its value at the center of the disk, where $x = y = 0$, and multiply by the area:
+The chance of a hit is this density added up over the disk of radius $R$ around us. In general that's an ugly integral. But $R$ is ten or fifteen meters and $\sigma$ is a hundred or more, so the disk is a speck in the cloud. The density is higher on the side toward the best guess and lower on the far side, and the two nearly make up for each other. So we take its value at the center of the disk and multiply by the area.
+
+:::think
+Do that. What's the probability of a hit?
+
+```formula
+lhs: P
+answer: R^2 / (2 * sigma^2) * exp(-d^2 / (2 * sigma^2))
+vars: [R, d, sigma]
+symbols: {sigma: \sigma}
+catch:
+  - answer: 1 / (2 * pi * sigma^2) * exp(-d^2 / (2 * sigma^2))
+    say: That's the density, a probability for each square meter. How many square meters does the disk have?
+  - answer: R^2 / (2 * sigma^2)
+    say: That's the density where the other one is most likely to go through. We're a distance d away from there.
+  - answer: R^2 / (2 * sigma^2) * exp(d^2 / (2 * sigma^2))
+    say: This one goes up as the predicted miss gets bigger. Check the sign in the exponent.
+```
+
+---
+
+We sit at the center of the disk, so $x = y = 0$, and the exponent there is $-d^2/2\sigma^2$. The disk's area is $\pi R^2$, and the $\pi$ cancels.
+:::
 
 :::key[The probability of a collision]
 $$P \approx \pi R^2\times\frac{1}{2\pi\sigma^2}\,e^{-d^2/2\sigma^2} = \frac{R^2}{2\sigma^2}\,e^{-d^2/2\sigma^2}$$
@@ -309,12 +464,16 @@ type: expression
 level: 3
 vars: {d: [50, 2000]}
 prompt: |
-  Another object is predicted to miss ours by a distance `d`. As the tracking gets worse, the probability of a collision,
+  Another object is predicted to miss ours by a distance $d$. As the tracking gets worse, the probability of a collision,
 
   $$P = \frac{R^2}{2\sigma^2}\,e^{-d^2/2\sigma^2},$$
 
-  first rises and then falls again. At what uncertainty $\sigma$ is it largest? Write your answer in terms of `d`.
+  first rises and then falls again. At what uncertainty $\sigma$ is it largest?
+lhs: \sigma
 answer: d / sqrt(2)
+catch:
+  - {answer: d, say: "That's where the exponential is steepest. There's a factor in front that changes with σ as well."}
+  - {answer: d^2 / 2, say: "That's the square of it."}
 answerTex: \frac{d}{\sqrt2}
 hints:
   - Taking the logarithm first turns the product into a sum, and the largest $P$ is where $\ln P$ is largest.
@@ -332,20 +491,208 @@ solution: |
 
   $$\sigma = \frac{d}{\sqrt2}$$
 
-  Put it back in and the largest $P$ is $(R^2/d^2)\,e^{-1}$. That's a useful number, because it doesn't contain $\sigma$ at all. If even this worst case is below your limit, you can let the object go by without knowing how good its tracking is. (That goes for errors that are the same both ways. If the cloud is ten times as long toward us as it is wide, the worst case is ten times as high.)
+  So the most worrying tracking to have is one whose error is about 0.7 times the predicted miss. Make it better or make it worse, and $P$ comes down.
+```
+
+```problem
+id: raise-it-enough
+level: 2
+params:
+  R: {range: [10, 16], step: 1}
+  s: {range: [80, 150], step: 10}
+  d: {range: [150, 450], step: 10}
+derived:
+  front: R ^ 2 / (2 * s ^ 2)
+  X: 3e-7 / front
+  lnx: -ln(X)
+  need: s * sqrt(2 * lnx)
+  gap: need - d
+  dvm: gap * 1.1e-3 / 4
+  dv: 100 * dvm
+require: [gap > 70, gap < 500]
+prompt: |
+  This one is half done, and you finish it.
+
+  An old satellite is coming at ours head-on and will pass ${{d}}\,\text{m}$ above it. The prediction is uncertain by $\sigma = {{s}}\,\text{m}$ in height and to the side, and the two radii add up to ${{R}}\,\text{m}$. Head-on, it's no use moving along the track, so ours has to go lower. We want the probability of a collision down to $3\times10^{-7}$.
+
+  **First,** the factor in front is $R^2/2\sigma^2 = {{R}}^2/(2\times{{s}}^2) = {{front:4}}$.
+
+  **Second,** so the exponential mustn't be more than $3\times10^{-7}/{{front:4}} \approx {{X:4}}$.
+
+  **Third,** find the miss that makes it so small, and see how much height is lacking. Our satellite can brake a little, once, half an orbit before the meeting. By how much must it slow down, in cm/s? Its orbit has an angular speed of $n = 1.10\times10^{-3}\,\text{rad/s}$.
+answer: dv
+unit: cm/s
+tolerance: 0.04
+hints:
+  - The exponential is $e^{-d^2/2\sigma^2}$. Take the logarithm and solve for $d$.
+  - A push $\Delta v$ along the track moves the far side of the orbit by $4\,\Delta v/n$, up if it's forward and down if it's backward. [The rendezvous lesson](lesson:rendezvous) has it.
+solution: |
+  The exponential is $e^{-d^2/2\sigma^2}$, and it has to come down to ${{X:4}}$. Take logarithms of both sides, and solve for the miss:
+
+  $$\frac{d^2}{2\sigma^2} = -\ln({{X:4}}) \approx {{lnx:4}} \quad\Longrightarrow\quad d = {{s}}\times\sqrt{2\times{{lnx:4}}} \approx {{need:4}}\,\text{m}$$
+
+  We have ${{d}}\,\text{m}$ already, so ${{gap:3}}\,\text{m}$ are lacking. [Braking by $\Delta v$](lesson:rendezvous) lowers the opposite side of the orbit by $4\,\Delta v/n$, and half an orbit later that's where we'll be:
+
+  $$\Delta v = \frac{n\times{{gap:3}}\,\text{m}}{4} = \frac{1.10\times10^{-3}\times{{gap:3}} }{4} \approx {{dvm:3}}\,\text{m/s}$$
+
+  which is ${{dv:3}}\,\text{cm/s}$. Starting earlier wouldn't make this one any cheaper. The height gained doesn't pile up lap after lap, as a distance along the track does.
+```
+
+```problem
+id: wait-for-better-tracking
+level: 2
+params:
+  W: {range: [100, 500], step: 50}
+  sk: {range: [1.5, 3], step: 0.25}
+  t1: {choice: [24, 36]}
+  t2: {choice: [6, 8, 12]}
+  pc: {range: [10, 45], step: 5}
+derived:
+  sm: 1000 * sk
+  s1: 3600 * t1
+  s2: 3600 * t2
+  v1: sm / (3 * s1)
+  v2: sm / (3 * s2)
+  g1: 575 * v1 / 24500
+  g2: 575 * v2 / 24500
+  n1: 1000 * W
+  n2: n1 * pc / 100
+  k1: n1 * g1
+  k2: n2 * g2
+  save: k1 - k2
+  be: 100 * t2 / t1
+require: [abs(save) > 4, abs(save / k1) > 0.12]
+prompt: |
+  Imagine a constellation whose satellites get ${{W}}{,}000$ warnings of a close pass in a year, ${{t1}}$ hours ahead of time. So far they've acted on every one of them at once. Somebody points out that the tracking keeps improving as a meeting gets nearer, and that only ${{pc}}\%$ of the warnings still stand when there are ${{t2}}$ hours left. The proposal is to wait until then, and to move only for those.
+
+  In either case a satellite has to be ${{sk}}\,\text{km}$ along its track from where it would have been by the time the other object goes by. It has a mass of $575\,\text{kg}$ and a thruster of $170\,\text{mN}$, whose exhaust leaves at $24{,}500\,\text{m/s}$.
+
+  How many kilograms of argon would waiting save the whole fleet in a year? Make it negative if waiting costs more. Count only the pushes that get the satellites out of the way.
+answer: save
+unit: kg
+tolerance: 0.04
+hints:
+  - How big is a push that has less time to work?
+  - Each kilogram of argon carries off $24{,}500\,\text{N·s}$.
+solution: |
+  Waiting means fewer pushes and bigger ones, so work out what one push costs in each case. A push $\Delta v$ given a time $t$ ahead moves the satellite by $3\,\Delta v\,t$, so
+
+  $$\Delta v = \frac{s}{3t} = \frac{ {{sm}} }{3\times{{s1}}} \approx {{v1:4}}\,\text{m/s}$$
+
+  at ${{t1}}$ hours, and at ${{t2}}$ hours, with $t = {{s2}}\,\text{s}$, it's ${{v2:4}}\,\text{m/s}$. The argon for one is $m\,\Delta v/v_e$, which is ${{g1:e3}}\,\text{kg}$ early and ${{g2:e3}}\,\text{kg}$ late.
+
+  Moving every time takes ${{n1}}$ of the small ones, ${{k1:4}}\,\text{kg}$. Waiting takes ${{n2}}$ of the big ones, ${{k2:4}}\,\text{kg}$. So waiting saves
+
+  $$ {{k1:4}} - {{k2:4}} \approx {{save:3}}\,\text{kg}$$
+
+  The push grows as the time runs out, by ${{t1}}/{{t2}}$ here, so waiting only pays if fewer than ${{be:3}}\%$ of the warnings are still there. Either way it's a small amount for a whole fleet. An operator would look at the argon and then ask the more important question, which is how much time is left to try again if a thruster doesn't start.
+```
+
+```problem
+id: is-it-safe
+level: 3
+params:
+  R: {range: [8, 18], step: 1}
+  lx: -4
+  far: {choice: [0.4, 0.5, 0.6, 0.7]}
+  own: {range: [30, 60], step: 10}
+  big: {choice: [3000, 4000, 5000]}
+  z: {choice: [1.6, 2, 2.4, 3, 3.6, 4.2]}
+derived:
+  lim: 10 ^ lx
+  tex: 0 - lx
+  free: R / sqrt(exp(1) * lim)
+  d: round(far * free, -1)
+  sb: round(d / z, -1)
+  bigt: hypot(own, big)
+  P1: R ^ 2 / (2 * bigt ^ 2) * exp(-d ^ 2 / (2 * bigt ^ 2))
+  st: hypot(own, sb)
+  front: R ^ 2 / (2 * st ^ 2)
+  y: d ^ 2 / (2 * st ^ 2)
+  P2: front * exp(-y)
+  mult: P2 / lim
+require: [sb >= 40, P1 < 0.5 * lim, abs(ln(mult)) > 0.3, mult > 0.005]
+prompt: |
+  You're on duty for a satellite, and a dead rocket stage is going to pass it. Its tracking is so poor that nobody will vouch for the uncertainty. You'd like to know when you can let such a thing go by without a second thought.
+steps:
+  - ask: |
+      The predicted miss is $d$ and the two radii add up to $R$. Whatever the uncertainty $\sigma$ may be, the probability of a collision can't be more than a certain value. Find it.
+    lhs: P_{\max}
+    answer: exp(-1) * R^2 / d^2
+    vars: {R: [5, 20], d: [200, 2000]}
+    catch:
+      - {answer: d / sqrt(2), say: "That's the σ at which it happens. Put it back into P."}
+      - {answer: R^2 / d^2, say: "That's the factor in front. What does the exponential come to at the same σ?"}
+      - {answer: R^2 / (2 * d^2) * exp(-1 / 2), say: "That's P at σ = d. Is that really where it's largest?"}
+    hints:
+      - Write down $P(\sigma)$ and see where its derivative is zero. It's less work with $\ln P$.
+    solution: |
+      Start from $P = \dfrac{R^2}{2\sigma^2}\,e^{-d^2/2\sigma^2}$ and look for the $\sigma$ that makes it largest. The logarithm is largest in the same place:
+
+      $$\ln P = \ln\frac{R^2}{2} - 2\ln\sigma - \frac{d^2}{2\sigma^2}, \qquad -\frac{2}{\sigma} + \frac{d^2}{\sigma^3} = 0 \quad\Longrightarrow\quad 2\sigma^2 = d^2$$
+
+      Put $2\sigma^2 = d^2$ back in. The exponent becomes $-1$, and
+
+      $$P_{\max} = \frac{R^2}{d^2}\,e^{-1}$$
+  - ask: |
+      Here $R = {{R}}\,\text{m}$, and your rule is to move when the probability passes $10^{-{{tex}}}$. From what predicted miss on, in meters, can you let anything go by, however badly it's tracked?
+    answer: free
+    unit: m
+    solution: |
+      Even in the worst case the probability has to stay below the limit:
+
+      $$\frac{R^2}{d^2}\,e^{-1} = 10^{-{{tex}}} \quad\Longrightarrow\quad d = \frac{R}{\sqrt{e\times10^{-{{tex}}}}} \approx {{free:4}}\,\text{m}$$
+
+      There's no $\sigma$ in it, so you can use it without knowing how good the tracking is. (That goes for errors that are the same both ways. If the cloud is ten times as long toward us as it is wide, the worst case is ten times as high.)
+  - ask: |
+      This stage is predicted to miss by only ${{d}}\,\text{m}$. Its position is uncertain by ${{big}}\,\text{m}$ in each direction, and on that basis somebody has worked out a probability of ${{P1:e1}}$ and wants to go home. You ask for a radar instead. It confirms the ${{d}}\,\text{m}$, and now the stage is known to ${{sb}}\,\text{m}$. Your own satellite is known to ${{own}}\,\text{m}$. How many times your limit is the probability now? (Above 1, and you move.)
+    answer: mult
+    tolerance: 0.06
+    hints:
+      - Two independent errors go into the $\sigma$ of the formula. How do they combine?
+    solution: |
+      The $\sigma$ in the formula is for the two positions together. The errors are independent, so [their squares add](lesson:probability-noise):
+
+      $$\sigma = \sqrt{ {{sb}}^2 + {{own}}^2} \approx {{st:4}}\,\text{m}$$
+
+      With that,
+
+      $$P = \frac{ {{R}}^2 }{2\times{{st:4}}^2}\,e^{-{{d}}^2/(2\times{{st:4}}^2)} \approx {{front:4}}\times e^{-{{y:4}} } \approx {{P2:3}}$$
+
+      which is ${{mult:3}}$ times the limit of $10^{-{{tex}}}$. If that's above 1 the satellite has to move, and if it's below you can go home, and this time you know why. The first number was small only because nobody knew where the stage was, so it couldn't tell those two cases apart.
 ```
 
 ## Seen from the ground
 
 An hour after sunset it's dark where you stand, but 550 km overhead the Sun hasn't set yet. That's when you see satellites: steady points of light that cross the sky in a few minutes. For you it's a pretty sight. For an astronomer taking a long exposure each of them is a streak through the picture, and there are eleven thousand of them.
 
-How long after sunset does it go on? In the drawing the Sun is an angle $\alpha$ below your horizon. That puts you an angle $\alpha$ past the line where the Sun is just setting, measured at the Earth's center. The Earth's shadow is as wide as the Earth, and the ray that marks its edge just grazes the ground. The satellite straight above you is a distance $R_E + h$ from the Earth's center, and from the middle line of the shadow it's $(R_E + h)\cos\alpha$ away. It's in sunlight as long as that's more than the Earth's radius $R_E$:
+How long after sunset does it go on? Say the Sun is an angle $\alpha$ below your horizon. That puts you an angle $\alpha$ past the line where the Sun is just setting, measured at the Earth's center. The Earth's shadow is as wide as the Earth, and the ray that marks its edge just grazes the ground. The satellite is straight above you, at a height $h$.
+
+:::think
+Sketch the Earth, the edge of its shadow, yourself and the satellite. How large can $\alpha$ get before the satellite goes dark?
+
+```formula
+lhs: \alpha
+answer: acos(RE / (RE + h))
+vars: [RE, h]
+symbols: {RE: R_E}
+catch:
+  - answer: asin(RE / (RE + h))
+    say: Try it on a satellite that skims the ground, with h = 0. It should go dark at sunset, when α is 0.
+  - answer: atan(h / RE)
+    say: Check your right angle. The ray that marks the edge of the shadow touches the ground at the sunset line, and not under your feet.
+```
+
+---
+
+The satellite is a distance $R_E + h$ from the Earth's center, and from the middle line of the shadow it's $(R_E + h)\cos\alpha$ away. It's in sunlight as long as that's more than the Earth's radius $R_E$:
 
 $$(R_E + h)\cos\alpha > R_E \quad\Longrightarrow\quad \alpha < \arccos\frac{R_E}{R_E + h}$$
-
-For 550 km, with $R_E = 6{,}371\,\text{km}$, that's $\arccos(6{,}371/6{,}921) = 23.0°$. At the equator the Sun sinks by 15° an hour, so the satellites overhead go dark an hour and a half after sunset. Farther from the equator the Sun goes down at a slant and it takes longer. In London in June the Sun never gets more than about 15° below the horizon, and the satellites overhead are lit all night.
+:::
 
 ::figure[After sunset. The satellite straight overhead stays in sunlight until the Sun is about 23° below your horizon.]{src="figures/constellation-operations-twilight.svg" alt="The Earth from the side with sunlight coming from the left. An observer stands past the line where the Sun is setting, and the Sun is an angle alpha below the horizon. The edge of the Earth's shadow is the ray that just grazes the ground. A satellite straight above the observer at height h is still outside the shadow, because its distance from the middle line of the shadow, R E plus h times the cosine of alpha, is more than the Earth's radius."}
+
+For 550 km, with $R_E = 6{,}371\,\text{km}$, that's $\arccos(6{,}371/6{,}921) = 23.0°$. At the equator the Sun sinks by 15° an hour, so the satellites overhead go dark an hour and a half after sunset. Farther from the equator the Sun goes down at a slant and it takes longer. In London in June the Sun never gets more than about 15° below the horizon, and the satellites overhead are lit all night.
 
 Astronomers give brightness in magnitudes, and that scale runs backward. The Greeks started it. They sorted the stars into six classes, with the brightest in the first and the faintest they could see in the sixth. When people learned to measure light, it turned out that a star of the first class sends us about 100 times as much of it as one of the sixth, so five steps were fixed to be a factor of exactly 100. Five steps for every two powers of ten is $2.5$ for each. If $F$ is the light that arrives on each square meter, the [[apparent-magnitude]] is
 
@@ -487,6 +834,81 @@ solution: |
   Users gain a little. The trip up and down is 150 km shorter, about half a millisecond, which hardly matters. More useful is that the same antenna makes a smaller spot from lower down, so there's more capacity for each square kilometer.
 
   For astronomers it cuts both ways. A satellite at 475 km is $5\log_{10}(550/475) = 0.3$ magnitudes brighter, and that's what observers have found: the V2 Minis averaged 6.4 before the move and 6.1 after it. But it goes dark when the Sun is 21.5° below the horizon and not 23.0°, so there are fewer of them to spoil the darkest hours, and it crosses a telescope's view faster, so its trail gains less than the satellite does.
+```
+
+```problem
+id: bigger-and-lower
+level: 3
+params:
+  m1: {range: [5.8, 6.6], step: 0.1}
+  k: {range: [1.4, 3], step: 0.2}
+  h2: {choice: [340, 360, 380, 400, 420]}
+derived:
+  q: h2 / 550
+  dk: 2.5 * log10(k)
+  dq: 5 * log10(q)
+  m2: m1 + dq - dk
+  m2r: round(m2, 2)
+  short: 7 - m2
+  frac: 100 * 10 ^ (-0.4 * short)
+  c1: 6371 / 6921
+  r2: 6371 + h2
+  c2: 6371 / r2
+  a1: acosd(c1)
+  a2: acosd(c2)
+  da: a1 - a2
+  mins: 4 * da
+prompt: |
+  Your company's next satellite will be bigger than the present one and fly lower, and the astronomers would like to know what to expect. Take a satellite that's straight overhead, with the Sun at the same angle for both.
+steps:
+  - ask: |
+      The present satellite has a magnitude $m_1$. The new one has the same finish and the same shape, with $k$ times the area, and flies at $q$ times the height. What's its magnitude?
+    lhs: m_2
+    answer: m1 - 2.5 * log10(k) + 5 * log10(q)
+    vars: {m1: [4, 8], k: [1.2, 4], q: [0.3, 0.9]}
+    symbols: {m1: m_1}
+    catch:
+      - {answer: m1 + 2.5 * log10(k) - 5 * log10(q), say: "Try it with a bigger area. The satellite gets brighter, so which way should the magnitude go?"}
+      - {answer: m1 - 2.5 * log10(k) + 2.5 * log10(q), say: "How does the light arriving on a square meter fall off with the distance?"}
+      - {answer: m1 - 2.5 * log10(k), say: "That's the area. It's also closer."}
+    hints:
+      - The light that arrives is proportional to the area and falls off as the square of the height. By what factor does it change?
+    solution: |
+      The light caught goes as the area, and what arrives on each square meter of ground goes as $1/h^2$. So there's $k/q^2$ times as much of it, and
+
+      $$m_2 = m_1 - 2.5\log_{10}\frac{k}{q^2} = m_1 - 2.5\log_{10}k + 5\log_{10}q$$
+
+      A bigger satellite makes the number smaller, which is to say brighter. So does a lower one, because $q$ is less than 1 and its logarithm is negative.
+  - ask: |
+      The present one flies at $550\,\text{km}$ and has a magnitude of ${{m1:.1f}}$. The new one will have ${{k}}$ times the area and fly at ${{h2}}\,\text{km}$. What magnitude should the astronomers expect if nothing else changes?
+    answer: m2
+    abs: 0.06
+    solution: |
+      $$m_2 = {{m1:.1f}} - 2.5\log_{10}({{k}}) + 5\log_{10}\frac{ {{h2}} }{550} \approx {{m1:.1f}} - {{dk:.3f}} + ({{dq:.3f}}) \approx {{m2:.2f}}$$
+  - ask: |
+      They ask for 7 or fainter. Of the light the new satellite would send down if nothing else changed, what percentage may it still send down?
+    answer: frac
+    unit: "%"
+    tolerance: 0.07
+    hints:
+      - Five magnitudes are a factor of 100. How many magnitudes are missing?
+    solution: |
+      It has to get $7 - {{m2:.2f}}$ magnitudes fainter. Turn that into a ratio of light:
+
+      $$10^{-0.4\times(7 - {{m2:.2f}})} \approx {{frac:3}}\,\%$$
+
+      That's the target for the people who design the underside. Whether a film or a coat of paint can do it is for them to say, but they need the number first.
+  - ask: |
+      You'd like to have some good news as well. At the equator, where the Sun sinks by 15° an hour, how many minutes earlier in the evening do satellites overhead go dark at the new height? Use $R_E = 6{,}371\,\text{km}$.
+    answer: mins
+    unit: min
+    abs: 0.7
+    solution: |
+      A satellite overhead is lit until the Sun is $\arccos\big(R_E/(R_E + h)\big)$ below the horizon. At $550\,\text{km}$ that's ${{a1:.2f}}°$, and at ${{h2}}\,\text{km}$ it's $\arccos(6{,}371/{{r2:int}}) = {{a2:.2f}}°$. The Sun takes 4 minutes for each degree:
+
+      $$4\times({{a1:.2f}} - {{a2:.2f}}) \approx {{mins:.0f}}\,\text{min}$$
+
+      So the new satellites are brighter while you can see them, and the dark part of the night begins that much sooner.
 ```
 
 :::recap

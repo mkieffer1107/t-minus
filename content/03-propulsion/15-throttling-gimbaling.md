@@ -3,19 +3,30 @@ id: throttling-gimbaling
 title: Throttling, Gimbaling and Restarts
 summary: "What a propulsive landing requires of an engine beyond what the ascent required: deep throttling, a steerable
   thrust vector and restarting in flight."
-minutes: 34
+minutes: 80
 prereqs:
   - turbopumps-feed
-exercises:
   - rotational-dynamics
+  - rocket-equation
+exercises:
   - newtons-laws
-  - turbopumps-feed
+  - nozzle-performance
+  - rotational-dynamics
+  - rocket-equation
 objectives:
-  - Explain why deep throttling is difficult (injector pressure drop, instability, flow separation)
+  - Find how far down an engine can be throttled, and say what stops it (injector pressure drop, instability, flow separation)
   - Compute the side force and torque produced by a gimbal deflection
-  - Explain why a nearly empty Falcon 9 first stage cannot hover on one engine
-  - Describe what a restart requires, including ullage settling, ignition and chill-down
+  - Work out whether a landing stage can hover, and explain why a nearly empty Falcon 9 first stage cannot
+  - Say what a restart requires (settled propellant, chilled hardware, ignition) and what it costs
   - Compare gimbaling with differential throttling and other methods of steering
+practice:
+  - finish-the-throttle-range
+  - enough-engines-to-hover
+  - read-it-from-the-gimbal
+  - thrust-through-the-middle
+  - steer-by-throttle
+  - is-the-third-burn-worth-it
+  - just-close-the-valves
 terms:
   - throttle-range
   - engine-gimbal
@@ -59,15 +70,26 @@ If the holes are a fixed size, everything underneath is a constant, and the drop
 Why should we care about this pressure drop? As we saw in [turbopumps and feed systems](lesson:turbopumps-feed), it's what isolates the feed system from pressure oscillations in the chamber. When the drop is large, a small wobble in $p_c$ hardly changes the flow coming in through the orifices. Designers like it to be 15 to 20% of $p_c$, and an injector with that much drop is said to be stiff.
 
 :::think
-An injector is designed with $\Delta p_{\text{inj}} = 20\%$ of $p_c$ at full thrust. What is $\Delta p_{\text{inj}}/p_c$ at 40% throttle? Guess first whether it goes up, stays at 20%, or goes down.
+An injector is designed so that at full thrust its drop is a fraction $s$ of the chamber pressure. Now turn the flow down to a fraction $x$ of full. What fraction of the chamber pressure is the drop now? Guess first whether it goes up, stays the same, or goes down.
+
+```formula
+lhs: \frac{\Delta p_{\text{inj}}}{p_c}
+answer: s * x
+vars: [s, x]
+catch:
+  - answer: s * x ^ 2
+    say: That's how the drop itself falls. What did the chamber pressure do in the meantime?
+  - answer: s / x
+    say: This one goes up as you throttle down. Which of the two pressures falls faster?
+```
 
 ---
 
-The flow falls to 0.4 of its full value. The injector drop goes as the flow squared, so it's multiplied by $0.4^2 = 0.16$. The chamber pressure goes as the flow, so it's multiplied by only $0.4$. The ratio of the two is then
+It goes down. The injector drop goes as the flow squared, so it's multiplied by $x^2$. The chamber pressure goes as the flow, so it's multiplied by only $x$. The ratio of the two is then
 
-$$\frac{\Delta p_{\text{inj}}}{p_c} = 0.20 \times \frac{0.16}{0.4} = 0.20 \times 0.4 = 8\%$$
+$$\frac{\Delta p_{\text{inj}}}{p_c} = s \times \frac{x^2}{x} = s\,x$$
 
-It goes down: it's multiplied by exactly the throttle setting. That's general: the drop falls as $\dot m^2$ and the chamber pressure as $\dot m$, so their ratio falls as $\dot m$.
+so it's multiplied by exactly the throttle setting. Take an injector with a drop of 20% of $p_c$ at full thrust and throttle it to 40%. Now the drop is $0.20 \times 0.4 = 8\%$ of $p_c$.
 
 And 8% is well below the 15 to 20% the designers wanted. With the injector that soft, a pressure oscillation in the chamber can act back on the flow through the orifices, the changed flow feeds the oscillation, and the two can grow together into [[combustion-instability]]. The low-frequency form of it, which is the one you get this way, is known as "chugging".
 :::
@@ -77,6 +99,47 @@ So the injector loses its stiffness in proportion to the throttle setting, and t
 The pumps leave their design point. A turbopump is designed for one flow and one pressure rise, and it does its best work there. Run it far below them and its efficiency falls, and worse, the flow through it can become unsteady.
 
 And the nozzle may separate. The exit pressure is proportional to the chamber pressure, so throttling an engine lowers $p_e$ in the same ratio as $p_c$. In vacuum that wouldn't matter, but a landing happens at sea level, with the air pressing on the exhaust at the nozzle's exit. Remember that a jet pulls away from the nozzle wall once $p_e$ falls to roughly $0.4\,p_a$ or below. A nozzle that flowed comfortably full at 100% can drop under that threshold for [[flow-separation]] at a low throttle setting.
+
+```problem
+id: finish-the-throttle-range
+level: 1
+params:
+  s: {range: [15, 26], step: 1}
+  smin: {choice: [9, 10, 11]}
+  pe: {range: [0.6, 1.1], step: 0.05}
+derived:
+  x1: 100 * smin / s
+  lim: 0.4 * 1.013
+  x2: 100 * lim / pe
+  x: max(x1, x2)
+  apart: abs(x1 - x2)
+require: apart > 4
+prompt: |
+  This one is half done, and you finish it.
+
+  A booster engine is going to be used for landings at sea level. At full thrust its injector drop is ${{s}}\%$ of the chamber pressure, and its exhaust leaves the nozzle at a pressure of ${{pe:.2f}}\,\text{bar}$. The holes in the injector are a fixed size. In tests, engines of this family started to chug when the injector drop was below ${{smin}}\%$ of the chamber pressure. The chief engineer wants to know the lowest throttle setting that can be allowed.
+
+  **First,** the injector. The ratio of the drop to the chamber pressure falls in proportion to the flow, so at a throttle setting $x$ it's ${{s}}\% \times x$. That has to be at least ${{smin}}\%$, which gives
+
+  $$x \geq \frac{ {{smin}} }{ {{s}} } = {{x1:3}}\%$$
+
+  **Second,** the nozzle. Its exit pressure is proportional to the chamber pressure, so at a throttle setting $x$ it's ${{pe:.2f}}\,\text{bar} \times x$.
+
+  **Third,** find what the nozzle will stand at sea level ($p_a = 1.013\,\text{bar}$, and we'll keep $p_e$ at $0.4\,p_a$ or above), and give the chief engineer one number, in percent.
+answer: x
+unit: "%"
+hints:
+  - The exhaust comes off the wall when $p_e$ falls below $0.4 \times 1.013\,\text{bar}$. At what setting does that happen?
+  - You have two lowest settings now. Which one does the engine meet first on the way down?
+solution: |
+  The exhaust stays on the wall as long as $p_e$ is at least $0.4 \times 1.013 = {{lim:3}}\,\text{bar}$, so
+
+  $$x \geq \frac{ {{lim:3}} }{ {{pe:.2f}} } \approx {{x2:3}}\%$$
+
+  The injector allows ${{x1:3}}\%$ and the nozzle allows ${{x2:3}}\%$. The engine has to respect both, and coming down from full thrust it meets the higher one first. So the lowest setting is ${{x:3}}\%$.
+
+  It matters which of the two it was, because the cures are different. If the injector stops you, you want one with a movable sleeve. If it's the nozzle, a better injector buys nothing, and you'd have to shorten the bell.
+```
 
 ```problem
 id: injector-stiffness
@@ -158,19 +221,82 @@ solution: |
   If the answer is positive, even the lowest thrust *accelerates the vehicle upward*. It can't hover, and it has to time its burn so that it reaches zero speed exactly at the ground. If the answer is negative, the vehicle can throttle down to a hover.
 ```
 
+```problem
+id: enough-engines-to-hover
+level: 2
+params:
+  M: {range: [250, 1500], step: 50}
+  pc: {range: [4, 7], step: 0.5}
+  tw: {range: [1.25, 1.45], step: 0.05}
+  x: {range: [30, 60], step: 5}
+derived:
+  m: round(M * pc / 100)
+  W: M * 9.807
+  tot: tw * W
+  w: m * 9.807
+  most: 100 * w / x
+  ratio: tot / most
+  n: ceil(ratio)
+  part: ratio - floor(ratio)
+require: [part > 0.08, part < 0.92, ratio > 3]
+prompt: |
+  You're laying out a new launch vehicle. It'll weigh ${{M}}\,\text{t}$ on the pad, and to get away smartly its first stage needs a thrust of ${{tw}}$ times that weight. When the first stage comes back to land it's nearly empty, at ${{m}}\,\text{t}$. It will land on one engine, and the customer wants it to be able to hover just above the platform.
+
+  All the engines will be alike, and the engine team can promise that they'll throttle down to ${{x}}\%$ of their sea-level thrust. What's the smallest number of engines the first stage can have?
+answer: n
+abs: 0.1
+hints:
+  - To hover, one engine at its lowest setting must push no harder than the empty stage weighs.
+  - That limits how strong one engine can be. How many of those does the launch take?
+solution: |
+  Two moments in the flight pull in opposite directions. The launch wants a lot of thrust and the landing wants very little. At the landing the stage weighs ${{m}} \times 9.807 = {{w:5}}\,\text{kN}$, and one engine at ${{x}}\%$ mustn't push harder than that. So at full thrust an engine can give at most
+
+  $$F = \frac{ {{w:5}} }{ {{x}}\% } \approx {{most:4}}\,\text{kN}$$
+
+  At launch we need ${{tw}} \times {{M}} \times 9.807 \approx {{tot:5}}\,\text{kN}$ in all, and that takes
+
+  $$\frac{ {{tot:5}} }{ {{most:4}} } \approx {{ratio:3}}$$
+
+  engines of that size. You can't have part of an engine, and rounding down would make each one too strong to hover, so it's ${{n}}$.
+
+  Do the same sum for a Falcon 9, with 549 t on the pad, a thrust of 1.41 times its weight, 28 t at landing and engines that go down to 40%, and it asks for 12 engines. It has nine, so it can't hover. A cluster of small engines is easier to land on, and you pay for it in plumbing and in the number of things that can fail.
+```
+
 ## Steering with the whole engine
 
-Most rockets steer by tilting the engine itself, on a mount called an [[engine-gimbal]]. Picture the thrust $F$ as an arrow along the vehicle's axis, and now tilt it by an angle $\delta$. It splits into two parts: one still along the axis, $F\cos\delta$, and one sideways,
+Most rockets steer by tilting the engine itself, on a mount called an [[engine-gimbal]]. Picture the thrust $F$ as an arrow along the vehicle's axis, and now tilt it by an angle $\delta$. It splits into two parts, one still along the axis and one sideways. The gimbal sits at the back of the vehicle, on the centerline, a distance $l$ behind the center of mass.
+
+:::think
+What [[torque]] does the tilted engine produce about the center of mass?
+
+```formula
+lhs: \tau
+answer: F * l * sin(delta)
+vars: [F, l, delta]
+symbols: {delta: \delta}
+catch:
+  - answer: F * l * cos(delta)
+    say: That part of the thrust still points along the centerline, straight through the center of mass. Can it turn anything?
+  - answer: F * sin(delta)
+    say: That's the sideways force. A torque needs a lever arm.
+  - answer: F * l * delta
+    say: That's what it comes to when the angle is small, and we'll use it. What is it exactly?
+```
+
+---
+
+The part along the axis is $F\cos\delta$. It acts along the vehicle's centerline, which passes through the center of mass, so it pushes the vehicle forward and turns nothing. The sideways part is the one that steers:
 
 $$F_{\text{side}} = F\sin\delta \approx F\delta \quad(\delta \text{ in radians})$$
 
-The axial part acts along the vehicle's centerline, which passes through the center of mass, so it pushes the vehicle forward and turns nothing. The side part is the one that steers. The gimbal sits at the back of the vehicle, a distance $l$ behind the center of mass, so the side force has a lever arm $l$ and produces a [[torque]] about the center of mass,
+It acts a distance $l$ from the center of mass, so the torque is
 
 $$\tau = F\,l\sin\delta \approx F\,\delta\,l$$
+:::
 
 A torque on a body with moment of inertia $I$ gives it an angular acceleration, here in pitch, of $\ddot\theta = \tau/I$. That's all there is to it: tilt the engine, get a torque, and the vehicle starts to rotate.
 
-I've replaced $\sin\delta$ by $\delta$ in both lines, and you should ask how much that costs. Gimbals don't swing far, so not much. At 8°, which is about as far as they go, $\sin\delta$ and $\delta$ differ by 0.3%.
+I've replaced $\sin\delta$ by $\delta$ in both the force and the torque, and you should ask how much that costs. Gimbals don't swing far, so not much. At 8°, which is about as far as they go, $\sin\delta$ and $\delta$ differ by 0.3%.
 
 The figure shows the test rocket's engine on its gimbal. Swing it and watch the side force and the torque grow almost in proportion to the angle, while the thrust along the axis hardly changes.
 
@@ -181,7 +307,7 @@ The test rocket is a small single-engine rocket that takes off and lands vertica
 
 ---
 
-We start with the side force. The angle is $\delta = 8° = 0.1396\,\text{rad}$, and $F_{\text{side}} = 30{,}000 \times \sin 8° = 4{,}175\,\text{N}$. That's about a seventh of the thrust, pushing sideways on the tail.
+We want an angular acceleration, and that's a torque over a moment of inertia, so work toward the torque. We start with the side force. The angle is $\delta = 8° = 0.1396\,\text{rad}$, and $F_{\text{side}} = 30{,}000 \times \sin 8° = 4{,}175\,\text{N}$. That's about a seventh of the thrust, pushing sideways on the tail.
 
 It acts 3.0 m from the center of mass, so the torque is $\tau = F_{\text{side}}\,l = 4{,}175 \times 3.0 \approx 12{,}500\,\text{N·m}$.
 
@@ -253,13 +379,65 @@ solution: |
 ```
 
 ```problem
+id: read-it-from-the-gimbal
+level: 2
+params:
+  x: {range: [45, 80], step: 1}
+  gap: {range: [8, 20], step: 2}
+  d: {range: [1, 3], step: 0.5}
+  T: {range: [0.5, 1], step: 0.1}
+  w0: {range: [0.5, 3], step: 0.5}
+  I: {range: [7500, 10000], step: 500}
+derived:
+  set: x + gap
+  w1: round(w0 + deg(30000 * x / 100 * 3 * sind(d) / I) * T, 2)
+  dw: w1 - w0
+  al: rad(dw / T)
+  tau: I * al
+  F: tau / (3 * sind(d))
+  FkN: F / 1000
+  thr: 100 * F / 30000
+prompt: |
+  The test rocket has come down harder than it should have. Its engine had been told to run at ${{set}}\%$ of full thrust for the landing burn, and you'd like to know whether it did, but the sensor that reads the chamber pressure had failed. The recorder does have this, from a part of the burn when the gimbal was held still:
+
+  | | |
+  |:--|:--:|
+  | Gimbal angle | ${{d:.1f}}°$ |
+  | Time it was held | ${{T:.1f}}\,\text{s}$ |
+  | Pitch rate at the start | ${{w0:.1f}}\,°/\text{s}$ |
+  | Pitch rate at the end, in the same direction | ${{w1:.2f}}\,°/\text{s}$ |
+
+  The engine gives 30 kN at full thrust. Its gimbal is 3.0 m behind the center of mass, and the pitch moment of inertia was ${{I}}\,\text{kg·m}^2$. Leave out the push of the air. What was the engine really giving, in percent of full thrust?
+answer: thr
+unit: "%"
+tolerance: 0.03
+hints:
+  - The pitch rate changed because of a torque. How big was it?
+  - The rates are in degrees per second, and a torque needs radians.
+solution: |
+  Nothing on the recorder reads thrust, but the thrust is what turned the rocket, so we can work back from how fast the turning changed. The pitch rate went up by ${{w1:.2f}} - {{w0:.1f}} = {{dw:.2f}}\,°/\text{s}$ in ${{T:.1f}}\,\text{s}$. In radians that's an angular acceleration of
+
+  $$\ddot\theta = \frac{ {{dw:.2f}} }{ {{T:.1f}} } \times \frac{\pi}{180} \approx {{al:4}}\,\text{rad/s}^2$$
+
+  The torque behind it was $I\ddot\theta = {{I}} \times {{al:4}} \approx {{tau:4}}\,\text{N·m}$. The gimbal makes a torque $F\,l\sin\delta$, so
+
+  $$F = \frac{ {{tau:4}} }{3.0 \times \sin {{d:.1f}}°} \approx {{F:3}}\,\text{N}$$
+
+  which is ${{thr:3}}\%$ of 30 kN. The engine had been told ${{set}}\%$, so it was giving too little, and that would explain the hard landing.
+```
+
+```problem
 id: gimbal-axial-loss
 type: expression
 level: 1
 vars: {F: [1000, 100000], d: [0.01, 0.14]}
+symbols: {d: \delta}
 prompt: |
-  An engine of thrust `F` is gimbaled by a small angle `d` (in radians). Write the loss of thrust along the vehicle's axis.
+  An engine of thrust $F$ is gimbaled by an angle $\delta$. Write the loss of thrust along the vehicle's axis, exactly.
 answer: F * (1 - cos(d))
+catch:
+  - {answer: F * cos(d), say: "That's what is left along the axis. How much was lost?"}
+  - {answer: F * sin(d), say: "That's the sideways part. What happened to the part along the axis?"}
 answerTex: F(1-\cos\delta) \approx F\delta^2/2
 solution: |
   Before the tilt the whole of $F$ was along the axis, and afterward only $F\cos\delta$ is, so the loss is
@@ -267,6 +445,68 @@ solution: |
   $$F - F\cos\delta = F(1 - \cos\delta) \approx \tfrac12 F\delta^2$$
 
   where the last step uses $\cos\delta \approx 1 - \delta^2/2$ for a small angle. Notice the power of $\delta$. The loss is of *second order* in $\delta$ and the side force is of first order, so for a small angle you get a useful side force and lose almost nothing. That's why steering by gimbal costs so little.
+```
+
+```problem
+id: thrust-through-the-middle
+level: 3
+params:
+  y: {range: [1, 1.6], step: 0.1}
+  l1: {range: [14, 20], step: 1}
+  l2: {range: [8, 12], step: 0.5}
+  F: {range: [600, 1000], step: 50}
+  dm: {choice: [6, 7, 8]}
+derived:
+  tl: y / l2
+  big: atand(tl)
+  small: atand(y / l1)
+  s: F * l2 * sind(dm)
+  c: F * y * cosd(dm)
+  net: s - c
+  far: abs(net)
+require: far > 30
+prompt: |
+  A stage has two engines side by side, each a distance $y$ from the centerline, and each on its own gimbal. In flight one of them shuts down. The other keeps running, and now it's pushing from one side. We'd like to know whether the flight can go on.
+steps:
+  - ask: |
+      The center of mass is on the centerline, a distance $l$ ahead of the engines. How far does the good engine have to be tilted so that the stage doesn't start to turn? Give the tangent of the angle.
+    lhs: \tan\delta
+    answer: y / l
+    vars: [y, l]
+    catch:
+      - {answer: l / y, say: "The engine is close to the centerline and far behind the center of mass. Should the tilt be large or small?"}
+      - {answer: y / sqrt(y ^ 2 + l ^ 2), say: "That's the sine of the angle you want. What's its tangent?"}
+    hints:
+      - A force makes no torque about a point if its line passes through that point.
+    solution: |
+      The thrust makes no torque about the center of mass if its line passes through it. Seen from the engine, the center of mass is $l$ ahead and $y$ to the side, so
+
+      $$\tan\delta = \frac{y}{l}$$
+
+      You get the same from the torques. The part along the axis has the lever arm $y$ and the side part has $l$, and they balance when $F\cos\delta\,y = F\sin\delta\,l$.
+  - ask: |
+      The engines are ${{y}}\,\text{m}$ from the centerline. When the engine fails, the center of mass is ${{l1}}\,\text{m}$ ahead of them. As the tanks drain it moves back toward the heavy engines, and at the end of the burn it's ${{l2}}\,\text{m}$ ahead. What's the largest angle the gimbal will have to hold, in degrees?
+    answer: big
+    unit: °
+    solution: |
+      The nearer the center of mass is to the engines, the more the engine has to lean to point at it, so the end of the burn is the worst moment:
+
+      $$\delta = \arctan\frac{ {{y}} }{ {{l2}} } \approx {{big:3}}°$$
+
+      At the moment of the failure it's only ${{small:3}}°$. A check made there would have looked a good deal better than things really are.
+  - ask: |
+      The gimbal can't tilt further than ${{dm}}°$, and the engine gives ${{F}}\,\text{kN}$. At the end of the burn, with the engine leaning toward the center of mass as far as it'll go, what net torque does it make about the center of mass, in kN·m? Count it positive if the lean more than makes up for the engine being off to one side, and negative if it falls short.
+    answer: net
+    unit: kN·m
+    abs: 9
+    hints:
+      - The side part of the thrust acts at the lever arm $l$ and the part along the axis at the lever arm $y$. They work against each other.
+    solution: |
+      The side part of the thrust turns the stage one way and the axial part, which is off to one side, turns it the other:
+
+      $$F\,l\sin\delta = {{F}} \times {{l2}} \times \sin {{dm}}° \approx {{s:4}}\,\text{kN·m}, \qquad F\,y\cos\delta = {{F}} \times {{y}} \times \cos {{dm}}° \approx {{c:4}}\,\text{kN·m}$$
+
+      The difference is ${{net:3}}\,\text{kN·m}$. If it's positive, that's what is left over for steering, and the flight can go on, with the stage flying a little sideways. If it's negative, the control system has nothing left and the stage will tumble before the tanks are empty. You'd have to shut down early, or mount the engines closer together in the first place.
 ```
 
 ## Other ways to steer
@@ -285,19 +525,33 @@ A gimbal isn't the only way to turn a rocket, and some vehicles can't use one. A
 The one to look at closely is [[differential-throttling|differential throttling]], because any vehicle with more than one engine gets it for free: run the engines on one side a little harder and the vehicle turns. So why does anyone bother with gimbals? Let's put numbers on a case and see.
 
 :::think
-A vehicle has two engines, each of thrust $F$, mounted $y = 1\,\text{m}$ on either side of the centerline, with the plane of the engines $l = 10\,\text{m}$ behind the center of mass. Gimbaling both engines by 2° gives a torque $2F\delta l$. What *difference* in thrust between the engines would give the same torque by differential throttling?
+A vehicle has two engines, each of thrust $F$, mounted a distance $y$ on either side of the centerline, with the plane of the engines $l$ behind the center of mass. We could gimbal both engines by a small angle $\delta$. What *difference* in thrust $\Delta F$ between the engines would give the same torque with no gimbals at all? Write it as a fraction of $F$.
+
+```formula
+lhs: \frac{\Delta F}{F}
+answer: 2 * delta * l / y
+vars: [delta, l, y]
+symbols: {delta: \delta}
+catch:
+  - answer: delta * l / y
+    say: How many engines are being gimbaled?
+  - answer: 2 * delta * y / l
+    say: Check the lever arms. Which one goes with the gimbals, and which with the throttles?
+  - answer: 4 * delta * l / y
+    say: If one engine goes up by half the difference and the other down by half, what torque do the two halves add up to?
+```
 
 ---
 
-Take the two torques one at a time. With the gimbals, each engine gets a side force $F\delta$ acting a distance $l$ behind the center of mass, and there are two engines, which is where the $2F\delta l$ comes from.
+Take the two torques one at a time. With the gimbals, each engine gets a side force $F\delta$ acting a distance $l$ behind the center of mass, and there are two engines, so the torque is $2F\delta l$.
 
 With the throttles, both thrusts stay parallel to the axis, each a distance $y$ from the centerline, and they turn the vehicle in opposite directions. If they're equal they cancel. If one is bigger by $\Delta F$, what's left over is the torque of that difference, $\tau = \Delta F\,y$.
 
 Set the two equal, $\Delta F\,y = 2F\delta l$, and divide by $F y$:
 
-$$\frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times 0.0349 \times 10}{1} = 0.70$$
+$$\frac{\Delta F}{F} = \frac{2\delta l}{y}$$
 
-where 0.0349 is 2° in radians. The two thrusts would have to differ by 70% of an engine's thrust just to match a gimbal angle of 2°.
+Try it on a stage whose engines are $y = 1\,\text{m}$ off the centerline and $l = 10\,\text{m}$ behind the center of mass, gimbaled by 2°, which is 0.0349 radians. Then $\Delta F/F = 2 \times 0.0349 \times 10/1 = 0.70$. The two thrusts would have to differ by 70% of an engine's thrust just to match a gimbal angle of 2°.
 
 You can see in the formula why it's so lopsided. The small angle $\delta$ is multiplied by $l/y$, which here is 10. The gimbal's lever arm is the length of the vehicle, and the throttle's lever arm is only the spacing of the engines, which is usually much smaller.
 
@@ -333,6 +587,46 @@ solution: |
   $$\frac{\Delta F}{F} = \frac{2\delta l}{y} = \frac{2 \times {{dr:4}} \times {{l}} }{ {{y}} } \approx {{frac:3}}$$
 
   That's ${{pct:3}}\%$ of one engine's thrust. The ratio $l/y$, one lever arm divided by the other, is why a small gimbal angle does as much as a large difference in throttle.
+```
+
+```problem
+id: steer-by-throttle
+level: 3
+params:
+  m: {range: [5.5, 9], step: 0.5}
+  Fm: {range: [48, 56], step: 2}
+  y: {range: [1.6, 2.2], step: 0.1}
+  I: {range: [16000, 24000], step: 1000}
+derived:
+  W: m * 9.81
+  h: W / 2
+  lo: 0.4 * Fm
+  up: Fm - h
+  dn: h - lo
+  k: min(up, dn)
+  dF: 2 * k
+  tau: dF * y
+  acc: deg(tau * 1000 / I)
+  tg: W * 1.5 * sind(5)
+require: k > 3
+prompt: |
+  A wide, squat lander is coming straight down, slowly and at a steady speed, on two engines, ${{y}}\,\text{m}$ on either side of its centerline. Its mass is ${{m}}\,\text{t}$ and its moment of inertia in pitch is ${{I}}\,\text{kg·m}^2$. Each engine can give anything from 40% to 100% of ${{Fm}}\,\text{kN}$.
+
+  Then the gimbals freeze, with both engines pointing straight down. The flight computer can still set the two throttles separately, but the steady descent has to go on. What's the largest angular acceleration it can still give the lander, in degrees per second squared? Take $g = 9.81\,\text{m/s}^2$.
+answer: acc
+unit: °/s²
+tolerance: 0.03
+hints:
+  - A steady speed fixes the sum of the two thrusts. What's each one before you start to steer?
+  - Move one engine up and the other down by the same amount. Which of them runs out of room first?
+solution: |
+  A steady descent means that the two thrusts add up to the weight, ${{m}} \times 9.81 = {{W}}\,\text{kN}$, so each engine starts from ${{h}}\,\text{kN}$. To steer without changing the descent, one goes up by some amount and the other comes down by the same.
+
+  The one going up has ${{Fm}} - {{h}} \approx {{up:3}}\,\text{kN}$ of room. The one coming down can't go below 40%, which is ${{lo}}\,\text{kN}$, so it has ${{h}} - {{lo}} \approx {{dn:3}}\,\text{kN}$. The smaller of the two is the limit, and the thrusts can differ by twice that, ${{dF}}\,\text{kN}$.
+
+  $$\tau = \Delta F\,y = {{dF}} \times {{y}} \approx {{tau:3}}\,\text{kN·m}, \qquad \ddot\theta = \frac{\tau}{I} \approx {{acc:3}}\,°/\text{s}^2$$
+
+  That's plenty, and it's because of the shape. Suppose the gimbals had been working, with a swing of 5° and a lever arm of only $1.5\,\text{m}$. They'd have given about ${{tg:3}}\,\text{kN·m}$. On a long, thin stage it's the other way around. What I'd still worry about is time, since an engine is slow to change its thrust.
 ```
 
 ## Restarting in flight
@@ -379,6 +673,84 @@ solution: |
   $$t = \sqrt{\frac{2L}{a}} = \sqrt{\frac{2 \times {{L}} }{ {{a:4}} }} \approx {{t:3}}\,\text{s}$$
 
   Real settling is less tidy than this. The liquid sloshes and arrives in separate masses, so designers add a margin. But the order of magnitude is right.
+```
+
+```problem
+id: is-the-third-burn-worth-it
+level: 3
+params:
+  m0: {range: [14, 24], step: 1}
+  ve: {range: [3300, 3500], step: 50}
+  S: {range: [8, 40], step: 2}
+  Fs: {range: [200, 500], step: 50}
+  L: {range: [2, 5], step: 0.5}
+  c: {range: [1, 2], step: 0.25}
+  tc: {range: [40, 80], step: 10}
+derived:
+  a: Fs / (m0 * 1000)
+  tf: sqrt(2 * L / a)
+  ts: 3 * tf
+  vs: 220 * 9.807
+  ms: Fs * ts / vs
+  mc: c * tc
+  dm: ms + mc
+  loss: ve * ln(m0 * 1000 / (m0 * 1000 - dm))
+  gain: S - loss
+  far: abs(gain)
+require: far > 2.5
+prompt: |
+  An upper stage is coasting in orbit, with its payload and the rest of its propellant, ${{m0}}\,\text{t}$ in all. The plan is to finish the mission with one burn that empties the tanks, at an exhaust velocity of ${{ve}}\,\text{m/s}$.
+
+  A mission planner has found that waiting and making a small correction first, as a burn of its own, would bring down the $\Delta v$ the mission needs by ${{S}}\,\text{m/s}$. But that takes one more start of the engine, and before every start:
+
+  - the settling thrusters fire, ${{Fs}}\,\text{N}$ in all at an $I_{sp}$ of 220 s. The liquid has ${{L}}\,\text{m}$ to fall to the outlet, and the rule is to keep them on for three times as long as a clean fall would take
+  - liquid oxygen is run through the pump to chill it, at ${{c}}\,\text{kg/s}$ for ${{tc}}\,\text{s}$, and goes overboard
+
+  How many meters per second does the mission gain by adding the burn? Make it negative if it loses. (Count the extra start's propellant as gone before either burn, and leave out the slight push that the settling thrusters give.)
+answer: gain
+unit: m/s
+abs: 0.8
+hints:
+  - How many kilograms does one more start use up, all told?
+  - Those kilograms were going to be thrown out of the main engine. What $\Delta v$ would the stage have had with them, and what does it have without?
+solution: |
+  The saving is in meters per second and the cost is in kilograms, so turn the cost into meters per second.
+
+  The settling comes first. The thrusters give the stage ${{Fs}}/({{m0}}\times10^3) = {{a}}\,\text{m/s}^2$, so a clean fall takes $\sqrt{2L/a} = {{tf:3}}\,\text{s}$ and they stay on for ${{ts}}\,\text{s}$. Their flow is the thrust over the exhaust velocity, so they use
+
+  $$\frac{ {{Fs}} \times {{ts}} }{220 \times 9.807} \approx {{ms:3}}\,\text{kg}$$
+
+  The chill-down uses ${{c}} \times {{tc}} = {{mc}}\,\text{kg}$, a good deal more. Together that's ${{dm:.1f}}\,\text{kg}$ that won't go through the main engine.
+
+  The tanks end up empty either way, so the final mass is the same, and in the [rocket equation](lesson:rocket-equation) only the starting mass changes. The loss is
+
+  $$v_e\ln\frac{m_0}{m_0 - \Delta m} \approx {{loss:3}}\,\text{m/s}$$
+
+  against the ${{S}}\,\text{m/s}$ saved, so the extra burn changes things by ${{gain:.1f}}\,\text{m/s}$. If that's only a few meters per second to the good I'd leave it out, because there's a cost that isn't in the sum. Every start is one more chance for the engine not to light, and on some engines it uses up a charge of igniter that can't be replaced.
+```
+
+```problem
+id: just-close-the-valves
+type: self
+level: 2
+prompt: |
+  A booster engine is cleared to run between 60% and 100% of full flow. At full flow its chamber is at 100 bar, the pressure drop across its injector is 20 bar, and the exhaust leaves the nozzle at 0.9 bar. The holes in the injector are a fixed size.
+
+  The booster has turned out light, and to land gently the engine would have to go down to 35%. A colleague writes: "The valves can do that already. Let's just close them further and change one line in the software."
+
+  Write the reply. Say what would happen inside the engine at 35% at sea level, with at least two numbers, and say what you'd do instead.
+rubric:
+  - The injector drop falls to about 2.5 bar, 7% of the chamber pressure, well below the 15 to 20% that's wanted, so the engine may chug
+  - The exit pressure falls to about 0.3 bar, below 0.4 of sea-level pressure, so the flow can separate inside the bell and shake it
+  - Proposes something real, such as an injector with a movable sleeve, a shorter bell, several smaller engines, or a landing burn timed to need no hover, and wants it tested on a stand before it flies
+solution: |
+  The valves can do it, but I don't think the engine can.
+
+  At 35% flow the chamber drops to 35 bar. The drop across the injector goes as the square of the flow, so it falls to $20 \times 0.35^2 = 2.45\,\text{bar}$, and that's only 7% of the chamber pressure, where it was 20%. Even at the 60% we're cleared for it's down to 12%. With so little drop, a wobble in the chamber pressure changes the flow that comes in, and the two can feed each other until the engine chugs.
+
+  The nozzle is in trouble too. Its exit pressure follows the chamber, so it falls to $0.9 \times 0.35 \approx 0.32\,\text{bar}$, about 0.31 of the pressure outside. We like to stay above 0.4. Below that the exhaust can come away from the wall, unevenly, and push the bell sideways.
+
+  The cheapest way out is not to throttle that far. We can keep the engine at 60% and time the landing burn so that the speed reaches zero at the ground. If we must have a gentle landing, we need an injector whose openings close down with the flow, and a shorter bell, and then a set of firings on the stand that work down to 35% in small steps while we watch the chamber pressure for oscillations.
 ```
 
 ```problem

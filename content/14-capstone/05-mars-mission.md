@@ -3,20 +3,27 @@ id: mars-mission
 title: Mission to Mars
 summary: The departure window, the transit, entry and landing at Mars, and the propellant plant that would make
   the return possible.
-minutes: 45
+minutes: 120
 prereqs:
   - orbital-refilling
   - interplanetary
   - space-power
 exercises:
+  - rocket-equation
   - interplanetary
-  - reentry
-  - space-power
 objectives:
-  - Build the Δv and timeline budget for an Earth–Mars–Earth mission
-  - Explain why entry, descent and landing at Mars is unusually hard for heavy vehicles
-  - Compute the power and mass flows of making methane and oxygen on Mars
-  - Identify the items that set the schedule (life support, power, entry, reliability)
+  - Build the Δv and timeline budget for an Earth–Mars–Earth mission, and find which limit sets how fast a ship can cross
+  - Show with numbers why entry, descent and landing at Mars gets harder as the vehicle gets heavier
+  - Compute the power, the mass flows and the landed mass of a plant that makes methane and oxygen on Mars
+  - Identify the items that set the schedule (life support, power, entry, reliability) and say what has to be shown first
+practice:
+  - finish-the-methane
+  - shortest-crossing
+  - last-of-the-fall
+  - thirsty-plant
+  - plant-pays-for-itself
+  - storm-before-the-window
+  - long-poles
 terms:
   - entry-descent-and-landing
   - supersonic-retropropulsion
@@ -137,9 +144,84 @@ solution: |
   Hundreds of metric tons, all of it made from air and ice, which is the job of the plant later in this lesson. Planning for a full load of around 1,000 t gives some margin.
 ```
 
+```problem
+id: finish-the-methane
+level: 2
+params:
+  vinf: {range: [2.7, 4.0], step: 0.1}
+  loss: {range: [300, 500], step: 50}
+  mf: {range: [120, 180], step: 10}
+  ve: {range: [3550, 3750], step: 50}
+derived:
+  vs: 1000 * sqrt(vinf^2 + 2 * 42830 / 3390)
+  dv: round(vs + loss, -1)
+  R: exp(dv / ve)
+  Rm: R - 1
+  mp: mf * Rm
+  ch4: mp / 4.6
+prompt: |
+  This one is half done, and you finish it.
+
+  Making methane on Mars takes water, and water has to be found and dug up. Oxygen can be made from the air alone. So somebody proposes a simpler plant that makes only the oxygen, with the methane for the trip home brought from the Earth. You'd like to know what that asks of the landers.
+
+  The crew's ship has a mass of ${{mf}}\,\text{t}$ when its tanks are empty. Its engines have $v_e = {{ve}}\,\text{m/s}$ and burn methane and oxygen at O/F 3.6. To get home a little sooner than on the slowest path, it has to leave Mars with $v_\infty = {{vinf:.1f}}\,\text{km/s}$.
+
+  **First,** the speed it would need at the surface, where the escape speed is $5.03\,\text{km/s}$: $\sqrt{ {{vinf:.1f}}^2 + 5.03^2 }\,\text{km/s}$, or about ${{vs:.0f}}\,\text{m/s}$.
+
+  **Second,** gravity and steering cost about ${{loss}}\,\text{m/s}$ on the way up, so the ship needs $\Delta v = {{dv}}\,\text{m/s}$.
+
+  **Third,** that takes a mass ratio of $e^{ {{dv}}/{{ve}} } \approx {{R}}$.
+
+  How many metric tons of methane would have to be landed?
+answer: ch4
+unit: t
+tolerance: 0.03
+hints:
+  - The mass ratio compares the full ship with the empty one. How much propellant is the difference?
+  - At O/F 3.6 there are 3.6 kg of oxygen with every kilogram of methane.
+solution: |
+  The full ship is ${{R}}$ times as heavy as the empty one, and the difference is propellant:
+
+  $$m_p = {{mf}} \times ({{R}} - 1) \approx {{mp}}\,\text{t}$$
+
+  Every 4.6 kg of that is 1 kg of methane and 3.6 kg of oxygen, so the methane is ${{mp}}/4.6 \approx {{ch4:3}}\,\text{t}$.
+
+  So the oxygen-only plant still saves most of the mass, because most of the propellant is oxygen. But at a hundred tons or so of cargo to a ship, the methane is one to three more landings that have to go right, and that's the price of not having to dig.
+```
+
 ## How long the trip takes
 
-Now the calendar. When the ship gets to Mars, the Earth isn't where it needs to be for the trip home. It's already ahead of Mars, and since it goes around the Sun faster, it's pulling away. So the crew wait until the planets are lined up for the trip back, and that takes about 454 days. Add it up: 259 days out, 454 on the surface and 259 home, roughly 2.7 years in all. A long-stay plan like this is called a [[conjunction-class-mission]]. The alternative, a short-stay opposition-class trip, needs considerably more $\Delta v$ and has long, hot or fast legs of its own, and most architectures assume the conjunction class.
+Now the calendar. When the ship gets to Mars, the Earth isn't where it needs to be for the trip home. In the 259 days of the crossing the ship went half way around the Sun, 180°, and the Earth went 255°. So on landing day the Earth is 75° ahead of Mars, and since it goes around the Sun faster, it's pulling away.
+
+For the trip home we need the opposite. The ship sweeps another 180° in 259 days, the Earth sweeps another 255° in the same time, and at the end of it they have to be in the same place. So on the day the crew leave, the Earth has to be 75° *behind* Mars. Until it is, they wait.
+
+:::think
+How long is that? Call the angle $\phi$: the Earth is $\phi$ ahead of Mars when the crew land, and it has to be $\phi$ behind when they leave. The Earth goes around the Sun at a rate $n_E$, and Mars at the slower rate $n_M$, both in radians a day. ([The interplanetary lesson](lesson:interplanetary) got the number. See if you can get the formula without looking.)
+
+```formula
+lhs: t_\text{wait}
+answer: (2*pi - 2*phi) / (nE - nM)
+vars: [phi, nE, nM]
+symbols: {phi: \phi, nE: n_E, nM: n_M}
+catch:
+  - answer: 2*phi / (nE - nM)
+    say: The Earth is the faster of the two, so its lead can only grow. How does a runner who keeps pulling ahead come to be behind?
+  - answer: -2*phi / (nE - nM)
+    say: That's a negative time. The Earth's lead can only grow, so how does it come to be behind?
+  - answer: (2*pi - phi) / (nE - nM)
+    say: By then the Earth has come all the way around and is level with Mars. It has to stop short of that.
+```
+
+---
+
+The Earth can't drop back, because it's the faster planet. It gets behind Mars the way a fast runner gets behind a slow one on a circular track, by nearly lapping it. So its lead has to grow from $\phi$ to a full turn less $\phi$, which is a gain of $2\pi - 2\phi$, and it gains at the rate $n_E - n_M$:
+
+$$t_\text{wait} = \frac{2\pi - 2\phi}{n_E - n_M}$$
+
+In degrees that's a gain of $360° - 2 \times 75° = 210°$, at the $0.46°$ a day by which the Earth outruns Mars. Keep a few more digits than I've printed and it comes to about 454 days.
+:::
+
+Add it up: 259 days out, 454 on the surface and 259 home, roughly 2.7 years in all. A long-stay plan like this is called a [[conjunction-class-mission]]. The alternative, a short-stay opposition-class trip, needs considerably more $\Delta v$ and has long, hot or fast legs of its own, and most architectures assume the conjunction class.
 
 :::think
 The refilled ship has $\Delta v$ to spare, and one thing it could buy is a shorter trip. Here is a simple family of trajectories that all leave tangent to the Earth's orbit. They aren't the best trajectories there are, but they show the trend correctly. For each transit time the table gives the injection burn and the speeds at Mars. Where does the cost of going faster show up?
@@ -157,6 +239,69 @@ Hardly at all at the Earth end. Cutting 80 days off the trip raises the injectio
 
 The bill comes due at Mars. A faster ellipse doesn't arrive tangent to Mars's orbit the way the Hohmann one does. It cuts across it at an angle, so Mars meets the ship with a much larger $v_\infty$: 7 km/s on the 150-day trip, against 2.65 on the slow one. A ship that braked with its engines would need several km/s more to stop. A ship that brakes in the air gets a faster, hotter, harder entry instead. So how quickly you can get to Mars is limited by the heat shield about as much as by the tanks.
 :::
+
+```problem
+id: shortest-crossing
+level: 3
+params:
+  md: {range: [200, 260], step: 10}
+  goal: {range: [3.61, 4.1], step: 0.01}
+  res: {choice: [0.9, 1.0, 1.1]}
+  vt: {range: [6.6, 9.7], step: 0.1}
+  tight: {choice: [0, 1]}
+derived:
+  mp: round(md * (exp((goal + res) / 3.58) - 1), -1)
+  m0: md + mp
+  have: 3.58 * ln(m0 / md)
+  tmi: have - res
+  e1: sqrt(2.65^2 + 85660 / 3515)
+  e2: sqrt(3.23^2 + 85660 / 3515)
+  e3: sqrt(3.96^2 + 85660 / 3515)
+  e4: sqrt(4.96^2 + 85660 / 3515)
+  e5: sqrt(6.24^2 + 85660 / 3515)
+  e6: sqrt(7.87^2 + 85660 / 3515)
+  ta: if(tmi > 4.07, 140, if(tmi > 3.85, 160, if(tmi > 3.71, 180, if(tmi > 3.64, 200, if(tmi > 3.60, 220, 259)))))
+  tb: if(vt > e6, 140, if(vt > e5, 160, if(vt > e4, 180, if(vt > e3, 200, if(vt > e2, 220, 259)))))
+  days: max(ta, tb)
+require:
+  - tmi > 3.585
+  - abs(tmi - 3.60) > 0.012 && abs(tmi - 3.64) > 0.012 && abs(tmi - 3.71) > 0.012 && abs(tmi - 3.85) > 0.012 && abs(tmi - 4.07) > 0.012
+  - abs(vt - e2) > 0.03 && abs(vt - e3) > 0.03 && abs(vt - e4) > 0.03 && abs(vt - e5) > 0.03 && abs(vt - e6) > 0.03
+  - if(tight > 0.5, ta > tb, tb > ta)
+prompt: |
+  The flight surgeons want the crew out of deep space as soon as possible, and they've asked you for the shortest crossing the ship can make. It's waiting in a 400 km orbit around the Earth with ${{mp}}\,\text{t}$ of propellant. Without it the ship, crew and cargo come to ${{md}}\,\text{t}$. The exhaust velocity is $3.58\,\text{km/s}$, and ${{res:.1f}}\,\text{km/s}$ has to be kept for corrections and the landing. The ship's heat shield has been qualified for entry at up to ${{vt:.1f}}\,\text{km/s}$, which is taken $125\,\text{km}$ above the surface of Mars.
+
+  These are the crossings on offer.
+
+  | Days | Injection burn (km/s) | $v_\infty$ at Mars (km/s) |
+  |:--:|:--:|:--:|
+  | 259 | 3.57 | 2.65 |
+  | 220 | 3.60 | 3.23 |
+  | 200 | 3.64 | 3.96 |
+  | 180 | 3.71 | 4.96 |
+  | 160 | 3.85 | 6.24 |
+  | 140 | 4.07 | 7.87 |
+
+  Which one do you tell them? Answer with its length in days. ($R = 3{,}390\,\text{km}$ and $\mu = 42{,}830\,\text{km}^3/\text{s}^2$ for Mars.)
+answer: days
+unit: days
+abs: 0.5
+hints:
+  - Two things on the ship limit how fast it can go. Which column of the table does each of them belong to?
+  - The heat shield is rated for the speed at the top of the atmosphere, and the table gives the speed far from Mars.
+solution: |
+  Two things can stop the ship: its tanks, which have to pay for the injection burn, and its heat shield, which has to survive the arrival. So work out what each of them allows and take the more careful answer.
+
+  The tanks first. The [rocket equation](lesson:rocket-equation) gives what the ship has,
+
+  $$\Delta v = 3.58 \times \ln\frac{ {{m0}} }{ {{md}} } \approx {{have:.2f}}\,\text{km/s}$$
+
+  and after the ${{res:.1f}}\,\text{km/s}$ set aside, ${{tmi:.2f}}\,\text{km/s}$ is left for the injection burn. By that column the shortest crossing is ${{ta}}$ days.
+
+  The shield is rated for the speed at the top of the atmosphere, and the ship picks up speed as it falls in. At $r = 3{,}515\,\text{km}$ the entry speed is $\sqrt{v_\infty^2 + 24.37}$, which for the six rows comes to ${{e1:.2f}}$, ${{e2:.2f}}$, ${{e3:.2f}}$, ${{e4:.2f}}$, ${{e5:.2f}}$ and ${{e6:.2f}}\,\text{km/s}$. The shortest crossing that stays under ${{vt:.1f}}$ is ${{tb}}$ days.
+
+  Both have to hold, so the answer is the longer of the two, ${{days}}$ days. It tells you what to work on, too. If the tanks set it, another tanker flight buys days. If the shield does, more propellant buys nothing.
+```
 
 ## Entry, descent and landing
 
@@ -223,17 +368,35 @@ solution: |
 Robotic landers get around this by staying light. They keep $\beta$ under about $150\,\text{kg/m}^2$, with a wide aeroshell around a light payload, and once the air has taken off most of their speed they open a parachute while still flying faster than sound.
 
 :::think
-Why can't a 100 t ship do the same? Think about what happens to $\beta$ when you make a vehicle bigger without changing its shape or its density.
+Why can't a 100 t ship do the same? Take a lander with $\beta = m/(C_D A)$ that works, and make it $k$ times as long, with the same shape and the same average density. What's its ballistic coefficient now?
+
+```formula
+lhs: \beta_\text{new}
+answer: k * beta
+vars: [k, beta]
+symbols: {beta: \beta}
+catch:
+  - answer: k^3 * beta
+    say: That's what the mass does. The face it turns to the air has grown too.
+  - answer: beta / k
+    say: Which grows faster with size, the volume or the area?
+  - answer: beta
+    say: Same shape and same density, but the mass and the frontal area don't grow at the same rate.
+```
 
 ---
 
-Make it twice as long. The mass goes with the volume, so it's eight times as much. The frontal area goes with the square of the length, so it's four times as much. And $\beta = m/(C_D A)$ doubles. In general $\beta \propto L$, so a big vehicle has a high $\beta$ just by being big. A ship the size of Starship falling belly first, with a couple of hundred metric tons spread over roughly $450\,\text{m}^2$, has a $\beta$ of several hundred kg/m², even with the broadest face it can be given.
+The mass goes with the volume, so it's $k^3$ times as much. The frontal area goes with the square of the length, so it's $k^2$ times as much, and $C_D$ belongs to the shape and doesn't change. That leaves
+
+$$\beta_\text{new} = \frac{k^3 m}{C_D\,k^2 A} = k\,\beta$$
+
+So a big vehicle has a high $\beta$ just by being big. A ship the size of Starship falling belly first, with a couple of hundred metric tons spread over roughly $450\,\text{m}^2$, has a $\beta$ of several hundred kg/m², even with the broadest face it can be given.
 
 A parachute doesn't rescue it either. Near the ground a falling body stops speeding up when drag balances its weight:
 
 $$\tfrac12\rho v_t^2 C_D A = m g \quad\Longrightarrow\quad v_t = \sqrt{\frac{2\beta g}{\rho}}$$
 
-So doubling the size raises the terminal speed by $\sqrt2$, and at Mars the terminal speed starts out far higher than at home. Compare the same $\beta$ on both planets. Mars has $g = 3.71\,\text{m/s}^2$ and, near the ground, $\rho \approx 0.015\,\text{kg/m}^3$, against $9.81$ and $1.225$ for the Earth, so
+So doubling the length raises the terminal speed by $\sqrt2$, and at Mars the terminal speed starts out far higher than at home. Compare the same $\beta$ on both planets. Mars has $g = 3.71\,\text{m/s}^2$ and, near the ground, $\rho \approx 0.015\,\text{kg/m}^3$, against $9.81$ and $1.225$ for the Earth, so
 
 $$\frac{v_{t,\text{Mars}}}{v_{t,\text{Earth}}} = \sqrt{\frac{3.71/0.015}{9.81/1.225}} \approx 5.6$$
 
@@ -270,6 +433,79 @@ solution: |
   The same body falling at sea level on the Earth would reach only ${{ve:3}}\,\text{m/s}$, so at Mars it falls ${{ratio:3}}$ times faster. The speed of sound on Mars is about 240 m/s, so a vehicle with $\beta$ much above $100\,\text{kg/m}^2$ is still supersonic near the ground, and the last of the braking has to be done with engines.
 ```
 
+```problem
+id: last-of-the-fall
+level: 3
+params:
+  m: {range: [200, 260], step: 10}
+  CA: {range: [600, 750], step: 50}
+  a: {range: [6, 12], step: 1}
+  ve: {choice: [3300, 3400, 3500]}
+  g3: {choice: [30, 40, 50]}
+derived:
+  beta: 1000 * m / CA
+  vt: sqrt(2 * beta * 3.71 / 0.015)
+  dv: vt * (1 + 3.71 / a)
+  mp: m * (1 - exp(-dv / ve))
+  m2: m * (1 + g3 / 100)
+  k: sqrt(1 + g3 / 100)
+  dv2: dv * k
+  mp2: m2 * (1 - exp(-dv2 / ve))
+  more: mp2 - mp
+  up: 100 * more / mp
+prompt: |
+  A heavy ship comes down through the Martian air belly first. Suppose that by the time it's near the ground it has settled to its terminal speed. Then it swings its tail down and lights its engines, and the propellant for that has to be on board, all the way from the Earth. We'll find how much it is.
+steps:
+  - ask: |
+      The ship is falling straight down at $v_t$. The engines take its speed off at a steady rate $a$ until it's standing still at the ground. Tail down, it's a much narrower ship, so count on no help from the drag. How much $\Delta v$ have the engines used, in terms of $v_t$, $a$ and Mars's $g$?
+    lhs: \Delta v
+    answer: vt * (1 + g / a)
+    vars: [vt, a, g]
+    symbols: {vt: v_t}
+    catch:
+      - {answer: vt, say: "That's the speed they took off. What else were the engines doing for as long as the burn lasted?"}
+      - {answer: vt * (1 - g / a), say: "That has gravity helping. Which way does it pull on a ship that's trying to stop?"}
+      - {answer: g * vt / a, say: "That's the part that holds the ship up. It also has to stop."}
+    hints:
+      - To slow the ship at the rate $a$, how hard do the engines have to push on each kilogram?
+      - The burn lasts a time $v_t/a$.
+    solution: |
+      Gravity is pulling the ship down at $g$ all the while, so to slow it at the rate $a$ the engines have to give it an acceleration $a + g$. The burn lasts until the speed is gone, a time $v_t/a$. So
+
+      $$\Delta v = (a + g)\,\frac{v_t}{a} = v_t\left(1 + \frac{g}{a}\right)$$
+
+      A hard stop costs less than a gentle one, as it does for [any landing](lesson:powered-descent).
+  - ask: |
+      The ship has a mass of ${{m}}\,\text{t}$ when the engines light, and its belly has $C_D A = {{CA}}\,\text{m}^2$. Near the ground $\rho = 0.015\,\text{kg/m}^3$ and $g = 3.71\,\text{m/s}^2$. It slows at $a = {{a}}\,\text{m/s}^2$, and its engines have $v_e = {{ve}}\,\text{m/s}$. How much propellant does the landing burn use?
+    answer: mp
+    unit: t
+    tolerance: 0.03
+    hints:
+      - The terminal speed isn't given, but the mass and the drag area are.
+      - With the $\Delta v$ in hand, what fraction of the ship is left at the end of the burn?
+    solution: |
+      The ballistic coefficient is ${{m}}\times10^3/{{CA}} \approx {{beta:.0f}}\,\text{kg/m}^2$, so the ship is falling at
+
+      $$v_t = \sqrt{\frac{2\beta g}{\rho}} = \sqrt{\frac{2 \times {{beta:.0f}} \times 3.71}{0.015}} \approx {{vt:.0f}}\,\text{m/s}$$
+
+      which is well above the speed of sound there. The burn takes $\Delta v = {{vt:.0f}} \times (1 + 3.71/{{a}}) \approx {{dv:.0f}}\,\text{m/s}$. The ship starts it at ${{m}}\,\text{t}$ and what's gone at the end is
+
+      $$m_p = {{m}} \times \left(1 - e^{-{{dv:.0f}}/{{ve}} }\right) \approx {{mp:3}}\,\text{t}$$
+  - ask: |
+      The next version will weigh ${{g3}}\%$ more when its engines light, with the same belly and the same engines, slowing at the same rate. By how many metric tons does the landing propellant have to go up?
+    answer: more
+    unit: t
+    tolerance: 0.06
+    hints:
+      - It isn't ${{g3}}\%$ more. What does the extra weight do to the speed the ship is falling at?
+    solution: |
+      There's ${{g3}}\%$ more ship to stop, and it's falling faster as well, because $v_t$ goes as $\sqrt{\beta}$. The $\Delta v$ goes up by a factor of $\sqrt{1.{{g3}} } \approx {{k:4}}$ to ${{dv2:.0f}}\,\text{m/s}$, and
+
+      $$m_p = {{m2:.0f}} \times \left(1 - e^{-{{dv2:.0f}}/{{ve}} }\right) \approx {{mp2:3}}\,\text{t}$$
+
+      That's ${{more:3}}\,\text{t}$ more, or ${{up:.0f}}\%$ more propellant for ${{g3}}\%$ more ship. On the Earth the same ship would be falling at less than a fifth of the speed, and the burn would be a small matter. At Mars it's a good part of what the ship could have carried as cargo. And this is the kind end of the range, since a ship this heavy may not have settled to its terminal speed by the time it has to light its engines.
+```
+
 ## Making propellant on Mars
 
 Why not just bring the propellant for the trip home? Because it's hundreds of metric tons, and every one of them would have to be landed on Mars, which is the very thing the last two sections were about. So the plan instead is [[in-situ-resource-utilization]]: making methane and oxygen on Mars, out of what's there. In fact methane and oxygen were chosen partly *because* they can be made there. The Martian air is 95% carbon dioxide, and there's water ice in the ground at many latitudes. NASA's MOXIE experiment, on the Perseverance rover, has already made small amounts of oxygen from Martian carbon dioxide. Making methane as well needs hydrogen, and that has to come from the water.
@@ -298,6 +534,58 @@ That backward combustion also sets the floor on the energy. The plant starts wit
 
 The real plant needs more than that, and it's worth seeing where the extra goes. The plant buys its energy at the electrolyzer, as electricity. Splitting a mole of liquid water takes 286 kJ of energy in all (285.8, to be exact). An ideal cell could take about 49 kJ of that as heat and only 237 kJ as electricity, but a practical cell supplies all of it electrically, and there are four moles of water to split for each mole of methane, so that's $4 \times 285.8 = 1{,}143\,\text{kJ}$. The Sabatier reactor then gives about 250 kJ per mole of methane back, but as heat, and the plant can't use that to drive the electrolysis. So the books balance, $1{,}143 - 250 \approx 890$, as they have to, and the plant pays 1,143 kJ of electricity for every mole of methane it makes.
 
+```problem
+id: thirsty-plant
+level: 3
+cases:
+  - {leak: 1, verdict: "So the first group is right, and I'd be looking for a hydrogen leak today, because hydrogen and oxygen in the same plant are a fire waiting to start."}
+  - {leak: 0, verdict: "So no hydrogen is getting out between the electrolyzer and the reactor. All of it arrives and is used, and the water that's missing went missing afterward, on its way back. I'd look at the condenser and its drain, and if the lost water has been freezing somewhere, there should be ice to find."}
+params:
+  ch: {range: [30, 60], step: 1}
+  y: {range: [8, 18], step: 1}
+  z: {range: [15, 40], step: 1}
+derived:
+  h2u: ch * 8.064 / 16.04
+  h2m: if(leak > 0.5, h2u / (1 - y / 100), h2u)
+  ox: round(h2m * 32 / 4.032, 1)
+  back: ch * 36.03 / 16.04
+  ret: if(leak > 0.5, back, back * (1 - z / 100))
+  wat: round(h2m * 18.015 / 2.016 - ret, 1)
+  plan: ch * 36.03 / 16.04
+  pw: round(h2m * 1000 / 2.016 * 0.2858 / 0.7 / 86.4)
+  h2calc: ox * 4.032 / 32
+  lost: leak * (h2calc - h2u)
+prompt: |
+  A pilot plant is running on Mars. In it the electrolyzer splits water, the hydrogen goes to the Sabatier reactor, and the water the reactor makes is condensed and sent back to the electrolyzer. It's using more ice than it should. This is the record for one day.
+
+  | Reading | One day |
+  |:--|:--:|
+  | Methane made | ${{ch}}\,\text{kg}$ |
+  | Oxygen made | ${{ox:.1f}}\,\text{kg}$ |
+  | Fresh water taken in | ${{wat:.1f}}\,\text{kg}$ |
+  | Electrolyzer power | ${{pw}}\,\text{kW}$ |
+
+  For that much methane the plant should have needed ${{plan:.0f}}\,\text{kg}$ of fresh water. One group thinks hydrogen is leaking out before it gets to the reactor. The other thinks the water from the reactor isn't all coming back. How many kilograms of hydrogen a day is the plant losing? Answer 0 if it isn't losing any. (Molar masses in g/mol: hydrogen 2.016, oxygen 32.00, water 18.02, methane 16.04. The reactor turns no hydrogen into anything but methane and water.)
+answer: lost
+unit: kg
+abs: 0.35
+hints:
+  - Both faults make the plant thirsty, so the water can't tell them apart. Which reading would be different in the two cases?
+  - The oxygen tells you how much hydrogen was made, and the methane tells you how much was used.
+solution: |
+  Lost hydrogen and lost water both have to be made up with fresh water, so the water meter can't settle it. The oxygen can. It's made in the same place as the hydrogen and at the same moment, one molecule for every two, so it's a record of how much hydrogen the electrolyzer made:
+
+  $${{ox:.1f}} \times \frac{2 \times 2.016}{32.00} \approx {{h2calc:4}}\,\text{kg of hydrogen made}$$
+
+  The methane is a record of how much hydrogen the reactor used, four molecules for each one of methane:
+
+  $${{ch}} \times \frac{4 \times 2.016}{16.04} \approx {{h2u:4}}\,\text{kg of hydrogen used}$$
+
+  The difference is ${{lost:.1f}}\,\text{kg}$ a day, to within the rounding of the readings. {{verdict}}
+
+  There's a shorter way to see it. A healthy plant makes about 4 kg of oxygen for each kilogram of methane, whatever happens to its water, and only lost hydrogen can push that up.
+```
+
 ## Power for the plant
 
 Once we know the energy per mole, the power follows from two choices: how much propellant to make, and how long the plant has to make it.
@@ -306,6 +594,8 @@ Once we know the energy per mole, the power follows from two choices: how much p
 Make 1,000 t of methane and oxygen at O/F 3.6 in one [[synodic-period]], 780 days, so that the plant can run from one launch window to the next. Count only the electrolysis, at the 1,143 kJ of electricity per mole of methane we just found, with no other losses. What average electrical power does the plant need, and how much carbon dioxide and water go in?
 
 ---
+
+Power is energy over time and we have the time, so what we're after is the energy. The cost we worked out is for a mole of methane, so the job is to find how many moles of methane there are in the load.
 
 First split the propellant. At O/F 3.6 there are 3.6 kg of oxygen for every kilogram of methane, so the methane is a fraction $1/(1 + 3.6)$ of the total: $1{,}000/4.6 = 217\,\text{t}$, and the other $783\,\text{t}$ is oxygen to be used.
 
@@ -322,11 +612,32 @@ Now the feedstock. Each mole of methane takes one $\mathrm{CO_2}$ (44 g) and, ne
 That's with no losses at all, and the real plant does worse in two ways. Electrolyzers are perhaps 60 to 80% efficient. And the plant has other work to do: it has to capture and compress the carbon dioxide, dig and melt the ice, and liquefy everything it makes and keep it cold. A realistic total is roughly half a megawatt to a megawatt of continuous power.
 :::
 
-That power is what sets the schedule for the propellant plant, and it isn't easy to come by. Sunlight weakens with the square of the distance from the Sun, so at Mars, 1.524 AU out, it's $1{,}361/1.524^2 \approx 590\,\text{W/m}^2$ ([space power](lesson:space-power)). A flat array lying on the ground doesn't get that all day, though. It collects in proportion to the cosine of the Sun's angle from overhead, and for an array at the equator, with the Sun passing straight overhead at noon, that angle swings steadily from $-90^\circ$ at sunrise to $+90^\circ$ at sunset. Averaged over the daylight half of the day, the cosine comes to
+That power is what sets the schedule for the propellant plant, and it isn't easy to come by. Sunlight weakens with the square of the distance from the Sun, so at Mars, 1.524 AU out, it's $1{,}361/1.524^2 \approx 590\,\text{W/m}^2$ ([space power](lesson:space-power)). A flat array lying on the ground doesn't get that all day, though. It collects in proportion to the cosine of the Sun's angle from overhead, and for an array at the equator, with the Sun passing straight overhead at noon, that angle swings steadily from $-90^\circ$ at sunrise to $+90^\circ$ at sunset.
+
+:::think
+So how much light does it get on average, over the whole day and night, if the sunlight arriving from overhead is $S$?
+
+```formula
+lhs: \bar S
+answer: S / pi
+vars: [S]
+catch:
+  - answer: 2 * S / pi
+    say: That's the average while the Sun is up. The plant runs at night too.
+  - answer: S / 2
+    say: That would be a panel that turned to face the Sun all day. This one lies flat.
+```
+
+---
+
+While the Sun is up, the angle runs evenly over half a turn, so the average of the cosine is
 
 $$\frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta = \frac{2}{\pi}$$
 
-and at night the array gets nothing, so over a whole day it sees $1/\pi$ of the overhead sunlight, about 190 W/m². Some is lost in the dusty air, leaving perhaps 140 W/m² at the panels, and cells of 25% efficiency turn that into about 35 W of electricity per square meter. Half a megawatt then needs some 14,000 m² of array, a square about 120 m on a side, plus storage for the night. And global dust storms can cut the light for weeks. Fission reactors of tens of kilowatts each are in development as the alternative.
+and the Sun is up for half the time. At night the array gets nothing, so over the whole day the average is half of that, $\bar S = S/\pi$.
+:::
+
+That makes about 190 W/m² out of the 590. Some is lost in the dusty air, leaving perhaps 140 W/m² at the panels, and cells of 25% efficiency turn that into about 35 W of electricity per square meter. Half a megawatt then needs some 14,000 m² of array, a square about 120 m on a side, plus storage for the night. And global dust storms can cut the light for weeks. Fission reactors of tens of kilowatts each are in development as the alternative.
 
 ```problem
 id: isru-power
@@ -415,6 +726,80 @@ solution: |
   Thousands to tens of thousands of square meters, all of which has to be landed, unrolled and kept free of dust. That's one reason fission power keeps being studied for Mars.
 ```
 
+```problem
+id: plant-pays-for-itself
+level: 3
+params:
+  al: {range: [100, 160], step: 10}
+  q: {range: [35, 55], step: 5}
+  M: {range: [800, 1200], step: 50}
+  T: {range: [400, 500], step: 10}
+derived:
+  tp: al * q * 1000 / 86400
+  secs: al * q / 1000
+  mpl: M * tp / T
+  T2: T + 780
+  mpl2: M * tp / T2
+  save: mpl - mpl2
+  ratio: M / mpl
+prompt: |
+  A propellant plant has to be landed too, and so does whatever powers it. We can ask how long it takes to earn its passage.
+steps:
+  - ask: |
+      The plant and its power supply together have a mass of $\alpha$ kilograms for each watt of power, and making one kilogram of propellant takes $q$ joules. How long must the plant run before it has made its own mass in propellant?
+    lhs: t
+    answer: alpha * q
+    vars: {alpha: [0.05, 0.2], q: [2e7, 6e7]}
+    symbols: {alpha: \alpha}
+    catch:
+      - {answer: q / alpha, say: "Try the units. Kilograms per watt and joules per kilogram have to combine into seconds."}
+      - {answer: alpha / q, say: "Try the units. Kilograms per watt and joules per kilogram have to combine into seconds."}
+    hints:
+      - Suppose the plant runs on a power $P$. What does it weigh, and how many kilograms a second does it make?
+    solution: |
+      Give the plant a power $P$. It weighs $\alpha P$, and it makes $P/q$ kilograms of propellant a second. The time to make its own mass is one divided by the other, and the power cancels:
+
+      $$t = \frac{\alpha P}{P/q} = \alpha\,q$$
+
+      So a big plant and a small one pay for themselves equally fast.
+  - ask: |
+      Take $\alpha = {{al}}\,\text{kg}$ for each kilowatt and $q = {{q}}\,\text{MJ}$ for each kilogram, which covers the digging, the electrolysis and the liquefying. How many days is that?
+    answer: tp
+    unit: days
+    solution: |
+      A kilowatt is a thousand watts, so $\alpha = {{al}}/1{,}000\,\text{kg/W}$ and
+
+      $$t = \frac{ {{al}} }{1{,}000} \times {{q}}\times10^6 = {{secs}}\times10^6\,\text{s}$$
+
+      At $86{,}400$ seconds a day that's about ${{tp:3}}$ days.
+  - ask: |
+      The ship home needs ${{M}}\,\text{t}$ of propellant. The plant arrives with the crew and has ${{T}}$ days to make it. What's the smallest mass of plant and power supply that will do, in metric tons?
+    answer: mpl
+    unit: t
+    tolerance: 0.03
+    hints:
+      - In ${{T}}$ days, how many times its own mass does the plant make?
+    solution: |
+      In ${{T}}$ days it makes its own mass ${{T}}/{{tp:3}}$ times over. So it has to weigh
+
+      $${{M}} \times \frac{ {{tp:4}} }{ {{T}} } \approx {{mpl:3}}\,\text{t}$$
+
+      Landing the propellant instead would have meant ${{M}}\,\text{t}$, which is ${{ratio:2}}$ times as much.
+  - ask: |
+      Suppose the plant is sent one launch window earlier, 780 days before the crew, lands without anybody aboard and starts work by itself. How many metric tons less would have to be landed?
+    answer: save
+    unit: t
+    tolerance: 0.04
+    hints:
+      - The load is the same and the time isn't.
+    solution: |
+      Now it has ${{T}} + 780 = {{T2}}$ days for the same load, so it can be smaller:
+
+      $${{M}} \times \frac{ {{tp:4}} }{ {{T2}} } \approx {{mpl2:3}}\,\text{t}$$
+
+      That's ${{save:3}}\,\text{t}$ less to land. I'd want to send it early even if it saved nothing, because it will have been making propellant for well over a year by the day the crew have to decide whether to leave the Earth. What it costs is a window, and a plant that has to run for two years with nobody there to fix it.
+```
+
 ## What sets the schedule
 
 Engineers call the item that sets a program's schedule its "long pole": the thing that will take longest to make ready, however hard everyone works on everything else. For a crewed Mars mission most lists have the same few items on them.
@@ -430,18 +815,71 @@ And the last is reliability, over a long chain of events. Each ship needs a camp
 Plans for when ships, and then crews, might go have moved repeatedly, so I'd read any date you see as a goal rather than a forecast.
 
 ```problem
+id: storm-before-the-window
+level: 3
+params:
+  A: {range: [700, 900], step: 50}
+  H: {range: [80, 120], step: 10}
+  f: {choice: [4, 5, 6, 7, 8]}
+  s: {range: [40, 90], step: 5}
+  D: {range: [200, 260], step: 10}
+  M0: {range: [700, 920], step: 10}
+  q: {range: [36, 48], step: 2}
+derived:
+  net: A - H
+  rate: net * 86.4 / (q * 1000)
+  dim: A * f / 100
+  short: H - dim
+  burn: short * 86.4 / (4.5 * 1000)
+  after: D - s
+  made: rate * after
+  used: burn * s
+  end: M0 + made - used
+  ans: end - 1000
+  naive: M0 + rate * D - 1000
+require: abs(ans) > 20 && short > 10
+prompt: |
+  The crew leave Mars in ${{D}}$ days, and the ship must have $1{,}000\,\text{t}$ of methane and oxygen aboard. The tanks hold ${{M0}}\,\text{t}$ this morning. The solar arrays average ${{A}}\,\text{kW}$ over a clear day. The base uses ${{H}}\,\text{kW}$ of it, day and night, and everything else goes to the propellant plant, which needs ${{q}}\,\text{MJ}$ for each kilogram.
+
+  A dust storm has just closed in. The forecast is that it'll last ${{s}}$ days and that the arrays will give ${{f}}\%$ of their clear-sky power until it's over. The plant will be shut down. If the base runs short it can burn propellant from the ship's tanks in a generator, which gives $4.5\,\text{MJ}$ of electricity for each kilogram.
+
+  How will the ship stand on departure day? Give the number of metric tons above the load it needs, negative if it's short.
+answer: ans
+unit: t
+abs: 6
+hints:
+  - The storm costs propellant in two ways.
+  - During the storm, how much power is the base missing, and how many kilograms a day does the generator burn to supply it?
+solution: |
+  Take the storm first. The arrays give ${{f}}\%$ of ${{A}}$, or ${{dim}}\,\text{kW}$, and the base wants ${{H}}$, so the generator has to supply ${{short}}\,\text{kW}$. In a day that's ${{short}} \times 86.4\,\text{MJ}$, which burns
+
+  $$\frac{ {{short}} \times 86.4 }{4.5 \times 1{,}000} \approx {{burn:3}}\,\text{t a day}$$
+
+  and in ${{s}}$ days about ${{used:3}}\,\text{t}$ goes out of the tanks.
+
+  When the sky clears, the plant gets ${{A}} - {{H}} = {{net}}\,\text{kW}$ again and makes
+
+  $$\frac{ {{net}} \times 86.4 }{ {{q}} \times 1{,}000 } \approx {{rate:4}}\,\text{t a day}$$
+
+  for the ${{after}}$ days that are left, about ${{made:3}}\,\text{t}$. On departure day the tanks hold ${{M0}} - {{used:3}} + {{made:3}} \approx {{end:.0f}}\,\text{t}$. Take off the $1{,}000\,\text{t}$ the ship needs and that's ${{ans:.0f}}\,\text{t}$.
+
+  Without the storm it would have been ${{naive:.0f}}$. If the number you got is negative, the crew would want to know today, while there's still something to turn off, because the next chance to leave is 26 months away.
+```
+
+```problem
 id: long-poles
 type: self
 level: 3
 prompt: |
-  You're reviewing a plan for a crewed Mars mission that uses refilled ships, direct entry and propellant made on Mars. Pick the two long poles you think will be hardest to deal with, and for each one say (a) what would have to be demonstrated, and (b) whether that can be done without a crew.
+  You're reviewing a plan for a crewed Mars mission that uses refilled ships, direct entry and propellant made on Mars. The plan has the crew going at the very next launch window. Pick the two long poles you think will be hardest to deal with. For each one say what would have to be demonstrated and at what size (give a number), and whether that can be done without a crew. Then say how many windows you'd want before a crew goes.
 rubric:
   - Names two credible long poles (e.g. surface power and the propellant plant, heavy EDL, life support, radiation, refilling)
   - For each, proposes a concrete demonstration (e.g. uncrewed landings at a window, a pilot plant producing propellant, long-duration life-support tests)
   - Recognizes which can be settled by uncrewed precursors (EDL, the propellant plant, power) and which need human data (life support over years, radiation health effects)
-  - Ties the schedule to the 26-month window cadence
+  - Gives each demonstration a size, such as tens of metric tons landed, or hundreds of kilowatts running for a year
+  - Ties the schedule to the 26-month window cadence, and comes out with a number of windows
 solution: |
-  A strong answer might pick **surface power and propellant production** and **heavy EDL**. Both can be demonstrated without a crew. Uncrewed ships landed at an early window prove entry and supersonic retropropulsion at full scale, and they can carry down a pilot plant and its power system. That plant then has to make propellant at a meaningful rate before any crew commits to depending on it.
+  A strong answer might pick **surface power and propellant production** and **heavy EDL**. Both can be demonstrated without a crew. Uncrewed ships landed at an early window prove entry and supersonic retropropulsion at full scale, which means something like 100 t on the ground, when about one metric ton is the most anyone has landed so far. They can carry down a pilot plant and its power system. That plant then has to make propellant at a meaningful rate, a ton or two a day on several hundred kilowatts, before any crew commits to depending on it.
 
   The other natural pick is **life support and crew health over 2.7 years**. Part of that can be settled on the Earth and in low orbit, where closed-loop systems have run for years on a space station. But radiation and the effects of a long mission on the body need human data, or else a risk that's knowingly accepted.
 

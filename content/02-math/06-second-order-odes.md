@@ -2,19 +2,30 @@
 id: second-order-odes
 title: Second-Order Linear ODEs
 summary: The mass, spring and damper, solved from scratch; the characteristic equation, the damping ratio and the three kinds of response.
-minutes: 45
+minutes: 90
 prereqs:
   - first-order-odes
   - complex-numbers
   - oscillations
+  - rotational-dynamics
 exercises:
   - first-order-odes
-  - complex-numbers
+  - rotational-dynamics
 objectives:
   - Solve a constant-coefficient second-order ODE by way of its characteristic equation
   - Tell an underdamped response from a critically damped or overdamped one
   - Read the natural frequency and the damping ratio off the standard form
   - Fit the two constants of a solution to a starting position and velocity
+  - Get the damping and the stiffness of a real part from a record of its ringing
+  - Choose a spring and a damper that meet limits on time, travel and force
+practice:
+  - finish-the-knock
+  - underdamped-release
+  - soft-capture
+  - cold-valve
+  - after-the-shake-test
+  - fastest-pitch-loop
+  - stiffen-the-bracket
 terms:
   - characteristic-equation
   - damping-ratio
@@ -121,8 +132,12 @@ type: expression
 level: 1
 vars: {k: [100, 5000], m: [1, 50]}
 prompt: |
-  Write the critical damping coefficient $c_\text{crit}$, the value of $c$ that makes $\zeta = 1$, in terms of `k` and `m`.
+  Write the critical damping coefficient $c_\text{crit}$, the value of $c$ that makes $\zeta = 1$, in terms of $k$ and $m$.
+lhs: c_{\text{crit}}
 answer: 2 * sqrt(k * m)
+catch:
+  - {answer: sqrt(k * m), say: "Look at the definition of the damping ratio again. There's a 2 in it."}
+  - {answer: 2 * sqrt(k / m), say: "Check the units. This is a frequency, and c is in newton-seconds per meter."}
 answerTex: 2\sqrt{km}
 solution: |
   The damping ratio is defined as $\zeta = c/(2\sqrt{km})$, so it equals 1 when $c = 2\sqrt{km}$. You can also write that as $c_\text{crit} = 2m\omega_n$.
@@ -130,7 +145,28 @@ solution: |
 
 ## Solving by trying an exponential
 
-In the last lesson the equation $\dot x = -x/\tau$ was solved by $e^{-t/\tau}$, a function whose derivative is just a constant times itself. Our equation asks for something similar: a function that, added to a multiple of its first derivative and a multiple of its second, gives zero. An exponential's derivatives all look like the exponential, so it's the natural thing to try again. Let $x = e^{st}$, with $s$ a constant we don't know yet. Each time we differentiate, a factor of $s$ comes down, so $\dot x = se^{st}$ and $\ddot x = s^2e^{st}$. Put those in, and every term carries the same exponential, which we can pull out:
+In the last lesson the equation $\dot x = -x/\tau$ was solved by $e^{-t/\tau}$, a function whose derivative is just a constant times itself. Our equation asks for something similar: a function that, added to a multiple of its first derivative and a multiple of its second, gives zero. An exponential's derivatives all look like the exponential, so it's the natural thing to try again. Let $x = e^{st}$, with $s$ a constant we don't know yet, and see what the equation makes of it.
+
+:::think
+Put $x = e^{st}$ into $\ddot x + 2\zeta\omega_n\dot x + \omega_n^2\,x = 0$ and find out which values of $s$ work. There are two of them, alike except for a sign in front of a square root. Give the one with the plus.
+
+```formula
+lhs: s
+answer: -zeta * wn + wn * sqrt(zeta^2 - 1)
+vars: [zeta, wn]
+symbols: {wn: \omega_n}
+catch:
+  - answer: -2 * zeta * wn + 2 * wn * sqrt(zeta^2 - 1)
+    say: You're a factor of 2 out. The quadratic formula has a 2 underneath.
+  - answer: -zeta * wn - wn * sqrt(zeta^2 - 1)
+    say: That one works too. The question asks for the other one, with the plus sign.
+  - answer: zeta * wn + wn * sqrt(zeta^2 - 1)
+    say: With this one the exponential grows. Check the sign of the first term in the quadratic formula.
+```
+
+---
+
+Each time we differentiate, a factor of $s$ comes down, so $\dot x = se^{st}$ and $\ddot x = s^2e^{st}$. Put those in, and every term carries the same exponential, which we can pull out:
 
 $$\left(s^2 + 2\zeta\omega_n s + \omega_n^2\right)e^{st} = 0$$
 
@@ -141,6 +177,7 @@ $$s = \frac{-2\zeta\omega_n \pm \sqrt{4\zeta^2\omega_n^2 - 4\omega_n^2}}{2}$$
 and a factor of $4\omega_n^2$ comes out of the square root as $2\omega_n$, which cancels the 2 underneath:
 
 $$s^2 + 2\zeta\omega_n s + \omega_n^2 = 0 \qquad\Longrightarrow\qquad s = -\zeta\omega_n \pm \omega_n\sqrt{\zeta^2 - 1}$$
+:::
 
 So there are two roots, $s_1$ and $s_2$, and two exponentials. Which one is the answer? Both, and any mixture of them. The equation is linear, so if $e^{s_1t}$ and $e^{s_2t}$ each satisfy it, then $c_1e^{s_1t} + c_2e^{s_2t}$ does too: substitute it, and the $c_1$ terms and the $c_2$ terms vanish separately. We need exactly that much freedom. A second-order equation has to be told where the mass starts and how fast it's moving, and two constants are what two facts like that can fix. The solution of the unforced equation, with nothing pushing on the system from outside, is called the **[[homogeneous-solution]]**.
 
@@ -152,7 +189,30 @@ $$x = c_1e^{s_1t} + c_2e^{s_2t}$$
 
 a sum of two decaying exponentials, with no oscillation anywhere. One root is close to zero and the other is far out to the left. The far one decays fast and is gone after a moment, and what's left is the *slow* one, so after a short while the system behaves like a first-order lag with $\tau \approx 1/|s_\text{slow}|$.
 
-How slow? I'd like a formula for the slow root when the damping is heavy, and [the binomial approximation](lesson:approximations) gives one. Pull a $\zeta$ out of the square root, $\sqrt{\zeta^2 - 1} = \zeta\sqrt{1 - 1/\zeta^2}$. When $\zeta$ is large, $1/\zeta^2$ is small, and $\sqrt{1 - \epsilon} \approx 1 - \tfrac12\epsilon$, so
+How slow? The exact root is no help to the eye, because it's the small difference between two nearly equal numbers. When the damping is heavy there's something simpler.
+
+:::think
+Find the time constant of the slow decay when $\zeta$ is large, as a formula with no square root in it. You'll want [the binomial approximation](lesson:approximations), $\sqrt{1 - \epsilon} \approx 1 - \tfrac12\epsilon$ for small $\epsilon$.
+
+```formula
+lhs: \tau
+answer: 2 * zeta / wn
+vars: [zeta, wn]
+symbols: {wn: \omega_n}
+catch:
+  - answer: wn / (2 * zeta)
+    say: That's the size of the slow root, a rate. The time constant is one over it.
+  - answer: 1 / (2 * zeta * wn)
+    say: That's the fast root. Which of the two is closer to zero?
+  - answer: 1 / (zeta * wn)
+    say: That drops the square root altogether. The slow root is what's left over after the two big terms nearly cancel.
+  - answer: 1 / (wn * (zeta - sqrt(zeta^2 - 1)))
+    say: That's exact. Now pull a zeta out of the root and use the approximation on what's left under it.
+```
+
+---
+
+Pull a $\zeta$ out of the square root, $\sqrt{\zeta^2 - 1} = \zeta\sqrt{1 - 1/\zeta^2}$. When $\zeta$ is large, $1/\zeta^2$ is small, and $\sqrt{1 - \epsilon} \approx 1 - \tfrac12\epsilon$, so
 
 $$\sqrt{\zeta^2 - 1} \approx \zeta\left(1 - \frac{1}{2\zeta^2}\right) = \zeta - \frac{1}{2\zeta}$$
 
@@ -160,7 +220,10 @@ The slow root is the one closer to zero, $-\omega_n\left(\zeta - \sqrt{\zeta^2 -
 
 $$s_\text{slow} \approx -\frac{\omega_n}{2\zeta}, \qquad \tau \approx \frac{2\zeta}{\omega_n}$$
 
-Try it at $\zeta = 3$: the exact root is $-\omega_n(3 - \sqrt 8) = -0.172\,\omega_n$, and the approximation gives $-0.167\,\omega_n$, close enough. But look at what the formula says. The slow time constant goes *up* in proportion to $\zeta$. Beyond critical, **more damping makes the system slower**, which surprises most people the first time they see it. The reason is that the damper resists all motion, including the motion back home, so a very stiff one holds the mass back and the spring can only ease it in.
+Try it at $\zeta = 3$: the exact root is $-\omega_n(3 - \sqrt 8) = -0.172\,\omega_n$, and the approximation gives $-0.167\,\omega_n$, close enough.
+:::
+
+Look at what the formula says. The slow time constant goes *up* in proportion to $\zeta$. Beyond critical, **more damping makes the system slower**, which surprises most people the first time they see it. The reason is that the damper resists all motion, including the motion back home, so a very stiff one holds the mass back and the spring can only ease it in.
 
 At exactly $\zeta = 1$, the **[[critically-damped]]** case, the square root is zero and the two roots land on top of each other at $s = -\omega_n$. That leaves us a little stuck, because a single exponential has only one constant, and we need two. There has to be a second solution. The one that works is $te^{-\omega_nt}$. I don't know a way to guess it that's much quicker than being told, so let's at least check it. Write $r = -\omega_n$ for the double root. Then the characteristic polynomial is $(s - r)^2 = s^2 - 2rs + r^2$, and the equation is $\ddot x - 2r\dot x + r^2x = 0$. Differentiate $x = te^{rt}$ twice with the product rule:
 
@@ -175,6 +238,49 @@ It works. So the general solution is
 $$x = (c_1 + c_2t)\,e^{-\omega_nt}$$
 
 and it's the fastest return to rest that doesn't cross zero on the way.
+
+```problem
+id: cold-valve
+level: 2
+params:
+  m: {range: [0.6, 1.6], step: 0.2}
+  wn: {range: [16, 30], step: 2}
+  z: {range: [3, 6], step: 0.5}
+  lim: {range: [0.8, 2.2], step: 0.2}
+derived:
+  k: round(m * wn ^ 2, -1)
+  w: sqrt(k / m)
+  rt: sqrt(z ^ 2 - 1)
+  s1: w * (z - rt)
+  s2: w * (z + rt)
+  coef: s2 / (s2 - s1)
+  t: ln(50 * coef) / s1
+  tw: 5.834 / w
+  room: lim - t
+require: abs(room) > 0.12
+prompt: |
+  A propellant valve is pushed shut by a spring, with an oil-filled damper beside it so that it doesn't slam. The moving part has a mass of ${{m}}\,\text{kg}$ and the spring's stiffness is ${{k}}\,\text{N/m}$. The spring is just relaxed when the valve is shut. At room temperature the damper gives exactly critical damping, and the valve shuts quickly and without a bounce.
+
+  On a cold pad the oil gets thicker, and the damper resists ${{z}}$ times as strongly for the same speed. The valve is held open and then let go. The flight rules want 98% of its travel done within ${{lim}}\,\text{s}$.
+
+  Will it make it? Answer with the time to spare, negative if it's too slow.
+answer: room
+unit: s
+abs: 0.05
+hints:
+  - What's the damping ratio on the cold pad?
+  - One of the two exponentials is gone almost at once. How long does the other one take to fall to 2%?
+solution: |
+  Critical damping means $\zeta = 1$, and $\zeta$ goes up in proportion to the damper's coefficient, so on the cold pad $\zeta = {{z}}$. That's heavily overdamped. The valve won't bounce, but it will creep, and what we need is the slow root:
+
+  $$\omega_n = \sqrt{\frac{ {{k}} }{ {{m}} }} \approx {{w:4}}\,\text{rad/s}, \qquad s = -\omega_n\left(\zeta - \sqrt{\zeta^2 - 1}\right) \approx -{{s1:4}}\,\text{s}^{-1}$$
+
+  A moment after it's let go, the valve is following that exponential, and it has 2% of the way left when $e^{ {{s1:4}}\,t} = 50$ or so:
+
+  $$t \approx \frac{\ln 50}{ {{s1:4}} } \approx {{t:3}}\,\text{s}$$
+
+  (Fit both constants to a start from rest and you'll find $\ln({{coef:4}} \times 50)$ there instead, which hardly matters.) Against ${{lim}}\,\text{s}$ that leaves ${{room:.2f}}\,\text{s}$. At room temperature the same valve needed only ${{tw:2}}\,\text{s}$. If it's too slow, a stiffer spring helps, and so does a heater on the damper. A test in a warm building would never have shown you the problem.
+```
 
 ```problem
 id: slow-time-constant
@@ -266,13 +372,35 @@ solution: |
 
 The general solutions each have two constants in them, and two facts about the start pin them down: where the mass is, $x(0) = x_0$, and how fast it's moving, $\dot x(0) = v_0$.
 
-In the underdamped case the position is easy. At $t = 0$ the exponential is 1, the cosine is 1 and the sine is 0, so $x(0) = A$, and $A = x_0$. The velocity takes a derivative. Differentiate $x = e^{-\sigma t}(A\cos\omega_dt + B\sin\omega_dt)$ with the product rule, the $-\sigma$ from the envelope times the bracket plus the envelope times the bracket's own derivative, and collect the cosines and the sines:
+In the underdamped case the position is easy. At $t = 0$ the exponential is 1, the cosine is 1 and the sine is 0, so $x(0) = A$, and $A = x_0$. The velocity takes a derivative.
+
+:::think
+The solution is $x = e^{-\sigma t}(A\cos\omega_dt + B\sin\omega_dt)$, and we've just found that $A = x_0$. Now use the starting velocity $v_0$ to find $B$.
+
+```formula
+lhs: B
+answer: (v0 + sigma * x0) / wd
+vars: [v0, sigma, x0, wd]
+symbols: {v0: v_0, x0: x_0, wd: \omega_d}
+catch:
+  - answer: v0 / wd
+    say: That would be right if nothing were shrinking. The exponential out in front has a slope at t = 0 too.
+  - answer: (v0 - sigma * x0) / wd
+    say: Check a sign. The derivative of the exponential brings down a minus, and then it changes sides.
+  - answer: v0 + sigma * x0
+    say: Differentiating the sine brings out a factor as well.
+```
+
+---
+
+Differentiate $x = e^{-\sigma t}(A\cos\omega_dt + B\sin\omega_dt)$ with the product rule, the $-\sigma$ from the envelope times the bracket plus the envelope times the bracket's own derivative, and collect the cosines and the sines:
 
 $$\dot x = e^{-\sigma t}\left[(-\sigma A + \omega_dB)\cos\omega_dt + (-\sigma B - \omega_dA)\sin\omega_dt\right]$$
 
 At $t = 0$ only the cosine term survives, so $\dot x(0) = -\sigma A + \omega_dB = v_0$. Put in $A = x_0$ and solve for $B$:
 
 $$A = x_0, \qquad B = \frac{v_0 + \sigma x_0}{\omega_d}$$
+:::
 
 Notice that $B$ isn't zero even when the mass starts from rest. The envelope is already shrinking at $t = 0$, and a little sine is needed to cancel the velocity that shrinking would otherwise give it.
 
@@ -304,11 +432,147 @@ $$\sigma T_d = \zeta\omega_n\cdot\frac{2\pi}{\omega_n\sqrt{1 - \zeta^2}} = \frac
 
 $$\delta = \frac{2\pi\zeta}{\sqrt{1 - \zeta^2}}$$
 
-Now turn it around to get $\zeta$. Square both sides and multiply out the denominator, $\delta^2(1 - \zeta^2) = 4\pi^2\zeta^2$. Collect the terms in $\zeta^2$ on one side, $\delta^2 = \zeta^2(4\pi^2 + \delta^2)$, and take the square root:
+That gives the decrement when you know the damping, and in the lab you have it the other way around.
+
+:::think
+Turn it around. What's $\zeta$, if you've measured $\delta$?
+
+```formula
+lhs: \zeta
+answer: delta / sqrt(4 * pi^2 + delta^2)
+vars: [delta]
+catch:
+  - answer: delta / (2 * pi)
+    say: That's a good approximation when the damping is light. Keep the square root and it comes out exactly.
+  - answer: delta / sqrt((2 * pi)^2 - delta^2)
+    say: Check the sign when you collect the terms in zeta squared.
+```
+
+---
+
+Square both sides and multiply out the denominator, $\delta^2(1 - \zeta^2) = 4\pi^2\zeta^2$. Collect the terms in $\zeta^2$ on one side, $\delta^2 = \zeta^2(4\pi^2 + \delta^2)$, and take the square root:
 
 $$\zeta = \frac{\delta}{\sqrt{4\pi^2 + \delta^2}}$$
+:::
 
 This is really how the damping of a structure gets measured. You strike it, record the ringing, and take the ratio of two peaks.
+
+```problem
+id: finish-the-knock
+level: 1
+params:
+  m: {range: [2, 6], step: 0.5}
+  wn: {range: [25, 45], step: 5}
+  z: {range: [0.1, 0.3], step: 0.05}
+  v0: {range: [100, 300], step: 20}
+derived:
+  k: round(m * wn ^ 2, -2)
+  c: round(2 * z * m * wn)
+  sg: c / (2 * m)
+  w: sqrt(k / m)
+  wd: sqrt(k / m - sg ^ 2)
+  t: pi / (2 * wd)
+  B: v0 / wd
+  f: exp(-sg * t)
+  x: B * f
+prompt: |
+  This one is half done, and you finish it.
+
+  A camera of ${{m}}\,\text{kg}$ is carried on a mount with $k = {{k}}\,\text{N/m}$ and $c = {{c}}\,\text{N·s/m}$. When the stages separate, the shock sets the camera moving at ${{v0}}\,\text{mm/s}$ before it has had time to go anywhere. How far has it swung a quarter of a cycle later?
+
+  **First,** the roots. The decay rate is $\sigma = c/2m = {{sg:4}}\,\text{s}^{-1}$, and $\omega_n = \sqrt{k/m} = {{w:4}}\,\text{rad/s}$, so $\omega_d = \sqrt{\omega_n^2 - \sigma^2} \approx {{wd:4}}\,\text{rad/s}$ and the camera will ring.
+
+  **Second,** the solution is $x = e^{-\sigma t}\,(A\cos\omega_dt + B\sin\omega_dt)$, and the camera starts from its rest position, so $A = 0$.
+
+  **Third,** find $B$ from the starting speed, and put in the time at which $\omega_dt$ has gone through a quarter of a turn.
+answer: x
+unit: mm
+tolerance: 0.03
+hints:
+  - With $A = 0$ and $x_0 = 0$, the constant is just $B = v_0/\omega_d$.
+  - A quarter of a turn is $\pi/2$ radians, and the sine is 1 there. Don't forget the envelope.
+solution: |
+  With $x_0 = 0$ the constant is $B = v_0/\omega_d = {{v0}}/{{wd:4}} \approx {{B:4}}\,\text{mm}$. That's how far it would go with no damping.
+
+  A quarter of a turn is $\omega_dt = \pi/2$, which happens at $t = \pi/(2 \times {{wd:4}}) \approx {{t:3}}\,\text{s}$. The sine is 1 there, and by then the envelope has come down to $e^{-{{sg:4}} \times {{t:3}}} \approx {{f:3}}$:
+
+  $$x \approx {{B:4}} \times {{f:3}} \approx {{x:3}}\,\text{mm}$$
+
+  It was farthest out a little before this, by 5% more at most. That's near enough to tell you how much clearance the camera needs around it.
+```
+
+```problem
+id: soft-capture
+level: 3
+params:
+  m: {range: [10, 14], step: 0.5}
+  v: {range: [80, 120], step: 10}
+  k: {range: [10, 24], step: 2}
+  F: {range: [2.4, 4], step: 0.2}
+  S: {range: [24, 40], step: 2}
+derived:
+  w: sqrt(k / m)
+  xm: v / (exp(1) * w)
+  w2: F * 1000 / (2 * m * v)
+  F1: 2 * m * w * v / 1000
+  x2: v / (exp(1) * w2)
+  room: S - x2
+require: abs(room) > 1.5
+prompt: |
+  A capsule drifts up to a space station and touches its docking ring at a speed $v_0$. The ring is carried on springs and dampers, and it takes up the motion. The station is at least thirty times heavier than the capsule, so treat it as fixed: what moves is the capsule, a mass $m$ on a spring $k$, and the compression $x$ starts from zero. The dampers are always set to give critical damping, so that the capsule doesn't bounce off again.
+steps:
+  - ask: |
+      Find the compression $x$ at a time $t$ after the touch, using $\omega_n = \sqrt{k/m}$.
+    lhs: x(t)
+    answer: v0 * t * exp(-wn * t)
+    vars: {v0: [0.05, 0.2], wn: [0.5, 2], t: [0.2, 3]}
+    symbols: {v0: v_0, wn: \omega_n}
+    catch:
+      - {answer: v0 * t, say: "That's a capsule that never slows down. Which general solution goes with critical damping?"}
+      - {answer: v0 * exp(-wn * t), say: "Try t = 0. The ring hasn't been compressed yet at that moment."}
+      - {answer: v0 / wn * sin(wn * t), say: "That's the motion with no damping at all."}
+    hints:
+      - With critical damping the two roots coincide, and the solution is $(c_1 + c_2t)\,e^{-\omega_nt}$.
+    solution: |
+      Critical damping is the double root, so $x = (c_1 + c_2t)\,e^{-\omega_nt}$. The compression starts at zero, so $c_1 = 0$. Then $\dot x = c_2(1 - \omega_nt)\,e^{-\omega_nt}$, which is $c_2$ at the start, and the capsule comes in at $v_0$:
+
+      $$x(t) = v_0\,t\,e^{-\omega_nt}$$
+  - ask: |
+      The capsule is ${{m}}\,\text{t}$ and comes in at ${{v}}\,\text{mm/s}$, and the springs add up to ${{k}}\,\text{kN/m}$. How far is the ring pushed in at most?
+    answer: xm
+    unit: mm
+    tolerance: 0.03
+    hints:
+      - The compression is greatest when the capsule has stopped moving in.
+    solution: |
+      The ring is pushed in farthest when $\dot x = v_0(1 - \omega_nt)\,e^{-\omega_nt} = 0$, which is at $t = 1/\omega_n$, and there
+
+      $$x_{\max} = \frac{v_0}{e\,\omega_n}$$
+
+      Here $\omega_n = \sqrt{ {{k}}/{{m}} } \approx {{w:4}}\,\text{rad/s}$ (kilonewtons per meter over metric tons, so the thousands cancel), and
+
+      $$x_{\max} \approx \frac{ {{v}} }{2.718 \times {{w:4}} } \approx {{xm:3}}\,\text{mm}$$
+  - ask: |
+      The ring pushes back hardest at the very first touch, when the springs aren't squeezed yet and the dampers are doing all the work. The station's structure can take ${{F:.1f}}\,\text{kN}$ there. You may choose the springs again, and the dampers will be reset to critical to match. The ring has ${{S}}\,\text{mm}$ of travel before it hits its stops.
+
+      Take the stiffest springs that keep the first push within the limit. How much travel is left over at the deepest point? Make it negative if the ring hits its stops.
+    answer: room
+    unit: mm
+    abs: 0.8
+    hints:
+      - At the first touch the force is $c\,v_0$, and critical damping means $c = 2m\omega_n$.
+      - The limit on the force fixes $\omega_n$. What does that do to the travel?
+    solution: |
+      The two limits pull against each other. A soft ring pushes gently and gives a long way, and a stiff one does the opposite. At the first touch the force is $c\,v_0$ with $c = 2m\omega_n$, so the limit fixes the highest frequency we can use:
+
+      $$\omega_n = \frac{F}{2m\,v_0} = \frac{ {{F:.1f}} \times 1{,}000}{2 \times {{m}} \times {{v}} } \approx {{w2:4}}\,\text{rad/s}$$
+
+      (The thousands in the numerator are for the speed in millimeters per second.) The travel that goes with it is
+
+      $$x_{\max} = \frac{v_0}{e\,\omega_n} \approx \frac{ {{v}} }{2.718 \times {{w2:4}} } \approx {{x2:3}}\,\text{mm}$$
+
+      and against ${{S}}\,\text{mm}$ that leaves ${{room:.1f}}\,\text{mm}$. If it's negative, no spring will do, since a stiffer one breaks the first limit and a softer one makes the second worse. Put the two formulas together and $x_{\max} = 2mv_0^2/(eF)$, so the way out is to come in more slowly: half the speed needs a quarter of the travel.
+```
 
 ```problem
 id: overdamped-release
@@ -364,6 +628,57 @@ solution: |
 ```
 
 ```problem
+id: after-the-shake-test
+level: 3
+cases:
+  - {kf: 1, cf: 0.35, spr: 0, verdict: "So the springs are as good as new, and the damper has lost about two thirds of its grip. I'd look for oil on the floor."}
+  - {kf: 0.8, cf: 1, spr: 1, verdict: "So the damper is fine and the springs have lost about a fifth of their stiffness. I'd look for one that's cracked."}
+  - {kf: 0.7, cf: 1, spr: 1, verdict: "So the damper is fine and the springs have lost nearly a third of their stiffness. I'd look for one that's cracked."}
+params:
+  m: {range: [8, 20], step: 1}
+  wn: {range: [30, 60], step: 5}
+  z: {range: [0.2, 0.3], step: 0.02}
+  p1: {range: [6, 9.8], step: 0.2}
+derived:
+  k: round(m * wn ^ 2, -2)
+  c: round(2 * z * sqrt(k * m), -1)
+  sgt: cf * c / (2 * m)
+  T: round(2 * pi / sqrt(kf * k / m - sgt ^ 2), 4)
+  p2: round(p1 * exp(-sgt * T), 2)
+  d: ln(p1 / p2)
+  sg: d / T
+  wd: 2 * pi / T
+  w2: sg ^ 2 + wd ^ 2
+  know: m * w2
+  cnow: 2 * m * sg
+  loss: spr * 100 * (1 - know / k)
+prompt: |
+  An electronics box of ${{m}}\,\text{kg}$ sits on a vibration mount. The drawing says the mount's springs add up to $k = {{k}}\,\text{N/m}$ and its damper has $c = {{c}}\,\text{N·s/m}$.
+
+  The box has been through a vibration test, and afterward somebody taps it and records the ringing. Two successive peaks on the same side are ${{p1:.1f}}\,\text{mm}$ and ${{p2:.2f}}\,\text{mm}$ high, ${{T:.4f}}\,\text{s}$ apart.
+
+  It doesn't ring as it did before. One technician suspects a cracked spring and another a damper that has leaked. What percentage of their stiffness have the springs lost? Answer 0 if the springs are all right.
+answer: loss
+unit: "%"
+abs: 1.5
+hints:
+  - The peaks give you the decay rate and the spacing gives you a frequency. Is that frequency $\omega_n$?
+  - In the root plane, $\omega_n^2 = \sigma^2 + \omega_d^2$.
+solution: |
+  Two things were measured, how fast the swing dies and how fast it goes back and forth, and there are two things to find, $c$ and $k$. Start with the peaks. Over one cycle the envelope falls by $e^{-\sigma T_d}$, so
+
+  $$\sigma = \frac{1}{T_d}\ln\frac{x_1}{x_2} = \frac{\ln({{p1:.1f}}/{{p2:.2f}})}{ {{T:.4f}} } \approx {{sg:4}}\,\text{s}^{-1}, \qquad \omega_d = \frac{2\pi}{ {{T:.4f}} } \approx {{wd:4}}\,\text{rad/s}$$
+
+  The stiffness sits in $\omega_n$ and not in $\omega_d$, and the triangle in the root plane connects them:
+
+  $$k = m\,\omega_n^2 = m\,(\sigma^2 + \omega_d^2) \approx {{know:4}}\,\text{N/m}$$
+
+  against ${{k}}\,\text{N/m}$ on the drawing. And $\sigma = c/2m$, so the damper now has $c = 2m\sigma \approx {{cnow:3}}\,\text{N·s/m}$, against ${{c}}$. {{verdict}}
+
+  The spacing of the peaks can't settle it alone, because a weaker damper also changes it. Use both readings and the two faults come apart.
+```
+
+```problem
 id: log-decrement
 level: 3
 params:
@@ -416,6 +731,76 @@ From here the book takes this equation in two directions. One is to write $v = \
 $$\dot{\mathbf x} = \begin{bmatrix}0&1\\-\omega_n^2&-2\zeta\omega_n\end{bmatrix}\mathbf x$$
 
 and the eigenvalues of that matrix are exactly the roots we found. That's the [state-space](lesson:state-space) form, and it's how a flight computer stores the same system. The other is to push on the system from outside, with a force that acts all the time, and ask for its *forced* response, which is the [next lesson](lesson:forced-response).
+
+```problem
+id: fastest-pitch-loop
+level: 3
+params:
+  I: {range: [7000, 11000], step: 500}
+  F: {range: [14, 24], step: 1}
+  l: {range: [2.6, 3.4], step: 0.2}
+  dm: {choice: [6, 7, 8]}
+  th: {choice: [5, 6, 8, 10, 12]}
+derived:
+  M: F * 1000 * l * sind(dm)
+  Mk: M / 1000
+  thr: rad(th)
+  Kp: M / thr
+  w: sqrt(Kp / I)
+  Kd: 1.4 * sqrt(Kp * I)
+  zz: 0.7
+prompt: |
+  A small rocket is steered by tilting its engine. Its moment of inertia about the pitch axis is ${{I}}\,\text{kg·m}^2$, the thrust is ${{F}}\,\text{kN}$, and the engine pivots ${{l:.1f}}\,\text{m}$ below the center of mass and can tilt by at most ${{dm}}^\circ$.
+
+  The controller asks for a torque $-K_p\theta - K_d\dot\theta$, where $\theta$ is the pitch error. You want errors to die out as quickly as possible, with a damping ratio of $0.7$. But a gust may leave the rocket ${{th}}^\circ$ off, at rest, and correcting that mustn't ask for more tilt than the engine has.
+
+  What value of $K_d$ would you set?
+answer: Kd
+unit: N·m·s/rad
+tolerance: 0.03
+hints:
+  - Which of the two gains decides the torque asked for at the first moment, when the rocket is tilted and not yet turning?
+  - The torque available is the sideways part of the thrust times its lever arm. [Rotational dynamics](lesson:rotational-dynamics) has the rest, $\tau = I\ddot\theta$. Keep $\theta$ in radians.
+solution: |
+  Torque is moment of inertia times angular acceleration, so the pitch error obeys $I\ddot\theta + K_d\dot\theta + K_p\theta = 0$. That's our equation, with $\omega_n = \sqrt{K_p/I}$. Quick means a large $K_p$, and what limits it is the engine.
+
+  The most torque it can give is the sideways part of the thrust times the lever arm:
+
+  $${{F}} \times {{l:.1f}} \times \sin {{dm}}^\circ \approx {{Mk:4}}\,\text{kN·m}$$
+
+  At the first moment the rocket isn't turning yet, so $K_d$ asks for nothing and $K_p\theta$ is all of it. (From there the demand only falls.) So the largest $K_p$ we can use is that torque divided by ${{th}}^\circ = {{thr:4}}\,\text{rad}$, which is $K_p \approx {{Kp:4}}\,\text{N·m/rad}$.
+
+  Then the damping. From $\zeta = K_d/(2\sqrt{K_pI})$,
+
+  $$K_d = 2 \times 0.7 \times \sqrt{ {{Kp:4}} \times {{I}} } \approx {{Kd:3}}\,\text{N·m·s/rad}$$
+
+  That makes $\omega_n \approx {{w:3}}\,\text{rad/s}$. A bigger gust would still drive the engine against its stop, and then the equation we solved no longer holds.
+```
+
+```problem
+id: stiffen-the-bracket
+type: self
+level: 2
+prompt: |
+  A camera of $3\,\text{kg}$ is mounted on a bracket with $k = 4{,}800\,\text{N/m}$ and very little damping, $c = 12\,\text{N·s/m}$. Every time a thruster fires, the camera gets a knock and rings, and the pictures are blurred for about $2\,\text{s}$, until the swing is down to 2% of its first size.
+
+  A colleague writes: "Let's make the bracket twice as stiff. It will ring twice as fast, so it will die out twice as fast."
+
+  Write your reply. Say what doubling the stiffness would really do to the frequency and to the time it takes to settle, with numbers, and recommend a change that would bring the wait down to half a second.
+rubric:
+  - The frequency goes up by $\sqrt 2$ and not by 2, from 40 to about 57 rad/s
+  - The settling time doesn't change, because the envelope decays at $\sigma = c/2m = 2\,\text{s}^{-1}$, which has no $k$ in it
+  - Recommends about four times the damping, near $48\,\text{N·s/m}$, and checks that it's still underdamped or says what $\zeta$ becomes
+  - (Bonus) A stiffer bracket does make the first swing smaller for the same knock
+solution: |
+  The frequency goes as the square root of the stiffness, so it rises from $\sqrt{4{,}800/3} = 40\,\text{rad/s}$ to $\sqrt{9{,}600/3} \approx 57\,\text{rad/s}$. That's 41% faster and not twice.
+
+  The wait doesn't change at all. The swing dies as $e^{-\sigma t}$ with $\sigma = \zeta\omega_n = c/2m = 12/6 = 2\,\text{s}^{-1}$, and the stiffness isn't in it. Getting down to 2% takes $\ln 50/2 \approx 1.96\,\text{s}$ before and after. The camera would just fit more cycles into the same time, with $\zeta$ down from $0.05$ to about $0.035$.
+
+  What sets the wait is $c$. For half a second we need $\sigma = \ln 50/0.5 \approx 7.8\,\text{s}^{-1}$, so $c = 2 \times 3 \times 7.8 \approx 47\,\text{N·s/m}$, about four times what's there. With the old spring that's $\zeta \approx 0.2$, nowhere near overdamped, so there's room for more.
+
+  To be fair to the stiffer bracket, the same knock would push the camera only $1/\sqrt 2$ as far. If what matters is the blur in the picture and not the percentage, that's worth something, though only about $0.17\,\text{s}$ of the wait.
+```
 
 ```problem
 id: door-closer

@@ -2,16 +2,29 @@
 id: nozzle-flow
 title: The de Laval Nozzle
 summary: Why a rocket nozzle narrows and then widens, and how its narrowest point decides how much propellant the whole engine burns.
-minutes: 40
+minutes: 90
 prereqs:
   - compressible-flow
+  - first-order-odes
+  - thrust
 exercises:
   - compressible-flow
+  - first-order-odes
+  - thermo-gases
+  - thrust
 objectives:
   - Derive the area–velocity relation and say what it means on each side of Mach 1
   - Explain choking and compute the choked mass flow from chamber conditions
   - Explain why the throat sets the mass flow of the whole engine
   - Use the area–Mach relation to find the exit Mach number
+practice:
+  - finish-the-exit-mach
+  - carbon-on-the-wall
+  - leaking-bottle
+  - sagging-chamber
+  - stuck-regulator
+  - chamber-pressure-and-exit
+  - flow-with-altitude
 terms:
   - de-laval-nozzle
   - choked-flow
@@ -46,6 +59,20 @@ so a 1% gain in speed costs $M^2$ percent of the density, which is next to nothi
 
 :::think
 Take the logarithm of $\rho v A = \text{const}$ and differentiate it to get a relation between $d\rho/\rho$, $dv/v$ and $dA/A$. Then use $d\rho/\rho = -M^2\,dv/v$ to get rid of the density. How does the area have to change for the gas to speed up $(dv > 0)$?
+
+```formula
+lhs: \frac{dA}{A}
+answer: (M^2 - 1) * x
+vars: [M, x]
+symbols: {x: '\frac{dv}{v}'}
+catch:
+  - answer: (1 - M^2) * x
+    say: Try it on the hose, where M is nearly zero. Does a faster stream need more area or less?
+  - answer: -x
+    say: That's water, whose density never changes. Put the density term in.
+  - answer: -(1 + M^2) * x
+    say: Check the sign on the density. It goes down as the speed goes up.
+```
 
 ---
 
@@ -91,8 +118,12 @@ id: area-velocity
 type: expression
 level: 1
 vars: {M: [0.1, 5], x: [0.001, 0.05]}
+symbols: {x: '\frac{dv}{v}'}
+lhs: \frac{dA}{A}
 prompt: |
-  In steady isentropic flow through a duct, the gas is at Mach number `M` and its speed is to change by the fraction $dv/v$ (write it `x`). Write the fractional change in area $dA/A$ that this takes.
+  In steady isentropic flow through a duct, the gas is at Mach number $M$ and its speed is to change by the fraction $dv/v$. Write the fractional change in area $dA/A$ that this takes.
+catch:
+  - {answer: (1 - M^2) * x, say: "That's how the mass flux changes. The area has to do the opposite."}
 answer: (M^2 - 1) * x
 answerTex: (M^2 - 1)\,\frac{dv}{v}
 solution: |
@@ -101,6 +132,44 @@ solution: |
   $$\frac{dA}{A} = (M^2 - 1)\,\frac{dv}{v}$$
 
   This is negative below Mach 1, where the duct has to converge to speed the gas up, and positive above it, where the duct has to diverge.
+```
+
+```problem
+id: carbon-on-the-wall
+level: 2
+cases:
+  - {M: 0.3, where: "a little way ahead of the throat", verdict: "Faster, as you'd expect from a hose. The gas there is subsonic, and we've squeezed it."}
+  - {M: 0.5, where: "a little way ahead of the throat", verdict: "Faster, as you'd expect from a hose. The gas there is subsonic, and we've squeezed it."}
+  - {M: 2, where: "in the bell", verdict: "Slower, though we've made the passage narrower. The gas there is supersonic, and a supersonic gas needs room to speed up."}
+  - {M: 2.5, where: "in the bell", verdict: "Slower, though we've made the passage narrower. The gas there is supersonic, and a supersonic gas needs room to speed up."}
+params:
+  D: {range: [300, 600], step: 25}
+  t: {range: [0.6, 1.6], step: 0.2}
+derived:
+  dA: -4 * t / D
+  dApc: 100 * dA
+  b: M^2 - 1
+  x: dApc / b
+prompt: |
+  Kerosene leaves carbon on the walls of an engine. After a test you find an even coat ${{t}}\,\text{mm}$ thick {{where}}, at a place where the clean passage is ${{D}}\,\text{mm}$ across and the gas goes by at Mach ${{M}}$. The throat has stayed clean, so the engine passes the same flow as before.
+
+  By what percentage has the coat changed the speed of the gas at that place? Make it negative if the gas has slowed down.
+answer: x
+unit: "%"
+tolerance: 0.05
+hints:
+  - What fraction of the area has the coat taken away? It goes all the way around, so the diameter shrinks by twice its thickness.
+  - Which way a duct pushes the speed depends on which side of Mach 1 you're on.
+solution: |
+  What we know is a change in area, and what we want is a change in speed, and the area–velocity relation connects the two. The diameter has shrunk by $2 \times {{t}}\,\text{mm}$, and the area goes as its square, so the fraction lost is twice as big again:
+
+  $$\frac{dA}{A} \approx -\frac{4 \times {{t}} }{ {{D}} } = {{dA:3}}$$
+
+  which is ${{dApc:3}}\,\%$. Turn $dA/A = (M^2-1)\,dv/v$ around:
+
+  $$\frac{dv}{v} = \frac{ {{dApc:3}}\,\% }{ {{M}}^2 - 1} \approx {{x:3}}\,\%$$
+
+  {{verdict}}
 ```
 
 ## Choked flow
@@ -115,9 +184,29 @@ Now, how low does the back pressure have to go? Take the simplest case first, a 
 
 $$\frac{T_0}{T} = 1 + \frac{\gamma-1}{2}M^2, \qquad \frac{p_0}{p} = \left(\frac{T_0}{T}\right)^{\frac{\gamma}{\gamma-1}}$$
 
-Set $M = 1$. I'll mark throat values with a star, as is usual. The temperature ratio is $T_0/T^* = 1 + (\gamma - 1)/2 = (\gamma + 1)/2$, and turning it over gives $T^*/T_0 = 2/(\gamma + 1)$. Raising this to the power $\gamma/(\gamma - 1)$ turns it into a pressure ratio:
+I'll mark throat values with a star, as is usual, so the pressure we're after is $p^*$.
+
+:::think
+Set $M = 1$ in the first relation, and carry the result into the second. What fraction of the chamber pressure is left at the throat? Nothing but $\gamma$ should be in it.
+
+```formula
+lhs: \frac{p^*}{p_0}
+answer: (2 / (g + 1))^(g / (g - 1))
+vars: [g]
+symbols: {g: \gamma}
+catch:
+  - answer: ((g + 1) / 2)^(g / (g - 1))
+    say: That's above 1, and the throat can't be at a higher pressure than the chamber.
+  - answer: 2 / (g + 1)
+    say: That's the temperature ratio. The pressure is that ratio raised to a power.
+```
+
+---
+
+The temperature ratio is $T_0/T^* = 1 + (\gamma - 1)/2 = (\gamma + 1)/2$, and turning it over gives $T^*/T_0 = 2/(\gamma + 1)$. Raising this to the power $\gamma/(\gamma - 1)$ turns it into a pressure ratio:
 
 $$\frac{p^*}{p_0} = \left(\frac{2}{\gamma + 1}\right)^{\frac{\gamma}{\gamma - 1}}$$
+:::
 
 This is the [[critical-pressure-ratio]], and it depends on nothing but $\gamma$. It's 0.528 for air and 0.564 for $\gamma = 1.2$. So any chamber at more than about twice the back pressure has a choked throat. A diverging section only makes choking easier: while the flow in it is still subsonic the gas slows down and regains pressure there, so the throat reaches Mach 1 before the back pressure has come down as far as $p^*$. A rocket chamber at 100 bar exhausting to 1 bar is nowhere near the borderline. Check the number against the drawing: for our kerosene chamber $0.564 \times 97 \approx 55\,\text{bar}$, the throat pressure marked on it.
 
@@ -155,6 +244,28 @@ solution: |
   Any back pressure at or below this value chokes the throat, and from there on the mass flow doesn't depend on the back pressure at all.
 ```
 
+```problem
+id: flow-with-altitude
+type: self
+level: 2
+prompt: |
+  A colleague is working out how much propellant a booster needs. Its engine burns $300\,\text{kg/s}$ on the test stand at sea level, with $97\,\text{bar}$ in the chamber and gas of $\gamma = 1.2$. They write:
+
+  "The thrust goes up by 8% between the ground and vacuum, because the exhaust gets out more easily with no air in the way. So for the upper part of the flight I've raised the propellant flow by 8% as well, to $324\,\text{kg/s}$."
+
+  Write your reply. Put a number in it that shows how far this engine is from feeling the air at all, and say where the extra 8% of thrust does come from.
+rubric:
+  - The flow stays at 300 kg/s, because the throat is choked and depends only on the chamber and the throat area
+  - "A number: the throat sits at about $0.564 \\times 97 \\approx 55\\,\\text{bar}$, against at most 1 bar outside (or, the outside pressure would have to be tens of bar before the flow changed)"
+  - The extra thrust is the ambient pressure that no longer pushes back on the exit area, $F = F_\text{vac} - p_a A_e$, with the same kilograms per second
+solution: |
+  Leave the flow at $300\,\text{kg/s}$ all the way up. The gas goes through the throat at the speed of sound, and pressure signals can't travel upstream against that, so the chamber never finds out what the air is doing. The flow is $\Gamma p_c A_t/\sqrt{R T_c}$, and there's nothing in it from outside the engine.
+
+  We aren't anywhere near the edge of this either. With $\gamma = 1.2$ the throat is at 0.564 of the chamber pressure, about $55\,\text{bar}$. The air outside is at $1\,\text{bar}$ on the ground and less above it. It would have to be tens of times denser before the engine noticed.
+
+  The extra thrust is real, but it comes from the exit and not from the throat. The air presses back on the exit area with $p_a A_e$, and as the rocket climbs that push goes away: $F = F_\text{vac} - p_a A_e$. So the engine gives 8% more thrust from the same propellant, which is to say its specific impulse goes up by 8%. If you budget $324\,\text{kg/s}$ you'll load propellant the engine can't burn in the time you've allowed.
+```
+
 ## How much a choked throat passes
 
 Once the throat is choked we know the Mach number there exactly, and that's enough to work out the mass flow of the whole engine. Every kilogram has to go through the throat, where the area is $A_t$, the density is $\rho^*$ and the gas moves at the local speed of sound $a^*$. So $\dot m = \rho^* a^* A_t$, and all we have to do is write $\rho^*$ and $a^*$ in terms of things we control, the chamber pressure $p_0$ and temperature $T_0$.
@@ -171,12 +282,34 @@ $$\dot m = (\text{a number fixed by } \gamma) \times \frac{p_0 A_t}{\sqrt{R T_0}
 For the units, $p_0 A_t$ is pascals times square meters, which is newtons, and $\sqrt{R T_0}$ is a speed in meters per second. Newtons divided by meters per second is $\text{N·s/m} = \text{kg/s}$. What the derivation has to supply is the number.
 :::
 
-:::derivation[Choked mass flow]
-At the throat $M = 1$, where we've just seen that $T^*/T_0 = 2/(\gamma+1)$. The isentropic relation for density, $\rho_0/\rho = (T_0/T)^{1/(\gamma-1)}$, gives the throat density, and the speed of sound $a = \sqrt{\gamma R T}$ at the throat temperature gives the throat speed:
+So let's find it. At the throat $M = 1$, where we've just seen that $T^*/T_0 = 2/(\gamma+1)$. The isentropic relation for density, $\rho_0/\rho = (T_0/T)^{1/(\gamma-1)}$, gives the throat density, and the speed of sound $a = \sqrt{\gamma R T}$ at the throat temperature gives the throat speed:
 
-$$\rho^* = \rho_0\left(\frac{2}{\gamma+1}\right)^{\frac{1}{\gamma-1}}, \qquad a^* = \sqrt{\gamma R T^*} = \sqrt{\gamma R T_0}\,\left(\frac{2}{\gamma+1}\right)^{\frac12}$$
+$$\rho^* = \frac{p_0}{R T_0}\left(\frac{2}{\gamma+1}\right)^{\frac{1}{\gamma-1}}, \qquad a^* = \sqrt{\gamma R T^*}$$
 
-with $\rho_0 = p_0/(R T_0)$. Now multiply them. The two powers of $2/(\gamma+1)$ add, and $\sqrt{\gamma R T_0}/(R T_0)$ is $\sqrt{\gamma}/\sqrt{R T_0}$:
+:::think
+Multiply them out, $\dot m = \rho^* a^* A_t$, until the only thing left from the throat is its area. Collect the powers of $2/(\gamma+1)$ into one if you like, though any form will do.
+
+```formula
+lhs: \dot m
+answer: sqrt(g) * (2 / (g + 1))^((g + 1) / (2 * (g - 1))) * p0 * At / sqrt(R * T0)
+vars: [g, p0, At, R, T0]
+symbols: {g: \gamma, At: A_t}
+catch:
+  - answer: p0 * At / (R * T0) * sqrt(g * R * T0) * (2 / (g + 1))^(1 / (g - 1))
+    say: You've used the speed of sound in the chamber. The gas has cooled by the time it gets to the throat.
+  - answer: p0 * At / (R * T0) * sqrt(g * R * T0) * (2 / (g + 1))^(1 / 2)
+    say: You've used the density in the chamber. The gas has thinned out by the time it gets to the throat.
+  - answer: p0 * At / (R * T0) * sqrt(g * R * T0) * (2 / (g + 1))^(1 / (g - 1) + 1)
+    say: Nearly. The temperature sits under a square root in the speed of sound, so its factor does too.
+```
+
+---
+
+Put $T^* = 2T_0/(\gamma+1)$ into the speed first, so that everything is in chamber values:
+
+$$a^* = \sqrt{\gamma R T_0}\,\left(\frac{2}{\gamma+1}\right)^{\frac12}$$
+
+Now multiply. The two powers of $2/(\gamma+1)$ add, and $\sqrt{\gamma R T_0}/(R T_0)$ is $\sqrt{\gamma}/\sqrt{R T_0}$:
 
 $$\dot m = \rho^* a^* A_t = \frac{p_0}{R T_0}\sqrt{\gamma R T_0}\;\left(\frac{2}{\gamma+1}\right)^{\frac{1}{\gamma-1} + \frac12} A_t = \frac{p_0 A_t}{\sqrt{R T_0}}\,\sqrt{\gamma}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
 
@@ -200,7 +333,7 @@ Our illustrative kerolox chamber, modeled on the Merlin, has $p_c = 97\,\text{ba
 
 ---
 
-The gas in the chamber is nearly at rest, so the chamber values are the stagnation values, $p_0 = p_c$ and $T_0 = T_c$.
+We know a flow and want an area, and the choked throat is the one place where the two are tied together by the chamber alone. The gas in the chamber is nearly at rest, so the chamber values are the stagnation values, $p_0 = p_c$ and $T_0 = T_c$.
 
 First we need the gas constant for this gas, which is the universal one divided by the molar mass: $R = 8{,}314.5/22 = 378\,\text{J/(kg·K)}$. That gives $\sqrt{R T_0} = \sqrt{378 \times 3{,}500} = 1{,}150\,\text{m/s}$.
 
@@ -288,6 +421,167 @@ solution: |
 ```
 
 ```problem
+id: leaking-bottle
+level: 3
+params:
+  V: {range: [60, 150], step: 10}
+  p1: {range: [280, 310], step: 5}
+  fall: {range: [6, 14], step: 1}
+  t: {range: [18, 30], step: 2}
+  H: {choice: [24, 36, 48, 60, 72]}
+  pmin: {choice: [255, 260, 265, 270, 275, 280]}
+derived:
+  p2: p1 - fall
+  R: 8314.5 / 4.003
+  c: sqrt(R * 293)
+  Gam: 0.7262
+  Lg: ln(p1 / p2)
+  tau: t * 3600 / Lg
+  tauh: t / Lg
+  A: V / 1000 / (Gam * tau * c)
+  Dum: 1e6 * sqrt(4 * A / pi)
+  p3: p2 * exp(-H / tauh)
+  margin: p3 - pmin
+require: [abs(margin) > 2, margin < 25, margin > -25]
+prompt: |
+  A helium bottle on a rocket has a very small leak. Bottle pressure is hundreds of bar and the air outside is at one, so the hole is choked. The gas leaks so slowly that heat from the surroundings keeps it at a steady temperature $T$. Treat it as an ideal gas.
+steps:
+  - ask: |
+      As helium leaves, the pressure in the bottle falls, and with it the flow through the hole. So the pressure obeys $dp/dt = -p/\tau$. Find the time constant $\tau$ in terms of the bottle's volume $V$, the area $A$ of the hole, $\Gamma$, $R$ and $T$.
+    lhs: \tau
+    answer: V / (Gam * A * sqrt(R * T))
+    vars: [V, A, Gam, R, T]
+    symbols: {Gam: \Gamma}
+    catch:
+      - {answer: Gam * A * sqrt(R * T) / V, say: "That's in units of one over a time. A bigger hole ought to empty the bottle sooner."}
+      - {answer: V * sqrt(R * T) / (Gam * A), say: "The hole takes away kilograms, and you want pascals. The gas law turns one into the other."}
+    hints:
+      - The mass in the bottle is $m = pV/(RT)$, and it goes down at the choked mass flow.
+    solution: |
+      The mass in the bottle is $m = pV/(RT)$. With $V$ and $T$ fixed, only $p$ changes, and the mass goes down at the rate the choked hole passes it:
+
+      $$\frac{V}{RT}\,\frac{dp}{dt} = -\Gamma\,\frac{p\,A}{\sqrt{RT}}$$
+
+      Multiply by $RT/V$. An $RT$ over a $\sqrt{RT}$ leaves $\sqrt{RT}$:
+
+      $$\frac{dp}{dt} = -\frac{\Gamma A\sqrt{RT}}{V}\,p \qquad\Longrightarrow\qquad \tau = \frac{V}{\Gamma A\sqrt{RT}}$$
+
+      It's the decay of [first-order equations](lesson:first-order-odes) again, so $p = p_1\,e^{-t/\tau}$.
+  - ask: |
+      The bottle holds ${{V}}\,\text{liters}$ at $293\,\text{K}$. In the last ${{t}}\,\text{hours}$ its pressure has gone from ${{p1}}$ to ${{p2}}\,\text{bar}$. Taking the hole to be round, how wide is it, in micrometers? (For helium $\Gamma = 0.726$ and $R = 2{,}077\,\text{J/(kg·K)}$.)
+    answer: Dum
+    unit: µm
+    tolerance: 0.03
+    hints:
+      - The two pressures and the time between them give you $\tau$.
+    solution: |
+      The two readings give the time constant, because $p_2 = p_1\,e^{-t/\tau}$ turns around to
+
+      $$\tau = \frac{t}{\ln(p_1/p_2)} = \frac{ {{t}} \times 3{,}600}{\ln({{p1}}/{{p2}})} \approx {{tau:e2}}\,\text{s}$$
+
+      Now solve our formula for the hole. $\sqrt{RT} = \sqrt{2{,}077 \times 293} \approx 780\,\text{m/s}$, and ${{V}}$ liters is ${{V}} \times 10^{-3}\,\text{m}^3$:
+
+      $$A = \frac{V}{\Gamma\,\tau\sqrt{RT}} = \frac{ {{V}} \times 10^{-3}}{0.726 \times {{tau:e2}} \times 780} \approx {{A:e2}}\,\text{m}^2$$
+
+      A round hole of that area is ${{Dum:3}}\,\text{µm}$ across. You'd never see it. A speck of grit in a seal would do it.
+  - ask: |
+      The launch slips by another ${{H}}\,\text{hours}$, and there's no way to top the bottle up. It must hold at least ${{pmin}}\,\text{bar}$ at liftoff. How far above that will it be? Make it negative if it falls short.
+    answer: margin
+    unit: bar
+    abs: 0.6
+    hints:
+      - The time constant hasn't changed, and you're starting from ${{p2}}\,\text{bar}$ now.
+    solution: |
+      In hours the time constant is ${{t}}/\ln({{p1}}/{{p2}}) \approx {{tauh:4}}$, so after another ${{H}}$ hours
+
+      $$p = {{p2}} \times e^{-{{H}}/{{tauh:4}} } \approx {{p3:.1f}}\,\text{bar}$$
+
+      and that's ${{margin:.1f}}\,\text{bar}$ from the ${{pmin}}$ we need, with a minus sign meaning too little. If it's negative, somebody has to get to that bottle before the launch. If it's positive but small I'd still want to know whether the hole is growing, and one more reading would tell us.
+```
+
+```problem
+id: sagging-chamber
+level: 2
+cases:
+  - {gr: 1, fl: 0.94, verdict: "The throat is the size it always was, to within what these readings can tell. The pressure fell because less propellant was coming in, so look at the pumps and valves."}
+  - {gr: 1.035, fl: 1, verdict: "The propellant kept coming at the same rate, so the hole it leaves through has grown. The throat is wearing away, and it needs a new insert before the next run."}
+  - {gr: 1.045, fl: 0.98, verdict: "Part of the fall is the flow, which dropped by 2%, and the rest is the throat wearing away. It needs a new insert before the next run."}
+params:
+  D: {range: [150, 240], step: 10}
+  pc: {range: [60, 110], step: 5}
+  md: {range: [90, 200], step: 10}
+derived:
+  md2: round(md * fl, 1)
+  p2: round(pc * fl / gr^2, 1)
+  drop: 100 * (1 - p2 / pc)
+  rat: (md2 / md) * (pc / p2)
+  Dend: D * sqrt(rat)
+prompt: |
+  An engine whose throat is lined with a carbon insert has just been run for two minutes. The throat measured ${{D}}\,\text{mm}$ across before the run. During it the chamber pressure sagged:
+
+  | | Start of the run | End of the run |
+  |:--|:--:|:--:|
+  | Chamber pressure | ${{pc:.1f}}\,\text{bar}$ | ${{p2:.1f}}\,\text{bar}$ |
+  | Total propellant flow | ${{md:.1f}}\,\text{kg/s}$ | ${{md2:.1f}}\,\text{kg/s}$ |
+
+  The mixture of the propellants didn't change. The engine is still too hot to go near, and the test team wants to know now what they're going to find. How wide is the throat at the end of the run, in millimeters?
+answer: Dend
+unit: mm
+abs: 1.2
+hints:
+  - The pressure in a chamber, the flow through it and the size of its throat are tied together. Two of the three were measured.
+  - The same propellants in the same mixture burn at the same temperature, so take a ratio of the end to the start and most of the equation drops out.
+solution: |
+  The chamber pressure fell by ${{drop:.1f}}\,\%$, and there are two things that could do that, less propellant coming in or a bigger hole to leave by. The throat is choked, so $\dot m = \Gamma\,p_c A_t/\sqrt{R T_c}$. The mixture stayed the same, so $\Gamma$, $R$ and $T_c$ did too, and the throat area goes as $\dot m/p_c$:
+
+  $$\frac{A_\text{end}}{A_\text{start}} = \frac{ {{md2:.1f}} }{ {{md:.1f}} } \times \frac{ {{pc:.1f}} }{ {{p2:.1f}} } \approx {{rat:4}}$$
+
+  The diameter goes as the square root of that:
+
+  $$D_\text{end} = {{D}} \times \sqrt{ {{rat:4}} } \approx {{Dend:.1f}}\,\text{mm}$$
+
+  {{verdict}} Looking at the pressure alone, you couldn't have told the two stories apart.
+```
+
+```problem
+id: stuck-regulator
+level: 3
+params:
+  pb: {range: [200, 300], step: 10}
+  Dr: {range: [1.6, 3], step: 0.2}
+  Dv: {range: [12, 24], step: 1}
+  lim: {range: [4, 7], step: 0.5}
+derived:
+  rat: Dr / Dv
+  ar: rat^2
+  pt: pb * ar
+  margin: lim - pt
+  thr: 0.487 * pt
+require: [abs(margin) > 0.35, abs(margin) < 3, pt > 2.8]
+prompt: |
+  Helium from a bottle at ${{pb}}\,\text{bar}$ and $290\,\text{K}$ goes through a regulator into a propellant tank, to keep the tank at pressure. The worst thing a regulator can do is jam open, and jammed open this one is a hole ${{Dr:.1f}}\,\text{mm}$ across. To protect the tank there's a relief valve, which opens fully well below the danger point and is then a hole ${{Dv}}\,\text{mm}$ across, letting the helium out into the air.
+
+  The tank is good for ${{lim:.1f}}\,\text{bar}$ (absolute). Suppose the regulator jams while no propellant is being drawn, and the bottle is so large that its pressure hardly drops. Where the tank's pressure levels off, how much is left below its limit? Give it in bar, negative if the tank goes over.
+answer: margin
+unit: bar
+abs: 0.12
+hints:
+  - Once the pressure has leveled off, what must be true of the flow in and the flow out?
+  - What does the flow through each hole depend on, and is anything downstream of it on that list?
+  - The helium does no work and takes up no heat in the regulator. What does that say about its stagnation temperature in the tank?
+solution: |
+  The pressure levels off when the relief valve lets out as many kilograms each second as the regulator lets in. Both holes have well over twice the pressure on one side as on the other, so both are choked, and each passes $\Gamma\,p_0 A/\sqrt{R T_0}$ with the pressure *upstream* of it. For the regulator that's the bottle and for the relief valve it's the tank:
+
+  $$\Gamma\,\frac{p_\text{bottle}\,A_\text{reg}}{\sqrt{R T_0}} = \Gamma\,\frac{p_\text{tank}\,A_\text{valve}}{\sqrt{R T_0}}$$
+
+  It's the same gas on both sides, and its stagnation temperature is the same too, because it exchanged no heat and did no work on the way through the regulator. So nearly everything cancels, and the areas go as the diameters squared:
+
+  $$p_\text{tank} = p_\text{bottle}\left(\frac{D_\text{reg}}{D_\text{valve}}\right)^2 = {{pb}} \times \left(\frac{ {{Dr:.1f}} }{ {{Dv}} }\right)^2 \approx {{pt:3}}\,\text{bar}$$
+
+  Against a limit of ${{lim:.1f}}\,\text{bar}$ that leaves ${{margin:.2f}}\,\text{bar}$, where a minus sign means the tank goes over and needs a bigger valve. The temperature wasn't needed. (Was the valve really choked? For helium the critical ratio is 0.487, so its throat is at ${{thr:3}}\,\text{bar}$, still above the air outside. Yes.) A real valve passes some 10 to 20% less than its size suggests, so I'd want a good deal more margin than a few tenths of a bar.
+```
+
+```problem
 id: why-the-throat
 type: self
 level: 2
@@ -341,9 +635,33 @@ $$\frac{A}{A_t} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2
 
 Let's try it where we know the answer. At $M = 1$ the square bracket is $\tfrac{2}{\gamma+1}\cdot\tfrac{\gamma+1}{2} = 1$, so the right-hand side is 1, and that's the throat. At small $M$ the bracket tends to a constant and $A/A_t$ grows as $1/M$, which is the hose again: area times speed is fixed.
 
-At large $M$ the bracket grows as $M^2$, and the area ratio as $M^{2/(\gamma-1)}$. That's $M^5$ for air and $M^{10}$ for $\gamma = 1.2$, which is why combustion gas needs so much more nozzle than air does for the same exit Mach number.
+:::think
+Now the fast end. When $M$ is large the 1 inside the bracket stops mattering, and $A/A_t$ grows as a power of the Mach number, $M^n$. What is $n$? Work it out for air and for combustion gas with $\gamma = 1.2$ too.
 
-Notice too that every area ratio greater than 1 has *two* solutions, one subsonic and one supersonic, so the one relation describes both halves of the nozzle. In a working rocket nozzle the flow follows the subsonic branch upstream of the throat and the supersonic branch downstream of it.
+```formula
+lhs: n
+answer: 2 / (g - 1)
+vars: [g]
+symbols: {g: \gamma}
+catch:
+  - answer: (g + 1) / (g - 1)
+    say: That's what the bracket gives. There's also a 1/M in front of it.
+  - answer: (g + 1) / (2 * (g - 1)) - 1
+    say: Inside the bracket it's M squared, so that power counts twice.
+  - answer: (g + 1) / (2 * (g - 1))
+    say: Inside the bracket it's M squared, and there's a 1/M in front.
+```
+
+---
+
+The bracket grows as $M^2$, and it's raised to $(\gamma+1)/(2(\gamma-1))$, so it contributes $M^{(\gamma+1)/(\gamma-1)}$. The $1/M$ in front takes one off:
+
+$$n = \frac{\gamma+1}{\gamma-1} - 1 = \frac{2}{\gamma-1}$$
+
+That's $M^5$ for air and $M^{10}$ for $\gamma = 1.2$, which is why combustion gas needs so much more nozzle than air does for the same exit Mach number.
+:::
+
+Notice that every area ratio greater than 1 has *two* solutions, one subsonic and one supersonic, so the one relation describes both halves of the nozzle. In a working rocket nozzle the flow follows the subsonic branch upstream of the throat and the supersonic branch downstream of it.
 
 ## Choosing the exit
 
@@ -393,6 +711,58 @@ solution: |
   Raise the bracket to the exponent and divide by the Mach number:
 
   $$\frac{A_e}{A_t} = \frac{ {{base:5}}^{\,{{ex}}} }{ {{M}} } \approx {{ar:3}}$$
+```
+
+```problem
+id: finish-the-exit-mach
+level: 2
+cases:
+  - {d: 0.1, side: "which is still too big, so we come down from there"}
+  - {d: 0.15, side: "which is still too big, so we come down from there"}
+  - {d: 0.35, side: "which is still too small, so we go up from there"}
+  - {d: 0.4, side: "which is still too small, so we go up from there"}
+params:
+  lo: {choice: [2.5, 3, 3.5, 4]}
+  Dt: {range: [0.12, 0.3], step: 0.01}
+derived:
+  hi: lo + 0.5
+  mid: lo + 0.25
+  Me: lo + d
+  alo: ((1 + 0.1 * lo^2) / 1.1)^5.5 / lo
+  ahi: ((1 + 0.1 * hi^2) / 1.1)^5.5 / hi
+  amid: ((1 + 0.1 * mid^2) / 1.1)^5.5 / mid
+  ae: ((1 + 0.1 * Me^2) / 1.1)^5.5 / Me
+  De: round(Dt * sqrt(ae), 3)
+  eps: (De / Dt)^2
+prompt: |
+  This one is half done, and you finish it.
+
+  A nozzle turns up without its paperwork. With a tape measure you find that its throat is ${{Dt}}\,\text{m}$ across and its exit ${{De}}\,\text{m}$. It was made for combustion gas with $\gamma = 1.2$. At what Mach number does the gas leave it when it flows full?
+
+  **First,** areas go as the square of the diameter, so the expansion ratio is
+
+  $$\varepsilon = \left(\frac{ {{De}} }{ {{Dt}} }\right)^2 = {{eps}}$$
+
+  **Second,** the area–Mach relation can't be turned around to give $M$, so we guess and see. With $\gamma = 1.2$ it reads
+
+  $$\frac{A}{A_t} = \frac{1}{M}\left[\frac{1 + 0.1M^2}{1.1}\right]^{5.5}$$
+
+  Mach ${{lo}}$ gives ${{alo:4}}$, which is too small. Mach ${{hi}}$ gives ${{ahi:4}}$, which is too big.
+
+  **Third,** close in on it. Get the Mach number to within about 1%.
+answer: Me
+tolerance: 0.01
+hints:
+  - Try halfway between the two, and see which side you've landed on.
+  - The curve bends upward, so a straight line between the two values puts you slightly too low.
+solution: |
+  Halfway is Mach ${{mid}}$. Put it in and the area ratio is
+
+  $$\frac{1}{ {{mid}} }\left[\frac{1 + 0.1 \times {{mid}}^2}{1.1}\right]^{5.5} \approx {{amid:4}}$$
+
+  {{side}}. One or two more tries like that end at $M \approx {{Me}}$, which gives ${{ae:4}}$ against the ${{eps}}$ we want.
+
+  That's all a computer does with this relation too, only faster. We were looking on the supersonic side on purpose. The same area ratio also has a subsonic answer, which is what you'd get if the throat never choked.
 ```
 
 :::recap

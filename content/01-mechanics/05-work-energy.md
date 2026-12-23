@@ -2,14 +2,26 @@
 id: work-energy
 title: Work, Energy and Power
 summary: Energy accounting for flight, covering kinetic and potential energy, power, and what an energy balance can and can't tell us about a rocket.
-minutes: 33
+minutes: 85
 prereqs:
   - newtons-laws
+  - momentum-impulse
+exercises:
+  - newtons-laws
+  - momentum-impulse
 objectives:
-  - Use the work-energy theorem and energy conservation
+  - Use the work-energy theorem and energy conservation to size a part, such as a landing leg or a separation spring
   - Compute kinetic and gravitational potential energy near Earth's surface
-  - Relate force, velocity and power
-  - Distinguish conservative from dissipative forces
+  - Relate force, velocity and power, and find the jet power of an engine from its thrust
+  - Distinguish conservative from dissipative forces, and find from a flight record what the dissipative ones took
+practice:
+  - finish-the-landing-leg
+  - short-of-its-height
+  - springs-for-separation
+  - up-the-ramp
+  - too-good-to-buy
+  - fast-exhaust-slow-trip
+  - energy-from-nowhere
 terms:
   - work
   - kinetic-energy
@@ -75,11 +87,53 @@ solution: |
   At orbital speed, $7.67\,\text{km/s}$, the same sum gives $29.4\,\text{MJ/kg}$, which is most of the 33 MJ/kg it takes to reach low Earth orbit.
 ```
 
+```problem
+id: finish-the-landing-leg
+level: 1
+params:
+  m: {range: [1000, 2000], step: 100}
+  v: {range: [2, 4], step: 0.25}
+  F: {range: [40, 80], step: 5}
+derived:
+  K: 0.5 * m * v^2
+  W: m * 9.81
+  net: F * 1000 - W
+  s: K / net
+  scm: 100 * s
+  short: 100 * K / (F * 1000)
+require: s < 0.5
+prompt: |
+  This one is half done, and you finish it.
+
+  A lander of ${{m}}\,\text{kg}$ shuts its engine down and touches the ground at ${{v}}\,\text{m/s}$. Its legs hold blocks of aluminum honeycomb that crush on landing, and while they're being crushed they push back with a steady ${{F}}\,\text{kN}$ in all. How far do they crush before the lander has stopped? ($g = 9.81\,\text{m/s}^2$.)
+
+  **First,** the kinetic energy that has to go:
+
+  $$\tfrac12 m v^2 = \tfrac12 ({{m}})({{v}})^2 = {{K}}\,\text{J}$$
+
+  **Second,** if the honeycomb crushes by a distance $s$, it does work $-F s$ on the lander.
+
+  **Third,** the lander's weight, ${{W}}\,\text{N}$, hasn't gone away. It's still pulling while the honeycomb gives. Work out what it does over the same distance, write down the balance, and find $s$.
+answer: scm
+unit: cm
+hints:
+  - The lander moves down by $s$ while it's stopping, and the weight points down too. So is the weight's work positive or negative?
+  - The *net* work is the change in kinetic energy, and that's $-\tfrac12 m v^2$.
+solution: |
+  The lander goes on moving down while it stops, the same way its weight points, so the weight does positive work $mg\,s$. The net work is the change in kinetic energy:
+
+  $$mg\,s - F s = -\tfrac12 m v^2 \qquad\Longrightarrow\qquad s = \frac{\tfrac12 m v^2}{F - mg}$$
+
+  $$s = \frac{ {{K}} }{ {{F}}\times10^3 - {{W}} } \approx {{s:3}}\,\text{m} = {{scm:3}}\,\text{cm}$$
+
+  Leave the weight out and you'd get ${{short:3}}\,\text{cm}$, and you'd build a leg that runs out of honeycomb with the lander still moving. The legs of the Apollo lunar module had crushable honeycomb inside them for the same job.
+```
+
 ## Potential energy, conservative forces and the energy ledger
 
 Some forces have a special property: the work they do between two points doesn't depend on the path you take between them. Gravity is like this. Lift a box onto a shelf straight up or by a long zigzag, and gravity does the same work on it either way. A force like that is called [[conservative-force|conservative]], and for such a force we can define a potential energy $U(\mathbf{r})$ with $\mathbf{F} = -\nabla U$. Then the work done between two points is just a difference of $U$ at the two ends, and the path stops mattering.
 
-Near the ground gravity is uniform and $U = mgh$. A rocket goes far enough that the force weakens on the way, and then the potential energy becomes $-GMm/r$, which is the subject of [gravitation](lesson:gravitation), but nothing in what follows depends on which form we use.
+Near the ground gravity is uniform and $U = mgh$. A rocket goes far enough that the force weakens on the way, and then $mgh$ won't do. The formula that takes its place is worked out in [gravitation](lesson:gravitation), but nothing in what follows depends on which form we use.
 
 Now here's what makes potential energy worth having. If only conservative forces act, the sum of kinetic and potential energy stays constant, and the reason takes two lines. By the definition of $U$, the work a conservative force does going from one point to another is the drop in potential energy, $W = -\Delta U$. By the work–energy theorem, that same work is the change in kinetic energy, $W = \Delta K$. Set the two equal and you get $\Delta K = -\Delta U$, or $\Delta K + \Delta U = 0$. Whatever the body gains in one account, it loses from the other.
 
@@ -96,7 +150,7 @@ A $5{,}000\,\text{kg}$ capsule enters the atmosphere at $7.5\,\text{km/s}$ and i
 
 ---
 
-There's potential energy as well as kinetic here, so first let's see whether it matters. The capsule begins reentry at about $120\,\text{km}$, where its potential energy relative to the ground is $mgh \approx 6\,\text{GJ}$. That's only a few percent of the kinetic energy, as we're about to see, so I'll drop it.
+We know the speed at both ends and nothing about the force in between, so this is a job for energy and not for the second law. There's potential energy as well as kinetic here, so first let's see whether it matters. The capsule begins reentry at about $120\,\text{km}$, where its potential energy relative to the ground is $mgh \approx 6\,\text{GJ}$. That's only a few percent of the kinetic energy, as we're about to see, so I'll drop it.
 
 The energy the air takes is then just the kinetic energy the capsule loses between the two speeds:
 
@@ -128,6 +182,101 @@ solution: |
   $$E = \tfrac12 m (v_0^2 - v_1^2) = \tfrac12 ({{m}})\big(({{v0}}\times10^3)^2 - {{v1}}^2\big) = {{ej:e4}}\,\text{J} = {{e}}\,\text{GJ}$$
 ```
 
+```problem
+id: short-of-its-height
+level: 2
+params:
+  mw: {range: [16, 26], step: 1}
+  mp: {range: [4, 8], step: 0.5}
+  v0: {range: [180, 280], step: 10}
+  hb: {range: [300, 600], step: 20}
+  k: {range: [0.5, 0.75], step: 0.05}
+derived:
+  mb: mw - mp
+  vac: v0^2 / (2 * 9.81)
+  h: round(k * vac, -1)
+  hp: hb + h
+  hv: hb + vac
+  K: 0.5 * mb * v0^2 / 1000
+  U: mb * 9.81 * h / 1000
+  lost: K - U
+  D: 1000 * lost / h
+prompt: |
+  A small sounding rocket has come back with its recorder. These are from the log:
+
+  | | |
+  |:--|:--:|
+  | Mass at liftoff | ${{mw}}\,\text{kg}$ |
+  | Mass at burnout | ${{mb}}\,\text{kg}$ |
+  | Altitude at burnout | ${{hb}}\,\text{m}$ |
+  | Speed at burnout, straight up | ${{v0}}\,\text{m/s}$ |
+  | Highest altitude | ${{hp}}\,\text{m}$ |
+
+  It should have gone a good deal higher if the air hadn't been there. The people who wrote the flight simulation want one number to compare with theirs: the average drag force on the rocket over its coast upward. What was it? ($g = 9.81\,\text{m/s}^2$.)
+answer: D
+unit: N
+tolerance: 0.03
+hints:
+  - Nothing in the log says anything about the force. But you know the speed and the height at both ends of the coast.
+  - How much of the energy it had at burnout never turned up as height? Then ask over what distance that was taken.
+solution: |
+  We have no record of the force, only the state of the rocket at the two ends of the coast, so do the energy accounts between them. The coast starts at burnout, so the mass that counts is ${{mb}}\,\text{kg}$, and the climb is ${{hp}} - {{hb}} = {{h}}\,\text{m}$.
+
+  At burnout the rocket had $\tfrac12({{mb}})({{v0}})^2 = {{K}}\times10^3\,\text{J}$ of kinetic energy. At the top it's stopped, and gravity has been paid $({{mb}})(9.81)({{h}}) = {{U}}\times10^3\,\text{J}$. The rest, about ${{lost:3}}\,\text{kJ}$, went into the air. Drag did that work over a path of ${{h}}\,\text{m}$, so on average it was
+
+  $$D = \frac{ {{lost:4}}\times10^3 }{ {{h}} } \approx {{D:3}}\,\text{N}$$
+
+  Without the air it would have reached about ${{hv:3}}\,\text{m}$. The part of the energy that went into height comes back as speed on the way down, because gravity is conservative. The part the drag took is heat in the air, and that's gone.
+```
+
+```problem
+id: springs-for-separation
+level: 3
+params:
+  m1: {range: [2, 6], step: 0.5}
+  m2: {range: [3, 10], step: 0.5}
+  u: {range: [0.4, 1], step: 0.1}
+  Es: {range: [60, 200], step: 10}
+derived:
+  m1k: m1 * 1000
+  m2k: m2 * 1000
+  mt: m1 + m2
+  v1: u * m2 / mt
+  v2: u * m1 / mt
+  E1: 0.5 * m1k * v1^2
+  E2: 0.5 * m2k * v2^2
+  E: E1 + E2
+  q: E / Es
+  need: ceil(q)
+  n: need + 1
+  part: q - floor(q)
+require: [part > 0.08, part < 0.92, need >= 2, need <= 14, m1 != m2]
+prompt: |
+  A spent stage of ${{m1}}\,\text{t}$ and the spacecraft it was carrying, ${{m2}}\,\text{t}$, are coasting together. When the clamp between them opens, a ring of compressed springs pushes them apart, and each spring gives up ${{Es}}\,\text{J}$ as it opens.
+
+  They have to drift apart at ${{u}}\,\text{m/s}$ or more, or the stage could catch the spacecraft and bump it. And there's a rule: it must still work if any one of the springs sticks. How many springs do you fit?
+
+  (Count all of the springs' energy as going into the motion.)
+answer: n
+abs: 0.4
+hints:
+  - Watch the pair from a frame that coasts along with them. They start at rest there, so what do their two momenta add up to afterward? [Momentum and impulse](lesson:momentum-impulse) has a stage separation worked out.
+  - The springs have to supply the kinetic energy of both bodies.
+  - You can't fit part of a spring. And then think about the rule.
+solution: |
+  The springs come rated in joules and the requirement is a speed, so the question is how much kinetic energy a separation at ${{u}}\,\text{m/s}$ takes. For that we need both speeds, not only their difference.
+
+  Coast along with the pair, so that they start at rest. The springs push equally hard on both, so the momenta afterward are equal and opposite, $m_1 v_1 = m_2 v_2$, and the two speeds add up to ${{u}}\,\text{m/s}$. That shares the speed out in inverse proportion to the masses:
+
+  $$v_1 = {{u}}\times\frac{ {{m2}} }{ {{mt}} } = {{v1}}\,\text{m/s}, \qquad v_2 = {{u}}\times\frac{ {{m1}} }{ {{mt}} } = {{v2}}\,\text{m/s}$$
+
+  Now add up the kinetic energy of the two:
+
+  $$E = \tfrac12({{m1k}})({{v1}})^2 + \tfrac12({{m2k}})({{v2}})^2 \approx {{E:3}}\,\text{J}$$
+
+  At ${{Es}}\,\text{J}$ each that's ${{q:3}}$ springs, so ${{need}}$ have to work. One may stick, so fit ${{n}}$.
+```
+
 ## Power, and the power of a rocket
 
 [[power|Power]] is how fast work gets done. Take a body moving at velocity $\mathbf{v}$. In a short time $dt$ it moves $d\mathbf{r} = \mathbf{v}\,dt$, so a force acting on it does work $\mathbf{F}\cdot d\mathbf{r} = \mathbf{F}\cdot\mathbf{v}\,dt$ in that time. Divide by $dt$ to get the rate:
@@ -140,11 +289,31 @@ Look at what leaves the engine in a short time $dt$, sitting on the vehicle and 
 
 ::figure[What an engine expels in a short time $dt$, seen from the vehicle: a column of gas of mass $\dot m\,dt$ moving at $v_e$. Its momentum gives the thrust, and its kinetic energy is the jet power times $dt$.]{src="figures/work-energy-exhaust-slug.svg" alt="A rocket engine nozzle pointing left, with a shaded column of exhaust gas just leaving it. The column has length v e times dt and mass m dot times dt, moves left at v e, and carries momentum m dot dt times v e and kinetic energy one half m dot dt times v e squared. The thrust F equals m dot times v e and points right, on the vehicle."}
 
-Divide that energy by $dt$ and we have the power going into the exhaust, $\tfrac12\dot m v_e^2$. It's often handier written with the thrust instead of the mass flow. From the [momentum lesson](lesson:momentum-impulse) (and again in the [thrust](lesson:thrust) lesson) the thrust is
+Divide that energy by $dt$ and we have the power going into the exhaust, $\tfrac12\dot m v_e^2$. What you usually know about an engine, though, is its thrust and not its mass flow. From the [momentum lesson](lesson:momentum-impulse) (and again in the [thrust](lesson:thrust) lesson) the thrust is
 
 $$F = \dot m\,v_e$$
 
-so one factor of $\dot m v_e$ in the power can be swapped for $F$:
+:::think
+So how much power does an engine of thrust $F$ put into its exhaust? Get rid of the mass flow, and write the power with the thrust and the exhaust speed only.
+
+```formula
+lhs: P_\text{jet}
+answer: F * ve / 2
+vars: [F, ve]
+symbols: {ve: v_e}
+catch:
+  - answer: F * ve
+    say: That would be right if each kilogram left with an energy of v² in it. How much does it leave with?
+  - answer: F * ve^2 / 2
+    say: Check the units. A newton times a meter per second is already a watt, so there's one speed too many.
+```
+
+---
+
+The power is $\tfrac12\dot m v_e^2$, and one factor of $\dot m v_e$ in it is the thrust, so swap that for $F$:
+
+$$P_\text{jet} = \tfrac12\,(\dot m\,v_e)\,v_e = \tfrac12\,F\,v_e$$
+:::
 
 :::key[Jet power]
 $$P_\text{jet} = \tfrac12\,\dot m\,v_e^2 = \tfrac12\,F\,v_e$$
@@ -192,11 +361,177 @@ type: expression
 level: 1
 vars: {F: [1000, 3e6], ve: [2000, 4500]}
 prompt: |
-  Write the jet power in terms of the thrust `F` and the exhaust velocity `ve`.
+  An engine makes a thrust $F$ with an exhaust velocity $v_e$. Write the power it puts into its exhaust.
+lhs: P_\text{jet}
+symbols: {ve: v_e}
 answer: F * ve / 2
+catch:
+  - {answer: F * ve, say: "There's a factor missing. Go back to the kinetic energy of one kilogram of exhaust."}
 answerTex: \tfrac12 F v_e
 solution: |
   The exhaust carries away kinetic energy $\tfrac12\dot m v_e^2$ every second, and the thrust is $F = \dot m\,v_e$. So $\dot m = F/v_e$, and putting that in gives $\tfrac12 (F/v_e)\,v_e^2 = \tfrac12 F v_e$.
+```
+
+```problem
+id: up-the-ramp
+level: 2
+params:
+  M: {range: [6000, 9000], step: 500}
+  v1: {choice: [0.4, 0.45, 0.5]}
+  P1: {range: [0.9, 1.4], step: 0.1}
+  Pm: {range: [2.5, 3.5], step: 0.25}
+  p: {choice: [3, 4, 5]}
+  L: {range: [400, 600], step: 50}
+derived:
+  R: P1 / v1
+  G: M * 9.81 * p / 100 / 1000
+  T: R + G
+  v: Pm / T
+  t: L / v
+  tm: t / 60
+prompt: |
+  A tracked transporter is carrying a rocket and its launch platform out to the pad, ${{M}}\,\text{t}$ altogether. On the level road its instruments showed ${{P1}}\,\text{MW}$ going into the tracks at a steady ${{v1}}\,\text{m/s}$. The most its motors can put into the tracks is ${{Pm}}\,\text{MW}$.
+
+  The last ${{L}}\,\text{m}$ of the road is the ramp up to the pad, and it rises ${{p}}\,\text{m}$ for every $100\,\text{m}$ of road. The pad crew want to know how many minutes the ramp will take at full power. What do you tell them? (The ground resists the tracks as much on the ramp as it does on the level. $g = 9.81\,\text{m/s}^2$.)
+answer: tm
+unit: min
+hints:
+  - At full power, what decides how fast it can go?
+  - The run on the level tells you how hard the ground resists, and you can't look that up anywhere else.
+  - On the ramp a part of the weight acts back along the road. [Newton's laws](lesson:newtons-laws) has the same split for a rocket on a tilted path.
+solution: |
+  To get a time we need the speed on the ramp, and at a given power the speed is set by the force, since $P = Fv$. So the job is to find the force the tracks have to push with.
+
+  The level run gives one part of it. At a steady speed the tracks were only pushing against the ground's resistance:
+
+  $$R = \frac{P}{v} = \frac{ {{P1}} }{ {{v1}} } = {{R}}\,\text{MN}$$
+
+  On the ramp the weight joins in. The road rises ${{p}}\,\text{m}$ in $100$, so $\sin\gamma = {{p}}/100$ and the part of the weight along the road is
+
+  $$mg\sin\gamma = ({{M}}\times10^3)(9.81)\times\frac{ {{p}} }{100}\,\text{N} \approx {{G}}\,\text{MN}$$
+
+  Together that's ${{T}}\,\text{MN}$, and at full power
+
+  $$v = \frac{ {{Pm}} }{ {{T}} } \approx {{v:3}}\,\text{m/s}$$
+
+  so ${{L}}\,\text{m}$ takes about ${{t:3}}\,\text{s}$, or ${{tm:3}}\,\text{min}$.
+```
+
+```problem
+id: too-good-to-buy
+level: 2
+cases:
+  - {k: 0.5, verdict: "So about half of the electricity ends up in the jet, which is ordinary for an electric thruster. This sheet can be true, and you can go on to the next question."}
+  - {k: 0.6, verdict: "So about six tenths of the electricity ends up in the jet, which is what a good electric thruster does. This sheet can be true, and you can go on to the next question."}
+  - {k: 1.2, verdict: "More power would come out than goes in, so this sheet can't be true. One of the three figures is wrong, or they weren't measured at the same setting, and I'd ask which."}
+  - {k: 1.4, verdict: "Far more power would come out than goes in, so this sheet can't be true. One of the three figures is wrong, or they weren't measured at the same setting, and I'd ask which."}
+params:
+  Pe: {range: [1.5, 5], step: 0.5}
+  isp: {range: [1500, 3000], step: 100}
+  mt: {range: [6, 14], step: 1}
+derived:
+  ve: isp * g0
+  F: round(2 * k * Pe * 1000 / ve * 1000)
+  Pj: 0.5 * F * ve / 1e6
+  left: Pe - Pj
+prompt: |
+  A supplier is offering an electric thruster, the kind that flings out a thin stream of xenon using power from the solar panels. The data sheet says:
+
+  | | |
+  |:--|:--:|
+  | Thrust | ${{F}}\,\text{mN}$ |
+  | Specific impulse | ${{isp}}\,\text{s}$ |
+  | Electrical power drawn | ${{Pe}}\,\text{kW}$ |
+  | Mass | ${{mt}}\,\text{kg}$ |
+
+  Before anybody asks about the price, somebody should ask whether this can be true. Xenon doesn't burn, so the electricity is all the energy there is. How much of the electrical power would be left over to cover the thruster's losses? Make it negative if the sheet can't be true.
+answer: left
+unit: kW
+abs: 0.05
+hints:
+  - What does a thruster have to give its exhaust, besides momentum?
+  - The specific impulse gives you the exhaust speed, $v_e = I_{sp}\,g_0$.
+solution: |
+  The sheet can be checked against itself, because a thrust at a given exhaust speed can't be had for less than the power that goes into the jet. The exhaust speed is
+
+  $$v_e = I_{sp}\,g_0 = {{isp}}\times9.80665 = {{ve:5}}\,\text{m/s}$$
+
+  and the jet power is half the thrust times that, with the thrust in newtons:
+
+  $$P_\text{jet} = \tfrac12\,({{F}}\times10^{-3})({{ve:5}}) \approx {{Pj:3}}\times10^3\,\text{W}$$
+
+  Out of ${{Pe}}\,\text{kW}$ that leaves ${{left:.2f}}\,\text{kW}$. {{verdict}}
+```
+
+```problem
+id: fast-exhaust-slow-trip
+level: 3
+params:
+  m: {range: [600, 1400], step: 50}
+  dv: {range: [800, 1800], step: 100}
+  P: {range: [1.5, 4], step: 0.5}
+  T: {range: [60, 160], step: 10}
+  k: {choice: [0.7, 0.8, 0.85, 1.15, 1.25, 1.35]}
+derived:
+  Ts: T * 86400
+  ve: 2 * P * 1000 * Ts / (m * dv)
+  vek: ve / 1000
+  mp: m * dv / ve
+  tank: round(k * mp)
+  left: tank - mp
+  gap: abs(left)
+  F: 2 * P * 1000 / ve
+  frac: dv / ve
+require: [ve > 15000, ve < 40000, frac < 0.09, gap > 3]
+prompt: |
+  A spacecraft with an electric thruster can't have everything. Its solar panels give the thruster only so much power, and the faster the exhaust, the more of that power each newton costs. We'll find what that does to a maneuver.
+
+  The propellant is only a few percent of the spacecraft, so treat its mass as constant. There's no other force to worry about.
+steps:
+  - ask: |
+      The spacecraft has a mass $m$ and has to change its speed by $\Delta v$. The thruster puts a power $P$ into its exhaust, which leaves at $v_e$. How long does the maneuver take?
+    lhs: t
+    answer: m * dv * ve / (2 * P)
+    vars: [m, dv, ve, P]
+    symbols: {dv: \Delta v, ve: v_e}
+    catch:
+      - {answer: m * dv * ve / P, say: "Close. Look again at how much power a newton of thrust costs."}
+      - {answer: 2 * P / ve, say: "That's the thrust. How long does it have to push?"}
+      - {answer: m * dv / (2 * P * ve), say: "Check the units, and check the sense of it: does a faster exhaust make this quicker or slower?"}
+    hints:
+      - What thrust can the thruster make with that much power?
+      - A steady force $F$ acting for a time $t$ changes the momentum by $Ft$.
+    solution: |
+      The power fixes the thrust. Turn $P = \tfrac12 F v_e$ around and it's $F = 2P/v_e$. And the thrust has to supply the momentum, $F t = m\,\Delta v$. So
+
+      $$t = \frac{m\,\Delta v}{F} = \frac{m\,\Delta v\,v_e}{2P}$$
+
+      At a fixed power, twice the exhaust speed takes twice as long.
+  - ask: |
+      Now a real one. The spacecraft is ${{m}}\,\text{kg}$, the thruster puts ${{P}}\,\text{kW}$ into its exhaust, and the maneuver is ${{dv}}\,\text{m/s}$. It has to be finished in ${{T}}$ days. What's the fastest exhaust you can use?
+    answer: vek
+    unit: km/s
+    hints:
+      - The formula has everything in it. Solve it for $v_e$, with the time in seconds.
+    solution: |
+      Solve for the exhaust speed, with ${{T}}$ days as ${{T}}\times86{,}400 = {{Ts}}\,\text{s}$:
+
+      $$v_e = \frac{2P\,t}{m\,\Delta v} = \frac{2({{P}}\times10^3)({{Ts}})}{({{m}})({{dv}})} \approx {{ve:3}}\,\text{m/s}$$
+
+      which is ${{vek:3}}\,\text{km/s}$. Any faster and the thrust is too small to finish in time.
+  - ask: |
+      The xenon tank holds ${{tank}}\,\text{kg}$. Is there any exhaust speed at all that does this maneuver in the time, on what's in the tank? Answer with the most xenon you could have left over at the end, and make it negative if there's no way.
+    answer: left
+    unit: kg
+    abs: 1
+    hints:
+      - The exhaust has to carry off $m\,\Delta v$ of momentum. How many kilograms does that take, and does a faster exhaust need more of them or fewer?
+    solution: |
+      The exhaust carries off the momentum the spacecraft gains, $m_p v_e = m\,\Delta v$. So the faster the exhaust, the less xenon it takes, and the least we can use goes with the fastest exhaust the deadline allows:
+
+      $$m_p = \frac{m\,\Delta v}{v_e} = \frac{({{m}})({{dv}})}{ {{ve:5}} } \approx {{mp:3}}\,\text{kg}$$
+
+      From ${{tank}}\,\text{kg}$ that leaves ${{left:.1f}}\,\text{kg}$. If it's negative, no choice of exhaust speed will rescue the plan. A slower exhaust uses even more xenon and a faster one misses the deadline, so you need more power, more time or a bigger tank.
 ```
 
 ## Matching the vehicle to its exhaust
@@ -219,15 +554,52 @@ Let's turn that into a number. Call the useful power $Fv$, and the wasted power 
 
 $$\eta = \frac{Fv}{Fv + \tfrac12\dot m(v_e - v)^2}$$
 
-Put in $F = \dot m v_e$, so the top becomes $\dot m v_e v$. Every term now has a $\dot m$ and two powers of speed, so divide top and bottom by $\dot m v_e^2$ and write $x = v/v_e$ for the speed ratio. The top becomes $x$ and the bottom becomes $x + \tfrac12(1 - x)^2$. Then multiply top and bottom by 2 and multiply out the square, $2x + 1 - 2x + x^2$, where the $2x$ terms cancel:
+There are four letters in that, and most of them don't matter.
+
+:::think
+Put in $F = \dot m v_e$, and write $x = v/v_e$ for the ratio of the two speeds. Then tidy up until $x$ is the only letter left.
+
+```formula
+lhs: \eta
+answer: 2 * x / (1 + x^2)
+vars: [x]
+catch:
+  - answer: 2 * x
+    say: That's how the curve starts, while the rocket is slow. Keep the whole of the bottom line.
+  - answer: x / (x + (1 - x)^2)
+    say: Nearly. The kinetic energy of the exhaust has a ½ in front of it.
+  - answer: x / (x + (1 + x)^2 / 2)
+    say: Look at the speed of the exhaust over the ground again. The rocket's own speed comes off it.
+```
+
+---
+
+With $F = \dot m v_e$ the top becomes $\dot m v_e v$. Every term now has a $\dot m$ and two powers of speed, so divide top and bottom by $\dot m v_e^2$ and write $x = v/v_e$ for the speed ratio. The top becomes $x$ and the bottom becomes $x + \tfrac12(1 - x)^2$. Then multiply top and bottom by 2 and multiply out the square, $2x + 1 - 2x + x^2$, where the $2x$ terms cancel:
 
 $$\eta = \frac{x}{x + \tfrac12(1 - x)^2} = \frac{2x}{1 + x^2}$$
+:::
 
-Everything about the engine has dropped out except the ratio of the two speeds. Try it at the cases we know. At $x = 1$ it's $2/2 = 1$, no waste, as we found a moment ago. At small $x$ it's about $2x$, the $2v/v_e$ we started from. And it falls away on both sides of 1, which the figure explains. A rocket much slower than its exhaust throws the gas backward fast, and the gas carries off most of the energy. A rocket moving at exactly $v_e$ leaves its exhaust at rest. A rocket faster than its exhaust drags the gas forward along with it, and that gas carries energy away again.
+So everything about the engine has dropped out except the ratio of the two speeds,
+
+$$\eta = \frac{2x}{1 + x^2}, \qquad x = \frac{v}{v_e}$$
+
+Try it at the cases we know. At $x = 1$ it's $2/2 = 1$, no waste, as we found a moment ago. At small $x$ it's about $2x$, the $2v/v_e$ we started from. And it falls away on both sides of 1, which the figure explains. A rocket much slower than its exhaust throws the gas backward fast, and the gas carries off most of the energy. A rocket moving at exactly $v_e$ leaves its exhaust at rest. A rocket faster than its exhaust drags the gas forward along with it, and that gas carries energy away again.
 
 ::figure[The exhaust seen from the ground, for a rocket moving at a quarter of its exhaust speed, at its exhaust speed, and at one and a half times it. Only in the middle case is the exhaust left at rest, carrying no kinetic energy away.]{src="figures/work-energy-exhaust-frames.svg" alt="Three rows. In each a rocket moves right at speed v and leaves exhaust behind it. Top, v is a quarter of v e: the exhaust moves left at three quarters of v e. Middle, v equals v e: the exhaust is at rest. Bottom, v is one and a half v e: the exhaust moves right, following the rocket, at half of v e."}
 
-Something here should bother you. At $v = v_e$ the vehicle gets $Fv = \dot m v_e^2$, which is *twice* the jet power $\tfrac12\dot m v_e^2$. Where does the other half come from? Multiply out the bottom of $\eta$ and you can see: $\dot m v_e v + \tfrac12\dot m(v_e - v)^2 = \tfrac12\dot m v_e^2 + \tfrac12\dot m v^2$. The first term is the jet power, from the chemistry. The second is the kinetic energy of the propellant that's being burned, which it already had because it was riding along at $v$. A fast rocket gets to spend the energy that was put into its propellant earlier, when that propellant was being carried up to speed.
+Something here should bother you.
+
+:::think
+At $v = v_e$ the vehicle gets $Fv = \dot m v_e^2$ every second, which is *twice* the jet power $\tfrac12\dot m v_e^2$. The engine is burning no more than it did on the pad. Where does the other half come from?
+
+---
+
+Multiply out the bottom of $\eta$, which is all the power there is to share, and you can see:
+
+$$\dot m v_e v + \tfrac12\dot m(v_e - v)^2 = \tfrac12\dot m v_e^2 + \tfrac12\dot m v^2$$
+
+The first term is the jet power, from the chemistry. The second is the kinetic energy of the propellant that's being burned, which it already had because it was riding along at $v$. A fast rocket gets to spend the energy that was put into its propellant earlier, when that propellant was being carried up to speed.
+:::
 
 So a rocket is most efficient when it moves as fast as its own exhaust. That's part of the reason why, for a given $\Delta v$, the best exhaust speed isn't simply the highest one available when the energy has to be paid for, as it is in electric propulsion (see [in-space propulsion](lesson:electric-propulsion)).
 
@@ -250,6 +622,33 @@ solution: |
   $$\eta = \frac{x}{x + \tfrac12(1-x)^2} = \frac{2x}{1 + x^2}$$
 
   For $x = {{x}}$ this gives $\eta = {{eta:4}}\,\%$. The efficiency is 100% only at $x = 1$ and falls off on either side, so an engine whose $v_e$ is far below or far above the vehicle's speed wastes a lot of its energy.
+```
+
+```problem
+id: energy-from-nowhere
+type: self
+level: 3
+prompt: |
+  A satellite in low orbit is moving at $7{,}670\,\text{m/s}$. It burns $4.0\,\text{kg}$ of propellant in a thruster with an exhaust speed of $2{,}500\,\text{m/s}$, and tracking shows it $10\,\text{m/s}$ faster afterward, with $1{,}000\,\text{kg}$ left.
+
+  A colleague has checked the energy. The satellite's kinetic energy went up by about $77\,\text{MJ}$. The thruster put $\tfrac12(4.0)(2{,}500)^2 = 12.5\,\text{MJ}$ into its exhaust. "The satellite got six times what the thruster had to give," they write. "Tracking must be wrong."
+
+  Write the reply. Say whether you believe the $10\,\text{m/s}$, and account for the missing $64\,\text{MJ}$ with a calculation.
+rubric:
+  - The 10 m/s is right, and momentum shows it, since 4.0 kg at 2,500 m/s is 10,000 kg·m/s, shared over 1,000 kg
+  - The propellant was already moving at 7,670 m/s, so it had about 118 MJ of kinetic energy before it was burned
+  - The exhaust is left moving forward at 5,170 m/s with about 53 MJ, so it gave up about 64 MJ, and that plus 12.5 MJ is the 77 MJ
+  - The colleague left the propellant's own kinetic energy out of a balance done in the Earth's frame
+solution: |
+  I believe the tracking. Check it with momentum, which doesn't need any energy: the exhaust carried off $4.0\times2{,}500 = 10{,}000\,\text{kg·m/s}$, and spread over $1{,}000\,\text{kg}$ that's $10\,\text{m/s}$.
+
+  What's missing from the energy sum is the propellant. It was going around the Earth at $7{,}670\,\text{m/s}$ along with everything else, so before the burn it had
+
+  $$\tfrac12(4.0)(7{,}670)^2 \approx 117.7\,\text{MJ}$$
+
+  Afterward it's still moving forward over the ground, only more slowly, at $7{,}670 - 2{,}500 = 5{,}170\,\text{m/s}$, and it has $\tfrac12(4.0)(5{,}170)^2 \approx 53.5\,\text{MJ}$. So it gave up about $64.2\,\text{MJ}$. Add the $12.5$ from the thruster and you have $76.7\,\text{MJ}$, which is what the satellite gained.
+
+  That energy was put into the propellant during the launch, by the rocket that carried it up to speed. If you do the sum in the frame that was moving with the satellite before the burn, the propellant starts at rest, and the thruster's $12.5\,\text{MJ}$ accounts for everything. Either frame will do, as long as you stay in it.
 ```
 
 ## Energy per kilogram: why the mass ratio is large

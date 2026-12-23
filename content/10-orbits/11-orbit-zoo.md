@@ -2,18 +2,28 @@
 id: orbit-zoo
 title: The Orbit Zoo and Constellations
 summary: The main families of Earth orbit (LEO, MEO, GEO, Molniya and Sun-synchronous) and what each is for, how much ground one satellite can see, and how constellations of satellites are arranged to cover the Earth and kept from colliding.
-minutes: 38
+minutes: 95
 prereqs:
   - perturbations
+  - rendezvous
 exercises:
   - vis-viva
   - perturbations
+  - rendezvous
 objectives:
-  - Derive the geostationary radius and explain what makes GEO unique
-  - Compute the coverage footprint, slant range and pass duration from altitude and minimum elevation
-  - Explain Walker constellation notation and estimate the number of satellites needed for coverage
-  - Compare the latency and coverage of LEO and GEO systems
-  - Describe how operators keep thousands of satellites from colliding
+  - Find the geostationary orbit from its period, and say why there's only one, who can see it and what it costs to move along it
+  - Work between altitude, elevation, footprint, slant range and pass duration, in whichever direction a design needs
+  - Read Walker constellation notation, and estimate the number of satellites and rings it takes to cover the Earth
+  - Choose a constellation's altitude from the delay its customers will accept
+  - Say what keeps thousands of satellites from colliding, and spot a plan that would undo it
+practice:
+  - finish-the-download
+  - walker-phasing
+  - dish-behind-the-trees
+  - polar-rings
+  - delay-limit
+  - move-the-slot
+  - two-tilts
 terms:
   - low-earth-orbit
   - geostationary-orbit
@@ -52,11 +62,11 @@ $$T = 2\pi\sqrt{\frac{r^3}{\mu}}$$
 Choose the period and the law gives you the radius. GEO is the cleanest case.
 
 :::think
-A [[geostationary-orbit]] stays over one point of the equator. What period does it need? Is it exactly 24 hours? Once you have the period, use $T = 2\pi\sqrt{r^3/\mu}$ to find the radius.
+A [[geostationary-orbit]] stays over one point of the equator, so it has to go around as fast as the Earth turns, and you'd think that was once in 24 hours. The table says 23 h 56 min. Where did the other four minutes go? Once you're sure of the period, use $T = 2\pi\sqrt{r^3/\mu}$ to find the radius, and see whether you get the altitude in the table.
 
 ---
 
-It isn't 24 hours. The orbit is fixed relative to the stars, so the satellite has to keep pace with the Earth's rotation *relative to the stars*, and one turn of that is a sidereal day, $T = 86{,}164\,\text{s}$ (23 h 56 min 4 s). The 24-hour solar day is about four minutes longer, because in a day the Earth also moves about a degree along its orbit around the Sun, and it has to turn a little more than once to bring the Sun back overhead.
+The orbit is fixed relative to the stars, so the satellite has to keep pace with the Earth's rotation *relative to the stars*, and one turn of that is a sidereal day, $T = 86{,}164\,\text{s}$ (23 h 56 min 4 s). The 24-hour solar day is about four minutes longer, because in a day the Earth also moves about a degree along its orbit around the Sun, and it has to turn a little more than once to bring the Sun back overhead.
 
 Now solve Kepler's third law for $r$. Square both sides to get $T^2 = 4\pi^2 r^3/\mu$, multiply through by $\mu/4\pi^2$, and take the cube root:
 
@@ -115,7 +125,21 @@ Once we have the altitude and that minimum elevation, the coverage is a piece of
 The angle at U comes from the user's horizon, which is level ground and so at right angles to the radius OU. The line to the satellite rises $\varepsilon$ above it, so the angle at U between straight down, toward O, and the satellite is $90° + \varepsilon$. Call the angle at the satellite, between straight down and the line to the user, $\eta$, and the angle at the center $\lambda$. That last one is what we're after. It's the half-angle of the [[coverage-footprint]], so the footprint reaches a distance $R\lambda$ along the ground from the point beneath the satellite, with $\lambda$ in radians.
 
 :::think
-We know two sides of the triangle, OU $= R$ and OS $= R + z$, and the angle at U, $90° + \varepsilon$. That's enough to solve it. Use the law of sines to find $\eta$, and then the sum of the angles to find $\lambda$.
+We know two sides of the triangle, OU $= R$ and OS $= R + z$, and the angle at U, $90° + \varepsilon$. That's enough to solve it. Find $\lambda$, in radians, from $R$, $z$ and $\varepsilon$. The law of sines will give you $\eta$ on the way.
+
+```formula
+lhs: \lambda
+answer: acos(R * cos(eps) / (R + z)) - eps
+vars: [R, z, eps]
+symbols: {eps: \varepsilon}
+catch:
+  - answer: asin(R * cos(eps) / (R + z))
+    say: That's the angle at the satellite. The three angles of the triangle have to add up to a half turn.
+  - answer: pi / 2 - asin(R * cos(eps) / (R + z))
+    say: Nearly. The angle at the user is a right angle plus the elevation.
+  - answer: acos(R / (R + z)) - eps
+    say: That's right for a user who sees the satellite on the horizon. What is the sine of the angle at U?
+```
 
 ---
 
@@ -128,6 +152,8 @@ where we used $\sin(90° + \varepsilon) = \cos\varepsilon$. You might worry that
 The three angles add to 180°, $\lambda + \eta + 90° + \varepsilon = 180°$, so
 
 $$\lambda = 90° - \varepsilon - \eta$$
+
+or, in radians and all in one line, $\lambda = \dfrac{\pi}{2} - \varepsilon - \arcsin\dfrac{R\cos\varepsilon}{R + z}$. If you wrote it with an arccosine, that's the same thing, since $\pi/2 - \arcsin x = \arccos x$.
 :::
 
 One more length is worth having, the distance $d$ from the user to the satellite, called the slant range, because that's how far the signal actually travels. It's the side US, which faces $\lambda$, so the law of sines once more gives $d/\sin\lambda = R/\sin\eta$. Collected together:
@@ -178,13 +204,62 @@ type: expression
 level: 2
 vars: {R: [6000, 7000], z: [300, 3000], eps: [0, 0.7]}
 prompt: |
-  Write the Earth central angle $\lambda$, in radians, of a satellite's footprint in terms of the planet's radius `R`, the altitude `z` and the minimum elevation `eps` (in radians).
+  Write the Earth central angle $\lambda$, in radians, of a satellite's footprint in terms of the planet's radius $R$, the altitude $z$ and the minimum elevation $\varepsilon$ (in radians).
+lhs: \lambda
+symbols: {eps: \varepsilon}
+catch:
+  - answer: asin(R * cos(eps) / (R + z))
+    say: That's the angle at the satellite. The three angles of the triangle have to add up to a half turn.
 answer: acos(R * cos(eps) / (R + z)) - eps
 answerTex: \lambda = \arccos\!\left(\frac{R\cos\varepsilon}{R + z}\right) - \varepsilon
 solution: |
   The triangle gives us two facts. The law of sines gives $\sin\eta = R\cos\varepsilon/(R+z)$, and since the angles add to $\pi$, in radians $\lambda = \pi/2 - \varepsilon - \eta$. To get rid of $\eta$, use $\cos(\pi/2 - \eta) = \sin\eta$. The angle $\pi/2 - \eta$ lies between 0 and $\pi/2$, so we can take the arccosine of both sides, $\pi/2 - \eta = \arccos(\sin\eta)$. Put that in, and replace $\sin\eta$ by what the law of sines gave:
 
   $$\lambda = \arccos\!\left(\frac{R\cos\varepsilon}{R + z}\right) - \varepsilon$$
+```
+
+```problem
+id: dish-behind-the-trees
+level: 2
+params:
+  phi: {range: [38, 64], step: 1}
+  H: {range: [8, 24], step: 1}
+  d: {range: [18, 60], step: 2}
+derived:
+  rg: 42164
+  k: 6378 / rg
+  cphi: cosd(phi)
+  sphi: sind(phi)
+  el: atand((cphi - k) / sphi)
+  tr: atand(H / d)
+  gap: el - tr
+  up: rg * cphi - 6378
+  side: rg * sphi
+require: [abs(gap) > 2.5, abs(gap) < 20]
+prompt: |
+  A farmhouse at latitude ${{phi}}°$ north wants satellite television, and the satellite is in geostationary orbit at the same longitude as the house. The only place for the dish is on the ground beside the house. Due south of there stands a row of trees, ${{d}}\,\text{m}$ away and ${{H}}\,\text{m}$ taller than the dish.
+
+  By how many degrees does the line to the satellite clear the treetops? Make it negative if the trees are in the way. (Take $R = 6{,}378\,\text{km}$.)
+answer: gap
+unit: °
+abs: 0.5
+hints:
+  - Draw the footprint triangle with the house at U. This time you know the angle at the Earth's center, and the elevation is what you're after.
+  - "How far is the geostationary ring from the Earth's center? Then put the satellite in the house's own axes: how far up is it, and how far south?"
+solution: |
+  We know the angle at the Earth's center this time. The satellite is over the equator, so that angle is the latitude, ${{phi}}°$, and the satellite is $42{,}164\,\text{km}$ from the center.
+
+  Stand at the house and split the way to the satellite into up and south. Straight up is along the line from the center through the house. Along that line the satellite is $42{,}164\cos {{phi}}°$ from the center, and the house is already at $6{,}378$, so the satellite is
+
+  $$42{,}164\cos {{phi}}° - 6{,}378 \approx {{up:int}}\,\text{km}$$
+
+  above the house's horizon, and $42{,}164\sin {{phi}}° \approx {{side:int}}\,\text{km}$ to the south. The dish has to point up at
+
+  $$\varepsilon = \arctan\frac{ {{up:int}} }{ {{side:int}} } \approx {{el:.1f}}°$$
+
+  The treetops are at $\arctan({{H}}/{{d}}) \approx {{tr:.1f}}°$, so the line clears them by ${{gap:.1f}}°$. A negative number means that somebody has to put the dish on the roof, or further from the trees.
+
+  On the equator the dish would point straight up, and no tree would matter. At $64°$ north it's down at 18°.
 ```
 
 ## One satellite at 550 km
@@ -196,7 +271,7 @@ A satellite at $z = 550\,\text{km}$ serves users who see it above $\varepsilon =
 
 ---
 
-The footprint first. The satellite is $R + z = 6{,}928\,\text{km}$ from the center, so the angle at the satellite comes from $\sin\eta = 6{,}378\cos 25° / 6{,}928 = 0.8344$, which gives $\eta = 56.55°$, and the angle left at the center is
+All three answers hang on the footprint angle, so that comes first. The satellite is $R + z = 6{,}928\,\text{km}$ from the center, so the angle at the satellite comes from $\sin\eta = 6{,}378\cos 25° / 6{,}928 = 0.8344$, which gives $\eta = 56.55°$, and the angle left at the center is
 
 $$\lambda = 90° - 25° - 56.55° = 8.45° = 0.1475\,\text{rad}$$
 
@@ -218,6 +293,51 @@ Now try a stricter mask, 35° instead of 25°. Since $\varepsilon$ comes straigh
 $$\lambda = 90° - 35° - 48.95° = 6.05°$$
 
 which is down only 2.4°. That still hurts, because $\lambda$ was small to begin with. The footprint is close to a flat disk of radius $R\lambda$, so its area goes as $\lambda^2$, and $(6.05/8.45)^2 = 0.51$. The stricter mask roughly halves the ground each satellite covers, and, as we'll see next, roughly doubles the number of satellites needed.
+
+```problem
+id: finish-the-download
+level: 1
+params:
+  z: {range: [450, 700], step: 10}
+  eps: {choice: [5, 10]}
+  np: {int: [3, 6]}
+  rate: {range: [0.4, 1.6], step: 0.1}
+derived:
+  lam: acos(6378 * cosd(eps) / (6378 + z)) - rad(eps)
+  lamd: deg(lam)
+  T: 2 * pi * sqrt((6378 + z)^3 / 398600)
+  arc: 2 * lamd
+  best: arc / 360 * T
+  mean: pi / 4 * best
+  day: np * mean
+  gb: day * rate / 8
+prompt: |
+  This one is half done, and you finish it.
+
+  An Earth-imaging satellite at ${{z}}\,\text{km}$ can send its pictures down only while the ground station sees it more than ${{eps}}°$ above the horizon. The link carries ${{rate}}$ gigabits a second. How many gigabytes can the station take from it in a day?
+
+  **First,** the footprint. With $R = 6{,}378\,\text{km}$,
+
+  $$\lambda = \arccos\frac{6{,}378\cos {{eps}}°}{6{,}378 + {{z}}} - {{eps}}° \approx {{lamd:4}}°$$
+
+  **Second,** the best pass. If the satellite goes straight over the station it's in sight for an arc of $2\lambda = {{arc:4}}°$. The period is ${{T:4}}\,\text{s}$, so that pass lasts ${{arc:4}}/360 \times {{T:4}} \approx {{best:3}}\,\text{s}$.
+
+  **Third,** most passes aren't the best one. The station gets ${{np}}$ a day, and they cut across its circle anywhere, some near the middle and some near the edge. What does the average pass last? (A circle's average width, over all the places you could cut straight across it, is its area divided by its diameter.) Work that out, and then the gigabytes.
+answer: gb
+unit: GB
+tolerance: 0.03
+hints:
+  - The best pass crosses the whole diameter. What fraction of a diameter is the average width?
+  - A byte is eight bits.
+solution: |
+  A circle of diameter $D$ has the area $\pi D^2/4$, so its average width is $\tfrac{\pi}{4}D$. The satellite's speed is the same on every pass, so the average pass lasts $\pi/4$ as long as the best one, $\tfrac{\pi}{4} \times {{best:3}} \approx {{mean:3}}\,\text{s}$.
+
+  In a day that's ${{np}} \times {{mean:3}} \approx {{day:4}}\,\text{s}$ of contact. At ${{rate}}\,\text{Gbit/s}$, and eight bits to the byte,
+
+  $$\frac{ {{day:4}} \times {{rate}} }{8} \approx {{gb:3}}\,\text{GB}$$
+
+  The satellite is out of sight for more than nine tenths of the day, so it needs a memory to keep its pictures in, and a second station somewhere else would double what it can deliver.
+```
 
 ```problem
 id: pass-duration
@@ -301,28 +421,6 @@ $$\dot\Omega = -\tfrac32 J_2 \left(\frac{R}{p}\right)^2 n\cos i$$
 which depends on the orbit's size, through $p$ and the mean motion $n$, and on its inclination. At 550 km and 53° it comes to about $4.5°$ a day. Now suppose two planes in a shell had slightly different values of $a$ or $i$. They'd turn at slightly different rates, and the evenly spaced pattern would smear out within weeks. Give every plane the same $a$ and $i$ and they all turn at exactly the same rate, so the whole shell rotates together as one rigid cage, and the pattern holds without any propellant being spent.
 :::
 
-So how many satellites does it take? Area gives us a floor. One footprint is a spherical cap of half-angle $\lambda$, and there's an old result of Archimedes that makes its area easy. Wrap a cylinder around the sphere, touching it all along the equator, and project each point of the sphere straight out sideways onto the cylinder. Any band of the sphere lands on a band of the cylinder with exactly the same area. Our cap, centered on the pole, lands on a band of height $R(1 - \cos\lambda)$, and the cylinder's circumference is $2\pi R$, so
-
-$$A_\text{cap} = 2\pi R \times R(1 - \cos\lambda) = 2\pi R^2(1 - \cos\lambda)$$
-
-Check it with $\lambda = 180°$: the cap is the whole sphere, and the formula gives $4\pi R^2$, as it should. Dividing by that $4\pi R^2$, one cap covers a fraction $(1 - \cos\lambda)/2$ of the Earth's surface, so even a perfect tiling, with no overlap at all, would need
-
-$$N \ge \frac{2}{1 - \cos\lambda}$$
-
-For a small cap, $\cos\lambda \approx 1 - \lambda^2/2$, and this becomes $N \approx 4/\lambda^2$ with $\lambda$ in radians. Halve the footprint angle and you need four times the satellites. For the 550 km shell, $\lambda = 8.45°$, and the bound is 184 satellites.
-
-Real patterns need several times as many. Circles can't tile a sphere without overlapping, so to leave no gaps the footprints have to overlap. The satellites move relative to each other, so the gaps have to stay closed at every moment, not just in one tidy snapshot. And a broadband service wants many satellites in view of each user, because each one can carry only so much traffic. The 1,584 satellites of Starlink's first shell, more than eight times the floor, put about ten in view of a typical user at the latitudes the shell serves, and none at all beyond about 61°. That limit is $i + \lambda$: no satellite in the shell ever gets farther from the equator than its inclination, 53°, and each one sees only 8.45° beyond that.
-
-You can build a shell yourself in the figure below, starting from Starlink's first, and see where the gaps open as you take planes away.
-
-::widget{name="constellation-viewer"}
-
-:::rule[Choosing a constellation]
-- **Altitude** trades the size of the footprint against latency, launch cost and radiation. LEO gives low latency and cheap satellites, but it needs hundreds to thousands of them.
-- **Inclination** goes a little above the highest latitude with many customers. An inclination of 53° covers most of the world's population, and polar shells at 70° to 97° pick up the rest.
-- **Self-cleaning.** Below about 500 km, drag brings a dead satellite down within a few years, and operators choose such altitudes partly for that reason.
-:::
-
 ```problem
 id: walker-phasing
 level: 1
@@ -350,6 +448,52 @@ solution: |
 
   To put that in proportion, the {{P}} planes are ${{dOmega:4}}°$ apart in node, and the {{S}} satellites in each plane are ${{inplane:4}}°$ apart.
 ```
+
+## How many it takes
+
+So how many satellites do we need? Area gives us a floor. One footprint is a spherical cap of half-angle $\lambda$, and there's an old result of Archimedes that makes its area easy. Wrap a cylinder around the sphere, touching it all along the equator, and project each point of the sphere straight out sideways onto the cylinder. Any band of the sphere lands on a band of the cylinder with exactly the same area. Our cap, centered on the pole, lands on a band at the very top of the cylinder.
+
+:::think
+How high is that band, and so what's the area of the cap? Then find $N$, the number of caps like it that would add up to the whole Earth if they fitted together with no overlap at all.
+
+```formula
+lhs: N
+answer: 2 / (1 - cos(lam))
+vars: [lam]
+symbols: {lam: \lambda}
+catch:
+  - answer: (1 - cos(lam)) / 2
+    say: That's the share of the Earth that one cap covers. How many of them do you need?
+  - answer: 4 / lam^2
+    say: That's what you get for a small flat circle. Do it for a cap of any size.
+  - answer: 1 / (1 - cos(lam))
+    say: That many would cover a hemisphere.
+```
+
+---
+
+The cap reaches from the pole, at height $R$, down to height $R\cos\lambda$, so the band is $R(1 - \cos\lambda)$ high. The cylinder's circumference is $2\pi R$, so
+
+$$A_\text{cap} = 2\pi R \times R(1 - \cos\lambda) = 2\pi R^2(1 - \cos\lambda)$$
+
+Check it with $\lambda = 180°$: the cap is the whole sphere, and the formula gives $4\pi R^2$, as it should. Dividing by that $4\pi R^2$, one cap covers a fraction $(1 - \cos\lambda)/2$ of the Earth's surface, so even a perfect tiling, with no overlap at all, would need
+
+$$N \ge \frac{2}{1 - \cos\lambda}$$
+:::
+
+For a small cap, $\cos\lambda \approx 1 - \lambda^2/2$, and this becomes $N \approx 4/\lambda^2$ with $\lambda$ in radians. Halve the footprint angle and you need four times the satellites. For the 550 km shell, $\lambda = 8.45°$, and the bound is 184 satellites.
+
+Real patterns need several times as many. Circles can't tile a sphere without overlapping, so to leave no gaps the footprints have to overlap. The satellites move relative to each other, so the gaps have to stay closed at every moment, not just in one tidy snapshot. And a broadband service wants many satellites in view of each user, because each one can carry only so much traffic. The 1,584 satellites of Starlink's first shell, more than eight times the floor, put about ten in view of a typical user at the latitudes the shell serves, and none at all beyond about 61°. That limit is $i + \lambda$: no satellite in the shell ever gets farther from the equator than its inclination, 53°, and each one sees only 8.45° beyond that.
+
+You can build a shell yourself in the figure below, starting from Starlink's first, and see where the gaps open as you take planes away.
+
+::widget{name="constellation-viewer"}
+
+:::rule[Choosing a constellation]
+- **Altitude** trades the size of the footprint against latency, launch cost and radiation. LEO gives low latency and cheap satellites, but it needs hundreds to thousands of them.
+- **Inclination** goes a little above the highest latitude with many customers. An inclination of 53° covers most of the world's population, and polar shells at 70° to 97° pick up the rest.
+- **Self-cleaning.** Below about 500 km, drag brings a dead satellite down within a few years, and operators choose such altitudes partly for that reason.
+:::
 
 ```problem
 id: constellation-lower-bound
@@ -381,6 +525,161 @@ solution: |
 ```
 
 ```problem
+id: polar-rings
+level: 3
+cases:
+  - {lam: 15, S: 14}
+  - {lam: 15.25, S: 14}
+  - {lam: 15.5, S: 16}
+  - {lam: 15.75, S: 15}
+  - {lam: 16.25, S: 14}
+  - {lam: 16.75, S: 13}
+  - {lam: 17, S: 13}
+  - {lam: 17.25, S: 16}
+  - {lam: 17.75, S: 16}
+  - {lam: 19, S: 12}
+  - {lam: 19.25, S: 12}
+  - {lam: 19.75, S: 11}
+  - {lam: 19.75, S: 14}
+  - {lam: 19.75, S: 15}
+  - {lam: 20, S: 11}
+  - {lam: 20.25, S: 11}
+  - {lam: 20.25, S: 13}
+  - {lam: 20.5, S: 11}
+  - {lam: 21.5, S: 12}
+  - {lam: 21.5, S: 16}
+  - {lam: 21.75, S: 16}
+  - {lam: 23, S: 10}
+  - {lam: 23.25, S: 10}
+  - {lam: 23.5, S: 12}
+  - {lam: 23.75, S: 10}
+  - {lam: 24, S: 10}
+  - {lam: 24, S: 14}
+  - {lam: 24.25, S: 11}
+  - {lam: 24.5, S: 9}
+  - {lam: 24.5, S: 16}
+  - {lam: 24.75, S: 9}
+  - {lam: 24.75, S: 15}
+derived:
+  half: 180 / S
+  c: sqrt(lam^2 - half^2)
+  step: lam + c
+  x: 180 / step
+  P: ceil(x)
+  tot: S * P
+  S2: S - 1
+  half2: 180 / S2
+  c2: sqrt(max(0, lam^2 - half2^2))
+  step2: lam + c2
+  x2: 180 / step2
+  P2: ceil(x2)
+  tot2: S2 * P2
+  diff: tot2 - tot
+  cs: acosd(min(1, cosd(lam) / cosd(half)))
+  cs2: acosd(min(1, cosd(lam) / cosd(half2)))
+  Ps: ceil(180 / (lam + cs))
+  Ps2: ceil(180 / (lam + cs2))
+  r1: x - floor(x)
+  r2: x2 - floor(x2)
+require: [lam > 1.07 * half2, P == Ps, P2 == Ps2, r1 > 0.06, r1 < 0.94, r2 > 0.06, r2 < 0.94]
+prompt: |
+  You want every place on the Earth, the poles included, to have a satellite in view at every moment, and you'd like to buy as few as possible. All the orbits go over the poles. Each ring has $S$ satellites, evenly spaced, and each satellite covers a circle whose half-angle, seen from the Earth's center, is $\lambda$.
+
+  As a ring turns, its circles slide along the ground. Where neighboring circles overlap they leave a strip with straight edges that is always covered, by one satellite or the next.
+steps:
+  - ask: |
+      Call the half-width of that strip $c$. Find it from $\lambda$ and $S$, with the angles in radians. The circles are small enough to treat as flat.
+    lhs: c
+    answer: sqrt(lam^2 - (pi / S)^2)
+    vars: {lam: [0.3, 0.45], S: [12, 18]}
+    symbols: {lam: \lambda}
+    catch:
+      - {answer: sqrt(lam^2 - (2 * pi / S)^2), say: "That uses the whole distance between neighbors. Where between them is the strip narrowest?"}
+      - {answer: lam, say: "That's the reach right beside a satellite. What about a place halfway between two of them?"}
+      - {answer: lam - pi / S, say: "The reach along the track and the reach to the side are at right angles."}
+    hints:
+      - Neighboring circles cross at two points, halfway between the satellites. The strip reaches out as far as those points.
+      - A right triangle has its corners at a satellite, at the point halfway to its neighbor, and at the crossing point.
+    solution: |
+      Neighbors are $2\pi/S$ apart, so the worst place is halfway between them, $\pi/S$ from each. The two circles cross there, at a distance $c$ to the side. That makes a right triangle with the radius $\lambda$ as its longest side:
+
+      $$c = \sqrt{\lambda^2 - \left(\frac{\pi}{S}\right)^2}$$
+  - ask: |
+      The next ring over is timed so that its circles bulge outward exactly where this ring's strip is narrow. So neighboring rings can be $\lambda + c$ apart. They're farthest apart at the equator, and $P$ rings over the poles cut the equator into $2P$ parts. (In one place the last ring meets the first one running the other way, and there the timing trick fails. Leave that aside.)
+
+      Let $\lambda = {{lam}}°$ and $S = {{S}}$. How many satellites do you need in all?
+    answer: tot
+    abs: 0.4
+    hints:
+      - Rings that go over both poles share out half the equator, $180°$, among them.
+      - You can't buy part of a ring.
+    solution: |
+      Halfway between neighbors is $180°/{{S}} = {{half:4}}°$, so $c = \sqrt{ {{lam}}^2 - {{half:4}}^2 } \approx {{c:4}}°$, and the rings can be ${{lam}} + {{c:4}} = {{step:4}}°$ apart. Between them they have to span $180°$ of the equator:
+
+      $$\frac{180}{ {{step:4}} } \approx {{x:3}}$$
+
+      That means ${{P}}$ rings of ${{S}}$, or ${{tot}}$ satellites.
+  - ask: |
+      A colleague suggests one satellite fewer in every ring. How many more would you need in all, or fewer? Make it negative if the colleague saves you some.
+    answer: diff
+    abs: 0.4
+    hints:
+      - Fewer in a ring makes the strip narrower. Do you still get by with the same number of rings?
+    solution: |
+      With ${{S2}}$ in a ring, halfway is ${{half2:4}}°$, so $c \approx {{c2:4}}°$, the rings can be only ${{step2:4}}°$ apart, and we need $180/{{step2:4}} \approx {{x2:3}}$, so ${{P2}}$ of them. That's ${{S2}} \times {{P2}} = {{tot2}}$ satellites, against ${{tot}}$ before, a difference of ${{diff}}$.
+
+      The number of rings can only jump by whole ones, so there's no rule here, and you try the neighbors. The Iridium telephone satellites, with $\lambda \approx 20°$, came out at 6 rings of 11.
+```
+
+```problem
+id: delay-limit
+level: 3
+params:
+  tot: {range: [35, 60], step: 1}
+  el: {range: [12, 20], step: 1}
+  eps: {range: [20, 40], step: 5}
+  f: {range: [4, 6], step: 0.5}
+derived:
+  ms: tot - el
+  d: ms / 1000 * 299792 / 4
+  rs: sqrt(6378^2 + d^2 + 2 * 6378 * d * sind(eps))
+  z: rs - 6378
+  ce: 6378 * cosd(eps) / rs
+  lamd: acosd(ce) - eps
+  fl: 2 / (1 - cosd(lamd))
+  N: f * fl
+require: [z > 500, z < 2000]
+prompt: |
+  A company wants to sell internet by satellite to people who play games online. They've found that their customers will put up with a round trip of ${{tot}}\,\text{ms}$ to the nearest ground station and back, and that the electronics on the way will use up ${{el}}\,\text{ms}$ of that. The signal goes from the customer up to a satellite and down again to the ground station, and the answer comes back the same way. The promise must hold even when the customer and the ground station both see the satellite at its lowest usable elevation, ${{eps}}°$.
+
+  The satellites are the expensive part. If a real pattern needs ${{f}}$ times as many as the area of the Earth alone would ask for, what's the smallest number they could plan on? ($R = 6{,}378\,\text{km}$, and light goes $299{,}792\,\text{km}$ in a second.)
+answer: N
+tolerance: 0.05
+hints:
+  - Would you rather fly high or low, if you wanted to buy few satellites? And what stops you?
+  - The delay fixes the slant range at the edge of the footprint. In the triangle you then know two sides and the angle at the user, $90° + \varepsilon$.
+  - The law of cosines gives the third side, and with it the altitude.
+solution: |
+  A higher satellite sees more, so for few satellites we want to go as high as the delay allows. So the delay fixes the height, and the height fixes the number.
+
+  There are ${{tot}} - {{el}} = {{ms}}\,\text{ms}$ left for the light, over four legs. At the edge of the footprint each leg is a slant range,
+
+  $$d = \frac{ {{ms}} \times 10^{-3} \times 299{,}792}{4} \approx {{d:int}}\,\text{km}$$
+
+  Now the footprint triangle, with $R$ and $d$ on either side of the angle $90° + {{eps}}°$ at the user. The cosine of that angle is $-\sin {{eps}}°$, so the law of cosines says
+
+  $$R + z = \sqrt{6{,}378^2 + {{d:int}}^2 + 2 \times 6{,}378 \times {{d:int}} \times \sin {{eps}}°} \approx {{rs:int}}\,\text{km}$$
+
+  which puts the satellites ${{z:int}}\,\text{km}$ up. From there
+
+  $$\lambda = \arccos\frac{6{,}378\cos {{eps}}°}{ {{rs:int}} } - {{eps}}° \approx {{lamd:4}}°$$
+
+  By area alone it takes $2/(1 - \cos\lambda) \approx {{fl:3}}$ of them, and ${{f}}$ times that is about ${{N:3}}$.
+
+  If you took the delay as if the satellite were always overhead, you'd fly at ${{d:int}}\,\text{km}$, buy fewer, and break the promise to everybody near the edge.
+```
+
+```problem
 id: leo-vs-geo
 type: self
 level: 2
@@ -409,6 +708,97 @@ GEO is managed like land, which makes sense when there's only one ring and every
 In LEO there's no single ring to divide up, so the big constellations are separated by height instead. Each [[orbital-shell]] keeps to its own band of altitude, and within a shell the Walker pattern keeps neighbors apart, and keeps doing so, since the whole shell turns together under $J_2$. The remaining risk comes from everything else: other operators' satellites, old rocket bodies and debris. So operators screen for close approaches all the time. Radar networks track the debris, the satellites report their own positions from GPS fixes, and between them close approaches are predicted days ahead. When the probability of a collision crosses a threshold ([a later lesson](lesson:constellation-operations) works one out), one of the two satellites moves. The Starlink satellites, for example, do this on their own with their electric thrusters, and by the operator's own reports they now do it more than a hundred thousand times in each half-year.
 
 The worst case is a cascade, in which collisions make debris faster than drag can clear it away and each collision makes the next one more likely. That's the [[kessler-syndrome]], and it's covered with the rest of the [space environment](lesson:space-environment). How the satellites pass traffic around, with laser links between them, ground gateways and handovers, is the subject of [satellite networks](lesson:satellite-networks), and the MEO geometry of GPS comes back in [how GPS works](lesson:gnss).
+
+```problem
+id: move-the-slot
+level: 3
+params:
+  th: {range: [10, 60], step: 2}
+  k0: {range: [8, 16], step: 1}
+  c: {range: [46, 54], step: 1}
+derived:
+  v: 3075
+  thr: rad(th)
+  dv: v * thr / (3 * pi * k0)
+  A: v * thr / (3 * pi)
+  cd: c / 365.25
+  life: A / cd
+  k: sqrt(life)
+  short: dv / cd
+prompt: |
+  The owner of a geostationary satellite has sold its services to a new customer, and it has to move along the ring to another slot. One burn sets it drifting, and an equal one, $k$ days later, stops it at the new place. Take a day as one lap.
+steps:
+  - ask: |
+      The new slot is an angle $\theta$ away. What do the two burns cost together, in terms of the orbital speed $v$, $\theta$ in radians, and $k$?
+    lhs: \Delta v_{\text{total}}
+    answer: v * theta / (3 * pi * k)
+    vars: {v: [3000, 3100], theta: [0.1, 1.2], k: [5, 60]}
+    symbols: {theta: \theta}
+    catch:
+      - {answer: v * theta / (6 * pi * k), say: "That's one burn. It takes another to stop."}
+      - {answer: v * theta / (pi * k), say: "That has the satellite drift as fast as it was pushed. A push along the track sets off a drift three times as fast."}
+    hints:
+      - "[Rendezvous](lesson:rendezvous) has what you need. A push $\\Delta v$ along the track moves you by $3T\\,\\Delta v$ along the orbit in every lap."
+      - The distance to cover is $r\theta$, and $v = 2\pi r/T$.
+    solution: |
+      In [rendezvous](lesson:rendezvous) a push $\Delta v$ along the track moved a spacecraft by $6\pi\,\Delta v/n = 3T\,\Delta v$ in each lap. Here it has $k$ laps to cover the distance $r\theta$:
+
+      $$3T\,\Delta v \times k = r\theta \quad\Longrightarrow\quad \Delta v = \frac{r\theta}{3Tk}$$
+
+      Since $v = 2\pi r/T$, we can write $r/T$ as $v/2\pi$, which makes one burn $v\theta/(6\pi k)$. There are two of them:
+
+      $$\Delta v_{\text{total}} = \frac{v\,\theta}{3\pi k}$$
+  - ask: |
+      The new slot is ${{th}}°$ away, the speed in the ring is $3{,}075\,\text{m/s}$, and the customer would like the satellite there in ${{k0}}$ days. What does that cost?
+    answer: dv
+    unit: m/s
+    tolerance: 0.03
+    solution: |
+      In radians ${{th}}°$ is ${{thr:4}}$, so
+
+      $$\frac{3{,}075 \times {{thr:4}} }{3\pi \times {{k0}} } \approx {{dv:3}}\,\text{m/s}$$
+  - ask: |
+      The satellite earns nothing while it's moving. And it uses ${{c}}\,\text{m/s}$ a year to hold its place, so whatever the move costs comes off the end of its life. A day lost now and a day lost at the end are worth the same to the owner. How many days should the move take?
+    answer: k
+    unit: days
+    tolerance: 0.04
+    hints:
+      - Write down all the days lost, as a function of $k$. There are two kinds.
+      - One kind grows with $k$ and the other shrinks. Where is the sum smallest?
+    solution: |
+      A day of holding its place costs ${{c}}/365.25 \approx {{cd:3}}\,\text{m/s}$. The move costs $v\theta/(3\pi k) \approx {{A:4}}/k$ meters per second, which is ${{A:4}}/{{cd:3}} \approx {{life:4}}$ divided by $k$ days of life. So the days lost are
+
+      $$k + \frac{ {{life:4}} }{k}$$
+
+      The derivative is zero when $k^2 = {{life:4}}$, so $k \approx {{k:3}}$ days, and there the two losses are equal.
+
+      Doing it in ${{k0}}$ days would have cost ${{short:3}}$ days of life at the end. If the customer insists, that's what to charge them for.
+```
+
+```problem
+id: two-tilts
+type: self
+level: 3
+prompt: |
+  An operator has filled the shell $53° : 1584/72/F$ at 550 km. It covers the Earth up to about 61° of latitude, and customers in Norway and Finland are complaining. A colleague proposes: "When we replace the satellites, let's put every second plane at 58° instead of 53°. Same height, same number of satellites, and we reach the north."
+
+  Write your reply. Say whether it would reach the north and how far, what would happen to the pattern (with a number), and what you'd do instead.
+
+  ($R = 6{,}378\,\text{km}$, $\mu = 398{,}600\,\text{km}^3/\text{s}^2$, $J_2 = 1.0826\times10^{-3}$. Seen from the Earth's center a footprint has a half-angle of 8.45°.)
+rubric:
+  - Yes, it would reach the north, up to about $58° + 8.45°$, or 66°
+  - The nodes of the two kinds of plane would drift at different rates, about 4.5° and 4.0° a day, so they'd slide past each other by about half a degree a day
+  - The planes are 5° apart, so within about ten days they've caught up with their neighbors. The spacing that kept satellites from meeting where the planes cross is gone, and all of them are at the same height
+  - Proposes a shell of its own for the steeper planes, at another height
+solution: |
+  "It would reach them. A satellite gets as far north as its inclination, and sees 8.45° further, so 58° planes would serve people up to about 66°, which takes in most of the people in both countries.
+
+  "But the pattern wouldn't last two weeks. The Earth's bulge turns every plane at $\dot\Omega = -\tfrac32 J_2 (R/a)^2 n\cos i$. At 550 km that's $7.46°$ a day times $\cos i$: $4.49°$ for 53° and $3.95°$ for 58°. So your new planes would slide past the old ones at about $0.54°$ a day. The planes are $360°/72 = 5°$ apart, so after nine days or so each one has reached its neighbor, and it keeps going.
+
+  "And that's worse than untidy. All these planes cross each other, and satellites pass through the crossings at 7.6 km/s. They don't meet because the phasing number $F$ was chosen so that they arrive in turn. Once the planes slide, every timing comes up sooner or later, and everything is at the same height.
+
+  "I'd give the 58° planes a shell of their own, some tens of kilometers higher or lower. They'd still slide past, but over or under. Each shell then keeps its own pattern without spending any propellant on it."
+```
 
 :::recap
 - A period of one sidereal day gives the geostationary radius $r = 42{,}164$ km, an altitude of $z = 35{,}786$ km over the equator, and there's only the one ring. Molniya orbits and MEO give that up for coverage at high latitudes or a global view.

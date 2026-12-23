@@ -4,16 +4,25 @@ title: "Lab: Write Your Own Integrator"
 summary: Write forward Euler and RK4 in Python, one function at a time, and measure their errors on a decay and on an orbit with your own code.
 kind: lab
 tier: core
-minutes: 75
+minutes: 130
 prereqs:
   - numerical-integration
+  - gravitation
 exercises:
   - numerical-integration
+  - gravitation
 objectives:
   - Implement forward Euler and RK4 as interchangeable one-step functions
   - Write an integration loop that works for numbers and for state vectors
   - Measure first- and fourth-order convergence with your own code
-  - Reproduce Euler's energy gain and RK4's slow energy loss on a low Earth orbit
+  - Reproduce Euler's energy gain and RK4's slow energy loss on a low Earth orbit, and tell either one from real physics
+practice:
+  - count-the-steps
+  - pick-the-stepper
+  - wrong-slope
+  - predict-the-climb
+  - drag-or-integrator
+  - perfect-energy
 terms: []
 notes: "CODING LAB (code-step blocks, MicroPython in the browser). Steps build on each other: integrate (2) takes
   the step function as an argument so that RK4 (5) and the orbit (6) reuse it. All numbers come from the
@@ -248,6 +257,48 @@ hints:
 ```
 ::::
 
+```problem
+id: count-the-steps
+level: 1
+cases:
+  - {extra: -1, verdict: "It stopped one step early."}
+  - {extra: 0, verdict: "So the loop did its job this time, and the gap to the exact value is Euler's own error. Change the step and the rounding may fall the other way."}
+  - {extra: 1, verdict: "It took one step more than it should have."}
+params:
+  dt: {choice: [0.05, 0.1, 0.2]}
+  tend: {choice: [1, 2]}
+derived:
+  want: round(tend / dt)
+  n: want + extra
+  factor: 1 - dt
+  x: factor^n
+  exact: exp(-tend)
+  lx: ln(x)
+  lf: ln(factor)
+prompt: |
+  This one is half done, and you finish it.
+
+  Somebody's integration loop doesn't count its steps. It adds `dt` to `t` each time around, and it stops by comparing `t` with `t_end`. They test it with a correct Euler step on $\dot x = -x$, from $x = 1$ to $t = {{tend}}$ with $\Delta t = {{dt}}$, and it prints a final value of ${{x:5}}$. The exact answer is $e^{-{{tend}}} = {{exact:5}}$. How many steps too many did the loop take? (Answer 0 if it took the right number, and make it negative if it took too few.)
+
+  **First,** each Euler step on this equation multiplies $x$ by $1 - \Delta t = {{factor}}$.
+
+  **Second,** so after $n$ steps the printed value is ${{factor}}^n$.
+
+  **Third,** find the $n$ that gives the printed value, and compare it with the $n$ there should have been.
+answer: extra
+abs: 0.3
+hints:
+  - Take the logarithm of both sides to get $n$ out of the exponent.
+solution: |
+  Take the logarithm of ${{factor}}^n = {{x:5}}$:
+
+  $$n = \frac{\ln {{x:5}}}{\ln {{factor}}} = \frac{ {{lx:5}} }{ {{lf:5}} } \approx {{n}}$$
+
+  From 0 to ${{tend}}$ in steps of ${{dt}}$ there should be ${{tend}}/{{dt}} = {{want}}$ steps, so the answer is ${{extra}}$. {{verdict}}
+
+  The gap to the exact value can't tell you this, because Euler has an error of its own even when the loop is right. The value Euler ought to print can.
+```
+
 ## State vectors and RK4
 
 So far the state has been a single number. A rocket's state is a list of them: position, velocity, mass, attitude. That list is the [[state-vector|state vector]] $\mathbf{x}$, and Euler's rule for it is the same rule, $\mathbf{x}_{n+1} = \mathbf{x}_n + \Delta t\,\mathbf{f}(t_n, \mathbf{x}_n)$, applied to every element at once.
@@ -437,6 +488,37 @@ hints:
 ```
 ::::
 
+```problem
+id: perfect-energy
+type: self
+level: 3
+prompt: |
+  A friend sends you the output of their step 6 for Euler with a 10 s step:
+
+  | Orbit | Energy change (J/kg) | Radius change (m) |
+  |:--:|:--:|:--:|
+  | 1 | +0.000e+00 | +2.047e+06 |
+  | 2 | +0.000e+00 | +2.047e+06 |
+  | 3 | +0.000e+00 | +2.047e+06 |
+
+  The altitude plot is a perfectly flat line. "So Euler conserves energy exactly," they write, "and the lesson has it wrong."
+
+  Their `gravity` and `energy` pass every check. Write the reply. Say what in the table can't be true, what you think is wrong in their code, one line they could run to make sure, and what the energy column will look like when it's fixed.
+rubric:
+  - Three different orbits can't agree to every digit, and a satellite that ends 2,000 km farther out can't have a flat altitude plot
+  - The likely fault is a step that changes the state list in place, so the whole history (and the starting state it's compared with) is one list holding the final state
+  - A test that would show it, such as printing `ss[0]` or `ss[0] is ss[-1]`
+  - After the fix the energy rises on every orbit, with about 926 km of climb in the first
+solution: |
+  Look at the last column. The satellite is 2,000 km farther out than it started, and yet your altitude plot is flat, as if it had been out there all along. And all three orbits agree to every digit, which no integrator would manage. It looks as if you've looked at the final state three times and compared it with itself.
+
+  I think you have. My guess is that your `axpy` does `x[i] += a * k[i]` and returns `x`. Then every step hands back the same list it was given, and `integrate` appends that one list over and over. The history is a single state with a great many names, `s0` is one of them, and all of them hold the last point of the run. So the energy change is something minus itself. The radius change isn't zero because `r0` was worked out as a number before the run began.
+
+  To make sure, print `ss[0] is ss[-1]` after the run. It should be `False`, and I expect you'll get `True`.
+
+  Have `axpy` build a new list and return that. Then the energy will go up on every orbit, and the first one should end about 926 km too high. Euler still has it wrong, and the lesson is all right.
+```
+
 ## An orbit
 
 Now the satellite. Its state in the plane of the orbit is $[x, y, v_x, v_y]$, where it is and how fast it's moving, with the Earth's center at the origin. The position changes at the velocity, which is already sitting in the state, and the velocity changes at the acceleration, which is gravity pulling the satellite toward the Earth's center:
@@ -591,6 +673,157 @@ hints:
 
 There are the lesson's numbers, from your own code. Euler's altitude climbs on every orbit, by roughly 900 km in the first and by less in each one after (about 800 km in the second and 300 km in the third), as the growing orbit slows the satellite down. RK4 at 10 s prints a radius change of a fraction of a millimeter. At 60 s its energy falls by almost exactly the same amount on every orbit, and that steady drift is what matters over months of simulated time.
 
+:::think
+You've seen that RK4's loss is steady. How fast does it shrink with the step? In the lesson, one RK4 step on an undamped oscillation multiplied the amplitude by about $1 - (\omega\Delta t)^6/144$. What fraction of the amplitude is lost in one full cycle?
+
+```formula
+lhs: \text{fraction lost}
+answer: pi * (w * dt)^5 / 72
+vars: [w, dt]
+symbols: {w: \omega, dt: \Delta t}
+catch:
+  - answer: (w * dt)^6 / 144
+    say: That's what one step loses. How many steps are there in a cycle?
+  - answer: pi * (w * dt)^6 / 72
+    say: One cycle is 2π of angle, and you've multiplied by that. How many steps does it take to cover it?
+  - answer: (w * dt)^5 / 144
+    say: Nearly. One cycle takes 2π/ω of time, not 1/ω.
+```
+
+---
+
+A cycle lasts $2\pi/\omega$, so it takes $2\pi/(\omega\Delta t)$ steps, and each of them loses the same tiny fraction:
+
+$$\frac{2\pi}{\omega\Delta t} \times \frac{(\omega\Delta t)^6}{144} = \frac{\pi}{72}\,(\omega\Delta t)^5$$
+
+The fifth power is what to remember. Halve the step and the loss per orbit falls by a factor of 32.
+
+An orbit isn't quite a plain oscillator, because its frequency changes with its size, and for its semi-major axis the number in front comes out about four times bigger. With 60 s steps $\omega\Delta t = 0.0679$, so an orbit of radius 6,778 km should lose about $4 \times \tfrac{\pi}{72} \times 0.0679^5 \times 6{,}778\,\text{km}$, and that's the $1.7\,\text{m}$ in your printout.
+:::
+
+```problem
+id: predict-the-climb
+level: 3
+params:
+  h: {range: [300, 1000], step: 50}
+  dt: {choice: [5, 10, 20, 30]}
+derived:
+  r: 6378 + h
+  g: 3.986e14 / (r * 1000)^2
+  dv: g * dt
+  de: dv^2
+  da: 2 * g * dt^2
+  P: 2 * pi * sqrt((r * 1000)^3 / 3.986e14)
+  N: P / dt
+  climb: N * da / 1000
+prompt: |
+  Your code says that Euler drives a satellite outward. Before you trust a number like 926 km you'd want to have predicted it, so let's see what a single Euler step does to a circular orbit, starting at speed $v$ and going around at the angular rate $\omega$.
+steps:
+  - ask: |
+      What's the satellite's speed after one Euler step?
+    lhs: v_1
+    answer: v * sqrt(1 + (w * dt)^2)
+    vars: {v: [0.6, 2.4], w: [0.3, 1.2], dt: [0.2, 1]}
+    symbols: {w: \omega, dt: \Delta t}
+    catch:
+      - {answer: v * (1 + w * dt), say: "That would be right if the acceleration pointed along the velocity. Which way does it point on a circular orbit?"}
+      - {answer: v, say: "That's the real orbit, where the velocity only turns. Euler adds a straight arrow to it."}
+    hints:
+      - On a circle the acceleration has the size $v\omega$. Which way does it point, compared with the velocity?
+    solution: |
+      On a circular orbit the acceleration is $v\omega$, toward the center, at right angles to the velocity. Euler adds $v\omega\Delta t$ to the velocity in that direction and holds it straight, so the old velocity and the change are the two legs of a right triangle:
+
+      $$v_1 = \sqrt{v^2 + (v\omega\Delta t)^2} = v\sqrt{1 + \omega^2\Delta t^2}$$
+
+      The radius grows by the same factor, for the same reason.
+  - ask: |
+      The radius is multiplied by $\sqrt{1 + \omega^2\Delta t^2}$ as well. The step is short, so $\omega\Delta t$ is small. How much has the energy per kilogram, $\varepsilon = v^2/2 - \mu/r$, gone up? Keep only the lowest power of $\Delta t$.
+    lhs: \Delta\varepsilon
+    answer: (v * w * dt)^2
+    vars: {v: [0.6, 2.4], w: [0.3, 1.2], dt: [0.2, 1]}
+    symbols: {w: \omega, dt: \Delta t}
+    catch:
+      - {answer: (v * w * dt)^2 / 2, say: "That's one of the two halves. Did you count both the speed and the height?"}
+      - {answer: v^2 * ((w * dt)^2 / 2 + 1 - 1 / sqrt(1 + (w * dt)^2)), say: "That's exact. Now expand the root and keep the lowest power."}
+    hints:
+      - On a circular orbit $\mu/r = v^2$, so you can write both parts of the energy with $v$. That's from [gravitation](lesson:gravitation).
+      - For a small $u$, $1/\sqrt{1 + u} \approx 1 - u/2$.
+    solution: |
+      The kinetic part goes from $v^2/2$ to $v^2(1 + \omega^2\Delta t^2)/2$, a gain of $\tfrac12v^2\omega^2\Delta t^2$.
+
+      For the other part, a circular orbit has $\mu/r = v^2$. The new radius divides that by $\sqrt{1 + \omega^2\Delta t^2}$, and $1/\sqrt{1 + u} \approx 1 - u/2$, so $-\mu/r$ goes from $-v^2$ to about $-v^2 + \tfrac12v^2\omega^2\Delta t^2$. That's the same gain again. Together,
+
+      $$\Delta\varepsilon \approx v^2\omega^2\Delta t^2$$
+
+      And $v\omega$ is the acceleration of gravity up there, so each step puts in $(g\,\Delta t)^2$. It's always positive, whichever way the satellite is going.
+  - ask: |
+      The satellite is ${{h}}\,\text{km}$ up and the step is ${{dt}}\,\text{s}$. What energy change should your code print after the first step, in J/kg? Use the lab's $\mu = 3.986\times10^{14}\,\text{m}^3/\text{s}^2$ and $R = 6{,}378\,\text{km}$.
+    answer: de
+    unit: J/kg
+    tolerance: 0.03
+    hints:
+      - The product $v\omega$ is the acceleration of gravity at that height.
+    solution: |
+      At $r = 6{,}378 + {{h}} = {{r}}\,\text{km}$ gravity is $\mu/r^2 = {{g:4}}\,\text{m/s}^2$, and that's $v\omega$. So the change is
+
+      $$\Delta\varepsilon = (v\omega\Delta t)^2 = ({{g:4}} \times {{dt}})^2 \approx {{de:3}}\,\text{J/kg}$$
+  - ask: |
+      The size of an orbit is $a = -\mu/2\varepsilon$. By how many meters has that one step enlarged it?
+    answer: da
+    unit: m
+    tolerance: 0.04
+    hints:
+      - Subtracting two orbits of nearly 7,000 km from each other costs you most of your digits. Differentiate $a$ with respect to $\varepsilon$ instead.
+      - At the start $\varepsilon = -\mu/2r$.
+    solution: |
+      The change is small, so use the derivative. $da/d\varepsilon = \mu/2\varepsilon^2$, and with $\varepsilon = -\mu/2r$ that's $2r^2/\mu$, or $2/g$. So
+
+      $$\Delta a \approx \frac{2}{g}\,\Delta\varepsilon = 2g\,\Delta t^2 = 2 \times {{g:4}} \times {{dt}}^2 \approx {{da:3}}\,\text{m}$$
+
+      One orbit takes about ${{N:3}}$ steps. If each of them did the same, the orbit would grow by about ${{climb:3}}\,\text{km}$ in its first time around. For the lab's case, 400 km and 10 s, the same sum gives 964 km. Your code printed 926, a little less, because gravity weakens as the satellite climbs. That's close enough to believe both the code and the argument.
+```
+
+```problem
+id: drag-or-integrator
+level: 3
+cases:
+  - {s1: 120, s2: 60, e1: 55.2, e2: 1.72}
+  - {s1: 100, s2: 50, e1: 22.2, e2: 0.69}
+  - {s1: 90, s2: 45, e1: 13.1, e2: 0.41}
+params:
+  D: {range: [2, 12], step: 0.5}
+derived:
+  l1: D + e1
+  l2: D + e2
+  gap: l1 - l2
+  part: gap / 31
+prompt: |
+  You've added air drag to `gravity`, and you run a satellite in a 400 km circular orbit with your RK4. You'd like to know how much altitude the drag costs it. You run the case twice.
+
+  | Step (s) | Altitude lost per orbit (m) |
+  |:--:|:--:|
+  | {{s1}} | {{l1:.2f}} |
+  | {{s2}} | {{l2:.2f}} |
+
+  How many meters per orbit would you report for the drag?
+answer: D
+unit: m
+tolerance: 0.025
+hints:
+  - Two things take altitude away in these runs. Only one of them cares about the step.
+  - How does the part that belongs to RK4 change when the step is halved?
+solution: |
+  Drag is in the model, so it takes the same altitude whatever step we use. The rest of the loss is RK4's own, and that goes as the fifth power of the step, so halving the step divides it by 32.
+
+  Call RK4's part $E$ in the ${{s2}}\,\text{s}$ run. In the ${{s1}}\,\text{s}$ run it's $32E$, and the drag drops out of the difference:
+
+  $$31\,E = {{l1:.2f}} - {{l2:.2f}} = {{gap:.2f}}\,\text{m} \qquad\Longrightarrow\qquad E \approx {{part:.2f}}\,\text{m}$$
+
+  Take that off the finer run and what's left is the drag, ${{l2:.2f}} - {{part:.2f}} \approx {{D:.1f}}\,\text{m}$ per orbit.
+
+  Before reporting it I'd run once more with a shorter step still. The loss should settle at this value and stop changing, because the air doesn't know what step we chose.
+```
+
 ```problem
 id: explain-energy-drift
 type: self
@@ -706,6 +939,34 @@ hints:
 ```
 ::::
 
+There's one more thing to be had from a pair of runs. On a real problem you don't know the exact answer, so you can't print an error at all. But if you know the method's order, the two runs between them know something about the answer that neither knows alone.
+
+:::think
+A run with step $\Delta t$ ends at $x_1$, and a run with $\Delta t/2$ ends at $x_2$. The method has order $p$. Combine the two into a better estimate of the true answer than either one.
+
+```formula
+lhs: x_{\text{better}}
+answer: x2 + (x2 - x1) / (2^p - 1)
+vars: [x1, x2, p]
+symbols: {x1: x_1, x2: x_2}
+catch:
+  - answer: (x1 + x2) / 2
+    say: The average would be right if the two runs were off by the same amount in opposite directions. They're off in the same direction, one more than the other.
+  - answer: 2 * x2 - x1
+    say: That's right for a first-order method. What changes when halving the step cuts the error by more than two?
+  - answer: x2 - (x2 - x1) / (2^p - 1)
+    say: Check the direction. The second run is closer to the answer than the first, so which way from x₂ does the answer lie?
+```
+
+---
+
+Say the finer run is off by $E$, so $x_2 = x + E$, where $x$ is the true answer. The coarser one is off by $2^p$ times as much, $x_1 = x + 2^pE$. Subtract, and the unknown $x$ goes away:
+
+$$x_1 - x_2 = (2^p - 1)\,E \qquad\Longrightarrow\qquad x = x_2 - E = x_2 + \frac{x_2 - x_1}{2^p - 1}$$
+
+Try it on your Euler runs of the decay. With $\Delta t = 0.1$ the last state is $0.348678$ and with $0.05$ it's $0.358486$. Euler has $p = 1$, so the better value is $0.358486 + 0.009808 = 0.368294$. The exact one is $0.367879$, so the error has gone from $9.4\times10^{-3}$ to $4\times10^{-4}$, and it cost nothing but a subtraction. This is called Richardson extrapolation. The same difference, $E$, is an estimate of how far off you are, and that's how an adaptive integrator decides when to shorten its step.
+:::
+
 :::recap
 - A one-step method is a function `step(f, t, x, dt)`. The integration loop doesn't care which one it's given, so you can swap Euler for RK4 by changing one argument.
 - Count the steps once with `round(t_end / dt)` and compute each time as `i * dt`. Adding `dt` repeatedly accumulates rounding error.
@@ -742,6 +1003,133 @@ solution: |
 ```
 
 ```problem
+id: pick-the-stepper
+level: 2
+params:
+  dtc: {choice: [10, 20, 25, 50]}
+  E1: {range: [100, 400], step: 20}
+  E2: {range: [4, 16], step: 1}
+  E4: {choice: [0.05, 0.1, 0.2]}
+  X: {choice: [0.2, 0.5, 1, 2, 30, 50, 80]}
+  c: {choice: [50, 100, 200]}
+  T: {choice: [120, 300, 500]}
+derived:
+  k: 100 / dtc
+  s1: E1 / k
+  s2: E2 / k^2
+  s4: E4 / k^4
+  evals: if(s1 < X, 1, if(s2 < X, 2, 4))
+  naive: if(E1 < X, 1, if(E2 < X, 2, 4))
+  steps: 1000 * T / dtc
+  calls: evals * steps
+  time: calls * c / 1e6
+require:
+  - abs(ln(s1 / X)) > 0.15
+  - abs(ln(s2 / X)) > 0.15
+  - s4 < 0.8 * X
+  - naive != evals
+prompt: |
+  A flight simulation has to step in time with the flight computer it's connected to, once every ${{dtc}}\,\text{ms}$, no longer and no shorter. You've written three steppers and tried each of them on the vehicle model with a step of $100\,\text{ms}$, against a very fine run that you trust.
+
+  | Stepper | Order | Error in final altitude (m) |
+  |:--|:--:|:--:|
+  | Euler | 1 | {{E1}} |
+  | Midpoint | 2 | {{E2}} |
+  | RK4 | 4 | {{E4}} |
+
+  (The midpoint method takes one slope at the start and one in the middle, so it calls `f` twice in a step.) The altitude has to be good to ${{X}}\,\text{m}$, a call to `f` takes ${{c}}$ microseconds, and nothing else in the program takes any time worth counting.
+
+  You'd like to leave the computer as free as you can. How many seconds of computing does a ${{T}}\,\text{s}$ flight take with the stepper you'd choose?
+answer: time
+unit: s
+hints:
+  - The errors in the table belong to a step of 100 ms. What will they be at the step you have to use?
+  - Of the steppers that are accurate enough, which one calls `f` least?
+solution: |
+  The errors were measured at a step we aren't going to use, so bring them to ${{dtc}}\,\text{ms}$ first. That step is ${{k}}$ times shorter, and an error of order $p$ falls by ${{k}}^p$:
+
+  - Euler: ${{E1}}/{{k}} = {{s1}}\,\text{m}$
+  - Midpoint: ${{E2}}/{{k}}^2 = {{s2}}\,\text{m}$
+  - RK4: ${{E4}}/{{k}}^4 \approx {{s4:3}}\,\text{m}$
+
+  We need ${{X}}\,\text{m}$. The step is fixed, so every stepper takes the same ${{T}} \times 1{,}000/{{dtc}} = {{steps}}$ steps, and the cheapest is the lowest order that's good enough. Multiply its calls to `f` in a step by the number of steps and by the time a call takes:
+
+  $${{evals}} \times {{steps}} \times {{c}}\times10^{-6} = {{time}}\,\text{s}$$
+
+  When you're free to choose the step, RK4 nearly always wins, because it can take such long ones. With the step fixed by something else that advantage is gone, and a simpler method may do.
+```
+
+```problem
+id: wrong-slope
+level: 3
+params:
+  dt: {choice: [0.05, 0.1, 0.2]}
+derived:
+  n: 1 / dt
+  half: dt / 2
+  n2: 2 * n
+  f1: 1 - dt + dt^2 / 2 - dt^3 / 12
+  f2: 1 - half + half^2 / 2 - half^3 / 12
+  ex: exp(-1)
+  x1: f1^n
+  x2: f2^n2
+  e1: abs(x1 - ex)
+  e2: abs(x2 - ex)
+  ratio: e1 / e2
+  p: log2(ratio)
+prompt: |
+  Someone's `rk4_step` has a slip in one line. It reads `k3 = f(t + dt/2, axpy(x, dt/2, k1))`, where the last `k1` should have been `k2`. Everything else is right. It runs, and its plots look fine. We'll work out what it does, and whether anybody would notice.
+steps:
+  - ask: |
+      On $\dot x = \lambda x$, write $z = \lambda\Delta t$. A correct RK4 step multiplies $x$ by $1 + z + \tfrac{z^2}{2} + \tfrac{z^3}{6} + \tfrac{z^4}{24}$. What does this one multiply it by?
+    lhs: x_{n+1}/x_n
+    answer: 1 + z + z^2 / 2 + z^3 / 12
+    vars: {z: [-1.5, -0.3]}
+    catch:
+      - {answer: 1 + z + z^2 / 2 + z^3 / 6 + z^4 / 24, say: "That's the correct RK4. Work the four slopes out again with the wrong k3."}
+      - {answer: 1 + z + z^2 / 2, say: "You've lost a term. With the slip, k3 equals k2, but k4 still follows k3 for a whole step."}
+      - {answer: 1 + z + z^2 / 2 + z^3 / 6, say: "The first three terms are right. Check the weight of k4 in the average."}
+    hints:
+      - With $x = 1$, $k_1 = \lambda$ and $k_2 = \lambda(1 + \tfrac12z)$. What's $k_3$ now?
+      - Then $k_4 = \lambda(1 + \Delta t\,k_3)$, and the step is the average with weights 1, 2, 2, 1.
+    solution: |
+      Take $x = 1$ and go down the lines. The first two are as they should be, $k_1 = \lambda$ and $k_2 = \lambda(1 + \tfrac12z)$. The slip makes $k_3$ a copy of $k_2$. Then $k_4 = \lambda(1 + \Delta t\,k_3) = \lambda(1 + z + \tfrac12z^2)$. Add them with weights 1, 2, 2, 1:
+
+      $$k_1 + 2k_2 + 2k_3 + k_4 = \lambda\,\big(6 + 3z + \tfrac12z^2\big)$$
+
+      Multiply by $\Delta t/6$ and add the starting value:
+
+      $$1 + z + \frac{z^2}{2} + \frac{z^3}{12}$$
+
+      It agrees with $e^z$ as far as $z^2$, and then the next term is half of what it should be.
+  - ask: |
+      They run it through `decay_error`, which follows $\dot x = -x$ from $x = 1$ to $t = 1$, with $\Delta t = {{dt}}$. What error does it print?
+    answer: e1
+    tolerance: 0.05
+    hints:
+      - Here $\lambda = -1$, so $z = -{{dt}}$, and there are ${{n}}$ steps.
+      - The error is a small difference, so keep seven decimals.
+    solution: |
+      With $\lambda = -1$ each step has $z = -{{dt}}$ and multiplies by
+
+      $$1 - {{dt}} + \frac{ {{dt}}^2}{2} - \frac{ {{dt}}^3}{12} \approx {{f1:.8f}}$$
+
+      There are ${{n}}$ steps, so the run ends at ${{f1:.8f}}^{ {{n}} } \approx {{x1:.6f}}$. The exact value is $e^{-1} \approx {{ex:.6f}}$, and the error is about ${{e1:e2}}$.
+
+      That's small. Nobody would see it on a plot.
+  - ask: |
+      What order of accuracy will `observed_order` print for it, starting from that same step?
+    answer: p
+    abs: 0.12
+    hints:
+      - Which power of $z$ is the first one that's wrong? That's the error of a single step. Then count steps.
+    solution: |
+      The first wrong term is the one in $z^3$, so a single step is off by something that goes as $\Delta t^3$. There are $1/\Delta t$ steps, so the error at the end goes as $\Delta t^2$, and the order is about 2. (Run the numbers and half the step gives an error of ${{e2:e2}}$, so the code would print ${{p:.2f}}$.)
+
+      One wrong subscript has turned a fourth-order method into a second-order one, and nothing crashed. The plots don't show it and neither does the error by itself, unless you happen to know how small it ought to be. The measured order shows it at once, which is why I'd run that test on any stepper I hadn't written myself, and on the ones I had.
+```
+
+```problem
 id: rk4-drift-smaller-step
 level: 2
 params:
@@ -751,13 +1139,14 @@ derived:
   loss: 1.7 / ratio
   lossmm: 1000 * loss
 prompt: |
-  In step 6, RK4 with a 60 s step lost about $1.7\,\text{m}$ of orbit size per orbit. The lesson showed that RK4's amplitude error per step goes as $(\omega\Delta t)^6$. An orbit takes a number of steps proportional to $1/\Delta t$, so the loss per orbit goes as $\Delta t^5$. How much does the orbit shrink per orbit with a ${{dt}}\,\text{s}$ step? Give the answer in millimeters.
+  In step 6, RK4 with a 60 s step lost about $1.7\,\text{m}$ of orbit size per orbit. How much does the orbit shrink per orbit with a ${{dt}}\,\text{s}$ step? Give the answer in millimeters.
 answer: lossmm
 unit: mm
 hints:
+  - RK4 loses a fraction of the amplitude that goes as $(\omega\Delta t)^6$ on each step, and the number of steps in an orbit goes as $1/\Delta t$.
   - The step is $60/{{dt}}$ times smaller, so the loss is $(60/{{dt}})^5$ times smaller.
 solution: |
-  The loss per orbit scales as $\Delta t^5$. So cutting the step from $60\,\text{s}$ to ${{dt}}\,\text{s}$ divides the loss by
+  Each step loses an amount that goes as $\Delta t^6$, and an orbit takes a number of steps that goes as $1/\Delta t$, so the loss per orbit scales as $\Delta t^5$. Cutting the step from $60\,\text{s}$ to ${{dt}}\,\text{s}$ divides the loss by
 
   $$\left(\frac{60}{ {{dt}} }\right)^5 = {{ratio}}$$
 

@@ -2,16 +2,24 @@
 id: charge-voltage-current
 title: Voltage, Current, Resistance and Power
 summary: The four quantities every circuit is described in, and the law that ties them together in a resistor.
-minutes: 35
+minutes: 95
 prereqs:
   - work-energy
 exercises:
-  - work-energy
+  - {id: work-energy, w: 0.25}
 objectives:
-  - Define voltage and current physically, as energy per charge and charge per second, and say where the water analogy fails
-  - Apply Ohm's law to a resistor, and explain why it describes a kind of part rather than a law of nature
-  - Use P = VI = I²R = V²/R to choose a resistor's value and power rating
-  - Explain what "ground" means and why a voltage is always measured between two points
+  - Use voltage as energy per charge and current as charge per second, and say where the water analogy fails
+  - Apply Ohm's law to a resistor and to a length of wire, and recognize a part it doesn't describe
+  - Work out the heat in a part, and choose a resistor's value and power rating so that it lasts
+  - Say what a quoted voltage is measured against, and work out the error when two "grounds" aren't at the same voltage
+practice:
+  - finish-the-heater
+  - copper-for-the-harness
+  - battery-runtime
+  - winch-needs-a-rest
+  - false-pressure
+  - one-resistor-two-limits
+  - lamp-and-loose-wire
 terms:
   - voltage
   - electric-current
@@ -72,7 +80,7 @@ prompts:
     A teammate tells you "this wire is at 12 volts". What has to be true for that statement to mean anything, and what would you check before you believed it?
 rubric:
   - A voltage is only defined between two points; "the voltage of a wire" means relative to a reference node (ground)
-  - Two circuits with no connection between them have no common reference, so the voltage between them is undefined (floating)
+  - Two circuits with no connection between them have no common reference, so nothing fixes the voltage between them (it floats)
   - The fix is a shared reference (the two grounds connected), or a measurement between two points of the same circuit
 solution: |
   A voltage is a difference between two points. "The voltage on this wire" means the voltage relative to the circuit's chosen reference, its ground. If two circuits aren't connected anywhere, as with an igniter battery whose negative isn't tied to the flight computer's ground, they have no point in common, so nothing fixes the voltage between a node in one and a node in the other. It floats, set by whatever stray leakage there happens to be, and a meter across the two reads noise.
@@ -159,11 +167,33 @@ $$v_d = \mu E$$
 
 The constant $\mu$ is called the mobility, and it's set by how often the electrons collide. The more often they're stopped, the less speed they gather in between, and the smaller $\mu$ is.
 
-Now we count the charge going by. Take a cross-section of the wire, of area $A$, and wait a short time $dt$. Every electron within a distance $v_d\,dt$ upstream of the cross-section gets through it in that time. Those electrons fill a slab of volume $A\,v_d\,dt$, so there are $nA\,v_d\,dt$ of them, each carrying a charge $q$ (for an electron, $1.6\times10^{-19}$ coulombs). Divide the charge by $dt$ and we have the current, $I = nqA\,v_d$. Then put in $v_d = \mu E = \mu V/\ell$, and form the ratio $V/I$:
+Now we count the charge going by. Take a cross-section of the wire, of area $A$, and wait a short time $dt$. Every electron within a distance $v_d\,dt$ upstream of the cross-section gets through it in that time, and each one carries a charge $q$ (for an electron, $1.6\times10^{-19}$ coulombs). That's enough to find the resistance.
 
-$$I = nqA\,v_d = nq\mu A\,\frac{V}{\ell} \qquad\Longrightarrow\qquad R = \frac{V}{I} = \frac{\ell}{nq\mu\,A} = \rho\,\frac{\ell}{A}$$
+:::think
+How many electrons get through in the time $dt$, and so how big is the current? Put in the drift velocity, $v_d = \mu E$ with $E = V/\ell$, and form the ratio $R = V/I$.
 
-where $\rho = 1/(nq\mu)$ is called the material's resistivity.
+```formula
+lhs: R
+answer: l / (n * q * mu * A)
+vars: [l, n, q, mu, A]
+symbols: {l: \ell, mu: \mu}
+catch:
+  - answer: n * q * mu * A / l
+    say: That's the current you get for each volt. A resistance is the other way up.
+  - answer: 1 / (n * q * mu * A)
+    say: The length of the wire has gone missing. The field is the voltage spread over that length.
+```
+
+---
+
+The electrons that get through fill a slab of volume $A\,v_d\,dt$, so there are $nA\,v_d\,dt$ of them, and together they carry a charge $nqA\,v_d\,dt$. Divide by $dt$ and we have the current, $I = nqA\,v_d$. Then put in $v_d = \mu E = \mu V/\ell$, and form the ratio:
+
+$$I = nqA\,v_d = nq\mu A\,\frac{V}{\ell} \qquad\Longrightarrow\qquad R = \frac{V}{I} = \frac{\ell}{nq\mu\,A}$$
+:::
+
+Everything about the material is in the product $nq\mu$. One over that product is called the material's resistivity, $\rho$, and with it the result is shorter:
+
+$$R = \rho\,\frac{\ell}{A}, \qquad \rho = \frac{1}{nq\mu}$$
 
 Look at what happened to the voltage. It dropped out of the ratio, and that is Ohm's law. As long as the number of carriers $n$ and the collision rate behind $\mu$ don't depend on the current, the current is proportional to the push. What's left in $R$ reads just like the pipes of the water analogy: a longer conductor resists more, a thicker one resists less, and the material comes in only through $\rho$.
 
@@ -183,19 +213,168 @@ The drift picture says why each of them fails. We needed $n$ and $\mu$ to stay c
 
 If you worked through [the thermal circuits lesson](lesson:thermal-circuits), you've used this mathematics already. There it was $\Delta T = \dot Q R_{th}$, with the temperature difference playing the voltage and the heat flow playing the current.
 
+```problem
+id: copper-for-the-harness
+level: 2
+params:
+  P: {range: [120, 480], step: 20}
+  L: {range: [10, 30], step: 5}
+  pct: {choice: [3, 4, 5]}
+derived:
+  I: P / 28
+  dV: 28 * pct / 100
+  A: 2 * 0.017 * L * I / dV
+  mass: 8900 * 2 * L * A / 1000000
+  saved: 0.75 * mass
+prompt: |
+  The battery is at one end of a long vehicle and the load is at the other, and you have to choose the copper between them. A thin wire is light and wastes voltage. A thick one is heavy.
+steps:
+  - ask: |
+      The load is a distance $\ell$ from the battery and draws a current $I$. One wire takes the current out and a second, just like it, brings it back. Each has a cross-section $A$ and is made of metal of resistivity $\rho$. How much of the battery's voltage never reaches the load?
+    lhs: \Delta V
+    answer: 2 * rho * l * I / A
+    vars: [rho, l, I, A]
+    symbols: {rho: \rho, l: \ell}
+    catch:
+      - {answer: rho * l * I / A, say: "That's the wire going out. How does the current get home?"}
+      - {answer: 2 * rho * l / A, say: "That's the resistance of the two wires. How many volts does the current drop across it?"}
+    hints:
+      - What's the resistance of one wire, and how many of them does the current go through?
+    solution: |
+      The current goes through ${2\ell}$ of wire, out and back, so the wiring has a resistance $R = \rho\,2\ell/A$. By Ohm's law it takes
+
+      $$\Delta V = IR = \frac{2\rho\,\ell\,I}{A}$$
+  - ask: |
+      The bus is at $28\,\text{V}$ and the load takes ${{P}}\,\text{W}$, ${{L}}\,\text{m}$ away. At most ${{pct}}\,\%$ of the 28 V may be lost in the wiring. What cross-section must each copper wire have, in square millimeters? (Take $\rho = 1.7\times10^{-8}\,\Omega\,\text{m}$, and work out the current as if the load got the full 28 V.)
+    answer: A
+    unit: mm²
+    hints:
+      - The current isn't given, but a power and a voltage are.
+    solution: |
+      The load's current is $I = P/V = {{P}}/28 = {{I}}\,\text{A}$, and the wiring may take ${{pct}}\,\%$ of 28 V, which is ${{dV}}\,\text{V}$. Turn the formula around for the area:
+
+      $$A = \frac{2\rho\,\ell\,I}{\Delta V} = \frac{2 \times 1.7\times10^{-8} \times {{L}} \times {{I}} }{ {{dV}} } \approx {{A:3}}\times10^{-6}\,\text{m}^2$$
+
+      and that's ${{A:3}}\,\text{mm}^2$.
+  - ask: |
+      Someone proposes a $56\,\text{V}$ bus instead. The load takes the same power, and the wiring may waste the same *percentage* of the bus voltage as before. How many kilograms of copper would that save? (Copper is $8{,}900\,\text{kg/m}^3$, and leave out the insulation.)
+    answer: saved
+    unit: kg
+    tolerance: 0.03
+    hints:
+      - Two things in your formula change. What happens to the current, and what happens to the volts you're allowed to lose?
+    solution: |
+      Twice the voltage gives the same power with half the current, and the same percentage of 56 V is twice as many volts. Look at the formula: $I$ has halved on the top and $\Delta V$ has doubled on the bottom, so the area drops to a quarter, and three quarters of the copper goes.
+
+      The 28 V wiring is ${{L}}\,\text{m}$ out and ${{L}}\,\text{m}$ back:
+
+      $$8{,}900 \times 2 \times {{L}} \times {{A:4}}\times10^{-6} \approx {{mass:3}}\,\text{kg}$$
+
+      and three quarters of that is ${{saved:3}}\,\text{kg}$. That's why big spacecraft run their main bus at 100 V or more, and put up with the harder switching and insulation that come with it.
+```
+
+```problem
+id: false-pressure
+level: 3
+params:
+  Pfs: {choice: [40, 60, 100, 160]}
+  L: {range: [6, 14], step: 1}
+  A: {choice: [0.5, 0.75, 1]}
+  Iv: {range: [0.6, 2], step: 0.2}
+derived:
+  R: 0.017 * L / A
+  V: Iv * R
+  bpv: Pfs / 4
+  err: V * bpv
+prompt: |
+  A pressure sensor sits beside a valve at the tail of a rocket, ${{L}}\,\text{m}$ of wire away from the flight computer and its battery. The sensor puts out $0.5\,\text{V}$ at zero pressure and $4.5\,\text{V}$ at ${{Pfs}}\,\text{bar}$, in a straight line, and those voltages are between its signal terminal and its own ground terminal.
+
+  To save weight, one ground wire serves both the sensor and the valve. It's copper ($\rho = 1.7\times10^{-8}\,\Omega\,\text{m}$), ${{A}}\,\text{mm}^2$ in cross-section. The computer measures the signal against the ground at its own end.
+
+  With the valve shut the reading is right. The valve opens, takes ${{Iv}}\,\text{A}$, and at that moment the pressure on the screen jumps. The pressure in the pipe hasn't changed at all. By how many bar is the reading wrong now? Make it positive if it's too high. (The sensor's own current is a few milliamps, and you can leave it out.)
+answer: err
+unit: bar
+tolerance: 0.03
+hints:
+  - The sensor and the computer each measure from "ground". Are the two grounds at the same voltage?
+  - The valve's current goes home along the shared wire, from the tail to the computer.
+solution: |
+  The sensor is doing its job. Its signal is right against its own ground terminal, and the computer is measuring against a different point, the other end of the ground wire. So the question is how far apart those two points are.
+
+  The valve's current returns along that wire, and the wire has a resistance:
+
+  $$R = \rho\,\frac{\ell}{A} = \frac{1.7\times10^{-8} \times {{L}} }{ {{A}}\times10^{-6} } \approx {{R:3}}\,\Omega, \qquad V = IR = {{Iv}} \times {{R:3}} \approx {{V:3}}\,\text{V}$$
+
+  The current runs from the tail to the computer, and current in a resistor runs downhill, so the sensor's ground is the higher end. Everything the sensor puts out is lifted by ${{V:3}}\,\text{V}$, and the reading is too high.
+
+  In bar, the 4 V between empty and full scale stand for ${{Pfs}}\,\text{bar}$, so each volt is ${{bpv}}\,\text{bar}$:
+
+  $${{V:3}} \times {{bpv}} \approx {{err:3}}\,\text{bar}$$
+
+  The cure is a separate return wire for the valve, so that the sensor's ground wire carries only the sensor's few milliamps.
+```
+
+```problem
+id: lamp-and-loose-wire
+type: self
+level: 2
+prompt: |
+  A colleague is rewiring a $28\,\text{V}$ equipment bay and sends you two notes.
+
+  "One. The filament lamp in the bay measures $1.4\,\Omega$ on my meter. On 28 V that's 20 A, so I'm ordering heavy cable and a 25 A fuse for it."
+
+  "Two. The old heater has been taken out, and its two wires just stop in midair, still connected to the battery. Current must be leaking out of the ends all day. Let's find them before the battery runs flat."
+
+  Write back. Say what current you'd expect the lamp to settle at and how you'd check it, and say what, if anything, is wrong with leaving the two wires as they are.
+rubric:
+  - The 1.4 Ω was measured on a cold filament. Lit, its resistance is roughly ten times as high, so expect about 2 A, after a brief surge when it's switched on
+  - Checks it by measuring the voltage and the current with the lamp lit, because a filament has no single resistance for Ohm's law to use
+  - Nothing leaks from an open end. With no closed path there's no current, which is where the picture of water in a pipe misleads
+  - There are still 28 V between the two ends, so if they touch each other they short the battery. Disconnect them or insulate them
+solution: |
+  "On the lamp: your meter pushed a tiny current through a cold filament. A filament isn't an ohmic part. White hot, it has about ten times the resistance it has cold, so I'd expect something like $14\,\Omega$ and $2\,\text{A}$, or about 56 W. To be sure, light it and measure the voltage across it and the current through it at the same time. You're right about the 20 A for the first few milliseconds, while the filament is still cold, so pick a fuse that can stand a short surge. But the cable only has to carry 2 A.
+
+  "On the wires: no current is leaving them, and the battery won't notice them. An open end isn't an open pipe. Without a closed path nothing flows anywhere in the wire. What worries me is that the full 28 V is still there between the two ends. If they swing together, or one touches metal that's connected to the other side of the battery, it's a dead short through thin wire. So disconnect them at the battery end, and until then tape each one up separately."
+```
+
 ## Power and heat
 
 We've got how much current flows. Next is how hot things get, and it takes one line. Voltage is joules per coulomb and current is coulombs per second, so multiply them and the coulombs cancel:
 
 $$P = V\,I \qquad \left[\frac{\text{J}}{\text{C}}\cdot\frac{\text{C}}{\text{s}} = \frac{\text{J}}{\text{s}} = \text{W}\right]$$
 
-That's joules per second, the [[electrical-power]] delivered to a part. We never said what kind of part, so it holds for *any* part, a resistor or a motor or an LED. For a resistor we can go further, because Ohm's law ties $V$ to $I$. Put $V = IR$ into $P = VI$ and the voltage goes, leaving $P = (IR)I = I^2R$. Or put $I = V/R$ in instead, and the current goes, leaving $P = V(V/R) = V^2/R$.
+That's joules per second, the [[electrical-power]] delivered to a part. We never said what kind of part, so it holds for *any* part, a resistor or a motor or an LED. For a resistor we can go further, because Ohm's law ties $V$ to $I$. Put $V = IR$ into $P = VI$ and the voltage goes, leaving $P = (IR)I = I^2R$.
+
+:::think
+With a battery it's the voltage you know, and the current is whatever the resistor lets through. So get rid of the current instead.
+
+```formula
+lhs: P
+answer: V^2 / R
+vars: [V, R]
+catch:
+  - answer: V^2 * R
+    say: Check the units. An ohm is a volt per ampere, and volts times amperes is what you want left.
+```
+
+---
+
+Put $I = V/R$ into $P = VI$ and the current goes, leaving $P = V(V/R) = V^2/R$.
+:::
 
 :::key[Power in a resistor]
 $$P = VI = I^2 R = \frac{V^2}{R}$$
 :::
 
-You use whichever form has in it what you know. But read them back and they seem to disagree. $I^2R$ says more resistance means more heat, and $V^2/R$ says *less* resistance means more heat. Both are true, because they're about different situations. If something holds the current fixed, a bigger resistor has more voltage across it and so takes more power. If something holds the voltage fixed, as a battery does, a smaller resistor lets more current through and takes more power. A wrench across a battery is the fixed-voltage case pushed as far as it goes.
+You use whichever form has in it what you know. But read them back and they seem to disagree. $I^2R$ says more resistance means more heat, and $V^2/R$ says *less* resistance means more heat.
+
+:::think
+Which of the two would you believe for a wrench across a battery? And when is the other one right?
+
+---
+
+Both are true, because they're about different situations. If something holds the current fixed, a bigger resistor has more voltage across it and so takes more power. If something holds the voltage fixed, as a battery does, a smaller resistor lets more current through and takes more power. A wrench across a battery is the fixed-voltage case pushed as far as it goes.
+:::
 
 In a resistor every one of those watts becomes heat, and heat is what destroys components. So a resistor comes with a **power rating**, the dissipation it can survive continuously at a stated ambient temperature. The common through-hole resistors in a kit are $\tfrac14\,\text{W}$ parts. Small surface-mount ones are often $0.1\,\text{W}$ or less, and the datasheet says which.
 
@@ -229,8 +408,11 @@ type: expression
 level: 1
 vars: {I: [0.001, 2], R: [1, 10000]}
 prompt: |
-  A resistor $R$ carries a current $I$. Starting from $P = VI$ and Ohm's law, write the power it dissipates in terms of `I` and `R` only.
+  A resistor $R$ carries a current $I$. Starting from $P = VI$ and Ohm's law, write the power it dissipates in terms of $I$ and $R$ only.
+lhs: P
 answer: I^2 * R
+catch:
+  - {answer: I * R, say: "That's the voltage across it. How many joules a second does the current make of it?"}
 answerTex: I^2 R
 solution: |
   The voltage is the thing we want to get rid of, and Ohm's law tells us what it is for a resistor, $V = IR$. Put that into $P = VI$:
@@ -329,6 +511,91 @@ solution: |
   In practice the pack voltage falls as it discharges, and a LiPo should be stopped well before it's empty, so the time you can really use is noticeably shorter.
 ```
 
+```problem
+id: finish-the-heater
+level: 1
+cases:
+  - {Vf: 8.4, Ve: 6.6}
+  - {Vf: 12.6, Ve: 9.9}
+  - {Vf: 16.8, Ve: 13.2}
+params:
+  Pn: {range: [4, 12], step: 0.5}
+derived:
+  R: Ve^2 / Pn
+  I: Vf / R
+  Pf: Vf * I
+  rate: 2 * Pf
+prompt: |
+  This one is half done, and you finish it.
+
+  The heater in a battery bay is a single resistor straight across the pack. It has to give at least ${{Pn}}\,\text{W}$ for as long as there's anything left in the pack, which is at ${{Vf}}\,\text{V}$ when it's full and ${{Ve}}\,\text{V}$ when it's flat.
+
+  **First,** the resistance. The battery sets the voltage, so the power is $V^2/R$, and it's smallest when the pack is flat. That's when the ${{Pn}}\,\text{W}$ are hardest to get:
+
+  $$R = \frac{ {{Ve}}^2 }{ {{Pn}} } \approx {{R}}\,\Omega$$
+
+  **Second,** the current when the pack is full, through that same resistor:
+
+  $$I = \frac{ {{Vf}} }{ {{R}} } \approx {{I}}\,\text{A}$$
+
+  **Third,** you're about to order the resistor. What's the smallest power rating you'd accept, in watts, if it must never run at more than half of its rating?
+answer: rate
+unit: W
+hints:
+  - At which end of the pack's range does the resistor run hottest?
+solution: |
+  The ${{Pn}}\,\text{W}$ is what the heater gives with a flat pack. The resistor has to survive a full one, and then it dissipates
+
+  $$P = VI = {{Vf}} \times {{I}} \approx {{Pf}}\,\text{W}$$
+
+  Twice that is ${{rate:3}}\,\text{W}$. Work from the ${{Pn}}\,\text{W}$ in the requirement and you'd order a part that runs well over half its rating every time the pack is fresh.
+```
+
+```problem
+id: winch-needs-a-rest
+level: 3
+params:
+  m: {range: [150, 300], step: 10}
+  vc: {range: [8, 15], step: 1}
+  ef: {range: [0.45, 0.6], step: 0.05}
+  Q: {range: [16, 40], step: 2}
+  h: {range: [8, 16], step: 1}
+derived:
+  v: vc / 100
+  mech: 9.81 * m * v
+  I: round(mech / (ef * 24), 1)
+  Pin: 24 * I
+  heat: Pin - mech
+  t: 1000 * Q / heat
+  H: v * t
+  spare: H - h
+require: abs(spare) > 1.5
+prompt: |
+  An electric winch raises a small rocket on its launch rail. It lifts ${{m}}\,\text{kg}$ at a steady ${{v}}\,\text{m/s}$, and while it does, it draws ${{I:.1f}}\,\text{A}$ from a $24\,\text{V}$ battery. Whatever the winch wastes warms its motor. The motor can take in ${{Q}}\,\text{kJ}$ before it has to be left to cool, and it loses next to nothing in the time a lift takes.
+
+  The rocket has to go up ${{h}}\,\text{m}$. Will it get there in one go? Answer with the height to spare, in meters, and make it negative if the winch has to stop on the way. Take $g = 9.81\,\text{m/s}^2$.
+answer: spare
+unit: m
+abs: 0.3
+hints:
+  - Every second, so many joules leave the battery and so many go into lifting. Where are the rest?
+  - The rate at which a force does work is $Fv$, from [Work, Energy and Power](lesson:work-energy).
+solution: |
+  What limits the winch is heat, so we need the heat it makes each second, and that's what goes in less what comes out as lifting.
+
+  Going in, volts times amperes: $P = VI = 24 \times {{I:.1f}} = {{Pin}}\,\text{W}$.
+
+  Coming out, the winch pulls with a force $mg$ and moves the load at $v$, and [the rate of work](lesson:work-energy) is force times speed:
+
+  $$mgv = {{m}} \times 9.81 \times {{v}} \approx {{mech}}\,\text{W}$$
+
+  The motor soaks up the difference, ${{Pin}} - {{mech}} \approx {{heat}}\,\text{W}$. So it reaches its limit after
+
+  $$t = \frac{ {{Q}} \times 1{,}000 }{ {{heat}} } \approx {{t}}\,\text{s}$$
+
+  and by then it has lifted the rocket ${{v}} \times {{t}} \approx {{H:3}}\,\text{m}$. Against the ${{h}}\,\text{m}$ it needs, that leaves ${{spare:.1f}}\,\text{m}$.
+```
+
 ## Buying a resistor
 
 The last of the engineer's questions is which part to buy, and two bits of notation come first. The quantities in a circuit run over many powers of ten, from megohms to milliamps, so the prefixes do a lot of the work:
@@ -385,6 +652,52 @@ solution: |
   $$R_{\min} = \frac{V}{I_{\max}} = \frac{ {{V}} }{ {{ImA}} \times 10^{-3} } = {{Rmin:4}}\,\Omega$$
 
   You can't buy that value. Rounding *down* would let the current go over the limit, so we take the next E12 value up, which is **${{Rbuy}}\,\Omega$**. The current is then ${{V}}\,\text{V}/{{Rbuy}}\,\Omega = {{Iact:4}}\,\text{mA}$, which is under the ${{ImA}}\,\text{mA}$ limit.
+```
+
+```problem
+id: one-resistor-two-limits
+level: 3
+cases:
+  - {Vlo: 24, Vhi: 29, Ia: 2, st: 0.25}
+  - {Vlo: 10, Vhi: 12.6, Ia: 4.5, st: 0.5}
+  - {Vlo: 11, Vhi: 14, Ia: 4.5, st: 0.5}
+params:
+  j: {int: [0, 9]}
+derived:
+  Imin: Ia + j * st
+  Rtop: 1000 * Vlo / Imin
+  Rbot: Vhi^2 / 0.125
+  d: floor(log10(Rtop))
+  m: Rtop / 10^d
+  k: if(m >= 8.2, 8.2, if(m >= 6.8, 6.8, if(m >= 5.6, 5.6, if(m >= 4.7, 4.7, if(m >= 3.9, 3.9, if(m >= 3.3, 3.3, if(m >= 2.7, 2.7, if(m >= 2.2, 2.2, if(m >= 1.8, 1.8, if(m >= 1.5, 1.5, if(m >= 1.2, 1.2, 1)))))))))))
+  kn: if(m >= 8.2, 10, if(m >= 6.8, 8.2, if(m >= 5.6, 6.8, if(m >= 4.7, 5.6, if(m >= 3.9, 4.7, if(m >= 3.3, 3.9, if(m >= 2.7, 3.3, if(m >= 2.2, 2.7, if(m >= 1.8, 2.2, if(m >= 1.5, 1.8, if(m >= 1.2, 1.5, 1.2)))))))))))
+  Re: round(k * 10^d)
+  buy: if(Re >= Rbot, Re, 0)
+require: [m / k > 1.01, kn / m > 1.01, abs(Re / Rbot - 1) > 0.03]
+prompt: |
+  A limit switch on the launch tower tells the control room that an arm has swung clear. Its contacts slowly grow a film of oxide, and what keeps them clean is the current through them: the maker asks for at least ${{Imin}}\,\text{mA}$ whenever the switch is closed. One resistor in series with the switch sets that current. The supply isn't steady. It's anywhere between ${{Vlo}}$ and ${{Vhi}}\,\text{V}$.
+
+  Your kit has quarter-watt resistors in the E12 values (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 in every decade), and nothing is to run at more than half its rating. The supply is a battery, so you'd like the largest resistor that will do. Which one do you fit, in ohms? If none of them will do, answer 0.
+answer: buy
+unit: Ω
+abs: 1
+hints:
+  - There are two requirements, and the supply does its worst for each of them at a different end of its range.
+  - The current is smallest at the lowest voltage, and the heat is largest at the highest.
+solution: |
+  Two things can go wrong, and they pull opposite ways. Too much resistance and the contacts don't get their current. Too little and the resistor runs hot. So we want a largest and a smallest resistance, each worked out at the end of the supply's range where it's hardest to meet.
+
+  The current is smallest when the voltage is, so that end sets the largest resistance:
+
+  $$R_{\max} = \frac{ {{Vlo}}\,\text{V} }{ {{Imin}}\,\text{mA} } \approx {{Rtop}}\,\Omega$$
+
+  The heat is $V^2/R$, which is largest at ${{Vhi}}\,\text{V}$, and it mustn't pass half of $0.25\,\text{W}$:
+
+  $$R_{\min} = \frac{ {{Vhi}}^2 }{0.125} \approx {{Rbot}}\,\Omega$$
+
+  The largest E12 value under the first limit is ${{Re}}\,\Omega$. If it's above the second limit, that's the one to fit. If it's below, no quarter-watt resistor meets both, and that makes the answer here ${{buy}}$.
+
+  When nothing fits, the thing to change is the rating. A half-watt part may turn twice the heat out, so its smallest resistance is half as big, and the gap opens up again.
 ```
 
 :::recap

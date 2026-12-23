@@ -2,19 +2,30 @@
 id: nozzle-performance
 title: "Nozzle Performance: c*, the Thrust Coefficient and Expansion"
 summary: How fast the gas leaves, worked out from the chamber temperature and the pressures, how an engine's performance splits into a number for the chamber and a number for the nozzle, and why sea-level and vacuum engines look so different.
-minutes: 42
+minutes: 95
 prereqs:
   - nozzle-flow
   - thrust
+  - specific-impulse
 exercises:
   - nozzle-flow
+  - compressible-flow
   - thrust
+  - rocket-equation
   - specific-impulse
 objectives:
   - Compute the ideal exhaust velocity from chamber temperature, molar mass, $\gamma$ and pressure ratio
   - Use the characteristic velocity $c^*$ and thrust coefficient $C_F$ to separate chamber and nozzle performance
-  - Identify underexpanded, overexpanded and ideally expanded nozzles
-  - Explain flow separation and why vacuum nozzles are so large
+  - Tell whether a nozzle is underexpanded, overexpanded or ideally expanded, and what that does to its thrust
+  - Use the limit set by flow separation, and explain why vacuum nozzles are so large
+practice:
+  - suppliers-claim
+  - diagnose-plume
+  - two-bells
+  - injector-or-bell
+  - lightest-hover
+  - bigger-bell-or-not
+  - test-the-vacuum-engine
 terms:
   - characteristic-velocity
   - thrust-coefficient
@@ -53,11 +64,25 @@ I've written it that way because the two pieces belong to two different parts of
 That's a true statement and not yet a useful one, because nobody specifies a nozzle by its exit temperature. What a nozzle sets is pressure. The gas goes in at the [[chamber-pressure]] $p_c$, and the shape of the bell decides what pressure $p_e$ it has fallen to by the exit. So we want the bracket in terms of pressures, and while we're at it we want $c_p$ in terms of things we know about the gas.
 
 :::think
-Write $c_p = \dfrac{\gamma}{\gamma-1}\dfrac{R_u}{\mathcal{M}}$ and use the isentropic relation $T/T_0 = (p/p_0)^{(\gamma-1)/\gamma}$ to express the exit speed in terms of the chamber temperature $T_c$, the molar mass $\mathcal{M}$, $\gamma$ and the pressure ratio $p_e/p_c$.
+Write $c_p = \dfrac{\gamma}{\gamma-1}R$, where $R = R_u/\mathcal{M}$ belongs to this exhaust, and use the isentropic relation $T/T_0 = (p/p_0)^{(\gamma-1)/\gamma}$. What's the exit speed in terms of the chamber temperature, $R$, $\gamma$ and the two pressures?
+
+```formula
+lhs: v_\text{exit}
+answer: sqrt(2 * g / (g - 1) * R * Tc * (1 - (pe / pc)^((g - 1) / g)))
+vars: [g, R, Tc, pe, pc]
+symbols: {g: \gamma, Tc: T_c, pe: p_e, pc: p_c}
+catch:
+  - answer: sqrt(2 * g / (g - 1) * R * Tc * (1 - pe / pc))
+    say: You've put the pressure ratio where the temperature ratio goes. The temperature falls much less than the pressure does.
+  - answer: 2 * g / (g - 1) * R * Tc * (1 - (pe / pc)^((g - 1) / g))
+    say: That's the square of the speed.
+  - answer: sqrt(g / (g - 1) * R * Tc * (1 - (pe / pc)^((g - 1) / g)))
+    say: A factor of 2 went missing. The kinetic energy is half of v squared.
+```
 
 ---
 
-The gas in the chamber is nearly at rest, so the chamber values are the stagnation values: $T_0 = T_c$ and $p_0 = p_c$. The expansion through an ideal nozzle is isentropic, and in an isentropic expansion the [temperature follows the pressure](lesson:thermo-processes), which at the exit says $T_e/T_c = (p_e/p_c)^{(\gamma-1)/\gamma}$. Put that into the bracket, put the expression for $c_p$ in front, and take the square root:
+The gas in the chamber is nearly at rest, so the chamber values are the stagnation values: $T_0 = T_c$ and $p_0 = p_c$. The expansion through an ideal nozzle is isentropic, and in an isentropic expansion the [temperature follows the pressure](lesson:thermo-processes), which at the exit says $T_e/T_c = (p_e/p_c)^{(\gamma-1)/\gamma}$. Put that into the bracket, put the expression for $c_p$ in front with $R$ written out as $R_u/\mathcal{M}$, and take the square root:
 
 $$v_\text{exit} = \sqrt{2c_p T_c\left(1 - \frac{T_e}{T_c}\right)} = \sqrt{\frac{2\gamma}{\gamma - 1}\,\frac{R_u T_c}{\mathcal{M}}\left[1 - \left(\frac{p_e}{p_c}\right)^{\frac{\gamma-1}{\gamma}}\right]}$$
 :::
@@ -123,14 +148,69 @@ id: exhaust-velocity-symbolic
 type: expression
 level: 1
 vars: {g: [1.15, 1.4], R: [250, 700], T: [2500, 3700], pr: [0.001, 0.05]}
+symbols: {g: \gamma, T: T_c, pr: '\frac{p_e}{p_c}'}
+lhs: v_\text{exit}
 prompt: |
-  Write the ideal exit velocity of a nozzle in terms of $\gamma$ (`g`), the specific gas constant `R`, the chamber temperature `T` and the pressure ratio $p_e/p_c$ (`pr`).
+  Write the ideal exit velocity of a nozzle in terms of $\gamma$, the specific gas constant $R$, the chamber temperature $T_c$ and the pressure ratio $p_e/p_c$.
+catch:
+  - {answer: sqrt(2 * g / (g - 1) * R * T * (1 - pr)), say: "That's the pressure ratio where the temperature ratio should be."}
 answer: sqrt(2 * g / (g - 1) * R * T * (1 - pr^((g - 1) / g)))
 answerTex: \sqrt{\frac{2\gamma}{\gamma-1} R T_c \left[1 - (p_e/p_c)^{(\gamma-1)/\gamma}\right]}
 solution: |
   The energy equation says the gas's speed comes from its cooling, $v^2/2 = c_p(T_c - T_e)$, and for an ideal gas $c_p = \gamma R/(\gamma-1)$. The isentropic relation turns the temperature ratio into a pressure ratio, $T_e/T_c = (p_e/p_c)^{(\gamma-1)/\gamma}$. Put the two together and we get
 
   $$v_\text{exit} = \sqrt{\frac{2\gamma}{\gamma-1} R T_c\left[1 - \left(\frac{p_e}{p_c}\right)^{\frac{\gamma-1}{\gamma}}\right]}$$
+```
+
+```problem
+id: suppliers-claim
+level: 2
+cases:
+  - {k: 0.93, verdict: "That's believable, and a little modest. A good engine gets about 96%."}
+  - {k: 0.965, verdict: "That's about what the best engines manage, so it's a strong claim and a possible one. I'd ask to see the test data."}
+  - {k: 1.03, verdict: "Nobody can have that. It asks for more than the gas has to give through this nozzle, so either the claim or one of the other numbers in the brochure is wrong."}
+  - {k: 1.06, verdict: "Nobody can have that. It asks for more than the gas has to give through this nozzle, so either the claim or one of the other numbers in the brochure is wrong."}
+params:
+  gas: {choice: [1, 2, 3]}
+  pc: {range: [80, 250], step: 10}
+derived:
+  Tc: if(gas == 1, 3500, if(gas == 2, 3600, 3300))
+  mm: if(gas == 1, 22, if(gas == 2, 21.5, 13))
+  R: 8314.5 / mm
+  pr: 101.3 / (100 * pc)
+  six: pr ^ (1/6)
+  br: 1 - six
+  v: sqrt(12 * R * Tc * br)
+  claim: round(k * v / g0)
+  vc: claim * g0
+  pct: 100 * vc / v
+prompt: |
+  This one is half done, and you finish it.
+
+  A brochure offers you an engine with a chamber at ${{pc}}\,\text{bar}$. The gas in it is at ${{Tc}}\,\text{K}$, with a molar mass of ${{mm}}\,\text{g/mol}$ and $\gamma = 1.2$. The nozzle is sized so that the exhaust leaves at exactly sea-level pressure, $101.3\,\text{kPa}$, and the brochure promises a specific impulse of ${{claim}}\,\text{s}$ at sea level.
+
+  **First,** turn the promise into a speed. With $p_e = p_a$ the pressure term in $F = \dot m\,v_\text{exit} + (p_e - p_a)A_e$ is zero, so here $I_{sp}\,g_0$ is the speed of the gas itself:
+
+  $${{claim}} \times 9.807 \approx {{vc}}\,\text{m/s}$$
+
+  **Second,** get the gas ready. $R = 8{,}314.5/{{mm}} = {{R}}\,\text{J/(kg·K)}$, and the pressure ratio is $p_e/p_c = 101.3/({{pc}} \times 100) = {{pr:4}}$.
+
+  **Third,** find what a perfect nozzle would give this gas. What percentage of that is the brochure promising?
+answer: pct
+unit: "%"
+tolerance: 0.01
+hints:
+  - With $\gamma = 1.2$ the exponent $(\gamma-1)/\gamma$ is $1/6$ and $2\gamma/(\gamma-1)$ is 12.
+solution: |
+  The sixth root of the pressure ratio is ${{pr:4}}^{1/6} \approx {{six:4}}$, so the bracket is ${{br:4}}$, and the ideal exit speed is
+
+  $$v_\text{exit} = \sqrt{12 \times {{R}} \times {{Tc}} \times {{br:4}}} \approx {{v}}\,\text{m/s}$$
+
+  The promise comes to
+
+  $$\frac{ {{vc}} }{ {{v}} } \approx {{pct:3}}\,\%$$
+
+  of that. {{verdict}}
 ```
 
 ## A number for the chamber: c*
@@ -149,9 +229,29 @@ What should it come out to? In [the de Laval nozzle](lesson:nozzle-flow) we foun
 
 $$\dot m = \Gamma\,\frac{p_c A_t}{\sqrt{R\,T_c}}, \qquad \Gamma = \sqrt{\gamma}\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}}$$
 
-where $\Gamma$ is a number that depends only on $\gamma$ (0.649 for $\gamma = 1.2$). Rearrange for $p_c A_t/\dot m$, which is exactly our definition, and the ideal value is
+where $\Gamma$ is a number that depends only on $\gamma$ (0.649 for $\gamma = 1.2$).
+
+:::think
+Use that to find what $c^*$ ought to be for a chamber where everything burns as it should. When you have it, look for anything in it that belongs to the nozzle.
+
+```formula
+lhs: c^*
+answer: sqrt(R * Tc) / Gam
+vars: [R, Tc, Gam]
+symbols: {Tc: T_c, Gam: \Gamma}
+catch:
+  - answer: Gam / sqrt(R * Tc)
+    say: That's one over it. Check the units, since it should be a speed.
+  - answer: Gam * sqrt(R * Tc)
+    say: Look again at which side the Γ ends up on when you divide by the mass flow.
+```
+
+---
+
+Rearrange the choked flow for $p_c A_t/\dot m$, which is exactly our definition, and the ideal value is
 
 $$c^* = \frac{\sqrt{R T_c}}{\Gamma}$$
+:::
 
 Look at what's in it: the temperature of the hot gas, its molar mass (inside $R$) and its $\gamma$. Nothing downstream of the throat appears at all. You could saw the bell off and $c^*$ wouldn't change, which is what we wanted from a number that's meant to grade the chamber alone.
 
@@ -297,6 +397,67 @@ solution: |
   $$I_{sp} = \frac{c^* C_F}{g_0} = \frac{ {{cs}} \times {{cf}} }{9.80665} = {{isp:4}}\,\text{s}$$
 ```
 
+```problem
+id: injector-or-bell
+level: 3
+params:
+  csp: {range: [1740, 1800], step: 10}
+  cfp: {range: [1.58, 1.66], step: 0.01}
+  ec: {choice: [0.93, 0.95, 0.97, 0.99]}
+  ef: {choice: [0.93, 0.95, 0.97, 0.99]}
+  pc: {range: [80, 120], step: 5}
+  Dt: {range: [0.2, 0.28], step: 0.01}
+require: abs(ec - ef) > 0.015
+derived:
+  At: pi * Dt^2 / 4
+  pA: pc * 100 * At
+  md: round(pc * 1e5 * At / (csp * ec), 1)
+  F: round(cfp * ef * pA, 1)
+  csm: pc * 1e5 * At / md
+  cfm: F / pA
+  im: 1000 * F / (md * g0)
+  ip: csp * cfp / g0
+  i1: csp * cfm / g0
+  i2: csm * cfp / g0
+  diff: i1 - i2
+prompt: |
+  A new engine has been run at sea level, and its specific impulse came in low.
+
+  | | Predicted | Measured |
+  |:--|:--:|:--:|
+  | Specific impulse | ${{ip:.1f}}\,\text{s}$ | ${{im:.1f}}\,\text{s}$ |
+  | Characteristic velocity | ${{csp}}\,\text{m/s}$ | |
+  | Thrust coefficient | ${{cfp:.2f}}$ | |
+  | Chamber pressure | | ${{pc}}\,\text{bar}$ |
+  | Throat diameter | | ${{Dt:.2f}}\,\text{m}$ |
+  | Propellant flow | | ${{md:.1f}}\,\text{kg/s}$ |
+  | Thrust | | ${{F:.1f}}\,\text{kN}$ |
+
+  The predictions are what this design gives when everything is made properly. There's money for one repair, a new injector or a new bell, and either would bring its own part of the engine up to the prediction. Afterward the engine would run at the same chamber pressure as now.
+
+  Which would you buy? Answer with how many more seconds of specific impulse the injector would leave you with than the bell would, negative if the bell is the better buy.
+answer: diff
+unit: s
+abs: 1.4
+hints:
+  - The readings are enough to give the engine as built a number for its chamber and a number for its nozzle.
+  - A new injector raises one of the two numbers and leaves the other where it is.
+solution: |
+  The specific impulse is $c^*C_F/g_0$, and the injector can only change the first factor while the bell can only change the second. So find out what each one is now. The throat area is $\pi \times {{Dt:.2f}}^2/4 = {{At:4}}\,\text{m}^2$, and
+
+  $$c^* = \frac{p_c A_t}{\dot m} = \frac{ {{pc}} \times 10^5 \times {{At:4}} }{ {{md:.1f}} } \approx {{csm:4}}\,\text{m/s}, \qquad C_F = \frac{F}{p_c A_t} = \frac{ {{F:.1f}} \times 1{,}000 }{ {{pc}} \times 10^5 \times {{At:4}} } \approx {{cfm:4}}$$
+
+  A new injector brings $c^*$ up to ${{csp}}$ and leaves the nozzle as it is:
+
+  $$I_{sp} = \frac{ {{csp}} \times {{cfm:4}} }{9.807} \approx {{i1:.1f}}\,\text{s}$$
+
+  A new bell brings $C_F$ up to ${{cfp:.2f}}$ and leaves the chamber as it is:
+
+  $$I_{sp} = \frac{ {{csm:4}} \times {{cfp:.2f}} }{9.807} \approx {{i2:.1f}}\,\text{s}$$
+
+  The difference is ${{diff:.1f}}\,\text{s}$, so with a plus sign I'd buy the injector and with a minus sign the bell. Without the chamber pressure and the throat you couldn't have said. The thrust and the flow alone only tell you that the engine is low.
+```
+
 ## Matching the nozzle to the air
 
 "Where the surrounding air permits it" needs explaining. How big should the exit be?
@@ -310,7 +471,17 @@ which says that a drop in pressure is what pushes the gas faster. Multiply both 
 $$\dot m\,dv_\text{exit} = -A_e\,dp_e$$
 
 :::think
-Use this momentum balance on the slice, $\dot m\,dv_\text{exit} = -A_e\,dp_e$, to find $dF$ from $F = \dot m v_\text{exit} + (p_e - p_a)A_e$. When does extending the nozzle stop helping?
+Use this momentum balance on the slice, $\dot m\,dv_\text{exit} = -A_e\,dp_e$, to find $dF$ from $F = \dot m v_\text{exit} + (p_e - p_a)A_e$. Then say when extending the nozzle stops helping.
+
+```formula
+lhs: dF
+answer: (pe - pa) * dAe
+vars: [pe, pa, dAe]
+symbols: {pe: p_e, pa: p_a, dAe: dA_e}
+catch:
+  - answer: pe * dAe
+    say: That's right in a vacuum. What pushes on the other side of the new ring of wall?
+```
 
 ---
 
@@ -334,6 +505,89 @@ That optimum divides the way a nozzle can run into three regimes. The drawing sh
 A nozzle is a fixed shape and the air thins all the way up, so an engine can be ideally expanded at one altitude only. In the figure below you can set the expansion ratio and the altitude and watch what happens to $C_F$ and to the plume.
 
 ::widget{name="expansion-altitude"}
+
+```problem
+id: two-bells
+level: 3
+params:
+  pc: {range: [105, 150], step: 5}
+  M1: {range: [3.4, 3.6], step: 0.1}
+  M2: {range: [3.9, 4.1], step: 0.1}
+  Dt: {range: [0.22, 0.3], step: 0.01}
+derived:
+  x1: 1 + 0.1 * M1^2
+  x2: 1 + 0.1 * M2^2
+  a1: (x1 / 1.1)^5.5 / M1
+  a2: (x2 / 1.1)^5.5 / M2
+  G: 0.64853
+  c1: round(G * sqrt(12 * (1 - 1 / x1)) + a1 / x1^6, 3)
+  c2: round(G * sqrt(12 * (1 - 1 / x2)) + a2 / x2^6, 3)
+  e1: round(a1, 1)
+  e2: round(a2, 1)
+  pek: 100 * pc / x2^6
+  dc: c2 - c1
+  de: e2 - e1
+  pkPa: 100 * pc * dc / de
+  h: 5.5 * ln(101.3 / pkPa) / ln(2)
+  At: pi * Dt^2 / 4
+  under: 101.3 - pkPa
+  loss: under * de * At
+require: pek > 36
+prompt: |
+  A first stage can have either of two bells on the same chamber. The longer one gives more thrust in vacuum and less on the ground, so somewhere on the way up it catches the shorter one. Write $C_1$ and $C_2$ for the two vacuum thrust coefficients, and $\varepsilon_1$ and $\varepsilon_2$ for the two expansion ratios.
+steps:
+  - ask: |
+      At what outside pressure do the two bells give the same thrust? Find it in terms of the chamber pressure, the two thrust coefficients and the two expansion ratios.
+    lhs: p_a
+    answer: pc * (C2 - C1) / (e2 - e1)
+    vars: {pc: [80, 200], C1: [1.6, 1.8], C2: [1.81, 1.99], e1: [10, 20], e2: [25, 60]}
+    symbols: {pc: p_c, C1: C_1, C2: C_2, e1: \varepsilon_1, e2: \varepsilon_2}
+    catch:
+      - {answer: (C2 - C1) / (e2 - e1), say: "That has no units. It's the outside pressure as a fraction of something."}
+      - {answer: pc * (e2 - e1) / (C2 - C1), say: "That comes out far above the chamber pressure. Which way up should it be?"}
+    hints:
+      - Outside pressure $p_a$ takes $(p_a/p_c)\,\varepsilon$ off a nozzle's vacuum thrust coefficient.
+      - Same chamber and same throat, so equal thrust means equal $C_F$.
+    solution: |
+      The chamber and the throat are the same, so equal thrust means equal $C_F$, and each $C_F$ is its vacuum value less $(p_a/p_c)\,\varepsilon$:
+
+      $$C_1 - \frac{p_a}{p_c}\,\varepsilon_1 = C_2 - \frac{p_a}{p_c}\,\varepsilon_2$$
+
+      Collect the pressure terms on one side and solve:
+
+      $$p_a = p_c\,\frac{C_2 - C_1}{\varepsilon_2 - \varepsilon_1}$$
+  - ask: |
+      The chamber runs at ${{pc}}\,\text{bar}$. The short bell has $\varepsilon_1 = {{e1}}$ and $C_1 = {{c1}}$, and the long one $\varepsilon_2 = {{e2}}$ and $C_2 = {{c2}}$. The air is at $101.3\,\text{kPa}$ on the ground, and its pressure halves with every $5.5\,\text{km}$ of climb. At what altitude does the long bell draw level?
+    answer: h
+    unit: km
+    abs: 0.35
+    hints:
+      - Find the pressure first, in kilopascals.
+      - How many halvings is it from $101.3\,\text{kPa}$ down to that?
+    solution: |
+      The pressure first, with $p_c = {{pc}} \times 100\,\text{kPa}$:
+
+      $$p_a = {{pc}} \times 100 \times \frac{ {{c2}} - {{c1}} }{ {{e2}} - {{e1}} } \approx {{pkPa}}\,\text{kPa}$$
+
+      The number of halvings from the ground is $\log_2(101.3/{{pkPa}})$, at $5.5\,\text{km}$ each:
+
+      $$h = 5.5 \times \frac{\ln(101.3/{{pkPa}})}{\ln 2} \approx {{h:3}}\,\text{km}$$
+  - ask: |
+      The throat is ${{Dt:.2f}}\,\text{m}$ across, and with either bell the flow stays attached on the ground. How much thrust does the long bell cost at liftoff?
+    answer: loss
+    unit: kN
+    tolerance: 0.04
+    hints:
+      - Work out the difference between the two values of $C_F$ at $101.3\,\text{kPa}$. The thrust is $C_F\,p_c A_t$.
+    solution: |
+      Take the difference in $C_F$ on the ground and multiply it by $p_c A_t$. The chamber pressure cancels out of the ambient term, and what's left is
+
+      $$\Delta F = \left[101.3 \times ({{e2}} - {{e1}}) - {{pc}} \times 100 \times ({{c2}} - {{c1}})\right] A_t$$
+
+      With $A_t = \pi \times {{Dt:.2f}}^2/4 = {{At:4}}\,\text{m}^2$ that's about ${{loss:3}}\,\text{kN}$ for each engine.
+
+      So the long bell loses a little for the first ${{h:2}}\,\text{km}$, which a rocket gets through in its first minute or so, and gains for the rest of the burn. That makes it look like an easy choice. But liftoff is where a rocket has the least thrust to spare, and the longer bell is also heavier and closer to separating.
+```
 
 ## Flow separation and the size of nozzles
 
@@ -371,6 +625,140 @@ solution: |
   A Merlin 1D's exit pressure is about 0.66 bar, so just after liftoff, in 1 bar of air, the engine is overexpanded. The surrounding air pushes the jet inward. The jet overshoots, re-expands and gets squeezed again, and the result is a train of shocks that heat the gas until it glows. Those are the shock diamonds. As the rocket climbs the air thins, and where the ambient pressure has fallen to 0.66 bar (roughly 3 to 4 km up) the nozzle is ideally expanded. Above that the exit pressure is higher than the ambient pressure, and two minutes into the flight it's far higher. The jet is underexpanded, and it goes on expanding outside the nozzle into a wide plume.
 
   Overexpansion has a limit, though. Once $p_e$ falls below roughly 25 to 40% of $p_a$, the flow separates from the wall. The Merlin Vacuum's bell ($\varepsilon \approx 165$) takes the exit pressure down to a few kilopascals, a small fraction of sea-level pressure and far past that limit, so at liftoff its flow would separate. The separation would be unsteady and asymmetric, with side loads that could destroy the nozzle. On the second stage there's next to no ambient pressure, so the nozzle is never overexpanded, and the larger expansion simply turns more of the gas's enthalpy into speed.
+```
+
+```problem
+id: lightest-hover
+level: 3
+params:
+  pc: {range: [90, 115], step: 5}
+  Me: {range: [3.4, 3.6], step: 0.05}
+  Dt: {range: [0.22, 0.28], step: 0.01}
+  k: {choice: [0.25, 0.3, 0.35]}
+derived:
+  tr: 1 + 0.1 * Me^2
+  pr: tr ^ 6
+  ar: (tr / 1.1)^5.5 / Me
+  De: round(Dt * sqrt(ar), 2)
+  Ae: pi * De^2 / 4
+  cf: 0.64853 * sqrt(12 * (1 - 1 / tr)) + ar / pr
+  Fv: round(0.97 * cf * pc * 100 * pi * Dt^2 / 4)
+  pe: 100 * pc / pr
+  pmin: k * 101.3
+  f: pmin / pe
+  fpc: 100 * f
+  Fvt: f * Fv
+  back: 101.3 * Ae
+  F: Fvt - back
+  m: F / g0
+prompt: |
+  You'd like to hover a returning booster stage a few meters above the ground at sea level, on one engine, with the thrust just holding up the weight. The stage is nearly empty and light, so the engine has to be throttled a long way down. Its data sheet, at full throttle, says:
+
+  | | |
+  |:--|:--:|
+  | Vacuum thrust | ${{Fv}}\,\text{kN}$ |
+  | Vacuum $I_{sp}$ | $311\,\text{s}$ |
+  | Chamber pressure | ${{pc}}\,\text{bar}$ |
+  | Exit diameter | ${{De:.2f}}\,\text{m}$ |
+  | Exit Mach number ($\gamma = 1.2$) | ${{Me}}$ |
+
+  Tests on this nozzle show that the flow comes off the wall when the exit pressure drops below ${{k}}$ of the pressure outside, which is $101.3\,\text{kPa}$. What's the lightest the stage can be, in metric tons, and still hover with the flow attached?
+answer: m
+unit: t
+tolerance: 0.03
+hints:
+  - Throttling lowers the chamber pressure. What happens to the exit Mach number, and so to the exit pressure?
+  - How far down can the chamber pressure go before the exit pressure hits the limit?
+  - "The vacuum thrust goes down in step with the chamber pressure. The air's push on the exit doesn't change at all: $F = F_\\text{vac} - p_a A_e$."
+solution: |
+  Two things have to be satisfied at once. To hover, the thrust must come down to the weight, and to keep the flow on the wall it mustn't come down too far. So find the lowest thrust the nozzle allows, and that's the lightest weight.
+
+  At full throttle the exit pressure follows from the chamber pressure and the exit Mach number:
+
+  $$p_e = \frac{ {{pc}} \times 100}{(1 + 0.1 \times {{Me}}^2)^6} \approx {{pe:4}}\,\text{kPa}$$
+
+  The exit Mach number belongs to the shape of the nozzle, so as the chamber pressure drops the exit pressure drops in step. It may go down to ${{k}} \times 101.3 = {{pmin:4}}\,\text{kPa}$, which is ${{fpc:3}}\,\%$ of full throttle.
+
+  The vacuum thrust goes with the chamber pressure too, but the air's push on the exit area, $\pi \times {{De:.2f}}^2/4 = {{Ae:3}}\,\text{m}^2$, stays what it was:
+
+  $$F = {{f:4}} \times {{Fv}} - 101.3 \times {{Ae:4}} \approx {{F:4}}\,\text{kN}$$
+
+  Divide by $g_0$ and that holds up ${{m:3}}\,\text{t}$. For comparison, a Falcon 9 first stage comes home at around 28 t. A stage lighter than the answer can't hover on this engine at all. It has to arrive with some speed and time its braking so that it stops just as it touches the ground.
+```
+
+```problem
+id: bigger-bell-or-not
+level: 3
+params:
+  cs: {range: [2240, 2320], step: 10}
+  c1: {range: [1.88, 1.92], step: 0.01}
+  up: {choice: [0.02, 0.025, 0.03, 0.035, 0.04]}
+  x: {range: [30, 120], step: 10}
+  mf: {range: [1400, 3000], step: 100}
+  r: {range: [3, 5], step: 0.5}
+derived:
+  c2: c1 + up
+  mp: round(mf * (r - 1), -2)
+  m0: mf + mp
+  v1: cs * c1
+  v2: cs * c2
+  m0b: m0 + x
+  mfb: mf + x
+  dv1: v1 * ln(m0 / mf)
+  dv2: v2 * ln(m0b / mfb)
+  diff: dv2 - dv1
+require: [abs(diff) > 20]
+prompt: |
+  A small hydrogen upper stage weighs ${{m0}}\,\text{kg}$ when its engine lights in space, payload included, and it burns ${{mp}}\,\text{kg}$ of propellant. On the test stand its chamber has shown $c^* = {{cs}}\,\text{m/s}$.
+
+  Two bells are on offer. The short one has $\varepsilon = 85$ and a vacuum thrust coefficient of ${{c1:.3f}}$, and that's the one in the weight above. The long one has $\varepsilon = 200$ and a thrust coefficient of ${{c2:.3f}}$, and it weighs ${{x}}\,\text{kg}$ more. The propellant load stays the same.
+
+  Would you fit the long bell? Answer with the $\Delta v$ the stage gains by it, negative if it's better off without. (It's a small difference between two big numbers, so carry five figures.)
+answer: diff
+unit: m/s
+abs: 6
+hints:
+  - What does each bell do to the exhaust velocity?
+  - "The extra mass rides along for the whole burn, so it's in the mass at both ends. [The rocket equation](lesson:rocket-equation) takes it from there."
+solution: |
+  The bell does two things. It makes the exhaust faster and it makes the stage heavier, and those pull the $\Delta v$ in opposite directions, so the rocket equation has to settle it.
+
+  The exhaust velocity is $v_e = c^*C_F$. That's ${{cs}} \times {{c1:.3f}} = {{v1:5}}\,\text{m/s}$ with the short bell and ${{cs}} \times {{c2:.3f}} = {{v2:5}}\,\text{m/s}$ with the long one.
+
+  With the short bell the stage burns down from ${{m0}}$ to ${{mf}}\,\text{kg}$:
+
+  $$\Delta v = {{v1:5}} \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dv1:5}}\,\text{m/s}$$
+
+  With the long one there are ${{x}}\,\text{kg}$ more at both ends:
+
+  $$\Delta v = {{v2:5}} \times \ln\frac{ {{m0b}} }{ {{mfb}} } \approx {{dv2:5}}\,\text{m/s}$$
+
+  The long bell changes the $\Delta v$ by about ${{diff:3}}\,\text{m/s}$. In vacuum a bigger bell always gives a faster exhaust, so what stops it from growing is its weight, and that counts for most on a small stage. The room it takes up inside the rocket on the way there isn't in this sum, and it might decide the matter.
+```
+
+```problem
+id: test-the-vacuum-engine
+type: self
+level: 3
+prompt: |
+  A new engine for an upper stage has a chamber at $97\,\text{bar}$, gas with $\gamma = 1.2$, a throat of $0.053\,\text{m}^2$ and a bell with $\varepsilon = 165$. In vacuum the gas leaves it at Mach 5.26, and the calculated thrust is about $1{,}020\,\text{kN}$. It has to be tested before it flies, and the only stand you have is outdoors, at sea level.
+
+  A colleague suggests: "Bolt the whole engine down, run it, and add $p_a A_e$ to whatever thrust we read. That's all the thrust equation says the air does."
+
+  Write your reply. Say, with numbers, what would happen and why the correction can't be trusted, and then say how you'd get at the vacuum specific impulse with the stand you have.
+rubric:
+  - The exit pressure would be about 3 kPa, a few percent of the air's pressure and far below the 25 to 40% at which the flow separates, so it would come off the wall with violent side loads
+  - "The correction $p_a A_e$ is nearly 900 kN, almost the whole thrust, and it assumes a nozzle that flows full, which this one wouldn't"
+  - Run the engine without the big bell, or with a short one that flows full at sea level, and measure $c^*$ from chamber pressure, throat area and flow
+  - Combine the measured $c^*$ with the calculated vacuum $C_F$ of the full bell (less a few percent), and say that the bell itself still hasn't been tested
+solution: |
+  Please don't. At Mach 5.26 the pressure has fallen by a factor of $(1 + 0.1 \times 5.26^2)^6 \approx 2{,}860$, so the gas would reach the exit at about $3.4\,\text{kPa}$. The air is at 101. Flow comes off the wall somewhere around 25 to 40% of the outside pressure, and we'd be at 3%. It would separate deep inside the bell, unevenly, and the side loads could wreck the nozzle.
+
+  The correction wouldn't work even if the bell survived. The exit area is $165 \times 0.053 \approx 8.7\,\text{m}^2$, so $p_a A_e$ is about $890\,\text{kN}$, nearly the whole thrust of the engine. And $F = F_\text{vac} - p_a A_e$ is only true for a nozzle that flows full. With the flow separated, the air is inside the bell as well as outside it.
+
+  What we can do is split the engine in two. Everything upstream of the throat works the same with or without the big bell, because the throat is choked. So I'd take the bell off, fit a short one with $\varepsilon$ of 16 or so that flows full on the ground, and measure $p_c$, $A_t$ and $\dot m$. That gives a real $c^*$, and whether the combustion is steady, which is most of what can go wrong. The thrust with the short bell checks our way of calculating $C_F$.
+
+  Then multiply the measured $c^*$ by the calculated vacuum $C_F$ of the long bell, about 1.98, less the few percent that real nozzles lose, and divide by $g_0$. I'd write in the report that the long bell itself hasn't been tested. For that we'd need a stand with a vacuum chamber around the nozzle, or the first flight.
 ```
 
 :::recap

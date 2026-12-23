@@ -2,19 +2,25 @@
 id: inertial-navigation
 title: Inertial Navigation
 summary: How a vehicle keeps track of where it is by integrating its gyros and accelerometers, with nothing from outside, and why the error in that estimate always grows.
-minutes: 38
+minutes: 105
 prereqs:
   - angular-velocity-kinematics
   - kalman-filter
 exercises:
-  - angular-velocity-kinematics
   - kalman-filter
-  - sensors
 objectives:
-  - Write the strapdown navigation equations and say what an accelerometer actually measures
+  - Use the strapdown navigation equations to turn sensor readings into a position, and say what an accelerometer actually measures
   - Predict position error growth from accelerometer bias, gyro bias and initial tilt
   - Compare IMU grades by the errors they produce
   - Explain how GPS and star-tracker updates bound inertial drift, and what limits initial alignment
+practice:
+  - one-pass
+  - grade-for-requirement
+  - bench-drift
+  - first-fix-after-the-gap
+  - leveled-then-launched
+  - a-pad-in-the-north
+  - the-better-accelerometer
 terms:
   - inertial-navigation-system
   - dead-reckoning
@@ -85,7 +91,7 @@ Now we can put the navigation together ourselves. What we want is the position $
 
 The accelerometers are the ones that lead to position, but their readings come to us along axes that turn with the vehicle. A push of $2g$ along the nose means one thing when the nose points up and something quite different when it points sideways. So before the accelerometers are any use we need to know which way the vehicle is pointing, and the gyros tell us that if we integrate them, through the [[quaternion-kinematics|quaternion kinematics]] of the attitude lesson. Knowing the attitude, we rotate the accelerometer reading into a frame that doesn't turn and add back the gravity the accelerometer couldn't see, and that's the true acceleration. Integrate it once for velocity and again for position.
 
-Written in an inertial frame, those three steps are the strapdown navigation equations:
+Written in an inertial frame, those three steps are all there is to strapdown navigation:
 
 $$
 \begin{aligned}
@@ -97,9 +103,52 @@ $$
 
 Here $\mathbf{C}(q)$ is the rotation matrix built from the attitude quaternion $q$, the one that takes a vector from body axes into the inertial frame (the $R$ of [the attitude lessons](lesson:rotations-3d); $R$ is the Earth's radius in this lesson), and $\mathbf{g}(\mathbf{r})$ is the gravity model, evaluated at the computed position. The first line needs nothing but the gyros. The second needs the first, to rotate the reading, and the third, to know where to evaluate gravity. A real INS goes through all three, hundreds of times a second. If it navigates in a frame fixed to the rotating Earth, as many do, Coriolis and centrifugal terms join the second line, but the structure is the same.
 
-Now read the chain backward, from the position to the sensors, and you can see where the trouble is going to come from. Position is the integral of velocity, and velocity is the integral of acceleration, so an accelerometer error passes through two integrators on its way to the position. But the acceleration also depends on the attitude, which is itself the integral of the gyro rates, so a gyro error passes through three. Every integrator takes a steady error and hands on one that grows. The drawing lays out the chain and writes under each signal what a constant error in each sensor has turned into by then, and the next section derives those expressions.
+Now read the chain backward, from the position to the sensors, and you can see where the trouble is going to come from. Position is the integral of velocity, and velocity is the integral of acceleration, so an accelerometer error passes through two integrators on its way to the position. But the acceleration also depends on the attitude, which is itself the integral of the gyro rates, so a gyro error passes through three. Every integrator takes a steady error and hands on one that grows. How fast it grows is the next thing to find out.
 
-::figure[The strapdown chain. The gyros are integrated once for attitude, the accelerometer reading is rotated into a fixed frame and gravity is added, and the result is integrated twice. In color, under each signal: what a constant gyro bias and a constant accelerometer bias have grown into by that stage.]{src="figures/inertial-navigation-chain.svg" alt="A block diagram. Gyro rates pass through an integrator to give attitude. The attitude rotates the accelerometer reading into a fixed frame, a gravity model is added at a summing junction to give acceleration, and two integrators in a row give velocity and then position. Beneath each signal, in color, the error from a gyro bias epsilon and an accelerometer bias b: epsilon, then a tilt epsilon t, then b plus g epsilon t, then b t plus one half g epsilon t squared, then one half b t squared plus one sixth g epsilon t cubed."}
+```problem
+id: one-pass
+level: 2
+params:
+  th: {range: [30, 60], step: 5}
+  fn: {range: [14, 24], step: 1}
+  fc: {range: [0.5, 1.5], step: 0.1}
+  w: {range: [300, 700], step: 50}
+  T: {choice: [20, 25, 30, 40]}
+derived:
+  p1: fn * sind(th)
+  p2: fc * cosd(th)
+  fv: p1 + p2
+  a: fv - 9.51
+  d1: w * T
+  d2: 0.5 * a * T^2
+  dz: d1 + d2
+require: a > 1
+prompt: |
+  This one is half done, and you finish it.
+
+  A stage about 100 km up is climbing under power, and its gyros say the nose is ${{th}}^\circ$ above the horizontal. The accelerometer along the nose reads ${{fn}}\,\text{m/s}^2$. The one across it, whose axis points to the upper side, reads ${{fc}}\,\text{m/s}^2$. Navigation has it climbing at ${{w}}\,\text{m/s}$ at this moment. Take the attitude and both readings as steady, and the Earth as flat. How much altitude does it gain in the next ${{T}}$ seconds? The gravity model gives $9.51\,\text{m/s}^2$ at this height.
+
+  **First,** rotate the readings out of the vehicle's axes. The upward part of what the accelerometers feel is
+
+  $$ {{fn}}\sin {{th}}^\circ + {{fc}}\cos {{th}}^\circ = {{fv:.2f}}\,\text{m/s}^2$$
+
+  **Second,** that number isn't ready to be integrated yet. Do what it needs, and then take it the rest of the way.
+answer: dz
+unit: m
+hints:
+  - Which force on the stage do the accelerometers not feel?
+  - Two integrations are left, and the climb rate you start from goes into the second.
+solution: |
+  The accelerometers don't feel gravity, so the computer has to put it back, and it pulls down:
+
+  $$\dot v = {{fv:.2f}} - 9.51 = {{a:.2f}}\,\text{m/s}^2$$
+
+  Now integrate twice. Once gives the climb rate, ${{w}} + {{a:.2f}}\,t$, and once more gives the height gained:
+
+  $$ {{w}} \times {{T}} + \tfrac12 \times {{a:.2f}} \times {{T}}^2 \approx {{dz:3}}\,\text{m}$$
+
+  A real INS does just this, along three axes and hundreds of times a second, with a fresh attitude each time.
+```
 
 ## How the errors grow
 
@@ -118,7 +167,21 @@ $$\delta x = \tfrac12\,g\,\theta_0\,t^2.$$
 A tilt of a milliradian, which is less than a tenth of a degree, does as much harm as a milli-g of bias.
 
 :::think
-Now make the accelerometer perfect and give the gyro a bias $\varepsilon$, in radians per second. The INS gets its attitude by integrating the gyro. How does the tilt error grow with time, and what position error does it lead to?
+Now make the accelerometer perfect and give the gyro a bias $\varepsilon$, in radians per second. The INS gets its attitude by integrating the gyro. Follow the error all the way down the chain. How far off is the position after a time $t$?
+
+```formula
+lhs: \delta x
+answer: g * eps * t^3 / 6
+vars: [g, eps, t]
+symbols: {eps: \varepsilon}
+catch:
+  - answer: g * eps * t^2 / 2
+    say: That's the velocity error. There's one more integration to do.
+  - answer: g * eps * t^3 / 2
+    say: You've treated the tilt at the end as if it had been there from the start. It grew.
+  - answer: eps * t^3 / 6
+    say: Check the units. What turns a tilt into an acceleration?
+```
 
 ---
 
@@ -131,9 +194,13 @@ $$\delta v = \tfrac12\,g\,\varepsilon\,t^2, \qquad \delta x = \tfrac16\,g\,\vare
 One integration to get the attitude and two more to get the position, three in all, and so the error grows as $t^3$.
 :::
 
+The drawing lays out the whole chain, and writes under each signal what a constant error in each sensor has turned into by then.
+
+::figure[The strapdown chain. The gyros are integrated once for attitude, the accelerometer reading is rotated into a fixed frame and gravity is added, and the result is integrated twice. In color, under each signal: what a constant gyro bias and a constant accelerometer bias have grown into by that stage.]{src="figures/inertial-navigation-chain.svg" alt="A block diagram. Gyro rates pass through an integrator to give attitude. The attitude rotates the accelerometer reading into a fixed frame, a gravity model is added at a summing junction to give acceleration, and two integrators in a row give velocity and then position. Beneath each signal, in color, the error from a gyro bias epsilon and an accelerometer bias b: epsilon, then a tilt epsilon t, then b plus g epsilon t, then b t plus one half g epsilon t squared, then one half b t squared plus one sixth g epsilon t cubed."}
+
 The powers of $t$ simply count the integrators an error passes through on its way to the position: two for an accelerometer error, three for a gyro error. The numbers in front come from the same place. Integrating a constant twice from zero leaves $\tfrac12 t^2$, and three times leaves $\tfrac16 t^3$, where $6 = 3!$. And the units come out right, since $g$ in m/s², times $\varepsilon$ in 1/s, times $t^3$ in s³, is meters.
 
-A cube grows very differently from a square. Early on the gyro's term is small, but every time you double the time it goes up eightfold where the accelerometer's goes up fourfold, so sooner or later it wins. The drawing shows the two side by side for one tactical-grade unit, as a fan of uncertainty around the true track, seen from above. The accelerometer's $t^2$ fan opens first. The gyro's $t^3$ adds almost nothing for the first few minutes, and by ten it has caught up.
+A cube grows very differently from a square. Early on the gyro's term is small, but every time you double the time it goes up eightfold where the accelerometer's goes up fourfold, so sooner or later it wins. The next drawing shows the two side by side for one tactical-grade unit, as a fan of uncertainty around the true track, seen from above. The accelerometer's $t^2$ fan opens first. The gyro's $t^3$ adds almost nothing for the first few minutes, and by ten it has caught up.
 
 ::figure[The uncertainty of an unaided tactical-grade inertial navigator, drawn around the true track as seen from above. The dashed fan is the accelerometer bias alone. The shaded fan adds the gyro bias, whose contribution grows as the cube of time.]{src="figures/inertial-navigation-fan.svg" alt="A straight true track seen from above, starting at a point where the position is known. Around it a shaded fan opens to the right, its half-width drawn to scale: about 80 meters at 2 minutes, 1 kilometer at 6 minutes and 3.5 kilometers at 10 minutes. A dashed inner fan shows the accelerometer bias alone, one half b t squared; the shaded fan adds the gyro term, one sixth g epsilon t cubed, which accounts for half the total by 10 minutes."}
 
@@ -164,8 +231,13 @@ id: gyro-drift-expression
 type: expression
 level: 2
 vars: {g: [9, 10], eps: [1e-7, 1e-5], t: [60, 1200]}
+symbols: {eps: \varepsilon}
+lhs: \delta x
+catch:
+  - {answer: g * eps * t^2 / 2, say: "That's the velocity error. There's one more integration to do."}
+  - {answer: g * eps * t^3 / 2, say: "You've treated the tilt at the end as if it had been there from the start. It grew."}
 prompt: |
-  A level INS starts with a perfect state, but its gyro has a constant bias `eps` (rad/s). Write its position error as a function of the time `t` and gravity `g`.
+  A level INS starts with a perfect state, but its gyro has a constant bias $\varepsilon$, in radians per second. Gravity is $g$. Write its position error after a time $t$.
 answer: g * eps * t^3 / 6
 answerTex: \tfrac16\,g\,\varepsilon\,t^3
 solution: |
@@ -195,11 +267,33 @@ The figure simulates the first three of these, one at a time. Leave GPS aiding o
 
 I've been treating the growth laws as if they held forever, and they don't. Three things change them.
 
-The first is that the Earth is round. The INS works out which way is down from where it thinks it is, so a wrong position means a wrong idea of down. Say it believes it's $\delta x$ north of where it really is. Over a distance $\delta x$ on a sphere of radius $R$ the vertical turns through an angle $\delta x/R$, so the computer's level is tipped by that much, and a tilt, we found, acts as an acceleration error of $g$ times the angle. Follow the geometry through and that acceleration points back toward the truth, so the position error drives an acceleration that pulls it back:
+The first is that the Earth is round. The INS works out which way is down from where it thinks it is, so a wrong position means a wrong idea of down. Say it believes it's $\delta x$ north of where it really is. On a sphere of radius $R$ that makes it wrong about the vertical as well, and we've just found out what a mistake about the vertical does. The direction takes some careful drawing, so I'll give you that: the acceleration it leads to points back toward the truth.
+
+:::think
+So a position error drives an acceleration error. How big is it, and what's its sign?
+
+```formula
+lhs: \delta\ddot x
+answer: -g * dx / R
+vars: [g, dx, R]
+symbols: {dx: \delta x}
+catch:
+  - answer: g * dx / R
+    say: That's the size. Which way does it push, if it points back toward the truth?
+  - answer: -dx / R
+    say: That's the angle the vertical is wrong by. What acceleration goes with it?
+  - answer: -g * dx
+    say: Check the units. By what angle does the vertical turn when you move that far over a sphere?
+```
+
+---
+
+Over a distance $\delta x$ on a sphere of radius $R$ the vertical turns through an angle $\delta x/R$, so the computer's level is tipped by that much. A tilt acts as an acceleration error of $g$ times the angle, and this one points back toward the truth, against $\delta x$:
 
 $$\delta\ddot x = -\frac{g}{R}\,\delta x$$
+:::
 
-That's the equation of a pendulum, one as long as the Earth's radius, and its period, $2\pi\sqrt{R/g}$, comes to 84 minutes. It's called the **Schuler period**, and the growth laws hold only for times much shorter than that. Over longer times the feedback bends the curves over. The error from an accelerometer bias or an initial tilt swings back and forth instead of growing, and a gyro bias leaves a swing riding on an error that still grows, though only in proportion to time.
+An error that's pulled back in proportion to its size swings like a pendulum. Compare $\delta\ddot x = -(g/R)\,\delta x$ with the pendulum's own equation, and this is a pendulum as long as the Earth's radius. Its period, $2\pi\sqrt{R/g}$, comes to 84 minutes. It's called the **Schuler period**, and the growth laws hold only for times much shorter than that. Over longer times the feedback bends the curves over. The error from an accelerometer bias or an initial tilt swings back and forth instead of growing, and a gyro bias leaves a swing riding on an error that still grows, though only in proportion to time.
 
 The vertical channel gets no such help, and it's unstable. If the INS thinks it's higher than it is, its gravity model hands it a slightly weaker $g$, so it adds back too little, believes it's accelerating upward, and climbs further in its own estimate. That's why an INS that has to run for long also takes its altitude from something else: a barometer, a radar or GPS.
 
@@ -328,6 +422,79 @@ solution: |
   Now compare with the grade table and pick the cheapest grade whose gyros are at least this good. A limit above about $1\,°/\text{h}$ can be met by a good tactical unit, since that grade runs from $1$ to $10\,°/\text{h}$. Between about $0.01$ and $1\,°/\text{h}$ no tactical unit is good enough, and it takes navigation grade, around $0.01\,°/\text{h}$. Below about $0.01\,°/\text{h}$ it takes one of the best navigation units or a strategic one. And because the error grows as $t^3$, halving the time without a fix relaxes the gyro requirement eightfold. That's the strongest argument there is for getting outside fixes often.
 ```
 
+```problem
+id: bench-drift
+level: 3
+cases:
+  - {bm: 2.2, em: 0.8, verdict: "So the gyro keeps its promise and the accelerometer doesn't."}
+  - {bm: 0.8, em: 2.4, verdict: "So the accelerometer keeps its promise and the gyro doesn't."}
+params:
+  kb: {range: [0.85, 1.15], step: 0.05}
+  ke: {range: [0.85, 1.15], step: 0.05}
+  t1: {choice: [4, 5, 6]}
+derived:
+  t2: 2 * t1
+  ts: 60 * t1
+  tl: 60 * t2
+  acc: 0.5 * bm * kb * 0.00981 * ts^2
+  gyr: 9.81 * rad(em * ke) / 3600 * ts^3 / 6
+  x1: round(acc + gyr)
+  x2: round(4 * acc + 8 * gyr)
+  four: 4 * x1
+  diff: x2 - four
+  G: diff / 4
+  A: x1 - G
+  eps: 6 * G / (9.81 * ts^3)
+  eph: deg(eps) * 3600
+  bmg: 2 * A / ts^2 / 0.00981
+prompt: |
+  You're checking an inertial unit before paying for it. The data sheet promises a gyro bias of at most $1\,°/\text{h}$ and an accelerometer bias of at most $1\,\text{mg}$.
+
+  The unit sits still on a bench that has been leveled with an optical instrument, and it's been told which way is level and how the Earth turns. It navigates on its own from there. After ${{t1}}$ minutes it believes it has moved ${{x1}}\,\text{m}$ along one horizontal axis, and after ${{t2}}$ minutes ${{x2}}\,\text{m}$, in the same direction.
+
+  What is its gyro bias, in °/h? Take both biases as constant and the Earth as flat, with $g = 9.81\,\text{m/s}^2$.
+answer: eph
+unit: °/h
+tolerance: 0.03
+hints:
+  - Two sensors may be at fault, and you have two readings. How does each one's share change when the time doubles?
+  - The accelerometer's share goes up fourfold and the gyro's eightfold.
+solution: |
+  Neither reading says by itself which sensor is to blame. But the two errors grow at different rates, and the second reading was taken at twice the time of the first. Call the accelerometer's share of the first reading $A$ and the gyro's $G$. Doubling the time multiplies a $t^2$ error by 4 and a $t^3$ error by 8:
+
+  $$A + G = {{x1}}, \qquad 4A + 8G = {{x2}}$$
+
+  Take four times the first from the second, and the accelerometer is gone: $4G = {{x2}} - {{four}} = {{diff}}\,\text{m}$, so $G = {{G}}\,\text{m}$. That's the gyro's $\tfrac16\,g\,\varepsilon\,t^3$ at $t = {{ts}}\,\text{s}$, and
+
+  $$\varepsilon = \frac{6 \times {{G}}}{9.81 \times {{ts}}^3} \approx {{eps:3}}\,\text{rad/s} \approx {{eph:3}}\,°/\text{h}$$
+
+  The rest of the first reading, ${{A}}\,\text{m}$, is the accelerometer's $\tfrac12\,b\,t^2$, which makes $b$ about ${{bmg:2}}\,\text{mg}$. {{verdict}}
+
+  On the real, round Earth the pull back toward the truth takes a few percent off the second reading. The gyro's share comes from subtracting one big number from another, so it's thrown off by more than that, and a real test fits the whole curve, Schuler swing and all.
+```
+
+```problem
+id: the-better-accelerometer
+type: self
+level: 2
+prompt: |
+  The tactical unit in the worked example had biases of $1\,\text{mg}$ and $1\,°/\text{h}$, and after ten minutes on its own it was about $3.5\,\text{km}$ off.
+
+  A colleague writes: "The same maker sells a version with an accelerometer ten times as good. It costs twice as much, but it takes us from 3.5 km down to 350 m, so let's buy it."
+
+  Write the reply. Say, with a number, what the better accelerometer would really give after ten minutes. Work out what it would give after five. Then say when you'd buy it, and what you'd do for the ten-minute flight instead.
+rubric:
+  - The gyro's 1.7 km stays, so ten minutes ends about 1.9 km off, a little over half the old error
+  - After five minutes the error falls from about 660 m to about 260 m, because the gyro hasn't had time to catch up, so the purchase makes more sense for short flights or short gaps
+  - For ten minutes it takes a better gyro as well (a better gyro alone leaves the accelerometer's 1.8 km), or fixes from outside such as GPS
+solution: |
+  Only half of the 3.5 km comes from the accelerometer. After ten minutes its share would drop from $1{,}770$ to $177\,\text{m}$, but the gyro's $1{,}710\,\text{m}$ would still be there, so we'd be about $1.9\,\text{km}$ off and not $350\,\text{m}$.
+
+  It does better on a shorter flight. At five minutes the accelerometer's share is a quarter of what it is at ten, and the gyro's is an eighth. That's $443 + 214 \approx 660\,\text{m}$ with the unit we have and $44 + 214 \approx 260\,\text{m}$ with the new one. If five minutes were our longest stretch alone, I'd think about buying it.
+
+  For ten minutes I wouldn't. A ten times better gyro wouldn't do it alone either, because then the accelerometer's $1.8\,\text{km}$ would be what's left. Both have to improve together, which means a higher grade of unit and a much higher price. I'd put the money into a GPS receiver first. A fix every second keeps the error to meters, and the unit we have only needs to cover the gaps.
+```
+
 ## Bounding the drift
 
 No IMU, then, is good enough on its own for long. The way out is to pair it with a sensor whose errors don't grow: GPS for position and velocity, a [[star-tracker]] for attitude, a radar altimeter near the ground.
@@ -372,6 +539,61 @@ solution: |
   The INS never stops integrating, so navigation carries on straight through a GPS outage. What matters is where its error starts from. For the GPS-aided INS it starts from a few meters, the accuracy of the last fixes, and not from the alignment on the launch pad, and it only grows from there for as long as the gap lasts. Better still, all the while GPS was available the Kalman filter was using the stream of innovations to estimate the accelerometer and gyro biases, and it has been subtracting them ever since. So the *residual* biases, the ones that drive the $t^2$ and $t^3$ growth during the gap, are much smaller than the raw ones. Neither sensor manages this alone. GPS by itself has nothing to say during the gap, and an INS that never had GPS has been drifting since liftoff.
 ```
 
+```problem
+id: first-fix-after-the-gap
+level: 3
+cases:
+  - {z: 1.5, ok: 1}
+  - {z: 2.2, ok: 1}
+  - {z: 2.6, ok: 1}
+  - {z: 3.8, ok: 0}
+  - {z: 4.6, ok: 0}
+params:
+  T: {range: [50, 70], step: 5}
+  bm: {range: [0.4, 1], step: 0.1}
+  s0: {choice: [2, 3]}
+  sr: {choice: [4, 5]}
+derived:
+  b: bm * 0.00981
+  sd: 0.5 * b * T^2
+  P: s0^2 + sd^2
+  R: sr^2
+  S: P + R
+  rs: sqrt(S)
+  gate: 3 * rs
+  y: round(z * rs)
+  K: P / S
+  full: K * y
+  move: ok * full
+require: [abs(y - gate) > 1.5]
+prompt: |
+  A booster on its way down has just had its first GPS fix in ${{T}}$ seconds. The fix puts it ${{y}}\,\text{m}$ north of where the INS says it is.
+
+  When the signal went, the filter knew the position to ${{s0}}\,\text{m}$ and the velocity as good as perfectly. It had been taking the accelerometer's bias out, but the part that's left is uncertain by ${{bm}}\,\text{mg}$. The new fix is good to ${{sr}}\,\text{m}$. All of these are standard deviations along the north axis, they're independent, and nothing else matters over so short a gap. Take $g = 9.81\,\text{m/s}^2$.
+
+  The software throws a fix out, and changes nothing, if it misses the filter's prediction by more than three times the standard deviation expected for such a miss. How many meters north does the filter move its position? (Answer 0 if it throws the fix out.)
+answer: move
+unit: m
+abs: 0.5
+hints:
+  - Before you can weigh the fix against the INS, you need to know how far the INS may have drifted.
+  - "[The Kalman filter lesson](lesson:kalman-filter) has both parts of this. The difference between fix and prediction has a variance of $P + R$, and the gain is $P/(P + R)$."
+solution: |
+  The filter has two opinions about where the booster is, and it has to know how good each one is. The fix is good to ${{sr}}\,\text{m}$. The INS was good to ${{s0}}\,\text{m}$ at the start of the gap, and since then an unknown bias of about ${{bm}}\,\text{mg}$ has been integrated twice:
+
+  $$\tfrac12\,b\,t^2 = 0.5 \times {{b}} \times {{T}}^2 \approx {{sd:3}}\,\text{m}$$
+
+  Independent errors add as variances, so the prediction has $P = {{s0}}^2 + {{sd:3}}^2 \approx {{P:3}}\,\text{m}^2$. The fix has $R = {{sr}}^2 = {{R}}\,\text{m}^2$.
+
+  Should the fix be believed at all? [The difference between the two](lesson:kalman-filter) has a variance of $P + R \approx {{S:3}}\,\text{m}^2$, a standard deviation of ${{rs:3}}\,\text{m}$, so anything up to ${{gate:3}}\,\text{m}$ passes. This one is ${{y}}\,\text{m}$. If that's over the limit the fix goes out and the answer is 0.
+
+  If it passes, the filter moves by the gain times the difference:
+
+  $$K = \frac{P}{P + R} \approx {{K:3}}, \qquad K\,y \approx {{K:3}} \times {{y}} \approx {{full:3}}\,\text{m}$$
+
+  So here the position moves by ${{move:3}}\,\text{m}$. Judge the fix by its own ${{sr}}\,\text{m}$ alone and you'd throw out good ones, just when the INS needs them most.
+```
+
 ## Initial alignment
 
 All of this assumed the INS started out knowing which way it was pointing. On the launch pad it finds that out for itself, with the same accelerometers and gyros, each measuring something the Earth provides, and the process is called [[initial-alignment|initial alignment]].
@@ -388,11 +610,33 @@ Tilted by $\theta$, the accelerometer reads the true horizontal component plus i
 
 Finding north is called gyrocompassing, and it's the gyros' job. The Earth turns at $\omega_E = 15.04\,°/\text{h}$, and the box, sitting on the pad, turns with it. At latitude $\phi$ the part of that rotation lying in the horizontal plane is $\omega_E\cos\phi$, and it points north. A gyro whose axis is meant to point east, but is turned an angle $\psi$ away from east, picks up a piece of that, $\omega_E\cos\phi\,\sin\psi \approx \omega_E\cos\phi\,\psi$. The alignment declares east to be wherever that reading vanishes, and north is then a right angle away.
 
-A gyro bias trips it up in exactly the way an accelerometer bias tripped up leveling. The reading becomes $\omega_E\cos\phi\,\psi + \varepsilon$, which vanishes at $\psi = -\varepsilon/(\omega_E\cos\phi)$, so the alignment settles on a heading that's off by
+:::think
+Now give that gyro a bias $\varepsilon$. How far off is the heading that the alignment settles on? Its size is enough.
+
+```formula
+lhs: \lvert\psi\rvert
+answer: eps / (wE * cos(phi))
+vars: [eps, wE, phi]
+symbols: {eps: \varepsilon, wE: \omega_E, phi: \phi}
+catch:
+  - answer: eps / wE
+    say: That's right on the equator. How much of the Earth's rotation lies flat at your latitude?
+  - answer: eps / (wE * sin(phi))
+    say: That uses the part of the Earth's rotation that points straight up. The gyro's axis is horizontal.
+  - answer: eps * wE * cos(phi)
+    say: Check the units. An angle should be a rate over a rate.
+```
+
+---
+
+The bias trips it up in exactly the way an accelerometer bias tripped up leveling. The reading becomes $\omega_E\cos\phi\,\psi + \varepsilon$, which vanishes at $\psi = -\varepsilon/(\omega_E\cos\phi)$, so the alignment settles on a heading that's off by
 
 $$\psi \approx \frac{\varepsilon}{\omega_E\cos\phi}$$
 
-because the gyro can't tell its own bias from a piece of the Earth's rotation. Both alignments, then, are limited by the same biases that will make the INS drift later on.
+because the gyro can't tell its own bias from a piece of the Earth's rotation.
+:::
+
+Both alignments, then, are limited by the same biases that will make the INS drift later on.
 
 Put in numbers for Cape Canaveral, at latitude $28.5^\circ$. There $\omega_E\cos\phi = 15.04 \times \cos 28.5^\circ = 13.2\,°/\text{h}$, so a navigation-grade gyro of $0.01\,°/\text{h}$ finds north to about $0.01/13.2 = 7.6\times10^{-4}$ rad, which is $0.04^\circ$. A 50 µg accelerometer finds level to $5\times10^{-5}$ rad, about $0.003^\circ$. And notice the $\cos\phi$. Toward the poles the horizontal part of the Earth's rotation shrinks, and gyrocompassing gets steadily worse.
 
@@ -411,17 +655,123 @@ derived:
   psi: eph / horiz
   psideg: deg(psi)
 prompt: |
-  An INS gyrocompasses on a launch pad at latitude $\phi = {{lat}}^\circ$. Its gyro bias is $\varepsilon = {{eph}}\,°/\text{h}$. Using $\psi \approx \varepsilon/(\omega_E\cos\phi)$ with $\omega_E = 15.04\,°/\text{h}$, what is the best heading accuracy it can achieve, in degrees?
+  An INS gyrocompasses on a launch pad at latitude $\phi = {{lat}}^\circ$. Its gyro bias is $\varepsilon = {{eph}}\,°/\text{h}$, and the Earth turns at $\omega_E = 15.04\,°/\text{h}$. What is the best heading accuracy it can achieve, in degrees?
 answer: psideg
 unit: °
-hint: |
-  Both rates can stay in °/h, because their ratio is a pure number, and that number is the angle in radians.
+hints:
+  - The heading error is $\psi \approx \varepsilon/(\omega_E\cos\phi)$.
+  - |
+    Both rates can stay in °/h, because their ratio is a pure number, and that number is the angle in radians.
 solution: |
   Only the horizontal part of the Earth's rotation helps the gyro find north, and at this latitude it's $\omega_E\cos\phi = 15.04 \times \cos {{lat}}^\circ = {{horiz:4}}\,°/\text{h}$. The heading error is the ratio of the gyro bias to that:
 
   $$\psi \approx \frac{\varepsilon}{\omega_E\cos\phi} = \frac{ {{eph}} }{15.04 \times \cos {{lat}}^\circ} = {{psi:3}}\,\text{rad} \approx {{psideg:3}}^\circ$$
 
   A gyro that can't tell its own bias from that fraction of the Earth's rotation can't find north any better than that. Near the poles $\cos\phi \to 0$, and gyrocompassing fails altogether.
+```
+
+```problem
+id: leveled-then-launched
+level: 3
+params:
+  bm: {range: [0.5, 2], step: 0.1}
+  n: {choice: [1.4, 1.5, 1.6, 2.4, 2.6, 3, 3.5]}
+  T: {range: [50, 90], step: 5}
+derived:
+  b: bm * 0.00981
+  nm: n - 1
+  da: b * nm
+  x1: 0.5 * da * T^2
+  x2: 0.5 * b * T^2
+  gain: x1 - x2
+prompt: |
+  An INS levels itself on the pad, using a horizontal accelerometer with a bias $b$. So it starts the flight with the bias, and also with the small tilt that leveling settles on. The rocket then climbs straight up. Everything else about the INS is perfect. Let's see what its horizontal axis makes of the climb.
+steps:
+  - ask: |
+      In the climb the specific force along the rocket is $f$, where on the pad it was $g$. What horizontal acceleration does the computer believe in, when there really is none?
+    lhs: \delta a
+    answer: b * (1 - f / g)
+    vars: {b: [1, 3], f: [12, 30], g: [8, 10]}
+    catch:
+      - {answer: b, say: "That's the bias. The box is tipped as well, and the climb pushes on it."}
+      - {answer: b * f / g, say: "That's the size of the tilt's share. What about the bias, and which way does each one go?"}
+      - {answer: b * (1 + f / g), say: "On the pad this should come to zero, because that's how leveling chose the tilt."}
+      - {answer: b * (f / g - 1), say: "That's the right size. For the sign, think of the engine stopping, so that the tilt does nothing. What does the accelerometer read then?"}
+    hints:
+      - What tilt did leveling settle on, with its sign?
+      - A tilted accelerometer picks up a piece of whatever specific force there is. On the pad that was $g$.
+    solution: |
+      Leveling stops at the tilt that makes the reading zero, $g\theta + b = 0$, so $\theta = -b/g$. In the climb the same tilt picks up a piece of $f$ instead of $g$, and the bias is still there:
+
+      $$\delta a = f\theta + b = b\left(1 - \frac{f}{g}\right)$$
+
+      On the pad, where $f = g$, the two cancel and the INS sees nothing wrong. They stop canceling at liftoff.
+  - ask: |
+      The bias is ${{bm}}\,\text{mg}$. A sounding rocket climbs straight up for ${{T}}$ seconds with a steady specific force of ${{n}}\,g$. How far off is the horizontal position by then? Give the size, with $g = 9.81\,\text{m/s}^2$.
+    answer: x1
+    unit: m
+    solution: |
+      With $f/g = {{n}}$ the size of the acceleration error is ${{nm:3}}\,b$. The bias is ${{bm}} \times 10^{-3} \times 9.81 = {{b}}\,\text{m/s}^2$, so the error is ${{nm:3}} \times {{b}} \approx {{da}}\,\text{m/s}^2$. It's steady, so integrating twice gives
+
+      $$\tfrac12 \times {{da}} \times {{T}}^2 \approx {{x1:3}}\,\text{m}$$
+  - ask: |
+      Somebody offers to set the level with an optical instrument, which is as good as perfect. The accelerometer keeps its bias. How many meters would that take off the position error at the end of the climb? Make it negative if the error would get bigger.
+    answer: gain
+    unit: m
+    tolerance: 0.05
+    hints:
+      - With no tilt, what's left?
+    solution: |
+      With a perfect level only the bias is left, and it gives $\tfrac12 \times {{b}} \times {{T}}^2 \approx {{x2:3}}\,\text{m}$. So the instrument takes off
+
+      $$ {{x1:3}} - {{x2:3}} \approx {{gain:3}}\,\text{m}$$
+
+      If that's negative, leave the instrument in its box. The two errors have opposite signs, so the tilt pays back part of the bias, or more than all of it, and the balance tips at a specific force of $2g$. Below that the INS does better with the tilt it found for itself.
+```
+
+```problem
+id: a-pad-in-the-north
+level: 3
+cases:
+  - {where: "Andøya in Norway", lat: 69}
+  - {where: "Kodiak in Alaska", lat: 57}
+  - {where: "SaxaVord in Shetland", lat: 61}
+params:
+  psi0: {range: [0.05, 0.12], step: 0.01}
+  v: {range: [7500, 7800], step: 50}
+  lim: {choice: [12, 16, 20, 25]}
+derived:
+  c0: cosd(28.5)
+  c1: cosd(lat)
+  k: c0 / c1
+  psi: psi0 * k
+  side: v * rad(psi)
+  over: max(0, side - lim)
+require: abs(side - lim) > 1.5
+prompt: |
+  A small launcher has flown several times from Cape Canaveral, at latitude $28.5^\circ$. Its INS finds north for itself on the pad, and there it has been getting the heading right to ${{psi0:.2f}}^\circ$. That's as good as its gyros allow.
+
+  The next flight goes from {{where}}, at latitude ${{lat}}^\circ$, with the same INS and no GPS to correct it on the way. At cutoff the stage will be doing ${{v}}\,\text{m/s}$, and the customer accepts up to ${{lim}}\,\text{m/s}$ of that going sideways, out of the planned plane.
+
+  If the heading error is the only error, how many meters per second over the customer's limit could it be? (Answer 0 if it's within the limit.)
+answer: over
+unit: m/s
+abs: 0.5
+hints:
+  - The gyros haven't changed. What has?
+  - What the heading depends on is how much of the Earth's rotation lies in the horizontal plane.
+solution: |
+  The heading error is $\varepsilon/(\omega_E\cos\phi)$. Nobody has told us the gyro bias, but it's the same at both pads, and so is the Earth's rotation. Only the $\cos\phi$ changes, so the error grows by
+
+  $$\frac{\cos 28.5^\circ}{\cos {{lat}}^\circ} \approx {{k}}$$
+
+  and the heading in the north is only good to ${{psi0:.2f}}^\circ \times {{k}} \approx {{psi:3}}^\circ$.
+
+  A launcher that starts with its idea of north turned by that angle flies the whole ascent turned by it, so that fraction of its speed goes sideways:
+
+  $$ {{v}} \times \sin {{psi:3}}^\circ \approx {{side:3}}\,\text{m/s}$$
+
+  Against a limit of ${{lim}}\,\text{m/s}$ that's ${{over:3}}\,\text{m/s}$ too much. Where the answer isn't zero the launcher needs a GPS receiver, or somebody to give it its heading on the pad by optical means.
 ```
 
 :::recap

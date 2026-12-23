@@ -2,7 +2,7 @@
 id: information-entropy
 title: "Information: Bits and Entropy"
 summary: Shannon's measure of information as surprise, and the limit it places on how far data can be compressed.
-minutes: 35
+minutes: 90
 prereqs:
   - probability-noise
 exercises:
@@ -10,8 +10,17 @@ exercises:
 objectives:
   - Define the information content of an event, and the bit
   - Compute the Shannon entropy of a source
-  - State the source-coding limit and explain what redundancy is
-  - Estimate the data rate a telemetry stream needs
+  - Use the source-coding limit to judge a compressor, and explain what redundancy is
+  - Build a Huffman code and find what it saves
+  - Estimate the data rate a telemetry stream needs, and what its noise costs
+practice:
+  - finish-the-valve-code
+  - which-test-first
+  - too-good-compressor
+  - what-the-noise-costs
+  - block-coding
+  - through-the-loud-part
+  - smaller-still
 terms:
   - bit
   - shannon-entropy
@@ -35,7 +44,30 @@ Claude Shannon's idea, in the 1948 paper that started [[information-theory|infor
 
 A second requirement pins the function down. Suppose a coin lands heads and, independently, a die comes up six. Learning both ought to tell you as much as learning one and then the other, so the surprises should add. But the probability of both is the product, $\tfrac12\times\tfrac16 = \tfrac1{12}$. So we need a function that turns products into sums, $f(p_1p_2) = f(p_1) + f(p_2)$, and the only well-behaved function that does that is a logarithm, to some base and with some sign in front.
 
-The game settles the base and the sign. With $N$ equally likely possibilities, each good question halves the list, so it takes $\log_2 N$ questions to get down to one: 8 possibilities take 3, a million take 20. An event of probability $p$ is like one possibility among $1/p$ equally likely ones (a probability of $\tfrac18$ is one chance in 8), so learning that it happened should be worth $\log_2(1/p)$ answers. That's a logarithm, as additivity demanded, and it grows as $p$ shrinks, as a surprise should. Written as $-\log_2 p$, it's the [[self-information]] of the event $x$:
+The game settles the base and the sign. With $N$ equally likely possibilities, each good question halves the list, so it takes $\log_2 N$ questions to get down to one: 8 possibilities take 3, a million take 20. An event of probability $p$ is like one possibility among $1/p$ equally likely ones (a probability of $\tfrac18$ is one chance in 8).
+
+:::think
+So how many good yes-or-no answers is it worth to learn that an event of probability $p$ has happened?
+
+```formula
+lhs: I
+answer: -log2(p)
+vars: [p]
+catch:
+  - answer: log2(p)
+    say: The logarithm of a number below 1 is negative, and you can't learn less than nothing.
+  - answer: 1 / p
+    say: That's how many possibilities there were. How many questions does it take to get down to one of them?
+  - answer: -ln(p)
+    say: That has the right shape. Which base goes with halving the list?
+```
+
+---
+
+The event is one among $1/p$ possibilities, and it takes $\log_2(1/p)$ questions to get down to one of those. That's a logarithm, as additivity demanded, and it grows as $p$ shrinks, as a surprise should. The logarithm of $1/p$ is minus the logarithm of $p$, so it's $-\log_2 p$.
+:::
+
+This is the [[self-information]] of the event, which I'll call $x$:
 
 $$I(x) = -\log_2 p(x) \quad\text{bits}$$
 
@@ -82,9 +114,15 @@ id: bits-to-select
 type: expression
 level: 1
 vars: {N: [2, 1024]}
+lhs: I
 prompt: |
-  One of `N` equally likely possibilities is picked. Write the information, in bits, that you gain on learning which one it was (use `log2`).
+  One of $N$ equally likely possibilities is picked. Write the information, in bits, that you gain on learning which one it was.
 answer: log2(N)
+catch:
+  - answer: ln(N)
+    say: That's the right amount in nats. The question asked for bits.
+  - answer: -log2(N)
+    say: Check the sign. More possibilities means more to learn.
 answerTex: \log_2 N
 solution: |
   Each possibility has probability $p = 1/N$, so the surprise of the one that turned up is $I = -\log_2(1/N) = \log_2 N$. With $N = 2^{20}$ that's 20 bits, the twenty questions of the game.
@@ -94,11 +132,36 @@ solution: |
 
 A data link isn't one event. It's a source that keeps sending symbols, one after another, and before each arrives we don't know which it will be. So the useful question is how much a symbol tells us *on average*.
 
-Say symbol $i$ turns up with probability $p_i$. Each time it does, it brings its surprise, $\log_2(1/p_i)$ bits, and over a long run a fraction $p_i$ of all the symbols are symbol $i$. So the average surprise per symbol is each surprise weighted by how often it happens, all added up. That average, the expected value of the surprise, is the [[shannon-entropy]]:
+Take the smallest source there is, a coin. It lands heads with probability $p$ and tails the rest of the time.
+
+:::think
+Over a long run of tosses, how many bits does each toss tell you, on average?
+
+```formula
+lhs: H
+answer: -p * log2(p) - (1 - p) * log2(1 - p)
+vars: [p]
+catch:
+  - answer: -log2(p) - log2(1 - p)
+    say: That adds up heads and tails as if both came up in every toss. How often does each of them come up?
+  - answer: -(log2(p) + log2(1 - p)) / 2
+    say: That has heads and tails coming up equally often. They don't, unless p is a half.
+  - answer: -log2(p)
+    say: That's what heads is worth. Sometimes it's tails.
+```
+
+---
+
+Heads is worth $\log_2(1/p)$ bits and comes up a fraction $p$ of the time. Tails is worth $\log_2\frac{1}{1-p}$ and comes up the other $1 - p$. So the average is
+
+$$H = p\log_2\frac1p + (1-p)\log_2\frac{1}{1-p}$$
+:::
+
+With more symbols there are more terms, and nothing else changes. Say symbol $i$ turns up with probability $p_i$. Each time it does, it brings its surprise, $\log_2(1/p_i)$ bits, and over a long run a fraction $p_i$ of all the symbols are symbol $i$. So the average surprise per symbol is each surprise weighted by how often it happens, all added up. That average, the expected value of the surprise, is the [[shannon-entropy]]:
 
 $$H = \sum_i p_i\log_2\frac{1}{p_i} = -\sum_i p_i \log_2 p_i \quad\text{bits per symbol}$$
 
-Try it on coins. A fair coin has two outcomes of probability $\tfrac12$, each worth 1 bit, so $H = 1$ bit per toss. A coin that always lands heads has $H = 0$, since there's nothing to learn (the tails term, with $p = 0$, adds nothing, because $p\log_2 p$ goes to zero as $p$ does). In between, a coin that lands heads nine times in ten, $p = 0.9$, has
+Try it on some coins. A fair coin has two outcomes of probability $\tfrac12$, each worth 1 bit, so $H = 1$ bit per toss. A coin that always lands heads has $H = 0$, since there's nothing to learn (the tails term, with $p = 0$, adds nothing, because $p\log_2 p$ goes to zero as $p$ does). In between, a coin that lands heads nine times in ten, $p = 0.9$, has
 
 $$H = -0.9\log_2 0.9 - 0.1\log_2 0.1 = 0.137 + 0.332 = 0.469\ \text{bits}$$
 
@@ -176,6 +239,48 @@ solution: |
   To compare, the most four symbols can carry is $\log_2 4 = 2$ bits, and only when all four are equally likely. The more lopsided the probabilities, the further below 2 the entropy comes out.
 ```
 
+```problem
+id: which-test-first
+level: 2
+params:
+  N: {choice: [16, 20, 24, 32]}
+  b: {choice: [2, 3, 4]}
+  tA: {choice: [20, 25, 30, 40]}
+  tB: {choice: [10, 12, 15, 20, 25]}
+derived:
+  a: N / 2
+  pB: b / N
+  qB: 1 - pB
+  h: -pB * log2(pB) - qB * log2(qB)
+  rA: 60 / tA
+  rB: h * 60 / tB
+  ans: rA - rB
+require: [abs(ans) > 0.2, tB < 0.8 * tA]
+prompt: |
+  An igniter circuit is dead, and the fault is in one of its ${{N}}$ connectors. You have no reason to suspect any one of them more than another. Two tests are possible, and each gives a certain yes or no.
+
+  - You can unhook the harness in the middle and measure one end of it. That takes ${{tA}}$ minutes, and tells you whether the bad connector is among the ${{a}}$ on that side.
+  - You can open one panel. That takes ${{tB}}$ minutes, and tells you whether it's among the ${{b}}$ behind the panel.
+
+  The launch is waiting, so you'd like to begin with the test that can be expected to tell you more per hour of work. How many bits an hour does the harness test give, over what the panel gives? Make it negative if the panel is the better place to start.
+answer: ans
+unit: bit/hour
+abs: 0.08
+hints:
+  - A test's answer is a message with two possible symbols. How likely is each?
+  - For each test, find the average information in the answer. Then divide by the time it takes.
+solution: |
+  Before you've done a test you don't know what it will say, so what counts is the average surprise of its answer.
+
+  The harness test splits the connectors in half. Yes and no are equally likely, so the answer is worth 1 bit, and at ${{tA}}$ minutes that's $60/{{tA}} \approx {{rA:3}}$ bits an hour.
+
+  Behind the panel there are ${{b}}$ of the ${{N}}$, so the answer is yes with probability ${{pB}}$. Most likely it will be no, which you could nearly have guessed:
+
+  $$H = -{{pB}}\log_2({{pB}}) - {{qB}}\log_2({{qB}}) \approx {{h:3}}\,\text{bits}$$
+
+  At ${{tB}}$ minutes that's ${{h:3}} \times 60/{{tB}} \approx {{rB:3}}$ bits an hour. The difference is ${{ans:.2f}}$. If it's negative, open the panel. A poor question can still be the right one to ask first, when it's cheap enough.
+```
+
 ## The source-coding limit
 
 So far entropy is a number we can work out. An engineer cares about it because it says how far a stream of data can be compressed without losing anything. Shannon's [[source-coding|source-coding theorem]] says two things. No lossless code can use fewer than $H$ bits per symbol on average. And codes exist that come within one bit of $H$, and as close as you like if you code long blocks of symbols together instead of one symbol at a time.
@@ -249,6 +354,49 @@ solution: |
   The entropy of this source is $H = {{H}}$ bits, and no lossless code can average less than that. Against a fixed 2-bit code, this one saves {{save}}%.
 ```
 
+```problem
+id: too-good-compressor
+level: 2
+params:
+  n1: {range: [400, 1500], step: 100}
+  n2: {range: [100, 400], step: 50}
+  k: {choice: [0.8, 0.88, 0.94, 1.04, 1.08, 1.15]}
+derived:
+  n0: 10000 - 2 * n1 - 2 * n2
+  p0: n0 / 10000
+  p1: n1 / 10000
+  p2: n2 / 10000
+  h0: -p0 * log2(p0)
+  h1: -2 * p1 * log2(p1)
+  h2: -2 * p2 * log2(p2)
+  H: h0 + h1 + h2
+  claim: round(H * k, 2)
+  ans: claim - H
+require: abs(ans) > 0.05
+prompt: |
+  You're buying a compressor for a pressure sensor that puts out 16-bit samples. You sent the supplier a record from a test, and they write back: "We got it down to ${{claim}}$ bits a sample, and it's lossless."
+
+  You count, in 10,000 samples of the same record, how much each sample differs from the one before it:
+
+  | Difference | 0 | +1 | −1 | +2 | −2 |
+  |:--|:--:|:--:|:--:|:--:|:--:|
+  | How often | {{n0}} | {{n1}} | {{n1}} | {{n2}} | {{n2}} |
+
+  As far as you can tell, one difference says nothing about the next. How far is the supplier's figure above the lowest that any lossless code could reach with these differences? Answer in bits per sample, and make it negative if they claim the impossible.
+answer: ans
+unit: bit/sample
+abs: 0.02
+hints:
+  - The counts tell you how likely each difference is.
+  - There are five symbols here, not three. Plus one and minus one are different messages.
+solution: |
+  No lossless code can average fewer bits than the entropy, so work that out and compare. Divide the counts by 10,000 to get probabilities. The zero contributes $-{{p0}}\log_2({{p0}}) \approx {{h0:.3f}}$, the two ones contribute $-2({{p1}})\log_2({{p1}}) \approx {{h1:.3f}}$, and the two twos contribute $-2({{p2}})\log_2({{p2}}) \approx {{h2:.3f}}$:
+
+  $$H \approx {{h0:.3f}} + {{h1:.3f}} + {{h2:.3f}} \approx {{H:.3f}}\,\text{bits per sample}$$
+
+  The claim is ${{claim}}$, so the difference is ${{ans:.2f}}$. If it's positive, the figure is possible, and close to the best there is. If it's negative, something in the claim isn't so, and I'd ask to have the file back and compare it with the original sample by sample. The 16 bits don't matter here. They only say how much was sent before.
+```
+
 ## Huffman's code
 
 Most sources aren't as friendly as that one. A symbol with probability 0.15 has a surprise of 2.74 bits, and there's no such thing as a codeword 2.74 bits long. So we need whole-number lengths that come as close to the surprises as they can, and David Huffman found how to choose them in 1952. No code that handles one symbol at a time does better.
@@ -279,6 +427,63 @@ Merging the least likely items first is what pushes the rarest symbols to the bo
 | 0.05 | 4.3 bits | 3 bits |
 
 The waste is in the first row. The common symbol turns up 70% of the time and spends a whole bit each time, where about half a bit would do. The rarer symbols get codewords a little shorter than their surprises, but they come up too seldom to make up the difference.
+
+```problem
+id: finish-the-valve-code
+level: 2
+cases:
+  - {p1: 0.5, p2: 0.25, p3: 0.12, p4: 0.08, p5: 0.05, m2: 0.25, m3: 0.5, l1: 1, l2: 2, l3: 3, l4: 4, l5: 4}
+  - {p1: 0.4, p2: 0.3, p3: 0.12, p4: 0.1, p5: 0.08, m2: 0.3, m3: 0.6, l1: 1, l2: 2, l3: 3, l4: 4, l5: 4}
+  - {p1: 0.5, p2: 0.14, p3: 0.13, p4: 0.12, p5: 0.11, m2: 0.27, m3: 0.5, l1: 1, l2: 3, l3: 3, l4: 3, l5: 3}
+  - {p1: 0.44, p2: 0.17, p3: 0.15, p4: 0.13, p5: 0.11, m2: 0.32, m3: 0.56, l1: 1, l2: 3, l3: 3, l4: 3, l5: 3}
+  - {p1: 0.33, p2: 0.25, p3: 0.19, p4: 0.12, p5: 0.11, m2: 0.42, m3: 0.58, l1: 2, l2: 2, l3: 2, l4: 3, l5: 3}
+  - {p1: 0.34, p2: 0.26, p3: 0.18, p4: 0.13, p5: 0.09, m2: 0.4, m3: 0.6, l1: 2, l2: 2, l3: 2, l4: 3, l5: 3}
+  - {p1: 0.3, p2: 0.28, p3: 0.2, p4: 0.13, p5: 0.09, m2: 0.42, m3: 0.58, l1: 2, l2: 2, l3: 2, l4: 3, l5: 3}
+  - {p1: 0.6, p2: 0.18, p3: 0.1, p4: 0.07, p5: 0.05, m2: 0.22, m3: 0.4, l1: 1, l2: 2, l3: 3, l4: 4, l5: 4}
+params:
+  N: {range: [20, 60], step: 5}
+  f: {choice: [10, 20, 25, 50]}
+derived:
+  m1: p4 + p5
+  L: p1 * l1 + p2 * l2 + p3 * l3 + p4 * l4 + p5 * l5
+  tot: N * f
+  gain: 3 - L
+  save: tot * gain
+prompt: |
+  This one is half done, and you finish it.
+
+  Each valve on a launch pad reports one of five states. Suppose that during a busy test they come up with these probabilities:
+
+  | Open | Shut | Opening | Closing | Fault |
+  |:--:|:--:|:--:|:--:|:--:|
+  | {{p1}} | {{p2}} | {{p3}} | {{p4}} | {{p5}} |
+
+  There are ${{N}}$ valves and each reports ${{f}}$ times a second. At present every report takes 3 bits, since two bits can only tell four states apart. How many bits a second would a Huffman code save, over all the valves?
+
+  **First,** the two least likely are closing and fault. Merge them into one item of probability ${{p4}} + {{p5}} = {{m1}}$.
+
+  **Second,** four items are left: ${{p1}}$, ${{p2}}$, ${{p3}}$ and ${{m1}}$. Merge the two least likely of those.
+
+  **Third,** go on until there's one item, count how many steps each state is from the top, and finish it.
+answer: save
+unit: bit/s
+tolerance: 0.01
+hints:
+  - The number of steps from the top is the length of the codeword. Weight each length by how often it's sent.
+  - A merged item takes its place in the list like any other. It may no longer be among the smallest.
+solution: |
+  Of ${{p1}}$, ${{p2}}$, ${{p3}}$ and ${{m1}}$, the two smallest add up to ${{m2}}$. That leaves three items, and the two smallest of those add up to ${{m3}}$, which merges with the last one to give 1.
+
+  Reading back down from the top, the codewords for open, shut, opening, closing and fault are ${{l1}}$, ${{l2}}$, ${{l3}}$, ${{l4}}$ and ${{l5}}$ bits long. The average is
+
+  $${{p1}}({{l1}}) + {{p2}}({{l2}}) + {{p3}}({{l3}}) + {{p4}}({{l4}}) + {{p5}}({{l5}}) = {{L}}\,\text{bits}$$
+
+  There are ${{N}} \times {{f}} = {{tot}}$ reports a second, and each now takes $3 - {{L}} = {{gain}}$ bits fewer:
+
+  $${{tot}} \times {{gain}} = {{save}}\,\text{bit/s}$$
+
+  You can check the average quickly, by the way. It's the sum of all the merged probabilities, ${{m1}} + {{m2}} + {{m3}} + 1$, because every merge puts one more bit on everything underneath it.
+```
 
 ## Closing the gap
 
@@ -346,7 +551,7 @@ An inertial measurement unit (IMU) on a launch vehicle has three accelerometer c
 
 ---
 
-The raw rate is six channels times 400 samples a second times 16 bits:
+The raw rate doesn't care what the numbers are, so it's only a count: six channels times 400 samples a second times 16 bits:
 
 $$R = 6 \times 400 \times 16 = 38{,}400\,\text{bit/s}$$
 
@@ -393,6 +598,147 @@ solution: |
   $$R_{\min} = {{fs}}\times{{H:4}} \approx {{Rmin:3}}\,\text{bit/s}$$
 
   The raw 12-bit stream would need ${{raw}}\,\text{bit/s}$, so ideal coding compresses it by about {{ratio:3}} to 1.
+```
+
+```problem
+id: what-the-noise-costs
+level: 3
+params:
+  s: {choice: [4, 5, 6, 8, 10, 12, 15]}
+  fs: {choice: [200, 400, 500, 1000]}
+  q: {choice: [2, 3, 5, 8]}
+derived:
+  arg: s * sqrt(2 * pi * exp(1))
+  H: log2(arg)
+  R: 6 * fs * H
+  g: 1 + q / 100
+  under: 12 * (g^2 - 1)
+  kx: s * sqrt(under)
+  k: floor(kx)
+  saved: log2(k)
+require: [k >= 2, kx - k > 0.08, kx - k < 0.92]
+prompt: |
+  An inertial measurement unit sits on the pad and nothing is moving, and still its readings jump about, because the sensors have noise. Those jumps are surprises, so they cost bits. We'll find out how many, and then decide how many of them are worth sending.
+steps:
+  - ask: |
+      The noise is [Gaussian](lesson:probability-noise) with standard deviation $\sigma$, and the converter reads in steps of $\Delta$, which are small beside $\sigma$. So a reading at a distance $x$ from the mean turns up with a probability of about
+
+      $$\frac{\Delta}{\sigma\sqrt{2\pi}}\,e^{-x^2/2\sigma^2}$$
+
+      How many bits does each reading carry, on average? The $x$ mustn't be in your answer.
+    lhs: H
+    answer: log2(sigma * sqrt(2 * pi * exp(1)) / D)
+    vars: {sigma: [4, 20], D: [0.5, 1.5]}
+    symbols: {sigma: \sigma, D: \Delta}
+    catch:
+      - {answer: log2(sigma * sqrt(2 * pi) / D), say: "That's the surprise of a reading right at the mean, and it's the smallest there is. What do the others add?"}
+      - {answer: ln(sigma * sqrt(2 * pi * exp(1)) / D), say: "That's right in nats. The question asked for bits."}
+      - {answer: log2(sigma * sqrt(2 * pi) / D) + 1 / 2, say: "You're nearly there. The exponent has base e and your logarithm has base 2."}
+    hints:
+      - Take minus the base-2 logarithm of that probability first. One part of it doesn't depend on $x$.
+      - The other part has $x^2$ in it. What's the average of $x^2$, for a quantity with standard deviation $\sigma$ about a mean of zero?
+    solution: |
+      The surprise of a reading at $x$ is minus the logarithm of its probability, and the logarithm splits the product into two terms:
+
+      $$\log_2\frac{\sigma\sqrt{2\pi}}{\Delta} + \frac{x^2}{2\sigma^2}\log_2 e$$
+
+      Now average over the readings. The first term is the same for all of them. In the second, the average of $x^2$ is $\sigma^2$, which is what a standard deviation means, so it becomes $\tfrac12\log_2 e = \log_2\sqrt e$. Put the two logarithms together:
+
+      $$H = \log_2\frac{\sigma\sqrt{2\pi e}}{\Delta}$$
+
+      Each doubling of the noise costs one more bit in every reading.
+  - ask: |
+      The unit has six channels, each read ${{fs}}$ times a second by a 16-bit converter. On every channel the noise has a standard deviation of ${{s}}$ steps. What's the lowest bit rate at which the ground could get back exactly what the converters read, while nothing is moving?
+    answer: R
+    unit: bit/s
+    tolerance: 0.02
+    solution: |
+      Measured in steps, $\sigma/\Delta = {{s}}$, so
+
+      $$H = \log_2({{s}}\sqrt{2\pi e}) \approx \log_2({{arg:4}}) \approx {{H:4}}\,\text{bits}$$
+
+      and there are $6 \times {{fs}}$ readings a second:
+
+      $$6 \times {{fs}} \times {{H:4}} \approx {{R:3}}\,\text{bit/s}$$
+
+      All of that is noise. Nothing at all is happening, and no lossless code can do better.
+  - ask: |
+      Somebody suggests rounding the readings to coarser steps before sending them. Rounding to steps $k$ times as coarse adds an error of its own, independent of the noise, with a standard deviation of $k\Delta/\sqrt{12}$. The navigation team will accept a total scatter that's at most ${{q}}\%$ larger than it is now. What's the largest whole number $k$ you can use?
+    answer: k
+    abs: 0.1
+    hints:
+      - How do two [independent errors](lesson:probability-noise) combine?
+    solution: |
+      Independent errors add as squares. In units of the converter's step, the total variance may be at most ${{g}}^2$ times what it was:
+
+      $${{s}}^2 + \frac{k^2}{12} \le {{g}}^2 \times {{s}}^2 \qquad\Longrightarrow\qquad k \le {{s}}\sqrt{12\,({{g}}^2 - 1)} \approx {{kx:3}}$$
+
+      So $k = {{k}}$. By the first formula that takes $\log_2 {{k}} \approx {{saved:3}}$ bits off every reading, which had about ${{H:3}}$, and the navigation hardly notices.
+```
+
+```problem
+id: through-the-loud-part
+level: 3
+params:
+  N: {choice: [24, 32, 48, 64]}
+  fs: {choice: [200, 400, 500]}
+  M: {choice: [40, 90, 150, 200, 300]}
+  share: {choice: [0.6, 0.7, 0.8]}
+  T: {choice: [15, 20, 25, 30]}
+  k: {choice: [0.7, 0.8, 0.9, 1.15, 1.3, 1.5]}
+derived:
+  h: log2(M)
+  r: N * fs * h / 1000
+  R: round(share * r, 0)
+  over: r - R
+  fill: over * T
+  K: round(k * fill, -1)
+  ans: K - fill
+require: abs(ans) > 0.08 * fill
+prompt: |
+  A launch vehicle sends down ${{N}}$ vibration channels, each sampled ${{fs}}$ times a second by a 16-bit converter. What it sends is the difference between one sample and the next, with a code so good that you may take it as ideal. In the quiet parts of the flight that comes to about 2 bits a sample, and the link, at ${{R}}\,\text{kbit/s}$, keeps up easily.
+
+  For ${{T}}$ seconds around Max-Q it's different. A difference is then about equally likely to be any of ${{M}}$ values. Whatever the link can't carry waits in a memory of ${{K}}\,\text{kbit}$ (1 kbit is 1,000 bits), which is empty when the loud part begins. How much room is left in the memory when it ends? Make it negative if the memory overflows.
+answer: ans
+unit: kbit
+tolerance: 0.06
+hints:
+  - How many bits does a sample take when all ${{M}}$ values are equally likely?
+  - The memory fills at the rate at which data come in, less the rate at which they go out.
+solution: |
+  In the loud part each difference is one of ${{M}}$ equally likely values, so its entropy is $\log_2 {{M}} \approx {{h:4}}$ bits, and an ideal code gets it down to that and no further. The stream comes to
+
+  $${{N}} \times {{fs}} \times {{h:4}} \approx {{r}}\times10^{3}\,\text{bit/s}$$
+
+  The link takes away ${{R}}\,\text{kbit/s}$ of it. The rest, ${{over}}\,\text{kbit/s}$, goes into the memory for ${{T}}$ seconds:
+
+  $${{over}} \times {{T}} \approx {{fill}}\,\text{kbit}$$
+
+  The memory holds ${{K}}$, so the room left is about ${{ans:3}}\,\text{kbit}$. If that's negative, samples are lost at the one moment of the flight that everybody will want to look at. The quiet part's 2 bits a sample played no role. It's the loud part that sizes the memory.
+```
+
+```problem
+id: smaller-still
+type: self
+level: 2
+prompt: |
+  A satellite has recorded 900 MB of measurements at 12 bits a sample, and a lossless compressor has brought that down to 310 MB. Somebody has worked out the entropy of the source, with the likeness between neighboring samples already taken into account, and it's 3.9 bits a sample. The next pass over the ground station can carry 200 MB.
+
+  A colleague writes: "It got three times smaller the first time. Run the compressed file through the compressor again, and once more if we have to, until it fits."
+
+  Write the reply you'd send. Say why it won't work, with a number for the smallest the file could get, and say what you'd do about the pass.
+rubric:
+  - The floor for lossless compression is 3.9/12 of 900 MB, about 290 MB, so 310 MB is already close to it
+  - A well-compressed file has almost no redundancy left, so a second run finds nothing to remove (and may make the file slightly larger)
+  - A workable plan for the pass, for example sending the most important part now and the rest later, or giving up some detail on purpose with a lossy step agreed with the people who use the data
+solution: |
+  The first run took out what was predictable, and there's hardly anything predictable left. The source has 3.9 bits of information in each 12-bit sample, so the smallest any lossless compressor can make this file is
+
+  $$900 \times \frac{3.9}{12} \approx 293\,\text{MB}$$
+
+  We're at 310. A second run would be looking for patterns in something that looks like coin tosses, and it would probably add a few bytes. Nothing lossless gets us to 200.
+
+  So we have to choose. I'd send 200 MB on this pass, picking the most urgent measurements, and keep the rest for the next one. If there's no next one, I'd ask the people who use the data what they can do without: the lowest bits of a noisy channel, say, or every second sample of a slow one. That loses something, so it should be their decision, and not something the compressor does quietly.
 ```
 
 :::recap

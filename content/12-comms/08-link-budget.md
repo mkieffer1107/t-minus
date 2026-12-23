@@ -2,19 +2,26 @@
 id: link-budget
 title: The Link Budget
 summary: Adding up every gain and loss between transmitter and receiver, in decibels, to find whether the bits arrive and how fast they can come.
-minutes: 38
+minutes: 95
 prereqs:
   - antennas
   - channel-capacity
 exercises:
   - antennas
   - channel-capacity
-  - em-waves
 objectives:
-  - Apply the Friis transmission equation
-  - Build a link budget from EIRP to $E_b/N_0$
-  - Compute link margin and maximum data rate
-  - Identify which term of a budget is cheapest to improve
+  - Derive the Friis transmission equation, and say what distance, frequency and dish size do to the received power
+  - Build a link budget from EIRP to $E_b/N_0$, and work out its margin and the highest data rate
+  - Run a budget backward, from the data that must get through to a dish or a transmitter
+  - Say which term of a budget is cheapest to improve, and which is at fault when a link falls short
+practice:
+  - finish-the-ground-dish
+  - full-budget
+  - mars-near-and-far
+  - dish-or-amplifier
+  - power-for-the-pass
+  - weak-since-tuesday
+  - higher-band-higher-loss
 terms:
   - link-budget
   - friis-equation
@@ -52,7 +59,19 @@ The figure shows both steps.
 ::figure[Spreading, then catching. The beam's power is spread over part of a sphere of area $4\pi d^2$; the receiving dish intercepts only the patch of area $A_e$ that it holds across the flow.]{src="figures/link-budget-spread-catch.svg" alt="A transmitting antenna on the left sends its beam outward; at distance d the power is spread over part of a sphere of area 4 pi d squared, giving a flux density S equal to the transmitter's power times its antenna's gain, over 4 pi d squared. A receiving dish on the sphere at the right intercepts a small patch, its effective aperture, and collects S times that area."}
 
 :::think
-Put the two steps together: multiply the flux density by the aperture and tidy up. Apart from the power and the two gains, what's left over?
+Put the two steps together: multiply the flux density by the aperture, and tidy up.
+
+```formula
+lhs: P_r
+answer: Pt * Gt * Gr * (lam / (4 * pi * d)) ^ 2
+vars: [Pt, Gt, Gr, lam, d]
+symbols: {Pt: P_t, Gt: G_t, Gr: G_r, lam: \lambda}
+catch:
+  - answer: Pt * Gt * Gr * lam ^ 2 / (4 * pi * d ^ 2)
+    say: Count the factors of 4π. The sphere brings one, and the aperture brings another.
+  - answer: Pt * Gt / (4 * pi * d ^ 2)
+    say: That's the flux density, in watts per square meter. How many square meters does the receiver catch?
+```
 
 ---
 
@@ -60,7 +79,7 @@ Multiply, then gather the two factors of $4\pi$ in the denominator and put the $
 
 $$P_r = \frac{P_t G_t}{4\pi d^2}\cdot\frac{G_r\lambda^2}{4\pi} = P_t\,G_t\,G_r\,\frac{\lambda^2}{(4\pi)^2 d^2} = P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi d}\right)^2$$
 
-What's left over is the bracket $\lambda/4\pi d$, squared. A wavelength divided by a distance has no units, so it's a pure number, and when the distance is many kilometers and the wavelength a few centimeters it's a very small one.
+Apart from the power and the two gains, what's left over is the bracket $\lambda/4\pi d$, squared. A wavelength divided by a distance has no units, so it's a pure number, and when the distance is many kilometers and the wavelength a few centimeters it's a very small one.
 :::
 
 How small? Take an X-band link at 8.2 GHz, where the wavelength is $c/f = 3.66\,\text{cm}$, over 1,700 km:
@@ -97,7 +116,31 @@ But real dishes keep their *size*, not their gain. A dish of diameter $D$ and ef
 
 $$G = \eta\left(\frac{\pi D}{\lambda}\right)^2$$
 
-so at a fixed $D$ its gain grows as $1/\lambda^2$, which is $f^2$. With a dish at each end that's two factors of $f^2$ against the one in the path loss, and the received power rises as $f^2$ overall. That's why deep-space missions have moved from S-band to X-band and then to Ka-band.
+:::think
+Put a dish at each end, one $D_t$ across and the other $D_r$, and take both efficiencies as 1 to save writing. What does the Friis equation say now?
+
+```formula
+lhs: P_r
+answer: Pt * (pi * Dt * Dr / (4 * lam * d)) ^ 2
+vars: [Pt, Dt, Dr, lam, d]
+symbols: {Pt: P_t, Dt: D_t, Dr: D_r, lam: \lambda}
+catch:
+  - answer: Pt * (pi * Dt * Dr / (4 * d)) ^ 2
+    say: The wavelength doesn't cancel altogether. Each gain has it squared underneath, and there are two of them.
+  - answer: Pt * (pi * Dt * Dr * lam / (4 * d)) ^ 2
+    say: Count the wavelengths again. The path loss puts two on top, and the gains put four underneath.
+```
+
+---
+
+Put both gains into $P_r = P_tG_tG_r(\lambda/4\pi d)^2$. Everything is squared, so it all goes into one bracket:
+
+$$P_r = P_t\left(\frac{\pi D_t}{\lambda}\cdot\frac{\pi D_r}{\lambda}\cdot\frac{\lambda}{4\pi d}\right)^2 = P_t\left(\frac{\pi D_t D_r}{4\lambda d}\right)^2$$
+
+The wavelength has ended up *underneath*. Between two dishes of a given size, the shorter wave delivers more.
+:::
+
+You can also see it by counting. At a fixed $D$ a dish's gain grows as $1/\lambda^2$, which is $f^2$. With a dish at each end that's two factors of $f^2$ against the one in the path loss, and the received power rises as $f^2$ overall. That's why deep-space missions have moved from S-band to X-band and then to Ka-band.
 
 The path losses themselves are enormous: 175 dB over the 1,695 km of the X-band link we'll budget below, at 8.2 GHz, which is a factor of $3\times10^{17}$, and 318.5 dB out to 160 AU at 8.4 GHz.
 
@@ -116,7 +159,7 @@ prompt: |
   What is the free-space path loss, in dB, over ${{d}}\,\text{km}$ at ${{fg}}\,\text{GHz}$?
 answer: L
 unit: dB
-abs: 0.2
+abs: 0.55
 hints:
   - The decibel form takes the distance in kilometers and the frequency in gigahertz just as they are, $L = 92.45 + 20\log_{10}d_{\text{km}} + 20\log_{10}f_{\text{GHz}}$.
 solution: |
@@ -153,12 +196,40 @@ solution: |
 ```
 
 ```problem
+id: higher-band-higher-loss
+type: self
+level: 2
+prompt: |
+  A deep-space mission with a dish on the spacecraft and a dish on the ground is choosing between $8.4\,\text{GHz}$ and $32\,\text{GHz}$. A colleague has looked up the path loss and writes: "At $32\,\text{GHz}$ the path loss is $11.6\,\text{dB}$ higher, so we'd receive less than a tenth of the power. We should stay with the lower band."
+
+  Write the reply. Say how the received power would really change and why the path loss misleads, describe a link for which the colleague would be right, and name two things you'd check before you committed to the higher band.
+rubric:
+  - With dishes of fixed size at both ends the received power goes up by 11.6 dB, because each gain rises by 11.6 dB and the path loss takes only one of them back
+  - The frequency in the path loss comes from holding the receiving antenna's gain fixed, which makes its aperture shrink. Nothing is absorbed on the way
+  - The colleague is right when both gains are fixed, for example when both antennas have to cover a wide angle
+  - Checks two of rain and atmosphere, noise temperature, pointing with the narrower beams, surface accuracy of the dishes, the power and efficiency of the transmitter in the new band
+solution: |
+  With the same two dishes we'd receive $11.6\,\text{dB}$ *more* at $32\,\text{GHz}$, about 14 times the power. It's true that the path loss rises by $20\log_{10}(32/8.4) = 11.6\,\text{dB}$. But a dish of a given size has a gain that goes as $f^2$, so each of the two gains rises by $11.6\,\text{dB}$ as well. That's two up and one down.
+
+  The name "path loss" is what misleads. Space doesn't absorb the higher frequency. The $f^2$ in it is there because the formula compares antennas of equal gain, and an antenna of a given gain gets smaller as the wavelength does, so it catches less.
+
+  You'd be right about two antennas whose gain can't change. Think of a small satellite that tumbles, talking to a handheld set: both have to listen in nearly all directions, so both have a gain near 1 whatever the band, and there the lower frequency wins by the full $11.6\,\text{dB}$.
+
+  Before committing I'd check the weather at the station, because rain and wet air cost several decibels at $32\,\text{GHz}$ and add noise as well, and I'd check the pointing, because both beams get 3.8 times narrower. After that I'd ask how much power we can get from a transmitter in that band.
+```
+
+```problem
 id: friis-expression
 type: expression
 level: 2
 vars: {Pt: [1, 100], Gt: [1, 1000], Gr: [1, 100000], lam: [0.01, 0.2], d: [1000, 100000]}
+symbols: {Pt: P_t, Gt: G_t, Gr: G_r, lam: \lambda}
+lhs: P_r
+catch:
+  - {answer: Pt * Gt * Gr * lam ^ 2 / (4 * pi * d ^ 2), say: "Count the factors of 4π. The sphere brings one, and the aperture brings another."}
+  - {answer: Pt * Gt * Gr * (4 * pi * d / lam) ^ 2, say: "That bracket is the path loss, and a loss divides."}
 prompt: |
-  Write the Friis equation for the received power $P_r$ in terms of the transmit power `Pt`, the *linear* (not dB) gains `Gt` and `Gr`, the wavelength `lam` and the distance `d`.
+  Write the Friis equation for the received power $P_r$ in terms of the transmit power $P_t$, the gains $G_t$ and $G_r$ as plain ratios (not in dB), the wavelength $\lambda$ and the distance $d$.
 answer: Pt * Gt * Gr * (lam / (4 * pi * d)) ^ 2
 answerTex: P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi d}\right)^2
 solution: |
@@ -225,13 +296,34 @@ Read backward, the same ledger answers the other question a designer asks: how f
 
 $$M = \frac{C}{N_0} - 10\log_{10}R_b - \left(\frac{E_b}{N_0}\right)_{\text{req}}$$
 
-and solve for the rate term,
+and turn it around.
+
+:::think
+What rate can the link have if we want to keep a margin $M$? To save writing, use $x$ for $C/N_0$ (in dB-Hz) and $y$ for the required $E_b/N_0$ (in dB). We want the rate itself, in bits per second.
+
+```formula
+lhs: R_b
+answer: 10 ^ ((x - y - M) / 10)
+vars: [x, y, M]
+catch:
+  - answer: x - y - M
+    say: That's the rate in decibels. How do you get back to bits per second?
+  - answer: 10 ^ (x - y - M)
+    say: A decibel is a tenth of a power of ten.
+  - answer: 10 ^ ((x - y + M) / 10)
+    say: The more margin you keep, the faster this link goes. Should it?
+```
+
+---
+
+Solve for the rate term first,
 
 $$10\log_{10}R_b = \frac{C}{N_0} - \left(\frac{E_b}{N_0}\right)_{\text{req}} - M$$
 
 then undo the decibels by raising 10 to a tenth of each side:
 
 $$R_b = 10^{\left[C/N_0 - (E_b/N_0)_{\text{req}} - M\right]/10}\ \text{bit/s}$$
+:::
 
 Setting $M = 0$ gives the most the link can carry at all, $R_{\max} = 10^{(C/N_0 - (E_b/N_0)_{\text{req}})/10}$ bit/s, and a real design keeps a few decibels of $M$ in the exponent.
 
@@ -275,7 +367,7 @@ prompt: |
   A link has EIRP $= {{eirp}}\,\text{dBW}$, free-space path loss ${{lfs}}\,\text{dB}$, other losses ${{lo}}\,\text{dB}$ and a receiving station with $G/T = {{gt}}\,\text{dB/K}$. What is $C/N_0$ in dB-Hz?
 answer: cn0
 unit: dB-Hz
-abs: 0.2
+abs: 0.55
 hints:
   - Everything is already in decibels, so add the gains, subtract the losses, and remember the $+228.6$ that Boltzmann's constant contributes.
 solution: |
@@ -311,6 +403,112 @@ solution: |
   That's the rate in decibels relative to one bit per second. Undo the decibels by raising 10 to a tenth of it:
 
   $$R_b = 10^{ {{db}}/10 } = {{r:4}}\,\text{bit/s}$$
+```
+
+```problem
+id: finish-the-ground-dish
+level: 1
+params:
+  E: {range: [9, 15], step: 1}
+  d: {choice: [1500, 1700, 2000, 2300]}
+  Rm: {choice: [50, 100, 150, 200]}
+  req: {choice: [2, 3, 4]}
+  T: {choice: [100, 120, 150, 200]}
+  clight: 299792458
+derived:
+  rdb: 10 * log10(Rm * 1e6)
+  need: rdb + req + 3
+  Lfs: 92.45 + 20 * log10(d) + 20 * log10(8.2)
+  gt: need - E + Lfs + 3 - 228.6
+  tdb: 10 * log10(T)
+  G: gt + tdb
+  lam: clight / 8.2e9
+  Gl: 10 ^ (G / 10)
+  D: lam / pi * sqrt(Gl / 0.6)
+require: [D > 1.2, D < 9]
+prompt: |
+  This one is half done, and you finish it.
+
+  A satellite with an EIRP of ${{E}}\,\text{dBW}$ is to send ${{Rm}}\,\text{Mbit/s}$ at $8.2\,\text{GHz}$ to a ground station up to ${{d}}\,\text{km}$ away. The code needs $E_b/N_0 = {{req}}\,\text{dB}$, we want $3\,\text{dB}$ of margin, and we allow $3\,\text{dB}$ for losses other than the path loss. How big a dish does the station need?
+
+  **First,** go up the ledger from the bottom. The rate is $10\log_{10}({{Rm}}\times10^6) \approx {{rdb:.1f}}\,\text{dB}$, so we need
+
+  $$\frac{C}{N_0} = {{rdb:.1f}} + {{req}} + 3 \approx {{need:.1f}}\,\text{dB-Hz}$$
+
+  **Second,** the path loss over ${{d}}\,\text{km}$ is ${{Lfs:.1f}}\,\text{dB}$. Put it all into $C/N_0 = \text{EIRP} - L_{fs} - L_{\text{other}} + G/T + 228.6$, and what the station has to bring is
+
+  $$\frac{G}{T} \approx {{gt:.1f}}\,\text{dB/K}$$
+
+  **Third,** the station's system noise temperature is ${{T}}\,\text{K}$ and its dish will have an efficiency of $0.6$. Find the diameter.
+answer: D
+unit: m
+tolerance: 0.04
+hints:
+  - $G/T$ in decibels is the gain in dBi less $10\log_{10}T$.
+  - Then turn the gain into a plain ratio and use $G = \eta(\pi D/\lambda)^2$, from [the antenna lesson](lesson:antennas).
+solution: |
+  The noise temperature is $10\log_{10}{{T}} \approx {{tdb:.1f}}\,\text{dBK}$, so the dish needs a gain of
+
+  $$G = {{gt:.1f}} + {{tdb:.1f}} \approx {{G:.1f}}\,\text{dBi}, \qquad\text{which is } 10^{ {{G:.2f}}/10 } \approx {{Gl:3}}$$
+
+  The wavelength is $0.0366\,\text{m}$. Turn $G = \eta(\pi D/\lambda)^2$ around:
+
+  $$D = \frac{\lambda}{\pi}\sqrt{\frac{G}{\eta}} = \frac{0.0366}{\pi}\sqrt{\frac{ {{Gl:3}} }{0.6}} \approx {{D:3}}\,\text{m}$$
+
+  You'd buy the next size up that somebody makes. Every line above it in the ledger has an uncertainty, and the $3\,\text{dB}$ has to cover them all.
+```
+
+```problem
+id: power-for-the-pass
+level: 3
+params:
+  V: {range: [60, 200], step: 10}
+  n: {choice: [4, 5, 6]}
+  mins: {choice: [6, 7, 8]}
+  d: {choice: [1400, 1700, 2000]}
+  Gt: {choice: [6, 8, 10]}
+  gt: {choice: [22, 24, 26]}
+  req: {choice: [2, 3, 4]}
+  eff: {choice: [0.2, 0.25, 0.3]}
+derived:
+  secs: n * mins * 60
+  R: V * 1e9 / secs
+  Rm: R / 1e6
+  rdb: 10 * log10(R)
+  need: rdb + req + 3
+  Lfs: 92.45 + 20 * log10(d) + 20 * log10(8.2)
+  eirp: need - 228.6 - gt + Lfs + 3
+  pdb: eirp - Gt
+  Pt: 10 ^ (pdb / 10)
+  Pe: Pt / eff
+  effp: 100 * eff
+require: [Pe > 1.5, Pe < 45]
+prompt: |
+  You're responsible for the radio of a small satellite in a low orbit, and the engineer who sizes the batteries wants a number from you: how many watts does your transmitter draw while it's sending?
+
+  The camera fills ${{V}}\,\text{Gbit}$ a day, and all of it has to reach one ground station. The satellite goes around the Earth 15 times a day, but the station sees only ${{n}}$ of those passes, for ${{mins}}$ usable minutes each, and during those minutes the satellite is at most ${{d}}\,\text{km}$ away. The transmitter always sends at the same rate.
+
+  It works at $8.2\,\text{GHz}$ into an antenna of ${{Gt}}\,\text{dBi}$, and turns ${{effp}}\%$ of the electrical power it draws into radio waves. The station has $G/T = {{gt}}\,\text{dB/K}$. The code needs $E_b/N_0 = {{req}}\,\text{dB}$. Allow $3\,\text{dB}$ for losses other than the path loss, and keep a margin of $3\,\text{dB}$.
+answer: Pe
+unit: W
+tolerance: 0.05
+hints:
+  - The budget needs a bit rate, and nobody has given you one. What is it?
+  - The power has to be enough at the worst moment of the pass. Go up the ledger from the bottom to the transmitter.
+solution: |
+  Everything hangs on the rate, so that comes first. There are ${{n}} \times {{mins}} \times 60 = {{secs}}\,\text{s}$ of contact a day for ${{V}}\,\text{Gbit}$, so the link has to run at ${{Rm}}\,\text{Mbit/s}$, which is ${{rdb:.1f}}\,\text{dB}$.
+
+  With the code's ${{req}}\,\text{dB}$ and the margin, the station needs $C/N_0 = {{rdb:.1f}} + {{req}} + 3 \approx {{need:.1f}}\,\text{dB-Hz}$. The path loss at the greatest distance is
+
+  $$L_{fs} = 92.45 + 20\log_{10}({{d}}) + 20\log_{10}(8.2) \approx {{Lfs:.1f}}\,\text{dB}$$
+
+  Now $C/N_0 = \text{EIRP} - L_{fs} - 3 + G/T + 228.6$ gives the EIRP, and taking off the antenna's gain leaves the transmitter:
+
+  $$\text{EIRP} = {{need:.1f}} + {{Lfs:.1f}} + 3 - {{gt}} - 228.6 \approx {{eirp:.1f}}\,\text{dBW}, \qquad P_t = {{eirp:.1f}} - {{Gt}} \approx {{pdb:.1f}}\,\text{dBW}$$
+
+  That's ${{Pt:3}}\,\text{W}$ of radio waves, and the transmitter draws ${{Pt:3}}/{{eff}} \approx {{Pe:3}}\,\text{W}$ to make them.
+
+  The 15 orbits didn't matter, only the passes that the station sees. That's also where I'd look for savings: a second ground station that sees as many passes would halve the rate, and the power with it.
 ```
 
 ## Three budgets
@@ -452,6 +650,73 @@ solution: |
   The margin is what's left above the 2 dB the code needs, ${{Ed:.2f}} - 2 = {{Md:.2f}}\,\text{dB}$.
 ```
 
+```problem
+id: mars-near-and-far
+level: 3
+params:
+  R1: {choice: [3, 4, 5, 6]}
+  V: {range: [10, 24], step: 2}
+  H: {choice: [8, 10, 12]}
+  df: {choice: [2.4, 2.5, 2.6]}
+derived:
+  need: V * 1000 / (H * 3600)
+  q: R1 / need
+  dm: 0.5 * sqrt(q)
+  Rf: R1 * (0.5 / df) ^ 2
+  x: need / Rf
+  nd: ceil(x)
+  fr: x - floor(x)
+require: [dm > 0.8, dm < 2, x > 1.2, fr > 0.12, fr < 0.88]
+prompt: |
+  An orbiter at Mars sends its data to a single 34 m dish. The spacecraft, the code and the margin stay the same all through the mission. What changes is the distance, from about $0.4\,\text{AU}$ when Mars is on our side of the Sun to about $2.6\,\text{AU}$ when it's on the far side.
+steps:
+  - ask: |
+      At a distance $d_1$ the link can carry $R_1$ bits per second. What rate can it carry at a distance $d$?
+    lhs: R
+    answer: R1 * (d1 / d) ^ 2
+    vars: {R1: [1, 10], d1: [0.4, 1], d: [0.4, 2.6]}
+    symbols: {R1: R_1, d1: d_1}
+    catch:
+      - {answer: R1 * d1 / d, say: "Received power doesn't fall in proportion to the distance. How does it fall?"}
+      - {answer: R1 * (d / d1) ^ 2, say: "Try it at twice the distance. Should the link get faster?"}
+    hints:
+      - The margin stays the same, so each bit has to arrive with the same energy.
+    solution: |
+      The code needs a certain energy in each bit, $E_b = C/R_b$, and with the same margin that energy stays the same. So the rate has to follow the received power, and by the Friis equation that goes as $1/d^2$:
+
+      $$R = R_1\left(\frac{d_1}{d}\right)^2$$
+  - ask: |
+      At $0.5\,\text{AU}$ the link carries ${{R1}}\,\text{Mbit/s}$. The instruments produce ${{V}}\,\text{Gbit}$ a day, and the dish listens for ${{H}}$ hours a day. Up to what distance does the link keep up with the instruments?
+    answer: dm
+    unit: AU
+    tolerance: 0.03
+    hints:
+      - How many bits a second does it take to get a day's data down in the hours there are?
+    solution: |
+      To get ${{V}}\,\text{Gbit}$ down in ${{H}}$ hours the link has to run at
+
+      $$\frac{ {{V}} \times 1{,}000 }{ {{H}} \times 3{,}600 } \approx {{need}}\,\text{Mbit/s}$$
+
+      Set $R$ equal to that and solve for the distance:
+
+      $$d = d_1\sqrt{\frac{R_1}{R}} = 0.5 \times \sqrt{\frac{ {{R1}} }{ {{need}} }} \approx {{dm:3}}\,\text{AU}$$
+  - ask: |
+      Beyond that the data pile up on board. One way out is to point several 34 m dishes at Mars and add their signals, so that they act as one dish with their total area and the same noise temperature. How many does it take to keep up at ${{df}}\,\text{AU}$?
+    answer: nd
+    abs: 0.4
+    hints:
+      - What rate does one dish give at that distance?
+      - What does twice the collecting area do to the received power, and to the rate?
+    solution: |
+      At ${{df}}\,\text{AU}$ one dish gives
+
+      $$ {{R1}} \times \left(\frac{0.5}{ {{df}} }\right)^2 \approx {{Rf}}\,\text{Mbit/s}$$
+
+      and we need ${{need}}$. Received power goes as the collecting area, and the rate goes as the power, so we need ${{need}}/{{Rf}} \approx {{x:3}}$ times the area, which means ${{nd}}$ dishes.
+
+      The Deep Space Network does combine its antennas in this way, but every other mission wants them too. A planner would first ask whether the instruments could record less for those months, or whether the antennas could listen for longer each day.
+```
+
 ## Which decibel is cheapest?
 
 Once everything is in decibels, improving a link turns into comparing prices, because a decibel is worth the same whichever line it comes from. Each change in the table but the last buys the same $+3\,\text{dB}$:
@@ -472,6 +737,101 @@ A Mars mission finds that its link is 4 dB short. Everything on the spacecraft i
 
 I'd look on the ground first, because almost anything *on the ground* is cheaper than anything in space. There's a bigger ground antenna, or [several dishes arrayed together](lesson:deep-space-network), which gives +2 to +3 dB. There's a lower-noise receiver, or a better code. You could drop the data rate for that pass, at +3 dB for each halving, or schedule the high-rate download for when the planet is closer. Mass and power in flight are the most expensive decibels there are, and that's why the Deep Space Network's dishes are as big as they are.
 :::
+
+```problem
+id: dish-or-amplifier
+level: 2
+params:
+  D1: {choice: [3, 3.7, 4.5, 5]}
+  k: {range: [1.2, 1.6], step: 0.05}
+  Ts: {range: [30, 70], step: 5}
+  Ta: {range: [70, 130], step: 10}
+  Tb: {range: [25, 45], step: 5}
+derived:
+  D2: round(D1 * k, 1)
+  T1: Ts + Ta
+  T2: Ts + Tb
+  gd: 20 * log10(D2 / D1)
+  ga: 10 * log10(T1 / T2)
+  ans: gd - ga
+require: abs(ans) > 0.35
+prompt: |
+  A ground station's link has too little margin, and there's money for one improvement. The station has a ${{D1}}\,\text{m}$ dish and works at $8.2\,\text{GHz}$. Of its noise temperature, ${{Ts}}\,\text{K}$ comes from the sky, the ground and the feed line, and ${{Ta}}\,\text{K}$ from the amplifier behind them. There are two offers:
+
+  - a new ${{D2:.1f}}\,\text{m}$ dish, just as efficient, onto which the old amplifier would be moved
+  - a better amplifier for the old dish, with a noise temperature of ${{Tb}}\,\text{K}$
+
+  Which helps the link more? Answer with how many decibels more the dish gives than the amplifier, and make it negative if the amplifier gives more.
+answer: ans
+unit: dB
+abs: 0.15
+hints:
+  - Which one number of the budget sums up the whole station?
+  - The amplifier isn't the only source of noise. What's the total before, and what's the total after?
+solution: |
+  The station enters the budget only through $G/T$, so work out what each offer does to that.
+
+  The dish's gain goes as $D^2$, and the noise stays the same, so the new dish gives $20\log_{10}({{D2:.1f}}/{{D1}}) \approx {{gd:.2f}}\,\text{dB}$.
+
+  The amplifier changes $T$, and here it's easy to be too hopeful. The other ${{Ts}}\,\text{K}$ stay whatever we do, so the total falls from ${{Ts}} + {{Ta}} = {{T1}}\,\text{K}$ to ${{Ts}} + {{Tb}} = {{T2}}\,\text{K}$, and that gives $10\log_{10}({{T1}}/{{T2}}) \approx {{ga:.2f}}\,\text{dB}$.
+
+  The difference is ${{gd:.2f}} - {{ga:.2f}} \approx {{ans:.2f}}\,\text{dB}$, and if that's negative it's the amplifier that wins. When the two come out within a few tenths of a decibel I'd take the amplifier. It fits in a box, and a bigger dish wants a new foundation and points less easily.
+```
+
+```problem
+id: weak-since-tuesday
+level: 3
+cases:
+  - {off: 1, verdict: "So the crew are right, and that's the angle to take out."}
+  - {off: 1, verdict: "So the crew are right, and that's the angle to take out."}
+  - {off: 0, verdict: "So the noise accounts for the whole of it and the dish is pointing where it should. I'd take the new amplifier out again."}
+params:
+  Kp: {range: [84, 91], step: 0.5}
+  Tp: {choice: [110, 130, 150]}
+  D: {choice: [3, 3.7, 5]}
+  xo: {range: [0.3, 0.7], step: 0.05}
+  mild: {choice: [1, 1.15, 1.3]}
+  hot: {range: [1.6, 3], step: 0.1}
+  clight: 299792458
+derived:
+  Tm: round(Tp * if(off > 0.5, mild, hot))
+  tn: 10 * log10(Tm / Tp)
+  Km: round(Kp - tn - off * 12 * xo ^ 2, 1)
+  short: Kp - Km
+  rest: short - tn
+  lam: clight / 8.2e9
+  th: 70 * lam / D
+  ans: off * th * sqrt(abs(rest) / 12)
+prompt: |
+  On Tuesday the crew of a ground station took their ${{D}}\,\text{m}$ dish off its mount for painting, put it back, and fitted a new amplifier while they were at it. Since then the $8.2\,\text{GHz}$ signal of a satellite they've received for years has been weak. The satellite reports that its transmitter is healthy, and the sky is clear. They've measured what they can:
+
+  | | Before Tuesday | Now |
+  |:--|:--:|:--:|
+  | $C/N_0$ on the same part of the pass | ${{Kp:.1f}}\,\text{dB-Hz}$ | ${{Km:.1f}}\,\text{dB-Hz}$ |
+  | System noise temperature | ${{Tp}}\,\text{K}$ | ${{Tm}}\,\text{K}$ |
+
+  They think the dish has gone back on crooked. By how many degrees is it pointing away from the satellite? Answer 0 if, to within the tenth of a decibel they can measure, the dish isn't the trouble.
+answer: ans
+unit: °
+abs: 0.035
+hints:
+  - $C/N_0$ can fall because $C$ fell or because $N_0$ rose. How much of the change does the noise explain?
+  - Whatever is left over is signal that the dish no longer catches. [The antenna lesson](lesson:antennas) has the loss for a pointing error.
+solution: |
+  $C/N_0$ has fallen by ${{Kp:.1f}} - {{Km:.1f}} \approx {{short:.1f}}\,\text{dB}$. Two things could have done it, and the second line of the table lets us separate them. The noise density is $N_0 = kT_{\text{sys}}$, so the noise has gone up by
+
+  $$10\log_{10}\frac{ {{Tm}} }{ {{Tp}} } \approx {{tn:.2f}}\,\text{dB}$$
+
+  That leaves ${{rest:.2f}}\,\text{dB}$ for the signal itself, where anything under a tenth of a decibel counts as nothing.
+
+  What angle would lose that much? [The antenna lesson](lesson:antennas) gives a pointing loss of $12\,(e/\theta_{3\,\text{dB}})^2$ decibels, and the beam of this dish is $\theta_{3\,\text{dB}} = 70^\circ\lambda/D = 70 \times 0.0366/{{D}} \approx {{th:3}}^\circ$ wide. Solve for the error:
+
+  $$e = \theta_{3\,\text{dB}}\sqrt{\frac{\text{loss}}{12}} \approx {{ans:2}}^\circ$$
+
+  {{verdict}}
+
+  Two things were changed on one day, which is why anybody has to work this out. If they'd changed one, measured, and then changed the other, they'd have known.
+```
 
 The calculator below has the whole chain in it. Change any one number and follow the change down the waterfall to the margin.
 

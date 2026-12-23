@@ -2,14 +2,27 @@
 id: circular-motion
 title: Circular Motion and Rotating Frames
 summary: Why anything moving on a circle is accelerating, what that gives us for the speed of an orbit, and the fictitious forces that appear when we stand on the rotating Earth.
-minutes: 37
+minutes: 75
 prereqs:
   - newtons-laws
+  - momentum-impulse
+exercises:
+  - vectors-kinematics
+  - newtons-laws
+  - momentum-impulse
 objectives:
   - Relate angular velocity, period and centripetal acceleration
   - Apply Newton's second law to uniform circular motion
-  - Explain the centrifugal and Coriolis effects in a rotating frame
-  - Compute the eastward speed that Earth's rotation gives a launch site at a given latitude
+  - Explain the centrifugal and Coriolis effects in a rotating frame, and work out how far the Coriolis effect carries a climbing rocket
+  - Compute the eastward speed that Earth's rotation gives a launch site at a given latitude, and what it's worth to a launch
+practice:
+  - finish-the-battery-bracket
+  - balance-check
+  - pad-that-faces-west
+  - drift-without-wind
+  - shortest-arm
+  - gravity-on-a-cable
+  - twice-the-load
 terms:
   - centripetal-acceleration
   - angular-velocity
@@ -57,7 +70,20 @@ Now bring in [[newtons-second-law|Newton's second law]], $F = ma$. If a body of 
 The time for one trip around is the [[period]] $T$. In that time the angle goes through $2\pi$, so $\omega = 2\pi/T$, or $2\pi f$ with the frequency $f$ in Hz. Engineers usually quote rotation rates in revolutions per minute, and to turn $N$ rpm into rad/s you multiply by $2\pi$ radians per revolution and divide by 60 seconds per minute, $\omega = 2\pi N/60$. The Earth's period is the $86{,}164\,\text{s}$ from the opening, so it turns at $2\pi/86{,}164 = 7.292\times10^{-5}\,\text{rad/s}$. I'll call that $\Omega$, capital, to keep it apart from the $\omega$ of anything else, and then a site at latitude $\phi$ moves east at $\Omega R\cos\phi$.
 
 :::think
-Now a case with no string and no track: a satellite going around just above the ground, with no air and nothing to run into. Gravity is the only force on it, so gravity has to supply the whole centripetal force. How fast must it go, and how long does one lap take? Use $g = 9.81\,\text{m/s}^2$ and $R = 6{,}371\,\text{km}$.
+Now a case with no string and no track: a satellite going around just above the ground, with no air and nothing to run into. Gravity is the only force on it, so gravity has to supply the whole centripetal force. How long does one lap take? Write it with the strength of gravity $g$ and the planet's radius $R$, and then put in the Earth's numbers, $9.81\,\text{m/s}^2$ and $6{,}371\,\text{km}$.
+
+```formula
+lhs: T
+answer: 2 * pi * sqrt(R / g)
+vars: [g, R]
+catch:
+  - answer: sqrt(g * R)
+    say: That's the speed it has to go at, and you'll need it. How long is a lap at that speed?
+  - answer: sqrt(R / g)
+    say: The units are right, but a lap is longer than one radius.
+  - answer: 2 * pi * sqrt(g / R)
+    say: Check the units. This comes out in one over seconds.
+```
 
 ---
 
@@ -69,7 +95,7 @@ The satellite's mass never came into it, because the force gravity supplies, $mg
 
 $$T = \frac{2\pi R}{v} = 2\pi\sqrt{\frac{R}{g}} \approx 5{,}060\,\text{s} \approx 84\,\text{min}$$
 
-That's the first number of orbital mechanics, and we got it without any orbital mechanics. A real orbit at $400\,\text{km}$ is a bit slower ($7.67\,\text{km/s}$, 92.4 min) because gravity is weaker up there, and the [gravitation](lesson:gravitation) lesson does it properly with $v = \sqrt{\mu/r}$. And notice that $7.9\,\text{km/s}$ is a sideways speed. Reaching orbit is mostly a matter of going sideways very fast, not of going up.
+That's the first number of orbital mechanics, and we got it without any orbital mechanics. A real orbit at $400\,\text{km}$ is a bit slower ($7.67\,\text{km/s}$, 92.4 min) because gravity is weaker up there, and the [gravitation](lesson:gravitation) lesson does it properly. And notice that $7.9\,\text{km/s}$ is a sideways speed. Reaching orbit is mostly a matter of going sideways very fast, not of going up.
 :::
 
 ```problem
@@ -122,13 +148,120 @@ solution: |
   One lap takes $T = 2\pi R/v \approx {{T:3}}\,\text{min}$. The craft's mass never entered, so this speed is the same for anything skimming that surface, and a smaller body with weaker gravity is a good deal easier to orbit.
 ```
 
+```problem
+id: finish-the-battery-bracket
+level: 1
+params:
+  m: {range: [8, 30], step: 2}
+  r: {range: [0.4, 1.2], step: 0.1}
+  n: {range: [30, 70], step: 5}
+  a: {range: [20, 60], step: 5}
+derived:
+  w: 2 * pi * n / 60
+  Fi: m * w^2 * r
+  Fa: m * a
+  F: sqrt(Fi^2 + Fa^2)
+  sum: Fi + Fa
+require: [Fi > 0.4 * Fa, Fa > 0.4 * Fi]
+prompt: |
+  This one is half done, and you finish it.
+
+  An upper stage is spun up so that it holds its direction while its solid motor burns. Inside, a battery of ${{m}}\,\text{kg}$ is bolted to a bracket ${{r}}\,\text{m}$ from the spin axis. The stage turns at ${{n}}\,\text{rpm}$, and the motor is accelerating it at ${{a}}\,\text{m/s}^2$ along that axis. With what force does the bracket hold the battery? (There's no weight to count out here.)
+
+  **First,** the spin rate in radians per second:
+
+  $$\omega = \frac{2\pi\times{{n}}}{60} = {{w}}\,\text{rad/s}$$
+
+  **Second,** to go around its circle the battery needs a force toward the axis:
+
+  $$m\omega^2 r = ({{m}})({{w}})^2({{r}}) \approx {{Fi}}\,\text{N}$$
+
+  **Third,** the battery also has to keep up with the stage, and the bracket is the only thing touching it.
+answer: F
+unit: N
+hints:
+  - Newton's second law along the axis gives the other force the bracket has to supply.
+  - The bracket supplies one force, and these are two components of it. What's the angle between them?
+solution: |
+  The battery speeds up along the axis with everything else, at ${{a}}\,\text{m/s}^2$, and nothing but the bracket can push it. So the bracket also has to supply
+
+  $$m a = ({{m}})({{a}}) = {{Fa}}\,\text{N}$$
+
+  along the axis. The other force points in toward the axis, so the two are at right angles, and they add like the sides of a right triangle:
+
+  $$F = \sqrt{ {{Fi}}^2 + {{Fa}}^2 } \approx {{F:3}}\,\text{N}$$
+
+  Adding the two numbers directly gives ${{sum:3}}\,\text{N}$, which is more than the bracket ever feels.
+```
+
+```problem
+id: balance-check
+level: 2
+params:
+  d: {range: [1.6, 3], step: 0.2}
+  n: {range: [30, 60], step: 5}
+  off: {choice: [-8, -7, -6, -5, -4, -3, 3, 4, 5, 6, 7, 8]}
+derived:
+  w0: 2 * pi * n / 60
+  aA: round(w0^2 * (d / 2 + off / 100), 2)
+  aB: round(w0^2 * (d / 2 - off / 100), 2)
+  sum: aA + aB
+  w2: sum / d
+  rA: aA / w2
+  half: d / 2
+  x: 100 * abs(rA - half)
+  w: sqrt(w2)
+  rpm: w * 60 / (2 * pi)
+prompt: |
+  A satellite is spinning in orbit with its engines off. Two accelerometers are fixed to opposite walls, ${{d}}\,\text{m}$ apart, and the middle of the line between them is the middle of the satellite. The satellite was balanced on the ground so that it would turn about that middle.
+
+  The two should agree, then, and they don't. A reads ${{aA:.2f}}\,\text{m/s}^2$ and B reads ${{aB:.2f}}\,\text{m/s}^2$, both along the line between them. Nobody wrote down the spin rate.
+
+  How far from the middle is the axis it's really turning about? (It crosses the line between the two sensors. In free fall they read only what the spin gives them.)
+answer: x
+unit: cm
+tolerance: 0.03
+hints:
+  - Each reading is the same $\omega^2$ times a different distance. You don't know either distance, but you know something about the two of them together.
+  - Add the readings.
+solution: |
+  There are two unknown distances and an unknown spin rate, and we have two readings, so we need a third fact. It's the size of the satellite: the two distances from the axis have to add up to ${{d}}\,\text{m}$.
+
+  Both sensors go around at the same $\omega$, so A reads $\omega^2 r_A$ and B reads $\omega^2 r_B$. Add them:
+
+  $$\omega^2 (r_A + r_B) = {{aA:.2f}} + {{aB:.2f}} = {{sum:.2f}}\,\text{m/s}^2 \qquad\Longrightarrow\qquad \omega^2 = \frac{ {{sum:.2f}} }{ {{d}} } \approx {{w2:5}}\,\text{s}^{-2}$$
+
+  That gives the distance from the axis to A,
+
+  $$r_A = \frac{ {{aA:.2f}} }{ {{w2:5}} } \approx {{rA:4}}\,\text{m}$$
+
+  and the middle is ${{half}}\,\text{m}$ from A. So the axis is about ${{x:3}}\,\text{cm}$ off, on the side of the sensor with the smaller reading. The spin rate comes out too, ${{w:3}}\,\text{rad/s}$ or about ${{rpm:3}}\,\text{rpm}$.
+```
+
 ## Rotating frames: centrifugal and Coriolis
 
 Newton's laws hold in an [[inertial-frame]], one that's neither accelerating nor rotating. The ground turns with the Earth, so strictly it isn't one, though we usually pretend it is, as in [Newton's laws](lesson:newtons-laws). When that stops being good enough there are two ways to go. We can work in an inertial frame and treat the turning ground as one more moving thing. Or we can stay on the ground, in the [[rotating-frame]], and patch Newton's second law by *adding* two terms. They're called fictitious forces, because no body exerts them. They're what inertia looks like from something that's turning.
 
 To see where they come from, put a block on a turntable and compare what a person beside it sees with what a rider on it sees. Let the block sit still at radius $r$. The person beside it sees it going around a circle, so some real force, friction or a wall, must be pushing it inward with $m\omega^2 r$. The rider sees a block that doesn't accelerate at all, with that same inward push on it. To make the second law balance, the rider has to add $m\omega^2 r$ pointing outward, and that's the [[centrifugal-force]].
 
-Now let the block slide outward along a radial rail fixed to the turntable, at a steady speed $v$ as the rider sees it. From outside, the block's sideways velocity grows for two reasons, each at the rate $\omega v$. First, the rail moves sideways faster the farther out you go: at radius $r$ it moves at $\omega r$, so as the block slides out at $v = dr/dt$, the sideways speed it has to keep up with grows at $\omega\,dr/dt = \omega v$. Second, the block's outward velocity is itself being swung around at $\omega$, and a vector of length $v$ turning at rate $\omega$ changes at $\omega v$, sideways, which is the same thin triangle we drew for circular motion.
+Now let the block slide outward along a radial rail fixed to the turntable, at a steady speed $v$ as the rider sees it. To the rider nothing about the block's motion is changing. The person standing beside the turntable sees something else: the block's velocity keeps changing sideways, square to the rail, and it does so for two separate reasons.
+
+:::think
+Find the two reasons and add them up. One has to do with where the block is, because the rail moves sideways at $\omega r$ and $r$ is growing. The other has to do with where the block is heading, because the rail it's sliding along keeps swinging around. How fast is the velocity changing sideways, altogether?
+
+```formula
+lhs: a
+answer: 2 * omega * v
+vars: [omega, v]
+catch:
+  - answer: omega * v
+    say: That's one of the two. Which one did you count, the rail getting faster farther out or the block's own velocity being turned?
+```
+
+---
+
+Each of them changes it at the rate $\omega v$. First, the rail moves sideways faster the farther out you go: at radius $r$ it moves at $\omega r$, so as the block slides out at $v = dr/dt$, the sideways speed it has to keep up with grows at $\omega\,dr/dt = \omega v$. Second, the block's outward velocity is itself being swung around at $\omega$, and a vector of length $v$ turning at rate $\omega$ changes at $\omega v$, sideways, which is the same thin triangle we drew for circular motion. The two point the same way, so together they make $2\omega v$.
+:::
 
 So the rail has to push the block sideways, in the direction of rotation, with $2m\omega v$. The rider sees the block moving steadily while the rail pushes on it, and to balance the books needs one more term, $2m\omega v$ against the rotation. That's the [[coriolis-effect|Coriolis]] term. Take the rail away and nothing pushes the block sideways, so to the rider it drifts backward, as the figure shows.
 
@@ -249,15 +382,230 @@ solution: |
   Because the Earth turns, the pad is moving east at $\Omega R\cos\phi$, and the rocket has that velocity before it lights its engines. Launching east adds to it, so the engines have less of the orbital speed to supply. The factor $\cos\phi$ is nearly 1 at Kourou (about $463\,\text{m/s}$) and about $0.82$ at $35^\circ$ N (about $380\,\text{m/s}$), so the site near the equator gets roughly $80\,\text{m/s}$ more for free. A launch westward would first have to cancel that eastward velocity before building up speed in the other direction, which raises the required $\Delta v$ by about $2\Omega R\cos\phi$ compared with a launch to the east.
 ```
 
+```problem
+id: pad-that-faces-west
+level: 2
+params:
+  la: {range: [28, 40], step: 1}
+  lb: {range: [3, 12], step: 1}
+  P: {range: [200, 350], step: 10}
+  k: {range: [0.3, 0.6], step: 0.05}
+  f: {choice: [0.7, 0.8, 0.88, 1.12, 1.2, 1.3]}
+derived:
+  ua: 7.292e-5 * 6378000 * cosd(la)
+  ub: 7.292e-5 * 6378000 * cosd(lb)
+  du: ua + ub
+  extra: k * du
+  S: round(P + f * extra, -1)
+  can: P + extra
+  left: can - S
+  gap: abs(left)
+require: gap > 15
+prompt: |
+  A country's only launch pad is at latitude ${{la}}^\circ$, and its open sea is to the west. So its rockets fly due west, and the one they have puts ${{P}}\,\text{kg}$ into a low orbit that way. Their next satellite is ${{S}}\,\text{kg}$.
+
+  Somebody suggests renting a pad at latitude ${{lb}}^\circ$, where the sea is to the east, and flying the same rocket to the same height from there. For this rocket, every meter per second that it doesn't have to supply itself is worth ${{k}}\,\text{kg}$ more payload.
+
+  Would the satellite fly? Answer with the payload to spare from the rented pad, and make it negative if the satellite is still too heavy. ($\Omega = 7.292\times10^{-5}\,\text{rad/s}$, $R = 6{,}378\,\text{km}$.)
+answer: left
+unit: kg
+abs: 4
+hints:
+  - The orbit needs the same speed either way, measured in a frame that doesn't turn with the Earth. What does the rocket already have in that frame at each pad?
+  - Flying west, the ground's speed counts against the rocket. Flying east, it counts for it.
+solution: |
+  The payload depends on how much speed the rocket has to supply, so compare that for the two pads. In a frame that doesn't turn with the Earth, both pads are moving east, at $\Omega R\cos\phi$:
+
+  $$\text{home: } (7.292\times10^{-5})(6.378\times10^6)\cos {{la}}^\circ \approx {{ua:4}}\,\text{m/s} \qquad \text{rented: } (7.292\times10^{-5})(6.378\times10^6)\cos {{lb}}^\circ \approx {{ub:4}}\,\text{m/s}$$
+
+  At home the rocket flies west, so before it can build up any orbital speed it has to cancel its ${{ua:4}}\,\text{m/s}$. From the rented pad it flies east and gets ${{ub:4}}\,\text{m/s}$ for nothing. The rocket is spared both:
+
+  $${{ua:4}} + {{ub:4}} \approx {{du:4}}\,\text{m/s}, \qquad {{k}} \times {{du:4}} \approx {{extra:3}}\,\text{kg}$$
+
+  So from the rented pad it can carry about ${{P}} + {{extra:3}} \approx {{can:.0f}}\,\text{kg}$, against a satellite of ${{S}}\,\text{kg}$. That leaves ${{left:.0f}}\,\text{kg}$. Most of the gain comes from turning around, and only a little from being nearer the equator.
+```
+
+```problem
+id: drift-without-wind
+level: 3
+params:
+  v: {range: [600, 1000], step: 50}
+  t: {choice: [40, 50, 60, 70]}
+  la: {range: [0, 40], step: 5}
+  f: {choice: [0.6, 0.7, 1.3, 1.5, 1.8]}
+derived:
+  H: v * t / 1000
+  a: 2 * 7.292e-5 * v * cosd(la)
+  x: 0.5 * a * t^2
+  D: round(f * x)
+  wind: D - x
+prompt: |
+  A sounding rocket climbed at a steady ${{v}}\,\text{m/s}$ from a pad at latitude ${{la}}^\circ$, with its autopilot holding the thrust along the vertical the whole way. By the time it was ${{H}}\,\text{km}$ up, radar had it ${{D}}\,\text{m}$ west of the pad.
+
+  The range safety officer puts all of that down to the wind. You're asked to check. How much of the ${{D}}\,\text{m}$ was the wind's doing? Count it negative if the wind must have pushed the rocket east, and leave out any other sideways push from the air. ($\Omega = 7.292\times10^{-5}\,\text{rad/s}$.)
+answer: wind
+unit: m
+abs: 4
+hints:
+  - Would a rocket going straight up on a day with no wind at all come out exactly over its pad?
+  - The rocket is moving in a rotating frame, so it has a sideways acceleration, and at a steady climb that acceleration is constant.
+  - "The vertical isn't at right angles to the Earth's axis unless you're on the equator. Only the part of the velocity that is counts: $v\\cos\\phi$."
+solution: |
+  Even with no wind the ground turns out from under a climbing rocket, so work out that drift first and see what's left over for the wind.
+
+  Seen from the ground, the rocket has the sideways Coriolis acceleration $2\Omega v\sin\theta$, where $\theta$ is the angle between its velocity and the Earth's axis. At latitude $\phi$ the vertical makes an angle $90^\circ - \phi$ with the axis, so that's $2\Omega v\cos\phi$, toward the west:
+
+  $$a = 2(7.292\times10^{-5})({{v}})\cos {{la}}^\circ \approx {{a:4}}\,\text{m/s}^2$$
+
+  It's constant, so the drift grows like any fall from rest, as $\tfrac12 a t^2$. The climb took $t = {{H}}\times10^3/{{v}} = {{t}}\,\text{s}$, which gives
+
+  $$\tfrac12({{a:4}})({{t}})^2 \approx {{x:3}}\,\text{m}$$
+
+  to the west with no wind at all. Radar saw ${{D}}\,\text{m}$, so the wind's share is ${{D}} - {{x:3}} \approx {{wind:.0f}}\,\text{m}$, with a minus sign if it blew the rocket back toward the east. It's a tiny acceleration, but it had about a minute to work.
+```
+
 ## Spin as an engineering tool
 
 So far rotation has been something to correct for, but engineers also spin things on purpose, and $a = \omega^2 r$ does most of the sizing.
 
-Take artificial gravity. In a spinning station the floor pushes on the occupants' feet to keep them going around, and that push is what they feel as weight. Per kilogram it's $\omega^2 r$, so to get $1\,g_0$ at radius $r$ the station has to turn at $\omega = \sqrt{g_0/r}$. Why not make it small and spin it fast? Because a small radius causes two problems. The head, at radius $r - h$ for a person of height $h$, gets noticeably less acceleration than the feet, and anything moving along the radius, an arm or a person climbing toward the hub, gets a Coriolis acceleration $2\omega v$ that the inner ear picks up. A large radius fixes the first, and the small $\omega$ that goes with it fixes the second, so stations are designed big and slow.
+Take artificial gravity. In a spinning station the floor pushes on the occupants' feet to keep them going around, and that push is what they feel as weight. Per kilogram it's $\omega^2 r$, so to get $1\,g_0$ at radius $r$ the station has to turn at $\omega = \sqrt{g_0/r}$.
+
+:::think
+A small station would be a lot cheaper to launch, and it would give the same $1\,g_0$ at the floor if you spun it faster. So why not make it small? Look for two things that would bother the people inside, one when they stand still and one when they move.
+
+---
+
+The head, at radius $r - h$ for a person of height $h$, gets noticeably less acceleration than the feet, and anything moving along the radius, an arm or a person climbing toward the hub, gets a Coriolis acceleration $2\omega v$ that the inner ear picks up. A large radius fixes the first, and the small $\omega$ that goes with it fixes the second, so stations are designed big and slow.
+:::
 
 Spin also steadies things. A spinning body resists having the direction of its spin axis changed, for reasons we'll get to in [rotational dynamics](lesson:rotational-dynamics). So upper stages, small satellites and spin-stabilized probes are spun up to somewhere between a few and some tens of rpm, and then they hold their [[attitude]], the way they point, with no active control at all.
 
 And spin is how we test things under load. To test a component at, say, $20\,g_0$, you mount it at radius $r$ on a rotor and turn it until $\omega^2 r = 20 g_0$. On an $8\,\text{m}$ arm that's $\sqrt{20\times9.81/8} \approx 4.95\,\text{rad/s}$, about 47 rpm. The same formula sizes the human centrifuges used to reproduce the [g-loads](lesson:newtons-laws) of an ascent for training.
+
+```problem
+id: shortest-arm
+level: 2
+params:
+  A: {range: [15, 40], step: 5}
+  p: {choice: [5, 10, 15, 20]}
+  D: {range: [0.3, 0.8], step: 0.1}
+derived:
+  ri: D * 100 / p
+  ro: ri + D
+  kk: 1 + p / 100
+  a: A * g0
+  w: sqrt(a / ri)
+  rpm: w * 60 / (2 * pi)
+require: [ro > 2, ro < 9]
+prompt: |
+  A box of electronics has to be tested on a centrifuge. Everything in it must get at least ${{A}}\,g_0$, and nothing in it may get more than ${{p}}\%$ above that, or you'd be breaking parts that would have been fine in flight. The box is ${{D}}\,\text{m}$ deep, and it's mounted with its depth along the arm.
+
+  The lab would like to use the shortest arm that can do this. How fast should it turn?
+answer: rpm
+unit: rpm
+hints:
+  - All of the box goes around at the same rate. So which side of it gets the most, and by what factor?
+  - The ratio of the two accelerations is the ratio of the two radii, and the radii differ by the depth of the box.
+solution: |
+  Everything in the box turns at the same $\omega$, so the acceleration $\omega^2 r$ goes up with the distance from the axis. The near side gets the least and the far side the most, and the spin rate drops out of their ratio. So the spread fixes the arm, and after that the level fixes the spin.
+
+  Say the near side is at radius $r$. The far side is at $r + {{D}}$, and it may have at most ${{kk}}$ times as much:
+
+  $$\frac{r + {{D}} }{r} = {{kk}} \qquad\Longrightarrow\qquad r = \frac{ {{D}} }{ {{kk}} - 1 } \approx {{ri:4}}\,\text{m}$$
+
+  A longer arm would even things out more, and a shorter one would break the rule. Now the near side has to get ${{A}}\,g_0$:
+
+  $$\omega = \sqrt{\frac{ {{A}}\times9.807 }{ {{ri:4}} }} \approx {{w:4}}\,\text{rad/s}$$
+
+  which is about ${{rpm:3}}\,\text{rpm}$, on an arm that reaches ${{ro:3}}\,\text{m}$ to the far side of the box.
+```
+
+```problem
+id: gravity-on-a-cable
+level: 3
+params:
+  m1: {range: [20, 40], step: 2}
+  m2: {range: [8, 20], step: 2}
+  n: {choice: [2, 2.5, 3, 3.5, 4]}
+  f: {choice: [0.5, 0.6, 0.7, 0.8]}
+derived:
+  mt: m1 + m2
+  a: 3.71
+  w: 2 * pi * n / 60
+  r: a / w^2
+  L: r * mt / m2
+  Lb: round(f * L)
+  rb: Lb * m2 / mt
+  ab: w^2 * rb
+  gs: ab / 9.80665
+prompt: |
+  The crew of a ship on its way to Mars could have some weight on the trip. Tie the crew cabin to the spent stage that sent them off, let out a long cable, and set the pair turning about each other. The question is how much cable to pack.
+
+  Treat the cabin and the stage as two points, and leave out the mass of the cable.
+steps:
+  - ask: |
+      The cabin has a mass $m_1$ and the spent stage a mass $m_2$. They turn at an angular velocity $\omega$, and the crew should feel an acceleration $a$. How long must the cable be?
+    lhs: L
+    answer: a / omega^2 * (1 + m1 / m2)
+    vars: [a, omega, m1, m2]
+    symbols: {m1: m_1, m2: m_2}
+    catch:
+      - {answer: a / omega^2, say: "That's how far the cabin is from the point it circles. The stage isn't at that point."}
+      - {answer: 2 * a / omega^2, say: "That's right when the two ends weigh the same. Which end is closer to the middle if they don't?"}
+      - {answer: a / omega^2 * (1 + m2 / m1), say: "The masses are the wrong way around. The heavier end makes the smaller circle."}
+    hints:
+      - First find how far the cabin has to be from the point it's circling.
+      - Nothing outside pushes on the pair, so that point is their center of mass. [Momentum and impulse](lesson:momentum-impulse) finds it.
+    solution: |
+      To feel $a$, the cabin has to be going around a circle of radius $r_1 = a/\omega^2$. The center of that circle is the point that doesn't accelerate, the center of mass of the pair, which divides the cable so that $m_1 r_1 = m_2 r_2$. So the stage is $r_2 = r_1 m_1/m_2$ from it on the other side, and
+
+      $$L = r_1 + r_2 = \frac{a}{\omega^2}\left(1 + \frac{m_1}{m_2}\right)$$
+
+      A light counterweight means a long cable.
+  - ask: |
+      The cabin is ${{m1}}\,\text{t}$ and the spent stage ${{m2}}\,\text{t}$. The crew is to feel the gravity of Mars, $3.71\,\text{m/s}^2$, and the doctors won't allow more than ${{n}}\,\text{rpm}$, because people get sick. What's the shortest cable that will do?
+    answer: L
+    unit: m
+    hints:
+      - The faster they turn, the shorter the cable, so turn as fast as the doctors allow.
+    solution: |
+      The cable gets shorter as $1/\omega^2$, so use all of the ${{n}}\,\text{rpm}$, which is $2\pi({{n}})/60 = {{w}}\,\text{rad/s}$. The cabin's circle then has a radius of $3.71/{{w}}^2 \approx {{r}}\,\text{m}$, and the cable is
+
+      $$L = {{r}} \times \left(1 + \frac{ {{m1}} }{ {{m2}} }\right) \approx {{L:3}}\,\text{m}$$
+  - ask: |
+      The cable that fits on the ship's reel is ${{Lb}}\,\text{m}$ long, and the doctors haven't changed their minds. How much gravity can the crew have, in units of $g_0$?
+    answer: gs
+    unit: g
+    hints:
+      - How much of the ${{Lb}}\,\text{m}$ is on the cabin's side of the center of mass?
+    solution: |
+      The center of mass divides the shorter cable in the same proportion, so the cabin is at
+
+      $$r_1 = {{Lb}} \times \frac{ {{m2}} }{ {{mt}} } \approx {{rb}}\,\text{m}$$
+
+      and at ${{n}}\,\text{rpm}$ the crew feel $\omega^2 r_1 = ({{w}})^2({{rb}}) \approx {{ab:3}}\,\text{m/s}^2$, about ${{gs:3}}\,g_0$. The gravity goes in proportion to the cable. To get the rest back you'd have to turn faster, or keep more mass on the far end.
+```
+
+```problem
+id: twice-the-load
+type: self
+level: 2
+prompt: |
+  A valve has passed its test at $20\,g_0$ on a centrifuge with an $8\,\text{m}$ arm, turning at 47 rpm. Now the launch vehicle has changed and the valve has to be tested at $40\,g_0$. A colleague has written the new procedure: "Same arm, same fixture. The load doubles, so run it at 94 rpm."
+
+  You're asked to sign it. Write back. Say what would happen at 94 rpm, what the rate should be, and name one other thing you'd want checked before anybody turns the arm at the higher load.
+rubric:
+  - The acceleration goes as the square of the spin rate, so 94 rpm would give four times the load, about 80 g₀
+  - The right rate is √2 times the old one, about 66 to 67 rpm
+  - At 80 g₀ the valve could be broken by the test, and nobody would learn anything about it at 40
+  - Names a sensible check, such as whether the arm, the fixture's bolts and the counterweight are rated for twice the force
+solution: |
+  Don't run it at 94. The load is $\omega^2 r$, so with the same arm it goes up as the square of the rate, and twice the rate would put the valve at $80\,g_0$. If it broke we'd have learned nothing about $40$, and we'd need another valve.
+
+  To double the load, multiply the rate by $\sqrt2$: $47\times1.41 \approx 66\,\text{rpm}$. From scratch it's the same, $\sqrt{40\times9.81/8} \approx 7.0\,\text{rad/s}$, which is about 67 rpm.
+
+  Before running it I'd check what holds the valve. Its fixture, the bolts and the arm all have to supply twice the inward force they did last time, and the counterweight on the other end pulls twice as hard too. I'd want to see their rated load, and I'd come up to speed in steps, reading the accelerometer at each one.
+```
 
 :::note
 Why call centrifugal force fictitious? Because in an inertial frame it isn't there. Think of a stone in a spinning bucket. Seen from outside, the stone would fly off in a straight line if the bucket stopped holding it, and it's the *wall of the bucket* pushing inward that keeps bending it onto a circle. Seen from inside the bucket, the stone seems to be pressed outward against the wall. Both descriptions are right, and we use whichever makes the arithmetic easier.
@@ -277,8 +625,12 @@ type: expression
 level: 2
 vars: {g: [1, 12], r: [20, 400]}
 prompt: |
-  A spinning station should give a floor-level acceleration `g` at radius `r`. Write the angular velocity $\omega$ it needs, in terms of `g` and `r` (use `sqrt`).
+  A spinning station should give its crew an acceleration $g$ at the floor, a distance $r$ from the axis. Write the angular velocity it needs.
+lhs: \omega
 answer: sqrt(g / r)
+catch:
+  - {answer: g / r, say: "Check the units. That's the square of what you want."}
+  - {answer: sqrt(r / g), say: "With this one a bigger station would have to turn faster. Is that right?"}
 answerTex: \sqrt{g/r}
 solution: |
   The floor has to supply the centripetal acceleration, so set $\omega^2 r = g$, divide by $r$ and take the square root: $\omega = \sqrt{g/r}$.

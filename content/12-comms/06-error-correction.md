@@ -2,16 +2,26 @@
 id: error-correction
 title: Error-Correcting Codes
 summary: How structured redundancy lets a receiver repair the errors that noise causes, and how close practical codes come to the Shannon limit.
-minutes: 36
+minutes: 105
 prereqs:
   - channel-capacity
 exercises:
   - channel-capacity
+  - em-waves
 objectives:
-  - Encode and decode a Hamming(7,4) word and correct a single-bit error
-  - Define code rate, Hamming distance and coding gain
-  - Describe the code families used in space (convolutional, Reed–Solomon, turbo, LDPC)
-  - Choose between retransmission and forward error correction
+  - Encode a Hamming(7,4) word, and find and correct a single flipped bit in this code or a longer one built the same way
+  - Say from a code's minimum distance what it can detect and what it can correct, and what becomes of the errors it can't
+  - Turn code rate and coding gain into data rate, bandwidth, power or distance
+  - Say what convolutional, Reed–Solomon, turbo and LDPC codes are each good at, and size a Reed–Solomon scheme for a burst of errors
+  - Choose between retransmission and forward error correction, with numbers
+practice:
+  - finish-the-fifteen
+  - hamming-encode
+  - scrub-the-memory
+  - old-probe-new-code
+  - code-or-ask-again
+  - ride-out-the-dropout
+  - turn-the-code-off
 terms:
   - error-correcting-code
   - hamming-code
@@ -68,9 +78,32 @@ In the smallest case we can see it all at once. Put the eight 3-bit words at the
 
 ## How many errors a code can fix
 
-The cube works for any code, though we can't draw it past three bits. Around each codeword, imagine a ball holding every word within $t$ flips of it. If no two balls overlap, a word with $t$ or fewer errors is still inside the ball of the codeword that was sent, and a decoder that picks the nearest codeword can't go wrong. So how big can $t$ be? A word inside two balls at once would be within $t$ of two codewords, and those two would then be no more than $2t$ apart. They're at least $d_{\min}$ apart, so the balls stay separate as long as $2t < d_{\min}$, and the largest whole number that satisfies that is
+The cube works for any code, though we can't draw it past three bits. Around each codeword, imagine a ball holding every word within $t$ flips of it. If no two balls overlap, a word with $t$ or fewer errors is still inside the ball of the codeword that was sent, and a decoder that picks the nearest codeword can't go wrong. So how big can $t$ be? A word inside two balls at once would be within $t$ of two codewords, and those two would then be no more than $2t$ apart. But no two codewords are closer than $d_{\min}$.
+
+:::think
+Take $d_{\min}$ to be odd, as it is for the repetition code. What's the largest number of flips $t$ that is certain to be corrected?
+
+```formula
+lhs: t
+answer: (dmin - 1) / 2
+vars: [dmin]
+symbols:
+  dmin: 'd_{\min}'
+catch:
+  - answer: dmin / 2
+    say: That's where two balls just touch, and with an odd distance it isn't a whole number of flips. What's the largest whole number below it?
+  - answer: dmin - 1
+    say: With that many flips the receiver can still see that something is wrong. Is the word still nearest to the codeword that was sent?
+```
+
+---
+
+The balls stay separate as long as $2t < d_{\min}$. With $d_{\min}$ odd, the largest whole number that satisfies that is $(d_{\min}-1)/2$.
+
+If $d_{\min}$ is even, $(d_{\min}-1)/2$ ends in a half, and since flips come whole we have to round down. The brackets $\lfloor\;\rfloor$ mean "round down", and with them one formula does for both:
 
 $$t = \left\lfloor \frac{d_{\min}-1}{2} \right\rfloor$$
+:::
 
 For the repetition code, $d_{\min} = 3$ gives $t = 1$, the single flip we watched it fix.
 
@@ -232,6 +265,31 @@ How far apart are the codewords? Hamming(7,4) corrects every single flip, so $t 
 
 It also wastes nothing. There are $2^4 = 16$ codewords, each with 7 neighbors one flip away, so each codeword's ball of radius 1 holds $1 + 7 = 8$ words. And $16 \times 8 = 128 = 2^7$, which is every 7-bit word there is. Whatever arrives is either a codeword or one flip from exactly one codeword. A code whose balls fill the space like this, with no gaps and no overlaps, is called *perfect*, and very few codes manage it.
 
+Nothing in the design is special to three checks. Take $m$ of them, number the positions in binary as before, and put the parity bits at 1, 2, 4, 8 and so on. Every single flip, wherever it is, has to make its own pattern of passes and failures.
+
+:::think
+With $m$ checks, what's the longest word that will work?
+
+```formula
+lhs: n
+answer: 2 ^ m - 1
+vars: [m]
+catch:
+  - answer: 2 ^ m
+    say: That's how many patterns there are. Is there one that no flip may use?
+  - answer: 2 ^ m - 1 - m
+    say: That counts the data bits. A parity bit can be flipped too, and it needs a pattern of its own.
+```
+
+---
+
+Each check either passes or fails, so $m$ of them can come out in $2^m$ ways. One of those, all of them passing, has to mean that nothing is wrong, and the rest can each stand for one position:
+
+$$n = 2^m - 1$$
+
+Three checks give the 7 we have. Four give 15, of which 11 carry data, and ten give 1,023. The number of checks grows only as the logarithm of the length, so for a long word they cost next to nothing. But a long word is also more likely to be hit twice, and this code can't stand that.
+:::
+
 ```problem
 id: hamming-family-rate
 level: 1
@@ -251,15 +309,158 @@ solution: |
   Longer Hamming codes have better rates, since the parity bits grow only as the logarithm of the length. But they still correct only one error per block, so they're used in memory chips and for short words, and not for deep space.
 ```
 
+```problem
+id: finish-the-fifteen
+level: 1
+params:
+  a1: {int: [0, 1]}
+  a2: {int: [0, 1]}
+  a3: {int: [0, 1]}
+  a4: {int: [0, 1]}
+  a5: {int: [0, 1]}
+  a6: {int: [0, 1]}
+  a7: {int: [0, 1]}
+  a8: {int: [0, 1]}
+  a9: {int: [0, 1]}
+  a10: {int: [0, 1]}
+  a11: {int: [0, 1]}
+  a12: {int: [0, 1]}
+  a13: {int: [0, 1]}
+  a14: {int: [0, 1]}
+  a15: {int: [0, 1]}
+derived:
+  c1: a1 + a3 + a5 + a7 + a9 + a11 + a13 + a15
+  c2: a2 + a3 + a6 + a7 + a10 + a11 + a14 + a15
+  c4: a4 + a5 + a6 + a7 + a12 + a13 + a14 + a15
+  c8: a8 + a9 + a10 + a11 + a12 + a13 + a14 + a15
+  s1: mod(c1, 2)
+  s2: mod(c2, 2)
+  s4: mod(c4, 2)
+  s8: mod(c8, 2)
+  pos: s1 + 2 * s2 + 4 * s4 + 8 * s8
+require: s4 + s8 > 0
+prompt: |
+  This one is half done, and you finish it.
+
+  A flight computer guards its memory with a longer Hamming code. It has 15 positions, numbered in binary from 0001 to 1111, with parity bits at 1, 2, 4 and 8. Each parity bit checks the positions whose binary number has a 1 in the same place as its own, and makes the number of 1s among them even. This word has just been read back, and at most one of its bits has flipped:
+
+  | Position | 1 to 5 | 6 to 10 | 11 to 15 |
+  |:--|:--:|:--:|:--:|
+  | Bits | ${{a1}}\;{{a2}}\;{{a3}}\;{{a4}}\;{{a5}}$ | ${{a6}}\;{{a7}}\;{{a8}}\;{{a9}}\;{{a10}}$ | ${{a11}}\;{{a12}}\;{{a13}}\;{{a14}}\;{{a15}}$ |
+
+  **First,** the check at position 1 covers the odd positions: 1, 3, 5, 7, 9, 11, 13, 15. They hold ${{c1}}$ ones, so $s_1 = {{s1}}$.
+
+  **Second,** the check at position 2 covers 2, 3, 6, 7, 10, 11, 14, 15. They hold ${{c2}}$ ones, so $s_2 = {{s2}}$.
+
+  **Third,** work out which positions the other two checks cover, do the same with them, and say which position has to be flipped back.
+answer: pos
+abs: 0.4
+hints:
+  - The check at position 4, binary 0100, covers every number with a 1 in that place, starting with 4, 5, 6 and 7. Which four more are there up to 15?
+  - Read $s_8 s_4 s_2 s_1$ as a binary number.
+solution: |
+  The check at 4 (0100) covers the numbers with a 4 in their binary make-up: 4, 5, 6, 7, 12, 13, 14, 15. They hold ${{c4}}$ ones, so $s_4 = {{s4}}$.
+
+  The check at 8 (1000) covers 8 to 15. They hold ${{c8}}$ ones, so $s_8 = {{s8}}$.
+
+  The syndrome is $s_8 s_4 s_2 s_1 = {{s8}}{{s4}}{{s2}}{{s1}}$, and its 1s stand for 8, 4, 2 and 1 from left to right, so it reads ${{pos}}$. That's the position to flip back.
+
+  Twice the length took one more check, and nothing else about the decoder changed.
+```
+
+```problem
+id: scrub-the-memory
+level: 3
+params:
+  W: {choice: [8, 16, 32]}
+  ui: {choice: [5, 10, 20]}
+  Y: {choice: [2, 3, 5]}
+derived:
+  u: ui * 1e-7
+  lost: 741 * u ^ 2
+  day: W * 1e6 * lost
+  year: day * 365
+  mission: year * Y
+  hrs: 24 / mission
+require: [hrs > 0.2, hrs < 20]
+prompt: |
+  In orbit, energetic particles now and then flip a bit in a computer's memory. This one stores each 32-bit word in 39 bits: a Hamming code with one more parity bit, which brings its minimum distance to 4. Flips pile up if nobody looks, so a small circuit goes through the whole memory at regular intervals, reads every word, corrects what it can and writes it back. That's called scrubbing.
+steps:
+  - ask: |
+      Between one scrub and the next, each bit flips with a small probability $p$, independently of the others. What's the probability that a word of $n$ bits has collected just enough flips that the code can no longer put it right? With $p$ this small you can leave out the chance that the other bits stayed as they were, since that's as good as 1, and the chance of still more flips, which is tiny.
+    lhs: P_{\text{lost}}
+    answer: n * (n - 1) / 2 * p ^ 2
+    vars: {n: [10, 100], p: [0.0001, 0.01]}
+    catch:
+      - {answer: n * p, say: "That's the chance of a single flip. What does a code with a minimum distance of 4 do with one of those?"}
+      - {answer: n * (n - 1) * (n - 2) / 6 * p ^ 3, say: "That's three flips. How many does a minimum distance of 4 let the code correct for certain?"}
+      - {answer: p ^ 2, say: "That's the chance for one particular pair of bits. How many pairs are there in the word?"}
+      - {answer: n * (n - 1) * p ^ 2, say: "That counts every pair twice, once in each order."}
+      - {answer: n ^ 2 * p ^ 2, say: "A bit can't pair up with itself, and each pair should count once."}
+      - {answer: n * (n - 1) / 2 * p ^ 2 * (1 - p) ^ (n - 2), say: "That's exact. Now drop the last factor, which is as good as 1 for the tiny p we have here."}
+    hints:
+      - With $d_{\min} = 4$, how many flips is the code certain to correct? One more than that and the word is lost.
+      - Two particular bits both flip with probability $p^2$. In how many ways can you choose the two?
+    solution: |
+      With $d_{\min} = 4$ the code corrects $\lfloor (4-1)/2 \rfloor = 1$ flip. It notices two but can't tell which two they were, so the second flip is the one that loses the word.
+
+      Two particular bits both flip with probability $p^2$. There are $n$ ways to choose the first and $n - 1$ to choose the second, and that counts every pair twice, so there are $n(n-1)/2$ pairs:
+
+      $$P_{\text{lost}} \approx \frac{n(n-1)}{2}\,p^2$$
+  - ask: |
+      The memory holds ${{W}}$ million words of 39 bits, and in this orbit a given bit flips with a probability of ${{u}}$ a day. It's scrubbed once a day. How many words does it lose in a year of 365 days, on average?
+    answer: year
+    unit: words
+    hints:
+      - Find the chance for one word in one day first, with $n = 39$. Then count words and days.
+    solution: |
+      For one word on one day, with $39 \times 38/2 = 741$ pairs,
+
+      $$P_{\text{lost}} = 741 \times ({{u}})^2 = {{lost}}$$
+
+      There are ${{W}}$ million words and 365 days, so the memory loses ${{lost}} \times {{W}}\times10^6 \times 365 \approx {{year:3}}$ words a year.
+  - ask: |
+      The mission lasts ${{Y}}$ years, and its designers will accept one lost word in all that time, on average. What's the longest they can leave between scrubs, in hours?
+    answer: hrs
+    unit: h
+    tolerance: 0.03
+    hints:
+      - Scrub twice as often and $p$ halves. What happens to $P_{\text{lost}}$, and how many more scrubs are there in a year?
+    solution: |
+      At one scrub a day the mission would lose ${{year:4}} \times {{Y}} \approx {{mission:4}}$ words, and we want 1. So how does the loss depend on the interval? Make it ten times shorter, and $p$ is ten times smaller, so each scrub finds a hundred times fewer double flips. But there are ten times as many scrubs. All in all the loss falls by ten, in proportion to the interval:
+
+      $$\frac{24\,\text{h}}{ {{mission:4}} } \approx {{hrs:3}}\,\text{h}$$
+
+      The code hasn't changed at all here. It can stand one flip in each word, and scrubbing sees to it that the second one seldom arrives before the first has been cleaned up.
+```
+
 ## What a code gains: rate, gain and the limit
 
 Redundancy isn't free. A code of rate $r$ sends $1/r$ code bits for every message bit, so either the link signals $1/r$ times faster, which takes $1/r$ times the bandwidth, or, at fixed bandwidth, the message gets through only $r$ times as fast.
 
-There's a less obvious cost in energy. Hold the transmitter power fixed, and say the receiver collects $P$ watts of it. At a message rate of $R_b$ bits per second, each message bit gets an energy $E_b = P/R_b$. The code bits go $1/r$ times faster and share the same power, so each of them gets
+There's a less obvious cost in energy. Hold the transmitter power fixed, and say the receiver collects $P$ watts of it. At a message rate of $R_b$ bits per second, each message bit gets an energy $E_b = P/R_b$. The code bits have to share the same power.
+
+:::think
+How much energy does each *code* bit get, in terms of $E_b$ and the code rate $r$?
+
+```formula
+lhs: E_s
+answer: r * Eb
+vars: [r, Eb]
+symbols: {Eb: E_b}
+catch:
+  - answer: Eb / r
+    say: That makes a code bit stronger than an uncoded one. Are there more bits to feed now, or fewer?
+```
+
+---
+
+They go out $1/r$ times faster, at $R_b/r$ of them a second, so each one gets
 
 $$E_s = \frac{P}{R_b/r} = r\,\frac{P}{R_b} = r\,E_b$$
+:::
 
-A rate-½ code is decoded from bits half as strong as the uncoded bits would have been. If you stopped there you'd expect coding to lose, since the demodulator now makes *more* mistakes than it would without the code, and the code has to repair all of them before it shows any profit.
+So a rate-½ code is decoded from bits half as strong as the uncoded bits would have been. If you stopped there you'd expect coding to lose, since the demodulator now makes *more* mistakes than it would without the code, and the code has to repair all of them before it shows any profit.
 
 It does show a profit, and a big one, because the decoder never judges a bit on its own; it uses the structure of the code, every bit cross-checked against others. To measure how big, we plot the error rate against [[eb-n0|$E_b/N_0$]] $= P/(N_0 R_b)$, the energy per *message* bit over the noise density, from [the capacity lesson](lesson:channel-capacity). That's the fair measure, because it charges the code for its overhead. A good code's curve lies far to the left of the uncoded one, and the horizontal gap between them at a chosen error rate is the [[coding-gain]]:
 
@@ -326,6 +527,66 @@ solution: |
   With a strong code, the demodulator decides each coded bit at a signal-to-noise ratio that is *negative* in decibels. It's often wrong about individual bits, and the decoder rebuilds the message from the structure of the code. That's also why soft decisions matter so much: the demodulator should pass on how confident it is about each bit, not just a hard 0 or 1.
 ```
 
+```problem
+id: old-probe-new-code
+level: 2
+cases:
+  - {need: 2.5, name: "the same code with a Reed–Solomon code wrapped around it"}
+  - {need: 1.5, name: "a short turbo code"}
+  - {need: 0.7, name: "a long turbo code"}
+params:
+  D: {range: [20, 60], step: 2}
+  v: {range: [2.8, 3.6], step: 0.1}
+derived:
+  g: 4.4 - need
+  ratio: 10 ^ (g / 20)
+  D2: D * ratio
+  more: D2 - D
+  yrs: more / v
+prompt: |
+  An old probe is leaving the solar system at ${{v}}\,\text{AU}$ a year. Its transmitter puts out $20\,\text{W}$ and its data are protected by a convolutional code that needs $E_b/N_0 = 4.4\,\text{dB}$. At this data rate the ground will no longer be able to read it once it's ${{D}}\,\text{AU}$ away.
+
+  Before that happens, new software can be sent up that uses {{name}}, which needs only ${{need}}\,\text{dB}$. How many more years of data does that buy, at the same data rate and with the same antennas?
+answer: yrs
+unit: years
+tolerance: 0.03
+hints:
+  - What happens to $E_b$ as the probe moves away, if nothing else changes?
+  - The received power falls as the square of the distance, as in [the lesson on radio waves](lesson:em-waves). How much farther does it take to lose the decibels the new code saves?
+solution: |
+  With the rate and the antennas fixed, only the distance changes $E_b/N_0$. The new code can live with $4.4 - {{need}} = {{g:.1f}}\,\text{dB}$ less, and the question is how much farther away that is.
+
+  Received power falls as $1/d^2$ ([radio waves](lesson:em-waves)), so moving from $d_1$ to $d_2$ costs $20\log_{10}(d_2/d_1)$ decibels. Set that equal to the gain:
+
+  $$\frac{d_2}{d_1} = 10^{ {{g:.1f}}/20 } \approx {{ratio}}$$
+
+  So the probe can be read out to ${{D}} \times {{ratio}} \approx {{D2}}\,\text{AU}$, which is ${{more:3}}\,\text{AU}$ farther, and at ${{v}}\,\text{AU}$ a year that takes ${{yrs:3}}$ years.
+
+  The $20\,\text{W}$ doesn't come into it. It's already inside the ${{D}}\,\text{AU}$.
+```
+
+```problem
+id: turn-the-code-off
+type: self
+level: 2
+prompt: |
+  A deep-space link runs at $20\,\text{kbit/s}$ of user data with a rate-½ convolutional code that needs $E_b/N_0 = 4.4\,\text{dB}$, and it has no margin to speak of. Uncoded, the same error rate would take $9.6\,\text{dB}$. The bandwidth isn't limited.
+
+  A manager looks at the budget and writes: "Half of what we transmit is check bits. Turn the code off and we'll get twice the data for the same power."
+
+  Write the reply. Say what user data rate the link could really carry without the code, at the same power and the same error rate, and explain where the manager's reasoning goes wrong. Then say in what kind of link they'd have a point.
+rubric:
+  - The rate would fall, by 5.2 dB or a factor of about 3.3, to about 6 kbit/s
+  - What's fixed is the power, so what counts is the energy each user bit needs, $E_b = P/R_b$. The check bits don't take capacity away from the data here
+  - The code costs bandwidth, so in a link that's short of bandwidth and has power to spare, a weaker code or none can carry more
+solution: |
+  Turning the code off would cost us more than two thirds of the data. Each user bit gets $E_b = P/R_b$, and $P$ is all we have. With the code a bit can be read at $4.4\,\text{dB}$. Without it, it takes $9.6\,\text{dB}$, which is $5.2\,\text{dB}$ or $10^{0.52} \approx 3.3$ times the energy. The only way to give each bit 3.3 times the energy from the same transmitter is to send them 3.3 times more slowly, so we'd be at about $20/3.3 \approx 6\,\text{kbit/s}$.
+
+  The reasoning would be right if the link could only pass a fixed number of bits a second, whatever they were. That isn't our limit. We're short of power and have bandwidth to spare, and the check bits are paid for in bandwidth.
+
+  In a link with plenty of signal and a narrow channel it's the other way around. There every check bit does take the place of a data bit, and the sensible thing is a code with a high rate, just strong enough for the errors that occur.
+```
+
 ## The families used in space
 
 I won't take any of these codes apart. What matters for us is what each is good at, and why two of them ended up working together.
@@ -338,13 +599,81 @@ The trouble with a Viterbi decoder is the way it fails. When it goes wrong, it f
 
 [[low-density-parity-check-code|LDPC codes]] take Hamming's idea and scale it up. They're defined by a very sparse parity-check matrix: many bits and many checks, with each check involving only a few bits. Iterative decoding by message passing brings them within a fraction of a decibel of capacity. Gallager invented them in 1960, but computers couldn't afford to decode them until the 1990s, and they're now used in Wi-Fi, 5G, DVB-S2 satellite television and the CCSDS standards that space agencies share for their links.
 
+```problem
+id: ride-out-the-dropout
+level: 3
+params:
+  R: {choice: [128, 256, 512]}
+  t: {range: [6, 20], step: 0.5}
+  lim: {range: [100, 360], step: 10}
+derived:
+  bits: R * t
+  bytes: bits / 8
+  x: bytes / 16
+  I: ceil(x)
+  fb: I * 255
+  wait: fb * 8 / R
+  spare: lim - wait
+  frac: x - floor(x)
+require: [frac > 0.15, frac < 0.88, abs(spare) > 12, abs(spare) < 110]
+prompt: |
+  A sounding rocket rolls slowly on its way up, and each time a fin passes in front of its antenna the link goes dead for up to ${{t}}\,\text{ms}$. The bits go out at ${{R}}\,\text{kbit/s}$, protected by the RS(255,223) code, which can put right any 16 bytes in a block of 255. The dropouts are far enough apart that a frame never meets two.
+
+  One dropout is much too long for one block. So the transmitter spreads the damage: it takes several blocks at once and sends the first byte of each, then the second byte of each, and so on to the last. The ground collects the whole frame of blocks and puts the bytes back in order before it decodes anything.
+
+  The people on the ground who would have to end the flight if it strays are watching these data, and they won't accept a wait of more than ${{lim}}\,\text{ms}$ while a frame comes in. Use as few blocks in a frame as will do. How many milliseconds are left over? Make it negative if the wait is too long.
+answer: spare
+unit: ms
+abs: 3
+hints:
+  - How many bytes does one dropout wipe out?
+  - If the frame has $I$ blocks, neighboring bytes in the stream belong to different blocks. How many of the lost bytes land in any one block?
+solution: |
+  The dropout wipes out ${{R}} \times {{t}} = {{bits}}$ bits, since a kilobit a second is a bit a millisecond. In bytes that's ${{bits}}/8 = {{bytes}}$, all in a row. (One more if it starts in the middle of a byte, which changes nothing below.)
+
+  With $I$ blocks in the frame, the lost bytes are dealt out to the blocks in turn, so each loses about ${{bytes}}/I$. The code can mend 16 in each, so we need $I \ge {{bytes}}/16 \approx {{x}}$, which means ${{I}}$ blocks.
+
+  Now the wait. The frame is ${{I}} \times 255 = {{fb}}$ bytes long, and it takes
+
+  $$\frac{ {{fb}} \times 8 }{ {{R}} } \approx {{wait:.1f}}\,\text{ms}$$
+
+  to come in, against the ${{lim}}\,\text{ms}$ allowed. That leaves ${{lim}} - {{wait:.1f}} \approx {{spare:.1f}}\,\text{ms}$. If it's negative, no number of blocks will do: fewer won't ride out the dropout, and more take longer still.
+
+  The wait comes to about $255/16 \approx 16$ times the dropout, whatever the bit rate. To do better you'd want a code that can mend a larger share of its block, or a second antenna on the other side of the rocket.
+```
+
 ## Why not ask again?
 
 There's an obvious alternative. Don't correct errors at the receiver; just detect them, which a few check bits do cheaply, and ask for a fresh copy. That's **automatic repeat request**, or ARQ, and much of the internet works this way: a computer checks each packet it receives, and if the check fails, the sender sends the packet again. On a clean link this is very efficient, because the cost of redundancy is paid only when something is actually lost.
 
 Deep space can't use it as its main defense, for two reasons. The first is time. A resend needs a channel back to the spacecraft, and one lost frame costs three trips: the frame goes out, the "negative acknowledgment" comes back, and the repeat goes out again. That's three one-way [[light-time|light times]]. Mars is between about 3 and 22 light-minutes from the Earth, so there it comes to between roughly 9 and 66 minutes ([the Deep Space Network lesson](lesson:deep-space-network) derives the delays), and at the distance of Voyager 1 it's days.
 
-The second is that errors aren't rare. A link run at the edge of what it can support gets a large fraction of its raw bits wrong as a matter of course; that's its *normal* operating condition. Say one raw bit in a hundred is wrong, and a frame is 2,000 bits long. The chance that all of them get through untouched is $0.99^{2{,}000} \approx 2\times10^{-9}$, so ARQ would be asking again for practically every frame.
+The second is that errors aren't rare. A link run at the edge of what it can support gets a large fraction of its raw bits wrong as a matter of course; that's its *normal* operating condition. ARQ needs whole frames to arrive without a single wrong bit, so let's see how often that happens.
+
+:::think
+Each raw bit has a probability $p$ of arriving wrong, independently of the others. What's the chance that a frame of $n$ bits gets through untouched?
+
+```formula
+lhs: P_{\text{clean}}
+answer: (1 - p) ^ n
+vars: [p, n]
+catch:
+  - answer: 1 - n * p
+    say: That's good while n times p is small. Try it with n times p equal to 2.
+  - answer: 1 - p ^ n
+    say: That's the chance that they aren't all wrong. You want every one of them right.
+  - answer: p ^ n
+    say: That's the chance that every bit is wrong.
+```
+
+---
+
+One bit is right with probability $1 - p$, and all $n$ have to be, so the probabilities multiply:
+
+$$P_{\text{clean}} = (1-p)^n$$
+:::
+
+Say one raw bit in a hundred is wrong, and a frame is 2,000 bits long. Then the chance is $0.99^{2{,}000} \approx 2\times10^{-9}$, so ARQ would be asking again for practically every frame.
 
 So deep-space links use **[[forward-error-correction]]**, sending enough structured redundancy that the receiver can repair the damage by itself, with no feedback. The price is a fixed overhead, always paid, even on frames that would have come through clean, and a decoder that can still fail on a very bad frame, which operators cover with a small margin.
 
@@ -371,6 +700,50 @@ solution: |
   $$\tau = \frac{d}{c} = \frac{ {{dist}} \times 1.496\times10^{11} }{2.998\times10^{8}} \approx {{tau:4}}\,\text{s}$$
 
   The good copy needs three one-way trips (out, back, out again), so it arrives after $3\tau$, which is $3\times{{tau:4}}/60 \approx {{t3:3}}\,\text{min}$. With forward error correction it would have arrived after one trip, in ${{tau:4}}\,\text{s}$, with nobody waiting for a reply.
+```
+
+```problem
+id: code-or-ask-again
+level: 3
+cases:
+  - {rt: "1/2", r: 0.5}
+  - {rt: "3/4", r: 0.75}
+  - {rt: "7/8", r: 0.875}
+params:
+  R: {choice: [128, 256, 512]}
+  L: {choice: [4000, 8000]}
+  N: {choice: [10000, 20000, 50000]}
+derived:
+  clean: (1 - 1 / N) ^ L
+  viaarq: R * clean
+  viacode: R * r
+  gain: viacode - viaarq
+require: abs(r - clean) > 0.06
+prompt: |
+  A lander on the Moon sends ${{R}}\,\text{kbit/s}$ to a relay satellite, and one bit in ${{N}}$ arrives wrong. The transmitter and the rate at which bits leave it are fixed. Two schemes are on the table.
+
+  - **Ask again.** Send frames of ${{L}}$ bits with a few check bits, too few to matter. The satellite reports every frame that arrives damaged, and the lander sends it again, as often as it takes. It keeps other frames going while it waits for the reports, so no time is lost.
+  - **Code.** Protect everything with a code of rate {{rt}}. At this error rate practically every frame then comes out clean.
+
+  How much more user data, in kbit/s, gets through with the code? Make it negative if asking again delivers more.
+answer: gain
+unit: kbit/s
+tolerance: 0.03
+hints:
+  - What fraction of what the lander sends is of use to the satellite, in each scheme?
+  - A frame that arrives with even one wrong bit was sent for nothing.
+solution: |
+  Both schemes push the same ${{R}}\,\text{kbit/s}$ through the transmitter, so compare how much of it is useful.
+
+  With the code it's simply the rate: ${{R}} \times {{r}} = {{viacode}}\,\text{kbit/s}$.
+
+  When we ask again, only frames that arrive without a single wrong bit count. A frame does that with probability
+
+  $$\left(1 - \frac{1}{ {{N}} }\right)^{ {{L}} } \approx {{clean}}$$
+
+  and the rest of the transmissions, repeats included, are wasted. So ${{R}} \times {{clean}} \approx {{viaarq}}\,\text{kbit/s}$ gets through.
+
+  The code delivers ${{viacode}} - {{viaarq}} \approx {{gain:3}}\,\text{kbit/s}$ more, and if that's negative, I'd ask again. The code charges the same for every frame, damaged or not, and asking again charges only for the damaged ones.
 ```
 
 ```problem

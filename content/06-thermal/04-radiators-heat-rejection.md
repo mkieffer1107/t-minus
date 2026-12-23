@@ -2,17 +2,29 @@
 id: radiators-heat-rejection
 title: Radiators and Heat Rejection
 summary: Nearly every watt a spacecraft uses ends up as heat that has to leave as infrared radiation. How big the radiator must be, why a hotter one is so much smaller, and how the heat gets out to it.
-minutes: 33
+minutes: 95
 prereqs:
   - radiation-space
   - thermal-circuits
+  - thermo-processes
 exercises:
   - radiation-space
+  - thermal-circuits
+  - first-order-odes
+  - thermo-processes
 objectives:
   - Size a radiator for a heat load and operating temperature
   - Explain why a hotter radiator is much smaller, and what limits its temperature
-  - Describe heat pipes and pumped fluid loops
+  - Follow the heat from its source through a fluid loop or a heat pipe to the panel, and find the temperature the panel can run at
   - Estimate radiator area and mass per kilowatt
+practice:
+  - panel-for-a-box
+  - radiator-temperature
+  - heat-pump-or-not
+  - one-loop-or-two
+  - panel-offer
+  - cold-end-of-the-panel
+  - running-hot
 terms:
   - radiator
   - heat-pipe
@@ -41,11 +53,33 @@ Try it on a case where we know the answer. A panel at the same temperature as it
 
 The [[sink-temperature]] $T_{\text{sink}}$ is the temperature the radiator's environment appears to sit at, as seen from the radiator. Deep space is at about $3\,\text{K}$, and $3^4 = 81$ is nothing beside $300^4 = 8.1\times10^9$, so for a panel facing deep space we can drop the sink term altogether. Near the Earth it's a different matter. A radiator that sees the planet, or catches sunlight, is looking at something far warmer than $3\,\text{K}$. For a surface that views the Earth, sunlit or just glowing in the infrared, effective sinks of order $200$ to $250\,\text{K}$ are not unusual, and designers turn their radiators to keep the sink as cold as they can.
 
-Now let's size the panel. Once things have settled down, the panel has to shed exactly the heat that's delivered to it. If it shed less, the heat would pile up and the temperature would climb, and if it shed more the temperature would fall, so in the steady state the two are equal. Each face of area $A$ sheds a net $qA$ watts. A panel has $n$ faces that radiate: $n = 1$ if one face is insulated or sunlit, and $n = 2$ if both look at space. So the panel sheds $n\,q\,A$ in all. Set that equal to the heat load $\dot Q$,
+Now let's size the panel. Once things have settled down, the panel has to shed exactly the heat that's delivered to it. If it shed less, the heat would pile up and the temperature would climb, and if it shed more the temperature would fall, so in the steady state the two are equal. A panel has $n$ faces that radiate: $n = 1$ if one face is insulated or sunlit, and $n = 2$ if both look at space.
+
+:::think
+A heat load $\dot Q$ is delivered to a panel at temperature $T$ with $n$ radiating faces. How large does the panel have to be? Call its area $A$, its length times its width, counted once however many faces radiate.
+
+```formula
+lhs: A
+answer: Q / (n * eps * sigma * (T^4 - Ts^4))
+vars: [Q, n, eps, sigma, T, Ts]
+symbols: {Q: \dot Q, eps: \varepsilon, sigma: \sigma, Ts: "T_{\\text{sink}}"}
+catch:
+  - answer: Q / (eps * sigma * (T^4 - Ts^4))
+    say: That's right for a panel with one radiating face. How many has this one got?
+  - answer: Q / (n * eps * sigma * (T - Ts)^4)
+    say: The fourth power belongs to each temperature separately. What goes out depends on T alone, and what comes in on the sink alone.
+  - answer: n * eps * sigma * (T^4 - Ts^4) / Q
+    say: This one shrinks as the load grows. Which way up should it be?
+```
+
+---
+
+Each face sheds a net $qA$ watts, so $n$ of them shed $n\,q\,A$. Set that equal to the heat load,
 
 $$\dot Q = n\,\varepsilon\,\sigma\,\big(T^4 - T_{\text{sink}}^4\big)\,A$$
 
-and divide both sides by everything that multiplies $A$:
+and divide both sides by everything that multiplies $A$. That's the formula in the box below.
+:::
 
 :::key[Radiator sizing]
 $$A = \frac{\dot Q}{n\,\varepsilon\,\sigma\,\big(T^4 - T_{\text{sink}}^4\big)}$$
@@ -98,6 +132,30 @@ solution: |
   $$A = \frac{\dot Q}{q} = \frac{ {{Q}}\times10^3 }{ {{flux:4}} } \approx {{A:3}}\,\text{m}^2$$
 ```
 
+```problem
+id: panel-offer
+type: self
+level: 2
+prompt: |
+  A colleague forwards you a page from a supplier's catalog. "Deployable radiator panel, $12\,\text{m}^2$, radiates from both faces, white coating. Rejects $14\,\text{kW}$ at $300\,\text{K}$." The colleague has a $14\,\text{kW}$ load on a satellite in low orbit and wants to buy one.
+
+  Write the reply you'd send. Say what the panel could reject at the very best, what you'd expect of it on this satellite (state what you assume), and what you'd ask the supplier.
+rubric:
+  - Even a perfect black panel, both faces in deep space, sheds only about 11 kW at 300 K, so the claim can't be right as it stands
+  - Puts a real emissivity and a low-orbit sink into the estimate, states both, and gets something like half the claim (roughly 6 to 8 kW)
+  - Asks the supplier for something that would settle it, such as the temperature the 14 kW was measured or calculated at, whether that's the coolant or the panel, and the emissivity and sink that were used
+solution: |
+  Start with the most any panel could do. A perfect emitter gives off $\sigma T^4$, which at $300\,\text{K}$ is $459\,\text{W/m}^2$, and this one has two faces of $12\,\text{m}^2$. With nothing at all shining back on it, that's $2 \times 12 \times 459 \approx 11{,}000\,\text{W}$. The catalog says 14 kW, so whatever they measured, it wasn't a panel at $300\,\text{K}$.
+
+  What would we get? I'll assume an emissivity of $0.85$, and an effective sink of $220\,\text{K}$ because the panel will see the Earth:
+
+  $$\dot Q = 2 \times 0.85 \times 5.67\times10^{-8} \times (300^4 - 220^4) \times 12 \approx 6{,}700\,\text{W}$$
+
+  So I'd count on 6 or 7 kW from this panel, which is about half of our load.
+
+  I'd ask them what temperature the 14 kW goes with, and where it was measured. In deep space, with $\varepsilon = 0.85$, this panel would reject 14 kW if all of it were at about $332\,\text{K}$, so perhaps the $300\,\text{K}$ belongs to something else. I'd also ask for the emissivity and the sink temperature behind the figure.
+```
+
 ## Why hotter radiators are so much smaller
 
 Look at how the temperature comes into the flux, $q = \varepsilon\sigma(T^4 - T_{\text{sink}}^4)$. It's raised to the fourth power, and a fourth power is steep. Go from $300\,\text{K}$ to $350\,\text{K}$ and the temperature has gone up by $17\%$, but the flux has gone up by a factor of $(350/300)^4 = 1.85$, so the area we need is nearly halved. Here's what that does to a $100\,\text{kW}$ load on a two-sided panel with $\varepsilon = 0.85$ and a deep-space sink:
@@ -113,7 +171,39 @@ A hundred and twenty kelvin takes the panel from 169 m² down to 41. So why not 
 
 The first is that the heat has to reach the radiator, and heat only flows downhill in temperature. The things we're cooling can't run hot. A processor needs its junction below perhaps $360$ to $380\,\text{K}$, and batteries and crew cabins want to be cooler still. The coolant has to sit below the source, by the temperature drop across every thermal resistance on the way, and the radiator can be no hotter than the coolant.
 
-There is a way around that, which is a heat pump: a machine that lifts heat from a cold source and delivers it to a hotter radiator. But it needs work to do it, and the work turns into heat as well, so there's now more to reject than we started with. The least work it could possibly take is set by the Carnot limit from [the lesson on heat engines](lesson:thermo-processes). There we found that an engine working between $T_h$ and $T_c$ turns at most the fraction $1 - T_c/T_h$ of its heat into work, and a heat pump is that engine run backward, so at best the same fraction of the heat it delivers at $T_h$ has to be supplied as work. To deliver heat at $350\,\text{K}$ that was collected at $300\,\text{K}$, at least $1 - 300/350 = 14\%$ of what reaches the radiator is work we had to put in, and a real machine needs noticeably more.
+There is a way around that, which is a heat pump: a machine that lifts heat from a cold source and delivers it to a hotter radiator. But it needs work to do it, and the work turns into heat as well, so there's now more to reject than we started with. The least work it could possibly take is set by the Carnot limit from [the lesson on heat engines](lesson:thermo-processes). There we found that an engine working between $T_h$ and $T_c$ turns at most the fraction $1 - T_c/T_h$ of its heat into work, and a heat pump is that engine run backward, so at best the same fraction of the heat it delivers at $T_h$ has to be supplied as work.
+
+:::think
+Say the pump collects $\dot Q$ from the electronics at $T_c$ and delivers its heat to a radiator at $T_h$. How much does the radiator have to get rid of, at the very least?
+
+```formula
+lhs: "\\dot Q_{\\text{rad}}"
+answer: Q * Th / Tc
+vars: [Q, Th, Tc]
+symbols: {Q: \dot Q, Th: T_h, Tc: T_c}
+catch:
+  - answer: Q * (2 - Tc / Th)
+    say: Close. The work is that fraction of the heat delivered, and you've taken it as a fraction of the heat collected.
+  - answer: Q * (Th - Tc) / Tc
+    say: That's the work by itself. The heat that was collected has to go out through the radiator too.
+  - answer: Q * Tc / Th
+    say: That's less than was collected. The work should add to it.
+```
+
+---
+
+What the radiator receives is what was collected plus the work, and the work is at least the fraction $1 - T_c/T_h$ of what the radiator receives:
+
+$$\dot Q_{\text{rad}} = \dot Q + \left(1 - \frac{T_c}{T_h}\right)\dot Q_{\text{rad}}$$
+
+Collect the two $\dot Q_{\text{rad}}$ terms on the left. The ones cancel, which leaves $\dot Q_{\text{rad}}\,T_c/T_h = \dot Q$, so
+
+$$\dot Q_{\text{rad}} = \dot Q\,\frac{T_h}{T_c}$$
+
+To deliver heat at $350\,\text{K}$ that was collected at $300\,\text{K}$, the radiator has to handle $350/300 = 1.17$ watts for every watt we wanted to be rid of. The extra $0.17$ is $14\%$ of what reaches the radiator, and it's work we had to put in.
+:::
+
+A real machine needs noticeably more work than that, two or three times as much, and the power for it has to come from somewhere as well.
 
 The second is materials and mass. A hotter loop needs different fluids and different tubing, and the higher-temperature system may well weigh more.
 
@@ -196,6 +286,78 @@ solution: |
   The penalty gets worse the closer the radiator's temperature is to the sink's. That's one more reason radiators in low orbit are run as hot as possible, and why a $250\,\text{K}$ coolant loop near a warm sink is a poor arrangement.
 ```
 
+```problem
+id: heat-pump-or-not
+level: 3
+params:
+  Q: {range: [6, 14], step: 1}
+  Tc: {range: [285, 300], step: 5}
+  Th: {range: [340, 360], step: 10}
+  f: {range: [0.35, 0.5], step: 0.05}
+  Ts: {choice: [180, 220, 250, 260]}
+derived:
+  q1: 2 * 0.85 * sigma_sb * (Tc^4 - Ts^4)
+  q2: 2 * 0.85 * sigma_sb * (Th^4 - Ts^4)
+  W: Q * (Th - Tc) / (f * Tc)
+  Qr: Q + W
+  A1: 1000 * Q / q1
+  A2: 1000 * Qr / q2
+  saved: A1 - A2
+  arr: 1000 * W / 400
+  net: saved - arr
+  win: abs(net)
+require: [win > 1.5]
+prompt: |
+  A satellite's electronics have to be cooled at a temperature $T_c$, and the radiator that does it looks awkwardly large. Somebody proposes a heat pump, which would collect the heat at $T_c$ and deliver it to a much hotter radiator at $T_h$. You've been asked whether that's worth doing.
+
+  No real pump reaches the Carnot limit. If this one achieves a fraction $f$ of it, it needs $1/f$ times the least possible work.
+steps:
+  - ask: |
+      The pump collects $\dot Q$ at $T_c$. How much heat does the radiator have to get rid of, now that the pump is a real one?
+    lhs: "\\dot Q_{\\text{rad}}"
+    answer: Q * (1 + (Th - Tc) / (f * Tc))
+    vars: {Q: [1, 20], Th: [330, 380], Tc: [270, 310], f: [0.2, 0.9]}
+    symbols: {Q: \dot Q, Th: T_h, Tc: T_c}
+    catch:
+      - {answer: Q * Th / Tc, say: "That's the ideal pump. This one needs more work than that."}
+      - {answer: Q * (1 + f * (Th - Tc) / Tc), say: "Check it with a poor pump, a small f. It ought to need more work, and here it needs less."}
+      - {answer: Q * (Th - Tc) / (f * Tc), say: "That's the work. What else reaches the radiator?"}
+      - {answer: Q * Th / (f * Tc), say: "The extra factor belongs to the work only. The heat that's collected is the same whatever the pump."}
+    hints:
+      - An ideal pump delivers $\dot Q\,T_h/T_c$. How much of that is work?
+      - The least work is $\dot Q\,(T_h - T_c)/T_c$. Divide it by $f$, and add the heat that was collected.
+    solution: |
+      An ideal pump delivers $\dot Q\,T_h/T_c$, and $\dot Q$ of that was collected, so its work is the difference, $\dot Q\,(T_h - T_c)/T_c$. The real pump needs $1/f$ times as much. All of it ends up at the radiator, along with the heat that was collected:
+
+      $$\dot Q_{\text{rad}} = \dot Q\left(1 + \frac{T_h - T_c}{f\,T_c}\right)$$
+  - ask: |
+      The electronics give off ${{Q}}\,\text{kW}$ and have to be cooled at ${{Tc}}\,\text{K}$. The pump would run the radiator at ${{Th}}\,\text{K}$ and reach ${{f}}$ of the Carnot limit. Either radiator is two-sided with $\varepsilon = 0.85$, and in this orbit it sees an effective sink of ${{Ts}}\,\text{K}$. How many square meters smaller is the radiator if we fit the pump?
+    answer: saved
+    unit: m²
+    tolerance: 0.03
+    abs: 0.3
+    hints:
+      - Size two radiators. One takes the bare heat load at $T_c$, the other the larger load from your formula at $T_h$.
+    solution: |
+      Without the pump, the radiator runs at ${{Tc}}\,\text{K}$ and each square meter of panel sheds $2 \times 0.85 \times 5.67\times10^{-8} \times ({{Tc}}^4 - {{Ts}}^4) \approx {{q1:4}}\,\text{W}$. For ${{Q}}\,\text{kW}$ that takes ${{A1:4}}\,\text{m}^2$.
+
+      With it, a square meter at ${{Th}}\,\text{K}$ sheds about ${{q2:4}}\,\text{W}$, but the pump's work of ${{W:3}}\,\text{kW}$ has to go too, so the load is ${{Qr:4}}\,\text{kW}$ and the radiator is ${{A2:4}}\,\text{m}^2$. The pump saves about ${{saved:3}}\,\text{m}^2$ of radiator.
+  - ask: |
+      The pump runs on electricity, and on this satellite a square meter of solar array delivers $400\,\text{W}$. Count radiator and extra array together. How many square meters does the pump save the spacecraft in all? Make it negative if the pump makes the spacecraft bigger.
+    answer: net
+    unit: m²
+    tolerance: 0.04
+    abs: 0.5
+    hints:
+      - How much electrical power does the pump draw, and how much array is that?
+    solution: |
+      The pump draws ${{W:4}}\,\text{kW}$, which takes $1{,}000 \times {{W:4}}/400 \approx {{arr:3}}\,\text{m}^2$ of array. Take that off the radiator we saved:
+
+      $$ {{saved:4}} - {{arr:4}} \approx {{net:3}}\,\text{m}^2$$
+
+      If that's negative I'd leave the pump out. What decides it is mostly the sink. Against a cold one the plain radiator is already doing well, and the pump asks for more array than it saves in panel. Against a warm one the plain radiator is hardly hotter than what it looks at, and lifting its temperature is worth a lot. And I've been kind to the pump here, since its own mass isn't counted.
+```
+
 ## Carrying heat to the radiator
 
 The electronics sit in the middle of the vehicle. The radiator is a big, flat panel out in the open. Something has to connect the two, and a solid bar of metal won't do, because over a meter or two even copper needs a large temperature difference to push kilowatts along it. We need something that moves heat far better than metal conducts it. In the language of [the circuits lesson](lesson:thermal-circuits), we want a very small [[thermal-resistance]] between the source and the radiator. There are two common ways to get one.
@@ -213,16 +375,6 @@ The second way has no pump at all. A [[heat-pipe]] is a sealed tube with a small
 What makes the heat pipe so good is how small a temperature difference it needs. The heat travels as latent heat, so the vapor doesn't have to cool down to give it up. The vapor is at nearly the same pressure all along the pipe, so it condenses at nearly the temperature it boiled at, and most of the small difference that's left is lost in conducting the heat through the wall and the wet wick at each end. So a heat pipe moves a large amount of heat across a very small temperature difference, and its effective conductivity can be many times that of solid copper. They're common on satellites of every size. The equipment panels of a large communications satellite have dozens of them built in, spreading the heat from the electronics across the radiator.
 
 ::figure[Heat pipes embedded in a radiator panel, and one of them in section. Liquid boils in the wick at the hot end, the vapor carries its latent heat along the core, and it condenses at the cold end, with the wick drawing the liquid back.]{src="figures/radiators-heat-rejection-panel.svg" alt="Left: a radiator panel seen face-on, with five heat pipes running up through it from an electronics box along its lower edge. Right: one heat pipe cut lengthwise. At the hot end, the evaporator, liquid in the wick boils and absorbs latent heat; the vapor flows along the core to the cold end, the condenser, where it condenses and gives its heat to the panel; capillary action in the wick draws the liquid back."}
-
-However good the links are, none of them is free. In circuit terms every link in the path adds a resistance: the [[contact-resistance]] at each joint, conduction through the cold plate, the film where the fluid meets its tube, and the thin panel itself, along which the heat has to spread to the parts far from any pipe. The same heat flows through all of them one after another, so their temperature drops add in series, and the radiator has to run colder than the chip by the sum. The second drawing shows a path like that.
-
-::figure[The heat path from a chip to space. Every link is a thermal resistance with a temperature drop, so the panel runs colder than the chip by their sum, and because flux goes as T⁴ that costs radiator area.]{src="figures/radiators-heat-rejection-path.svg" alt="The heat path from a chip to space as a chain of blocks: chip at 360 K, cold plate at 345 K, coolant loop at 335 K, radiator panel at 325 K, and space. Each link in between is a thermal resistance that takes a temperature drop, so the panel ends up 35 K colder than the chip."}
-
-What does a kelvin lost on the way cost us? The flux goes as $T^4$, so differentiate: a small change $dT$ changes $T^4$ by $d(T^4) = 4T^3\,dT$. Divide by $T^4$ to get the change as a fraction of the flux,
-
-$$\frac{d(T^4)}{T^4} = \frac{4\,dT}{T}$$
-
-So each kelvin costs about $4/T$ of the flux, which near $300\,\text{K}$ is roughly $1.3\%$ per kelvin. That doesn't sound like much, but there are a few tens of kelvin to lose and the losses compound. In the drawing the drops come to $35\,\text{K}$, and the panel at $325\,\text{K}$ radiates $(325/360)^4$, two thirds, of what it would at the chip's temperature. A third of the radiator's capability is spent just getting the heat to it.
 
 ```problem
 id: loop-flow
@@ -244,6 +396,213 @@ solution: |
   $$\dot m = \frac{\dot Q}{c_p\,\Delta T} = \frac{ {{Q}}\times10^3 }{4{,}186 \times {{dT}}} = {{mdot:3}}\,\text{kg/s}$$
 
   Allow only half the temperature drop and you need twice the flow. So the loop's temperature rise isn't something we're handed. It's a design choice.
+```
+
+```problem
+id: cold-end-of-the-panel
+level: 3
+params:
+  T1: {range: [290, 310], step: 5}
+  d: {range: [20, 40], step: 5}
+  md: {range: [0.2, 1], step: 0.1}
+derived:
+  T2: T1 - d
+  cp: 4700
+  b: 2 * 0.85 * sigma_sb
+  Q: md * cp * d
+  QkW: Q / 1000
+  C: md * cp / (3 * b)
+  i2: 1e8 / T2^3
+  i1: 1e8 / T1^3
+  A: md * cp / (3 * b) * (1 / T2^3 - 1 / T1^3)
+  An: Q / (b * T1^4)
+  more: 100 * (A / An - 1)
+prompt: |
+  Ammonia comes into a long radiator panel hot, gives up its heat as it flows along, and leaves cold. So the panel isn't at one temperature, and we can't size it as if it were. We'll take the panel to be as warm as the ammonia inside it at every point, and let it face deep space.
+
+  To save writing, call what a square meter of panel sheds at temperature $T$, all its faces included, $bT^4$. (So $b = n\varepsilon\sigma$.)
+steps:
+  - ask: |
+      The ammonia flows at $\dot m$ with specific heat $c_p$. Let $A$ be the panel area it has passed so far. How fast does its temperature change with $A$?
+    lhs: \frac{dT}{dA}
+    answer: -b * T^4 / (mdot * cp)
+    vars: {b: [5e-8, 1e-7], T: [240, 330], mdot: [0.1, 2], cp: [3000, 5000]}
+    symbols: {mdot: \dot m, cp: c_p}
+    catch:
+      - {answer: b * T^4 / (mdot * cp), say: "The size is right. Does the ammonia get warmer or colder as it goes along?"}
+      - {answer: -b * T^4 / cp, say: "Every second it's a flow of ammonia that cools, so the flow has to come in."}
+    hints:
+      - Take a strip of panel of area $dA$. How many watts does it shed, and where do they come from?
+    solution: |
+      A strip of area $dA$ sheds $bT^4\,dA$ watts. They come out of the ammonia passing under it, and a flow $\dot m$ that changes by $dT$ takes in $\dot m c_p\,dT$ watts, which is negative here because it's cooling. So $\dot m c_p\,dT = -bT^4\,dA$, and
+
+      $$\frac{dT}{dA} = -\frac{b\,T^4}{\dot m\,c_p}$$
+  - ask: |
+      The ammonia comes in at $T_1$ and has to leave at $T_2$. How much panel does that take?
+    lhs: A
+    answer: mdot * cp / (3 * b) * (1 / T2^3 - 1 / T1^3)
+    vars: {b: [5e-8, 1e-7], mdot: [0.1, 2], cp: [3000, 5000], T1: [300, 340], T2: [240, 280]}
+    symbols: {mdot: \dot m, cp: c_p, T1: T_1, T2: T_2}
+    catch:
+      - {answer: mdot * cp * (T1 - T2) / (b * T1^4), say: "That's a panel that's as hot as its inlet from end to end. This one gets colder along the way."}
+      - {answer: mdot * cp / b * (1 / T2^3 - 1 / T1^3), say: "Nearly. Check the integral of one over the fourth power."}
+    hints:
+      - Get everything with $T$ in it on one side and $dA$ on the other, and integrate.
+      - The integral of $T^{-4}$ is $-\tfrac13 T^{-3}$.
+    solution: |
+      The equation separates. Put the temperatures on one side, $dA = -\dfrac{\dot m c_p}{b}\,\dfrac{dT}{T^4}$, and integrate from the inlet to the outlet. The integral of $T^{-4}$ is $-\tfrac13T^{-3}$, and the two minus signs cancel:
+
+      $$A = \frac{\dot m\,c_p}{3b}\left(\frac{1}{T_2^3} - \frac{1}{T_1^3}\right)$$
+  - ask: |
+      A flow of ${{md}}\,\text{kg/s}$ comes in at ${{T1}}\,\text{K}$ and has to leave at ${{T2}}\,\text{K}$. The panel radiates from both faces with $\varepsilon = 0.85$, and ammonia has $c_p \approx 4{,}700\,\text{J/(kg·K)}$. How much panel is that?
+    answer: A
+    unit: m²
+    tolerance: 0.03
+    hints:
+      - Here $b = 2 \times 0.85 \times 5.67\times10^{-8} = 9.64\times10^{-8}\,\text{W/(m}^2\text{K}^4)$.
+    solution: |
+      With $b = 2 \times 0.85 \times 5.67\times10^{-8} \approx 9.64\times10^{-8}\,\text{W/(m}^2\text{K}^4)$,
+
+      $$A = \frac{ {{md}} \times 4{,}700}{3 \times 9.64\times10^{-8}}\left(\frac{1}{ {{T2}}^3} - \frac{1}{ {{T1}}^3}\right) \approx {{A:3}}\,\text{m}^2$$
+
+      The heat it gets rid of is $\dot m c_p\,(T_1 - T_2) = {{QkW:3}}\,\text{kW}$.
+  - ask: |
+      A colleague sized a panel for the same heat as though all of it ran at the inlet temperature. How many percent larger than theirs does the real one have to be?
+    answer: more
+    unit: "%"
+    tolerance: 0.04
+    abs: 1.2
+    hints:
+      - Their panel sheds the same heat, at $bT_1^4$ on every square meter.
+    solution: |
+      The heat is the same, ${{QkW:4}}\,\text{kW}$, and they've divided it by the flux at the inlet, $bT_1^4 = 9.64\times10^{-8} \times {{T1}}^4$, which gives ${{An:3}}\,\text{m}^2$. The panel needs ${{A:3}}\,\text{m}^2$, about ${{more:2}}\%$ more.
+
+      That's a part of what's behind the Space Station's low figure per square meter. Pumping faster would help, because the ammonia would come out warmer, and then you'd be paying for it in pump power.
+```
+
+## The temperature lost on the way
+
+However good the links are, none of them is free. In circuit terms every link in the path adds a resistance: the [[contact-resistance]] at each joint, conduction through the cold plate, the film where the fluid meets its tube, and the thin panel itself, along which the heat has to spread to the parts far from any pipe. The same heat flows through all of them one after another, so their temperature drops add in series, and the radiator has to run colder than the chip by the sum. The second drawing shows a path like that.
+
+::figure[The heat path from a chip to space. Every link is a thermal resistance with a temperature drop, so the panel runs colder than the chip by their sum, and because flux goes as T⁴ that costs radiator area.]{src="figures/radiators-heat-rejection-path.svg" alt="The heat path from a chip to space as a chain of blocks: chip at 360 K, cold plate at 345 K, coolant loop at 335 K, radiator panel at 325 K, and space. Each link in between is a thermal resistance that takes a temperature drop, so the panel ends up 35 K colder than the chip."}
+
+What does a kelvin lost on the way cost us?
+
+:::think
+Take a panel at temperature $T$ facing deep space, and let its temperature drop by a small amount $dT$. What fraction of its flux does it lose?
+
+```formula
+lhs: \text{fraction lost}
+answer: 4 * dT / T
+vars: [dT, T]
+symbols: {dT: dT}
+catch:
+  - answer: dT / T
+    say: That's the fraction of its temperature the panel lost. How does the flux depend on the temperature?
+  - answer: 4 * T^3 * dT
+    say: That's the change in the fourth power itself. Compare it with what was there before.
+  - answer: -4 * dT / T
+    say: The size is right. We've asked how much is lost, and dT is how far the temperature dropped, so count both as positive.
+```
+
+---
+
+The flux is $q = \varepsilon\sigma T^4$, so differentiate: a small change $dT$ changes it by $dq = 4\varepsilon\sigma T^3\,dT$. Divide by $q$ to get the change as a fraction, and $\varepsilon\sigma$ and three of the $T$'s cancel:
+
+$$\frac{dq}{q} = \frac{4\,dT}{T}$$
+:::
+
+So each kelvin costs about $4/T$ of the flux, which near $300\,\text{K}$ is roughly $1.3\%$ per kelvin. That doesn't sound like much, but there are a few tens of kelvin to lose and the losses compound. In the drawing the drops come to $35\,\text{K}$, and the panel at $325\,\text{K}$ radiates $(325/360)^4$, two thirds, of what it would at the chip's temperature. A third of the radiator's capability is spent just getting the heat to it.
+
+```problem
+id: panel-for-a-box
+level: 1
+params:
+  P: {range: [150, 600], step: 50}
+  Tb: {choice: [313, 318, 323]}
+  Rj: {range: [0.01, 0.04], step: 0.01}
+  Rp: {range: [0.01, 0.03], step: 0.01}
+  Ts: {range: [200, 230], step: 10}
+derived:
+  R: Rj + Rp
+  drop: P * R
+  T: Tb - drop
+  q: 0.85 * sigma_sb * (T^4 - Ts^4)
+  A: P / q
+prompt: |
+  This one is half done, and you finish it.
+
+  An electronics box gives off ${{P}}\,\text{W}$, and its base mustn't get hotter than ${{Tb}}\,\text{K}$. It's bolted to a radiator panel with heat pipes in it. The bolted joint has a thermal resistance of ${{Rj}}\,\text{K/W}$, and the heat pipes and the panel's skin together another ${{Rp}}\,\text{K/W}$. Only the panel's outer face radiates ($\varepsilon = 0.85$), and it sees an effective sink of ${{Ts}}\,\text{K}$. How much panel does the box need?
+
+  **First,** the same ${{P}}\,\text{W}$ crosses both resistances, one after the other, so the drops add:
+
+  $$\Delta T = {{P}} \times ({{Rj}} + {{Rp}}) = {{drop}}\,\text{K}$$
+
+  **Second,** that's how much hotter than the panel the box has to be, however large the panel is. So the limit on the box is also a limit on the panel, and once you have that temperature the only thing left to choose is the area.
+answer: A
+unit: m²
+tolerance: 0.03
+hints:
+  - The box can be at ${{Tb}}\,\text{K}$ and no more. What does that make the hottest the panel can be?
+  - Now find what one square meter of one face sheds at that temperature, with the sink shining back on it.
+solution: |
+  The box can be at ${{Tb}}\,\text{K}$, and the panel is ${{drop}}\,\text{K}$ colder, so the panel runs at ${{Tb}} - {{drop}} = {{T}}\,\text{K}$. At that temperature one square meter of its outer face gets rid of
+
+  $$q = 0.85 \times 5.67\times10^{-8} \times \big({{T}}^4 - {{Ts}}^4\big) \approx {{q:4}}\,\text{W/m}^2$$
+
+  and the box's ${{P}}\,\text{W}$ need ${{P}}/{{q:4}} \approx {{A:3}}\,\text{m}^2$.
+
+  It's worth trying a better joint in this. A gasket that takes a few kelvin off the drop makes the panel hotter, and so smaller, for next to no mass.
+```
+
+```problem
+id: running-hot
+level: 3
+cases:
+  - {dark: 1, verdict: "So the coating has darkened, and it's taking in sunlight it used to throw back. The path from the electronics to the panel is as good as it was. You can't repaint it, so the operator has to run the payload at lower power when the panel is in the sun."}
+  - {dark: 0, verdict: "So the coating is fine, and the panel sheds the same heat at the same temperature as it always did. The trouble is on the way to it, and I'd look for a heat pipe that has stopped working or a joint that has loosened. Turning the panel away from the Sun would hide the fault for a while without curing it."}
+params:
+  T1: {range: [285, 298], step: 1}
+  dT: {range: [6, 13], step: 1}
+  D: {range: [10, 18], step: 1}
+  Ap: {range: [1.2, 3], step: 0.2}
+  S: {range: [200, 300], step: 20}
+derived:
+  T2: T1 + dark * dT
+  E1: T1 + D
+  E2: E1 + dT
+  D2: E2 - T2
+  P: round(Ap * (0.85 * sigma_sb * T1^4 - 0.2 * S))
+  extra: 0.85 * sigma_sb * (T2^4 - T1^4)
+  da: extra / S
+prompt: |
+  The electronics on a satellite in geostationary orbit have been getting warmer. Here are two readings taken seven years apart, at the same time of year.
+
+  | | At launch | Now |
+  |:--|:--:|:--:|
+  | Power given off by the electronics | ${{P}}\,\text{W}$ | ${{P}}\,\text{W}$ |
+  | Electronics | ${{E1}}\,\text{K}$ | ${{E2}}\,\text{K}$ |
+  | Radiator panel | ${{T1}}\,\text{K}$ | ${{T2}}\,\text{K}$ |
+
+  The panel is ${{Ap:.1f}}\,\text{m}^2$ and radiates from one face. Its white paint had $\alpha = 0.2$ and $\varepsilon = 0.85$ when it was new, and samples flown on other satellites show that $\varepsilon$ hardly changes with age. Averaged over a day the panel gets ${{S}}\,\text{W/m}^2$ of sunlight, and otherwise it faces deep space.
+
+  One group thinks the paint has darkened. Another thinks something has gone wrong between the electronics and the panel. By how much has the paint's $\alpha$ gone up? (If the paint isn't to blame, answer 0.)
+answer: da
+tolerance: 0.05
+abs: 0.008
+hints:
+  - The electronics are warmer in both stories. Which reading would be different in the two?
+  - The panel's heat from inside hasn't changed. If it's radiating more than it used to, where does the extra come from?
+solution: |
+  Both stories make the electronics hotter, so that reading can't decide between them. The panel can. It gets the same ${{P}}\,\text{W}$ from inside as before, so if it's no warmer, it's receiving no more than before, and if it's warmer, something else is heating it.
+
+  The panel was at ${{T1}}\,\text{K}$ and is now at ${{T2}}\,\text{K}$, and the drop from the electronics to the panel was ${{D}}\,\text{K}$ and is now ${{D2}}\,\text{K}$. So each square meter of panel radiates more than it did by
+
+  $$0.85 \times 5.67\times10^{-8} \times \big({{T2}}^4 - {{T1}}^4\big) \approx {{extra:3}}\,\text{W/m}^2$$
+
+  Divide that by the ${{S}}\,\text{W/m}^2$ of sunlight and $\alpha$ has gone up by ${{da:2}}$. {{verdict}}
+
+  The power and the panel's area weren't needed. What mattered was that the power hadn't changed.
 ```
 
 ## Area, mass and the orbital data center
@@ -313,6 +672,54 @@ solution: |
   Now the radiator, which has to reject the same power from two faces with no sink to speak of: $A_{\text{rad}} = P/(2\varepsilon\sigma T^4) = {{P}}\times10^6/(2 \times 0.85 \times 5.67\times10^{-8} \times {{T}}^4) \approx {{Arad:.0f}}\,\text{m}^2$.
 
   The ratio is ${{Arad:.0f}}/{{Aarr:4}} \approx {{r:3}}$. So the radiator's area is a substantial fraction of the array's. On a high-power spacecraft it's a major part of the structure, and it has to be designed alongside the arrays from the start.
+```
+
+```problem
+id: one-loop-or-two
+level: 3
+params:
+  Pc: {range: [4, 14], step: 1}
+  Pb: {range: [3, 8], step: 1}
+  Th: {choice: [320, 330, 340]}
+  Tc: {choice: [275, 280]}
+  rho: {choice: [6, 8]}
+  mp: {range: [70, 150], step: 10}
+derived:
+  Pt: Pc + Pb
+  qc: 2 * 0.85 * sigma_sb * (Tc^4 - 220^4)
+  qh: 2 * 0.85 * sigma_sb * (Th^4 - 220^4)
+  A1: 1000 * Pt / qc
+  Ab: 1000 * Pb / qc
+  Ah: 1000 * Pc / qh
+  A2: Ab + Ah
+  dA: A1 - A2
+  m: rho * dA
+  gain: m - mp
+  win: abs(gain)
+require: [win > 10]
+prompt: |
+  You're laying out the cooling of a crewed spacecraft in low orbit. There are two things to cool. The computers and radios give off ${{Pc}}\,\text{kW}$, and they're content with a radiator at ${{Th}}\,\text{K}$. The cabin air and the batteries give off ${{Pb}}\,\text{kW}$, and for them the radiator mustn't be above ${{Tc}}\,\text{K}$.
+
+  One coolant loop with one radiator could look after everything. Or the two could have a loop and a radiator each, but the second loop's pumps, valves and lines would add ${{mp}}\,\text{kg}$. The radiators are two-sided with $\varepsilon = 0.85$, see an effective sink of $220\,\text{K}$ and have a mass of ${{rho}}\,\text{kg/m}^2$.
+
+  Which would you build? Answer with the mass saved by having two loops, in kilograms, and make it negative if the single loop is lighter.
+answer: gain
+unit: kg
+tolerance: 0.04
+abs: 4
+hints:
+  - If there's only one loop, whose temperature does its radiator have to run at?
+  - Work out the panel area for each arrangement. The cabin's share is the same in both.
+solution: |
+  A single loop has to be cold enough for its fussiest customer, so its radiator runs at ${{Tc}}\,\text{K}$ and the computers' heat goes out at that temperature too, though they never asked for it. A square meter of panel at ${{Tc}}\,\text{K}$ sheds $2 \times 0.85 \times 5.67\times10^{-8} \times ({{Tc}}^4 - 220^4) \approx {{qc:4}}\,\text{W}$, so the whole ${{Pt}}\,\text{kW}$ takes ${{A1:4}}\,\text{m}^2$.
+
+  With two loops the cabin and batteries still need ${{Ab:4}}\,\text{m}^2$ at that temperature. But the computers' panel can run at ${{Th}}\,\text{K}$, where a square meter sheds about ${{qh:4}}\,\text{W}$, and ${{Ah:4}}\,\text{m}^2$ is enough. That's ${{A2:4}}\,\text{m}^2$ in all.
+
+  The second loop saves about ${{dA:3}}\,\text{m}^2$ of panel, or ${{m:3}}\,\text{kg}$, and it costs ${{mp}}\,\text{kg}$:
+
+  $$ {{m:4}} - {{mp}} \approx {{gain:3}}\,\text{kg}$$
+
+  The bigger the warm load, the better two loops look. If the number is close to zero I'd stay with one, because a second loop is also a second set of pumps that can fail. The Space Station's American laboratory does carry two water loops, a cold one and a warmer one.
 ```
 
 ```problem

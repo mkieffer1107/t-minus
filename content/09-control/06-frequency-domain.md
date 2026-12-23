@@ -2,7 +2,7 @@
 id: frequency-domain
 title: "Frequency-Domain Design: Bode, Margins and Delay"
 summary: How to judge a loop's stability, and how far it is from losing it, from its open-loop frequency response, and why time delay limits how fast a loop can be.
-minutes: 44
+minutes: 110
 prereqs:
   - pid-control
   - ac-impedance-filters
@@ -11,10 +11,18 @@ exercises:
   - transfer-functions
   - pid-control
 objectives:
-  - Sketch the Bode plot of a loop transfer function from its factors
+  - Sketch the Bode plot of a loop transfer function from its factors, and recognize the factors in a measured one
   - Read the gain margin, phase margin and crossover frequency off a Bode plot
   - Work out the phase lag of a time delay and what it does to the margins
   - Explain how lead compensation (derivative action) adds phase, and what it costs
+practice:
+  - finish-the-throttle-loop
+  - lighter-and-later
+  - the-missing-decade
+  - gyro-or-computer
+  - filter-for-the-ripple
+  - it-started-to-ring
+  - gain-both-ways
 terms:
   - gain-margin
   - phase-margin
@@ -96,6 +104,59 @@ Notice how the two margins are set up. Each is measured at the frequency where t
 
 ::figure[The two margins on a Bode diagram. The phase margin is read at the frequency where the magnitude crosses 0 dB; the gain margin at the frequency where the phase crosses $-180°$.]{src="figures/frequency-domain-margins.svg" alt="A Bode diagram of a loop with an integrator and two lags. Top panel: the magnitude of L in decibels against frequency on a log scale, falling steadily and crossing the 0 dB line at the crossover frequency. Bottom panel: the phase of L, starting near minus 90 degrees and falling, and crossing the minus 180 degree line at a frequency higher than the crossover. A vertical arrow in the phase panel at the crossover frequency marks the phase margin, the gap between the phase curve and minus 180 degrees. A vertical arrow in the magnitude panel, at the frequency where the phase crosses minus 180 degrees, marks the gain margin, the gap between the magnitude curve and 0 dB."}
 
+```problem
+id: finish-the-throttle-loop
+level: 1
+params:
+  K: {range: [4, 12], step: 0.5}
+  t1: {range: [20, 60], step: 5}
+  t2: {range: [80, 200], step: 10}
+derived:
+  T1: t1 / 1000
+  T2: t2 / 1000
+  w: 1 / sqrt(T1 * T2)
+  x1: w * T1
+  x2: w * T2
+  h1: sqrt(1 + x1^2)
+  h2: sqrt(1 + x2^2)
+  mag: K / (w * h1 * h2)
+  gm: 1 / mag
+  db: 20 * log10(gm)
+require: db > 8
+prompt: |
+  This one is half done, and you finish it.
+
+  A flight computer holds an engine's chamber pressure at its setpoint by moving a throttle valve. The controller is a pure integrator, the valve lags by ${{t1}}\,\text{ms}$ and the feed line and chamber together lag by ${{t2}}\,\text{ms}$, so
+
+  $$L(s) = \frac{K}{s\,(\tau_1 s + 1)(\tau_2 s + 1)}, \qquad K = {{K}}\,\text{s}^{-1}, \quad \tau_1 = {{T1}}\,\text{s}, \quad \tau_2 = {{T2}}\,\text{s}$$
+
+  What's its gain margin, in decibels?
+
+  **First,** the phase. The integrator gives $-90°$, and the lags take off $\arctan\omega\tau_1$ and $\arctan\omega\tau_2$.
+
+  **Second,** the frequency where that comes to $-180°$. The two arctangents have to add up to $90°$, and two angles do that when their tangents multiply to 1. So $\omega^2\tau_1\tau_2 = 1$, and
+
+  $$\omega_{180} = \frac{1}{\sqrt{\tau_1\tau_2}} = \frac{1}{\sqrt{ {{T1}} \times {{T2}} }} \approx {{w}}\,\text{rad/s}$$
+
+  **Third,** find the size of $L$ at that frequency, and turn it into a margin.
+answer: db
+unit: dB
+abs: 0.3
+hints:
+  - The sizes of the factors multiply. A lag $\tau s + 1$ on the bottom divides by $\sqrt{1 + (\omega\tau)^2}$.
+  - The gain margin is the factor by which the gain could still grow before $|L|$ reached 1 there.
+solution: |
+  Each factor on the bottom divides by its own size. The integrator's is $\omega$, and a lag's is $\sqrt{1 + (\omega\tau)^2}$. With $\omega_{180}\tau_1 = {{x1}}$ and $\omega_{180}\tau_2 = {{x2}}$,
+
+  $$|L| = \frac{ {{K}} }{ {{w}} \times \sqrt{1 + {{x1}}^2} \times \sqrt{1 + {{x2}}^2} } \approx {{mag:4}}$$
+
+  The gain could grow by the reciprocal of that before $|L|$ reached 1:
+
+  $$\text{GM} = \frac{1}{ {{mag:4}} } \approx {{gm:4}}, \qquad 20\log_{10}{{gm:4}} \approx {{db:3}}\,\text{dB}$$
+
+  The usual minimum is 6 dB, so there's room to turn this loop up.
+```
+
 ## How much margin is enough
 
 No amount of mathematics can settle this. It depends on how far the real vehicle might stray from its model, and engineers have come to aim for these:
@@ -104,12 +165,57 @@ No amount of mathematics can settle this. It depends on how far the real vehicle
 Aim for a phase margin of **45° to 60°** and a gain margin of **at least 6 dB**, which is a factor of 2. When one [[dominant-poles|dominant pair of poles]] shapes the closed loop, its [[damping-ratio|damping ratio]] is roughly the phase margin in degrees divided by 100, $\zeta \approx \text{PM}/100$, good up to about 60°. So a 45° margin gives $\zeta \approx 0.45$, and about 20% [[overshoot]].
 :::
 
-It's worth seeing where $\zeta \approx \text{PM}/100$ comes from, since it turns the new number into one you already have a feel for. Take the simplest loop that closes into the standard second-order system, $L = \omega_n^2/[s(s + 2\zeta\omega_n)]$. Multiply $1 + L = 0$ through by $s(s + 2\zeta\omega_n)$ and you get $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0$, the familiar pair of poles with damping ratio $\zeta$. That loop's phase margin can be worked out exactly, by the same two steps we're about to take for the test rocket, and it depends on $\zeta$ alone. Plotted against $\zeta$, up to about 60°, it lies very nearly on the straight line $\text{PM} = 100\zeta$ degrees, and the rule is that line read backward. Past 60° the true curve bends away. And much below 45° the damping gets thin and the step response starts to ring.
+It's worth seeing where $\zeta \approx \text{PM}/100$ comes from, since it turns the new number into one you already have a feel for. Take the simplest loop that closes into the standard second-order system, $L = \omega_n^2/[s(s + 2\zeta\omega_n)]$. Multiply $1 + L = 0$ through by $s(s + 2\zeta\omega_n)$ and you get $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0$, the familiar pair of poles with damping ratio $\zeta$. Now let's get that loop's phase margin, and see how it depends on $\zeta$.
+
+:::think
+Say the loop crosses over at $\omega_c$. Put $s = j\omega_c$ into the two factors on the bottom, $s$ and $s + 2\zeta\omega_n$, add up the lags they cause, and find the phase margin in radians.
+
+```formula
+lhs: \text{PM}
+answer: atan(2 * zeta * wn / wc)
+vars: [zeta, wn, wc]
+symbols: {zeta: \zeta, wn: \omega_n, wc: \omega_c}
+catch:
+  - answer: atan(wc / (2 * zeta * wn))
+    say: That's the lag of the second factor. The margin is what's left of half a cycle once both lags have been taken off.
+  - answer: pi - atan(wc / (2 * zeta * wn))
+    say: The plain s on the bottom is an integrator. It costs some phase too.
+  - answer: pi / 2 + atan(wc / (2 * zeta * wn))
+    say: That's the whole lag of the loop. How far is it from half a cycle?
+```
+
+---
+
+The integrator costs $\pi/2$ at every frequency. The other factor is the complex number $2\zeta\omega_n + j\omega_c$, whose angle is $\arctan(\omega_c/2\zeta\omega_n)$, and because it's on the bottom that's a lag. Half a cycle is $\pi$, so what's left is
+
+$$\text{PM} = \pi - \frac{\pi}{2} - \arctan\frac{\omega_c}{2\zeta\omega_n} = \arctan\frac{2\zeta\omega_n}{\omega_c}$$
+
+The last step is a right triangle: its two sharp angles add up to $\pi/2$, and the tangent of one is the tangent of the other upside down.
+:::
+
+We still need $\omega_c$. When the damping is light, $2\zeta\omega_n$ is small next to $\omega_c$, the loop is nearly $\omega_n^2/s^2$, and it crosses over close to $\omega_n$. Then the margin is about $\arctan 2\zeta$, and for a small angle that's $2\zeta$ radians, or $115\,\zeta$ in degrees. There's the rule already, give or take. For the exact answer set $|L| = 1$, which is $\omega_c^2(\omega_c^2 + 4\zeta^2\omega_n^2) = \omega_n^4$, a quadratic in $\omega_c^2$, and its positive root is
+
+$$\omega_c = \omega_n\sqrt{\sqrt{1 + 4\zeta^4} - 2\zeta^2}$$
+
+Put that into the arctangent and $\omega_n$ cancels, so the margin depends on $\zeta$ alone:
+
+| $\zeta$ | Phase margin |
+|:--:|:--:|
+| 0.3 | 33° |
+| 0.45 | 48° |
+| 0.6 | 59° |
+| 0.8 | 70° |
+
+Up to about 60° that's very nearly the straight line $\text{PM} = 100\zeta$ degrees, and the rule is that line read backward. Past 60° the true curve bends away. And much below 45° the damping gets thin and the step response starts to ring.
+
+## The test rocket's margins
 
 :::example[Margins of the test rocket's design]
 Find $\omega_c$ and the phase margin for $L = (9 + 4.2s)/s^2$.
 
 ---
+
+The phase margin is read at the crossover, so there are two jobs and they come in that order: find the frequency where the size of $L$ is 1, then find the phase there.
 
 Let's guess before calculating. At the PD corner, $\omega = 9/4.2 \approx 2.14\,\text{rad/s}$, the two parts of the top are equal, $9 + 9j$, which has a size of $9\sqrt2 \approx 12.7$, and the bottom is $\omega^2 \approx 4.6$. So $|L|$ is still about 2.8 there, well above 1, and the crossover has to be higher up, where the derivative's lead has had longer to build. We should expect a healthy margin.
 
@@ -160,6 +266,69 @@ solution: |
   $$\text{PM} = \arctan\frac{ {{b}} \times {{wc:4}} }{ {{a}} } = {{pm:3}}^\circ$$
 ```
 
+```problem
+id: the-missing-decade
+level: 3
+params:
+  wn: {range: [0.25, 0.5], step: 0.05}
+  zeta: {range: [0.35, 0.8], step: 0.05}
+derived:
+  a0: wn^2
+  b0: 2 * zeta * wn
+  s1: sqrt(a0^2 + (b0 * 0.01)^2) / 0.0001
+  s2: sqrt(a0^2 + (b0 * 0.02)^2) / 0.0004
+  s3: sqrt(a0^2 + (b0 * 5)^2) / 25
+  s4: sqrt(a0^2 + (b0 * 10)^2) / 100
+  m1: round(20 * log10(s1), 1)
+  m2: round(20 * log10(s2), 1)
+  m3: round(20 * log10(s3), 1)
+  m4: round(20 * log10(s4), 1)
+  p1: round(-180 + atand(b0 * 0.01 / a0))
+  p2: round(-180 + atand(b0 * 0.02 / a0))
+  p3: round(-180 + atand(b0 * 5 / a0))
+  p4: round(-180 + atand(b0 * 10 / a0))
+  L1: 10^(m1 / 20)
+  L4: 10^(m4 / 20)
+  a: 0.0001 * L1
+  b: 10 * L4
+  wc: sqrt((b^2 + sqrt(b^4 + 4 * a^2)) / 2)
+  pm: atand(b * wc / a)
+prompt: |
+  A satellite's attitude loop, a PD controller driving reaction wheels, has been tested on an air bearing. The engineers sent sine waves around the loop and recorded the size and the phase of $L(j\omega)$:
+
+  | $\omega$ (rad/s) | Size of $L$ (dB) | Phase |
+  |:--:|:--:|:--:|
+  | 0.01 | ${{m1:.1f}}$ | ${{p1}}°$ |
+  | 0.02 | ${{m2:.1f}}$ | ${{p2}}°$ |
+  | 0.04 to 3 | not usable | not usable |
+  | 5 | ${{m3:.1f}}$ | ${{p3}}°$ |
+  | 10 | ${{m4:.1f}}$ | ${{p4}}°$ |
+
+  In between, the bearing's own swinging spoiled every reading, and in orbit there won't be a bearing. The satellite is stiff, and the wheels respond far faster than anything in the table. What phase margin will the loop have in orbit?
+answer: pm
+unit: °
+tolerance: 0.03
+hints:
+  - The crossover is somewhere in the gap. What transfer function has both of these ends?
+  - A PD controller around a rigid body in space gives $L = (a + bs)/s^2$. Which of $a$ and $b$ shows at the low end, and which at the high end?
+solution: |
+  The margin is read where the size crosses 0 dB, and that's in the gap, so we have to reconstruct what we can't see. The ends tell us what it is. From 0.01 to 0.02 the size falls by about 12 dB for a doubling, which is $-40$ dB per decade, with a phase near $-180°$: a double integrator. From 5 to 10 it falls by about 6 dB, $-20$ dB per decade, with a phase near $-90°$. That's PD control of a rigid body, $L = (a + bs)/s^2$, with $a$ in charge at the low end and $b$ at the high end.
+
+  At 0.01 rad/s, $|L| \approx a/\omega^2$, and ${{m1:.1f}}$ dB is a factor of $10^{ {{m1:.1f}}/20} \approx {{L1:4}}$:
+
+  $$a \approx {{L1:4}} \times 0.01^2 \approx {{a:3}}\,\text{s}^{-2}$$
+
+  At 10 rad/s, $|L| \approx b/\omega$, and ${{m4:.1f}}$ dB is a factor of ${{L4:4}}$:
+
+  $$b \approx {{L4:4}} \times 10 \approx {{b:3}}\,\text{s}^{-1}$$
+
+  Now it's the test rocket's calculation over again. Setting $|L| = 1$ gives $\omega_c^4 - b^2\omega_c^2 - a^2 = 0$, whose positive root is $\omega_c \approx {{wc:3}}\,\text{rad/s}$, inside the gap as we expected, and
+
+  $$\text{PM} = \arctan\frac{b\,\omega_c}{a} \approx {{pm:3}}°$$
+
+  I'd still want the test repeated on a better bearing before flying, and now you know what it ought to show.
+```
+
 ## Delay removes phase
 
 What does a pure delay do to a sine wave? It doesn't make it any bigger or smaller. It just shows up $T_d$ seconds late. To turn that lateness into a phase, compare it with the length of a cycle. One period at frequency $\omega$ lasts $2\pi/\omega$ seconds and is worth $2\pi$ radians of phase. A delay of $T_d$ is the fraction $T_d\omega/2\pi$ of a period, so it costs that fraction of $2\pi$, which is $\omega T_d$ radians. The transfer function says the same thing. At $s = j\omega$ the delay's $e^{-sT_d}$ becomes $e^{-j\omega T_d}$, a complex number of size 1 at the angle
@@ -168,13 +337,39 @@ $$\angle e^{-j\omega T_d} = -\omega T_d \quad\text{radians}$$
 
 So on a Bode plot a [[time-delay]] doesn't touch the gain curve at all, and it bends the phase curve down more and more steeply as the frequency rises, because the same few milliseconds are a bigger and bigger fraction of a shorter and shorter cycle. That makes it easy to account for. The crossover $\omega_c$ is set by the gain curve alone, so adding delay doesn't move it, and all the delay does is take $\omega_c T_d$ off the phase margin, right at the frequency where the margin is read.
 
+:::think
+So how much delay brings the loop to the edge of instability? Take the phase margin $\text{PM}$ in radians.
+
+```formula
+lhs: T_{d,\max}
+answer: PM / wc
+vars: [PM, wc]
+symbols: {PM: '\text{PM}', wc: \omega_c}
+catch:
+  - answer: PM * wc
+    say: Check the units. A margin in radians times a frequency in radians per second isn't a time.
+  - answer: (pi - PM) / wc
+    say: That's how far the loop has already turned the wave. What's left before the edge?
+  - answer: pi / wc
+    say: A delay would need to take that much only if the rest of the loop took nothing.
+```
+
+---
+
+The margin that's left is $\text{PM} - \omega_c T_d$, and the loop is on the edge when none is left:
+
+$$\text{PM} - \omega_c T_d = 0 \qquad\Longrightarrow\qquad T_{d,\max} = \frac{\text{PM}}{\omega_c}$$
+
+The margin has to be in radians here, because $\omega_c T_d$ is.
+:::
+
 :::key[Delay and phase margin]
 $$\text{PM}_{\text{with delay}} = \text{PM} - \omega_c T_d \qquad\Longrightarrow\qquad T_{d,\max} = \frac{\text{PM (rad)}}{\omega_c}$$
 
 $T_{d,\max}$ is the **delay margin**, the extra delay that would bring the loop to the edge. A fast loop has a large $\omega_c$, so it tolerates little delay.
 :::
 
-The second formula is just the first with the margin set to zero and solved for $T_d$. Let's try it on the test rocket. The design had $\text{PM} = 65°$ at $\omega_c = 4.63\,\text{rad/s}$, and in radians the margin, 65.2° before rounding, is $65.2 \times \pi/180 = 1.14$, so the delay margin is $1.14/4.63 = 0.246\,\text{s}$. That's about a quarter of a second, which sounds like a lot. But we don't want to fly at the edge. If we want to keep a 45° margin, the loop can afford to lose only $65° - 45° = 20°$, which is $0.35\,\text{rad}$, and that buys $0.35/4.63 \approx 0.076\,\text{s}$, or 76 ms, of delay. A few tens of milliseconds of filtering, computing and actuating, the amount we guessed at the start, is already eating a good part of that.
+Let's try it on the test rocket. The design had $\text{PM} = 65°$ at $\omega_c = 4.63\,\text{rad/s}$, and in radians the margin, 65.2° before rounding, is $65.2 \times \pi/180 = 1.14$, so the delay margin is $1.14/4.63 = 0.246\,\text{s}$. That's about a quarter of a second, which sounds like a lot. But we don't want to fly at the edge. If we want to keep a 45° margin, the loop can afford to lose only $65° - 45° = 20°$, which is $0.35\,\text{rad}$, and that buys $0.35/4.63 \approx 0.076\,\text{s}$, or 76 ms, of delay. A few tens of milliseconds of filtering, computing and actuating, the amount we guessed at the start, is already eating a good part of that.
 
 ::widget{name="loop-bode-margins"}
 
@@ -276,14 +471,186 @@ id: integrator-delay-pm
 type: expression
 level: 2
 vars: {K: [1, 10], T: [0.01, 0.1]}
+lhs: \text{PM}
+catch:
+  - {answer: pi / 2 + K * T, say: "Does delay add to the margin or take away from it?"}
+  - {answer: pi - K * T, say: "The integrator has taken some phase as well."}
 prompt: |
-  Write the phase margin, in **radians**, of $L(s) = K e^{-sT}/s$, using `K` and `T` (the delay).
+  Write the phase margin, in **radians**, of $L(s) = K e^{-sT}/s$, in terms of the gain $K$ and the delay $T$.
 answer: pi / 2 - K * T
 answerTex: \frac{\pi}{2} - KT
 solution: |
   The delay doesn't change the size, so $|L(j\omega)| = K/\omega$ and the crossover is at $\omega_c = K$. The phase there is the integrator's $-\pi/2$ plus the delay's $-KT$, so
 
   $$\text{PM} = \pi + \left(-\frac{\pi}{2} - KT\right) = \frac{\pi}{2} - KT$$
+```
+
+```problem
+id: lighter-and-later
+level: 2
+cases:
+  - {f1: 0.1, m1: 22.2, p1: -151, f2: 0.3, m2: 8.2, p2: -128, f3: 0.7, m3: 0, p3: -127, f4: 1.6, m4: -7.5, p4: -151, f5: 2.5, m5: -11.6, p5: -180, f6: 5, m6: -18.7, p6: -262}
+  - {f1: 0.1, m1: 25.7, p1: -159, f2: 0.3, m2: 10.2, p2: -136, f3: 0.8, m3: 0, p3: -129, f4: 1.9, m4: -8.0, p4: -151, f5: 3, m5: -12.3, p5: -180, f6: 6, m6: -19.7, p6: -259}
+  - {f1: 0.1, m1: 19.8, p1: -147, f2: 0.3, m2: 6.6, p2: -127, f3: 0.6, m3: 0, p3: -128, f4: 1.3, m4: -7.0, p4: -152, f5: 2, m5: -10.9, p5: -180, f6: 4, m6: -17.6, p6: -263}
+  - {f1: 0.1, m1: 28.8, p1: -162, f2: 0.3, m2: 12.7, p2: -138, f3: 1, m3: 0, p3: -127, f4: 2.5, m4: -8.5, p4: -151, f5: 4, m5: -13.2, p5: -180, f6: 8, m6: -21.3, p6: -256}
+  - {f1: 0.1, m1: 23.4, p1: -151, f2: 0.3, m2: 9.5, p2: -128, f3: 0.8, m3: 0, p3: -129, f4: 1.6, m4: -6.3, p4: -151, f5: 2.5, m5: -10.4, p5: -180, f6: 5, m6: -17.5, p6: -262}
+  - {f1: 0.1, m1: 25.9, p1: -156, f2: 0.3, m2: 11.0, p2: -132, f3: 0.9, m3: 0, p3: -129, f4: 1.9, m4: -6.8, p4: -151, f5: 3, m5: -11.2, p5: -180, f6: 6, m6: -18.6, p6: -260}
+  - {f1: 0.1, m1: 26.9, p1: -156, f2: 0.3, m2: 11.9, p2: -131, f3: 1, m3: 0, p3: -126, f4: 2.2, m4: -7.2, p4: -150, f5: 3.5, m5: -11.7, p5: -180, f6: 7, m6: -19.5, p6: -259}
+  - {f1: 0.1, m1: 22.1, p1: -157, f2: 0.3, m2: 7.2, p2: -134, f3: 0.6, m3: 0, p3: -129, f4: 1.6, m4: -9.1, p4: -152, f5: 2.5, m5: -13.2, p5: -180, f6: 5, m6: -20.3, p6: -260}
+params:
+  need: {choice: [40, 45]}
+  I0: {range: [8000, 11000], step: 500}
+derived:
+  gm: -m5
+  room: gm - 6
+  fac: 10^(room / 20)
+  Imin: I0 / fac
+  pm: 180 + p3
+  lagp: -p3
+  sp: pm - need
+  sprad: rad(sp)
+  w3: 2 * pi * f3
+  Tb: sprad / w3
+  tms: 1000 * Tb
+prompt: |
+  The pitch loop of a small rocket has been swept on a test bench, with its real computer and gimbal actuator in the loop and the rocket itself simulated. This is the loop transfer function as measured, everything included. (The instrument gives its frequencies in hertz.)
+
+  | Frequency (Hz) | Size of $L$ (dB) | Phase |
+  |:--:|:--:|:--:|
+  | ${{f1}}$ | ${{m1:.1f}}$ | ${{p1}}°$ |
+  | ${{f2}}$ | ${{m2:.1f}}$ | ${{p2}}°$ |
+  | ${{f3}}$ | ${{m3:.1f}}$ | ${{p3}}°$ |
+  | ${{f4}}$ | ${{m4:.1f}}$ | ${{p4}}°$ |
+  | ${{f5}}$ | ${{m5:.1f}}$ | ${{p5}}°$ |
+  | ${{f6}}$ | ${{m6:.1f}}$ | ${{p6}}°$ |
+
+  Two people want something changed, and each has come to ask you how far they can go. Take the requests one at a time.
+steps:
+  - ask: |
+      The simulated rocket had full tanks and a pitch moment of inertia of ${{I0:int}}\,\text{kg·m}^2$. As the tanks empty the inertia falls, while the thrust, the lever arm and the controller's gains stay the same. The project's rule is a gain margin of at least 6 dB. How low may the inertia go before the rule is broken?
+    answer: Imin
+    unit: kg·m²
+    tolerance: 0.03
+    hints:
+      - The rocket enters the loop only through $\mu_c = Fl_{cg}/I$, the angular acceleration per radian of gimbal, from [transfer functions](lesson:transfer-functions). What does a smaller $I$ do to the size of $L$, and what does it do to the phase?
+      - The gain margin is read where the phase is $-180°$.
+    solution: |
+      The inertia only appears in $\mu_c = Fl_{cg}/I$ ([transfer functions](lesson:transfer-functions)), which multiplies the whole of $L$. So a lighter rocket raises the gain curve by the same factor everywhere and leaves the phase alone, and that's exactly the change a gain margin measures.
+
+      The phase reaches $-180°$ at ${{f5}}\,\text{Hz}$, where the size is ${{m5:.1f}}\,\text{dB}$, so the margin with full tanks is ${{gm:.1f}}\,\text{dB}$. Keeping 6 of those leaves ${{room:.1f}}\,\text{dB}$ to give away, a factor of
+
+      $$10^{ {{room:.1f}}/20} \approx {{fac:4}}$$
+
+      and the inertia may fall by that factor, to ${{I0:int}}/{{fac:4}} \approx {{Imin:3}}\,\text{kg·m}^2$. If the rocket will get lighter than that, the gains have to be turned down on the way. (More gain also moves the crossover up, to where the phase is worse, so I'd check the phase margin again with the tanks empty.)
+  - ask: |
+      Now the avionics group. With the tanks full, they'd like to send the gimbal commands over a shared data bus, which holds every command back by a fixed time. The phase margin must stay at ${{need}}°$ or more. What's the longest time you'd let them have, in milliseconds?
+    answer: tms
+    unit: ms
+    tolerance: 0.03
+    hints:
+      - Which row of the table does the phase margin come from?
+      - The bus costs $\omega T$ radians, with $\omega$ in radians per second.
+    solution: |
+      The phase margin is read where the size is 0 dB. That's the row at ${{f3}}\,\text{Hz}$, where the phase is ${{p3}}°$, so the margin is $180° - {{lagp}}° = {{pm}}°$. We can give away ${{pm}}° - {{need}}° = {{sp}}°$, which is ${{sprad:4}}\,\text{rad}$.
+
+      A delay leaves the sizes alone, so the crossover stays where it is, at $2\pi \times {{f3}} \approx {{w3:4}}\,\text{rad/s}$, and there it costs $\omega_c T$:
+
+      $$T = \frac{ {{sprad:4}} }{ {{w3:4}} } \approx {{Tb:3}}\,\text{s} = {{tms:3}}\,\text{ms}$$
+
+      The delays already in the computer and the actuator don't come off this. They were in the loop when it was measured.
+```
+
+```problem
+id: filter-for-the-ripple
+level: 3
+params:
+  fv: {range: [30, 80], step: 5}
+  B: {choice: [0.1, 0.15, 0.2]}
+  N: {range: [4, 9], step: 1}
+  wc: {range: [4, 9], step: 0.5}
+  pm: {range: [55, 68], step: 1}
+derived:
+  A: N * B
+  wv: 2 * pi * fv
+  x: sqrt(N^2 - 1)
+  tau: x / wv
+  taums: 1000 * tau
+  y: wc * tau
+  loss: atand(y)
+  left: pm - loss
+prompt: |
+  In a static firing, the turbopump shakes the rate gyro at ${{fv}}\,\text{Hz}$, and the shaking comes out of the flight computer as a ripple of $\pm{{A}}°$ on the gimbal command. The actuator's maker will accept no more than $\pm{{B}}°$ at that frequency. The plan is to put one resistor and one capacitor, a simple low-pass filter, in the wire that carries the command to the actuator.
+
+  Without the filter, the attitude loop crosses over at ${{wc}}\,\text{rad/s}$ with a phase margin of ${{pm}}°$. If you filter just hard enough to satisfy the actuator's maker, what phase margin is left? (The filter also lowers the crossover a little. Ignore that.)
+answer: left
+unit: °
+tolerance: 0.012
+hints:
+  - The filter has only one number to choose, its $RC$. Which of the two groups settles it?
+  - For the RC low-pass of [the AC circuits lesson](lesson:ac-impedance-filters), $|H| = 1/\sqrt{1 + (\omega RC)^2}$ and the lag is $\arctan\omega RC$.
+solution: |
+  The filter has one number in it, $RC$, and the ripple decides that number. Then the loop has to live with it.
+
+  The ripple must shrink by a factor of ${{A}}/{{B}} = {{N}}$. An RC low-pass ([the AC circuits lesson](lesson:ac-impedance-filters)) passes the fraction $1/\sqrt{1 + (\omega RC)^2}$, so we need $\sqrt{1 + (\omega RC)^2} = {{N}}$ at $\omega = 2\pi \times {{fv}} \approx {{wv:4}}\,\text{rad/s}$:
+
+  $$RC = \frac{\sqrt{ {{N}}^2 - 1}}{ {{wv:4}} } \approx {{tau:4}}\,\text{s}$$
+
+  At the crossover the same filter lags by
+
+  $$\arctan({{wc}} \times {{tau:4}}) \approx {{loss:3}}°$$
+
+  and that comes straight off the margin, which drops from ${{pm}}°$ to about ${{left:3}}°$.
+
+  Notice how the price depends on the distance between the two frequencies. A turbopump that shook at twice the frequency would cost about half as many degrees, and a faster attitude loop would pay more for the same filter.
+```
+
+```problem
+id: it-started-to-ring
+level: 3
+params:
+  wn: {range: [2, 4], step: 0.5}
+  zeta: {range: [0.6, 0.8], step: 0.1}
+  mult: {choice: [1, 1.2, 1.3, 1.4, 1.5]}
+derived:
+  a: wn^2
+  b: round(2 * zeta * wn, 1)
+  wc: sqrt((b^2 + sqrt(b^4 + 4 * a^2)) / 2)
+  t10: round(20 * pi / (mult * wc), 1)
+  P: t10 / 10
+  w: 2 * pi / P
+  x: b * w / a
+  lead: atan(x)
+  leadd: deg(lead)
+  T: lead / w
+  tms: 1000 * T
+  size: sqrt(a^2 + (b * w)^2) / w^2
+  k: 1 / size
+prompt: |
+  A pitch loop was designed as
+
+  $$L(s) = \frac{ {{a}} + {{b}}\,s}{s^2}$$
+
+  and it flew well. Then the flight software was updated. On the test bench the rocket now rocks back and forth on its own, by a fraction of a degree, neither growing nor dying away. The gimbal is nowhere near its stops. Ten full swings take ${{t10:.1f}}\,\text{s}$.
+
+  The update can have done two things. It can have added delay, and it can have changed the gain of the whole loop by some factor. Nobody is sure about either. How much delay is there in the loop now, in milliseconds?
+answer: tms
+unit: ms
+tolerance: 0.03
+hints:
+  - A swing that neither grows nor dies away is a wave that goes around the loop and comes back exactly as it was. What must $L$ be at that frequency?
+  - Gain and delay affect different halves of that condition.
+solution: |
+  A steady swing is a loop sitting right on the edge, so at the frequency of the swing the whole loop, as it is now, equals $-1$. That's two conditions, a size of 1 and a phase of $-180°$. An unknown gain only touches the first, and an unknown delay only touches the second, so the phase alone will give us the delay.
+
+  One swing takes ${{P:.2f}}\,\text{s}$, so $\omega = 2\pi/{{P:.2f}} \approx {{w:4}}\,\text{rad/s}$. There the double integrator gives $-180°$ and the PD term gives back
+
+  $$\arctan\frac{ {{b}} \times {{w:4}} }{ {{a}} } \approx {{lead:4}}\,\text{rad}$$
+
+  For the total to be $-180°$ the delay must take away exactly that much, $\omega T = {{lead:4}}$:
+
+  $$T = \frac{ {{lead:4}} }{ {{w:4}} } \approx {{T:3}}\,\text{s} = {{tms:3}}\,\text{ms}$$
+
+  The size settles the other question. With the design gains it would be $|L| = {{size:3}}$ at this frequency, and it has to be 1, so the loop gain is now ${{k:3}}$ times what it was. (At 1.00 the delay did it alone, and the loop swings at its old crossover of ${{wc:3}}\,\text{rad/s}$.) If you'd divided the design's phase margin by the design's crossover, you'd have found the delay that brings the *old* loop to the edge, and unless the gain is untouched that's a different number.
 ```
 
 ## Adding phase: lead compensation
@@ -304,25 +671,49 @@ For the phase, the first form is easier to read. The numerator is the PD part. I
 
 $$\phi(\omega) = \arctan\frac{\omega}{z} - \arctan\frac{\omega}{p}$$
 
-Where is it biggest? On a logarithmic frequency axis the two corners look exactly alike, one rising and one falling, so you'd guess the peak sits halfway between them on that axis, which is the geometric mean $\omega = \sqrt{zp}$. And the farther apart the corners, the more room the lead has to build before the pole cuts it off, so the closer the peak should come to the full $90°$. Working out the height of the peak (it's done below) gives
+Where is it biggest? On a logarithmic frequency axis the two corners look exactly alike, one rising and one falling, so you'd guess the peak sits halfway between them on that axis, which is the geometric mean $\omega = \sqrt{zp}$. And the farther apart the corners, the more room the lead has to build before the pole cuts it off, so the closer the peak should come to the full $90°$. The guess is right, and here's the calculus if you'd like to see it.
 
-$$\sin\phi_{\max} = \frac{p - z}{p + z} = \frac{\alpha - 1}{\alpha + 1}, \qquad \alpha = p/z$$
-
-Check it at the two extremes. With $\alpha = 1$ the zero and the pole are at the same place and cancel, and the formula gives no lead, as it should. As $\alpha \to \infty$ it gives $\sin\phi_{\max} \to 1$, so the lead approaches $90°$, which is what a pure derivative would give.
-
-:::derivation[The peak of a lead compensator]
+:::derivation[Where a lead compensator peaks]
 To find the peak, set the derivative of the phase with respect to $\omega$ to zero. The derivative of $\arctan(\omega/z)$ is $z/(z^2 + \omega^2)$, and the same for $p$, so
 
 $$\frac{d}{d\omega}\left[\arctan\frac{\omega}{z} - \arctan\frac{\omega}{p}\right] = \frac{z}{z^2 + \omega^2} - \frac{p}{p^2 + \omega^2} = 0$$
 
 Cross-multiplying, $z(p^2 + \omega^2) = p(z^2 + \omega^2)$. Gather the $\omega^2$ terms on one side and you get $\omega^2(p - z) = zp(p - z)$, and since $p \neq z$ we can divide out the $(p - z)$, leaving $\omega = \sqrt{zp}$, the geometric mean we guessed.
+:::
 
-Now the height. At that frequency $\omega/z = \sqrt{zp}/z = \sqrt{\alpha}$ and $\omega/p = 1/\sqrt{\alpha}$. We want the difference of two arctangents, and for that there's the identity $\tan(A - B) = (\tan A - \tan B)/(1 + \tan A\tan B)$. Here $\tan A\tan B = \sqrt\alpha \times 1/\sqrt\alpha = 1$, so the bottom is just 2, and
+Now the height, which is the number we're really after: how much lead can we get for a given spread between the corners? Call the spread $\alpha = p/z$. At the peak $\omega/z = \sqrt{zp}/z = \sqrt\alpha$ and $\omega/p = \sqrt{zp}/p = 1/\sqrt\alpha$, so
+
+$$\phi_{\max} = \arctan\sqrt\alpha - \arctan\frac{1}{\sqrt\alpha}$$
+
+:::think
+That's a difference of two angles whose tangents you know. Use $\tan(A - B) = \dfrac{\tan A - \tan B}{1 + \tan A\tan B}$ to find its tangent.
+
+```formula
+lhs: \tan\phi_{\max}
+answer: (alpha - 1) / (2 * sqrt(alpha))
+vars: [alpha]
+symbols: {alpha: \alpha}
+catch:
+  - answer: sqrt(alpha) - 1 / sqrt(alpha)
+    say: That's the top of the identity. What does the bottom come to?
+  - answer: (alpha - 1) / (alpha + 1)
+    say: That's the sine of the angle, one step further on. Here we want its tangent.
+```
+
+---
+
+On the bottom, $\tan A\tan B = \sqrt\alpha \times 1/\sqrt\alpha = 1$, so the bottom is just 2, and
 
 $$\tan\phi_{\max} = \frac{\sqrt\alpha - 1/\sqrt\alpha}{2} = \frac{\alpha - 1}{2\sqrt\alpha}$$
 
-To turn a tangent into a sine, draw a right triangle with opposite side $\alpha - 1$ and adjacent side $2\sqrt\alpha$. Its hypotenuse is $\sqrt{(\alpha - 1)^2 + 4\alpha} = \sqrt{\alpha^2 + 2\alpha + 1} = \alpha + 1$, so $\sin\phi_{\max} = (\alpha - 1)/(\alpha + 1)$.
+where the last step multiplies top and bottom by $\sqrt\alpha$.
 :::
+
+People usually quote the sine instead, because the square root goes away. Draw a right triangle with opposite side $\alpha - 1$ and adjacent side $2\sqrt\alpha$. Its hypotenuse is $\sqrt{(\alpha - 1)^2 + 4\alpha} = \sqrt{\alpha^2 + 2\alpha + 1} = \alpha + 1$, so
+
+$$\sin\phi_{\max} = \frac{\alpha - 1}{\alpha + 1} = \frac{p - z}{p + z}, \qquad \alpha = p/z$$
+
+Check it at the two extremes. With $\alpha = 1$ the zero and the pole are at the same place and cancel, and the formula gives no lead, as it should. As $\alpha \to \infty$ it gives $\sin\phi_{\max} \to 1$, so the lead approaches $90°$, which is what a pure derivative would give.
 
 Put that peak right at the crossover frequency (choosing $K$ so that the crossover lands there) and the phase margin goes up by $\phi_{\max}$. The price is paid at high frequency. At low frequency both $s/z$ and $s/p$ are tiny, and the compensator is just $K$. Well above $p$ it's the 1s that are tiny, and $C \approx K\,(s/z)/(s/p) = Kp/z = K\alpha$. So up there the gain is $\alpha$ times its low-frequency value, and anything up there, sensor noise included, comes through $\alpha$ times stronger than the slow signals we actually care about. Ask for a lot of lead and you've asked for a big $\alpha$, and a noisy gimbal with it.
 
@@ -363,6 +754,79 @@ Lead can add phase, but delay takes it away again, and takes more the higher the
 Where does the $1/T_d$ come from? At $\omega_c = 1/T_d$ the delay alone costs $\omega_c T_d = 1$ radian, which is 57.3°. A lead compensator can hand that back, but put $\phi_{\max} = 57.3°$ into $\sin\phi_{\max} = (\alpha - 1)/(\alpha + 1)$, solve for $\alpha$, and it comes to about 12, so the noise at high frequency comes through twelve times stronger than before. Push the crossover to $2/T_d$ and the delay takes 2 radians, 115°, which is more than one lead compensator can give at all, since its lead never quite reaches 90°. Somewhere around $1/T_d$, then, the phase that delay takes starts to outrun anything a compensator can sensibly put back.
 
 The pencil on a fingertip, from [the feedback lesson](lesson:feedback), is the everyday case of a plant that runs away too fast. Its lean grows as $e^{at}$ with $a \approx 9.9\,\text{s}^{-1}$, so it doubles in about 0.07 s. To catch it, a loop has to respond faster than that, which means a crossover above about 10 rad/s, and in practice comfortably above. But the eye and hand together have a delay of roughly 0.1 to 0.2 s, and that caps their crossover at about $1/T_d$, somewhere between 5 and 10 rad/s. So the pencil needs a faster loop than the hand's own delay allows.
+
+```problem
+id: gyro-or-computer
+level: 3
+params:
+  a1: {range: [12, 18], step: 1}
+  a2: {range: [22, 30], step: 2}
+  T: {range: [30, 44], step: 2}
+  cut: {range: [8, 18], step: 2}
+derived:
+  T2: T - cut
+  s1: (a1 - 1) / (a1 + 1)
+  s2: (a2 - 1) / (a2 + 1)
+  phi1: asind(s1)
+  phi2: asind(s2)
+  sp1: rad(phi1 - 45)
+  sp2: rad(phi2 - 45)
+  Ts: T / 1000
+  T2s: T2 / 1000
+  w0: 1000 * sp1 / T
+  wg: 1000 * sp2 / T
+  wq: 1000 * sp1 / T2
+  gain: wg - wq
+  dif: abs(gain)
+  more: phi2 - phi1
+require: dif > 0.7
+prompt: |
+  A small spacecraft's attitude obeys $\ddot\theta = \mu_c\,\delta$, a double integrator, and there's a delay $T$ in the loop. You control it with a lead compensator, with its peak placed right at the crossover. The ratio $\alpha = p/z$ can't be made as large as you like, because the gyro's noise comes through multiplied by it.
+
+  You'd like the loop as fast as it will go while keeping a phase margin $M$.
+steps:
+  - ask: |
+      Find the highest crossover frequency you can have, in terms of $\alpha$, $M$ and $T$, with the margin in radians.
+    lhs: \omega_c
+    answer: (asin((alpha - 1) / (alpha + 1)) - M) / T
+    vars: {alpha: [8, 40], M: [0.4, 0.8], T: [0.01, 0.1]}
+    symbols: {alpha: \alpha}
+    catch:
+      - {answer: asin((alpha - 1) / (alpha + 1)) / T, say: "At that frequency the delay eats all of the lead. You wanted to keep some."}
+      - {answer: (asin((alpha - 1) / (alpha + 1)) + M) / T, say: "The margin you keep isn't available to pay for delay. Which way does it go in the budget?"}
+      - {answer: (pi - asin((alpha - 1) / (alpha + 1)) - M) / T, say: "The double integrator has already used up the whole half cycle. The lead is all you have."}
+    hints:
+      - Add up the phase at the crossover. The double integrator gives $-180°$ at every frequency.
+      - What the lead gives must cover the margin and the delay's lag. The lead's peak is $\sin\phi_{\max} = (\alpha - 1)/(\alpha + 1)$.
+    solution: |
+      Add up the phase at the crossover. The double integrator gives $-\pi$, the compensator adds its peak $\phi_{\max}$, and the delay takes $\omega_c T$. What's left above $-\pi$ is the margin:
+
+      $$M = \phi_{\max} - \omega_c T$$
+
+      Solve for $\omega_c$, and put in the peak from $\sin\phi_{\max} = (\alpha - 1)/(\alpha + 1)$:
+
+      $$\omega_c = \frac{1}{T}\left(\arcsin\frac{\alpha - 1}{\alpha + 1} - M\right)$$
+  - ask: |
+      The gyro you have is noisy enough to limit $\alpha$ to ${{a1}}$. The delay is ${{T}}\,\text{ms}$, and you want to keep $45°$. How fast can the loop cross over?
+    answer: w0
+    unit: rad/s
+    tolerance: 0.04
+    solution: |
+      The lead first: $\arcsin({{s1:4}}) \approx {{phi1:.1f}}°$. Take off the $45°$ and turn what's left into radians, ${{sp1:4}}$, which is all we have to spend on delay:
+
+      $$\omega_c = \frac{ {{sp1:4}} }{ {{Ts}} } \approx {{w0:3}}\,\text{rad/s}$$
+  - ask: |
+      There's money for one improvement. A quieter gyro would let you raise $\alpha$ to ${{a2}}$. A quicker computer would bring the delay down to ${{T2}}\,\text{ms}$. Which makes the faster loop, still with $45°$ of margin? Answer with the crossover you'd gain by buying the gyro rather than the computer, in rad/s, and make it negative if the computer is better.
+    answer: gain
+    unit: rad/s
+    abs: 0.3
+    solution: |
+      With the gyro, the lead goes up to $\arcsin({{s2:4}}) \approx {{phi2:.1f}}°$, which leaves ${{sp2:4}}\,\text{rad}$ to spend at the old delay: $\omega_c = {{sp2:4}}/{{Ts}} \approx {{wg:.2f}}\,\text{rad/s}$.
+
+      With the computer, the budget is still ${{sp1:4}}\,\text{rad}$, but it lasts longer: $\omega_c = {{sp1:4}}/{{T2s}} \approx {{wq:.2f}}\,\text{rad/s}$.
+
+      So the gyro gains ${{gain:.2f}}\,\text{rad/s}$ on the computer, and if that's negative you'd buy the computer. Going from ${{a1}}$ to ${{a2}}$ in $\alpha$ adds only ${{more:.1f}}°$ of lead, because the peak creeps toward $90°$ more and more slowly. The delay divides the whole budget, so every millisecond off it counts.
+```
 
 ```problem
 id: gain-both-ways

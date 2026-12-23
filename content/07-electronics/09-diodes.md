@@ -2,18 +2,31 @@
 id: diodes
 title: Diodes and LEDs
 summary: The PN junction as a one-way valve for current, why its current is exponential in voltage, and what it does in rectifiers, Zener regulators, LEDs and the protection of a flight board.
-minutes: 38
+minutes: 90
 prereqs:
   - kirchhoff-dividers
+  - circuit-analysis
+  - inductors-rlc
 exercises:
   - kirchhoff-dividers
   - charge-voltage-current
+  - circuit-analysis
+  - capacitors-rc
+  - inductors-rlc
 objectives:
   - Explain how a PN junction conducts in one direction, and why its current is exponential in voltage
   - Use the constant-voltage-drop model to analyze diode circuits, and say when it fails
   - Size an LED's current-limiting resistor
   - Design a Zener regulator and estimate rectifier ripple
   - Explain flyback, reverse-polarity protection and diode OR-ing on a flight board
+practice:
+  - finish-the-lamp
+  - two-diodes-one-load
+  - tired-capacitor
+  - half-of-its-rating
+  - two-batteries
+  - ride-through
+  - why-flyback
 terms:
   - semiconductor
   - pn-junction
@@ -60,19 +73,41 @@ With no voltage applied, nothing flows on average, so the two streams have to ca
 
 Now apply a voltage $V$, positive on the p side. Almost all of it appears across the depletion region, because that's the only part of the silicon with few carriers and so a high resistance, and there it lowers the step by $qV$.
 
-What does a lower step do to the two streams? The falling current doesn't notice, as we said, and stays at $I_s$. The climbing current notices a great deal. The electrons on the n side share their energy according to the Boltzmann distribution, so the fraction with enough energy to climb a step of height $E$ is proportional to $e^{-E/k_BT}$. Lower the step from $E$ to $E - qV$ and that fraction becomes
+What does a lower step do to the two streams? The falling current doesn't notice, as we said, and stays at $I_s$. The climbing current notices a great deal. The electrons on the n side share their energy according to the Boltzmann distribution, so the fraction with enough energy to climb a step of height $E$ is proportional to $e^{-E/k_BT}$.
+
+:::think
+Lower the step from $E$ to $E - qV$. What becomes of the climbing current? Take the falling one from it, and write the net current with $V_T = k_BT/q$.
+
+```formula
+lhs: I
+answer: Is * (exp(V / VT) - 1)
+vars: [Is, V, VT]
+symbols: {Is: I_s, VT: V_T}
+catch:
+  - answer: Is * exp(V / VT)
+    say: That's the climbing stream alone. At V = 0 the net current has to be zero.
+  - answer: Is * (exp(-V / VT) - 1)
+    say: With the p side positive, do more electrons get over the step or fewer?
+```
+
+---
+
+The fraction with enough energy becomes
 
 $$e^{-(E - qV)/k_BT} = e^{-E/k_BT}\;e^{qV/k_BT}$$
 
-which is the old fraction multiplied by $e^{qV/k_BT}$. So the climbing current goes from $I_s$ to $I_s e^{qV/k_BT}$. The net current is the difference of the two streams, $I = I_s e^{qV/k_BT} - I_s$.
+the old fraction multiplied by $e^{qV/k_BT}$. So the climbing current goes from $I_s$ to $I_s e^{qV/k_BT}$. Take away the falling $I_s$, and the net current is
+
+$$I = I_s\left(e^{V/V_T} - 1\right)$$
+:::
 
 ::figure[Forward bias lowers the step and lets an exponentially growing number of electrons over it. Reverse bias raises it until none climb, and only the small current $I_s$ is left, flowing back.]{src="figures/diodes-bias.svg" alt="The junction under forward and reverse bias. Forward bias (p side positive) narrows the depletion region and lowers the energy step by qV, so many electrons from the n side climb it and the current grows exponentially with the voltage. Reverse bias (p side negative) widens the depletion region and raises the step by qV, so no electron climbs it and only the small current I s of minority electrons falls back the other way."}
 
-Take out the common factor $I_s$, give the combination $k_BT/q$ the name $V_T$, and that difference is the [[diode]] equation, due to Shockley:
+That's the [[diode]] equation, due to Shockley. In full it reads
 
 $$I = I_s\left(e^{V/(nV_T)} - 1\right), \qquad V_T = \frac{k_BT}{q}$$
 
-There's an $n$ in there that our argument didn't produce. What we derived is the case $n = 1$. Real diodes follow the same law with an ideality factor $n$ between 1 and 2, and the values above 1 come from electrons and holes that recombine inside the depletion region. That's a refinement this course doesn't develop.
+There's an $n$ in there that our argument didn't produce. What you derived is the case $n = 1$. Real diodes follow the same law with an ideality factor $n$ between 1 and 2, and the values above 1 come from electrons and holes that recombine inside the depletion region. That's a refinement this course doesn't develop.
 
 Let's read the equation back. The thermal voltage $V_T$ is the thermal energy $k_BT$ written as a voltage, about $25.9\,\text{mV}$ at $300\,\text{K}$, so the exponent is an energy divided by an energy, as it has to be, and every $nV_T$ of forward voltage multiplies the current by another factor of $e$. At $V = 0$ the two terms cancel and no current flows, which is where we started. For a reverse voltage of more than a few $V_T$ the exponential vanishes and $I \to -I_s$. The raised step has stopped all the climbing, and only the falling current is left.
 
@@ -121,6 +156,45 @@ solution: |
   A small change of voltage makes a large change of current. That's why you never connect a diode or an LED directly across a voltage source.
 ```
 
+```problem
+id: two-diodes-one-load
+level: 2
+params:
+  I: {range: [2, 5], step: 0.2}
+  dv: {range: [15, 60], step: 5}
+  nvt: {choice: [26, 32, 40]}
+  frac: {choice: [0.6, 0.65, 0.7]}
+derived:
+  Ir: round(I * frac, 1)
+  half: I / 2
+  k: exp(dv / nvt)
+  i2: I / (1 + k)
+  i1: I - i2
+require: [k > 1.4, k < 5, "abs(i1 - Ir) > 0.1", "Ir > half + 0.1"]
+prompt: |
+  A diode has to carry ${{I}}\,\text{A}$ in a ground power supply, and the ones in the drawer are rated for ${{Ir:.1f}}\,\text{A}$. So somebody has soldered in two of them side by side, in parallel, "so that each one takes half".
+
+  You pull them out and test them one at a time. At the same current, one of them drops ${{dv}}\,\text{mV}$ less than the other. Both follow the exponential law, with $nV_T = {{nvt}}\,\text{mV}$ at the temperature they run at.
+
+  How much current was the harder-worked one really carrying?
+answer: i1
+unit: A
+tolerance: 0.02
+hints:
+  - Side by side, what do the two diodes have in common, the current or the voltage?
+  - At the same voltage, how many times more current does the diode with the lower drop pass?
+solution: |
+  In parallel they have the same voltage across them, and a diode's current depends very steeply on its voltage. The constant-drop model is no use here, because it's the small difference between the drops that decides everything. So go back to the exponential, where the $-1$ doesn't matter in a diode that's conducting hard: $I \propto e^{V/nV_T}$.
+
+  The better diode needs ${{dv}}\,\text{mV}$ less for the same current. Give it the same voltage as the other and it passes more, by a factor
+
+  $$e^{ {{dv}}/{{nvt}} } \approx {{k:4}}$$
+
+  The two currents add up to ${{I}}\,\text{A}$, so the smaller one is ${{I}}/(1 + {{k:4}}) \approx {{i2:3}}\,\text{A}$ and the larger one is what's left, ${{i1:3}}\,\text{A}$, against a rating of ${{Ir:.1f}}\,\text{A}$ and a hoped-for ${{half}}\,\text{A}$.
+
+  It gets worse as they warm up, too. The one that carries more gets hotter, a hotter diode drops less, and so it takes a still larger share. One diode with a big enough rating is the way to do this.
+```
+
 ## The constant-drop model
 
 Nobody designs circuits with the exponential, because they rarely need to. We just saw that a conducting diode's voltage hardly moves while its current changes a hundredfold, and that suggests a much simpler picture. The **constant-drop model** treats the diode as an open circuit below its [[forward-voltage]], $V_F$, and once it conducts, as a fixed $0.7\,\text{V}$ (for silicon) whatever the current.
@@ -156,7 +230,7 @@ A red LED ($V_F \approx 1.9\,\text{V}$) is driven from 5 V through 330 Ω. Predi
 
 ---
 
-Start with the constant-drop model. The LED takes 1.9 V, which leaves $5 - 1.9 = 3.1\,\text{V}$ across the resistor, so
+The current sits both in the resistor's Ohm's law and inside the diode's exponential, and algebra won't get it out of there. So we begin with the model that we can solve, and check it afterward. With a constant drop the LED takes 1.9 V, which leaves $5 - 1.9 = 3.1\,\text{V}$ across the resistor, so
 
 $$I = \frac{3.1\,\text{V}}{330\,\Omega} = 9.39\,\text{mA}$$
 
@@ -234,6 +308,49 @@ solution: |
   The resistance is the same both times and cancels, so the current falls by $1 - I_2/I_1 = {{sag}}/({{vs}} - 3.0) = {{drop:3}}\,\%$. That's a much larger fraction than the ${{sag}}\,\text{V}$ sag is of the rail, because the resistor's share of the voltage was small to begin with.
 ```
 
+```problem
+id: finish-the-lamp
+level: 2
+cases:
+  - {pack: two, Vlo: 6.4, Vhi: 8.4}
+  - {pack: three, Vlo: 9.6, Vhi: 12.6}
+params:
+  vf: {choice: [1.9, 2.1, 2.2]}
+  imin: {range: [6, 16], step: 1}
+  imax: {choice: [15, 20]}
+derived:
+  rmax: 1000 * (Vlo - vf) / imin
+  dec: 10 ^ floor(log10(rmax))
+  m: rmax / dec
+  r: dec * if(m >= 8.2, 8.2, if(m >= 6.8, 6.8, if(m >= 5.6, 5.6, if(m >= 4.7, 4.7, if(m >= 3.9, 3.9, if(m >= 3.3, 3.3, if(m >= 2.7, 2.7, if(m >= 2.2, 2.2, if(m >= 1.8, 1.8, if(m >= 1.5, 1.5, if(m >= 1.2, 1.2, 1)))))))))))
+  ihi: 1000 * (Vhi - vf) / r
+  margin: imax - ihi
+require: ["abs(m / 1 - 1) > 0.012 && abs(m / 1.2 - 1) > 0.012 && abs(m / 1.5 - 1) > 0.012 && abs(m / 1.8 - 1) > 0.012 && abs(m / 2.2 - 1) > 0.012 && abs(m / 2.7 - 1) > 0.012 && abs(m / 3.3 - 1) > 0.012 && abs(m / 3.9 - 1) > 0.012 && abs(m / 4.7 - 1) > 0.012 && abs(m / 5.6 - 1) > 0.012 && abs(m / 6.8 - 1) > 0.012 && abs(m / 8.2 - 1) > 0.012 && abs(m / 10 - 1) > 0.012", abs(margin) > 0.5, imax > imin + 1]
+prompt: |
+  This one is half done, and you finish it.
+
+  A lamp on the outside of a rocket shows that the electronics are switched on. It's an LED with $V_F = {{vf}}\,\text{V}$ and one resistor, straight across a battery of {{pack}} lithium cells, which gives ${{Vhi}}\,\text{V}$ when it's full and ${{Vlo}}\,\text{V}$ when it's nearly empty. In sunlight the LED can't be seen with less than ${{imin}}\,\text{mA}$ through it, and its data sheet allows no more than ${{imax}}\,\text{mA}$.
+
+  **First,** the empty battery is the hard case for being seen. The resistor may be at most
+
+  $$R_{\max} = \frac{ {{Vlo}} - {{vf}} }{ {{imin}}\times10^{-3} } \approx {{rmax:4}}\,\Omega$$
+
+  **Second,** you can only buy E12 values, and the next one down from that is ${{r}}\,\Omega$. Take it.
+
+  **Third,** see whether that resistor will do for the whole life of the battery. How many milliamps of margin are left below the data sheet's limit in the worst case? Make it negative if the LED is over the limit.
+answer: margin
+unit: mA
+abs: 0.25
+hints:
+  - When is the current largest?
+solution: |
+  The current is largest with a full battery. The LED still takes its ${{vf}}\,\text{V}$, so the whole difference lands on the resistor:
+
+  $$I = \frac{ {{Vhi}} - {{vf}} }{ {{r}} } \approx {{ihi:3}}\,\text{mA}$$
+
+  Against a limit of ${{imax}}\,\text{mA}$ that leaves ${{margin:.1f}}\,\text{mA}$. If it's negative, no E12 resistor will do, because the next one up would leave the lamp too dim on an empty battery. You'd look for a brighter LED that needs less current, or drive this one with a constant current.
+```
+
 ## Rectifiers
 
 A [[rectifier]] turns alternating current into current that flows one way. The simplest one is a single diode in series with the load, which passes the positive half-cycles and blocks the negative ones. Put a capacitor across the load and it charges up to the peak, then supplies the load in the gaps between peaks. Rockets run on batteries, so you'll meet this circuit mostly in ground equipment and chargers, but the same diode and capacitor form the peak detector inside a lot of sensor circuits.
@@ -242,15 +359,34 @@ A [[rectifier]] turns alternating current into current that flows one way. The s
 
 Look at it first with the capacitor out. Vout is a train of humps that peak at 9.3 V, which is the 10 V input less one diode drop, and they average 2.8 V. Switch the smoothing capacitor in and the average rises to 8.5 V, with about 1.5 V of ripple riding on it.
 
-Can we predict that ripple? Between peaks the diode is off and the capacitor alone supplies the load, so the question is how far its voltage falls before the next peak tops it up. If the ripple is small, the load current $I$ is nearly constant. The capacitor is on its own for roughly one period, $\Delta t \approx 1/f$, and in that time it loses a charge
+Can we predict that ripple? Between peaks the diode is off and the capacitor alone supplies the load, so the question is how far its voltage falls before the next peak tops it up. If the ripple is small, the load current $I$ is nearly constant. And the capacitor is on its own for roughly one period of the input.
+
+:::think
+The input has frequency $f$ and the load draws $I$. By how much does the voltage on a capacitor $C$ drop between one peak and the next?
+
+```formula
+lhs: \Delta V
+answer: I / (f * C)
+vars: [I, f, C]
+catch:
+  - answer: I / C
+    say: That's how fast the voltage falls, in volts per second. For how long does it fall?
+  - answer: I * f / C
+    say: One period lasts 1/f, so a higher frequency should give the capacitor less time to drain.
+```
+
+---
+
+One period is $\Delta t \approx 1/f$, and in that time the capacitor loses a charge
 
 $$\Delta Q = I\,\Delta t \approx \frac{I}{f}$$
 
 A capacitor's charge and voltage are tied together by $Q = CV$ (from [the capacitors lesson](lesson:capacitors-rc)), so losing $\Delta Q$ of charge costs it $\Delta Q / C$ of voltage:
 
 $$\Delta V \approx \frac{I_\text{load}}{f\,C}$$
+:::
 
-That's all the formula says: more current drains the capacitor faster, and a larger capacitor or a higher frequency makes the same drain cost less voltage. Try it on the circuit in front of you. The load draws 8.5 mA, so we get $8.5\,\text{mA}/(50\,\text{Hz} \times 100\,\mu\text{F}) = 1.7\,\text{V}$, against the 1.5 V the simulator shows. We've overestimated slightly, and I can tell you where: the capacitor begins to recharge before a full period has passed, so it's never on its own for quite as long as $1/f$. With C = 1,000 µF the ripple is about 0.17 V.
+More current drains the capacitor faster, and a larger capacitor or a higher frequency makes the same drain cost less voltage. Try it on the circuit in front of you. The load draws 8.5 mA, so we get $8.5\,\text{mA}/(50\,\text{Hz} \times 100\,\mu\text{F}) = 1.7\,\text{V}$, against the 1.5 V the simulator shows. We've overestimated slightly, and I can tell you where: the capacitor begins to recharge before a full period has passed, so it's never on its own for quite as long as $1/f$. With C = 1,000 µF the ripple is about 0.17 V.
 
 ```problem
 id: ripple-estimate
@@ -283,6 +419,42 @@ solution: |
   This overestimates the ripple slightly, because the capacitor starts recharging before a full period has passed.
 ```
 
+```problem
+id: tired-capacitor
+level: 2
+params:
+  C: {choice: [1000, 2200, 3300, 4700]}
+  I: {range: [80, 400], step: 10}
+  V: {choice: [24, 28]}
+  f: {choice: [50, 60]}
+  left: {choice: [45, 50, 55, 60, 80, 85, 90, 95]}
+derived:
+  dv: round(1000 * I / (f * C * left / 100), 2)
+  Cu: 1000 * I / (f * dv)
+  pct: 100 * Cu / C
+  dv0: 1000 * I / (f * C)
+require: [dv < 0.06 * V, dv > 0.3]
+prompt: |
+  A panel on the ground runs its valve indicators from a small supply, a transformer on ${{f}}\,\text{Hz}$ wall power with a single diode and a smoothing capacitor. It gives about ${{V}}\,\text{V}$, and it's been switched on for years. Now the indicators flicker.
+
+  With a scope you see ${{dv:.2f}}\,\text{V}$ peak-to-peak of ripple on the output, and a meter in the lead shows that the panel draws ${{I}}\,\text{mA}$. The capacitor is marked ${{C}}\,\mu\text{F}$. Electrolytic capacitors dry out with age, and yours get replaced once they're down to 70% of their marking.
+
+  What percentage is left of this one? An estimate is good enough.
+answer: pct
+unit: "%"
+tolerance: 0.07
+hints:
+  - What carries the panel between one peak of the transformer's voltage and the next?
+solution: |
+  Between peaks the diode is off and the capacitor alone feeds the panel, so the ripple measures the capacitor. With one diode there's one peak in every cycle, so it loses a charge of about $I/f$ each time and its voltage drops by $\Delta V \approx I/(fC)$. We know everything in that but $C$:
+
+  $$C \approx \frac{I}{f\,\Delta V} = \frac{ {{I}}\times10^{-3} }{ {{f}} \times {{dv:.2f}} }\,\text{F} \approx {{Cu:4}}\,\mu\text{F}$$
+
+  That's ${{pct:3}}\%$ of what it's marked, to be compared with the 70%. When it was new the same load would have given about ${{dv0:.2f}}\,\text{V}$ of ripple.
+
+  The output voltage wasn't needed, except to see that the ripple is small beside it, which the estimate relies on. The true figure is a few percent lower, because the capacitor starts recharging a little before a full period is over.
+```
+
 ## Zener regulators
 
 So far, reverse bias has meant no current. Push the reverse voltage high enough, though, and any junction breaks down and conducts. A [[zener-diode]] is built to do that sharply at a chosen reverse voltage, say 5.1 V, and to survive it. Above that voltage it conducts whatever current it takes to hold its voltage there.
@@ -296,6 +468,32 @@ Follow the current through it. With 9 V in, R1 = 220 Ω and a 1 kΩ load, R1 car
 Now lower the load resistance and watch it stop. The most that R1 can deliver while Vout stays at 5.1 V is $(9 - 5.1)\,\text{V}/220\,\Omega = 17.7\,\text{mA}$. Below about 290 Ω the load wants more than that, so there's nothing left over for the Zener. It stops conducting, and Vout sags.
 
 That failure tells us how to design one.
+
+:::think
+Say the input can be as low as $V_{\min}$, the load can take as much as $I_L$, and the Zener needs at least $I_Z$ through it to hold its voltage at $V_Z$. What's the largest resistor you can use?
+
+```formula
+lhs: R_{\max}
+answer: (Vmin - VZ) / (IL + IZ)
+vars: [Vmin, VZ, IL, IZ]
+symbols: {Vmin: "V_{\\min}", VZ: V_Z, IL: I_L, IZ: I_Z}
+catch:
+  - answer: (Vmin - VZ) / IL
+    say: That feeds the load and leaves nothing for the Zener.
+  - answer: Vmin / (IL + IZ)
+    say: The resistor doesn't have the whole input across it. What's at its other end?
+```
+
+---
+
+The resistor is hardest pressed when the input is at its lowest and the load at its heaviest. It then has $V_{\min} - V_Z$ across it and has to carry both currents, the load's and the Zener's, so by Ohm's law
+
+$$R_{\max} = \frac{V_{\min} - V_Z}{I_L + I_Z}$$
+
+Anything larger starves the Zener first and then the load.
+:::
+
+A small resistor is safe on that side. What it costs shows at the other end, with a high input and a light load, when more current comes through than the load wants and the Zener has to take it.
 
 :::rule[Designing a Zener regulator]
 Choose R so that at the **lowest** input and the **heaviest** load it still supplies the load plus a few milliamps for the Zener: $R \le (V_{in,\min} - V_Z)/(I_{L,\max} + I_{Z,\min})$. Then check the Zener's power at the **highest** input with the load **disconnected**, when all of the resistor's current goes through it: $P_Z = V_Z (V_{in,\max} - V_Z)/R$. A Zener regulator wastes current all the time, so it suits references and clamps. Power rails need a proper [regulator](lesson:actuators-power).
@@ -325,6 +523,51 @@ solution: |
   $$R_{\max} = \frac{ {{vmin}} - {{vz}} }{ ({{il}} + {{izmin}})\times10^{-3} } = {{r:3}}\,\Omega$$
 
   The Zener has its own worst case, at ${{vmax}}\,\text{V}$ with the load removed, when all the current goes through it: $P_Z = {{vz}} \times ({{vmax}} - {{vz}})/R = {{pz:3}}\,\text{mW}$. Check that against the Zener's rating (500 mW is common for small parts).
+```
+
+```problem
+id: half-of-its-rating
+level: 3
+params:
+  vz: {choice: [5.1, 6.2]}
+  vmin: {range: [9.5, 11.5], step: 0.5}
+  vmax: {range: [13, 16], step: 0.5}
+  il: {range: [6, 24], step: 1}
+  iz: {choice: [3, 5]}
+derived:
+  rmax: 1000 * (vmin - vz) / (il + iz)
+  dec: 10 ^ floor(log10(rmax))
+  m: rmax / dec
+  pick: dec * if(m >= 8.2, 8.2, if(m >= 6.8, 6.8, if(m >= 5.6, 5.6, if(m >= 4.7, 4.7, if(m >= 3.9, 3.9, if(m >= 3.3, 3.3, if(m >= 2.7, 2.7, if(m >= 2.2, 2.2, if(m >= 1.8, 1.8, if(m >= 1.5, 1.5, if(m >= 1.2, 1.2, 1)))))))))))
+  itot: il + iz
+  im: 1000 * (vmax - vz) / pick
+  pp: im * vz
+  pct: pp / 5
+require: ["abs(m / 1 - 1) > 0.012 && abs(m / 1.2 - 1) > 0.012 && abs(m / 1.5 - 1) > 0.012 && abs(m / 1.8 - 1) > 0.012 && abs(m / 2.2 - 1) > 0.012 && abs(m / 2.7 - 1) > 0.012 && abs(m / 3.3 - 1) > 0.012 && abs(m / 3.9 - 1) > 0.012 && abs(m / 4.7 - 1) > 0.012 && abs(m / 5.6 - 1) > 0.012 && abs(m / 6.8 - 1) > 0.012 && abs(m / 8.2 - 1) > 0.012 && abs(m / 10 - 1) > 0.012", rmax / pick > 1.07, abs(pct - 50) > 2, pct < 85]
+prompt: |
+  A pressure transducer needs a steady ${{vz}}\,\text{V}$ and takes ${{il}}\,\text{mA}$. The only supply nearby is a battery bus that wanders between ${{vmin}}$ and ${{vmax}}\,\text{V}$, so you're thinking of a ${{vz}}\,\text{V}$ Zener diode and a resistor.
+
+  The Zener needs at least ${{iz}}\,\text{mA}$ to hold its voltage. It's rated for $500\,\text{mW}$, and on this vehicle no part may run at more than half its rating. The transducer is on a connector, and somebody is sure to unplug it with the power on. Resistors come in E12 values (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 in every decade), and you have them in any power rating.
+
+  You take the largest resistor that keeps the transducer supplied, since that wastes the least. What percentage of its rating does the Zener run at in its worst moment? (Over 50 and you'll have to think of something else.)
+answer: pct
+unit: "%"
+tolerance: 0.03
+hints:
+  - There's one moment that decides the resistor, and a different one that decides the heat in the Zener. What's happening on the vehicle at each of them?
+  - With the transducer unplugged, where does its current go?
+solution: |
+  Two different days decide this. On the first the battery is at its lowest and the transducer is drawing its current. The resistor has to carry ${{il}} + {{iz}} = {{itot}}\,\text{mA}$ with only ${{vmin}} - {{vz}}\,\text{V}$ across it:
+
+  $$R \le \frac{ {{vmin}} - {{vz}} }{ {{itot}}\times10^{-3} } \approx {{rmax:4}}\,\Omega$$
+
+  so the largest you can buy is ${{pick}}\,\Omega$.
+
+  On the second the battery is at its highest and somebody has unplugged the transducer. The resistor then carries $({{vmax}} - {{vz}})/{{pick}} \approx {{im:4}}\,\text{mA}$, and all of it goes through the Zener, which turns it into heat:
+
+  $$P_Z = {{vz}}\,\text{V} \times {{im:4}}\,\text{mA} \approx {{pp:3}}\,\text{mW}$$
+
+  That's ${{pct:3}}\%$ of $500\,\text{mW}$, and the limit is 50%. If it's over, a larger resistor would ease the Zener but starve the transducer when the battery is low, so no resistor will do. You'd want a Zener with a higher rating, or, better for a load that large, a proper [regulator](lesson:actuators-power).
 ```
 
 ## Diodes that protect a flight board
@@ -375,6 +618,109 @@ solution: |
   $$P = V_F I = {{vf}} \times {{i}} = {{p:3}}\,\text{W}$$
 
   That's ${{pct:2}}\,\%$ of the battery voltage lost before the electronics see it, for the whole flight, which is why high-current boards use a MOSFET for this job instead.
+```
+
+```problem
+id: two-batteries
+level: 3
+params:
+  V1: {range: [8, 8.4], step: 0.1}
+  V2: {range: [7.2, 7.8], step: 0.1}
+  r1: {choice: [100, 150, 200, 250, 300]}
+  r2: {choice: [150, 200, 300, 400]}
+  I: {range: [2.5, 6], step: 0.5}
+derived:
+  ra: r1 / 1000
+  dV: V1 - V2
+  sag: I * r1 / 1000
+  over: sag - dV
+  rs: (r1 + r2) / 1000
+  both: over / rs
+  ib: max(both, 0)
+  Vn1: V1 - 0.7 - sag
+  Voff: V2 - 0.7
+require: [abs(over) > 0.12, both < 0.8 * I]
+prompt: |
+  A flight computer and its servos can run from either of two batteries. Each battery feeds the board through a diode of its own. With no load on them the main battery gives ${{V1:.1f}}\,\text{V}$ and the backup ${{V2:.1f}}\,\text{V}$, and their internal resistances are ${{r1}}\,\text{m}\Omega$ and ${{r2}}\,\text{m}\Omega$. The diodes drop $0.7\,\text{V}$ each when they conduct.
+
+  The flight rules say that the backup must still be full if the main battery fails, and the designer says that it will be, "because the higher voltage wins". When all the servos move together the board draws ${{I}}\,\text{A}$. How much of that comes out of the backup? Answer 0 if none does.
+answer: ib
+unit: A
+abs: 0.04
+hints:
+  - Guess that only the main battery's diode conducts, solve that, and then check the guess.
+  - The check is on the other diode. What voltage does it have across it?
+solution: |
+  With diodes we have to guess and check. Guess that only the main battery's diode conducts. Then all ${{I}}\,\text{A}$ flow through its internal resistance, which costs ${{I}} \times {{ra}} = {{sag:.3f}}\,\text{V}$, and the board sits at ${{V1:.1f}} - 0.7 - {{sag:.3f}} = {{Vn1:.3f}}\,\text{V}$. The backup's diode stays off only if the board is above ${{V2:.1f}} - 0.7 = {{Voff:.1f}}\,\text{V}$. If it is, the guess was right and the backup gives nothing.
+
+  If it isn't, both diodes conduct. Call the backup's current $I_2$, so the main battery gives $I - I_2$. Both paths end at the same board, and the diode drops cancel:
+
+  $$V_1 - (I - I_2)\,r_1 = V_2 - I_2\,r_2 \quad\Longrightarrow\quad I_2 = \frac{I r_1 - (V_1 - V_2)}{r_1 + r_2}$$
+
+  With these numbers the top is ${{sag:.3f}} - {{dV:.1f}} = {{over:.3f}}\,\text{V}$. A negative value says again that the diode is off. So the backup gives ${{ib:3}}\,\text{A}$.
+
+  "The higher voltage wins" is true of the voltages at the diodes, and the main battery's falls when it's working hard. If the backup has to stay full whatever happens, it needs a switch and not only a diode.
+```
+
+```problem
+id: ride-through
+level: 3
+params:
+  VB: {choice: [7.2, 7.4, 7.6]}
+  Vm: {choice: [5.4, 5.6, 5.8]}
+  I: {range: [120, 300], step: 20}
+  t: {range: [10, 30], step: 5}
+  Cm: {choice: [2200, 3300, 4700]}
+derived:
+  head: VB - 0.8 - Vm
+  C: 1000 * I * t / 1000 / head
+  hs: VB - 0.35 - Vm
+  Cw: 0.8 * Cm
+  ts: Cw * hs / I
+prompt: |
+  When a pyro channel fires, it can pull the battery's voltage down almost to nothing for a moment. A capacitor across the flight computer's supply can carry the computer through that, if the pyro channel can't get at its charge. So there's a diode in the lead from the battery to the capacitor, and only the computer is on the capacitor's side of it.
+
+  The computer has a regulator that takes the same current $I$ whatever voltage it's given, down to a lowest voltage $V_{\min}$. Below that the computer resets.
+steps:
+  - ask: |
+      The battery normally gives $V_B$ and the diode drops $V_F$. What's the smallest capacitor that carries the computer through a dropout of length $t$?
+    lhs: C
+    answer: I * t / (VB - VF - Vm)
+    vars: {I: [0.1, 0.4], t: [0.01, 0.05], VB: [7, 9], VF: [0.3, 1], Vm: [4, 5.5]}
+    symbols: {VB: V_B, VF: V_F, Vm: "V_{\\min}"}
+    catch:
+      - {answer: I * t / (VB - Vm), say: "Is the capacitor really charged to the battery's voltage? Something stands between them."}
+      - {answer: I * t / (VB - VF), say: "That would let it run down to zero, and the computer resets long before that."}
+      - {answer: I * t / (VB + VF - Vm), say: "The diode takes its drop off what the capacitor gets."}
+    hints:
+      - What voltage is on the capacitor when the dropout starts, and how low may it go?
+      - A steady current $I$ takes a charge $It$ out of it.
+    solution: |
+      Before the dropout the capacitor sits one diode drop below the battery, at $V_B - V_F$. During the dropout the diode is reverse biased, so the capacitor feeds the computer and nothing else. A steady current takes a charge $It$, which lowers its voltage by $It/C$, and the voltage mustn't fall below $V_{\min}$:
+
+      $$V_B - V_F - \frac{It}{C} = V_{\min} \quad\Longrightarrow\quad C = \frac{I\,t}{V_B - V_F - V_{\min}}$$
+  - ask: |
+      The battery gives ${{VB}}\,\text{V}$, the diode is a silicon one that drops $0.8\,\text{V}$, and the computer takes ${{I}}\,\text{mA}$ and resets below ${{Vm}}\,\text{V}$. What capacitor do you need for a dropout of ${{t}}\,\text{ms}$?
+    answer: C
+    unit: µF
+    tolerance: 0.03
+    solution: |
+      There's room for the voltage to fall by ${{VB}} - 0.8 - {{Vm}} = {{head:.1f}}\,\text{V}$, and
+
+      $$C = \frac{ {{I}}\times10^{-3} \times {{t}}\times10^{-3} }{ {{head:.1f}} }\,\text{F} \approx {{C:4}}\,\mu\text{F}$$
+  - ask: |
+      The largest capacitor there's room for on the board is an electrolytic marked ${{Cm}}\,\mu\text{F}$, ±20%, so you change the diode as well, for a Schottky diode that drops $0.35\,\text{V}$. How long a dropout can you promise that the computer will ride through?
+    answer: ts
+    unit: ms
+    tolerance: 0.03
+    hints:
+      - To promise something, assume the worst part you could be sold.
+    solution: |
+      To promise it, count on the smallest capacitor that may carry that marking, $0.8 \times {{Cm}} = {{Cw}}\,\mu\text{F}$. The Schottky diode leaves ${{VB}} - 0.35 - {{Vm}} = {{hs:.2f}}\,\text{V}$ to fall through. Solve your formula for the time:
+
+      $$t = \frac{C\,(V_B - V_F - V_{\min})}{I} = \frac{ {{Cw}}\times10^{-6} \times {{hs:.2f}} }{ {{I}}\times10^{-3} }\,\text{s} \approx {{ts:3}}\,\text{ms}$$
+
+      The formula divides by a small difference of voltages, so a few tenths of a volt saved in the diode count for a lot. And the same diode saves the board if somebody connects the battery backward.
 ```
 
 ```problem

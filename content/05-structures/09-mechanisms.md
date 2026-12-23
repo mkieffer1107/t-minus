@@ -3,14 +3,29 @@ id: mechanisms
 title: Separation Systems, Legs and Fins
 summary: The few parts of a launch vehicle that move (the separation system, the landing legs and the grid fins), each worked out with momentum, energy or aerodynamic force.
 tier: deep
-minutes: 28
+minutes: 90
 prereqs:
   - vehicle-loads
+  - delta-v-budgets
+exercises:
+  - momentum-impulse
+  - work-energy
+  - rocket-equation
+  - delta-v-budgets
+  - atmosphere
 objectives:
-  - Compare pyrotechnic, pneumatic and hot-staging separation
-  - Size a separation pusher from momentum and energy
-  - Estimate the energy a landing leg must absorb for a given touchdown speed
-  - Explain how grid fins generate control force and why they suit supersonic flight
+  - Choose between pyrotechnic and pneumatic separation, and put numbers on what hot staging gains and costs
+  - Size a separation pusher from momentum and energy, and decide how long after cutoff the stages may let go
+  - Choose the crush force and stroke of a landing leg, and tell from a crushed leg how the stage came down
+  - Find the force a grid fin gives, and where in the descent it's enough to steer with
+practice:
+  - finish-the-pusher
+  - let-go-when
+  - worth-hot-staging
+  - one-crush-force
+  - how-high-when-it-quit
+  - fins-or-jets
+  - mech-self
 terms:
   - stage-separation
   - hot-staging
@@ -44,21 +59,59 @@ Call the masses $m_1$ and $m_2$. Afterward they move in opposite directions at s
 
 $$m_1 v_1 = m_2 v_2,\qquad v_1 + v_2 = v_{\text{sep}}$$
 
-To find $v_2$, put $v_1 = v_{\text{sep}} - v_2$ from the second into the first. That's $m_1(v_{\text{sep}} - v_2) = m_2 v_2$, so $m_1 v_{\text{sep}} = (m_1 + m_2)\,v_2$, and
+:::think
+Two statements and two unknowns. Solve them for $v_2$.
+
+```formula
+lhs: v_2
+answer: m1 / (m1 + m2) * v
+vars: [m1, m2, v]
+symbols: {m1: m_1, m2: m_2, v: "v_{\\text{sep}}"}
+catch:
+  - answer: m2 / (m1 + m2) * v
+    say: Test it on a case. Make body 2 enormous. How fast should it move?
+  - answer: m1 / m2 * v
+    say: That would be right if body 1 moved at the full separation speed. It only has part of it.
+```
+
+---
+
+Put $v_1 = v_{\text{sep}} - v_2$ from the second into the first. That's $m_1(v_{\text{sep}} - v_2) = m_2 v_2$, so $m_1 v_{\text{sep}} = (m_1 + m_2)\,v_2$, and
 
 $$v_2 = \frac{m_1}{m_1+m_2}\,v_{\text{sep}}$$
+:::
 
 The same steps with the labels swapped give $v_1 = m_2 v_{\text{sep}}/(m_1+m_2)$. Look at which mass sits on top of each fraction. Each body's speed carries the *other* body's mass, so the speeds are in the inverse ratio of the masses and the lighter body does most of the moving. That's the third frame of the figure.
 
 ::figure[Stage separation in three frames: latched at the interstage, then released and pushed apart over the short stroke of the pushers, then coasting apart with speeds in inverse proportion to the masses.]{src="figures/mechanisms-separation.svg" alt="Stage separation in three frames. First, the upper stage sits latched on the interstage at the top of the spent first stage, with its engine nozzle inside the interstage. Second, the latches release and pneumatic pushers extend over a short stroke, pushing the stages apart. Third, the two coast apart, the light spent stage moving away faster than the heavy upper stage, in the ratio of their masses."}
 
-Now the energy. In our frame both bodies start at rest, so whatever kinetic energy they have afterward the pushers must have supplied. Add the two up with the speeds we just found:
+Now the energy. In our frame both bodies start at rest, so whatever kinetic energy they have afterward the pushers must have supplied.
+
+:::think
+How much is that? Add up the two kinetic energies and tidy the result until $v_{\text{sep}}$ and each mass are in it as few times as you can manage.
+
+```formula
+lhs: E
+answer: m1 * m2 / (m1 + m2) * v^2 / 2
+vars: [m1, m2, v]
+symbols: {m1: m_1, m2: m_2, v: "v_{\\text{sep}}"}
+catch:
+  - answer: (m1 + m2) * v^2 / 2
+    say: That's both of them moving at the full separation speed. Each of them only gets its share.
+  - answer: m1 * v^2 / 2
+    say: That has body 2 standing still. It moves too, and that changes both speeds.
+```
+
+---
+
+Put in the speeds we just found:
 
 $$E = \tfrac12 m_1 v_1^2 + \tfrac12 m_2 v_2^2 = \tfrac12 m_1\frac{m_2^2\,v_{\text{sep}}^2}{(m_1+m_2)^2} + \tfrac12 m_2\frac{m_1^2\,v_{\text{sep}}^2}{(m_1+m_2)^2}$$
 
 Both terms contain $m_1 m_2/(m_1+m_2)^2$. Take that out and what's left in the bracket is $m_2 + m_1$, which cancels one of the two factors underneath:
 
 $$E = \tfrac12\,\frac{m_1 m_2\,(m_2 + m_1)}{(m_1+m_2)^2}\,v_{\text{sep}}^2 = \tfrac12\,\frac{m_1 m_2}{m_1+m_2}\,v_{\text{sep}}^2$$
+:::
 
 That combination of masses has a name, the reduced mass, and it's written $\mu$. (It isn't the gravitational parameter $\mu = GM$. The two only share a letter.) With it the result is short:
 
@@ -73,7 +126,7 @@ Take a flight on which the first stage is thrown away, so it burns nearly all it
 
 ---
 
-Start with the reduced mass, $\mu = 28\times130/158 = 23.0\,\text{t}$. Notice it's less than the lighter of the two, which it always is. The energy the pushers need to supply is then $E = \tfrac12(23{,}000)(1.5)^2 \approx 25{,}900\,\text{J} = 25.9\,\text{kJ}$.
+We're told a speed and a stroke and asked for a force. The energy connects them: the speed says how much the pushers have to supply, and the stroke says how much force that takes. So start with the reduced mass, $\mu = 28\times130/158 = 23.0\,\text{t}$. Notice it's less than the lighter of the two, which it always is. The energy the pushers need to supply is then $E = \tfrac12(23{,}000)(1.5)^2 \approx 25{,}900\,\text{J} = 25.9\,\text{kJ}$.
 
 That energy goes in over the stroke, so the total force is $E/s = 25.9\,\text{kJ}/0.15\,\text{m} = 173\,\text{kN}$, and each of the four pushers delivers about $43\,\text{kN}$. The whole push is over in about $0.2\,\text{s}$, because the gap opens at an average of half of $1.5\,\text{m/s}$ and has $0.15\,\text{m}$ to cover.
 
@@ -150,14 +203,136 @@ id: pusher-energy-expr
 type: expression
 level: 2
 vars: {m1: [10, 60], m2: [60, 200], v: [0.3, 3]}
+symbols: {m1: m_1, m2: m_2}
+lhs: E
 prompt: |
-  Write the kinetic energy a separation pusher has to supply to give two bodies of masses `m1` and `m2` a relative speed `v`, when no external forces act.
+  Write the kinetic energy a separation pusher has to supply to give two bodies of masses $m_1$ and $m_2$ a relative speed $v$, when no external forces act.
 answer: 0.5 * m1 * m2 / (m1 + m2) * v^2
+catch:
+  - {answer: 0.5 * (m1 + m2) * v^2, say: "That's both bodies moving at the full relative speed. Each of them only gets its share."}
 answerTex: \tfrac12\,\frac{m_1 m_2}{m_1+m_2}\,v^2
 solution: |
   Momentum conservation splits the relative speed in inverse proportion to the masses, $v_1 = m_2 v/(m_1+m_2)$ and $v_2 = m_1 v/(m_1+m_2)$. Add the two kinetic energies and the common factor $m_1m_2/(m_1+m_2)^2$ comes out, multiplied by $m_2 + m_1$:
 
   $$E = \tfrac12 m_1v_1^2 + \tfrac12 m_2v_2^2 = \tfrac12\,\frac{m_1m_2}{m_1+m_2}\,v^2$$
+```
+
+```problem
+id: finish-the-pusher
+level: 2
+params:
+  m1: {range: [20, 40], step: 2}
+  m2: {range: [90, 150], step: 10}
+  v: {range: [1, 2], step: 0.25}
+  s: {range: [0.15, 0.3], step: 0.05}
+  n: {choice: [4, 6]}
+  bore: {range: [80, 120], step: 10}
+derived:
+  mu: m1 * m2 / (m1 + m2)
+  E: 0.5 * mu * v^2
+  Ft: E / s
+  F: Ft / n
+  A: pi * (bore / 1000)^2 / 4
+  pb: F * 1000 / A / 1e5
+prompt: |
+  This one is half done, and you finish it.
+
+  A spent stage of ${{m1}}\,\text{t}$ has to be pushed off an upper stage of ${{m2}}\,\text{t}$ so that the gap opens at ${{v}}\,\text{m/s}$. The job is given to ${{n}}$ pneumatic pushers. Each is a cylinder with a bore (its inside diameter) of ${{bore}}\,\text{mm}$, with a piston that travels ${{s}}\,\text{m}$, and a regulator keeps the gas behind the piston at a steady pressure for the whole stroke. What pressure do you set?
+
+  **First,** the reduced mass is
+
+  $$\mu = \frac{ {{m1}} \times {{m2}} }{ {{m1}} + {{m2}} } \approx {{mu:4}}\,\text{t}$$
+
+  **Second,** the pushers together have to supply $E = \tfrac12\mu v_{\text{sep}}^2 \approx {{E:4}}\,\text{kJ}$. (Metric tons times m²/s² come out in kilojoules.)
+
+  **Third,** get from that energy to the force on one piston, and from the force to the pressure behind it.
+answer: pb
+unit: bar
+tolerance: 0.03
+hints:
+  - A constant force delivers its energy over the stroke, $E = Fs$. That's the force of all the pushers together.
+  - The gas pushes on the face of the piston, a circle as wide as the bore.
+solution: |
+  The energy goes in over a stroke of ${{s}}\,\text{m}$, so the pushers together press with ${{E:4}}/{{s}} \approx {{Ft:4}}\,\text{kN}$, and each of the ${{n}}$ with ${{F:4}}\,\text{kN}$.
+
+  The piston's face is a circle ${{bore}}\,\text{mm}$ across, with an area of $\pi d^2/4 \approx {{A:4}}\,\text{m}^2$. So
+
+  $$p = \frac{F}{A} = \frac{ {{F:4}}\times10^3 }{ {{A:4}} }\,\text{Pa} \approx {{pb:3}}\,\text{bar}$$
+
+  That's the pressure above whatever is around the pusher, which at the altitude where stages separate is next to nothing. Look at what a longer stroke would do for you: twice the stroke, half the pressure.
+```
+
+```problem
+id: let-go-when
+level: 3
+params:
+  F0: {range: [3000, 7000], step: 500}
+  tau: {range: [0.3, 0.6], step: 0.05}
+  m1: {range: [24, 32], step: 1}
+  v: {range: [1, 2], step: 0.25}
+derived:
+  tot: F0 * tau / m1
+  lim: v / 4
+  q: tot / lim
+  tw: tau * ln(q)
+  q2: q / sqrt(2)
+  tp: tau * ln(q2)
+  tau2: 0.75 * tau
+  q3: 0.75 * q
+  tv: tau2 * ln(q3)
+  gain: tp - tv
+prompt: |
+  When a first stage is shut down, its thrust doesn't stop at once. The propellant that's already past the valves goes on burning for a moment, and the thrust dies away as $F_0\,e^{-t/\tau}$. If the stages let go too soon, what's left of that thrust sends the spent stage after the upper one and closes the gap. You have to decide how long to wait. Treat the shove from the pushers as over in an instant.
+steps:
+  - ask: |
+      The stages let go at a time $t$ after shutdown. How much speed will the engines still give the spent stage, which has a mass $m_1$, from then on?
+    lhs: \Delta v_1
+    answer: F0 * tau / m1 * exp(-t / tau)
+    vars: {F0: [1, 5], tau: [0.3, 0.8], m1: [1, 4], t: [0.5, 2]}
+    symbols: {F0: F_0, tau: \tau, m1: m_1}
+    catch:
+      - {answer: F0 * tau * exp(-t / tau), say: "That's the impulse still to come. What does it do to a stage of this mass?"}
+      - {answer: F0 * tau / m1 * (1 - exp(-t / tau)), say: "That's what the engines gave before you let go, while the stages were still latched together."}
+      - {answer: F0 / m1 * exp(-t / tau), say: "That's the acceleration at the moment you let go. Add it up over everything that comes after."}
+    hints:
+      - A force adds up over time to an impulse. Which stretch of time counts here?
+    solution: |
+      What counts is the impulse that's still to come, so integrate the thrust from the moment of letting go until it has died out:
+
+      $$\int_t^\infty F_0\,e^{-t'/\tau}\,dt' = F_0\,\tau\,e^{-t/\tau}$$
+
+      An impulse changes the momentum by that much, so divide by the mass it's pushing. The upper stage has already gone, and only the spent stage is left:
+
+      $$\Delta v_1 = \frac{F_0\,\tau}{m_1}\,e^{-t/\tau}$$
+  - ask: |
+      The spent stage is ${{m1}}\,\text{t}$, its thrust at shutdown is $F_0 = {{F0}}\,\text{kN}$ and $\tau = {{tau}}\,\text{s}$. The pushers open the gap at ${{v}}\,\text{m/s}$, and you've decided that the dying engines may take back a quarter of that and no more. How long after shutdown may the stages let go?
+    answer: tw
+    unit: s
+    tolerance: 0.03
+    hints:
+      - You know how much speed you can afford to lose. Your formula says how it depends on $t$, so turn it around.
+    solution: |
+      Let go at once and the engines would still have ${{F0}} \times {{tau}}/{{m1}} \approx {{tot:4}}\,\text{m/s}$ to give, which is far more than the pushers can supply. We can afford ${{lim}}\,\text{m/s}$. So the exponential has to bring it down by a factor of ${{q:4}}$, and
+
+      $$t = \tau\ln({{q:4}}) = {{tau}} \times \ln({{q:4}}) \approx {{tw:3}}\,\text{s}$$
+  - ask: |
+      Those seconds are spent coasting, and gravity takes speed all the while. Two suggestions come in for shortening the wait. One is to give the pushers twice the energy. The other is a set of faster valves, which would bring $\tau$ down by 25% and leave $F_0$ as it is. The rule about a quarter of the separation speed still holds. How much sooner could the stages let go with the valves than with the stronger pushers?
+    answer: gain
+    unit: s
+    tolerance: 0.05
+    hints:
+      - What does twice the energy do to the separation speed? It isn't twice the speed.
+      - Find the new waiting time for each suggestion separately. In the formula $\tau$ is in two places.
+    solution: |
+      The energy goes as the square of the speed, so twice the energy opens the gap only $\sqrt2$ times as fast. That's a little more speed we can afford to lose, and it's inside a logarithm:
+
+      $$t = {{tau}} \times \ln\frac{ {{q:4}} }{\sqrt2} \approx {{tp:4}}\,\text{s}$$
+
+      The faster valves make $\tau = {{tau2:4}}\,\text{s}$. There's less impulse left over to begin with, and what there is dies faster:
+
+      $$t = {{tau2:4}} \times \ln(0.75 \times {{q:4}}) \approx {{tv:4}}\,\text{s}$$
+
+      The valves are ahead by ${{gain:3}}\,\text{s}$. The strength of the pushers only gets into the answer through a logarithm, and $\tau$ stands in front of it, so $\tau$ is the thing to work on.
 ```
 
 ## Hot staging
@@ -168,23 +343,92 @@ An ordinary separation leaves a problem behind once the push is over. With the b
 
 What it costs is that the top of the booster now has to survive a rocket exhaust pointed straight at it. Super Heavy carries a vented "hot-staging ring" on top, and its openings let the plume escape sideways so that it doesn't press on the booster's tank. Starship's hardware changes from one version to the next, so take this as the idea and not the specification.
 
+```problem
+id: worth-hot-staging
+level: 3
+params:
+  m0: {range: [500, 600], step: 10}
+  mf: {range: [150, 175], step: 5}
+  ve: {range: [2900, 3050], step: 50}
+  r: {range: [0.5, 4], step: 0.5}
+  tc: {range: [4, 8], step: 1}
+  gam: {choice: [25, 30, 35]}
+derived:
+  grav: 9.6 * sind(gam) * tc
+  dv0: ve * ln(m0 / mf)
+  m0r: m0 + r
+  mfr: mf + r
+  dv1: ve * ln(m0r / mfr)
+  lost: dv0 - dv1
+  gain: grav - lost
+  win: abs(gain)
+require: win > 6
+prompt: |
+  A two-stage rocket coasts for ${{tc}}\,\text{s}$ between shutting down its first stage and getting the second stage up to full thrust. It's climbing at ${{gam}}^\circ$ above the horizontal at the time. A proposal has come in to go over to hot staging, which would do away with the coast.
+
+  The first stage would then need a vented ring on top and a shield under it, ${{r}}\,\text{t}$ in all, that stay with it until it falls away. As things are, the rocket weighs ${{m0}}\,\text{t}$ at liftoff and ${{mf}}\,\text{t}$ when the first stage shuts down, with the second stage still on top, and the exhaust velocity averages ${{ve}}\,\text{m/s}$ over the burn. The propellant load wouldn't change.
+
+  Would you go ahead? Answer with the speed the vehicle gains by hot staging, and make it negative if it loses. Take $g = 9.6\,\text{m/s}^2$ at that altitude, and leave out everything but the coast and the ring.
+answer: gain
+unit: m/s
+abs: 2
+hints:
+  - One side of the trade is measured in seconds and the other in metric tons. What could you turn both of them into?
+  - The coast is a [gravity loss](lesson:delta-v-budgets), and only the part of gravity along the flight path counts. The ring changes both masses in the rocket equation. Those two logarithms come out nearly equal, so keep at least five figures.
+solution: |
+  Seconds of coasting and tons of ring can't be compared until both are in meters per second.
+
+  While it coasts, the vehicle loses speed to the part of gravity that points back along its path, $g\sin\gamma$ ([gravity loss](lesson:delta-v-budgets)). Hot staging saves that:
+
+  $$9.6 \times \sin {{gam}}^\circ \times {{tc}} \approx {{grav:.1f}}\,\text{m/s}$$
+
+  The ring rides along for the whole first-stage burn, so it's in both masses of [the rocket equation](lesson:rocket-equation). Without it the burn gives
+
+  $${{ve}} \times \ln\frac{ {{m0}} }{ {{mf}} } \approx {{dv0:.1f}}\,\text{m/s}$$
+
+  and with it
+
+  $${{ve}} \times \ln\frac{ {{m0r}} }{ {{mfr}} } \approx {{dv1:.1f}}\,\text{m/s}$$
+
+  So the ring costs ${{lost:.1f}}\,\text{m/s}$, and hot staging changes the total by ${{gain:.1f}}\,\text{m/s}$. If that's positive I'd go ahead, and otherwise I'd ask whether the ring could be made lighter. Either way it's a matter of tens of meters per second out of more than nine thousand, so I'd want to be sure of the mass of the ring before anyone signed.
+```
+
 ## Landing legs: absorbing the energy
 
 A booster that touches down at speed $v$ arrives with kinetic energy $\tfrac12 m v^2$, and the legs have to get rid of it. The first thing you'd think of is a spring. But a perfect spring doesn't get rid of anything. It stores the energy and then hands it back, so the stage would bounce, and a tall stage that bounces can tip over.
 
 What's wanted is something that takes the energy and keeps it, and that's a [[crush-core]]: a block of aluminum honeycomb, or something like it, that collapses as it's squeezed. The useful thing about honeycomb is that it collapses at an almost constant stress, so the leg pushes back with nearly the same force from the start of the stroke to the end, and no part of the stroke is wasted pushing gently. It's cheap, too. But a crushed core stays crushed, so it works once and then has to be replaced. (The Falcon 9's legs are reported to contain crushable honeycomb dampers. They're built from carbon fiber and aluminum and fold against the body until they're deployed.)
 
-So how big a force, over how long a stroke? A force $F$ acting through a stroke $s$ absorbs energy $F s$. That has to cover the kinetic energy the stage came in with, and one more thing that's easy to forget. The stage is still sinking while the core crushes, through the same distance $s$, and gravity does work $m g s$ on it on the way down. So
+So how big a force, over how long a stroke?
+
+:::think
+A stage of mass $m$ touches down at speed $v$ with its engines off. The core pushes back with a constant force $F$, and the stage has come to rest by the time it has crushed through a stroke $s$. Follow the energy from the first moment to the last. How big is $F$?
+
+```formula
+lhs: F
+answer: m * (v^2 / (2 * s) + g)
+vars: [m, v, s, g]
+catch:
+  - answer: m * v^2 / (2 * s)
+    say: That takes care of the energy the stage arrives with. Does it get any more while the core is crushing?
+  - answer: m * (v^2 / (2 * s) - g)
+    say: Look at the sign of the second term. Is gravity helping the legs here, or loading them?
+```
+
+---
+
+A force $F$ acting through a stroke $s$ absorbs energy $F s$. That has to cover the kinetic energy the stage came in with, and one more thing that's easy to forget. The stage is still sinking while the core crushes, through the same distance $s$, and gravity does work $m g s$ on it on the way down. So
 
 $$F\,s = \tfrac12 m v^2 + m g s$$
 
 Divide both sides by $s$ and take the $m$ outside:
 
 $$F = m\left(\frac{v^2}{2s} + g\right)$$
+:::
 
-The bracket is a force per unit mass, an acceleration, and it has two parts. The $g$ is just holding the stage up. The $v^2/2s$ is the net deceleration of the stage, and you may recognize it as $v^2 = 2as$ from constant-acceleration kinematics, solved for $a$. That net deceleration is what the structure and the payload feel on top of their ordinary weight, so it's the number a designer watches, and it shows that a longer stroke makes a gentler stop.
+The bracket in $F = m\left(v^2/2s + g\right)$ is a force per unit mass, an acceleration, and it has two parts. The $g$ is just holding the stage up. The $v^2/2s$ is the net deceleration of the stage, and you may recognize it as $v^2 = 2as$ from constant-acceleration kinematics, solved for $a$. That net deceleration is what the structure and the payload feel on top of their ordinary weight, so it's the number a designer watches, and it shows that a longer stroke makes a gentler stop.
 
-The figure shows where this force goes. The stage's weight and momentum come down through the body, into the struts and out through the legs to the ground, and the crush core sits in the strut, which is the member that shortens by the stroke. (The formula takes the core to be upright. In a slanted strut it crushes by less than the stage sinks, and has to push that much harder.)
+The figure shows where this force goes. The stage's weight and momentum come down through the body, into the struts and out through the legs to the ground, and the crush core sits in the strut, which is the member that shortens by the stroke. (I've taken the core to be upright. In a slanted strut it crushes by less than the stage sinks, and has to push that much harder.)
 
 ::figure[A landing leg in three frames: folded flat for the climb, swung down and braced before landing, and at touchdown, where the crush core in the strut collapses by the stroke s and the body sinks as the stage stops.]{src="figures/mechanisms-landing-leg.svg" alt="A landing leg in three frames. Stowed, the legs lie folded flat against the booster's body through the climb. Deployed, each leg swings down about a hinge at the base of the body and is braced by a strut to a point higher on the body. At touchdown, the crush core inside the strut collapses at a nearly constant force, the strut shortens by the stroke s, and the body sinks as the stage comes to rest."}
 
@@ -254,23 +498,109 @@ solution: |
 ```
 
 ```problem
+id: one-crush-force
+level: 3
+params:
+  ml: {range: [23, 27], step: 1}
+  ex: {range: [5, 9], step: 1}
+  ag: {range: [3, 5], step: 0.5}
+  s: {range: [0.4, 0.9], step: 0.1}
+derived:
+  mh: ml + ex
+  F: ml * (ag + 1) * 9.81
+  tot: F / mh
+  an: tot - 9.81
+  v: sqrt(2 * an * s)
+  vl: sqrt(2 * ag * 9.81 * s)
+prompt: |
+  The crush cores in a booster's legs push back with one force, and it's fixed on the day the honeycomb is made. What they have to catch isn't fixed. Depending on how much propellant is left over, the stage comes down with a mass of anything from ${{ml}}\,\text{t}$ to ${{mh}}\,\text{t}$.
+
+  The equipment on board can stand a net deceleration of ${{ag}}\,g$ and no more. The legs can shorten by ${{s}}\,\text{m}$ and no more. The force of the cores is yours to choose.
+
+  What's the highest touchdown speed, with the engines off, that you can promise will be safe on every landing? Take $g = 9.81\,\text{m/s}^2$.
+answer: v
+unit: m/s
+tolerance: 0.015
+hints:
+  - The same force acts on a light stage and on a heavy one. Which of the two is harder on the equipment, and which needs more stroke?
+  - Make the force as large as one of them allows. Then see how fast the other can come in.
+solution: |
+  Two limits have to hold, and they're set by different landings. The same force stops a light stage harder than a heavy one, so the light stage is the one that threatens the equipment. The heavy one is slowed down less, so it's the one that runs out of stroke.
+
+  We'd like the cores as stiff as we can have them, and the light stage says how stiff that is. For it to be slowed at ${{ag}}\,g$ while its weight is held up as well,
+
+  $$F = m(a + g) = {{ml}} \times ({{ag}} + 1) \times 9.81 \approx {{F:4}}\,\text{kN}$$
+
+  Now put the heavy stage on those cores. The force gives it ${{F:4}}/{{mh}} \approx {{tot:4}}\,\text{m/s}^2$, of which $9.81$ goes to holding it up, so its net deceleration is only ${{an:4}}\,\text{m/s}^2$. Over the stroke we have, that stops
+
+  $$v = \sqrt{2as} \approx \sqrt{2 \times {{an:4}} \times {{s}}} \approx {{v:3}}\,\text{m/s}$$
+
+  If the mass were always ${{ml}}\,\text{t}$ we could have promised ${{vl:3}}\,\text{m/s}$. The difference is what the uncertain propellant costs.
+```
+
+```problem
+id: how-high-when-it-quit
+level: 3
+cases:
+  - {early: 1, verdict: "So the engine quit while the stage was still in the air, and the log is wrong about when. I'd look at the propellant that was left and at whatever sensor told the computer that the legs had touched."}
+  - {early: 0, verdict: "That's zero, to within the accuracy of the measurements, so the log is right and the engine did as it was told. The landing was an ordinary one, and the crushed cores are what an ordinary landing looks like."}
+params:
+  m: {range: [26, 30], step: 1}
+  v0: {range: [2, 3], step: 0.25}
+  F: {range: [900, 1200], step: 50}
+  h: {range: [0.4, 1.4], step: 0.1}
+derived:
+  vt2: v0^2 + 2 * 9.81 * h * early
+  acc: F / m
+  net: acc - 9.81
+  mm: round(1000 * vt2 / (2 * net))
+  sm: mm / 1000
+  v2: 2 * net * sm
+  vt: sqrt(v2)
+  v02: v0^2
+  hraw: (v2 - v02) / (2 * 9.81)
+  hs: abs(hraw)
+  hh: early * hraw
+prompt: |
+  A booster is standing on its pad after a landing that some people thought looked hard. The crush cores in its legs have been measured, and they've shortened by ${{mm}}\,\text{mm}$. From tests of the honeycomb we know that the legs together push back with a steady ${{F}}\,\text{kN}$ while the cores are crushing. The stage weighs ${{m}}\,\text{t}$.
+
+  The flight computer's log says that the stage let itself down at a steady ${{v0}}\,\text{m/s}$ and that the engine shut off when the legs touched. One of the engineers doesn't believe it, and thinks the engine quit a little before that. If so, how far above the pad were the legs when it did? Answer 0 if the log is right. Take the cores as upright and $g = 9.81\,\text{m/s}^2$.
+answer: hh
+unit: m
+abs: 0.03
+hints:
+  - The cores kept a record of how fast the stage was really going when it touched.
+  - Compare that speed with the one in the log. What would it take to get from one to the other?
+solution: |
+  The cores measured the touchdown for us. They pushed with ${{F}}\,\text{kN}$ on ${{m}}\,\text{t}$, which is ${{F}}/{{m}} \approx {{acc:4}}\,\text{m/s}^2$, and $9.81$ of that only held the stage up. The net deceleration was ${{net:4}}\,\text{m/s}^2$, and it took ${{sm}}\,\text{m}$ to bring the stage to rest:
+
+  $$v^2 = 2as \approx 2 \times {{net:4}} \times {{sm}} \approx {{v2:3}}\,\text{m}^2/\text{s}^2, \qquad v \approx {{vt:3}}\,\text{m/s}$$
+
+  The log says ${{v0}}\,\text{m/s}$, whose square is ${{v02:3}}$. If the engine quit early, the stage fell freely from there, and a fall through a height $h$ adds $2gh$ to the square of the speed:
+
+  $$h = \frac{v^2 - v_0^2}{2g} \approx \frac{ {{v2:4}} - {{v02:4}} }{2 \times 9.81} \approx {{hs:.2f}}\,\text{m}$$
+
+  {{verdict}}
+```
+
+```problem
 id: mech-self
 type: self
 level: 2
 prompts:
   - |
-    The Falcon 9 separates its stages with pneumatic pushers, and many other vehicles use explosive bolts. Give two advantages and two disadvantages of pyrotechnic separation, and explain why the designer of a reusable vehicle might stay away from it. Then explain why a landing leg absorbs the landing with a crush core and not a spring, and what sets the stroke the core needs.
+    You're designing a booster that's meant to fly twenty times, and two suppliers have written to you. One offers explosive bolts for the stage separation, in place of the pneumatic latches you had in mind. The other offers landing legs with steel springs in place of crush cores, so that nothing needs replacing after a landing. Write what you'd tell each of them. Give the bolts their due (two things in their favor and two against) before you decide. For the legs, say how high the stage would bounce on perfect springs if it came down at 6 m/s, and what sets the stroke that your own legs need.
   - |
-    Explain why a crush-core landing leg is preferred to a spring for absorbing the energy of a landing, and say what sets the stroke it needs. Then give two advantages and two disadvantages of pyrotechnic stage separation, and say why the designer of a reusable vehicle might use pneumatic pushers instead.
+    A colleague on a reusable booster wants to make two changes to save mass and work: explosive bolts for the stage separation in place of pneumatic latches, and steel springs in the landing legs in place of crush cores. Write your reply. On the bolts, give two things in their favor and two against, and say what you'd do. On the springs, say how high the stage would bounce if they were perfect and it came down at 6 m/s, and what sets the stroke a crush core needs.
 rubric:
   - Pyro advantages include light weight, compactness, speed and few moving parts to fail
   - Pyro disadvantages include one-shot use, shock transmitted into the structure and electronics, and the inability to test the flight unit
   - Reuse favors devices that can be tested and recycled; pneumatic ones can be
-  - A crush core dissipates the energy, so the stage does not rebound, and its stroke is set by the touchdown speed and the allowed deceleration
+  - A crush core dissipates the energy, so the stage does not rebound (on perfect springs, 6 m/s would send it 1.8 m back up), and its stroke is set by the touchdown speed and the allowed deceleration
 solution: |
   Pyrotechnic devices are small, light, fast and mechanically simple. But each one works once, it sends a shock of thousands of $g$ through the structure and electronics near it, and the unit that flies can't be fired in a test beforehand. On a reusable vehicle, where the idea is to test and inspect everything, a pneumatic release that can be cycled again and again is attractive, and it costs some mass and complexity.
 
-  A spring gives the energy back, so the stage can bounce or tip over. A crush core turns the kinetic energy into permanent deformation, at a nearly constant force. The stroke is $s = v^2/(2a)$, so it's set by the touchdown speed and the deceleration the structure can take, and the mass sets the force.
+  A spring gives the energy back. A perfect one would throw the stage up again at the 6 m/s it came down with, and that's a height of $v^2/2g = 36/19.6 \approx 1.8\,\text{m}$, after which it has to land a second time with nothing steering it, and may tip over. A crush core turns the kinetic energy into permanent deformation, at a nearly constant force. The stroke is $s = v^2/(2a)$, so it's set by the touchdown speed and the deceleration the structure can take, and the mass sets the force.
 ```
 
 ## Grid fins
@@ -326,6 +656,52 @@ solution: |
   $$M = 2F\times{{lev}} = 2\times{{F:4}}\times{{lev}} \approx {{Mt:3}}\ \text{kN·m}$$
 
   The force goes in proportion to $q$, so the fins do very little at high altitude and take over as the air thickens, and that's when the engines are off and nothing else is steering.
+```
+
+```problem
+id: fins-or-jets
+level: 3
+params:
+  A: {range: [1.6, 2.2], step: 0.1}
+  d: {range: [14, 20], step: 1}
+  T: {range: [1, 4], step: 0.5}
+  v: {range: [1200, 1800], step: 100}
+  lev: {range: [25, 32], step: 1}
+derived:
+  CN: 3 * rad(d)
+  AC: 2 * A * CN
+  q: 1000 * T / AC
+  rho: 2 * q / v^2
+  ratio: 1.225 / rho
+  h: 7.2 * ln(ratio)
+prompt: |
+  A spent booster is falling back toward its landing site at ${{v}}\,\text{m/s}$, still above nearly all of the air. It has two ways to pitch itself over. One is a pair of nitrogen jets, which push with ${{T}}\,\text{kN}$ between them. The other is a pair of grid fins, each with a frontal area of ${{A}}\,\text{m}^2$, that can be turned to ${{d}}^\circ$ and no further. Jets and fins sit at the same station, ${{lev}}\,\text{m}$ from the center of mass.
+
+  There isn't much nitrogen, so the jets should be switched off as soon as the fins can do as much as they do. At what altitude is that?
+
+  Take $C_N = 3\alpha$ for the fins, with $\alpha$ in radians, and $\rho = 1.225\,e^{-h/7.2}$ for the density of the air in $\text{kg/m}^3$, with $h$ in kilometers. The speed hardly changes until the booster is well below that height.
+answer: h
+unit: km
+tolerance: 0.015
+hints:
+  - The fins can match the jets once the air pushes hard enough on them. What dynamic pressure does that take?
+  - From the dynamic pressure and the speed you get the density, and the density tells you the altitude.
+solution: |
+  The jets push equally hard at any altitude. The fins depend on the air, and the changeover is where the two forces are equal. (They act at the same lever arm, so equal forces mean equal moments, and the ${{lev}}\,\text{m}$ isn't needed.)
+
+  At full deflection $C_N = 3 \times {{d}} \times \pi/180 \approx {{CN:4}}$, so the two fins give $2qAC_N$, and they match the jets at
+
+  $$q = \frac{ {{T}}\times10^3 }{2 \times {{A}} \times {{CN:4}}} \approx {{q:4}}\,\text{Pa}$$
+
+  At ${{v}}\,\text{m/s}$ it takes only a trace of air to do that. Since $q = \tfrac12\rho v^2$,
+
+  $$\rho = \frac{2 \times {{q:4}} }{ {{v}}^2 } \approx {{rho:4}}\,\text{kg/m}^3$$
+
+  and [the exponential atmosphere](lesson:atmosphere), turned around, says where that is:
+
+  $$h = 7.2 \times \ln\frac{1.225}{\rho} = 7.2 \times \ln({{ratio:5}}) \approx {{h:3}}\,\text{km}$$
+
+  It isn't very sensitive to the figures that went in, which is a comfort, since the coefficient 3 is a rough one. If the fins were only half as good as we think, the changeover would come 5 km lower.
 ```
 
 :::recap

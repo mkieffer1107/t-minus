@@ -3,18 +3,28 @@ id: lab-imu
 title: "Lab: Read an IMU"
 summary: Wire up an inertial sensor, turn its raw counts into g and degrees per second, watch gravity move from one axis to another as you tilt it, and time the gyro's drift yourself.
 kind: lab
-minutes: 65
+minutes: 130
 prereqs:
   - sensors
   - serial-buses
 exercises:
   - sensors
-  - serial-buses
+  - digital-logic
+  - probability-noise
+  - oscillations
 objectives:
   - Connect an I²C IMU, wake it and read its raw accelerometer and gyro registers
-  - Convert raw counts to g and °/s using the scale factor for the selected range
-  - Compute tilt from the accelerometer with atan2, and by integrating the gyro
-  - Measure gyro bias and noise, and explain the observed drift and how subtracting the bias changes it
+  - Choose a range, and convert raw counts to g and °/s with the scale factor that goes with it
+  - Compute tilt from the accelerometer with atan2 and by integrating the gyro, and say when each can be trusted
+  - Measure gyro bias and noise, explain the drift they cause, and work out how long to average before a flight
+practice:
+  - bytes-to-tilt
+  - flip-calibration
+  - time-on-the-pad
+  - which-range
+  - turned-a-right-angle
+  - near-the-pivot
+  - two-estimates
 terms:
   - raw-counts
   - tilt-angle
@@ -246,6 +256,38 @@ Turning does the same thing more quietly. The chip isn't sitting on the pivot. I
 The tilt formula, $\theta_{\text{acc}} = \operatorname{atan2}(a_x, a_z)$, has an assumption built into it, which is that the only specific force on the board is the one holding it up against gravity. That's true while the board isn't accelerating, and only then.
 :::
 
+There's one more way for the accelerometer tilt to be wrong, and this one is there even when the board is perfectly still. You met it at $30^\circ$: each axis has a small constant offset, and the offsets turn up as an angle whose size depends on where the board is pointing. Let's see how. Say the $x$ axis always reads too high by $b_x$ and the $z$ axis by $b_z$, both as fractions of a $g$, so that a still board reports $a_x = g(\sin\theta + b_x)$ and $a_z = g(\cos\theta + b_z)$.
+
+:::think
+How far off is $\theta_{\text{acc}} = \operatorname{atan2}(a_x, a_z)$, in radians? The offsets are a few hundredths at most, so keep only what's proportional to $b_x$ or $b_z$ and drop anything smaller.
+
+```formula
+lhs: \theta_{\text{acc}} - \theta
+answer: bx * cos(theta) - bz * sin(theta)
+vars: [bx, bz, theta]
+symbols: {bx: b_x, bz: b_z, theta: \theta}
+catch:
+  - answer: bx * cos(theta) + bz * sin(theta)
+    say: Check one sign. If z reads too high, does the board look more tilted or less?
+  - answer: bx * sin(theta) + bz * cos(theta)
+    say: That's how much longer the arrow gets. You want how far it turns.
+  - answer: bx
+    say: That's right for a level board. What happens to it as the board tips?
+```
+
+---
+
+You can differentiate the arctangent, but a picture is quicker. The true reading is an arrow one $g$ long, making an angle $\theta$ with the $z$ axis. The offsets move its tip by a small step, $b_x$ along $x$ and $b_z$ along $z$. The part of that step that lies along the arrow only makes it longer. The part at right angles to it turns it, and since the arrow has length 1, that part is the angle in radians.
+
+The direction at right angles to the arrow, on the side where $\theta$ increases, has components $\cos\theta$ along $x$ and $-\sin\theta$ along $z$. So
+
+$$\theta_{\text{acc}} - \theta \approx b_x\cos\theta - b_z\sin\theta$$
+
+Level, only $b_x$ matters, and stood on edge, only $b_z$ does. In between the two can work against each other. The simulated board has $b_x = 0.012$ and $b_z = 0.020$. That's $0.012\,\text{rad} \approx 0.7^\circ$ when it's level, and at $30^\circ$ it's $0.0104 - 0.0100$, which is next to nothing.
+:::
+
+So a single check at one angle can make a poor accelerometer look perfect. To calibrate it we need the offset of each axis separately.
+
 ```problem
 id: flip-calibration
 level: 3
@@ -274,6 +316,158 @@ solution: |
   The nominal figure is 16,384, so the scale-factor error is $({{half:.1f}}/16{,}384 - 1) \times 100\% = {{sfe:2}}\%$.
 
   If we add the two readings instead, it's the gain that cancels, and the bias is $(r_+ + r_-)/2$ counts, which comes to ${{bias:3}}\,\text{m}g$. That's why the flip is worth the trouble. Two orientations give us two equations for the two unknowns, so we get both of them, and a sensor sitting still in one orientation can't tell a bias from a gain error.
+```
+
+```problem
+id: bytes-to-tilt
+level: 2
+params:
+  th: {range: [100, 165], step: 1}
+  ox: {range: [-300, 300], step: 7}
+  oy: {range: [-400, 400], step: 9}
+  oz: {range: [-300, 300], step: 11}
+derived:
+  nx: round(16384 * sind(th) + ox)
+  nz: round(16384 * cosd(th) + oz)
+  uy: if(oy < 0, 65536 + oy, oy)
+  uz: 65536 + nz
+  xh: floor(nx / 256)
+  xl: nx - 256 * xh
+  yh: floor(uy / 256)
+  yl: uy - 256 * yh
+  zh: floor(uz / 256)
+  zl: uz - 256 * zh
+  tilt: deg(atan2(nx, nz))
+  wrong: deg(atan(nx / nz))
+  naive: deg(atan(nx / uz))
+prompt: |
+  This one is half done, and you finish it.
+
+  You've written your own code to read the MPU-6050, and the tilt it prints makes no sense. So you put a logic analyzer on SDA and catch the start of a burst that begins at `ACCEL_XOUT_H`. The board is propped up and still. These are the first six data bytes, in decimal and in the order they arrived:
+
+  | 1st | 2nd | 3rd | 4th | 5th | 6th |
+  |:--:|:--:|:--:|:--:|:--:|:--:|
+  | {{xh}} | {{xl}} | {{yh}} | {{yl}} | {{zh}} | {{zl}} |
+
+  **First,** each reading is two bytes, the high one first, and $a_x$ comes first. A high byte counts in steps of 256, so
+
+  $$a_x = 256 \times {{xh}} + {{xl}} = {{nx}}\ \text{counts}$$
+
+  **Second,** the last pair is $a_z$. Put it together the same way, and then ask what kind of number the register holds.
+
+  **Third,** find the tilt your code should have printed, in degrees.
+answer: tilt
+unit: °
+abs: 0.6
+hints:
+  - The register is a signed 16-bit number, and the largest it can hold is 32,767.
+  - With both readings in hand, look at their signs. Which quadrant is the board in?
+solution: |
+  The last pair makes $256 \times {{zh}} + {{zl}} = {{uz}}$. That's more than 32,767, which a signed 16-bit register can't hold, so it's a negative number in [two's complement](lesson:digital-logic) and we take off 65,536:
+
+  $$a_z = {{uz}} - 65{,}536 = {{nz}}\ \text{counts}$$
+
+  The scale factor cancels, so the counts can go straight into the tilt formula:
+
+  $$\theta_{\text{acc}} = \operatorname{atan2}({{nx}},\ {{nz}}) \approx {{tilt:4}}^\circ$$
+
+  A negative $a_z$ says the chip is facing partly downward, so an angle past $90^\circ$ is what we should get. There are two easy ways for the code to go wrong here. Leave out the conversion to a signed number and it prints ${{naive:3}}^\circ$. Use a plain arctangent of $a_x/a_z$ and it prints ${{wrong:3}}^\circ$, because dividing throws away the signs of the two readings.
+```
+
+```problem
+id: which-range
+level: 2
+cases:
+  - {q: 2.4, vib: 1}
+  - {q: 2.7, vib: 0.5}
+  - {q: 3.1, vib: 1.5}
+  - {q: 3.4, vib: 1}
+  - {q: 3.6, vib: 1}
+  - {q: 5.9, vib: 1}
+  - {q: 7.1, vib: 1.5}
+  - {q: 7.8, vib: 1}
+  - {q: 7.2, vib: 1.5}
+  - {q: 10, vib: 1}
+params:
+  mb: {range: [2, 9], step: 0.5}
+  mp: {range: [0.5, 2.5], step: 0.25}
+derived:
+  m0: mb + mp
+  F: round(q * 9.81 * mb, -1)
+  fg: F / mb / 9.81
+  peak: fg + vib
+  rng: if(peak < 4, 4, if(peak < 8, 8, 16))
+  smaller: rng / 2
+  lsb: 32768 / rng
+  n: lsb * sind(1)
+require:
+  - abs(peak - 4) > 0.3
+  - abs(peak - 8) > 0.5
+  - F / m0 / 9.81 > 1.6
+prompt: |
+  An MPU-6050 is going to fly in a small rocket, with its $z$ axis along the body. The motor gives a steady ${{F}}\,\text{N}$ until it burns out. The rocket has a mass of ${{m0}}\,\text{kg}$ at liftoff and ${{mb}}\,\text{kg}$ at burnout, and in earlier flights the motor's vibration has added up to ${{vib}}\,g$ either way along the body. Neglect drag, which only makes the reading smaller.
+
+  The chip can be set to $\pm 2$, $\pm 4$, $\pm 8$ or $\pm 16\,g$, and the setting is the same for all three axes. The flight record mustn't be clipped. Before launch, the same chip at the same setting will be used to check that the rocket is standing upright on its rail, and for that you'd like the finest reading you can get.
+
+  Choose the range. By how many counts will $a_x$ change when the rocket leans over by $1^\circ$ from upright?
+answer: n
+unit: counts
+tolerance: 0.03
+hints:
+  - What does an accelerometer on a climbing rocket feel, and when in the burn is it largest?
+  - The range that holds the largest reading fixes how many counts make one $g$. How much of the one $g$ moves onto the $x$ axis at $1^\circ$?
+solution: |
+  Two jobs pull against each other. The flight wants a wide range so that nothing clips, and the check on the rail wants a narrow one so that each count is small. The flight has to win, so find its largest reading and take the narrowest range that holds it.
+
+  An accelerometer reads [specific force](lesson:sensors), which here is thrust over mass. Gravity doesn't get subtracted. The thrust is steady and the mass falls, so the peak comes at burnout:
+
+  $$\frac{F}{m} = \frac{ {{F}} }{ {{mb}} \times 9.81} \approx {{fg:3}}\,g$$
+
+  and the vibration can take it to about ${{peak:3}}\,g$. The $\pm{{smaller}}\,g$ setting would clip that, so it has to be $\pm{{rng}}\,g$, which gives $32{,}768/{{rng}} = {{lsb}}$ counts per $g$.
+
+  On the rail the chip feels one $g$ along the body, and a lean of $1^\circ$ puts $\sin 1^\circ$ of it on the $x$ axis:
+
+  $${{lsb}} \times \sin 1^\circ \approx {{n:3}}\ \text{counts}$$
+
+  That's plenty to see, so the coarser range costs the rail check nothing that matters. What would spoil it is the offset on $x$. The data sheet allows $50\,\text{m}g$, which looks like a lean of about $3^\circ$, so I'd calibrate that out first by flipping the chip.
+```
+
+```problem
+id: near-the-pivot
+level: 3
+params:
+  A: {range: [3, 8], step: 1}
+  f: {range: [0.4, 1.2], step: 0.1}
+  d: {choice: [0.5, 1, 1.5, 2]}
+derived:
+  w: 2 * pi * f
+  al: w^2 * rad(A)
+  room: cosd(A) * tand(A + d) - sind(A)
+  r: 100 * 9.81 * room / al
+  ex: rad(d)
+  rm: 9.81 * rad(d) / al
+require: [r > 3, r < 60]
+prompt: |
+  Before its first flight a rocket is hung on a horizontal pivot through its center of mass, and an actuator rocks it to and fro to try out the controls. The tilt follows a sine wave, reaching ${{A}}^\circ$ either side of upright, at ${{f}}\,\text{Hz}$. For this test the tilt is taken from an accelerometer alone. The IMU sits on the rocket's long axis, somewhere above the pivot, with $x$ across the body and $z$ along it.
+
+  Leave out bias and noise. What's the farthest above the pivot the IMU can be, in centimeters, if its tilt must never be wrong by more than ${{d}}^\circ$? Take $g = 9.81\,\text{m/s}^2$.
+answer: r
+unit: cm
+tolerance: 0.05
+hints:
+  - The IMU is being carried to and fro along an arc. In which direction is it accelerated, and at which point of the swing is that largest?
+  - At the end of the swing the angular acceleration has size $(2\pi f)^2$ times the amplitude in radians.
+  - A sideways acceleration $a$ turns up on the $x$ axis on top of the reading that gives the tilt. How much of a $g$ makes an error of ${{d}}^\circ$?
+solution: |
+  Without the rocking the tilt would be right, so what spoils it has to be the IMU's own acceleration. It's carried along an arc of radius $r$ around the pivot, and at the end of each swing it's stopped and sent back. That's where the angular acceleration is largest. For a [sine wave](lesson:oscillations) it's $\omega^2$ times the amplitude:
+
+  $$\ddot\theta = (2\pi \times {{f}})^2 \times {{A}} \times \frac{\pi}{180} \approx {{al:3}}\,\text{rad/s}^2$$
+
+  The push that does this, $r\ddot\theta$ on each kilogram, points along $x$, back toward upright, and so does the $x$ axis's share of the push that holds the rocket up. So the accelerometer reads too much tilt. (There's no centripetal part at that moment, because the rocket has stopped turning.) Near upright an extra $a$ on the $x$ axis turns the tilt by about $a/g$ radians, so
+
+  $$\frac{r\,\ddot\theta}{g} \le {{d}}^\circ = {{ex:3}}\,\text{rad} \qquad\Longrightarrow\qquad r \le \frac{9.81 \times {{ex:3}} }{ {{al:3}} } \approx {{rm:3}}\,\text{m}$$
+
+  Working it through the arctangent without the small-angle step gives ${{r:3}}\,\text{cm}$, near enough the same. That isn't much room on a rocket meters long, and the limit shrinks with the square of the frequency. It's one reason a flight computer wants its IMU close to the center of mass, and one more reason not to steer by the accelerometer alone.
 ```
 
 ## The gyro and its bias
@@ -423,6 +617,145 @@ Then warm the breakout with your fingers for half a minute. The bias shifts with
 ::measure{id="residual-drift-bench" label="Bench: drift in 60 s with the bias subtracted" unit="°"}
 :::
 ::::
+
+The bias isn't the only thing in those readings, though. There's the noise as well, and we've been integrating that too. Does it matter?
+
+:::think
+Suppose the bias had been removed perfectly. Each reading still carries a random error with standard deviation $\sigma$, in $^\circ/\text{s}$, independent of the last one, and the sketch adds up a reading every $\Delta t$ seconds. What's the standard deviation of the gyro angle after a time $t$?
+
+```formula
+lhs: \sigma_\theta
+answer: sigma * sqrt(t * dt)
+vars: [sigma, t, dt]
+symbols: {sigma: \sigma, dt: \Delta t}
+catch:
+  - answer: sigma * t
+    say: That's what it would be if every error had the same sign, as a bias does. These are independent.
+  - answer: sigma * sqrt(t / dt)
+    say: That adds up the readings themselves. How much angle does one reading contribute?
+  - answer: sigma * sqrt(t)
+    say: The units don't come out in degrees. How many readings are there in a time t, and what does each one add to the angle?
+```
+
+---
+
+One reading moves the angle by its rate times $\Delta t$, so its error moves the angle by something with a standard deviation $\sigma\,\Delta t$. In a time $t$ there are $N = t/\Delta t$ of these steps, and [independent errors add in quadrature](lesson:probability-noise), so the sum scatters $\sqrt N$ times as much as one of them:
+
+$$\sigma_\theta = \sigma\,\Delta t\,\sqrt{\frac{t}{\Delta t}} = \sigma\sqrt{t\,\Delta t}$$
+
+Put this board's numbers in. The gyro's noise is about $0.08\,^\circ/\text{s}$ and the sketch reads it every $0.01\,\text{s}$, so after a minute $\sigma_\theta = 0.08 \times \sqrt{60 \times 0.01} \approx 0.06^\circ$. A leftover bias of only $0.01\,^\circ/\text{s}$ would give ten times that in the same minute.
+:::
+
+So when a gyro angle creeps away on your bench, look for a bias. The noise can't do it in that time.
+
+```problem
+id: time-on-the-pad
+level: 2
+params:
+  s: {range: [0.05, 0.12], step: 0.01}
+  fr: {choice: [100, 200]}
+  T: {range: [60, 120], step: 10}
+  lim: {choice: [0.1, 0.15, 0.2]}
+  k: {choice: [0.01, 0.02, 0.03]}
+derived:
+  N: (s * T / lim)^2
+  wait: N / fr
+  dT: lim / (k * T)
+  warm: k * T
+prompt: |
+  A flight computer sits still on the pad, averages its gyro, and from then on subtracts that average from every reading. The average isn't quite the bias, because each reading has noise in it. Call the standard deviation of the noise in one reading $\sigma$, and take the readings as independent.
+steps:
+  - ask: |
+      The computer averages $N$ readings, and then flies for a time $T$. Take the true bias as constant, and leave out the noise of the readings made during the flight. What's the standard deviation of the tilt error at the end?
+    lhs: \sigma_\theta
+    answer: sigma * T / sqrt(N)
+    vars: [sigma, T, N]
+    symbols: {sigma: \sigma}
+    catch:
+      - {answer: sigma / sqrt(N), say: "That's how far off the average is, as a rate. What does the integrator do with it for a time T?"}
+      - {answer: sigma * T / N, say: "Averaging helps less than that. The errors of independent readings add in quadrature."}
+      - {answer: sigma * sqrt(T / N), say: "The error in the average is the same at every moment of the flight. Does it add up like noise, or like a bias?"}
+    hints:
+      - How far is an average of $N$ independent readings likely to be from the truth?
+      - Whatever is wrong with the average is subtracted from every reading of the flight.
+    solution: |
+      The average of $N$ independent readings scatters by $\sigma/\sqrt N$ about the true bias. Whatever its error is, it's now fixed, and it gets subtracted from every reading of the flight. So it acts as a small bias of its own and grows in proportion to the time:
+
+      $$\sigma_\theta = \frac{\sigma}{\sqrt N}\,T$$
+  - ask: |
+      One gyro reading has $\sigma = {{s}}\,^\circ/\text{s}$, and the computer takes ${{fr}}$ readings a second. The flight lasts ${{T}}\,\text{s}$. How long must the rocket stand still if this error is to have a standard deviation of ${{lim}}^\circ$ at the end?
+    answer: wait
+    unit: s
+    tolerance: 0.04
+    hints:
+      - Solve your formula for the number of readings first.
+    solution: |
+      Solve for the number of readings, then turn it into time:
+
+      $$N = \left(\frac{\sigma T}{\sigma_\theta}\right)^2 = \left(\frac{ {{s}} \times {{T}} }{ {{lim}} }\right)^2 \approx {{N:4}}, \qquad \frac{ {{N:4}} }{ {{fr}} } \approx {{wait:3}}\,\text{s}$$
+  - ask: |
+      Somebody suggests averaging for four times as long, to halve the error. Before you agree, look at the data sheet: the bias of this gyro moves by ${{k}}\,^\circ/\text{s}$ for each $^\circ\text{C}$. Suppose the chip warms up a little between the averaging and liftoff, and stays at that temperature for the flight. How much warming is enough to cause a tilt error of ${{lim}}^\circ$ by itself?
+    answer: dT
+    unit: °C
+    tolerance: 0.03
+    hints:
+      - The warming leaves a constant bias behind. How big may it be?
+    solution: |
+      Warming by $\Delta T$ leaves a bias of ${{k}}\,\Delta T$ that nobody has subtracted, and over the flight it grows to ${{k}} \times {{T}} \times \Delta T$ degrees. That reaches ${{lim}}^\circ$ when
+
+      $$\Delta T = \frac{ {{lim}} }{ {{k}} \times {{T}} } \approx {{dT:2}}\,^\circ\text{C}$$
+
+      A chip warms by many times that in the first minutes after it's switched on. So I wouldn't spend the time on a longer average. I'd switch the computer on early, let its temperature settle, and do the averaging as close to liftoff as possible.
+```
+
+```problem
+id: turned-a-right-angle
+level: 3
+cases:
+  - {k: 1, verdict: "That's the range the sketch assumes, so the setup code is fine, and all that's wrong with this log is a bias that nobody subtracted."}
+  - {k: 2, verdict: "Each count is worth twice what the sketch thinks, and it should be dividing by 65.5."}
+  - {k: 4, verdict: "Each count is worth four times what the sketch thinks, and it should be dividing by 32.8."}
+  - {k: 8, verdict: "Each count is worth eight times what the sketch thinks, and it should be dividing by 16.4."}
+params:
+  b: {range: [0.3, 0.7], step: 0.05}
+  sgn: {choice: [-1, 1]}
+  e: {range: [-2, 2], step: 0.5}
+derived:
+  r0: sgn * b
+  a1: round(40 * sgn * b, 1)
+  a2: round(43 * sgn * b + 90 / k * (1 + e / 100), 1)
+  a3: round(83 * sgn * b + 90 / k * (1 + e / 100), 1)
+  rate: a1 / 40
+  in3: 3 * rate
+  turn: a2 - a1 - in3
+  ratio: 90 / turn
+  range: 250 * k
+prompt: |
+  You're testing a sketch that integrates an MPU-6050's gyro to get a tilt. It divides the counts by 131, and it doesn't subtract a bias. You left the board flat and still, then turned it steadily through a right angle, checked against a carpenter's square, and left it still again. The log says:
+
+  | Time (s) | The board | Gyro angle |
+  |:--:|:--|:--:|
+  | 0 | flat, still | $0.0^\circ$ |
+  | 40 | flat, still until now | ${{a1:.1f}}^\circ$ |
+  | 43 | just reached $90^\circ$ | ${{a2:.1f}}^\circ$ |
+  | 83 | still at $90^\circ$ | ${{a3:.1f}}^\circ$ |
+
+  The gyro's scale factor is good to 3%. Somebody else has been editing the setup code, and you wonder what range the chip was really on. It offers $\pm 250$, $\pm 500$, $\pm 1{,}000$ and $\pm 2{,}000\,^\circ/\text{s}$. Which was it? (Answer 250 if nothing had been changed.)
+answer: range
+unit: °/s
+tolerance: 0.06
+hints:
+  - Part of what's in the log is there whether or not the board turns. How fast does that part grow?
+  - Take that out, and compare the turn the sketch recorded with the turn the board really made.
+solution: |
+  Two faults could be mixed together in this log, so separate them. While the board was still, the angle moved by ${{a1:.1f}}^\circ$ in $40\,\text{s}$, so the bias adds ${{rate:.3f}}^\circ$ every second. It went on doing that during the turn, and the $3\,\text{s}$ of turning include ${{in3:.2f}}^\circ$ of it. What the sketch made of the turn itself is
+
+  $$ {{a2:.1f}} - ({{a1:.1f}}) - ({{in3:.2f}}) = {{turn:.1f}}^\circ$$
+
+  The board really turned through $90^\circ$, so the sketch has to be multiplied by $90/{{turn:.1f}} \approx {{ratio:.2f}}$. The sketch's 131 counts per $^\circ/\text{s}$ belongs to the $\pm 250\,^\circ/\text{s}$ range, so the chip was on $\pm{{range}}\,^\circ/\text{s}$. {{verdict}}
+
+  The turn averaged $30\,^\circ/\text{s}$, far inside every range, so clipping can't be the cause. And no amount of sitting still would have shown a wrong scale factor. It takes a turn you know.
+```
 
 ## Two bad answers
 

@@ -2,17 +2,26 @@
 id: stability-poles
 title: Stability and the s-Plane
 summary: How the positions of a system's poles in the complex plane decide what it does in time, and the condition for a linear system to be stable.
-minutes: 38
+minutes: 95
 prereqs:
   - transfer-functions
+  - capacitors-rc
 exercises:
   - transfer-functions
-  - second-order-odes
+  - capacitors-rc
 objectives:
-  - Predict the decay rate, oscillation frequency and damping of a response from where its poles lie
-  - State the stability condition for continuous-time linear systems
-  - Use the Routh–Hurwitz conditions for second- and third-order polynomials
-  - Identify dominant poles
+  - Read the decay or growth, the frequency and the damping of a response off its poles, and the growth rate off a record
+  - Decide from its poles whether a linear system is stable, and work out how long an unstable one leaves you
+  - Use the Routh–Hurwitz conditions on quadratics and cubics to find the gains and lags a loop can take
+  - Pick out the dominant poles and judge what can be left out of a design
+practice:
+  - finish-the-unstable-rocket
+  - pole-list
+  - faster-actuator
+  - growing-swing
+  - ten-good-seconds
+  - integral-valve
+  - wrong-capacitor
 terms:
   - s-plane
   - bibo-stability
@@ -63,7 +72,21 @@ So the horizontal position of a pole sets *how fast the response dies away or gr
 We already know one family of complex pairs very well, and it's worth finding out where its poles land.
 
 :::think
-The standard second-order system from [the lesson on second-order differential equations](lesson:second-order-odes) has the characteristic polynomial $s^2 + 2\zeta\omega_n s + \omega_n^2$. Take $\zeta < 1$ and find its roots. How far are they from the origin? And what is the cosine of the angle between a root and the negative real axis?
+The standard second-order system from [the lesson on second-order differential equations](lesson:second-order-odes) has the characteristic polynomial $s^2 + 2\zeta\omega_n s + \omega_n^2$. Take $\zeta < 1$ and find its roots. How far are they from the origin, and what's the cosine of the angle between a root and the negative real axis? Then turn it around, because that's how you'll use it. Somebody shows you a pole at $\sigma + j\omega_d$. What's its damping ratio?
+
+```formula
+lhs: \zeta
+answer: -sg / sqrt(sg^2 + wd^2)
+vars: [sg, wd]
+symbols: {sg: \sigma, wd: \omega_d}
+catch:
+  - answer: sg / sqrt(sg^2 + wd^2)
+    say: The size is right. But σ is negative for a pole on the left, and that pole's damping should come out positive.
+  - answer: -sg / wd
+    say: That's the ratio of the two short sides, so it's a tangent or its inverse. The cosine needs the distance from the origin.
+  - answer: wd / sqrt(sg^2 + wd^2)
+    say: That's the sine of the angle from the negative real axis. A pole high up near the imaginary axis would come out heavily damped.
+```
 
 ---
 
@@ -73,7 +96,9 @@ $$s = -\zeta\omega_n \pm j\,\omega_n\sqrt{1 - \zeta^2}$$
 
 The distance from the origin is $\sqrt{\zeta^2\omega_n^2 + \omega_n^2(1-\zeta^2)}$, and the $\zeta^2$ terms cancel to leave just $\omega_n$. The real part is $-\zeta\omega_n$, so the cosine of the angle from the negative real axis is $\zeta\omega_n/\omega_n = \zeta$.
 
-So the distance from the origin is the natural frequency, and the angle sets the damping. Rays out from the origin are lines of constant $\zeta$, and circles around it are lines of constant $\omega_n$.
+So the distance from the origin is the natural frequency, and the angle sets the damping. Rays out from the origin are lines of constant $\zeta$, and circles around it are lines of constant $\omega_n$. For a pole at $\sigma + j\omega_d$ the distance is $\sqrt{\sigma^2 + \omega_d^2}$ and the horizontal side is $-\sigma$ (positive, since the pole is on the left), so
+
+$$\zeta = \frac{-\sigma}{\sqrt{\sigma^2 + \omega_d^2}}$$
 :::
 
 The origin, the pole and the point on the real axis below the pole make a right triangle, and the figure below draws it. The horizontal leg is $\zeta\omega_n$, the vertical leg is the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$, and the hypotenuse is $\omega_n$. Now picture turning the damping up with $\omega_n$ held fixed. With no damping at all the pole sits on the imaginary axis at $j\omega_n$, ringing forever. As $\zeta$ rises toward 1 it swings around the circle, down and to the left, until at $\zeta = 1$ the pair meets on the real axis and the oscillation is gone. Keep this triangle in your head, because everything in the next section is read off it.
@@ -110,11 +135,39 @@ The step-response specifications from [the forced-response lesson](lesson:forced
 
 Settling first, because it's the easiest. The oscillation lives inside the envelope $e^{\sigma t}$, so the response has settled to within 2% once the envelope has fallen to 0.02. That happens when $e^{\sigma t} = 0.02$, which is $|\sigma|t = \ln 50 \approx 3.9$, and everybody rounds that to 4. So the settling time depends only on the real part: move the poles twice as far left and the response settles in half the time.
 
-The overshoot takes a little more. The step response of the pair reaches its first peak half a period of the oscillation after the step, at $t_p = \pi/\omega_d$, which is where we found its slope coming back to zero in the forced-response lesson. By then the envelope has shrunk to $e^{\sigma\pi/\omega_d}$, and for the standard pair with no zeros that fraction of the step is exactly the overshoot. Now use the triangle to write $\sigma/\omega_d$ in terms of the damping:
+The overshoot takes a little more. The step response of the pair reaches its first peak half a period of the oscillation after the step, at $t_p = \pi/\omega_d$, which is where we found its slope coming back to zero in the forced-response lesson. For the standard pair with no zeros, the overshoot, as a fraction of the step, is exactly what's left of the envelope at that moment.
+
+:::think
+Write the overshoot $M_p$ using nothing but the pole's position, $\sigma$ and $\omega_d$. If the pole moves straight out from the origin, so that both numbers double, what happens to it?
+
+```formula
+lhs: M_p
+answer: exp(pi * sg / wd)
+vars: [sg, wd]
+symbols: {sg: \sigma, wd: \omega_d}
+catch:
+  - answer: exp(-pi * sg / wd)
+    say: Remember that σ is negative here. This one is bigger than the step itself.
+  - answer: exp(2 * pi * sg / wd)
+    say: That's the envelope a whole period after the step. The first peak comes sooner.
+  - answer: exp(sg / wd)
+    say: Check the time you used. Half a period of an oscillation at ω_d is longer than 1/ω_d.
+```
+
+---
+
+By the time $t_p = \pi/\omega_d$ the envelope $e^{\sigma t}$ has shrunk to
+
+$$M_p = e^{\pi\sigma/\omega_d}$$
+
+Double both numbers and nothing happens, because only their ratio is in it. That ratio is fixed by the direction of the pole from the origin, which is the damping. The triangle gives it:
 
 $$\frac{\sigma}{\omega_d} = \frac{-\zeta\omega_n}{\omega_n\sqrt{1-\zeta^2}} = -\frac{\zeta}{\sqrt{1-\zeta^2}}$$
 
-The $\omega_n$ has dropped out, so the overshoot depends on $\zeta$ alone, which is to say on the angle alone. Slide a pole outward along its ray and the response gets faster without overshooting any more or less. Here are the specifications together for a pair $\sigma \pm j\omega_d$ with $\sigma < 0$, and one more row for a pole on the unstable side:
+The $\omega_n$ has dropped out, so the overshoot depends on $\zeta$ alone, which is to say on the angle alone.
+:::
+
+Slide a pole outward along its ray and the response gets faster without overshooting any more or less. Here are the specifications together for a pair $\sigma \pm j\omega_d$ with $\sigma < 0$, and one more row for a pole on the unstable side:
 
 | Specification | Set by | Formula |
 |---|---|---|
@@ -191,6 +244,95 @@ solution: |
   The controller has to act well within this time. In [thrust vector control](lesson:tvc-control) we'll turn that requirement into a minimum loop bandwidth.
 ```
 
+```problem
+id: pole-list
+level: 2
+params:
+  p: {range: [0.4, 3], step: 0.1}
+  s2: {range: [0.4, 3], step: 0.1}
+  s3: {range: [0.4, 3], step: 0.1}
+  w2: {range: [1.5, 5], step: 0.1}
+  w3: {range: [6, 14], step: 0.5}
+  far: {range: [40, 80], step: 5}
+derived:
+  lo: min(p, s2, s3)
+  hi: max(p, s2, s3)
+  mid: p + s2 + s3 - lo - hi
+  now: 4 / lo
+  then: 4 / mid
+require: [mid > 1.25 * lo, hi > 1.2 * mid]
+prompt: |
+  The program that analyzes a satellite's attitude loop prints the closed-loop poles, in $\text{s}^{-1}$:
+
+  | | |
+  |:--|:--|
+  | the wheel controller | $-{{p}}$ |
+  | the pitch motion | $-{{s2}} \pm {{w2}}j$ |
+  | the solar panels | $-{{s3}} \pm {{w3}}j$ |
+  | the wheel motor | $-{{far}}$ |
+
+  The loop settles too slowly for the customer. There's time before launch to rework one item on that list, the one that's holding things up, and move its poles far to the left. The others would stay where they are. What 2% settling time could you then promise? (Use $4/|\sigma|$.)
+answer: then
+unit: s
+tolerance: 0.03
+hints:
+  - How long each item takes to die away depends on only one number in its row.
+  - Once the slowest one has been dealt with, what are you waiting for?
+solution: |
+  How long a pole's term lasts depends only on its real part, so ignore the imaginary parts, however large they look, and put the real parts in order. The one nearest the axis is at $-{{lo}}$, and today it makes everybody wait $4/{{lo}} \approx {{now:3}}\,\text{s}$. That's the one to rework.
+
+  Once it's out of the way you're waiting for the next one, at $-{{mid}}$:
+
+  $$t_s \approx \frac{4}{ {{mid}} } \approx {{then:3}}\,\text{s}$$
+
+  Anything beyond that would need a second item reworked as well. The motor's pole at $-{{far}}$ never mattered.
+```
+
+```problem
+id: faster-actuator
+level: 3
+params:
+  dm: {choice: [5, 6, 7, 8]}
+  th0: {range: [8, 30], step: 1}
+  p1: {range: [4, 9], step: 0.5}
+  p2: {range: [12, 20], step: 1}
+  m: {range: [3, 9], step: 1}
+derived:
+  Kp: dm / th0
+  wn: sqrt(10 * Kp)
+  sgg: 0.7 * wn
+  sa1: p1 / 5
+  sa2: p2 / 5
+  s1: min(sgg, sa1)
+  s2: min(sgg, sa2)
+  t1: 4 / s1
+  t2: 4 / s2
+  gain: t1 - t2
+require: [abs(sgg - sa1) > 0.12, abs(sgg - sa2) > 0.12]
+prompt: |
+  A small rocket's pitch obeys $\ddot\theta = \mu_c\delta$ with $\mu_c = 10\,\text{s}^{-2}$, and it's to have a PD controller giving a damping ratio of 0.7. The derivative term works on the measured pitch rate, so in the first instant after a step command only $K_p$ is at work. A step of ${{th0}}^\circ$ mustn't run the gimbal into its stop at ${{dm}}^\circ$.
+
+  The gimbal actuator is a first-order lag with its pole at $-{{p1}}\,\text{s}^{-1}$. The team wants to design as if it obeyed instantly, and they accept that as long as its pole is at least five times as far from the imaginary axis as the pitch poles.
+
+  A better actuator, with its pole at $-{{p2}}\,\text{s}^{-1}$, weighs ${{m}}\,\text{kg}$ more. By how many seconds would it shorten the best 2% settling time the pitch loop can have? (Use $4/|\sigma|$, and answer 0 if it wouldn't shorten it at all.)
+answer: gain
+unit: s
+abs: 0.06
+hints:
+  - Two separate things keep the pitch poles from going further left. What are they?
+  - The step and the gimbal's stop limit $K_p$, and $\mu_cK_p = \omega_n^2$. How far left does that let the poles go at a damping ratio of 0.7?
+solution: |
+  A short settling time means pitch poles far to the left, so ask what stops them, and there are two things.
+
+  One is the gimbal's stop. The first command after a step is $K_p$ times the step, so $K_p$ can be at most ${{dm}}/{{th0}} \approx {{Kp}}$. That fixes the natural frequency, and with $\zeta = 0.7$ the real part:
+
+  $$|\sigma| = \zeta\omega_n = 0.7 \times \sqrt{10 \times {{Kp}} } \approx {{sgg:3}}\,\text{s}^{-1}$$
+
+  The other is the actuator, whose pole has to be five times further out than that. With the present one $|\sigma|$ can be at most ${{p1}}/5 = {{sa1}}\,\text{s}^{-1}$, and with the better one ${{p2}}/5 = {{sa2}}\,\text{s}^{-1}$.
+
+  In each case the smaller number decides. Today it's ${{s1:3}}\,\text{s}^{-1}$, which settles in $4/{{s1:3}} \approx {{t1:.2f}}\,\text{s}$. With the better actuator it's ${{s2:3}}\,\text{s}^{-1}$ and ${{t2:.2f}}\,\text{s}$. So the new actuator buys ${{gain:.2f}}\,\text{s}$ for its ${{m}}\,\text{kg}$. Where that comes out at zero, the gimbal's travel was the limit all along, and a faster actuator with the same travel does nothing for it.
+```
+
 ## Stable, marginal, unstable
 
 Of all the lines on this map, the imaginary axis is the one that matters most: an exponential from a pole on its left dies away, and one from a pole on its right grows. Before we lean on that, we should say exactly what we mean by stable.
@@ -238,6 +380,71 @@ solution: |
   Unstable. A simple pole at the origin would be marginal, but this one is repeated, and a repeated pole gives a term proportional to $t$. You can see it physically. A brief bump leaves the satellite turning at a constant angular velocity, and with nothing to stop it, its angle drifts away linearly forever. A small constant disturbance torque is a bounded input, and it gives $\theta = Mt^2/2I$, which grows without limit. That's why a spacecraft that has to keep pointing somewhere needs attitude control, and why the rocket's $\mu_c/s^2$ has to be stabilized and not merely steered.
 ```
 
+```problem
+id: growing-swing
+level: 2
+params:
+  A1: {range: [0.5, 1.5], step: 0.1}
+  gr: {range: [1.15, 1.45], step: 0.05}
+  T: {range: [1.4, 3], step: 0.1}
+  lim: {range: [5, 9], step: 1}
+  tb: {range: [8, 30], step: 1}
+derived:
+  A2: round(A1 * gr, 2)
+  sg: ln(A2 / A1) / T
+  R: lim / A2
+  t: ln(R) / sg
+  spare: t - tb
+require: abs(spare) > 1.5
+prompt: |
+  Late in a burn, a rocket's pitch has begun to swing from side to side about the right value. It peaks at ${{A1:.2f}}^\circ$ to the left, and ${{T}}\,\text{s}$ later at ${{A2:.2f}}^\circ$ to the left again. If the pitch gets ${{lim}}^\circ$ off, the flight is ended automatically.
+
+  From that second peak there are ${{tb}}\,\text{s}$ of burn left, after which the engine is off and small thrusters take over. How many seconds are there to spare before the swing would reach the limit? Make it negative if it gets there first. (Go by the envelope of the peaks.)
+answer: spare
+unit: s
+abs: 0.5
+hints:
+  - What sort of poles give a swing like this, and what do the two peaks tell you about them?
+  - The peaks grow by the same *factor* in every swing.
+solution: |
+  A swing that grows comes from a complex pair in the right half-plane, and its envelope is $e^{\sigma t}$. The two peaks give $\sigma$:
+
+  $$\sigma = \frac{\ln({{A2:.2f}}/{{A1:.2f}})}{ {{T}} } \approx {{sg}}\,\text{s}^{-1}$$
+
+  From the second peak the envelope still has to grow by a factor of ${{lim}}/{{A2:.2f}} \approx {{R}}$ to reach the limit, and that takes
+
+  $$t = \frac{\ln {{R}} }{ {{sg}} } \approx {{t:3}}\,\text{s}$$
+
+  against ${{tb}}\,\text{s}$ of burn, so there's ${{spare:.1f}}\,\text{s}$ to spare. Adding the same number of degrees for every swing would have given you far too long, because each swing adds more than the one before.
+```
+
+```problem
+id: ten-good-seconds
+type: self
+level: 3
+prompt: |
+  A small rocket was hovered on a loose tether for ten seconds with a new pitch controller. No wind, no commands. The pitch error was $0.10^\circ$ at the start and crept up smoothly to $0.15^\circ$ by the end. The sensor's noise is about $0.02^\circ$.
+
+  A colleague writes: "Ten seconds and it stayed within a fifth of a degree. The loop is stable. We're clear for the $90\,\text{s}$ flight."
+
+  Write your reply. Say what else that record could mean, with a number for the $90\,\text{s}$ flight, and describe a test that would settle it.
+rubric:
+  - A slow pole on the right would look just like this over ten seconds, and staying small for a short time doesn't show stability
+  - Reads a growth rate of ln(1.5)/10, about 0.04 per second, and finds about 4° after 90 s (each ten seconds multiplies the error by 1.5)
+  - Notes that a steady drift would also fit two readings and would give only about 0.55°, or otherwise says that the record can't decide
+  - Proposes a test that tells them apart, such as a longer hover, or starting from a larger error to see whether the growth scales with it
+solution: |
+  It stayed small, but that isn't what stable means. The error went *up* by half in ten seconds with nothing pushing on the rocket, and that's more than the sensor's noise. A single real pole a little to the right of the axis would do exactly that. Its growth rate would be $\ln 1.5/10 \approx 0.04\,\text{s}^{-1}$, and every further ten seconds would multiply the error by 1.5 again. After $90\,\text{s}$ that's
+
+  $$0.10^\circ \times 1.5^{9} \approx 3.8^\circ$$
+
+  and it would still be growing. A gust or a commanded turn would start it off from something much bigger than a tenth of a degree.
+
+  It could also be harmless. If something steady is making the pitch drift at $0.005^\circ$ per second, we'd be only about $0.55^\circ$ off at the end. Two readings can't tell those apart.
+
+  So I'd hover it again, and start it off a full degree away from upright. An unstable pole multiplies whatever it's given, so we'd see the error climb by another half a degree in ten seconds. A drift would add its $0.05^\circ$ whatever the start, and a healthy loop would bring the degree back to nearly nothing. Until we've seen that, I wouldn't fly it for $90\,\text{s}$.
+```
+
 ## Routh–Hurwitz: stability without the roots
 
 Finding the roots of a cubic by hand is tedious, and most of the time we don't need them. We want to know whether any of them lie on the right, and which gains keep them all on the left. The [[routh-hurwitz-criterion]] answers both questions from the coefficients alone, without ever solving for a root.
@@ -255,7 +462,21 @@ The quadratic factor has a minus sign in the middle, so its roots have real part
 The idea is that roots can't jump. As a gain changes, the coefficients change smoothly, and the roots move smoothly with them. So a root can't get from the left half-plane to the right without crossing the imaginary axis, and at the moment it crosses, some $s = j\omega$ is a root. That gives us something to calculate.
 
 :::think
-Take $a_3s^3 + a_2s^2 + a_1s + a_0$ with all coefficients positive. Put $s = j\omega$, separate the real and imaginary parts, and find the condition on the coefficients at the moment a root crosses the axis.
+Take $a_3s^3 + a_2s^2 + a_1s + a_0$ with all coefficients positive. Put $s = j\omega$, separate the real and imaginary parts, and find the condition on the coefficients at the moment a root crosses the axis. Give it as the value that $a_0$ must have.
+
+```formula
+lhs: a_0
+answer: a1 * a2 / a3
+vars: [a1, a2, a3]
+symbols: {a1: a_1, a2: a_2, a3: a_3}
+catch:
+  - answer: a1 * a2
+    say: That's right when the coefficient of s³ is 1. Keep it in.
+  - answer: a1 * a3 / a2
+    say: Check which coefficients ended up in which part. The even powers of s give the real part.
+  - answer: a2 * a3 / a1
+    say: Check which coefficients ended up in which part. The odd powers of s give the imaginary part.
+```
 
 ---
 
@@ -309,8 +530,11 @@ id: routh-boundary-frequency
 type: expression
 level: 3
 vars: {a: [0.5, 5]}
+lhs: \omega
+catch:
+  - {answer: 3 * a^2, say: "That's the square of the frequency."}
 prompt: |
-  In the loop $K/(s + a)^3$ under unity feedback, the gain is raised to exactly the stability limit, $K = 8a^3$. At what frequency $\omega$ (rad/s) does the loop oscillate? Answer in terms of `a`.
+  In the loop $K/(s + a)^3$ under unity feedback, the gain is raised to exactly the stability limit, $K = 8a^3$. At what frequency $\omega$ (rad/s) does the loop oscillate? Answer in terms of $a$.
 answer: sqrt(3) * a
 answerTex: \sqrt{3}\,a
 hint: At the boundary, $\omega^2 = a_1/a_3 = a_0/a_2$.
@@ -320,6 +544,112 @@ solution: |
   $$\omega = \sqrt{3}\,a$$
 
   The other ratio should agree, and it does: $a_0/a_2 = 9a^3/3a = 3a^2$. There's a nice way to see why the loop picks this frequency. Each lag contributes $\arctan(\sqrt3) = 60°$ of phase at this frequency, $180°$ in total, which is exactly the sign reversal that keeps an oscillation going.
+```
+
+```problem
+id: finish-the-unstable-rocket
+level: 1
+params:
+  t2: {range: [0.4, 1.4], step: 0.1}
+  muc: {range: [5, 12], step: 1}
+derived:
+  a: ln(2) / t2
+  a2: a^2
+  Kp: a2 / muc
+prompt: |
+  This one is half done, and you finish it.
+
+  In the thick part of the atmosphere a rocket without fins is unstable. The air pushes its nose further over, and its pitch obeys
+
+  $$\ddot\theta = a^2\theta + \mu_c\,\delta$$
+
+  Wind-tunnel data say that a lean left alone doubles every ${{t2}}\,\text{s}$, and the engine gives $\mu_c = {{muc}}\,\text{s}^{-2}$. The controller is PD, $\delta = -K_p\theta - K_d\dot\theta$.
+
+  **First,** the doubling time gives the unstable pole:
+
+  $$a = \frac{\ln 2}{ {{t2}} } \approx {{a}}\,\text{s}^{-1}$$
+
+  **Second,** put the controller in and collect the terms. The characteristic equation of the closed loop is
+
+  $$s^2 + \mu_cK_d\,s + (\mu_cK_p - a^2) = 0$$
+
+  **Third,** ask what it takes for both roots to be on the left. The team already has a positive $K_d$. What value must $K_p$ exceed?
+answer: Kp
+tolerance: 0.03
+hints:
+  - For a quadratic it's enough to look at the signs of the coefficients.
+solution: |
+  It's a quadratic, so both roots are on the left exactly when all three coefficients are positive. The first is 1 and the second is positive because $K_d$ is. That leaves the last one, $\mu_cK_p - a^2 > 0$:
+
+  $$K_p > \frac{a^2}{\mu_c} = \frac{ {{a}}^2 }{ {{muc}} } \approx {{Kp:3}}$$
+
+  In vacuum, where $a = 0$, any positive $K_p$ would do. Here the engine first has to outdo the air, and only what's left over acts as a spring. Damping alone can't save the rocket: with $K_p = 0$ the last coefficient is negative however large $K_d$ is.
+```
+
+```problem
+id: integral-valve
+level: 3
+cases:
+  - {n: 1.5, verdict: "It's still stable, though with less in hand than before."}
+  - {n: 2, verdict: "It's still stable, though with a good deal less in hand than before."}
+  - {n: 4, verdict: "The limit has dropped below the gain in use, so the pressure would swing, further each time, until something gave. The gain has to come down along with the valve."}
+  - {n: 5, verdict: "The limit has dropped below the gain in use, so the pressure would swing, further each time, until something gave. The gain has to come down along with the valve."}
+params:
+  tau: {range: [5, 12], step: 1}
+  tv: {range: [0.3, 0.8], step: 0.1}
+  K: {range: [0.1, 0.4], step: 0.05}
+derived:
+  sum: tau + tv
+  Kmax: sum / (K * tau * tv)
+  Kuse: Kmax / 3
+  tv2: n * tv
+  sum2: tau + tv2
+  Kmax2: sum2 / (K * tau * tv2)
+  ratio: Kmax2 / Kuse
+require: (ratio - 1) * (3 - n) > 0.06
+prompt: |
+  The pressure in a test stand's supply tank follows the opening of its valve as a first-order lag, $\dfrac{K}{\tau s + 1}$. The valve itself follows its command as another one, $\dfrac{1}{\tau_v s + 1}$. The controller is a pure integrator, $K_i/s$, so that no error is left once the pressure has settled.
+steps:
+  - ask: |
+      How large can $K_i$ be before the loop goes unstable? Find the limit in terms of $K$, $\tau$ and $\tau_v$.
+    lhs: K_{i,\max}
+    answer: (tau + tauv) / (K * tau * tauv)
+    vars: [K, tau, tauv]
+    symbols: {tau: \tau, tauv: \tau_v}
+    catch:
+      - {answer: (tau + tauv) / (tau * tauv), say: "The gain around the loop has K in it too."}
+      - {answer: 1 / (K * tau * tauv), say: "Multiply the two lags out again. What's the coefficient of s squared?"}
+      - {answer: tau * tauv / (K * (tau + tauv)), say: "That's upside down. Quicker lags should allow more gain."}
+    hints:
+      - Multiply $1 + L = 0$ through by $s(\tau s + 1)(\tau_v s + 1)$ and collect the powers of $s$.
+      - It's a cubic, so positive coefficients aren't enough.
+    solution: |
+      The loop gain is $L = \dfrac{K K_i}{s(\tau s + 1)(\tau_v s + 1)}$. Clear the fraction in $1 + L = 0$ and multiply out:
+
+      $$\tau\tau_v\,s^3 + (\tau + \tau_v)\,s^2 + s + KK_i = 0$$
+
+      Every coefficient is positive, so what's left of the test is $a_2a_1 > a_3a_0$, which says $\tau + \tau_v > \tau\tau_v\,KK_i$. The limit is
+
+      $$K_i = \frac{\tau + \tau_v}{K\,\tau\,\tau_v}$$
+  - ask: |
+      The tank has $\tau = {{tau}}\,\text{s}$ and $K = {{K}}\,\text{bar}$ per percent of opening, and the valve has $\tau_v = {{tv}}\,\text{s}$. You set $K_i$ at a third of the limit. What is it, in percent per second for each bar of error?
+    answer: Kuse
+    unit: "%/(bar·s)"
+    tolerance: 0.03
+    solution: |
+      The limit is $\dfrac{ {{tau}} + {{tv}} }{ {{K}} \times {{tau}} \times {{tv}} } \approx {{Kmax}}$, and a third of it is ${{Kuse:3}}$ percent per second per bar.
+  - ask: |
+      The valve wears out, and the only replacement in stock has a time constant of ${{tv2}}\,\text{s}$. Somebody fits it and leaves $K_i$ alone. Divide the new limit by the $K_i$ in use. (A result under 1 means the loop is lost.)
+    answer: ratio
+    tolerance: 0.03
+    solution: |
+      With the new valve the limit is
+
+      $$\frac{ {{tau}} + {{tv2}} }{ {{K}} \times {{tau}} \times {{tv2}} } \approx {{Kmax2}}$$
+
+      and $K_i$ is still ${{Kuse}}$, so the ratio is ${{Kmax2}}/{{Kuse}} \approx {{ratio:3}}$. {{verdict}}
+
+      Write the limit as $\frac{1}{K}\left(\frac{1}{\tau_v} + \frac{1}{\tau}\right)$ and you can see why the valve matters so much. The quicker of the two lags sets most of the limit, and that's the one that has slowed down.
 ```
 
 ## The pitch loop with a lagging actuator
@@ -371,6 +701,43 @@ solution: |
   $$K_d > \tau_a K_p = {{taua}} \times {{Kp}} = {{Kdmin:3}}\,\text{s}$$
 
   That's the bare minimum for stability. A loop you'd actually want to fly needs a good deal more.
+```
+
+```problem
+id: wrong-capacitor
+level: 3
+params:
+  Kp: {range: [0.7, 1.4], step: 0.1}
+  Kd: {range: [0.3, 0.45], step: 0.01}
+  R: {choice: [47, 68, 100, 150, 220]}
+  Cd: {choice: [0.1, 0.15, 0.22]}
+derived:
+  P: round(2 * pi / sqrt(10 * Kp), 1)
+  tf: Kd / Kp
+  C: 1000 * tf / R
+  tdraw: R * Cd
+prompt: |
+  A small rocket's pitch loop has plant $\mu_c/s^2$ and a PD controller with $K_p = {{Kp}}$ and $K_d = {{Kd}}\,\text{s}$, and an actuator quick enough to ignore. On its way into the computer the pitch signal goes through a resistor and a capacitor to ground, to keep noise out, and the computer makes both the P term and the D term from what comes through. The drawing calls for ${{R}}\,\text{k}\Omega$ and ${{Cd}}\,\text{µF}$.
+
+  The loop used to settle quickly. Since the board was repaired, it doesn't settle at all. In hover the rocket swings steadily, with a period of ${{P}}\,\text{s}$, and the swing neither grows nor dies away. Nobody has touched the gains, and the resistor measures right. What capacitance is on the board, in microfarads?
+answer: C
+unit: µF
+tolerance: 0.03
+hints:
+  - What does a resistor feeding a capacitor do to a signal, as a transfer function?
+  - A steady swing means the loop is sitting exactly on the edge of stability.
+solution: |
+  A resistor feeding a capacitor is a first-order lag with time constant $RC$ ([capacitors and RC circuits](lesson:capacitors-rc)), so there's a box $\dfrac{1}{RCs + 1}$ in the loop. It makes no difference to the characteristic equation where in the ring a lag sits, so this is the slow-actuator loop again, with $RC$ in place of $\tau_a$:
+
+  $$RC\,s^3 + s^2 + \mu_cK_d\,s + \mu_cK_p = 0$$
+
+  A swing that neither grows nor dies away puts a pair of roots on the imaginary axis, so the Routh–Hurwitz condition holds with an equals sign, $\mu_cK_d = RC\,\mu_cK_p$. The $\mu_c$ cancels, and
+
+  $$RC = \frac{K_d}{K_p} = \frac{ {{Kd}} }{ {{Kp}} } \approx {{tf:4}}\,\text{s}$$
+
+  With $R = {{R}}\times10^3\,\Omega$ that's a capacitor of ${{C:3}}\,\text{µF}$, where the drawing has ${{Cd}}$. Somebody has fitted one that's far too large. The right one gives a lag of only ${{tdraw:3}}\,\text{ms}$.
+
+  The period wasn't needed. It belongs to $\omega^2 = \mu_cK_p$, so you could use it to check the thrust.
 ```
 
 :::recap
