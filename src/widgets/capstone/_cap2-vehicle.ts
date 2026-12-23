@@ -197,6 +197,7 @@ export function designVehicle(d: DesignInput): DesignResult {
   };
 }
 
+/** The lesson's reference design: its hardware, and the easier mission it was worked out for. */
 export const DEFAULT_DESIGN: DesignInput = {
   payload: 10,
   dvReq: 9.4,
@@ -214,3 +215,59 @@ export const DEFAULT_DESIGN: DesignInput = {
   diam: 3.7,
   gimbal: 6,
 };
+
+/** What the customer asks for. It is given to the reader, who may exceed it but not lower it. */
+export interface Requirement {
+  payload: number; // t
+  dvReq: number; // km/s, including losses
+  margin: number; // fraction
+}
+
+/** Floors for liftoff thrust-to-weight, upper-stage thrust-to-weight and control effectiveness (s⁻²). */
+export const TW1_MIN = 1.2;
+export const TW2_MIN = 0.5;
+export const MUC_MIN = 0.5;
+/** Length over diameter: a warning above the first, too slender to steer above the second. */
+export const FINENESS_WARN = 20;
+export const FINENESS_MAX = 30;
+
+/** A payload as the workbook shows it, in metric tons. */
+export const tons = (v: number) => v.toFixed(v < 9.95 ? 1 : 0);
+
+/** The mission is at least as hard as the one required, comparing the values as they are shown. */
+export function meetsRequirement(d: DesignInput, req: Requirement): boolean {
+  return Number(tons(d.payload)) >= Number(tons(req.payload)) && d.dvReq > req.dvReq - 1e-6 && d.margin > req.margin - 1e-6;
+}
+
+/** What decides the size of the stages. Changing only the number of engines or their thrust isn't sizing. */
+const SIZING = ["split", "prop", "isp1", "isp2", "mat", "pTank", "diam"] as const satisfies readonly (keyof DesignInput)[];
+const HARDWARE = [...SIZING, "f1", "n1", "f2", "n2"] as const satisfies readonly (keyof DesignInput)[];
+
+export interface Verdict {
+  /** The mission set in the workbook is no easier than the requirement. */
+  meets: boolean;
+  /** The vehicle's own numbers agree, whatever job it is set. */
+  closes: boolean;
+  /** The four achievements the lesson's steps wait for. All need the requirement met and hardware of the reader's own. */
+  stagesClose: boolean;
+  liftoffOk: boolean;
+  designCloses: boolean;
+  steers: boolean;
+}
+
+/** Judges a design against the requirement. `start` is the hardware the reader was handed. */
+export function judge(d: DesignInput, req: Requirement, start: DesignInput = DEFAULT_DESIGN): Verdict {
+  const r = designVehicle(d);
+  const meets = meetsRequirement(d, req);
+  const own = meets && HARDWARE.some((k) => d[k] !== start[k]);
+  const liftoff = r.closes && r.tw1 >= TW1_MIN;
+  const closes = liftoff && r.tw2 >= TW2_MIN && !r.isp1High && !r.isp2High;
+  return {
+    meets,
+    closes,
+    stagesClose: meets && r.closes && SIZING.some((k) => d[k] !== start[k]),
+    liftoffOk: own && liftoff,
+    designCloses: own && closes,
+    steers: own && closes && r.muC >= MUC_MIN && r.fineness <= FINENESS_MAX,
+  };
+}

@@ -5,15 +5,16 @@
  * agent), and a typo in a template should fail the build with a precise
  * message rather than surface as a broken question a week into the course.
  */
+import katex from "katex";
 import { CONSTANTS, ExprError, FUNCTIONS, evalExpr, freeNames, parse } from "../core/expr";
 import { badPlaceholders, buildScope, checkExpression, checkNumeric, instantiate, placeholdersIn } from "../core/problem";
-import type { Block, ParamSpec, ProblemTemplate, ProblemType } from "../core/types";
+import type { Ask, Block, Catch, ParamSpec, ProblemTemplate, ProblemType } from "../core/types";
 import type { Diagnostics } from "./diagnostics";
 import { fragmentBlocks, type MdContext } from "./markdown";
 
 const KEYS = new Set([
   "id", "type", "level", "quick", "cases", "params", "derived", "require", "prompt", "prompts",
-  "hint", "hints", "solution", "answer", "unit", "tolerance", "abs", "vars", "answerTex", "rubric",
+  "hint", "hints", "solution", "answer", "unit", "tolerance", "abs", "vars", "answerTex", "rubric", "symbols", "lhs", "catch", "steps",
 ]);
 const NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -144,12 +145,12 @@ export function compileProblem(raw: unknown, o: Opts): ProblemTemplate | null {
   // ── type ──
   let type: ProblemType;
   if (r.type !== undefined) {
-    if (r.type !== "numeric" && r.type !== "expression" && r.type !== "self") {
-      fail('`type` must be numeric, expression, or self. (There is no multiple choice by design.)');
+    if (r.type !== "numeric" && r.type !== "expression" && r.type !== "self" && r.type !== "steps") {
+      fail('`type` must be numeric, expression, self or steps. (There is no multiple choice by design.)');
       return null;
     }
     type = r.type;
-  } else type = r.vars !== undefined ? "expression" : r.answer !== undefined ? "numeric" : "self";
+  } else type = r.steps !== undefined ? "steps" : r.vars !== undefined ? "expression" : r.answer !== undefined ? "numeric" : "self";
 
   const level = r.level === undefined ? 1 : r.level;
   if (level !== 1 && level !== 2 && level !== 3) fail("`level` must be 1, 2 or 3.");
@@ -185,7 +186,9 @@ export function compileProblem(raw: unknown, o: Opts): ProblemTemplate | null {
     }
   }
 
-  const solution = md(r.solution, "`solution`") ?? [];
+  // A problem in steps has its solutions in the steps.
+  if (type === "steps" && r.solution !== undefined) fail("a problem in steps has no `solution` of its own; each step has one.");
+  const solution = type === "steps" ? [] : md(r.solution, "`solution`") ?? [];
 
   const tpl: ProblemTemplate = {
     id,
@@ -220,15 +223,7 @@ export function compileProblem(raw: unknown, o: Opts): ProblemTemplate | null {
     }
     if (r.vars !== undefined || r.rubric !== undefined || r.answerTex !== undefined) fail("`vars`, `answerTex` and `rubric` do not apply to numeric problems.");
   } else if (type === "expression") {
-    const vars: Record<string, [number, number]> = {};
-    if (Array.isArray(r.vars)) for (const v of r.vars) vars[String(v)] = [0.6, 2.4];
-    else if (r.vars && typeof r.vars === "object") {
-      for (const [k, v] of Object.entries(r.vars as Record<string, unknown>)) {
-        if (Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === "number") && (v[0] as number) < (v[1] as number)) vars[k] = v as [number, number];
-        else fail(`vars.${k} must be a [low, high] sampling range.`);
-      }
-    } else fail("expression problems need `vars`: the symbols the answer may use, e.g. vars: [m, g, h]");
-    for (const k of Object.keys(vars)) if (!NAME.test(k)) fail(`vars: "${k}" must be a simple identifier.`);
+    const vars = varRanges(r.vars, fail);
     tpl.vars = vars;
     if (typeof r.answer !== "string") fail("expression problems need `answer`: the reference expression, e.g. answer: sqrt(2*g*h)");
     else {
@@ -240,6 +235,26 @@ export function compileProblem(raw: unknown, o: Opts): ProblemTemplate | null {
       else tpl.answerTex = r.answerTex;
     }
     if (r.unit !== undefined || r.tolerance !== undefined || r.abs !== undefined) fail("`unit`, `tolerance` and `abs` do not apply to expression problems.");
+    Object.assign(tpl, fieldKeys(r, Object.keys(vars), fail));
+  } else if (type === "steps") {
+    if (r.answer !== undefined || r.rubric !== undefined || r.hints !== undefined || r.hint !== undefined) fail("a problem in steps has no `answer`, `rubric` or `hints` of its own; its steps have them.");
+    if (!Array.isArray(r.steps) || r.steps.length < 2) fail("`steps` must be a list of at least two parts, each with an `ask`, an `answer` and a `solution`.");
+    else {
+      // Each part is compiled (and checked) as a problem that has the numbers of the whole.
+      const parts = r.steps.map((s: unknown, i) => {
+        const { ask, ...rest } = (s ?? {}) as Record<string, unknown>;
+        for (const k of ["id", "cases", "params", "derived", "require", "level", "quick", "prompt", "prompts", "steps"]) if (k in rest) fail(`step ${i + 1}: \`${k}\` belongs to the whole problem.`);
+        const part = compileProblem({
+          ...rest, id: `${id}-${i + 1}`, prompt: ask, level: r.level,
+          ...(r.cases ? { cases: r.cases } : {}), ...(r.params ? { params: r.params } : {}), ...(r.derived ? { derived: r.derived } : {}), ...(r.require ? { require: r.require } : {}),
+        }, o);
+        if (!part) failed = true;
+        else if (part.type === "self") fail(`step ${i + 1} needs an \`answer\`: the parts of a problem in steps are checked.`);
+        return part;
+      });
+      tpl.steps = parts.flatMap((p) => (p ? [{ ...p, cases: undefined, params: undefined, derived: undefined, require: undefined }] : []));
+      tpl.solution = tpl.steps.flatMap((p) => p.solution);
+    }
   } else {
     if (r.answer !== undefined) fail("self-graded problems have no `answer`; put the model answer in `solution`.");
     const rubric: Block[][] = [];
@@ -271,6 +286,11 @@ export function compileProblem(raw: unknown, o: Opts): ProblemTemplate | null {
     } else {
       fail(`${bad.raw} has an unknown number format. Use {{name:3}} (significant figures), {{name:.2f}} (decimals), {{name:e2}} (scientific) or {{name:int}}.`);
     }
+  }
+  // A value may hold formulas between dollar signs. Nothing else in it is read as Markdown or TeX.
+  for (const v of [...(tpl.cases ?? []).flatMap((c) => Object.values(c)), ...Object.values(tpl.params ?? {}).flatMap((p) => ("choice" in p ? p.choice : "value" in p ? [p.value] : []))]) {
+    const rest = typeof v === "string" ? v.replace(/\$[^$]+\$/g, "") : "";
+    if (/[$\\`]|\*\*/.test(rest)) fail(`the value "${v}" would be shown to the learner with its markup. Formulas go between dollar signs ("the gain $K_p$"); a value can't hold any other markup.`);
   }
   if (failed) return null;
 
@@ -394,4 +414,70 @@ function paramSpec(spec: unknown): ParamSpec | string {
   }
   if (typeof s.value !== "number" && typeof s.value !== "string") return "value must be a number or text.";
   return { value: s.value };
+}
+
+/** `symbols`, `lhs` and `catch`: what the equation field needs, for a problem or a :::think. */
+function fieldKeys(r: Record<string, unknown>, names: string[], fail: (m: string) => void): { symbols?: Record<string, string>; lhs?: string; catches?: Catch[] } {
+  const out: { symbols?: Record<string, string>; lhs?: string; catches?: Catch[] } = {};
+  const tex = (v: unknown, what: string): v is string => {
+    if (typeof v !== "string") return fail(`${what} must be LaTeX text.`), false;
+    try {
+      katex.renderToString(v, { throwOnError: true, strict: false });
+      return true;
+    } catch (e) {
+      return fail(`${what}: ${(e as Error).message}`), false;
+    }
+  };
+  if (r.symbols !== undefined) {
+    const map = (r.symbols ?? {}) as Record<string, unknown>;
+    for (const [k, v] of Object.entries(map)) {
+      if (!names.includes(k)) fail(`symbols: "${k}" is not one of \`vars\`.`);
+      tex(v, `symbols.${k}`);
+    }
+    out.symbols = map as Record<string, string>;
+  }
+  if (r.lhs !== undefined && tex(r.lhs, "`lhs`")) out.lhs = r.lhs;
+  if (r.catch !== undefined) {
+    const list = Array.isArray(r.catch) ? r.catch : [];
+    if (!list.length) fail("`catch` must be a list of {answer, say}.");
+    out.catches = list.flatMap((c) => {
+      if (typeof c?.answer !== "string" || typeof c?.say !== "string") return fail("each `catch` needs an `answer` and a `say`."), [];
+      try {
+        for (const n of freeNames(parse(c.answer))) if (!names.includes(n) && n !== "pi" && n !== "e") fail(`catch: "${n}" is not one of \`vars\`.`);
+      } catch (e) {
+        fail(`catch \`${c.answer}\`: ${(e as Error).message}`);
+      }
+      return [{ expr: c.answer, say: c.say }];
+    });
+  }
+  return out;
+}
+
+/** `vars` as a list of symbols, or as a map from each to the range its values are drawn from. */
+function varRanges(raw: unknown, fail: (m: string) => void): Record<string, [number, number]> {
+  const vars: Record<string, [number, number]> = {};
+  if (Array.isArray(raw)) for (const v of raw) vars[String(v)] = [0.6, 2.4];
+  else if (raw && typeof raw === "object") {
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === "number") && (v[0] as number) < (v[1] as number)) vars[k] = v as [number, number];
+      else fail(`vars.${k} must be a [low, high] sampling range.`);
+    }
+  } else fail("a formula needs `vars`: the symbols the answer may use, e.g. vars: [m, g, h]");
+  for (const k of Object.keys(vars)) if (!NAME.test(k)) fail(`vars: "${k}" must be a simple identifier.`);
+  return vars;
+}
+
+/** The ```formula block of a :::think: YAML with `answer`, `vars`, and optionally `symbols`, `lhs` and `catch`. */
+export function compileAsk(raw: unknown, fail: (m: string) => void): Ask | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return fail("a `formula` block must be a YAML mapping."), null;
+  const r = raw as Record<string, unknown>;
+  for (const k of Object.keys(r)) if (!["answer", "vars", "symbols", "lhs", "catch"].includes(k)) fail(`formula: unknown key "${k}".`);
+  if (typeof r.answer !== "string") return fail("formula: needs an `answer`."), null;
+  const vars = varRanges(r.vars, (m) => fail(`formula: ${m}`));
+  if (!Object.keys(vars).length) return null;
+  const ask: Ask = { answer: r.answer, vars, ...fieldKeys(r, Object.keys(vars), fail) };
+  const own = checkExpression(ask.answer, { expr: ask.answer, exprVars: vars, seed: 1 });
+  if (!own.ok) return fail(`formula: the answer cannot be evaluated${own.error ? `: ${own.error}` : ""}.`), null;
+  for (const c of ask.catches ?? []) if (checkExpression(c.expr, { expr: ask.answer, exprVars: vars, seed: 1 }).ok) fail(`formula: catch \`${c.expr}\` equals the answer.`);
+  return ask;
 }

@@ -5,8 +5,8 @@
 import { describe, expect, test } from "bun:test";
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { opensSentence, sentenceCase } from "../src/app/content/sentence";
-import { aliasTex } from "../src/app/content/Tex";
+import { hasEquation, opensSentence, sentenceCase } from "../src/app/content/sentence";
+import { aliasTex, Remark } from "../src/app/content/Tex";
 import type { Inline } from "../src/core/types";
 
 const text = (v: string): Inline => ({ t: "text", v });
@@ -52,6 +52,17 @@ describe("glossary aliases that are symbols", () => {
 
   test("ordinary names are left alone", () => {
     for (const a of ["Isp", "exhaust velocity", "Δv", "delta-v", "$C_F$"]) expect(aliasTex(a)).toBeNull();
+  });
+});
+
+describe("a remark on an answer", () => {
+  test("its symbols are typeset, and the words around them stay words", () => {
+    const html = renderToStaticMarkup(createElement(Remark, { v: "That's ζω_n. Multiply by K_d, in 1/s²." }));
+    expect(html.match(/class="math-inline"/g)).toHaveLength(2);
+    const shown = html.replace(/<annotation.*?<\/annotation>/g, "");
+    expect(shown).not.toContain("_");
+    expect(shown).toContain("That&#x27;s ");
+    expect(renderToStaticMarkup(createElement(Remark, { v: "Not that. Try again." }))).toBe("Not that. Try again.");
   });
 });
 
@@ -141,5 +152,15 @@ describe("the note under an interactive figure", () => {
     expect(renderToStaticMarkup(createElement("p", null, typesetNote(createElement("b", null, "5 kN"))))).toBe("<p><b>5\u00a0kN</b></p>");
     expect(typesetNote(undefined)).toBeUndefined();
     expect(typesetNote(false)).toBe(false);
+  });
+});
+
+describe("glossary cards in a lesson that derives the formula", () => {
+  test("a definition counts as giving the formula away when it states an equation, inline or on its own line", () => {
+    const p = (v: string) => [{ t: "p", c: [{ t: "text", v: "The gain is " }, { t: "strong", c: [{ t: "math", v }] }] }];
+    expect(hasEquation(p("\\Delta v = v_e \\ln(m_0/m_f)"))).toBe(true);
+    expect(hasEquation([{ t: "math", v: "F \\approx \\dot m v_e" }])).toBe(true);
+    expect(hasEquation(p("\\Delta v"))).toBe(false);
+    expect(hasEquation([{ t: "p", c: [{ t: "text", v: "a = b" }] }])).toBe(false);
   });
 });

@@ -1,21 +1,19 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { C, Figure, Label, M, Readout, Segmented, Slider, Svg, clamp, formatNumber, useElementSize, useLab } from "../lib";
-import { DEFAULT_DESIGN, ENGINE_TW, MATERIALS, PROPELLANTS, designVehicle, type DesignInput, type DesignResult, type MatId, type PropId } from "./_cap2-vehicle";
+import { Button, C, Figure, Label, M, Readout, Segmented, Slider, Svg, clamp, formatNumber, useElementSize, useLab } from "../lib";
+import {
+  DEFAULT_DESIGN, ENGINE_TW, FINENESS_MAX, FINENESS_WARN, MATERIALS, MUC_MIN, PROPELLANTS, TW1_MIN, TW2_MIN, designVehicle, judge, meetsRequirement, tons,
+  type DesignInput, type DesignResult, type MatId, type PropId, type Requirement,
+} from "./_cap2-vehicle";
 
 type Tab = "mission" | "split" | "engines" | "tanks" | "control";
 type Tone = "good" | "warn" | "bad";
 
-/** Liftoff thrust-to-weight floor, upper-stage floor and control-effectiveness floor used by the checks. */
-const TW1_MIN = 1.2;
-const TW2_MIN = 0.5;
-const MUC_MIN = 0.5;
-const FINENESS_MAX = 20;
 /** Above these the engines are oversized: a warning, not a failure. */
 const TW1_HIGH = 2;
 const TW2_HIGH = 2.5;
 
 const fmt = (v: number, d = 1) => (Number.isFinite(v) ? v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) : "—");
-const tons = (v: number) => v.toFixed(v < 9.95 ? 1 : 0);
+const percent = (f: number) => Number((100 * f).toFixed(1));
 /** Two decimals, or as many as it takes to show that a value is below its limit: never "1.20 < 1.2". */
 const under = (v: number, ...limits: number[]) => {
   let n = 2;
@@ -23,8 +21,11 @@ const under = (v: number, ...limits: number[]) => {
   return v.toFixed(n);
 };
 
-function checks(d: DesignInput, r: DesignResult): { text: string; tone: Tone }[] {
+function checks(d: DesignInput, r: DesignResult, req: Requirement): { text: string; tone: Tone }[] {
   const out: { text: string; tone: Tone }[] = [];
+  const job = `${tons(req.payload)} t to orbit, ${req.dvReq.toFixed(2)} km/s required, ${percent(req.margin)}% margin`;
+  if (meetsRequirement(d, req)) out.push({ text: `The requirement: ${job}`, tone: "good" });
+  else out.push({ text: `The requirement is ${job}, and it isn't yours to lower. Put it back (Mission) and change the vehicle`, tone: "bad" });
   const prop = PROPELLANTS[d.prop];
   if (r.isp1High) out.push({ text: `Stage-1 Isp ${d.isp1} s is above what ${prop.label.toLowerCase()} averages over an ascent (≈ ${prop.isp1Max} s at best)`, tone: "bad" });
   if (r.isp2High) out.push({ text: `Stage-2 Isp ${d.isp2} s is above a ${prop.label.toLowerCase()} vacuum engine (≈ ${prop.isp2Max} s at best)`, tone: "bad" });
@@ -49,7 +50,9 @@ function checks(d: DesignInput, r: DesignResult): { text: string; tone: Tone }[]
   else out.push({ text: `Liftoff F/W ${fw1} is far above 1.3–1.5: heavy engines and hard Max-Q loads. Remove stage-1 engines or thrust (Engines)`, tone: "warn" });
   if (r.tw2 > TW2_HIGH) out.push({ text: `Stage-2 ignition F/W ${r.tw2.toFixed(2)}: an oversized upper-stage engine, and every metric ton of it costs payload. Reduce stage-2 thrust (Engines)`, tone: "warn" });
   if (r.tw2 < TW2_MIN) out.push({ text: `Stage-2 ignition F/W ${under(r.tw2, TW2_MIN)} < ${TW2_MIN}: expect large gravity losses. Add stage-2 thrust (Engines)`, tone: "bad" });
-  if (r.fineness > FINENESS_MAX) out.push({ text: `Length/diameter ${fmt(r.fineness, 1)} > ${FINENESS_MAX}: slender, with low bending frequencies`, tone: "warn" });
+  if (r.fineness > FINENESS_MAX)
+    out.push({ text: `Length/diameter ${fmt(r.fineness, r.fineness < FINENESS_MAX + 0.1 ? 2 : 1)} > ${FINENESS_MAX}: so slender that it would bend while it steers. Make it wider (Tanks) or use a denser propellant (Split)`, tone: "bad" });
+  else if (r.fineness > FINENESS_WARN) out.push({ text: `Length/diameter ${fmt(r.fineness, 1)} > ${FINENESS_WARN}: slender, with low bending frequencies`, tone: "warn" });
   if (r.muC < MUC_MIN) out.push({ text: `Control effectiveness μc ${under(r.muC, MUC_MIN)} s⁻² < ${MUC_MIN}: low TVC authority. Add thrust, or shorten the vehicle with a larger diameter`, tone: "bad" });
   else out.push({ text: `TVC: μc ${r.muC.toFixed(2)} s⁻², ${fmt(r.angAcc, 1)}°/s² at full gimbal`, tone: "good" });
   return out;
@@ -59,43 +62,53 @@ function checks(d: DesignInput, r: DesignResult): { text: string; tone: Tone }[]
  * Capstone design workbook: a two-stage launch vehicle sized from the payload and Δv down, with
  * tank walls from hoop stress, engines from thrust-to-weight, and checks for closure, liftoff
  * thrust-to-weight and thrust-vector-control authority. Values persist across the tabs.
+ *
+ * The props are the reader's requirement: payload in t, required Δv in km/s, margin in percent. The workbook
+ * opens on the lesson's reference hardware set to that job, so with a harder one it opens on a design that fails.
  */
-export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.payload }: { payload?: number }) {
+export default function VehicleWorkbook({
+  payload = DEFAULT_DESIGN.payload, dv = DEFAULT_DESIGN.dvReq, margin = percent(DEFAULT_DESIGN.margin),
+}: { payload?: number; dv?: number; margin?: number }) {
+  const req: Requirement = { payload: clamp(payload, 0.5, 150), dvReq: clamp(dv, 8.8, 10.5), margin: clamp(margin, 0, 15) / 100 };
   const [tab, setTab] = useState<Tab>("mission");
-  // Pages the learner has opened: a step ticks only once its page has been looked at, so the
-  // reference design does not tick every step the moment the lesson loads.
+  // Pages the learner has opened: a step ticks only once its page has been looked at, so that the
+  // steps come one at a time.
   const [seen, setSeen] = useState<Record<Tab, boolean>>({ mission: true, split: false, engines: false, tanks: false, control: false });
   const openTab = (t: Tab) => {
     setTab(t);
     setSeen((old) => (old[t] ? old : { ...old, [t]: true }));
   };
-  const [d, setD] = useState<DesignInput>({ ...DEFAULT_DESIGN, payload: clamp(payload0, 0.5, 150) });
+  const [d, setD] = useState<DesignInput>({ ...DEFAULT_DESIGN, ...req });
   const set = <K extends keyof DesignInput>(k: K) => (v: DesignInput[K]) => setD((old) => ({ ...old, [k]: v }));
   const lab = useLab();
 
   const r = designVehicle(d);
-  const list = checks(d, r);
+  const list = checks(d, r, req);
   const blockers = list.filter((c) => c.tone === "bad").length;
-  const plausible = !r.isp1High && !r.isp2High;
-  const stagesClose = r.closes;
-  const twOk = stagesClose && r.tw1 >= TW1_MIN;
-  const designCloses = twOk && plausible && r.tw2 >= TW2_MIN;
-  const tvcOk = designCloses && r.muC >= MUC_MIN;
+  // The steps tick only for the requirement as given, and only for a vehicle the reader has changed.
+  const { meets, closes, stagesClose, liftoffOk, designCloses, steers } = judge(d, req);
+  const allPass = blockers === 0;
+  const hard = !judge({ ...DEFAULT_DESIGN, ...req }, req).closes;
 
   useEffect(() => {
     if (stagesClose && seen.tanks) lab.report("stages-close");
-    if (twOk && seen.engines) lab.report("liftoff-tw-ok");
+    if (liftoffOk && seen.engines) lab.report("liftoff-tw-ok");
     if (designCloses && seen.engines && seen.tanks) lab.report("design-closes");
-    if (tvcOk && seen.engines && seen.tanks && seen.control) lab.report("tvc-authority-ok");
-  }, [stagesClose, twOk, designCloses, tvcOk, seen, lab]);
+    if (steers && seen.engines && seen.tanks && seen.control) lab.report("tvc-authority-ok");
+  }, [stagesClose, liftoffOk, designCloses, steers, seen, lab]);
 
   const prop = PROPELLANTS[d.prop];
   const controls: Record<Tab, ReactNode> = {
     mission: (
       <>
-        <Slider label="Payload to LEO" value={d.payload} onChange={set("payload")} min={0.5} max={150} log unit="t" format={tons} />
+        <Slider label="Payload to orbit" value={d.payload} onChange={set("payload")} min={0.5} max={150} log unit="t" format={tons} />
         <Slider label={<>Required <M>{"\\Delta v"}</M> (with losses)</>} value={d.dvReq} onChange={set("dvReq")} min={8.8} max={10.5} step={0.05} unit="km/s" format={(v) => v.toFixed(2)} />
         <Slider label={<><M>{"\\Delta v"}</M> margin</>} value={d.margin * 100} onChange={(v) => set("margin")(v / 100)} min={0} max={15} step={0.5} unit="%" format={(v) => v.toFixed(1)} />
+        {(d.payload !== req.payload || d.dvReq !== req.dvReq || d.margin !== req.margin) && (
+          <div style={{ alignSelf: "end" }}>
+            <Button onClick={() => setD((old) => ({ ...old, ...req }))}>Back to the requirement</Button>
+          </div>
+        )}
       </>
     ),
     split: (
@@ -153,7 +166,7 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
       <>
         <Readout label="Pressure-sized wall" value={r.s1.wall * 1000} unit="mm" sig={2} />
         <Readout label="Tank walls, stage 1" value={r.closes ? fmt(r.s1.mTank, 1) : "—"} unit={r.closes ? "t" : undefined} />
-        <Readout label="Length, L/D" value={r.closes ? `${fmt(r.length, 0)} m, ${fmt(r.fineness, 1)}` : "—"} tone={r.closes && r.fineness > FINENESS_MAX ? "warn" : "default"} />
+        <Readout label="Length, L/D" value={r.closes ? `${fmt(r.length, 0)} m, ${fmt(r.fineness, 1)}` : "—"} tone={!r.closes || r.fineness <= FINENESS_WARN ? "default" : r.fineness > FINENESS_MAX ? "bad" : "warn"} />
       </>
     ),
     control: (
@@ -170,7 +183,8 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
       title="Design a two-stage launch vehicle"
       caption={
         <>
-          Work through the pages in order; every value carries over. The workbook sizes stage 2 for its share of the design{" "}
+          {hard && "It opens on the reference design's hardware, set to your requirement, and that hardware isn't up to the job. "}
+          Work through the pages in order and change the vehicle until every check passes; every value carries over. The workbook sizes stage 2 for its share of the design{" "}
           <M>{"\\Delta v"}</M> with your payload on top, then stage 1 with all of stage 2 on top. Dry mass = tank walls (hoop-stress wall × 3) + 3% of
           propellant for everything else + engines at a thrust-to-weight of {ENGINE_TW}. Length ≈ 1.2 × tank volume / area + 4 diameters; the TVC check
           treats the vehicle as a uniform rod gimbaled at its base. Watch the check list: ✓ passes, ! is a warning, ✗ must be fixed.
@@ -207,12 +221,14 @@ export default function VehicleWorkbook({ payload: payload0 = DEFAULT_DESIGN.pay
       }
     >
       <VehicleSketch d={d} r={r} />
-      <div style={{ fontSize: 14, fontWeight: 600, marginTop: 8, color: tvcOk ? C.good : designCloses ? C.warn : C.bad }}>
-        {!designCloses
-          ? `Design does not close yet: fix the ${blockers === 1 ? "check" : `${blockers} checks`} marked\u00a0✗`
-          : tvcOk
-            ? "Design closes: every required check passes"
-            : "Design closes, but the control check fails"}
+      <div style={{ fontSize: 14, fontWeight: 600, marginTop: 8, color: allPass ? C.good : closes && meets ? C.warn : C.bad }}>
+        {allPass
+          ? "Design closes: every required check passes"
+          : !closes
+            ? `Design does not close yet: fix the ${blockers === 1 ? "check" : `${blockers} checks`} marked\u00a0✗`
+            : meets
+              ? "Design closes, but it can't be steered well enough yet"
+              : "This closes, but for an easier job than the one you were given"}
       </div>
       <ul style={{ listStyle: "none", margin: "4px 0 0", padding: 0, fontSize: 13, lineHeight: 1.5 }} aria-label="Design checks">
         {list.map((c, i) => (

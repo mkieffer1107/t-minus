@@ -25,6 +25,7 @@ import { lessonFigures, widgetLabel, widgetTitle } from "../core/figures";
 import { Diagnostics } from "./diagnostics";
 import { buildFigureIndex, type WidgetInfo } from "./figure-index";
 import { layoutGraph, topoOrder } from "./layout";
+import { MAX_LESSON_PROBLEMS } from "../core/engine/practice";
 import { fragmentBlocks, fragmentInline, lessonBody, newContext, plainText, type MdContext } from "./markdown";
 
 const ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -32,7 +33,7 @@ const TERM_KINDS: TermKind[] = ["term", "law", "theorem", "equation", "unit", "m
 /** Kinds that should show a formula on hover (or say `formula: none`). */
 const FORMULA_KINDS: TermKind[] = ["law", "theorem", "equation"];
 const FRONT_KEYS = new Set([
-  "id", "title", "summary", "prereqs", "exercises", "minutes", "tier", "kind", "objectives", "terms", "notes", "widgets",
+  "id", "title", "summary", "prereqs", "exercises", "minutes", "tier", "kind", "objectives", "terms", "notes", "widgets", "practice",
 ]);
 
 export interface LoadedLesson {
@@ -53,6 +54,8 @@ export interface LoadedLesson {
   terms: string[];
   sections: { id: string; title: string; titleTex?: string; blocks: Block[] }[];
   problems: ProblemTemplate[];
+  /** Problem ids of the practice in order, when the author has chosen them. */
+  practice: string[];
   termRefs: Set<string>;
   lessonRefs: Set<string>;
   widgetRefs: Map<string, number>;
@@ -346,6 +349,10 @@ export function buildContent(
         if (ids.has(p.id)) diag.error(file, `duplicate problem id "${p.id}".`);
         ids.add(p.id);
       }
+      const practice = strList(front.practice, "practice");
+      if (full) for (const p of practice) if (!ids.has(p)) diag.error(file, `practice: "${p}" is not a problem of this lesson.`);
+      if (new Set(practice).size !== practice.length) diag.error(file, "practice: a problem is listed twice.");
+      if (practice.length > MAX_LESSON_PROBLEMS) diag.error(file, `practice: at most ${MAX_LESSON_PROBLEMS} problems.`);
       for (const [w, ln] of ctx.widgetRefs) {
         if (!widgetNames.has(w)) diag.error(file, `widget "${w}" does not exist (expected src/widgets/<folder>/${w}.tsx).`, ln);
       }
@@ -367,7 +374,7 @@ export function buildContent(
         file, partId: part.id, index, id, title: String(front.title ?? id), summary: String(front.summary ?? ""),
         kind, tier, minutes, prereqs: strList(front.prereqs, "prereqs"), exercises, objectives,
         objectivesPlain: objectives.map(plainText), terms: strList(front.terms, "terms"), sections,
-        problems: ctx.problems, termRefs: ctx.termRefs, lessonRefs: ctx.lessonRefs, widgetRefs: ctx.widgetRefs,
+        problems: ctx.problems, practice, termRefs: ctx.termRefs, lessonRefs: ctx.lessonRefs, widgetRefs: ctx.widgetRefs,
         codeSteps: ctx.codeSteps, words: countWords(sections), ready,
       });
     });
@@ -543,6 +550,7 @@ export function buildContent(
       prereqs: l.prereqs, exercises: l.exercises, dependents: dependents.get(l.id) ?? [],
       sections: l.sections.map((s) => ({ id: s.id, title: s.title, ...(s.titleTex ? { titleTex: s.titleTex } : {}) })),
       problems: l.problems.map((p) => ({ id: p.id, level: p.level, section: p.section, type: p.type, quick: p.quick })),
+      ...(l.practice.length ? { practice: l.practice } : {}),
       ready: l.ready, order: order.indexOf(l.id), x: pos.x, y: pos.y, layer: pos.layer,
     };
   });

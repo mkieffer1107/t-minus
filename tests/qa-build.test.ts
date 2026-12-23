@@ -174,10 +174,16 @@ describe("content pipeline: figures", () => {
     expect(out).toContain("<text>t</text>");
   });
 
-  test("an ordinary drawing passes the safety check and comes out the same", () => {
+  test("an ordinary drawing passes the safety check and comes out the same but for its title", () => {
     const plain = svg(`<path class="ink" d="M0 0L10 10" marker-end="url(#a-ah)"/><text class="sym">x &gt; y, one = 1</text><a href="#a">in page</a>`);
     expect(svgDangers(plain)).toEqual([]);
-    expect(sanitizeSvg(plain)).toBe(plain);
+    expect(plain).toContain("<title>T</title>");
+    expect(sanitizeSvg(plain)).toBe(plain.replace("<title>T</title>", ""));
+  });
+
+  test("a drawing's title is left out, because hovering would show it, and nothing else is", () => {
+    const body = `<path class="ink" d="M0 0L10 10"/><text>titled</text>`;
+    expect(sanitizeSvg(svg(`<title>The stress is F over A.</title>\n  <desc>More\nof it.</desc>${body}`))).toBe(sanitizeSvg(svg(body)));
   });
 
   test("path data a browser cannot read is an error that shows the text at fault", () => {

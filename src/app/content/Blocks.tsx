@@ -1,7 +1,9 @@
 /** Renders the content AST produced by the build pipeline (see src/build/markdown.ts). */
-import { Component, Suspense, createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Component, Suspense, createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { LearnerState } from "../../core/engine/state";
-import type { Block, CalloutKind, Inline, TermShort } from "../../core/types";
+import { serialize } from "../../core/mathfield";
+import { checkExpression } from "../../core/problem";
+import type { Ask, Block, CalloutKind, Inline, TermShort } from "../../core/types";
 import { LabContext, type Lab } from "../../widgets/lib/lab";
 import { widgets } from "../../widgets/registry";
 import { course } from "../course";
@@ -11,8 +13,9 @@ import { store } from "../store";
 import { Icon } from "../ui/Icon";
 import { useSeen } from "../ui/primitives";
 import { CodeStep } from "./CodeStep";
+import { EMPTY, MathField, symbolTex, type Field } from "./MathField";
 import { Term } from "./Term";
-import { CodeBox, TableBox, Tex } from "./Tex";
+import { CodeBox, Remark, TableBox, Tex } from "./Tex";
 import { lent, typeset } from "./typeset";
 import { opensSentence, sentenceCase } from "./sentence";
 
@@ -21,6 +24,8 @@ export interface ContentCtx {
   terms: Record<string, TermShort>;
   /** How [[term]] references behave. */
   termMode: "popover" | "link" | "plain";
+  /** The lesson still has a derivation the reader hasn't come to: cards for its own terms keep their formulas back. */
+  deriving?: boolean;
   /** Renders an inline quick-check problem. */
   quick?: (problemId: string) => ReactNode;
   /** Outside a lesson (the QA gallery): called when a figure reports a lab achievement. */
@@ -92,7 +97,7 @@ export function Inlines({ nodes, lead = true }: { nodes: Inline[]; lead?: boolea
               );
             }
             return (
-              <Term key={i} entry={entry} currentLesson={ctx.lessonId}>
+              <Term key={i} entry={entry} currentLesson={ctx.lessonId} holdFormula={ctx.deriving && entry.lesson === ctx.lessonId}>
                 {label}
               </Term>
             );
@@ -148,6 +153,33 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           <BlockView b={b} />
         </PathCtx.Provider>
       ))}
+    </>
+  );
+}
+
+/** Called when a derivation the text is waiting for has been done, or asked for. */
+const GateCtx = createContext<(() => void) | null>(null);
+
+/**
+ * A section's text on a first reading (`wait`): it stops at each :::think that asks for a formula, because the
+ * answer is usually in the next lines, and goes on once the reader has found it or asked to see it.
+ */
+export function SectionBlocks({ blocks, wait }: { blocks: Block[]; wait: boolean }) {
+  const path = useContext(PathCtx);
+  const stops = blocks.flatMap((b, i) => (b.t === "think" && b.ask ? [i] : []));
+  const [passed, setPassed] = useHistoryState(`gate:${path}`, () => 0, (v): v is number => typeof v === "number");
+  const stop = wait ? stops[passed] : undefined;
+  const next = useCallback(() => setPassed((n) => n + 1), [setPassed]);
+  return (
+    <>
+      {blocks.slice(0, stop === undefined ? undefined : stop + 1).map((b, i) => (
+        <PathCtx.Provider key={i} value={`${path}.${i}`}>
+          <GateCtx.Provider value={i === stop ? next : null}>
+            <BlockView b={b} />
+          </GateCtx.Provider>
+        </PathCtx.Provider>
+      ))}
+      {stop !== undefined && <p className="gate-note">The section goes on when you've worked this out, or asked to see it.</p>}
     </>
   );
 }
@@ -266,19 +298,25 @@ function BlockView({ b }: { b: Block }) {
 function Think({ b }: { b: Extract<Block, { t: "think" }> }) {
   const ctx = useContent();
   const [open, setOpen] = useOpen("think");
+  const gate = useContext(GateCtx);
   const [jot, setJot] = useState("");
   const [jotting, setJotting] = useState(false);
-  const reveal = () => {
+  const [right, setRight] = useState(false);
+  const reveal = (formula?: string, ok = false) => {
     setOpen(true);
-    if (ctx.lessonId) store.log({ type: "think_reveal", lesson: ctx.lessonId, block: b.id, note: jot.trim() || undefined });
+    setRight(ok);
+    gate?.();
+    if (ctx.lessonId) store.log({ type: "think_reveal", lesson: ctx.lessonId, block: b.id, note: formula || jot.trim() || undefined });
   };
   return (
     <section className="think" data-open={open || undefined}>
-      <div className="think-head">Stop and think</div>
+      <div className="think-head">{b.ask ? "Work it out" : "Stop and think"}</div>
       <div className="think-q">
         <Blocks blocks={b.q} />
       </div>
-      {!open ? (
+      {!open && b.ask ? (
+        <Derive ask={b.ask} onDone={reveal} />
+      ) : !open ? (
         <div className="think-actions">
           {jotting ? (
             <textarea
@@ -291,7 +329,7 @@ function Think({ b }: { b: Extract<Block, { t: "think" }> }) {
             />
           ) : null}
           <div className="think-buttons">
-            <button className="think-btn" onClick={reveal}>
+            <button className="think-btn" onClick={() => reveal()}>
               {jot.trim() ? "Compare with the answer" : "Reveal the answer"}
             </button>
             {!jotting && (
@@ -303,6 +341,7 @@ function Think({ b }: { b: Extract<Block, { t: "think" }> }) {
         </div>
       ) : (
         <div className="think-a">
+          {right && <p className="think-right">That's it.</p>}
           {jot.trim() && (
             <div className="think-mine">
               <span className="think-mine-label">You wrote</span>
@@ -313,6 +352,37 @@ function Think({ b }: { b: Extract<Block, { t: "think" }> }) {
         </div>
       )}
     </section>
+  );
+}
+
+/** A step of a derivation for the reader to do: any number of tries, and nothing is scored. */
+function Derive({ ask, onDone }: { ask: Ask; onDone: (formula: string, ok: boolean) => void }) {
+  const [field, setField] = useState<Field>(EMPTY);
+  const [note, setNote] = useState("");
+  const { text, gap } = serialize(field.row);
+  const submit = () => {
+    if (!text) return;
+    if (gap) return setNote("There's an empty box left to fill in.");
+    const r = checkExpression(text, { expr: ask.answer, exprVars: ask.vars, seed: 1, catches: ask.catches });
+    if (r.ok) onDone(text, true);
+    else setNote(r.error ?? r.feedback ?? "Not that. Try again, as often as you like.");
+  };
+  return (
+    <form className="answer" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+      <MathField
+        value={field}
+        onChange={(f) => { setField(f); setNote(""); }}
+        onEnter={submit}
+        symbols={symbolTex(Object.keys(ask.vars), ask.symbols)}
+        lhs={ask.lhs}
+      >
+        {note && <div className="answer-note" data-tone="warn" role="status"><Remark v={note} /></div>}
+      </MathField>
+      <div className="think-buttons think-derive">
+        <button type="submit" className="think-btn" disabled={!text}>Check</button>
+        <button type="button" className="link-btn" onClick={() => onDone(text, false)}>Show me how it goes</button>
+      </div>
+    </form>
   );
 }
 

@@ -5,7 +5,7 @@ import { instantiate } from "../../core/problem";
 import { randomSeed } from "../../core/rng";
 import { figureName, figureNumber, lessonFigures } from "../../core/figures";
 import type { Block, LessonContent, LessonMeta, ProblemTemplate } from "../../core/types";
-import { BlockPath, Blocks, ContentProvider, Inlines, type ContentCtx } from "../content/Blocks";
+import { BlockPath, ContentProvider, Inlines, SectionBlocks, type ContentCtx } from "../content/Blocks";
 import { ProblemCard } from "../content/ProblemCard";
 import { SectionTitle } from "../content/Tex";
 import { course, getLesson, getPart, lessonNumber, neighbours, partNumber, useLesson } from "../course";
@@ -34,10 +34,10 @@ function collectSteps(blocks: Block[], out: Extract<Block, { t: "step" }>[] = []
  * read, an answer, the minute tick), and the blocks depend only on the content. Blocks that show progress
  * (lab steps, figures) subscribe to the store themselves.
  */
-const SectionBody = memo(function SectionBody({ id, blocks }: { id: string; blocks: Block[] }) {
+const SectionBody = memo(function SectionBody({ id, blocks, wait }: { id: string; blocks: Block[]; wait: boolean }) {
   return (
     <BlockPath value={`s-${id}`}>
-      <Blocks blocks={blocks} />
+      <SectionBlocks blocks={blocks} wait={wait} />
     </BlockPath>
   );
 });
@@ -198,17 +198,19 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
   };
 
   const problems = useMemo(() => new Map(content.problems.map((p) => [p.id, p])), [content]);
+  const deriving = !route.query.get("all") && content.sections.some((s) => ls?.sections[s.id] === undefined && s.blocks.some((b) => b.t === "think" && b.ask));
   const ctx = useMemo<ContentCtx>(
     () => ({
       lessonId: meta.id,
       terms: content.terms,
       termMode: "popover",
+      deriving,
       quick: (pid) => {
         const tpl = problems.get(pid);
         return tpl ? <QuickCheck key={pid} lesson={meta.id} tpl={tpl} /> : null;
       },
     }),
-    [meta.id, content, problems],
+    [meta.id, content, problems, deriving],
   );
 
   const steps = useMemo(() => content.sections.flatMap((s) => collectSteps(s.blocks)), [content]);
@@ -304,7 +306,8 @@ function LessonView({ meta, content }: { meta: LessonMeta; content: LessonConten
                       <span className="section-name"><SectionTitle s={s} /></span>
                     </h2>
                   )}
-                  <SectionBody id={s.id} blocks={s.blocks} />
+                  {/* Only on a first reading, and never in the way of someone who followed a link into the section. */}
+                  <SectionBody id={s.id} blocks={s.blocks} wait={isLastShown && !read && !linkSection && !linkFig && !route.query.get("all")} />
                   {isLastShown && (shown < total || !read) && (
                     <div className="continue">
                       {nextSec ? (
@@ -414,7 +417,7 @@ function LessonEnd({
   const practice = needsPractice(meta);
   const labDone = !!ls?.labDoneAt;
   const practicePassed = (ls?.practice.lastScore ?? 0) >= 0.8 || !!ls?.masteredAt;
-  const n = Math.min(7, meta.problems.length);
+  const n = meta.practice?.length || Math.min(7, meta.problems.length);
   const kind = KIND_LABEL[meta.kind].toLowerCase();
 
   if (status === "mastered") {
@@ -458,7 +461,7 @@ function LessonEnd({
       )}
       {practice && status !== "cooldown" && missing.length === 0 && !practicePassed && (
         <p>
-          {n} problems, in the order of the sections. Score 80% to master the {kind}; a second try earns half.
+          {n} problems. Score 80% to master the {kind}; a second try earns half.
           {ls?.practice.lastScore != null && ` Last attempt: ${Math.round(ls.practice.lastScore * 100)}%.`}
         </p>
       )}

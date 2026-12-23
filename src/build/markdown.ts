@@ -21,9 +21,9 @@ import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { parse as parseYaml } from "yaml";
 import { MAX_TIME_LIMIT_MS, providedNames, resolveUses } from "../core/codelab";
-import type { Block, CalloutKind, CodeStepBlock, Inline, ProblemTemplate } from "../core/types";
+import type { Ask, Block, CalloutKind, CodeStepBlock, Inline, ProblemTemplate } from "../core/types";
 import type { Diagnostics } from "./diagnostics";
-import { compileProblem } from "./problems";
+import { compileAsk, compileProblem } from "./problems";
 
 const processor = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkDirective);
 
@@ -337,6 +337,9 @@ export function sanitizeSvg(svg: string): string {
     .replace(/<\?xml[\s\S]*?\?>/g, "")
     .replace(/<!DOCTYPE[\s\S]*?>/gi, "")
     .replace(/<!--[\s\S]*?-->/g, "")
+    // A browser shows a drawing's title when the pointer rests on it, and it often says in words what the
+    // questions beside it ask for. Screen readers get the figure's alt text.
+    .replace(/<(title|desc)\b[\s\S]*?<\/\1\s*>\s*/gi, "")
     .replace(/<(script|foreignObject|iframe|embed|object)\b[\s\S]*?<\/\1\s*>/gi, "")
     .replace(/<\/?(script|foreignObject|iframe|embed|object)\b[^>]*>/gi, "")
     .replace(TAG, (tag) =>
@@ -447,10 +450,20 @@ function container(node: MdNode, ctx: MdContext): Block[] {
       return [];
     }
     const id = `think-${++ctx.counters.think}`;
-    const qb = blocks(q, ctx);
+    // A ```formula block in the question: the reader enters the result and has it checked.
+    const formula = q.find((n) => n.type === "code" && n.lang === "formula");
+    const qb = blocks(q.filter((n) => n !== formula), ctx);
     const ab = blocks(a, ctx);
     if (!qb.length || !ab.length) err(ctx, node, ":::think needs both a question and an answer.");
-    return [{ t: "think", id, q: qb, a: ab }];
+    let ask: Ask | null = null;
+    if (formula) {
+      try {
+        ask = compileAsk(parseYaml(formula.value), (m) => err(ctx, formula, m));
+      } catch (e) {
+        err(ctx, formula, `formula YAML does not parse: ${(e as Error).message.split("\n")[0]}`);
+      }
+    }
+    return [{ t: "think", id, q: qb, a: ab, ...(ask ? { ask } : {}) }];
   }
   if (name === "example") {
     const [c, sol] = splitAtRule(body);

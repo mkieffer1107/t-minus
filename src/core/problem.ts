@@ -56,11 +56,14 @@ export function buildScope(tpl: ProblemTemplate, lesson: string, seed: number): 
   throw new ProblemError(`Could not satisfy the constraints of problem "${tpl.id}" after 300 tries.`);
 }
 
+/** Around a formula that came with a value ("the gain $K_p$"), until interpolate() makes a node of it. */
+const OPEN = "\u0001", CLOSE = "\u0002";
+
 function fill(text: string, scope: Record<string, number | string>, math: boolean): string {
   return text.replace(PLACEHOLDER, (whole, name: string, spec: string | undefined, at: number) => {
     const v = scope[name];
     if (v === undefined) return whole;
-    if (typeof v === "string") return math ? `\\text{${v}}` : v;
+    if (typeof v === "string") return math ? `\\text{${v}}` : v.replace(/\$([^$]+)\$/g, `${OPEN}$1${CLOSE}`);
     const s = formatNumber(v, spec, { math });
     if (!math) return s;
     // Raised to a power, 8.3×10⁻⁴ needs brackets (TeX refuses the double superscript), and so does −3 (−3² is −9).
@@ -72,7 +75,13 @@ function fill(text: string, scope: Record<string, number | string>, math: boolea
 /** Deep-copy an AST fragment, resolving placeholders in text and math nodes. */
 export function interpolate<T>(node: T, scope: Record<string, number | string>): T {
   const walk = (n: unknown): unknown => {
-    if (Array.isArray(n)) return n.map(walk);
+    // One piece of text becomes several where a value in it holds a formula.
+    if (Array.isArray(n)) return n.flatMap((x) => {
+      const y = walk(x);
+      if (x?.t !== "text" || !(y as { v: string }).v.includes(OPEN)) return [y];
+      return (y as { v: string }).v.split(new RegExp(`${OPEN}([^${CLOSE}]*)${CLOSE}`))
+        .map((v, i) => (i % 2 ? { t: "math", v } : { ...x, v })).filter((p) => p.v);
+    });
     if (n && typeof n === "object") {
       const o = n as Record<string, unknown>;
       if (o.t === "text") return { ...o, v: fill(o.v as string, scope, false) };
@@ -89,7 +98,10 @@ export function interpolate<T>(node: T, scope: Record<string, number | string>):
 
 export function instantiate(tpl: ProblemTemplate, lesson: string, seed: number): ProblemInstance {
   const { scope, rng } = buildScope(tpl, lesson, seed);
-  const promptAst = tpl.prompts[Math.floor(rng.next() * tpl.prompts.length)]!;
+  return fillIn(tpl, lesson, seed, scope, tpl.prompts[Math.floor(rng.next() * tpl.prompts.length)]!);
+}
+
+function fillIn(tpl: ProblemTemplate, lesson: string, seed: number, scope: Record<string, number | string>, promptAst: Block[]): ProblemInstance {
   const inst: ProblemInstance = {
     lesson,
     id: tpl.id,
@@ -113,8 +125,13 @@ export function instantiate(tpl: ProblemTemplate, lesson: string, seed: number):
   } else if (tpl.type === "expression") {
     inst.expr = tpl.answer!;
     inst.exprVars = tpl.vars ?? {};
-    inst.answerTex = tpl.answerTex ?? toTex(parse(tpl.answer!));
+    inst.answerTex = tpl.answerTex ?? toTex(parse(tpl.answer!), tpl.symbols);
+    inst.catches = tpl.catches;
+  } else if (tpl.type === "steps") {
+    inst.steps = tpl.steps!.map((s) => fillIn(s, lesson, seed, scope, s.prompts[0]!));
   }
+  inst.symbols = tpl.symbols;
+  inst.lhs = tpl.lhs;
   return inst;
 }
 
@@ -202,7 +219,14 @@ export function previewTex(input: string): string | null {
  * random points. Two expressions that agree at 8 random points to 1 part in 10⁶
  * are, for our purposes, the same function.
  */
-export function checkExpression(input: string, inst: ProblemInstance): CheckResult {
+export function checkExpression(input: string, inst: Pick<ProblemInstance, "expr" | "exprVars" | "seed" | "catches">): CheckResult {
+  const r = compareExpression(input, inst);
+  if (r.ok || r.error) return r;
+  const known = inst.catches?.find((c) => compareExpression(input, { ...inst, expr: c.expr }).ok);
+  return known ? { ok: false, feedback: known.say } : r;
+}
+
+function compareExpression(input: string, inst: Pick<ProblemInstance, "expr" | "exprVars" | "seed">): CheckResult {
   const vars = inst.exprVars ?? {};
   const names = Object.keys(vars);
   let ast;

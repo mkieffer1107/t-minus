@@ -150,3 +150,105 @@
 .rubric li { margin: 0.2em 0; }
 .rubric li::marker { color: var(--text-3); }
 .rubric p { margin: 0; }
+
+/* A problem in steps: each part under a hairline of its own. */
+.problem-part { margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+.problem-part .problem-prompt { font-size: 1.08rem !important; margin-top: 0.3rem; }
+.problem-part .verdict { margin-top: 0.8rem; padding-top: 0.6rem; }
+
+/* ───────── the equation field (MathField.tsx) ───────── */
+.mf-line { display: flex; align-items: center; gap: 0.5rem; }
+.mf-lhs { flex: none; font-size: 1.15rem; }
+.mf {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 30rem;
+  padding: 0.5rem 0.3rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--text-2);
+  outline: none;
+  cursor: text;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  font: 400 1.3rem/1.35 KaTeX_Main, var(--font-body);
+  color: var(--text);
+}
+.mf[data-focus] { border-bottom: 2px solid var(--accent); padding-bottom: calc(0.5rem - 1px); }
+.mf[data-invalid] { border-bottom-color: var(--warn); }
+.mf[data-locked] { border-bottom-color: var(--border-2); color: var(--text-2); cursor: default; }
+.mf-root { display: inline-block; min-height: 1.5em; white-space: nowrap; padding: 0.15em 0.1em; }
+.mf-root .katex { font-size: 1em; line-height: 1; }
+.mf-placeholder { font: 400 0.9rem var(--font-ui); color: var(--text-3); }
+.mf-letter { font-family: KaTeX_Math, serif; font-style: italic; }
+.mf-op { margin: 0 0.24em; }
+.mf-name { margin: 0 0.05em 0 0.16em; }
+.mf-name sup, .mf-name sub { font-size: 0.62em; line-height: 0; }
+.mf-caret {
+  display: inline-block;
+  width: 0;
+  height: 1.05em;
+  margin: 0 -0.5px;
+  vertical-align: -0.2em;
+  border-left: 1.5px solid var(--accent);
+  animation: mf-blink 1.1s steps(1) infinite;
+}
+@keyframes mf-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mf-caret { animation: none; } }
+.mf-slot { display: inline-block; min-width: 0.5em; }
+.mf-hole { display: inline-block; width: 0.62em; height: 0.8em; vertical-align: -0.08em; border: 1px dashed var(--text-3); }
+/* The last line of the box is the bottom's first, so its baseline sits a little under the row's and the bar on the axis. */
+.mf-frac { display: inline-block; margin: 0 0.14em; vertical-align: -0.58em; text-align: center; font-size: 0.92em; }
+.mf-num { display: block; padding: 0 0.2em 0.06em; }
+.mf-den { float: right; width: 100%; padding: 0.08em 0.2em 0; border-top: 1px solid currentColor; box-sizing: border-box; }
+.mf-strut { display: inline-block; width: 0; }
+.mf-sup { display: inline-block; vertical-align: 0.5em; margin-left: 0.04em; font-size: 0.72em; }
+/* Brackets and the root sign are drawn over the padding, so the baseline is that of what they hold. */
+.mf-brackets { position: relative; display: inline-block; padding: 0 0.34em; }
+.mf-bracket, .mf-radical { position: absolute; top: 0; height: 100%; overflow: visible; }
+.mf-bracket { left: 0.04em; width: 0.26em; }
+.mf-bracket-r { left: auto; right: 0.04em; }
+.mf-bracket path, .mf-radical path { fill: none; stroke: currentColor; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.mf-fn { position: relative; display: inline-block; }
+.mf-fn:has(> .mf-radical) { margin-left: 0.08em; padding-left: 0.6em; }
+.mf-radical { left: 0; width: 0.6em; }
+.mf-under { border-top: 1.2px solid currentColor; padding: 0.06em 0.12em 0; }
+
+.mf-keys { margin-top: 0.8rem; max-width: 30rem; }
+.mf-more { margin-top: 0.5rem; font-size: 0.8rem; }
+.mf-pad + .mf-pad { margin-top: 0.3rem; }
+.mf-pad + .mf-pad .mf-key { font-size: 0.92rem; }
+.mf-symbols { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.3rem; }
+.mf-symbols .mf-key { min-width: 3rem; padding: 0 0.7rem; border-color: var(--text-3); }
+.mf-pad { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; }
+.mf-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: 400 1.05rem/1 KaTeX_Main, var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mf-key:hover { border-color: var(--text-2); }
+.mf-key:active { background: var(--border); }
+.mf-key .katex { font-size: 1em; }
+.mf-k-frac { display: grid; gap: 3px; justify-items: center; }
+.mf-k-frac b { width: 0.55rem; height: 0.45rem; border: 1px solid currentColor; }
+.mf-k-frac b + b { position: relative; }
+.mf-k-frac b + b::before { content: ""; position: absolute; left: -0.2rem; right: -0.2rem; top: -3px; border-top: 1px solid currentColor; }
+.mf-tip { margin-top: 0.55rem; font: 400 0.8rem/1.5 var(--font-ui); color: var(--text-3); }
+.mf-tip kbd { font: 400 0.95em var(--font-mono); color: var(--text-2); }
+.mf-wrap + .answer-row { margin-top: 0.9rem; }
+.think-derive { margin-top: 0.9rem; }
+.think-right { font: 600 0.95rem var(--font-ui); color: var(--good); }
+
+/* While a derivation is waiting for the reader, so does the way on (Blocks.tsx, SectionBlocks). */
+.gate-note { font: 400 0.86rem/1.5 var(--font-ui) !important; color: var(--text-3); text-align: center; }
+.lesson-section:has(.gate-note) > .continue > :is(.continue-btn, .continue-meta) { display: none; }

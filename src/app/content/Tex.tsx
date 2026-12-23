@@ -301,6 +301,13 @@ export function aliasTex(alias: string): string | null {
     .replace(/([_^])([A-Za-z0-9α-ωΑ-Ω(),]+)/g, (_m, op: string, sub: string) => `${op}{${/^[a-z]{3,}$/.test(sub) ? `\\text{${sub}}` : sub}}`);
 }
 
+const NAME = /([\p{L}]+_[\p{L}\p{N}]+)/u;
+
+/** A remark on an answer, which is written as plain text, with its symbols ("ω_n", "c_p") typeset. */
+export function Remark({ v }: { v: string }) {
+  return <>{v.split(NAME).map((part, i) => (i % 2 ? <Tex key={i} v={aliasTex(part)!} /> : typeset(part)))}</>;
+}
+
 /** A glossary entry's other names, with the ones that are symbols typeset. */
 export function Aliases({ aka }: { aka: string[] }) {
   return (

@@ -225,6 +225,7 @@ sup.fig { top: -0.42em; }
 .term-pop-formula { margin-top: 0.45rem; }
 .term-pop-formula .katex { font-size: 1em; }
 .term-pop-formula + .term-pop-body { margin-top: 0.5rem; }
+.term-pop-held { margin-top: 0.35rem; font-size: 0.82rem; color: var(--text-2); }
 .term-pop-foot {
   display: flex;
   justify-content: space-between;

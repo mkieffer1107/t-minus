@@ -3,6 +3,8 @@
  *
  *  - Numeric answers accept numbers or expressions (`3413*ln(6.66)`).
  *  - Symbolic answers are compared with the reference at random points.
+ *    They are written in the equation field (MathField.tsx).
+ *  - A problem in steps is answered part by part; its credit is the mean of its parts'.
  *  - Self-graded answers reveal a model answer with a checklist.
  *  - Two tries. First-try right = full credit, second try = half, otherwise none.
  *    Input that cannot be parsed never costs a try, nor does checking the same wrong answer again
@@ -10,11 +12,13 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber } from "../../core/format";
-import { answerText, check, evalLearnerNumber, previewTex } from "../../core/problem";
+import { serialize } from "../../core/mathfield";
+import { answerText, check, evalLearnerNumber } from "../../core/problem";
 import type { ProblemInstance } from "../../core/types";
 import { Icon } from "../ui/Icon";
 import { Blocks } from "./Blocks";
-import { Tex } from "./Tex";
+import { EMPTY, MathField, symbolTex, type Field } from "./MathField";
+import { Remark, Tex } from "./Tex";
 
 export interface ProblemOutcome {
   credit: number;
@@ -30,9 +34,7 @@ type Phase =
 
 const LEVEL = ["", "Warm-up", "Standard", "Challenge"];
 
-export function ProblemCard({
-  inst, kicker, onDone, onNext, nextLabel = "Continue", autoFocus = false, compact = false,
-}: {
+interface CardProps {
   inst: ProblemInstance;
   /** e.g. "Quick check" or "Problem 3 of 7". */
   kicker?: string;
@@ -43,9 +45,70 @@ export function ProblemCard({
   nextLabel?: string;
   autoFocus?: boolean;
   compact?: boolean;
-}) {
+  /** One part of a problem in steps. */
+  part?: boolean;
+}
+
+export function ProblemCard(props: CardProps) {
+  return props.inst.steps ? <StepsCard {...props} steps={props.inst.steps} /> : <SingleCard {...props} />;
+}
+
+function Head({ kicker, level }: { kicker: string; level?: number }) {
+  return (
+    <header className="problem-head">
+      <span className="problem-kicker">{kicker}</span>
+      {!!level && LEVEL[level] && <span className="problem-level" data-level={level}>{LEVEL[level]}</span>}
+    </header>
+  );
+}
+
+/** Each part opens when the one before it is settled, right or not: a slip early on does not cost the rest. */
+function StepsCard({ inst, steps, kicker, onDone, onNext, nextLabel = "Continue", autoFocus = false, compact = false }: CardProps & { steps: ProblemInstance[] }) {
+  const [outcomes, setOutcomes] = useState<ProblemOutcome[]>([]);
+  const nextBtn = useRef<HTMLButtonElement>(null);
+  const done = outcomes.length === steps.length;
+  const credit = outcomes.reduce((n, o) => n + o.credit, 0) / steps.length;
+  const settle = (o: ProblemOutcome) => {
+    const all = [...outcomes, o];
+    setOutcomes(all);
+    if (all.length < steps.length) return;
+    onDone?.({
+      credit: all.reduce((n, x) => n + x.credit, 0) / all.length,
+      tries: Math.max(...all.map((x) => x.tries)),
+      ms: all.reduce((n, x) => n + x.ms, 0),
+      given: all.map((x) => x.given).join(" ; ").slice(0, 200),
+    });
+  };
+  useEffect(() => {
+    if (done && onNext) nextBtn.current?.focus();
+  }, [done, onNext]);
+  return (
+    <section className={`problem problem-steps${compact ? " problem-compact" : ""}`} data-state={done ? (credit === 1 ? "right" : credit > 0 ? "partial" : "wrong") : undefined}>
+      <Head kicker={kicker ?? "Problem"} level={inst.level} />
+      <div className="problem-prompt"><Blocks blocks={inst.prompt} /></div>
+      {steps.slice(0, outcomes.length + 1).map((s, i) => (
+        <SingleCard key={s.id} inst={s} part kicker={`Step ${i + 1} of ${steps.length}`} autoFocus={i > 0 || autoFocus} onDone={settle} />
+      ))}
+      {done && onNext && (
+        <div className="verdict-next">
+          <button ref={nextBtn} className="btn btn-primary btn-md" onClick={onNext}>
+            <span>{nextLabel}</span>
+            <Icon name="arrow-right" size={15} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function SingleCard({ inst, kicker, onDone, onNext, nextLabel = "Continue", autoFocus = false, compact = false, part = false }: CardProps) {
   const [phase, setPhase] = useState<Phase>({ k: "answering", tries: 0 });
-  const [value, setValue] = useState("");
+  const [typed, setValue] = useState("");
+  const [field, setField] = useState<Field>(EMPTY);
+  // A formula is written in the equation field, and so is a number that follows from one.
+  const drawn = inst.type === "expression" || (part && inst.type === "numeric");
+  const written = useMemo(() => serialize(field.row), [field]);
+  const value = drawn ? written.text : typed;
   const [hints, setHints] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
   const started = useRef(performance.now());
@@ -62,6 +125,10 @@ export function ProblemCard({
     if (phase.k !== "answering") return;
     if (phase.last !== undefined && value.trim() === phase.last) {
       setPhase({ ...phase, error: "That is the answer you just tried. Change it, then check again." });
+      return;
+    }
+    if (drawn && written.gap) {
+      setPhase({ ...phase, error: "There's an empty box left to fill in." });
       return;
     }
     const r = check(value, inst);
@@ -88,10 +155,7 @@ export function ProblemCard({
   const preview = useMemo(() => {
     const v = value.trim();
     if (!v || phase.k !== "answering") return null;
-    if (inst.type === "expression") {
-      const tex = previewTex(v);
-      return tex ? { tex } : null;
-    }
+    if (drawn && written.gap) return null;
     if (inst.type === "numeric" && !/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v)) {
       try {
         return { text: `= ${formatNumber(evalLearnerNumber(v), "5")}` };
@@ -100,22 +164,33 @@ export function ProblemCard({
       }
     }
     return null;
-  }, [value, inst.type, phase.k]);
+  }, [value, inst.type, phase.k, drawn, written.gap]);
 
   const ans = answerText(inst);
   const answering = phase.k === "answering";
-  const symbols = inst.type === "expression" ? Object.keys(inst.exprVars ?? {}) : [];
+  const symbols = Object.keys(inst.exprVars ?? {});
+
+  // The read-back, a slip in the writing, or why it was marked wrong.
+  const said = (
+    <>
+      {preview && (
+        <div className="answer-preview">
+          <span className="answer-preview-label">Read as</span>
+          <span className="mono">{preview.text}</span>
+        </div>
+      )}
+      {answering && phase.error && <div className="answer-note" data-tone="warn">{phase.error}</div>}
+      {answering && phase.feedback && (
+        <div className="answer-note" data-tone="bad">
+          <Remark v={phase.feedback} /> <span className="answer-note-dim">One try left.</span>
+        </div>
+      )}
+    </>
+  );
 
   return (
-    <section className={`problem${compact ? " problem-compact" : ""}`} data-state={done ? (phase.credit === 1 ? "right" : phase.credit > 0 ? "partial" : "wrong") : undefined}>
-      <header className="problem-head">
-        <span className="problem-kicker">{kicker ?? "Problem"}</span>
-        {LEVEL[inst.level] && (
-          <span className="problem-level" data-level={inst.level}>
-            {LEVEL[inst.level]}
-          </span>
-        )}
-      </header>
+    <section className={`${part ? "problem-part" : "problem"}${compact ? " problem-compact" : ""}`} data-state={done ? (phase.credit === 1 ? "right" : phase.credit > 0 ? "partial" : "wrong") : undefined}>
+      <Head kicker={kicker ?? "Problem"} level={part ? undefined : inst.level} />
 
       <div className="problem-prompt">
         <Blocks blocks={inst.prompt} />
@@ -129,8 +204,26 @@ export function ProblemCard({
             submit();
           }}
         >
+          {drawn && (
+            <MathField
+              value={field}
+              onChange={(f) => {
+                setField(f);
+                if (answering && phase.error) setPhase({ ...phase, error: undefined });
+              }}
+              onEnter={submit}
+              symbols={symbolTex(symbols, inst.symbols)}
+              lhs={inst.lhs}
+              unit={inst.unit}
+              disabled={!answering}
+              invalid={answering && !!phase.error}
+              autoFocus={autoFocus}
+            >
+              {said}
+            </MathField>
+          )}
           <div className="answer-row">
-            <div className="answer-field" data-invalid={(answering && phase.error) || undefined} data-locked={!answering || undefined}>
+            {!drawn && <div className="answer-field" data-invalid={(answering && phase.error) || undefined} data-locked={!answering || undefined}>
               <input
                 ref={input}
                 value={value}
@@ -144,34 +237,18 @@ export function ProblemCard({
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                placeholder={inst.type === "numeric" ? "number or expression" : `expression in ${symbols.join(", ") || "numbers"}`}
+                placeholder="number or expression"
                 aria-label="Your answer"
               />
               {inst.unit && <span className="answer-unit">{inst.unit}</span>}
-            </div>
+            </div>}
             {answering && (
               <button type="submit" className="btn btn-primary btn-md answer-check" disabled={!value.trim()}>
                 Check
               </button>
             )}
           </div>
-          {preview && (
-            <div className="answer-preview">
-              <span className="answer-preview-label">Read as</span>
-              {"tex" in preview ? <Tex v={preview.tex!} /> : <span className="mono">{preview.text}</span>}
-            </div>
-          )}
-          {answering && phase.error && <div className="answer-note" data-tone="warn">{phase.error}</div>}
-          {answering && phase.feedback && (
-            <div className="answer-note" data-tone="bad">
-              {phase.feedback} <span className="answer-note-dim">One try left.</span>
-            </div>
-          )}
-          {answering && inst.type === "expression" && !value && (
-            <div className="answer-help">
-              Use <code>*</code> or a space between symbols, <code>^</code> for powers, and functions like <code>sqrt()</code>, <code>ln()</code>, <code>sin()</code>.
-            </div>
-          )}
+          {!drawn && said}
         </form>
       )}
 
@@ -258,12 +335,12 @@ export function ProblemCard({
               {phase.how === "right" && phase.credit === 1 && "Correct."}
               {phase.how === "right" && phase.credit < 1 && "Correct on the second try."}
               {phase.how === "wrong" && "Not this time."}
-              {phase.how === "gave-up" && "Study the solution; a fresh version will come back later."}
+              {phase.how === "gave-up" && (part ? "Here is how it goes. The next step starts from this result." : "Study the solution; a fresh version will come back later.")}
               {phase.how === "self" && (phase.credit === 1 ? "Marked as got it." : phase.credit > 0 ? "Marked as partly right." : "Marked as missed.")}
             </span>
             {inst.type !== "self" && (
               <span className="verdict-answer">
-                Answer: <Tex v={ans.tex} />
+                Answer: <Tex v={inst.lhs && inst.type === "expression" ? `${inst.lhs} = ${ans.tex}` : ans.tex} />
                 {ans.unit && <span className="verdict-unit">{/^°(?!C)/.test(ans.unit) ? "" : " "}{ans.unit}</span>}
               </span>
             )}

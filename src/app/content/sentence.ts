@@ -16,3 +16,12 @@ export const opensSentence = (nodes: Inline[], i: number, lead: boolean) => (i =
 
 /** A glossary name as the first word of a sentence: "Hot staging". Names such as "g-load" and "pn junction" keep their small letter. */
 export const sentenceCase = (s: string) => (/^[a-z]{3}/.test(s) ? s[0]!.toUpperCase() + s.slice(1) : s);
+
+/** Whether a definition states an equation, in a sentence or on a line of its own. */
+export function hasEquation(x: unknown): boolean {
+  if (Array.isArray(x)) return x.some(hasEquation);
+  if (!x || typeof x !== "object") return false;
+  const n = x as { t?: string; v?: unknown };
+  if (n.t === "math" && typeof n.v === "string") return /=|\\approx|\\propto/.test(n.v);
+  return Object.values(x).some(hasEquation);
+}

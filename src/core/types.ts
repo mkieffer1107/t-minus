@@ -31,7 +31,7 @@ export type Block =
   | { t: "math"; v: string }
   | { t: "table"; align: ("left" | "right" | "center" | null)[]; head: Inline[][]; rows: Inline[][][] }
   | { t: "hr" }
-  | { t: "think"; id: string; q: Block[]; a: Block[] }
+  | { t: "think"; id: string; q: Block[]; a: Block[]; ask?: Ask }
   | { t: "example"; title?: Inline[]; c: Block[]; solution?: Block[] }
   | { t: "callout"; kind: CalloutKind; title?: Inline[]; c: Block[] }
   | { t: "details"; title: Inline[]; c: Block[] }
@@ -80,7 +80,19 @@ export type ParamSpec =
   | { choice: (number | string)[] }
   | { value: number | string };
 
-export type ProblemType = "numeric" | "expression" | "self";
+export type ProblemType = "numeric" | "expression" | "self" | "steps";
+
+/** An answer that is wrong in a way worth a word of its own. */
+export interface Catch { expr: string; say: string }
+
+/** What a :::think asks the reader to enter as a formula. */
+export interface Ask {
+  answer: string;
+  vars: Record<string, [number, number]>;
+  symbols?: Record<string, string>;
+  lhs?: string;
+  catches?: Catch[];
+}
 
 export interface ProblemTemplate {
   /** Unique within the lesson. */
@@ -113,6 +125,13 @@ export interface ProblemTemplate {
   // expression
   vars?: Record<string, [number, number]>;
   answerTex?: string;
+  /** How a symbol is drawn (TeX), where its name does not say. */
+  symbols?: Record<string, string>;
+  /** What the answer equals (TeX), set before the field. */
+  lhs?: string;
+  catches?: Catch[];
+  /** steps: the parts, answered in order; they share the numbers of the whole. */
+  steps?: ProblemTemplate[];
   // self-graded
   rubric?: Block[][];
 }
@@ -138,6 +157,10 @@ export interface ProblemInstance {
   expr?: string;
   exprVars?: Record<string, [number, number]>;
   answerTex?: string;
+  symbols?: Record<string, string>;
+  lhs?: string;
+  catches?: Catch[];
+  steps?: ProblemInstance[];
   /** All sampled + derived variables, for the record. */
   scope: Record<string, number | string>;
 }
@@ -177,6 +200,8 @@ export interface LessonMeta {
   dependents: string[];
   sections: SectionMeta[];
   problems: ProblemMeta[];
+  /** The lesson's practice, problem by problem and in this order, when the author has chosen it (else the engine picks). */
+  practice?: string[];
   /** Has authored content (false = stub). */
   ready: boolean;
   /** Position in the recommended sequence. */

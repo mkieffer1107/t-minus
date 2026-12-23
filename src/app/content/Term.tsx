@@ -4,6 +4,7 @@ import type { TermShort } from "../../core/types";
 import { course } from "../course";
 import { href } from "../router";
 import { Blocks } from "./Blocks";
+import { hasEquation } from "./sentence";
 import { Aliases, FormulaLine } from "./Tex";
 
 const KIND_LABEL: Record<string, string> = {
@@ -16,7 +17,7 @@ export const capitalize = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) :
  * A glossary term in running text. Hover (or focus, or tap) shows a short
  * definition; the popover links through to the full glossary entry.
  */
-export function Term({ entry, children, currentLesson }: { entry: TermShort; children?: ReactNode; currentLesson?: string }) {
+export function Term({ entry, children, currentLesson, holdFormula }: { entry: TermShort; children?: ReactNode; currentLesson?: string; holdFormula?: boolean }) {
   const anchor = useRef<HTMLSpanElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -85,6 +86,7 @@ export function Term({ entry, children, currentLesson }: { entry: TermShort; chi
     };
   }, [pinned]);
 
+  const held = holdFormula && (!!entry.formula || hasEquation(entry.short));
   const intro = entry.lesson && entry.lesson !== currentLesson ? course.lessons[entry.lesson] : undefined;
 
   return (
@@ -136,12 +138,16 @@ export function Term({ entry, children, currentLesson }: { entry: TermShort; chi
               <span className="term-pop-kind">{KIND_LABEL[entry.kind] ?? entry.kind}</span>
             </div>
             {entry.aka?.length ? <div className="term-pop-aka">also: <Aliases aka={entry.aka} /></div> : null}
-            {entry.formula ? (
-              <FormulaLine v={entry.formula} className="term-pop-formula" />
-            ) : null}
-            <div className="term-pop-body prose-compact">
-              <Blocks blocks={entry.short} />
-            </div>
+            {held ? (
+              <p className="term-pop-held">This lesson works it out. The card fills in once you've read it.</p>
+            ) : (
+              <>
+                {entry.formula ? <FormulaLine v={entry.formula} className="term-pop-formula" /> : null}
+                <div className="term-pop-body prose-compact">
+                  <Blocks blocks={entry.short} />
+                </div>
+              </>
+            )}
             <div className="term-pop-foot">
               {intro ? (
                 <a href={href(`/lesson/${intro.id}`)} className="term-pop-intro">

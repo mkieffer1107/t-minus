@@ -552,61 +552,65 @@ function prec(n: Node): number {
 
 const paren = (s: string) => `\\left(${s}\\right)`;
 
-export function toTex(node: Node): string {
-  switch (node.k) {
-    case "num":
-      return numToTex(node.raw);
-    case "var":
-      return nameToTex(node.name);
-    case "un": {
-      const inner = toTex(node.a);
-      const wrapped = prec(node.a) <= 4 ? paren(inner) : inner;
-      return node.op === "!" ? `\\lnot ${wrapped}` : `${node.op}${wrapped}`;
-    }
-    case "bin": {
-      const { op, a, b } = node;
-      if (op === "/") return `\\frac{${toTex(a)}}{${toTex(b)}}`;
-      if (op === "^") {
-        const base = a.k === "num" || a.k === "var" ? toTex(a) : paren(toTex(a));
-        return `${base}^{${toTex(b)}}`;
+/** `names`: how to draw a variable, where its name does not say (`dv` → \Delta v). */
+export function toTex(root: Node, names: Record<string, string> = {}): string {
+  const tex = (node: Node): string => {
+    switch (node.k) {
+      case "num":
+        return numToTex(node.raw);
+      case "var":
+        return names[node.name] ?? nameToTex(node.name);
+      case "un": {
+        const inner = tex(node.a);
+        const wrapped = prec(node.a) <= 4 ? paren(inner) : inner;
+        return node.op === "!" ? `\\lnot ${wrapped}` : `${node.op}${wrapped}`;
       }
-      const pa = prec(node);
-      let left = toTex(a);
-      let right = toTex(b);
-      if (prec(a) < pa) left = paren(left);
-      if (prec(b) < pa || (prec(b) === pa && (op === "-" || op === "%"))) right = paren(right);
-      if (op === "*") {
-        // A number on the right needs a visible operator; otherwise juxtapose.
-        if (/^[\d.-]/.test(right)) return `${left} \\cdot ${right}`;
-        return `${left}\\,${right}`;
+      case "bin": {
+        const { op, a, b } = node;
+        if (op === "/") return `\\frac{${tex(a)}}{${tex(b)}}`;
+        if (op === "^") {
+          const base = a.k === "num" || a.k === "var" ? tex(a) : paren(tex(a));
+          return `${base}^{${tex(b)}}`;
+        }
+        const pa = prec(node);
+        let left = tex(a);
+        let right = tex(b);
+        if (prec(a) < pa) left = paren(left);
+        if (prec(b) < pa || (prec(b) === pa && (op === "-" || op === "%"))) right = paren(right);
+        if (op === "*") {
+          // A number on the right needs a visible operator; otherwise juxtapose.
+          if (/^[\d.-]/.test(right)) return `${left} \\cdot ${right}`;
+          return `${left}\\,${right}`;
+        }
+        const sym: Record<string, string> = {
+          "+": "+", "-": "-", "%": "\\bmod", "<": "<", ">": ">", "<=": "\\le", ">=": "\\ge",
+          "==": "=", "!=": "\\ne", "&&": "\\land", "||": "\\lor",
+        };
+        return `${left} ${sym[op] ?? op} ${right}`;
       }
-      const sym: Record<string, string> = {
-        "+": "+", "-": "-", "%": "\\bmod", "<": "<", ">": ">", "<=": "\\le", ">=": "\\ge",
-        "==": "=", "!=": "\\ne", "&&": "\\land", "||": "\\lor",
-      };
-      return `${left} ${sym[op] ?? op} ${right}`;
-    }
-    case "call": {
-      const args = node.args.map(toTex);
-      switch (node.fn) {
-        case "sqrt": return `\\sqrt{${args[0]}}`;
-        case "cbrt": return `\\sqrt[3]{${args[0]}}`;
-        case "abs": return `\\left|${args[0]}\\right|`;
-        case "exp": return `e^{${args[0]}}`;
-        case "ln":
-        case "log": return `\\ln${paren(args[0]!)}`;
-        case "log10": return `\\log_{10}${paren(args[0]!)}`;
-        case "log2": return `\\log_{2}${paren(args[0]!)}`;
-        case "sin": case "cos": case "tan": case "sinh": case "cosh": case "tanh":
-          return `\\${node.fn}${paren(args[0]!)}`;
-        case "asin": case "arcsin": return `\\arcsin${paren(args[0]!)}`;
-        case "acos": case "arccos": return `\\arccos${paren(args[0]!)}`;
-        case "atan": case "arctan": return `\\arctan${paren(args[0]!)}`;
-        case "pow": return `${paren(args[0]!)}^{${args[1]}}`;
-        default: return `\\operatorname{${node.fn}}${paren(args.join(", "))}`;
+      case "call": {
+        const args = node.args.map(tex);
+        switch (node.fn) {
+          case "sqrt": return `\\sqrt{${args[0]}}`;
+          case "cbrt": return `\\sqrt[3]{${args[0]}}`;
+          case "abs": return `\\left|${args[0]}\\right|`;
+          case "exp": return `e^{${args[0]}}`;
+          case "ln":
+          case "log": return `\\ln${paren(args[0]!)}`;
+          case "log10": return `\\log_{10}${paren(args[0]!)}`;
+          case "log2": return `\\log_{2}${paren(args[0]!)}`;
+          case "sin": case "cos": case "tan": case "sinh": case "cosh": case "tanh":
+            return `\\${node.fn}${paren(args[0]!)}`;
+          case "asin": case "arcsin": return `\\arcsin${paren(args[0]!)}`;
+          case "acos": case "arccos": return `\\arccos${paren(args[0]!)}`;
+          case "atan": case "arctan": return `\\arctan${paren(args[0]!)}`;
+          case "pow": return `${paren(args[0]!)}^{${args[1]}}`;
+          default: return `\\operatorname{${node.fn}}${paren(args.join(", "))}`;
+        }
       }
+      case "cond":
+        return `\\begin{cases}${tex(node.a)} & ${tex(node.c)}\\\\ ${tex(node.b)} & \\text{otherwise}\\end{cases}`;
     }
-    case "cond":
-      return `\\begin{cases}${toTex(node.a)} & ${toTex(node.c)}\\\\ ${toTex(node.b)} & \\text{otherwise}\\end{cases}`;
-  }
+  };
+  return tex(root);
 }

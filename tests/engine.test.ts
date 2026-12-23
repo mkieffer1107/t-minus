@@ -231,6 +231,11 @@ describe("practice sessions", () => {
     expect(new Set(q.map((i) => i.seed)).size).toBe(5);
   });
 
+  test("a lesson that lists its practice gets exactly that, in that order", () => {
+    const own = { ...meta, practice: ["p5", "p2", "p3"] };
+    expect(buildLessonQueue(own, undefined, makeRng(1)).map((i) => i.problem)).toEqual(["p5", "p2", "p3"]);
+  });
+
   test("a miss schedules one repair a couple of problems later; repairs do not change the score", () => {
     const rng = makeRng(2);
     let q = buildLessonQueue(meta, undefined, rng);

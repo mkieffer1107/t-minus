@@ -265,4 +265,14 @@ describe("numbers filled into a formula", () => {
     expect(filled("{{x}}^\\circ", { x: -30 })).toBe("-30^\\circ");
     expect(filled("{{x}}^{\\circ}", { x: -30 })).toBe("-30^{\\circ}");
   });
+
+  test("a formula inside a value filled into a sentence is set as a formula, not shown as code", () => {
+    const line = interpolate({ t: "p", c: [{ t: "text", v: "You turned {{what}}. {{why}}" }, { t: "em", c: [{ t: "text", v: "Done." }] }] }, { what: "$K_p$", why: "It takes $9.81\\,\\text{m/s}^2$ to hold." });
+    expect(line.c as unknown[]).toEqual([
+      { t: "text", v: "You turned " }, { t: "math", v: "K_p" }, { t: "text", v: ". It takes " }, { t: "math", v: "9.81\\,\\text{m/s}^2" }, { t: "text", v: " to hold." },
+      { t: "em", c: [{ t: "text", v: "Done." }] },
+    ]);
+    // A dollar sign that the author wrote in the text itself stays a dollar sign.
+    expect(interpolate([{ t: "text", v: "${{n}} or $5" }], { n: 3 }) as unknown[]).toEqual([{ t: "text", v: "$3 or $5" }]);
+  });
 });

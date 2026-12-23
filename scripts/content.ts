@@ -223,6 +223,10 @@ if (cmd === "build") {
         console.log(blockText(inst.prompt, "  "));
         if (inst.type === "numeric") console.log(`  \x1b[32mANSWER\x1b[0m ${formatNumber(inst.value!, "5")}${inst.unit ? " " + inst.unit : ""}   (exact ${inst.value})`);
         if (inst.type === "expression") console.log(`  \x1b[32mANSWER\x1b[0m ${inst.expr}`);
+        for (const [i, part] of (inst.steps ?? []).entries()) {
+          console.log(`  STEP ${i + 1} (${part.type}) ${blockText(part.prompt).trim()}`);
+          console.log(`  \x1b[32mANSWER\x1b[0m ${part.type === "numeric" ? `${formatNumber(part.value!, "5")}${part.unit ? " " + part.unit : ""}` : part.expr}`);
+        }
         if (k === 0) {
           for (const h of inst.hints) console.log(`  HINT ${blockText(h).trim()}`);
           console.log("  SOLUTION");

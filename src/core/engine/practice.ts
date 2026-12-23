@@ -49,6 +49,11 @@ const item = (meta: LessonMeta, p: ProblemMeta, rng: Rng, repair = false): Queue
 
 /** Pick the problems for a lesson's mastery practice. */
 export function buildLessonQueue(meta: LessonMeta, ls: LessonState | undefined, rng: Rng, max = MAX_LESSON_PROBLEMS): QueueItem[] {
+  if (meta.practice?.length) {
+    // The author chose the set and its order (support first, then less and less of it).
+    const byId = new Map(meta.problems.map((p) => [p.id, p]));
+    return meta.practice.flatMap((id) => byId.get(id) ?? []).slice(0, max).map((p) => item(meta, p, rng));
+  }
   const sectionIndex = new Map(meta.sections.map((s, i) => [s.id, i]));
   const order = (a: ProblemMeta, b: ProblemMeta) =>
     (sectionIndex.get(a.section) ?? 0) - (sectionIndex.get(b.section) ?? 0) || a.level - b.level;

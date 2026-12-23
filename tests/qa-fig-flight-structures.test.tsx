@@ -175,4 +175,73 @@ describe("vehicle-workbook", () => {
       expect(dv).toBeCloseTo(d.dvReq * 1000, 3);
     }
   });
+
+  // The requirement the capstone lesson gives the reader. The workbook opens on the reference hardware set to it.
+  const JOB = { payload: 25, dvReq: 9.75, margin: 0.1 };
+  const PROPS = { payload: 25, dv: 9.75, margin: 10 };
+
+  test("the lesson passes the requirement that these tests check", async () => {
+    const lesson = await Bun.file(new URL("../content/14-capstone/06-capstone-design.md", import.meta.url)).text();
+    expect(lesson).toContain('::widget{name="vehicle-workbook" payload=25 dv=9.75 margin=10}');
+  });
+
+  test("the hardware the reader is handed does the reference job and fails the reader's, so no step ticks untouched", async () => {
+    const { DEFAULT_DESIGN, designVehicle, judge } = await import("../src/widgets/capstone/_cap2-vehicle");
+    const easy = designVehicle(DEFAULT_DESIGN);
+    expect(easy.tw1).toBeCloseTo(1.45, 2);
+    expect(easy.muC).toBeGreaterThan(0.5);
+
+    const start = { ...DEFAULT_DESIGN, ...JOB };
+    const r = designVehicle(start);
+    expect(r.closes).toBe(true);
+    expect(r.tw1).toBeCloseTo(0.45, 2);
+    expect(r.tw2).toBeCloseTo(0.47, 2);
+    expect(r.muC).toBeCloseTo(0.2, 2);
+    expect(r.fineness).toBeCloseTo(36, 0);
+    expect(judge(start, JOB)).toEqual({ meets: true, closes: false, stagesClose: false, liftoffOk: false, designCloses: false, steers: false });
+
+    const { default: Workbook } = await import("../src/widgets/capstone/vehicle-workbook");
+    const t = text(render(Workbook, PROPS));
+    expect(t).toContain("Design does not close yet");
+    expect(t).toContain("that hardware isn't up to the job".replace("'", "&#x27;"));
+    expect(t).not.toContain("every required check passes");
+  });
+
+  test("quite different vehicles meet the requirement", async () => {
+    const { DEFAULT_DESIGN, designVehicle, judge } = await import("../src/widgets/capstone/_cap2-vehicle");
+    const start = { ...DEFAULT_DESIGN, ...JOB };
+    const designs = {
+      "kerosene, nine large engines": { ...start, split: 0.38, f1: 1900, n1: 9, n2: 2, diam: 5.2 },
+      "kerosene, twenty of the engines handed over": { ...start, split: 0.38, n1: 20, n2: 2, diam: 5.2 },
+      "methane, the lesson's worked answer": { ...start, prop: "methalox", isp1: 320, isp2: 365, split: 0.36, f1: 2000, n1: 7, f2: 1600, n2: 1, diam: 6 },
+      "methane in stainless steel": { ...start, prop: "methalox", isp1: 320, isp2: 365, split: 0.36, mat: "steel", f1: 2300, n1: 7, f2: 1300, n2: 1, diam: 6 },
+      "hydrogen, four engines": { ...start, prop: "hydrolox", isp1: 385, isp2: 450, split: 0.4, f1: 1900, n1: 4, f2: 1000, n2: 1, diam: 7 },
+    } as const;
+    for (const [name, d] of Object.entries(designs)) {
+      expect({ name, ...judge(d, JOB) }).toEqual({ name, meets: true, closes: true, stagesClose: true, liftoffOk: true, designCloses: true, steers: true });
+    }
+    // The numbers printed in the model answer to the design review.
+    const r = designVehicle(designs["methane, the lesson's worked answer"]);
+    expect(Math.round(r.gross)).toBe(972);
+    expect([Math.round(r.s1.mp), Math.round(r.s2.mp), Math.round(r.s1.ms)]).toEqual([688, 205, 43]);
+    expect(r.s2.ms).toBeCloseTo(10.4, 1);
+    expect([r.tw1.toFixed(2), r.tw2.toFixed(2), r.muC.toFixed(1), r.length.toFixed(0)]).toEqual(["1.47", "0.68", "1.2", "70"]);
+  });
+
+  test("more engines alone lift it, but it stays too slender to steer and its stages aren't the reader's own", async () => {
+    const { DEFAULT_DESIGN, judge } = await import("../src/widgets/capstone/_cap2-vehicle");
+    const v = judge({ ...DEFAULT_DESIGN, ...JOB, n1: 20, n2: 2 }, JOB);
+    expect(v).toEqual({ meets: true, closes: true, stagesClose: false, liftoffOk: true, designCloses: true, steers: false });
+  });
+
+  test("lowering the requirement earns nothing", async () => {
+    const { DEFAULT_DESIGN, judge } = await import("../src/widgets/capstone/_cap2-vehicle");
+    const good = { ...DEFAULT_DESIGN, ...JOB, split: 0.38, f1: 1900, n1: 9, n2: 2, diam: 5.2 };
+    for (const easier of [{ payload: 10 }, { dvReq: 9.7 }, { margin: 0.095 }]) {
+      expect(judge({ ...good, ...easier }, JOB)).toEqual({ meets: false, closes: true, stagesClose: false, liftoffOk: false, designCloses: false, steers: false });
+    }
+    // A slider that can't land on exactly 25 t still counts when it shows 25.
+    expect(judge({ ...good, payload: 24.93 }, JOB).designCloses).toBe(true);
+    expect(judge({ ...good, payload: 27, margin: 0.12 }, JOB).meets).toBe(true);
+  });
 });
